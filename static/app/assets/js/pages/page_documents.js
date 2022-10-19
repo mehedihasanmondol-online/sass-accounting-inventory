@@ -1052,9 +1052,7 @@ altair_documents  = {
 
                     }
                 }
-                if ($scope.requisition_mode){
-                    this_service.find("input[data-md-icheck]").attr("name",value+"_select")
-                }
+
 
             },
             onInitialize:function (instance) {

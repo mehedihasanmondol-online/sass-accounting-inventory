@@ -9,31 +9,53 @@
 class SaleRequisition extends SaleDraft
 
 {
-    public function form_item_data_collection(){
-        parent::form_item_data_collection();
-        foreach ($this->items as $index => $item){
+//    public function form_item_data_collection(){
+//        parent::form_item_data_collection();
+//        foreach ($this->items as $index => $item){
+//
+//            if (!isset($_REQUEST[$item['branch_item_id'].'_select'])){
+//                unset($this->items[$index]);
+//            }
+//        }
+//
+//        $this->items = array_values($this->items);
+//        if (!$this->items){
+//            throw new Exception("Minimum 1 item required");
+//        }
+//    }
 
-            if (!isset($_REQUEST[$item['branch_item_id'].'_select'])){
-                unset($this->items[$index]);
+    public function save_draft_items(){
+        $sale_order_item_instance = new SaleOrderItem($this->assistant->crud->connection);
+
+        $requisition_data = $sale_order_item_instance->get_requisition_data($this->assistant->client->logged_user_id());
+
+        if ($requisition_data){
+            foreach ($this->items as $index => $item) {
+                $requisition_item = $requisition_data[$index];
+                $this->items[$index]['id'] = $requisition_item['id'];
+                if (!isset($_REQUEST[$requisition_item['id'] . '_select'])) {
+                    unset($this->items[$index]);
+                }
             }
         }
+
 
         $this->items = array_values($this->items);
         if (!$this->items){
             throw new Exception("Minimum 1 item required");
         }
-    }
 
-    public function save_draft_items(){
         parent::save_draft_items();
 
-        $sale_order_item_instance = new SaleOrderItem($this->assistant->crud->connection);
-        foreach ($this->items as $item){
-            $ids = explode(",",$_REQUEST['sale_order_item_ids'][$item['branch_item_id']] ?? '');
-            foreach ($ids as $id){
-                $sale_order_item_instance->item_delivered_update($id);
+        if ($requisition_data){
+            foreach ($this->items as $item){
+                $ids = explode(",",$_REQUEST['sale_order_item_ids'][$item['id']] ?? '');
+                foreach ($ids as $id){
+                    $sale_order_item_instance->item_delivered_update($id);
+                }
             }
         }
+
 
     }
 

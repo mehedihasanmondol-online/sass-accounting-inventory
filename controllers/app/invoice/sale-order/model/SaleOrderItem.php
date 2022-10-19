@@ -82,6 +82,7 @@ class SaleOrderItemRequisitionView extends SaleOrderItem {
         $this->combined_stock_id = "invoice_sale_order_items.combined_stock_id";
         $this->rate = "items.selling_price as rate";
         $this->unit_id = "invoice_sale_order_items.unit_id";
+        $this->id = "invoice_sale_order_items.id";
     }
 }
 

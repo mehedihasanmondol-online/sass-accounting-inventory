@@ -5262,7 +5262,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             items = Models.filter_in_array(items,{
                 user_type: default_options.user_type === 'vendor' ? 'supplier' : default_options.user_type
             },true);
-            
+
             if (!items.length){
                 if (default_value !== undefined){
                     search(that,"",function () {

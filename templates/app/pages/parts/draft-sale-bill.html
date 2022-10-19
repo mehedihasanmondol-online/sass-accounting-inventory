@@ -1159,13 +1159,15 @@
             </div>
             <hr class="md-hr uk-grid-divider">
             <input type="hidden" name="receiver_id" value="{{distributor_id}}">
+            {{#if items.length}}
             <div class="uk-text-right">
 
                 <p class="uk-margin-right">
                     <label for="requisition_select_all" class="inline-label">Mark all</label>
-                    <input type="checkbox" name="select_all" id="requisition_select_all" data-md-icheck />
+                    <input type="checkbox" checked name="select_all" id="requisition_select_all" data-md-icheck />
                 </p>
             </div>
+            {{/if}}
 
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-1-1 uk-margin-large-top">
@@ -1265,10 +1267,10 @@
 
                                     <div class="uk-width-medium-1-10 uk-text-right">
                                         <p>
-                                            <input type="checkbox" checked name="{{branch_item_id}}_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                            <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                            <input type="checkbox" checked name="{{id}}_select" id="item_{{id}}" data-md-icheck />
+                                            <label for="item_{{id}}" class="inline-label"></label>
                                         </p>
-                                        <input type="hidden" name="sale_order_item_ids[{{branch_item_id}}]" value="{{ids}}"/>
+                                        <input type="hidden" name="sale_order_item_ids[{{id}}]" value="{{ids}}"/>
                                     </div>
 
 
@@ -1594,15 +1596,6 @@
                 <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>
                 </div>
-
-                {{#if requisition_mode}}
-                <div class="uk-width-medium-1-10 uk-text-right">
-                    <p>
-                        <input type="checkbox" checked name="" id="{{service_id}}" data-md-icheck />
-                        <label for="{{service_id}}" class="inline-label"></label>
-                    </p>
-                </div>
-                {{/if}}
 
             </div>
         </div>
