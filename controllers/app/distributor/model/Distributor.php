@@ -71,7 +71,7 @@ class DistributorView extends Distributor {
 }
 
 class DistributorPropertyView extends DistributorView {
-
+    public $stocks = true;
 }
 
 class DistributorListView extends Distributor {

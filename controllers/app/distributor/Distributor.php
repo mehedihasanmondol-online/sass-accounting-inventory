@@ -21,6 +21,8 @@ class Distributor extends Profile
     public $amount = 0;
     public $assigned = 0;
 
+    public $stocks = array();
+
     use CustomerVendorBalanceUpdateTrait;
 
     public function __construct($connection=null)
@@ -54,10 +56,13 @@ class Distributor extends Profile
 
         if ($result){
             $this->assigned = 1;
+            $this->stocks = (new DistributorStock($this->assistant->crud->connection))->get_stock_alerts($user_id);
         }
         else{
             $this->assigned = 0;
         }
+
+
         
 
         return true;
@@ -267,6 +272,26 @@ class Distributor extends Profile
 
     }
 
+    public function save_stock_alert(){
+        $id_information_instance = new IdInformation();
+        $distributor_stock_instance =  new DistributorStock($this->assistant->crud->connection);
+        //save stock_alert
+        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
+            if ($_REQUEST['min_quantity'][$index] or $_REQUEST['max_quantity'][$index]){
+                $distributor_stock_instance->update_properties($this->user_id,$branch_item_id);
+                $distributor_stock_instance->branch_item_id = $branch_item_id;
+                $distributor_stock_instance->item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+                $distributor_stock_instance->distributor_id = $this->user_id;
+                $distributor_stock_instance->min = $_REQUEST['min_quantity'][$index] ? $_REQUEST['min_quantity'][$index] : 0;
+                $distributor_stock_instance->max = $_REQUEST['max_quantity'][$index] ? $_REQUEST['max_quantity'][$index] : 0;
+                $distributor_stock_instance->assign();
+            }
+
+        }
+
+        return true;
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -306,6 +331,9 @@ class Distributor extends Profile
 
                 //save Distributor
                 $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                /// save stock alert data
+                $this->save_stock_alert();
 
                 /// registration message by message queue
                 $this->send_text_message();
@@ -378,6 +406,10 @@ class Distributor extends Profile
                         ":user_id" => $this->user_id
                     )
                 ));
+
+                /// save stock alert data
+                $this->save_stock_alert();
+
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){

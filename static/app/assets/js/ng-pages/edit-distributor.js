@@ -12,40 +12,58 @@ app.register.controller("edit_distributor",['$scope','$http','$rootScope','servi
             Models.get_basic_info($http,$rootScope,function () {
                 let user_id = $routeParams.user_id;
                 $scope.is_main_domain = Models.is_main_domain($rootScope);
-                Models.request_sender($http,"get","distributor_info",function (data) {
-                    $scope.user = data;
-                    $scope.name = data.name;
-                    if (Models.connection){
-                        $scope.member_id = data.member_id;
-                    }
+                $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
 
-                    $timeout(function () {
-                        Models.init_requirement();
-                        let overlay = altair_md.card_overlay();
-                        Models.dropify();
-                        Models.dropify({
-                            messages: {
-                                'default': 'Upload',
-                                'replace': '',
-                                'remove': 'x',
-                                'error': 'Ooops'
+                Models.request_sender($http,"get","distributor_branch_items",function (response) {
+                    $scope.branch_items = response.data;
+
+                    Models.request_sender($http,"get","distributor_info",function (data) {
+                        $scope.user = data;
+                        $scope.name = data.name;
+                        if (Models.connection){
+                            $scope.member_id = data.member_id;
+                        }
+
+                        $timeout(function () {
+                            Models.init_requirement();
+                            let overlay = altair_md.card_overlay();
+                            Models.dropify();
+                            Models.dropify({
+                                messages: {
+                                    'default': 'Upload',
+                                    'replace': '',
+                                    'remove': 'x',
+                                    'error': 'Ooops'
+                                }
+                            }, ".profile-dropify");
+                            let options = {
+                                type:"customer_vendor_area",
+                                default_value: $scope.user.location
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
+                            setTimeout(function() {
+                                // reinitialize uikit margin
+                                altair_uikit.reinitialize_grid_margin();
+                            },290);
+
+
+                            if ($scope.item_additional_fields.stock_alert.active){
+                                $scope.user.stocks.forEach(function (item) {
+                                    $("#min_"+item.branch_item_id).val(item.min);
+                                    $("#max_"+item.branch_item_id).val(item.max);
+                                })
                             }
-                        }, ".profile-dropify");
-                        let options = {
-                            type:"customer_vendor_area",
-                            default_value: $scope.user.location
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
 
-                        },options);
+                        });
 
-                        setTimeout(function() {
-                            // reinitialize uikit margin
-                            altair_uikit.reinitialize_grid_margin();
-                        },290);
+                    },["'"+user_id+"'"]);
 
-                    });
-                },["'"+user_id+"'"]);
+                });
+
+
                 $scope.submit = function () {
                     let others = {
                         form_name:".edit-vendor",

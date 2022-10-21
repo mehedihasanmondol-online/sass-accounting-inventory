@@ -72,6 +72,16 @@ class BranchItemMigrationView {
     }
 }
 
+class BranchItemDistributorView {
+    use BranchItemTrait;
+
+    public $name = "items.name as name";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+    }
+}
+
 class BranchItemRateView {
     use BranchItemTrait;
     public $purchase_price = "items.purchase_price";

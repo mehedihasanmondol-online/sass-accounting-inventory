@@ -14,6 +14,11 @@ app.register.controller("add_distributor",['$scope','$http','$rootScope','servic
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.is_main_domain = Models.is_main_domain($rootScope);
+                    $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
+                    Models.request_sender($http,"get","distributor_branch_items",function (response) {
+                        $scope.branch_items = response.data;
+                    });
 
                     let vendor_other = {
                         data:{}

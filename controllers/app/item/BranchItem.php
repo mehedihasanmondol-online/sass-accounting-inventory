@@ -177,6 +177,22 @@ class BranchItem
         return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
     }
+
+    public function get_distributor_items(){
+        $debugger = new Debugger();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemDistributorView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        where branch_items.branch_id = :branch_id ";
+        $data = array(
+            ":branch_id" => (new Branch($this->assistant->crud->connection))->default_branch()['branch_id']
+        );
+
+        $debugger->data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+    }
+
     public function get_branch_items_multiple_branch($item_id,$branch_ids=array()){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemMultipleBranchView());
 
