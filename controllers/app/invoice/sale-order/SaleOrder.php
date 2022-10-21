@@ -807,6 +807,7 @@ class SaleOrder
 
     public function save_sale_order_items(){
         $sale_order_item_instance = new SaleOrderItem($this->assistant->crud->connection);
+        $distributor_stock_instance = new DistributorStock($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $sale_order_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_order_item_instance->quantity = $item['quantity'];
@@ -828,6 +829,8 @@ class SaleOrder
             $sale_order_item_instance->flat_vat = $item['flat_vat'];
 
             $sale_order_item_instance->create();
+
+            $distributor_stock_instance->stock_increment($this->assistant->number->negative_number($sale_order_item_instance->flat_quantity),$sale_order_item_instance->branch_item_id,$this->assistant->client->logged_distributor_id());
         }
         return true;
     }

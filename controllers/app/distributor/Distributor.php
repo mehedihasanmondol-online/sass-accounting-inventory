@@ -277,15 +277,13 @@ class Distributor extends Profile
         $distributor_stock_instance =  new DistributorStock($this->assistant->crud->connection);
         //save stock_alert
         foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
-            if ($_REQUEST['min_quantity'][$index] or $_REQUEST['max_quantity'][$index]){
-                $distributor_stock_instance->update_properties($this->user_id,$branch_item_id);
-                $distributor_stock_instance->branch_item_id = $branch_item_id;
-                $distributor_stock_instance->item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
-                $distributor_stock_instance->distributor_id = $this->user_id;
-                $distributor_stock_instance->min = $_REQUEST['min_quantity'][$index] ? $_REQUEST['min_quantity'][$index] : 0;
-                $distributor_stock_instance->max = $_REQUEST['max_quantity'][$index] ? $_REQUEST['max_quantity'][$index] : 0;
-                $distributor_stock_instance->assign();
-            }
+            $distributor_stock_instance->update_properties($this->user_id,$branch_item_id);
+            $distributor_stock_instance->branch_item_id = $branch_item_id;
+            $distributor_stock_instance->item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+            $distributor_stock_instance->distributor_id = $this->user_id;
+            $distributor_stock_instance->min = $_REQUEST['min_quantity'][$index] ? $_REQUEST['min_quantity'][$index] : 0;
+            $distributor_stock_instance->max = $_REQUEST['max_quantity'][$index] ? $_REQUEST['max_quantity'][$index] : 0;
+            $distributor_stock_instance->assign();
 
         }
 

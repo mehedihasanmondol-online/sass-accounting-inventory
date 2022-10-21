@@ -252,7 +252,9 @@ class DeliveryChallan
         $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
 
         $unit_instance = new Unit($this->assistant->crud->connection);
+
         $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
 
         foreach ($this->items as $index => $item){
             $sale_item = $array_instance->query_in_array($sale_items,array(
@@ -315,6 +317,17 @@ class DeliveryChallan
                 $sale_item_instance->item_bonus_delivered_increment($challan_item_instance->bonus_quantity,$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->sale_document_id);
             }
 
+
+
+
+        }
+
+
+        if ((new IdInformation())->id_type_name($this->sale_document_info->receiver_id) == "distributor"){
+            $distributor_stock_instance = new DistributorStock($this->assistant->crud->connection);
+            foreach ($this->items as $item){
+                $distributor_stock_instance->stock_increment($item['flat_quantity'],$item['branch_item_id'],$this->sale_document_info->receiver_id);
+            }
         }
 
 

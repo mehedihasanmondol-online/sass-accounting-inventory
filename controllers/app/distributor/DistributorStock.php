@@ -92,6 +92,20 @@ class DistributorStock
         return $result;
     }
 
+    public function stock_increment($flat_quantity,$branch_item_id,$distributor_id){
+        return $this->assistant->crud->modifier("distributor_stocks",
+            "stock = stock + :flat_quantity 
+            where branch_item_id = :branch_item_id 
+            and distributor_id = :distributor_id
+            ",array(
+                ":flat_quantity" => $flat_quantity,
+                ":branch_item_id" => $branch_item_id,
+                ":distributor_id" => $distributor_id,
+
+            ));
+
+    }
+
 
 
 }
