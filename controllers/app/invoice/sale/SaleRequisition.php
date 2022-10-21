@@ -9,22 +9,9 @@
 class SaleRequisition extends SaleDraft
 
 {
-//    public function form_item_data_collection(){
-//        parent::form_item_data_collection();
-//        foreach ($this->items as $index => $item){
-//
-//            if (!isset($_REQUEST[$item['branch_item_id'].'_select'])){
-//                unset($this->items[$index]);
-//            }
-//        }
-//
-//        $this->items = array_values($this->items);
-//        if (!$this->items){
-//            throw new Exception("Minimum 1 item required");
-//        }
-//    }
 
     public function save_draft_items(){
+        $array_instance = new ArrayAction();
         $sale_order_item_instance = new SaleOrderItem($this->assistant->crud->connection);
 
         $requisition_data = $sale_order_item_instance->get_requisition_data($this->assistant->client->logged_user_id());
@@ -44,6 +31,36 @@ class SaleRequisition extends SaleDraft
         if (!$this->items){
             throw new Exception("Minimum 1 item required");
         }
+
+
+        if ($this->settings->item_additional_fields['stock_alert']['active']){
+            $stocks = (new DistributorStock($this->assistant->crud->connection))->get_stock_alerts($this->receiver_id,$this->branch_item_ids);
+            $stock_messages = array();
+            foreach ($this->items as $item){
+                $stock_item = $array_instance->query_in_array($stocks,array(
+                    "branch_item_id" => $item['branch_item_id']
+                ));
+
+                if ($stock_item){
+                    $message = "";
+                    if ($stock_item['min'] and ($stock_item['stock'] + $item['flat_quantity']) < $stock_item['min']){
+                        $message = $stock_item['name']." (lower stock out) found and minimum need ".$stock_item['min']." ".$stock_item['unit_name'];
+                    }
+                    elseif ($stock_item['max'] and ($stock_item['stock'] + $item['flat_quantity']) > $stock_item['max']){
+                        $message = $stock_item['name']." (over stock in) found and max need ".$stock_item['max']." ".$stock_item['unit_name'];
+                    }
+                    if ($message){
+                        $message .=" currently you have ".$stock_item['stock']." ".$stock_item['unit_name'];
+                        $stock_messages[] = $message;
+                    }
+                }
+            }
+
+            if ($stock_messages){
+                throw new Exception(join("<br>",$stock_messages));
+            }
+        }
+
 
         parent::save_draft_items();
 

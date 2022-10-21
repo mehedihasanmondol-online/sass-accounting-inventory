@@ -682,10 +682,10 @@ class AccountsManager
                 $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$registry['amount'],false);
                 $message = "";
                 if ($stock_item['min'] and $stock_validation['current_stock'] < $stock_item['min']){
-                    $message = $stock_validation['name']." lower stock out found and minimum need ".$stock_item['min']."".$stock_item['unit_name'];
+                    $message = $stock_validation['name']." (lower stock out) found and minimum need ".$stock_item['min']."".$stock_item['unit_name'];
                 }
                 elseif ($stock_item['max'] and $stock_validation['current_stock'] > $stock_item['max']){
-                    $message = $stock_validation['name']." over stock in found and max need ".$stock_item['max']."".$stock_item['unit_name'];
+                    $message = $stock_validation['name']." (over stock in) found and max need ".$stock_item['max']."".$stock_item['unit_name'];
                 }
 
                 if ($message){

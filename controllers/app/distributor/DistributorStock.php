@@ -50,14 +50,20 @@ class DistributorStock
     }
 
 
-    public function get_stock_alerts($distributor_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\DistributorStock\Model\DistributorStockView());
+    public function get_stock_alerts($distributor_id,$branch_item_ids=array()){
+        $columns = $this->assistant->crud->columns_by_model(new App\DistributorStock\Model\DistributorStockDetailView());
         $sql = "left join items on items.item_id = distributor_stocks.item_id 
         left join item_units on item_units.id = items.default_unit_id 
         where distributor_stocks.distributor_id = :distributor_id ";
         $data = array(
             ":distributor_id" => $distributor_id,
         );
+
+        if ($branch_item_ids){
+            $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+            $sql .= " and distributor_stocks.branch_item_id in($join_branch_item_ids) ";
+        }
+
         $result = $this->assistant->crud->retriever("distributor_stocks",$columns,$sql,$data,true);
 
         foreach ($result as $index => $item){
@@ -65,6 +71,7 @@ class DistributorStock
         }
         return $result;
     }
+
 
     public function create(){
         $save = $this->assistant->crud->creator("distributor_stocks",$this->assistant->crud->prepare_insert_data($this->model,$this));
