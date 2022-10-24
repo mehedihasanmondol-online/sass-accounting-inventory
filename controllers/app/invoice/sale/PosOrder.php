@@ -98,9 +98,11 @@ class PosOrder
         $logged_branch_id = $this->assistant->client->logged_branch_id();
         $sale_items = (new SaleItem($this->assistant->crud->connection))->get_copy_sale_items($this->document_id);
         foreach ($sale_items as $item){
-            $_REQUEST[$item['branch_item_id'].'_stock_out_center'][] = $logged_branch_id;
-            $_REQUEST[$item['branch_item_id'].'_stock_out_quantity'][] = $item['quantity'] + $item['bonus_quantity'];
-            $_REQUEST[$item['branch_item_id'].'_stock_out_select'] = true;
+            $_REQUEST['id'][] = $item['id'];
+            $_REQUEST[$item['id'].'_branch_item_id'] = $item['branch_item_id'];
+            $_REQUEST[$item['id'].'_stock_out_center'][] = $logged_branch_id;
+            $_REQUEST[$item['id'].'_stock_out_quantity'][] = $item['quantity'] + $item['bonus_quantity'];
+            $_REQUEST[$item['id'].'_stock_out_select'] = true;
         }
 
         $delivery_instance = new SaleCustomization($this->assistant->crud->connection);

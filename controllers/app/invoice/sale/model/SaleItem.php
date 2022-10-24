@@ -59,6 +59,7 @@ class SaleItemSchema implements \ModelInterface {
 class SaleItemCopyView extends SaleItem {
     public function __construct()
     {
+        $this->id = "invoice_sale_items.id";
         $this->quantity = "invoice_sale_items.quantity";
         $this->bonus_quantity = "invoice_sale_items.bonus_quantity";
         $this->branch_item_id = "invoice_sale_items.branch_item_id";
