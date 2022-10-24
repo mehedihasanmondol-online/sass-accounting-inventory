@@ -255,6 +255,9 @@ class ItemDataTableEnrolmentView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";
     public $stock = "branch_items.stock";
+    public $group_name = "group_tag.tag as group_name";
+    public $category = "category_tag.tag as category";
+    public $rack = "case when rack_tag.id is null then 'Uncategorized' else rack_tag.tag end as rack";
 
     public function __construct()
     {
@@ -263,6 +266,7 @@ class ItemDataTableEnrolmentView {
         $this->time = "items.time";
         $this->model_number = "items.model_number";
         $this->style = "items.style";
+        $this->code = "items.code";
 
     }
 }
