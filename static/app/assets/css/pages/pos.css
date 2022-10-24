@@ -471,17 +471,11 @@
     white-space: nowrap;
 }
 
-.pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-previous {
-    left: -60px;
-
+.splide__arrow.splide__arrow--prev {
+    left: -40px;
 }
 
-.pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-next {
-    right: -60px;
+.splide__arrow.splide__arrow--next {
+    right: -40px;
 }
 
-.pos-item-category-container .uk-slidenav {
-    color: #b9b6bf;
-    font-size: 50px;
-    display: block;
-}

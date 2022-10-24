@@ -335,13 +335,24 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     $scope.category_switch = 1;
 
                                     $timeout(function () {
+                                        Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
+                                            Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
+                                                $timeout(function () {
+                                                    new Splide( '.splide',{
+                                                        autoWidth: true,
+                                                        pagination: false,
+                                                    } ).mount();
 
-                                        $(".category-button").click(function () {
-                                            $(".category-button").removeClass("uk-active");
-                                            $(this).addClass("uk-active");
+                                                    $(".category-button").click(function () {
+                                                        $(".category-button").removeClass("uk-active");
+                                                        $(this).addClass("uk-active");
 
+                                                    });
+
+
+                                                });
+                                            });
                                         });
-                                        $(".category-button").eq(0).click();
                                     });
 
                                 }
