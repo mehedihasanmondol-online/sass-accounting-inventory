@@ -81,7 +81,7 @@ class BranchItemIncrement
         }
 
         $item_ids = $array_instance->remove_empty_elements($item_ids);
-        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItemIncrement\Model\ItemStockValueView());
 
         $join_sql = "";
 
