@@ -225,6 +225,8 @@ class BranchItem
         stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
         stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = '' 
         
+        left join item_stock_alerts on item_stock_alerts.branch_item_id = branch_items.branch_item_id 
+        
         where branch_items.branch_id = :branch_id and branch_items.item_id in($join_item_ids) ";
         $data = array(
             ":branch_id" => $branch_id,

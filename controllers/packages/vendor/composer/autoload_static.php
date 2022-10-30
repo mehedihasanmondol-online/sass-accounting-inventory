@@ -1028,6 +1028,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'BankCashBalanceIncrement' => __DIR__ . '/../..' . '/../app/bank-cash/BankCashBalanceIncrement.php',
         'Base32' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/vendor/base32.php',
         'BaseSendGridClientInterface' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
+        'BillReceiveFinanceDocumentElementRecordAdd' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/element-transaction-fixer/BillReceiveFinanceDocumentElementRecordAdd.php',
         'BillType' => __DIR__ . '/../..' . '/../app/document/BillType.php',
         'Branch' => __DIR__ . '/../..' . '/../app/branch/Branch.php',
         'BranchBankCash' => __DIR__ . '/../..' . '/../app/bank-cash/BranchBankCash.php',

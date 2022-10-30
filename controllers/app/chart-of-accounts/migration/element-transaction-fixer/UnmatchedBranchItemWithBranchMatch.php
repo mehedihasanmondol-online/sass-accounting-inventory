@@ -21,8 +21,6 @@ class UnmatchedBranchItemWithBranchMatch
         $file_execution_status_instance = new FileExecutionStatus($this->assistant->crud->connection);
         $id_information_instance = new IdInformation();
         try{
-            $document_element_transaction_instance = new DocumentElementTransaction($this->assistant->crud->connection);
-
             $last_sl = 0;
 
             while (true) {
@@ -32,10 +30,10 @@ class UnmatchedBranchItemWithBranchMatch
                     $offset = $last_sl;
 
                     $element_transaction = $this->assistant->crud->retriever("document_element_transactions",
-                        "document_id,branch_id,source,id",
-                        "where id > :last_id and source like :source limit 1",array(
+                        "document_id,branch_id,service,id",
+                        "where id > :last_id and service like :service limit 1",array(
                             ":last_id" => $offset,
-                            ":source" => $id_information_instance->id_type("branch_item")."%",
+                            ":service" => $id_information_instance->id_type("branch_item")."%",
                         ));
 
 
@@ -51,7 +49,7 @@ class UnmatchedBranchItemWithBranchMatch
                             "branch_id,branch_item_id,id",
                             "where branch_id = :branch_id and branch_item_id = :branch_item_id limit 1",array(
                                 ":branch_id" => $element_transaction['branch_id'],
-                                ":branch_item_id" => $element_transaction['source'],
+                                ":branch_item_id" => $element_transaction['service'],
 
                             ));
                         
@@ -60,7 +58,7 @@ class UnmatchedBranchItemWithBranchMatch
                                 "branch_id,branch_item_id,id",
                                 "where branch_id = :branch_id and item_id = :item_id limit 1",array(
                                     ":branch_id" => $element_transaction['branch_id'],
-                                    ":item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($element_transaction['source'],"option")),
+                                    ":item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($element_transaction['service'],"option")),
 
                                 ));
 
@@ -68,7 +66,7 @@ class UnmatchedBranchItemWithBranchMatch
                                 $this->assistant->crud->modifier("document_element_transactions",
                                     "where id = :id",array(
                                         "updates" => array(
-                                            "source" => $get_branch_item['branch_item_id']
+                                            "service" => $get_branch_item['branch_item_id']
                                         ),
                                         "condition_data" => array(
                                             ":id" => $element_transaction['id']
@@ -76,7 +74,7 @@ class UnmatchedBranchItemWithBranchMatch
                                     ));
                             }
                             else{
-                                $debugger->add_error("Branch item not assign of item id ".$id_information_instance->number_to_id($id_information_instance->id_info($element_transaction['source'],"option"))." And Transaction id ".$element_transaction['id']);
+                                $debugger->add_error("Branch item not assign of item id ".$id_information_instance->number_to_id($id_information_instance->id_info($element_transaction['service'],"option"))." And Transaction id ".$element_transaction['id']);
                             }
                             
                         }

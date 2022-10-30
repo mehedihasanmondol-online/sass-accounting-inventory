@@ -45,14 +45,20 @@ class ReceiveGenerateFromTransfer
                     $this->assistant->crud->connection = $transaction->connection;
 
 
+                    $id_information_instance = new IdInformation();
+
                     $last_transfer = $this->assistant->crud->retriever("bill_transfers","*","where id > :last_id",array(
                         ":last_id" => $last_id
                     ));
 
+
+
                     if ($last_transfer){
+
+                        $document_instance = new Document($this->assistant->crud->connection);
+                        $document_instance->update_properties($last_transfer['receive_document_id']);
+
                         $last_id = $last_transfer['id'];
-
-
                         $transfer_items = $this->assistant->crud->retriever("bill_transfer_items","*","where document_id = :document_id",array(
                             ":document_id" => $last_transfer['document_id']
                         ),true);
@@ -91,9 +97,21 @@ class ReceiveGenerateFromTransfer
                                 )
                             ));
 
+
+                            $get_branch_item = $this->assistant->crud->retriever("branch_items",
+                                "branch_id,branch_item_id,id",
+                                "where branch_id = :branch_id and item_id = :item_id limit 1",array(
+                                    ":branch_id" => $document_instance->branch_id,
+                                    ":item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($item['branch_item_id'],"option")),
+                                ));
+
+                            if (!$get_branch_item){
+                                throw new Exception("Branch item undefined");
+                            }
+
                             $this->assistant->crud->creator("bill_receive_items",array(
                                 "document_id" => $last_transfer['receive_document_id'],
-                                "branch_item_id" => $item['branch_item_id'],
+                                "branch_item_id" => $get_branch_item['branch_item_id'] ?? $item['branch_item_id'],
                                 "unit_id" => $item['unit_id'],
                                 "branch_item_size_id" => $item['branch_item_size_id'],
                                 "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],

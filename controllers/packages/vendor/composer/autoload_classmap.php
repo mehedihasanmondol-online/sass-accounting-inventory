@@ -747,6 +747,7 @@ return array(
     'BankCashBalanceIncrement' => $baseDir . '/../app/bank-cash/BankCashBalanceIncrement.php',
     'Base32' => $baseDir . '/other/cpanel-UAPI-class/otphp/vendor/base32.php',
     'BaseSendGridClientInterface' => $vendorDir . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
+    'BillReceiveFinanceDocumentElementRecordAdd' => $baseDir . '/../app/chart-of-accounts/migration/element-transaction-fixer/BillReceiveFinanceDocumentElementRecordAdd.php',
     'BillType' => $baseDir . '/../app/document/BillType.php',
     'Branch' => $baseDir . '/../app/branch/Branch.php',
     'BranchBankCash' => $baseDir . '/../app/bank-cash/BranchBankCash.php',
