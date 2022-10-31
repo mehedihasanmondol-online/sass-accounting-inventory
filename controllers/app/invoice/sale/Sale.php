@@ -699,7 +699,7 @@ class Sale
         $template_params_instance->company_name = $this->settings->company_name;
         $template_params_instance->user_name = $profile_instance->name;
         $template_params_instance->issue_date = $this->issue_date;
-        $template_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status(0);
+        $template_params_instance->status = (new DocumentStatusDefinition())->get_payment_status(0);
         $template_params_instance->document_member_id = $this->member_id;
 
 

@@ -53,7 +53,7 @@ class PushPullSubscription
         $join_customer_ids = $this->assistant->crud->sql_in_maker($customer_ids);
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
 
-        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids) and active = :active",array(
+        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids) and active = :active group by user_id",array(
             ":active" => 1
         ),true);
     }
@@ -88,6 +88,12 @@ class PushPullSubscription
         ));
     }
 
+    public function pub_sub_subscription(){
+        $server_instance = new Server();
+        $push_endpoint = $server_instance->site_protocol()."://".$this->assistant->client->main_domain()."/api/system/PushNotificationSend.php?user_id=".$this->user_id;
+        (new PubSub())->subscribe($this->user_id,$push_endpoint);
+    }
+
     public function assign(){
         $result = false;
         if ($this->assigned){
@@ -96,6 +102,8 @@ class PushPullSubscription
         else{
             $result = $this->create();
         }
+//        $this->pub_sub_subscription();
+
         return $result;
     }
 

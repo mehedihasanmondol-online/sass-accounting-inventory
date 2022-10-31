@@ -6,7 +6,7 @@
  * Time: 9:37 AM
  */
 
-require_once '../../define.php';
+require_once __DIR__.'/../../define.php';
 require_once PROJECT_ROOT."api/security.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
