@@ -13,6 +13,6 @@ $response = new Debugger();
 
 
 $push_instance = new PushPullNotification();
-for ($i = 1 ; $i <= 100000 ; $i++){
-    $push_instance->create();
-}
+//for ($i = 1 ; $i <= 100000 ; $i++){
+//    $push_instance->create();
+//}
