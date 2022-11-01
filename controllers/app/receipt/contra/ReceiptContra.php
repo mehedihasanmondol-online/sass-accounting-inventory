@@ -299,6 +299,24 @@ class ReceiptContra
         return $accounts_manager_instance->execute();
     }
 
+    public function bank_balance_validation(){
+        $bank_info = (new AccountHead($this->assistant->crud->connection))->bank_type_head($this->bank_id);
+        if (!$bank_info){
+            throw new Exception("Bank not found");
+        }
+        else{
+            if (!$bank_info['bank_cash_assign']){
+                throw new Exception($bank_info['name']." bank not assigned");
+            }
+
+            $current_balance = $bank_info['balance'] ?? 0;
+            if ($current_balance < $this->amount){
+                throw new Exception("Insufficient balance and not more than ".$current_balance);
+            }
+        }
+        return true;
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -311,14 +329,17 @@ class ReceiptContra
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+            $this->bank_balance_validation();
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
 
+
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
-
+                
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;

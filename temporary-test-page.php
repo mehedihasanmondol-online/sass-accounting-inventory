@@ -7,7 +7,7 @@ $assistant = new CommonAssistant();
 
 //(new other())->main_domain_database_update();
 
-$file_url = "api/system/test/background-task-test.php";
+$file_url = "api/system/test/background-task-test.php domain=noidea.xyz";
 exec("php ".$file_url." > /dev/null &");
 
 

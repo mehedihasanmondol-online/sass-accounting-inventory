@@ -63,8 +63,8 @@
 
     class local_db{
 	    public $db_host = "localhost";
-//	    public $db_name = "accounting_inventory";
-	    public $db_name = "nts_online";
+	    public $db_name = "accounting_inventory";
+//	    public $db_name = "nts_online";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }

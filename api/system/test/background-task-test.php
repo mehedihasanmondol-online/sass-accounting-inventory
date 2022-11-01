@@ -11,8 +11,9 @@ require_once PROJECT_ROOT."api/security.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
-
 $push_instance = new PushPullNotification();
-//for ($i = 1 ; $i <= 100000 ; $i++){
-//    $push_instance->create();
-//}
+echo (new Client())->main_domain();
+
+for ($i = 1 ; $i <= 10 ; $i++){
+    $push_instance->create();
+}
