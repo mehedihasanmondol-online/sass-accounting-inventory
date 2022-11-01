@@ -12,7 +12,7 @@ require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
 $push_instance = new PushPullNotification();
-echo (new Client())->main_domain();
+$push_instance->message = (new Client())->main_domain();
 
 for ($i = 1 ; $i <= 10 ; $i++){
     $push_instance->create();
