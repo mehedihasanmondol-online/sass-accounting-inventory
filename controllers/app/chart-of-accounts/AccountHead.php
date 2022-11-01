@@ -203,14 +203,51 @@ class AccountHead
 
     public function get_accounts_heads($secondary_account_id){
         $debugger = new Debugger();
-        $branch_id = $this->assistant->client->logged_branch_id();
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListNormalMapView());
-        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
-        accounts_heads.business_type_id = document_element.business_type_id 
+        $sql = " 
         left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
-        left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+        
         left join accounts on accounts.account_id = accounts_heads.id 
+        
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+
+
+        $accounts_additional_feature = $this->accounts_additional_feature($secondary_account_id);
+        $array_instance = new ArrayAction();
+        foreach ($result as $index => $item){
+            $result[$index]['document_element_id'] = null;
+            $result[$index]['document_element_assign'] = 0;
+            $result[$index]['bank_cash_account'] = 0;
+
+            $result[$index] = array_merge($result[$index],$array_instance->query_in_array($accounts_additional_feature,array(
+                "id" => $item['id']
+            )));
+            $result[$index]['last_transaction'] = $item['last_transaction'] ? $this->assistant->time->text_date_time("",$item['last_transaction']) : '';
+
+        }
+
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
+    public function accounts_additional_feature($secondary_account_id){
+        $branch_id = $this->assistant->client->logged_branch_id();
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListAdditionalFeatureView());
+        $sql = " 
+        left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+        
+        left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        accounts_heads.business_type_id = document_element.business_type_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = accounts_heads.secondary_account_id 
+        
          where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
         $data = array(
             ":delete" => 2,
@@ -228,14 +265,11 @@ class AccountHead
 
         foreach ($result as $index => $item){
             $result[$index]['bank_cash_account'] = $item['secondary_account_id'] == $bank_cash_account ? 1 : 0;
-            $result[$index]['last_transaction'] = $item['last_transaction'] ? $this->assistant->time->text_date_time("",$item['last_transaction']) : '';
         }
 
-        $debugger->status = 1;
-        $debugger->data = $result;
-        return $debugger;
-
+        return $result;
     }
+
 
     public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
         $debugger = new Debugger();
