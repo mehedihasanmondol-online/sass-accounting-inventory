@@ -14,6 +14,6 @@ $response = new Debugger();
 $push_instance = new PushPullNotification();
 $push_instance->message = (new Client())->main_domain();
 
-for ($i = 1 ; $i <= 10 ; $i++){
+for ($i = 1 ; $i <= 100000 ; $i++){
     $push_instance->create();
 }
