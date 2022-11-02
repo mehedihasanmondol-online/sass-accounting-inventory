@@ -104,11 +104,14 @@ class SendCustomerMessageAndNotification
         return true;
     }
 
+
     public function execution(){
         $this->template_data_set();
         $this->send_push_notification();
         $this->send_message();
         $this->update_pair_time();
+        (new PushPullQueueHandler())->execute();
+
         return true;
     }
 }

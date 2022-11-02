@@ -927,6 +927,7 @@ return array(
     'PurchaseReturnOption' => $baseDir . '/../app/document/document-type-options/bill-types/PurchaseReturnOption.php',
     'PurchaseReturnOptionSwitch' => $baseDir . '/../app/document/document-type-options/bill-types/switches/PurchaseReturnOptionSwitch.php',
     'PushPullNotification' => $baseDir . '/../system/push-pull-notification/PushPullNotification.php',
+    'PushPullQueueHandler' => $baseDir . '/../system/push-pull-notification/PushPullQueueHandler.php',
     'PushPullSubscription' => $baseDir . '/../system/push-pull-notification/PushPullSubscription.php',
     'QueryBuilder' => $baseDir . '/customization/query-builder/QueryBuilder.php',
     'Rack' => $baseDir . '/../app/item/Rack.php',

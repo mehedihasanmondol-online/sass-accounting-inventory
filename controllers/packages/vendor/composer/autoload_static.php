@@ -1208,6 +1208,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'PurchaseReturnOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/bill-types/PurchaseReturnOption.php',
         'PurchaseReturnOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/bill-types/switches/PurchaseReturnOptionSwitch.php',
         'PushPullNotification' => __DIR__ . '/../..' . '/../system/push-pull-notification/PushPullNotification.php',
+        'PushPullQueueHandler' => __DIR__ . '/../..' . '/../system/push-pull-notification/PushPullQueueHandler.php',
         'PushPullSubscription' => __DIR__ . '/../..' . '/../system/push-pull-notification/PushPullSubscription.php',
         'QueryBuilder' => __DIR__ . '/../..' . '/customization/query-builder/QueryBuilder.php',
         'Rack' => __DIR__ . '/../..' . '/../app/item/Rack.php',
