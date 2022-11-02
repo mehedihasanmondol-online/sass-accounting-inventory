@@ -180,7 +180,7 @@ class DistributorDocumentView extends Distributor {
     public $receiver_mobile_number = "profiles.mobile as receiver_mobile_number";
     public $receiver_address = "customers.address as receiver_address";
     public $receiver_email = "customers.address as receiver_email";
-    public $receiver_id = "profiles.member_id as receiver_id";
+    public $receiver_member_id = "profiles.member_id as receiver_member_id";
     public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
 
 }

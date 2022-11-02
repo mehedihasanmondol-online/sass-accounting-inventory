@@ -24,6 +24,7 @@ class SaleCustomization
     public $invoice_due_amount = 0;
     public $invoice_total_amount = 0;
     public $invoice_payment_status = 0;
+    public $invoice_delivery_status = 0;
     public $invoice_issue_date = "0000-00-00";
     public $invoice_customer_name = "";
     public $manufacture = 0;
@@ -34,34 +35,6 @@ class SaleCustomization
         $this->assistant = new CommonAssistant($connection);
     }
 
-
-    public function send_push_pull_message(){
-
-        $system_notification_params_instance = new SystemNotificationTemplateParams();
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_customer_bulk_message_template_property();
-        $setting_instance->update_property();
-        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
-        $message_instance->sender = $this->document_id;
-        $message_instance->receiver = $this->receiver_id;
-        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_delivered'] ?? '';
-        $message_instance->message_title = $this->invoice_member_id;
-        $message_instance->notification_title = "Delivery challan";
-        $message_instance->message_category = 'notify';
-        $message_instance->icon = $setting_instance->logo;
-
-        $system_notification_params_instance->document_member_id = $this->invoice_member_id;
-        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->invoice_payment_status);
-        $system_notification_params_instance->issue_date = $this->invoice_issue_date;
-        $system_notification_params_instance->user_name = $this->invoice_customer_name;
-        $system_notification_params_instance->company_name = $setting_instance->company_name;
-        $system_notification_params_instance->total_amount = $this->invoice_total_amount;
-        $system_notification_params_instance->due_amount = $this->invoice_due_amount;
-
-        $message_instance->template_render_params = $system_notification_params_instance->get_params();
-
-        $message_instance->execution();
-    }
 
     public function invoice_customization(){
         $debugger_instance = new Debugger();
@@ -143,12 +116,6 @@ class SaleCustomization
             $debugger_instance->add_error($exception->getMessage());
         }
 
-        if ($debugger_instance->status){
-            try{
-                $this->send_push_pull_message();
-            }catch (Exception $exception){}
-
-        }
 
         return $debugger_instance;
     }

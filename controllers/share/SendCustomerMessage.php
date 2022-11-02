@@ -44,7 +44,6 @@ class SendCustomerMessageAndNotification
         $push_pull_notification_instance = new PushPullNotification($this->assistant->crud->connection);
         $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions(array($this->receiver));
         $time = $this->assistant->time->current_time_stamp();
-        $pub_sub_instance = new PubSub();
         foreach ($subscriptions as $subscription){
             $push_pull_notification_instance->add_notification_in_que($subscription['id'],array(
                 "message" => $this->message,

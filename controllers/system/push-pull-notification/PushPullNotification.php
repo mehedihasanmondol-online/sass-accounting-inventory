@@ -123,10 +123,9 @@ class PushPullNotification
 
     }
 
-    public function send_campaign_notifications($campaign_id,$limit=0){
+    public function send_campaign_notifications($campaign_id,$limit=0,$result_as_data=false){
         $result = false;
         $notifications = $this->get_undelivered_notifications($campaign_id,$limit);
-//        $this->assistant->print_line(count($notifications));
         $customer_bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
         $total_success = 0;
         $setting_instance = new Setting($this->assistant->crud->connection);
@@ -164,6 +163,14 @@ class PushPullNotification
 
         if (count($notifications) == $total_success){
             $result = true;
+        }
+
+        if ($result_as_data){
+            $result = array(
+                "total_notification" => count($notifications),
+                "total_failed" => count($notifications) - $total_success,
+                "total_success" => $total_success,
+            );
         }
         return $result;
     }

@@ -678,35 +678,13 @@ class Sale
         return get_object_vars($change_view);
     }
 
-    public function send_push_pull_message(){
-        $template_params_instance = new SystemNotificationTemplateParams();
-        $profile_instance = new Profile($this->assistant->crud->connection);
-        $profile_instance->update_properties($this->receiver_id);
+    public function create_customer_conversion_pair(){
 
-        $this->settings->update_customer_bulk_message_template_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
         $message_instance->sender = $this->document_id;
         $message_instance->receiver = $this->receiver_id;
-        $message_instance->message = $this->settings->customer_bulk_message_templates['invoice_created'] ?? '';
-        $message_instance->notification_title = "Invoice created";
         $message_instance->message_title = $this->member_id;
-        $message_instance->message_category = 'notify';
-        $message_instance->icon = $this->settings->logo;
-
-
-        $template_params_instance->total_amount = $this->net_payable_amount;
-        $template_params_instance->due_amount = $this->get_net_payable_amount();
-        $template_params_instance->company_name = $this->settings->company_name;
-        $template_params_instance->user_name = $profile_instance->name;
-        $template_params_instance->issue_date = $this->issue_date;
-        $template_params_instance->status = (new DocumentStatusDefinition())->get_payment_status(0);
-        $template_params_instance->document_member_id = $this->member_id;
-
-
-        $message_instance->template_render_params = $template_params_instance->get_params();
         $message_instance->create_pair();
-
-        $message_instance->execution();
     }
 
     public function create(){
@@ -1413,9 +1391,14 @@ class Sale
                 "sale_person_id" => $this->sale_person,
                 "customer_id" => $this->receiver_id
             ));
-            try{
-                $this->send_push_pull_message();
-            }catch (Exception $exception){}
+
+            $this->settings->update_engagement_property();
+            if ($this->settings->engagement){
+                try{
+                    $this->create_customer_conversion_pair();
+                }catch (Exception $exception){}
+            }
+
 
         }
 

@@ -364,7 +364,7 @@ class Document
             "receiver_mobile_number" => "",
             "receiver_address" => "",
             "receiver_email" => "",
-            "receiver_id" => "",
+            "receiver_member_id" => "",
             "receiver_address_in_english" => "",
 
             "sender_company_name" => "",

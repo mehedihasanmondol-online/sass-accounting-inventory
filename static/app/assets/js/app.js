@@ -949,7 +949,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $rootScope.branch_selectize_hidden();
                     }
 
-                    if ($rootScope.logged_user_type === 'customer'){
+                    if ($rootScope.logged_user_type === 'customer' && $rootScope.engagement_switch){
                         Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
                             PushPullNotification.init($http);
                         });

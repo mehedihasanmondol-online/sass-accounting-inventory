@@ -415,8 +415,8 @@ class DeliveryChallan
 
 
 
-    public function send_text_message(){
-        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+    public function send_text_message_and_notification(){
+
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
         $settings_instance->update_customer_bulk_message_template_property();
@@ -434,6 +434,8 @@ class DeliveryChallan
             $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/challan/".$this->document_id;
 
 
+            /// mobile number text message
+            $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
             $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 
             $text_message_sender_instance->company_name = $settings_instance->company_name;
@@ -448,6 +450,34 @@ class DeliveryChallan
             $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->assistant->time->current_time_stamp());
             $text_message_sender_instance->send($profile_instance->mobile);
 
+
+
+            /// chat head and push pull notification
+            $system_notification_params_instance = new SystemNotificationTemplateParams();
+
+            $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+            $message_instance->sender = $this->sale_document_info->document_id;
+            $message_instance->receiver = $this->sale_document_info->receiver_id;
+            $message_instance->message = $settings_instance->customer_bulk_message_templates[$template_key];
+            $message_instance->message_title = $this->sale_document_info->member_id;
+            $message_instance->notification_title = "Delivery challan";
+            $message_instance->message_category = 'notify';
+            $message_instance->icon = $settings_instance->logo;
+
+            $system_notification_params_instance->document_member_id = $text_message_sender_instance->document_member_id;
+            $system_notification_params_instance->status = $text_message_sender_instance->status;
+            $system_notification_params_instance->issue_date = $text_message_sender_instance->issue_date;
+            $system_notification_params_instance->user_name = $text_message_sender_instance->user_name;
+            $system_notification_params_instance->user_type = $text_message_sender_instance->user_type;
+            $system_notification_params_instance->mobile = $text_message_sender_instance->mobile;
+            $system_notification_params_instance->company_name = $text_message_sender_instance->company_name;
+            $system_notification_params_instance->total_amount = $text_message_sender_instance->total_amount;
+            $system_notification_params_instance->due_amount = $text_message_sender_instance->due_amount;
+            $system_notification_params_instance->document_preview_link = $text_message_sender_instance->document_preview_link;
+
+            $message_instance->template_render_params = $system_notification_params_instance->get_params();
+
+            $message_instance->execution();
 
         }
 
@@ -493,7 +523,6 @@ class DeliveryChallan
 
                 $this->delivery_status = $debugger_instance->delivery_status ?? '';
 
-                $this->send_text_message();
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -505,6 +534,15 @@ class DeliveryChallan
             },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
+        }
+
+        try{
+            if ($debugger_instance->status){
+                $this->send_text_message_and_notification();
+            }
+
+        }catch (Exception $exception){
+
         }
 
 
