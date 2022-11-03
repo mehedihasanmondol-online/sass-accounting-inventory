@@ -1551,7 +1551,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         let html = $(".bulk-sms-continue").html();
                                         let template = data;
                                         if (html !== undefined) {
-                                            if (row.total_customer !== row.total_push_pull_delivered){
+                                            if (row.total_customer !== row.total_push_pull_processed){
                                                 template = Handlebars.compile(html)(row);
                                             }
 
@@ -1574,14 +1574,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"total_customer",
                                     name:"Total customer"
                                 },
+
+                                {
+                                    label:"total_push_pull_processed",
+                                    name:"Total processed"
+                                },
+                                {
+                                    label:"total_push_pull_delivered",
+                                    name:"Total delivered"
+                                },
                                 {
                                     label:"total_seen",
                                     name:"Total seen"
                                 },
-                                {
-                                    label:"total_push_pull_delivered",
-                                    name:"Total notification delivered"
-                                },
+
 
                                 {
                                     label:"time",

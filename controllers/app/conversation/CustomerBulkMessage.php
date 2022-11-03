@@ -71,6 +71,7 @@ class CustomerBulkMessage
         }
     }
 
+
     public function send_push_pull_notifications(){
         $array_instance = new ArrayAction();
         $current_time = $this->assistant->time->current_time_stamp();
@@ -162,7 +163,6 @@ class CustomerBulkMessage
                 $this->send_push_pull_notifications();
                 (new PushPullQueueHandler())->execute();
             }catch (Exception $exception){
-                $this->assistant->print_array($exception->getMessage());
 
             }
         }
