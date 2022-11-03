@@ -26,22 +26,10 @@ class CronReport
 
         $this->cron_types = array(
             array(
-                "name" => 'Ending balance',
-                "label" => 'ending_balance_update',
-                "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/ending-balance-updater.php',
-                "time" => array(
-                    "day" => "*",
-                    "hour" => 1,
-                    "minute" => 1
-                )
-
-            ),
-            array(
                 "name" => 'Overdue reminder',
                 "label" => 'invoice_overdue_reminder',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/due-notification.php',
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
                     "day" => "*",
                     "hour" => 1,
@@ -53,7 +41,7 @@ class CronReport
                 "name" => 'Cron test',
                 "label" => 'test',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/test.php',
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/test.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
                     "day" => "*",
                     "hour" => "*",

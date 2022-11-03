@@ -6352,7 +6352,7 @@ Models.template_params = function(){
         },
         {
             label:"Document preview link",
-            value:"{{document_preview_link}}",
+            value:"<a href='{{document_preview_link}}'>Preview</a>",
         },
         {
             label:"Document id",

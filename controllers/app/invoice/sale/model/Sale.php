@@ -127,6 +127,8 @@ class SaleOverDueView extends Sale {
     public $receiver_id = "documents.receiver_id";
     public $payment_status = "documents.payment_status";
     public $customer_name = "customer_profile.name as customer_name";
+    public $user_type = "customer_profile.type as user_type";
+    public $mobile = "customer_profile.mobile";
     public function __construct()
     {
         $this->net_payable_amount = "invoice_sales.net_payable_amount";

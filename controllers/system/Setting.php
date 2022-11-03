@@ -323,7 +323,7 @@ class Setting
             "sale_return_done" => "sale_return_done",
             "due_date_arrived" => "due_date_arrived",
             "invoice_canceled" => "invoice_canceled",
-            "bank_reconciliation_date_arrived" => "bank_reconciliation_date_arrived",
+//            "bank_reconciliation_date_arrived" => "bank_reconciliation_date_arrived",
             "document_delete_done" => "document_delete_done",
             "admin_suspend" => "admin_suspend"
         );
