@@ -158,6 +158,11 @@ class PushPullNotification
             if ($status and $notification['countable_row'] and $notification['campaign_id']){
                 $customer_bulk_message_instance->update_total_notification_delivered($notification['campaign_id']);
             }
+
+            if ($notification['countable_row'] and $notification['campaign_id']){
+                $customer_bulk_message_instance->update_total_notification_processed($notification['campaign_id']);
+            }
+
         }
 
 

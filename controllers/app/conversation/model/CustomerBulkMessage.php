@@ -18,6 +18,7 @@ trait CustomerBulkMessageTrait{
     public $total_customer = "";
     public $total_seen = "";
     public $total_push_pull_delivered = "";
+    public $total_push_pull_processed = "";
     public $message = "";
 }
 

@@ -160,8 +160,9 @@ class CustomerBulkMessage
             ////we don't need to show error for notification send. cause if failed resend option will be available
             try{
                 $this->send_push_pull_notifications();
-                (new PushPullNotification($this->assistant->crud->connection))->send_campaign_notifications($this->id);
+                (new PushPullQueueHandler())->execute();
             }catch (Exception $exception){
+                $this->assistant->print_array($exception->getMessage());
 
             }
         }
@@ -290,6 +291,22 @@ class CustomerBulkMessage
             ":new_amount" => $amount,
             ":id" => $id,
         ));
+    }
+
+    public function update_total_notification_processed($id,$amount=1){
+        $sql = "total_push_pull_processed = total_push_pull_processed + :new_amount where id = :id";
+        return $this->assistant->crud->modifier("customer_conversation_bulk",$sql,array(
+            ":new_amount" => $amount,
+            ":id" => $id,
+        ));
+    }
+
+
+    public function undelivered_campaigns(){
+        $sql = "
+        where customer_conversation_bulk.total_push_pull_processed != customer_conversation_bulk.total_customer";
+        return $this->assistant->crud->retriever("customer_conversation_bulk","id",$sql,array(),true);
+
     }
 
 

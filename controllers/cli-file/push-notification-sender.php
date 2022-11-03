@@ -14,8 +14,23 @@ echo "Push notification sender running...";
 
 while (true){
     try{
-        $return_data = $push_pull_instance->send_campaign_notifications(0,$limit,true);
-        if (!$return_data['total_notification']){
+        $total_campaign_process = 0;
+        $campaign_ids = array(0);
+        $get_pending_campaigns = (new CustomerBulkMessage($assistant->crud->connection))->undelivered_campaigns();
+
+
+        foreach ($get_pending_campaigns as $campaign){
+            $campaign_ids[] = $campaign['id'];
+        }
+
+        foreach ($campaign_ids as $campaign_id){
+            $return_data = $push_pull_instance->send_campaign_notifications($campaign_id,$limit,true);
+            if (!$return_data['total_notification']){
+                $total_campaign_process++;
+            }
+        }
+
+        if ($total_campaign_process == count($campaign_ids)){
             break;
         }
 
