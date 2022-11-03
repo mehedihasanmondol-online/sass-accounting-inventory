@@ -926,6 +926,7 @@ class other{
                 $profile_instance = new Profile($this->assistant->crud->connection);
                 $profile_instance->update_properties($settings_instance->assistant->client->logged_user_id());
 
+                /// mobile number text message
                 $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 
                 $text_message_sender_instance->company_name = $settings_instance->company_name;
@@ -935,6 +936,28 @@ class other{
                 $text_message_sender_instance->mobile = $profile_instance->mobile;
                 $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $information_instance->time);
                 $text_message_sender_instance->send($profile_instance->mobile);
+
+                if ($document_sub_type == "sale" and $document_type == "invoice"){
+
+                    /// chat head and push pull notification
+                    $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+                    $message_instance->sender = $document_id;
+                    $message_instance->receiver = $information_instance->receiver_id;
+                    $message_instance->message = $settings_instance->customer_bulk_message_templates[$template_key];
+                    $message_instance->message_title = $information_instance->member_id;
+                    $message_instance->notification_title = "Invoice Deleted";
+                    $message_instance->message_category = 'notify';
+                    $message_instance->icon = $settings_instance->logo;
+
+                    $system_notification_params_instance = new SystemNotificationTemplateParams();
+                    $system_notification_params_instance->document_member_id = $information_instance->member_id;
+                    $system_notification_params_instance->company_name = $settings_instance->company_name;
+
+                    $message_instance->template_render_params = $system_notification_params_instance->get_params();
+                    $message_instance->execution();
+                }
+
+
 
 
             }

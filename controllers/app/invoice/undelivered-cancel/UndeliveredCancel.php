@@ -446,36 +446,66 @@ class UndeliveredCancel
         return $accounts_manager_instance->execute();
     }
 
-    public function send_push_pull_message(){
-        $sale_instance = new Sale($this->assistant->crud->connection);
-        $sale_instance->update_properties($this->sale_document_id);
-        $profile_instance = new Profile($this->assistant->crud->connection);
-        $profile_instance->update_properties($this->receiver_id);
-        $system_notification_params_instance = new SystemNotificationTemplateParams();
-
+    public function send_text_message_and_notification(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_customer_bulk_message_template_property();
-        $setting_instance->update_property();
-        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
-        $message_instance->sender = $this->sale_document_id;
-        $message_instance->receiver = $this->receiver_id;
-        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_canceled'] ?? '';
-        $message_instance->message_title = $this->sale_document_member_id;
-        $message_instance->notification_title = "Invoice Canceled";
-        $message_instance->message_category = 'notify';
-        $message_instance->icon = $setting_instance->logo;
+        $template_key = "invoice_canceled";
+        if ($setting_instance->customer_bulk_promotion_switches[$template_key]){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->update_properties($this->sale_document_id);
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->receiver_id);
 
 
-        $system_notification_params_instance->document_member_id = $this->sale_document_member_id;
-        $system_notification_params_instance->company_name = $setting_instance->company_name;
-        $system_notification_params_instance->status = (new DocumentStatusDefinition())->get_payment_status($this->sale_document_payment_status);
-        $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
-        $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
-        $system_notification_params_instance->issue_date = $sale_instance->issue_date;
-        $system_notification_params_instance->user_name = $profile_instance->name;
+            $setting_instance->update_property();
 
-        $message_instance->template_render_params = $system_notification_params_instance->get_params();
-        $message_instance->execution();
+            $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/cancel/".$this->document_id;
+
+            /// chat head and push pull notification
+            $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+            $message_instance->sender = $this->sale_document_id;
+            $message_instance->receiver = $this->receiver_id;
+            $message_instance->message = $setting_instance->customer_bulk_message_templates[$template_key];
+            $message_instance->message_title = $this->sale_document_member_id;
+            $message_instance->notification_title = "Invoice Canceled";
+            $message_instance->message_category = 'notify';
+            $message_instance->icon = $setting_instance->logo;
+
+            $system_notification_params_instance = new SystemNotificationTemplateParams();
+            $system_notification_params_instance->document_member_id = $this->sale_document_member_id;
+            $system_notification_params_instance->company_name = $setting_instance->company_name;
+            $system_notification_params_instance->status = (new DocumentStatusDefinition())->get_payment_status($this->sale_document_payment_status);
+            $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
+            $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
+            $system_notification_params_instance->issue_date = $sale_instance->issue_date;
+            $system_notification_params_instance->user_name = $profile_instance->name;
+            $system_notification_params_instance->user_type = $profile_instance->type;
+            $system_notification_params_instance->mobile = $profile_instance->mobile;
+            $system_notification_params_instance->document_preview_link = $preview_link;
+
+
+            $message_instance->template_render_params = $system_notification_params_instance->get_params();
+            $message_instance->execution();
+
+
+            /// mobile number text message
+            $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+            $text_message_sender_instance->template = $setting_instance->customer_bulk_message_templates[$template_key];
+
+            $text_message_sender_instance->company_name = $system_notification_params_instance->company_name;
+            $text_message_sender_instance->document_member_id = $system_notification_params_instance->document_member_id;
+            $text_message_sender_instance->user_name = $system_notification_params_instance->user_name;
+            $text_message_sender_instance->user_type = $system_notification_params_instance->user_type;
+            $text_message_sender_instance->mobile = $system_notification_params_instance->mobile;
+            $text_message_sender_instance->status = $system_notification_params_instance->status;
+            $text_message_sender_instance->total_amount = $system_notification_params_instance->total_amount;
+            $text_message_sender_instance->due_amount = $system_notification_params_instance->due_amount;
+            $text_message_sender_instance->document_preview_link = $preview_link;
+            $text_message_sender_instance->issue_date = $system_notification_params_instance->issue_date;
+            $text_message_sender_instance->send($system_notification_params_instance->mobile);
+
+        }
+
     }
 
 
@@ -574,7 +604,7 @@ class UndeliveredCancel
 
         if ($debugger_instance->status){
             try{
-                $this->send_push_pull_message();
+                $this->send_text_message_and_notification();
             }catch (Exception $exception){}
 
         }

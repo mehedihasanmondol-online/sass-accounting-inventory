@@ -648,7 +648,7 @@ class SaleReturn
     }
 
 
-    public function send_text_message(){
+    public function send_text_message_and_notification(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
@@ -665,7 +665,7 @@ class SaleReturn
 
             $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/return/".$this->document_id;
 
-
+            /// mobile number text message
             $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 
             $text_message_sender_instance->company_name = $settings_instance->company_name;
@@ -680,6 +680,33 @@ class SaleReturn
             $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("j M, Y ", $this->issue_date." 00:00:00");
             $text_message_sender_instance->send($profile_instance->mobile);
 
+
+            /// chat head and push pull notification
+            $system_notification_params_instance = new SystemNotificationTemplateParams();
+
+            $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+            $message_instance->sender = $this->document_id;
+            $message_instance->receiver = $this->receiver_id;
+            $message_instance->message = $settings_instance->customer_bulk_message_templates[$template_key];
+            $message_instance->message_title = $this->member_id;
+            $message_instance->notification_title = "Sale return";
+            $message_instance->message_category = 'notify';
+            $message_instance->icon = $settings_instance->logo;
+
+            $system_notification_params_instance->document_member_id = $text_message_sender_instance->document_member_id;
+            $system_notification_params_instance->status = $text_message_sender_instance->status;
+            $system_notification_params_instance->issue_date = $text_message_sender_instance->issue_date;
+            $system_notification_params_instance->user_name = $text_message_sender_instance->user_name;
+            $system_notification_params_instance->user_type = $text_message_sender_instance->user_type;
+            $system_notification_params_instance->mobile = $text_message_sender_instance->mobile;
+            $system_notification_params_instance->company_name = $text_message_sender_instance->company_name;
+            $system_notification_params_instance->total_amount = $text_message_sender_instance->total_amount;
+            $system_notification_params_instance->due_amount = $text_message_sender_instance->due_amount;
+            $system_notification_params_instance->document_preview_link = $text_message_sender_instance->document_preview_link;
+
+            $message_instance->template_render_params = $system_notification_params_instance->get_params();
+
+            $message_instance->execution();
 
         }
 
@@ -736,7 +763,7 @@ class SaleReturn
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
                 $this->save_activity($this->document_id,"add");
-                $this->send_text_message();
+                $this->send_text_message_and_notification();
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
