@@ -77,6 +77,7 @@ class CustomerBulkMessage
         $current_time = $this->assistant->time->current_time_stamp();
         $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions($this->selected_customer_ids);
         $notification_instance = new PushPullNotification($this->assistant->crud->connection);
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         foreach ($this->selected_customer_ids as $customer_id){
             $filter_subscriptions = $array_instance->query_in_array($subscriptions,array(
                 "user_id" => $customer_id
@@ -95,6 +96,13 @@ class CustomerBulkMessage
                     "sender" => $this->sender,
                 ));
                 $notification_instance->create();
+
+
+                /// mobile number text message
+                $text_message_sender_instance->template = $this->message;
+                $text_message_sender_instance->send($subscription['mobile']);
+
+
             }
         }
     }

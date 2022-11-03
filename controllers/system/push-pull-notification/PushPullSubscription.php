@@ -51,9 +51,11 @@ class PushPullSubscription
 
     public function get_subscriptions($customer_ids){
         $join_customer_ids = $this->assistant->crud->sql_in_maker($customer_ids);
-        $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
+        $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionCustomerInfoView());
 
-        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids) and active = :active group by user_id",array(
+        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,
+            "left join profiles on profiles.user_id = push_pull_subscriptions.user_id 
+            where push_pull_subscriptions.user_id in($join_customer_ids) and push_pull_subscriptions.active = :active group by push_pull_subscriptions.user_id",array(
             ":active" => 1
         ),true);
     }

@@ -47,3 +47,17 @@ class PushPullSubscriptionView extends PushPullSubscription {
 
     }
 }
+
+class PushPullSubscriptionCustomerInfoView extends PushPullSubscription {
+    public $mobile = "profiles.mobile";
+    public function __construct()
+    {
+        $this->id = "push_pull_subscriptions.id";
+        $this->endpoint = "push_pull_subscriptions.endpoint";
+        $this->publicKey = "push_pull_subscriptions.publicKey";
+        $this->authToken = "push_pull_subscriptions.authToken";
+        $this->user_id = "push_pull_subscriptions.user_id";
+        $this->contentEncoding = "push_pull_subscriptions.contentEncoding";
+
+    }
+}
