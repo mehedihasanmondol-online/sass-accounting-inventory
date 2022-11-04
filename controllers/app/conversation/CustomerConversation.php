@@ -188,7 +188,10 @@ class CustomerConversation
             ), array(
                 "message" => $this->message,
                 "title" => $this->title,
-                "icon" => $setting_instance->logo
+                "icon" => $setting_instance->logo,
+                "data" => array(
+                    "url" => (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/support"
+                ),
             ));
 
             if (!$status){
