@@ -291,13 +291,15 @@ class ReceiptContra
             $sql .= " and to_document.branch_id = :to_branch_id ";
             $sql_data[':to_branch_id'] = $to_branch;
         }
+
         if ($from_bank){
             $sql .= " and receipts_contra.bank_id = :from_bank_id ";
             $sql_data[':from_bank_id'] = $from_bank;
         }
+
         if ($to_bank){
             $sql .= " and receipts_contra.receive_bank_id = :to_bank_id ";
-            $sql_data[':from_bank_id'] = $to_bank;
+            $sql_data[':to_bank_id'] = $to_bank;
         }
 
 
