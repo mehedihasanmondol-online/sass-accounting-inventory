@@ -102,13 +102,14 @@ class AccountsManager
         /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
         /** collection,payment, income,expense map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
+
         if ($amount){
             if ($this->settings->item_additional_fields['batch']['active'] and $this->business_type_id == $this->settings->stock_business_type_id){
                 if (!$batch or !$expire_date){
                     throw new Exception("Batch and expire date required for accounts registry");
                 }
             }
-            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch))->get_meta();
+            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch ? $batch : 0))->get_meta();
 
         }
 
