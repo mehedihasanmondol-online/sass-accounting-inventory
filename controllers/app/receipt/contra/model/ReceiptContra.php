@@ -119,6 +119,24 @@ class ReceiptContraBasicView extends ReceiptContra {
         $this->memo_number = "receipts_contra.memo_number";
     }
 }
+
+class ReceiptContraReportView extends ReceiptContra {
+    public $from_branch_name = "from_branch.name as from_branch_name";
+    public $from_bank_name = "from_bank.name as from_bank_name";
+    public $to_bank_name = "to_bank.name as to_bank_name";
+    public $to_branch_name = "to_branch.name as to_branch_name";
+    public $member_id = "from_document.member_id";
+    public $flag = "profiles.name as creator_name";
+    public $time = "from_document.time";
+    public function __construct()
+    {
+        $this->document_id = "receipts_contra.document_id";
+        $this->amount = "receipts_contra.amount";
+        $this->memo_number = "receipts_contra.memo_number";
+    }
+}
+
+
 class ContraReceiveBasicView extends ReceiptContraBasicView {
     public $receiver_name = "branches.name as receiver_name";
 

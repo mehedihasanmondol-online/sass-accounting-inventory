@@ -145,6 +145,8 @@ class BranchItemIncrement
         
         left join item_batches on item_batches.id = branch_item_increments.batch 
         
+        left join documents on documents.document_id = branch_item_increments.document_id 
+        left join profiles on profiles.user_id = documents.creator_id 
         
          where branch_items.active = :assign_active 
         ";

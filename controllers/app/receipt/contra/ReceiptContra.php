@@ -233,6 +233,103 @@ class ReceiptContra
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+
+    public function get_first_entry_date(){
+        $sql = "left join documents on documents.document_id = receipts_contra.document_id 
+         order by time asc 
+         limit 1";
+        $result = $this->assistant->crud->retriever("receipts_contra","date(time) as date",$sql,array(
+
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = "left join documents on documents.document_id = receipts_contra.document_id 
+         order by time desc limit 1";
+        $result = $this->assistant->crud->retriever("receipts_contra","date(time) as date",$sql,array(
+
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_report_data($requirement=array(),$limit=0,$skip=0){
+
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+        $from_branch = $requirement['from_branch'] ?? '';
+        $from_bank = $requirement['from_bank'] ?? '';
+        $to_branch = $requirement['to_branch'] ?? '';
+        $to_bank = $requirement['to_bank'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new \App\ReceiptContra\Model\ReceiptContraReportView());
+        $sql = "
+        left join documents as from_document on from_document.document_id = receipts_contra.document_id 
+        left join documents as to_document on to_document.document_id = receipts_contra.receive_document_id 
+        
+        left join branches as from_branch on from_branch.branch_id = from_document.branch_id 
+        left join branches as to_branch on to_branch.branch_id = to_document.branch_id 
+        
+        left join accounts_heads as from_bank on from_bank.id = receipts_contra.bank_id 
+        left join accounts_heads as to_bank on to_bank.id = receipts_contra.receive_bank_id 
+        left join profiles on profiles.user_id = from_document.creator_id 
+        
+         where from_document.active = :active 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+        );
+
+        if ($from_branch){
+            $sql .= " and from_document.branch_id = :from_branch_id ";
+            $sql_data[':from_branch_id'] = $from_branch;
+        }
+
+        if ($to_branch){
+            $sql .= " and to_document.branch_id = :to_branch_id ";
+            $sql_data[':to_branch_id'] = $to_branch;
+        }
+        if ($from_bank){
+            $sql .= " and receipts_contra.bank_id = :from_bank_id ";
+            $sql_data[':from_bank_id'] = $from_bank;
+        }
+        if ($to_bank){
+            $sql .= " and receipts_contra.receive_bank_id = :to_bank_id ";
+            $sql_data[':from_bank_id'] = $to_bank;
+        }
+
+
+        if ($start_date){
+            $sql .= " and DATE(from_document.time)>=:start_date ";
+            $sql_data[':start_date'] = $start_date;
+
+        }
+
+        if ($end_date){
+            $sql .= " and DATE(from_document.time)<=:end_date ";
+            $sql_data[':end_date'] = $end_date;
+
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("receipts_contra",$columns,$sql,$sql_data,true);
+
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+        }
+
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+
+
     public function create(){
         //save bill contra
         $this->assistant->crud->creator("receipts_contra",$this->assistant->crud->prepare_insert_data($this->model,$this));

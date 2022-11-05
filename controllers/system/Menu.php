@@ -1321,6 +1321,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 238,
+                "menu_name" => "Bank cash transfer",
+                "parent_id" => 105,
+                "link" => "bank-cash-transfer-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 190,
                 "menu_name" => "Utilities & Tool",
                 "parent_id" => 0,
