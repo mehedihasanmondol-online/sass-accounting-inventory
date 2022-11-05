@@ -442,7 +442,7 @@ class SaleReturn
                 "size" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
-                "batch" => $batches[$index] ?? '',
+                "batch" => $batches[$index] ?? 0,
                 "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function

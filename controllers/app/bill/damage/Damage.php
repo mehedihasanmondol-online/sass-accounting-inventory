@@ -363,7 +363,7 @@ class Damage
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "expire_date" => $expire_dates[$index] ?? '',
-                "batch" => $batches[$index] ?? '',
+                "batch" => $batches[$index] ?? 0,
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',

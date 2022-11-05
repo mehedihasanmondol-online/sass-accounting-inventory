@@ -347,7 +347,7 @@ class RawToFinishGoods
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
-                "batch" => '',
+                "batch" => 0,
                 "expire_date" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',

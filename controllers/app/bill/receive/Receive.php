@@ -247,7 +247,7 @@ class Receive
                 "branch_item_id" => '',
                 "branch_item_size_id" => '',
                 "branch_item_inventory_type_id" => '',
-                "batch" => '',
+                "batch" => 0,
                 "expire_date" => '',
                 "quantity" => $_REQUEST['quantity'][$index],
 

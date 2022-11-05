@@ -40,7 +40,7 @@ class BranchItem
     public $document_type_option_id = 17;
     public $settings;
     public $manufacture = 0;
-    public $batch = '';
+    public $batch = 0;
     public $expire_date = '';
 
     public function __construct($connection = null)

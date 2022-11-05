@@ -437,7 +437,7 @@ class Transfer
                 "name" => $stock_item['name'],
                 "size" => '',
                 "expire_date" => '',
-                "batch" => '',
+                "batch" => 0,
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
