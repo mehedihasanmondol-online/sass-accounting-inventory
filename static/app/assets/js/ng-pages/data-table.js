@@ -86,6 +86,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add new service",
                 label:"services"
             },
+            {
+                link:"add-courier-pricing-rule",
+                name:"Add courier pricing rule",
+                label:"courier-pricing-rules"
+            },
+
 
 
 
@@ -411,6 +417,260 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
 
+                        }
+                        else if (page_name === "courier-pricing-rules"){
+                            $scope.query_data = {
+                            };
+                            $scope.page_title = "Courier pricing rules";
+                            $scope.collection_name = "courier_pricing_rules";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".courier-pricing-rule-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+
+
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "couriers"){
+                            $scope.query_data = {
+                            };
+                            $scope.page_title = "Couriers";
+                            $scope.collection_name = "couriers";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".courier-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        let result = "";
+                                        if (Number(data)){
+                                            result = "<span class='uk-badge uk-badge-success'>Yes</span>";
+                                        }
+                                        return result;
+                                    },
+                                    orderable:false
+                                },
+
+
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"default_courier",
+                                    name:"Default"
+                                },
+
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "product-sections"){
+                            $scope.query_data = {
+                            };
+                            $scope.page_title = "Product sections";
+                            $scope.collection_name = "product_sections";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".product-section-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"active",
+                                    name:"Active"
+                                },
+
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "sliders"){
+                            $scope.query_data = {
+                            };
+                            $scope.page_title = "sliders";
+                            $scope.collection_name = "sliders";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".slider-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"active",
+                                    name:"Active"
+                                },
+                                {
+                                    label:"location",
+                                    name:"Location"
+                                },
+
+
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "footer-sections"){
+                            $scope.query_data = {
+                            };
+                            $scope.page_title = "Footer sections";
+                            $scope.collection_name = "footer_sections";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".footer-section-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"active",
+                                    name:"Active"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
+                        else if (page_name === "product-section-blocks"){
+                            $scope.query_data = {
+                                "sql":"where product_section_blocks.section_id = :section_id",
+                                "sql_data": {
+                                    ":section_id": $routeParams.section_id
+                                },
+                            };
+                            $scope.page_title = "Product section blocks";
+                            $scope.collection_name = "product_section_blocks";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".section-block-action").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"active",
+                                    name:"Active"
+                                },
+
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
                         }
                         else if (page_name === "vendors"){
 

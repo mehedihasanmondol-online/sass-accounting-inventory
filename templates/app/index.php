@@ -192,6 +192,13 @@
                 <nav class="uk-navbar" ng-if="nav_switch"  ng-include="index_resources.nav_url" onload="nav_init()">
                     <!-- nav bar -->
                 </nav>
+
+
+
+                <div ng-if="ecommerce_mode"  ng-include="index_resources.ecommerce_search_bar" onload="ecommerce_serach_bar_init()">
+                    <!-- ecommerce search bar -->
+                </div>
+
             </div>
             <div class="header_main_search_form" ng-if="search_switch" ng-include="index_resources.search_bar_url" onload="search_bar_init()">
 

@@ -149,6 +149,12 @@
             return $request_instance->update()->conclusion();
 
         }
+        function edit_courier_pricing_rule(){
+            $request_instance = new CourierPricingRule();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
         function edit_item(){
             $request_instance = new Item();

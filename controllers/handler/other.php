@@ -726,6 +726,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "courier_pricing_rules"){
+            $request_instance = new CourierPricingRule();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
         elseif ($table_name == "system_designers"){
             $request_instance = new SystemDesigner();

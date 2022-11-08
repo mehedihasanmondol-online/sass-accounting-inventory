@@ -45,6 +45,7 @@ var urls = {
     edit_service:{"url":"/edit-service/:id","page":"edit-service"},
     settings:{"url":"/settings","page":"settings"},
     items:{"url":"/items","page":"data-table"},
+
     vendors:{"url":"/vendors","page":"data-table"},
     customers:{"url":"/customers","page":"data-table"},
     distributors:{"url":"/distributors","page":"data-table"},
@@ -209,6 +210,10 @@ var urls = {
     edit_manufacture_template:{"url":"/edit-manufacture-template/:id","page":"edit-manufacture-template"},
     manufacture_temaplate:{"url":"/manufacture-template/:id","page":"manufacture-template"},
 
+    add_courier_pricing_rule:{"url":"/add-courier-pricing-rule","page":"add-courier-pricing-rule"},
+    edit_courier_pricing_rule:{"url":"/edit-courier-pricing-rule/:id","page":"edit-courier-pricing-rule"},
+    courier_pricing_rules:{"url":"/courier-pricing-rules","page":"data-table"},
+    courier_pricing_rule:{"url":"/courier-pricing-rule/:id","page":"courier-pricing-rule"},
 
 };
 
@@ -317,6 +322,7 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.branch_undo_switch = 0;
    $rootScope.previous_page_url = "";
    $rootScope.redirectable_url = "";
+   $rootScope.ecommerce_mode = 0;
    $rootScope.notification_informer = function () {}
    $rootScope.index_resources = {
        nav_url:'templates/app/body-parts/nav.html?version='+AppVersion,
@@ -326,6 +332,8 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
        loading_image_url:'static/app/assets/img/spinners/dotted.gif?version='+AppVersion,
        denied_url:'templates/app/pages/505.html?version='+AppVersion,
        login_recommended_url:'templates/app/pages/login-recommend.html?version='+AppVersion,
+       ecommerce_category:'templates/app/body-parts/ecommerce-category.html?version='+AppVersion,
+       ecommerce_search_bar:'templates/app/body-parts/ecommerce-search-bar.html?version='+AppVersion,
    };
 
    $rootScope.active_status_action = function (exclude_pages=null) {
@@ -861,6 +869,65 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $scope.main_header_switch = 0;
     $scope.main_menu_switch = 0;
     $scope.rootScope = $rootScope;
+
+    $rootScope.item_categories = [
+        {
+            id:"",
+            tag:"All"
+        }
+    ];
+
+    $rootScope.category_switch = 0;
+
+    $rootScope.category_slide_init = function(){
+        Models.request_sender($http,"get","tags",function (data) {
+            if (data.status){
+
+                data.data.forEach(function (item) {
+                    $rootScope.item_categories.push(item);
+                });
+
+                $rootScope.category_switch = 1;
+
+                $timeout(function () {
+                    Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
+                        Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
+                            $timeout(function () {
+                                new Splide( '.splide',{
+                                    autoWidth: true,
+                                    pagination: false,
+                                } ).mount();
+
+                                $(".category-button").click(function () {
+                                    $(".category-button").removeClass("uk-active");
+                                    $(this).addClass("uk-active");
+                                });
+                                altair_uikit.reinitialize_grid_margin();
+
+
+                            });
+                        });
+                    });
+                });
+
+            }
+        },["'item_category'"]);
+    };
+    $rootScope.ecommerce_serach_bar_init = function(){
+        Models.custom_selectize(".category-selectize",{
+            onInitialize:function () {
+                let that = this;
+                $rootScope.item_categories.forEach(function (item) {
+                    item.label = item.tag;
+                    item.value = item.id;
+                    that.addOption(item);
+                });
+
+            }
+        });
+    };
+
+
     // When nav template data loaded
     $scope.nav_init = function(){
         $scope.main_header_switch = 1;
@@ -954,6 +1021,17 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
                             PushPullNotification.init($http);
                         });
+                    }
+
+                    if ($rootScope.logged_user_type === 'customer' || !$rootScope.logged_user_type){
+                        Models.css_load("static/app/assets/css/pages/ecommerce.css",function () {
+                            $rootScope.ecommerce_mode = 1;
+
+                            $("#page_content_inner").css("padding-top","50px");
+                            Models.init_requirement();
+                        });
+
+
                     }
 
 
@@ -1160,6 +1238,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     };
 
+
+
+
+
     $scope.login_check = function(){
         ///public page
         let page_name = Models.page_name($location,[2]);
@@ -1186,6 +1268,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         Models.offline_db_init($scope,$http,function () {
            $scope.$applyAsync(function () {
                Models.get_basic_info($http,$rootScope,function (basic_data) {
+
 
                    Models.get_main_menus($http,$rootScope,function (menu_list) {
                        if (Models.logged_user_type($rootScope) !== 'admin'){
@@ -1356,8 +1439,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                    Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
                        Models.user_location_activity($http,$scope,$rootScope);
                    });
-
-
                });
            }) ;
         });
@@ -1435,7 +1516,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         });
         $("#page_content").removeClass("left-margin-remove-small");
 
-        $rootScope.search_switch = false;
+        $rootScope.search_switch = 0;
         $rootScope.shortcut_important_list_switch = 0;
         $rootScope.document_switch = 0;
         if (!Models.connection && Models.offline_switch){

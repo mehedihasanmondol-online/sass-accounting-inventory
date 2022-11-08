@@ -1,0 +1,61 @@
+<div id="page_content_inner" class="uk-padding-bottom-remove" ng-controller="edit_courier_pricing_rule">
+    <div class="md-card">
+        <div class="md-card-content">
+            <h5 class="heading_c uk-margin-bottom">Edit courier pricing rule</h5>
+            <form class="edit-courier-pricing-rule" id="form" data-ng-submit="submit()">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-7-10 parsley-row">
+                        <div class="uk-grid" data-uk-grid-margin>
+                            <div class="uk-width-medium-1-1">
+                                <label>Name</label>
+                                <input class="md-input" type="text" name="name" value="((rule.name))" >
+                            </div>
+
+                            <div class="uk-width-medium-1-1 rule-items">
+                                <div class="uk-margin-top" dynamic-fields-counter="((total_rule_item))" data-dynamic-fields="field_template_modal"></div>
+                                <script id="field_template_modal" type="text/x-handlebars-template">
+
+                                    <div class="uk-grid form_section"  data-uk-grid-margin="">
+                                        <div class="uk-width-medium-1-1">
+                                            <div class="uk-input-group">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label>Unit (KG)</label>
+                                                        <input class="md-input" type="text" name="unit[]" value="{{unit}}" >
+                                                    </div>
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label>Rate</label>
+                                                        <input class="md-input" type="text" name="rate[]" value="{{rate}}" >
+                                                    </div>
+
+                                                </div>
+                                                <span class="uk-input-group-addon">
+                                                    {{#if delete_button}}
+                                                    <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                    {{else}}
+                                                    <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                                                    {{/if}}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </script>
+
+                            </div>
+
+                            <div class="uk-width-medium-1-1 uk-margin-bottom submit-button-action">
+                                <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+

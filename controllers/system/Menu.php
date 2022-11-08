@@ -1075,6 +1075,34 @@ class Menu
                 "side_bar_view" => 1
             ),
 
+            array(
+                "id" => 239,
+                "menu_name" => "Ecommerce",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>control_point</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 240,
+                "menu_name" => "Courier pricing rule",
+                "parent_id" => 239,
+                "link" => "courier-pricing-rules",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
             array(
                 "id" => 171,

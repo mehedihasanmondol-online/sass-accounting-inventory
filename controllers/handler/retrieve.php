@@ -300,6 +300,15 @@
             return $result;
         }
 
+        function courier_pricing_rule_info($rule_id){
+            $request_instance = new CourierPricingRule();
+            $request_instance->update_properties($rule_id);
+            return $request_instance->get_courier_pricing_rule();
+
+        }
+
+
+
 
         public function get_business_types($stock_type=0){
             $debugger = new Debugger();
@@ -875,6 +884,15 @@
                 }
 
             }
+
+            elseif ($table_name == "courier_pricing_rules"){
+                if ($data_table_request){
+                    $request_instance = new CourierPricingRule();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+            }
+
             elseif ($table_name == "manufacture_templates"){
                 if ($data_table_request){
                     $request_instance = new ManufactureTemplate();

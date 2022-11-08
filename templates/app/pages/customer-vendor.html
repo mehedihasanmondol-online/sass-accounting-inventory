@@ -1,4 +1,7 @@
     <div id="page_content_inner" data-ng-controller="customer_vendor">
+        <div ng-if="ecommerce_mode"  ng-include="index_resources.ecommerce_category" onload="category_slide_init()">
+            <!-- category slide -->
+        </div>
         <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
 
         <div  class="uk-form-stacked ">

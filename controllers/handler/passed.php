@@ -44,9 +44,13 @@
             return (new DeleteReason())->add()->conclusion();
         }
 
+        function add_courier_pricing_rule(){
+            return (new CourierPricingRule())->add()->conclusion();
+        }
         function add_manufacture_template(){
             return (new ManufactureTemplate())->add()->conclusion();
         }
+
 
         function add_manufacture_raw_to_finish_goods(){
             return (new RawToFinishGoods())->add()->conclusion();
