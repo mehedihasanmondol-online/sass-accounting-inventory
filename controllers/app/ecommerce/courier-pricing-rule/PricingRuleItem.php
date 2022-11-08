@@ -33,6 +33,20 @@ class CourierPricingRuleItem
         return $result;
     }
 
+    public function get_multiple_pricing_rule_items($rule_ids){
+        $join_rule_ids = $this->assistant->crud->sql_in_maker($rule_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\CourierPricingRuleItem\Model\CourierPricingRuleItemView());
+        $sql = "
+        where courier_pricing_rule_items.rule_id in($join_rule_ids) and courier_pricing_rule_items.active != :delete  order by courier_pricing_rule_items.unit asc ";
+        $data = array(
+            ":delete" => 2,
+        );
+        $result = $this->assistant->crud->retriever("courier_pricing_rule_items",$columns,$sql,$data,true);
+
+        return $result;
+    }
+
+
     public function delete_rule_items($rule_id){
         return $this->assistant->crud->modifier("courier_pricing_rule_items","where rule_id = :rule_id",array(
             "updates" => array(

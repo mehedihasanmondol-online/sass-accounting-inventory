@@ -57,7 +57,6 @@ class CourierPricingRule
         $array_instance = new ArrayAction();
 
         $search_keyword = $requirement['search_keyword'] ?? '';
-        $type = $requirement['type'] ?? '';
         $ids = $requirement['ids'] ?? '';
         if (gettype($ids) != 'array'){
             $ids = explode(",",$ids);
@@ -71,11 +70,6 @@ class CourierPricingRule
             ":delete" => 2,
         );
 
-        if ($type){
-            $sql .= " and courier_pricing_rules.type = :type ";
-            $data[':type'] = $type;
-        }
-
         if ($search_keyword){
             $sql .= " and (courier_pricing_rules.name like :name) ";
             $data[':name'] = "%".$search_keyword."%";
@@ -86,40 +80,24 @@ class CourierPricingRule
             $sql .= " and courier_pricing_rules.id in($join_ids) ";
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $access_instance = new Access($this->assistant->crud->connection);
-            $user_id = $this->assistant->client->logged_user_id();
-
-            $permission_courier_pricing_rules = $access_instance->get_accesses($user_id,"permission_courierPricingRule","admin");
-            $ids = array();
-            foreach ($permission_courier_pricing_rules as $courierPricingRule){
-                $ids[] = $courierPricingRule['value'];
-            }
-            $join_ids = $this->assistant->crud->sql_in_maker($ids);
-            $sql .= " and courier_pricing_rules.id in($join_ids) ";
-        }
-
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_courierPricingRule_types_property();
-        $courierPricingRule_types = array();
-        foreach ($setting_instance->courierPricingRule_types as $key => $value){
-            if ($value){
-                $courierPricingRule_types[] = $key;
-            }
-        }
-
-        if($courierPricingRule_types){
-            $join_courierPricingRule_types = $this->assistant->crud->sql_in_maker($courierPricingRule_types);
-            $sql .= " and courier_pricing_rules.type in($join_courierPricingRule_types)";
-        }
-
-
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("courier_pricing_rules",$columns,$sql,$data,true);
+        $rule_ids = array();
+        foreach ($debugger->data as $item){
+            $rule_ids[] = $item['id'];
+        }
+
+        $rule_items = (new CourierPricingRuleItem($this->assistant->crud->connection))->get_multiple_pricing_rule_items($rule_ids);
+
+        $array_instance = new ArrayAction();
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['rule_items'] = $array_instance->query_in_array($rule_items,array(
+                "rule_id" => $item['id']
+            ),true);
+        }
+
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);

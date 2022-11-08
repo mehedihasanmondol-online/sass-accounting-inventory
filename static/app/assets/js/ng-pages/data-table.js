@@ -91,6 +91,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add courier pricing rule",
                 label:"courier-pricing-rules"
             },
+            {
+                link:"add-courier",
+                name:"Add courier",
+                label:"couriers"
+            },
+
 
 
 
@@ -2098,6 +2104,21 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         });
 
                                     }
+
+                                });
+
+                                container.on("click",".default-courier",function () {
+                                    let row = table.row( $(this).closest("tr") );
+                                    let data = row.data();
+                                    let id = data.id;
+                                    Models.confirm(function () {
+                                        Models.request_sender($http,"update","set_default_courier",function (data) {
+                                            if (data.status){
+                                                row.draw(false);
+                                            }
+                                        },["'"+id+"'"]);
+                                    });
+
 
                                 });
                                 container.on("click",".delete",function () {

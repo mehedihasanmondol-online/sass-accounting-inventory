@@ -215,6 +215,11 @@ var urls = {
     courier_pricing_rules:{"url":"/courier-pricing-rules","page":"data-table"},
     courier_pricing_rule:{"url":"/courier-pricing-rule/:id","page":"courier-pricing-rule"},
 
+
+    add_courier:{"url":"/add-courier","page":"add-courier"},
+    edit_courier:{"url":"/edit-courier/:id","page":"edit-courier"},
+    courier:{"url":"/courier/:id","page":"courier"},
+    couriers:{"url":"/couriers","page":"data-table"},
 };
 
 

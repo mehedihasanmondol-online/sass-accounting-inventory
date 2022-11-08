@@ -149,11 +149,23 @@
             return $request_instance->update()->conclusion();
 
         }
+        function set_default_courier($id){
+            $request_instance = new Courier();
+            return $request_instance->set_default_courier($id)->conclusion();
+
+        }
+
         function edit_courier_pricing_rule(){
             $request_instance = new CourierPricingRule();
             return $request_instance->update()->conclusion();
 
         }
+        function edit_courier(){
+            $request_instance = new Courier();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
 
         function edit_item(){

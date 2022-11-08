@@ -1080,7 +1080,7 @@ class Menu
                 "menu_name" => "Ecommerce",
                 "parent_id" => 0,
                 "link" => "#",
-                "icon" => "<i class='material-icons'>control_point</i>",
+                "icon" => "<i class='material-icons'>business</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
                 "admin" => 1,
@@ -1103,6 +1103,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 241,
+                "menu_name" => "Courier",
+                "parent_id" => 239,
+                "link" => "couriers",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 171,

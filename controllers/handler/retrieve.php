@@ -306,6 +306,13 @@
             return $request_instance->get_courier_pricing_rule();
 
         }
+        function courier_info($courier_id){
+            $request_instance = new Courier();
+            $request_instance->update_properties($courier_id);
+            return $request_instance->get_courier();
+
+        }
+
 
 
 
@@ -373,6 +380,12 @@
             $request_instance = new Menu();
             return $request_instance->main_menus();
         }
+
+        function courier_pricing_rules(){
+            $request_instance = new CourierPricingRule();
+            return $request_instance->get_courier_pricing_rules()->conclusion();
+        }
+
         function controller_enrol_basic_info($controller_type,$connection = null){
             $profile_instance = new Profile();
             return $profile_instance->enrol_requirement($controller_type)->conclusion();
@@ -892,6 +905,14 @@
                 }
 
             }
+            elseif ($table_name == "couriers"){
+                if ($data_table_request){
+                    $request_instance = new Courier();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+            }
+
 
             elseif ($table_name == "manufacture_templates"){
                 if ($data_table_request){
