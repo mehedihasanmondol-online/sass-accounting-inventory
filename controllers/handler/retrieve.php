@@ -312,6 +312,13 @@
             return $request_instance->get_courier();
 
         }
+        function product_section_info($id){
+            $request_instance = new ProductSection();
+            $request_instance->update_properties($id);
+            return $request_instance->get_product_section();
+
+        }
+
 
 
 
@@ -912,6 +919,14 @@
                 }
 
             }
+            elseif ($table_name == "product_sections"){
+                if ($data_table_request){
+                    $request_instance = new ProductSection();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+            }
+
 
 
             elseif ($table_name == "manufacture_templates"){

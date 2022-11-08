@@ -165,6 +165,12 @@
             return $request_instance->update()->conclusion();
 
         }
+        function edit_product_section(){
+            $request_instance = new ProductSection();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
 
 

@@ -220,6 +220,21 @@ var urls = {
     edit_courier:{"url":"/edit-courier/:id","page":"edit-courier"},
     courier:{"url":"/courier/:id","page":"courier"},
     couriers:{"url":"/couriers","page":"data-table"},
+
+
+    product_sections:{"url":"/product-sections","page":"data-table"},
+    add_product_section:{"url":"/add-product-section","page":"add-product-section"},
+    product_section:{"url":"/product-section/:id","page":"product-section"},
+    edit_product_section:{"url":"/edit-product-section/:id","page":"edit-product-section"},
+
+
+    product_section_blocks:{"url":"/product-section-blocks/:section_id","page":"data-table"},
+    add_product_section_block:{"url":"/add-product-section-block/:section_id","page":"add-product-section-block"},
+    product_section_block:{"url":"/product-section-block/:id","page":"product-section-block"},
+    edit_product_section_block:{"url":"/edit-product-section-block/:id","page":"edit-product-section-block"},
+
+
+
 };
 
 

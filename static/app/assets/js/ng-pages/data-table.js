@@ -96,6 +96,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add courier",
                 label:"couriers"
             },
+            {
+                link:"add-product-section",
+                name:"Product section",
+                label:"product-sections"
+            },
+
 
 
 
@@ -527,6 +533,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return html;
                                     },
                                     orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        let html = $(".active-status-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            active:data
+                                        });
+                                    },
                                 },
 
                             ];

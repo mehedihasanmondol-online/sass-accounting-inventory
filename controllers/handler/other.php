@@ -737,7 +737,11 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "product_sections"){
+            $request_instance = new ProductSection();
+            $result = $request_instance->delete($id)->conclusion();
 
+        }
 
 
         elseif ($table_name == "system_designers"){
