@@ -747,6 +747,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "sliders"){
+            $request_instance = new Slider();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
 

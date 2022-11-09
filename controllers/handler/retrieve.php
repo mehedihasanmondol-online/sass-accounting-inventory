@@ -312,6 +312,13 @@
             return $request_instance->get_courier();
 
         }
+        function slider_info($slider_id){
+            $request_instance = new Slider();
+            $request_instance->update_properties($slider_id);
+            return $request_instance->get_slider();
+
+        }
+        
         function product_section_info($id){
             $request_instance = new ProductSection();
             $request_instance->update_properties($id);
@@ -929,6 +936,7 @@
                 }
 
             }
+
             elseif ($table_name == "product_sections"){
                 if ($data_table_request){
                     $request_instance = new ProductSection();
@@ -936,6 +944,14 @@
                 }
 
             }
+            elseif ($table_name == "sliders"){
+                if ($data_table_request){
+                    $request_instance = new Slider();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+            }
+
             elseif ($table_name == "product_section_blocks"){
                 if ($data_table_request){
                     $request_instance = new ProductSectionBlock();

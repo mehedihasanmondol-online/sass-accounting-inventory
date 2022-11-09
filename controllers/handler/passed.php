@@ -56,6 +56,10 @@
         function add_product_section_block(){
             return (new ProductSectionBlock())->add()->conclusion();
         }
+        function add_slider(){
+            return (new Slider())->add()->conclusion();
+        }
+
 
 
 

@@ -181,6 +181,12 @@
             return $request_instance->update()->conclusion();
 
         }
+        function edit_slider(){
+            $request_instance = new Slider();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
 
 

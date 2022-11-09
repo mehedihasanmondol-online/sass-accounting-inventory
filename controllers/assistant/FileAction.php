@@ -216,75 +216,73 @@ class FileAction
 
 
             foreach ($_FILES[$input_name]['name'] as $index => $name){
-                if ($name){
-                    $sl = $index + 1;
-                    $before_file = "";
-                    if (isset($_REQUEST['default_file'][$index])){
-                        $before_file = $_REQUEST['default_file'][$index];
+                $sl = $index + 1;
+                $before_file = "";
+                if (isset($_REQUEST['default_file'][$index])){
+                    $before_file = $_REQUEST['default_file'][$index];
+                }
+                if ($before_file and !$name){
+                    $list_of_files[] = array(
+                        "file_path" => $before_file,
+                        "index" => $index,
+                        "before_file" => true,
+                    );
+                }
+                else{
+                    $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
+                    // Optionally you can rename the file on upload
+                    $new_filename = uniqid();
+                    $name_split = explode(".",$name);
+                    if ($name_split){
+                        $extension = $name_split[count($name_split)-1];
+                        $name = ".".$extension;
                     }
-                    if ($before_file and !$name){
-                        $list_of_files[] = array(
-                            "file_path" => $before_file,
-                            "index" => $index,
-                            "before_file" => true,
-                        );
-                    }
-                    else{
-                        $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
-                        // Optionally you can rename the file on upload
-                        $new_filename = uniqid();
-                        $name_split = explode(".",$name);
-                        if ($name_split){
-                            $extension = $name_split[count($name_split)-1];
-                            $name = ".".$extension;
-                        }
 
-                        $total_file_name = $prefix.$new_filename."_".$name;
+                    $total_file_name = $prefix.$new_filename."_".$name;
 
-                        $total_file_name = preg_replace("/\s+/","_",$total_file_name);
-                        $file_path = $directory."/".$total_file_name;
+                    $total_file_name = preg_replace("/\s+/","_",$total_file_name);
+                    $file_path = $directory."/".$total_file_name;
 
-                        if ($settings_instance->external_storage){
-                            try{
+                    if ($settings_instance->external_storage){
+                        try{
 
-                                $compress = $this->compress_image($tmp_file);
-                                if ($compress['stream']){
-                                    $list_of_files[] = array(
-                                        "file_path" => $cloud_storage_bucket->upload_raw_stream($compress['stream'],$file_path.'.'.$compress['extension']),
-                                        "index" => $index,
-                                    );
-
-                                }
-                                else{
-                                    $list_of_files[] = array(
-                                        "file_path" => $cloud_storage_bucket->upload_file($tmp_file,$file_path),
-                                        "index" => $index,
-                                    );
-                                }
-
-
-                            }catch (Exception $exception){
-                                $debugger->add_error($exception->getMessage());
-                            }
-
-
-
-                        }
-                        else{
-                            $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
-                            if ($file_move){
+                            $compress = $this->compress_image($tmp_file);
+                            if ($compress['stream']){
                                 $list_of_files[] = array(
-                                    "file_path" => $file_path,
+                                    "file_path" => $cloud_storage_bucket->upload_raw_stream($compress['stream'],$file_path.'.'.$compress['extension']),
                                     "index" => $index,
                                 );
-                                $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
+
                             }
                             else{
-                                $debugger->add_error( $sl. " file upload failed");
+                                $list_of_files[] = array(
+                                    "file_path" => $cloud_storage_bucket->upload_file($tmp_file,$file_path),
+                                    "index" => $index,
+                                );
                             }
+
+
+                        }catch (Exception $exception){
+                            $debugger->add_error($exception->getMessage());
                         }
 
+
+
                     }
+                    else{
+                        $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
+                        if ($file_move){
+                            $list_of_files[] = array(
+                                "file_path" => $file_path,
+                                "index" => $index,
+                            );
+                            $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
+                        }
+                        else{
+                            $debugger->add_error( $sl. " file upload failed");
+                        }
+                    }
+
                 }
             }
 

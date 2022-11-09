@@ -234,10 +234,15 @@ var urls = {
     edit_product_section_block:{"url":"/edit-product-section-block/:id","page":"edit-product-section-block"},
 
 
-    slider_sorting:{"url":"/slider-sorting/:id","page":"slider-sorting"},
     footer_section_sorting:{"url":"/footer-section-sorting/:id","page":"footer-section-sorting"},
     section_sorting:{"url":"/section-sorting","page":"section-sorting"},
     section_block_sorting:{"url":"/section-block-sorting/:id","page":"section-block-sorting"},
+
+    add_slider:{"url":"/add-slider","page":"add-slider"},
+    slider:{"url":"/slider/:id","page":"slider"},
+    edit_slider:{"url":"/edit-slider/:id","page":"edit-slider"},
+    sliders:{"url":"/sliders","page":"data-table"},
+    slider_sorting:{"url":"/slider-sorting/:id","page":"slider-sorting"},
 
 };
 

@@ -106,6 +106,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add product section block",
                 label:"product-section-blocks"
             },
+            {
+                link:"add-slider",
+                name:"Add slider",
+                label:"sliders"
+            },
+
 
 
 
@@ -576,7 +582,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         else if (page_name === "sliders"){
                             $scope.query_data = {
                             };
-                            $scope.page_title = "sliders";
+                            $scope.page_title = "Sliders";
                             $scope.collection_name = "sliders";
                             $scope.columnDefs = [
                                 {
@@ -585,6 +591,17 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         let html = $(".slider-action").html();
                                         html = Models.compiler(html,data);
                                         return html;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        let result = "";
+                                        if (Number(data)){
+                                            result = "<span class='uk-badge uk-badge-success'>Yes</span>";
+                                        }
+                                        return result;
                                     },
                                     orderable:false
                                 },
@@ -2100,7 +2117,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         }
 
                                     }
-
 
                                 }
                             };
