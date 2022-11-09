@@ -59,6 +59,9 @@
         function add_slider(){
             return (new Slider())->add()->conclusion();
         }
+        function add_dynamic_page(){
+            return (new DynamicPage())->add()->conclusion();
+        }
 
 
 

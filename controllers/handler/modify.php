@@ -189,7 +189,10 @@
 
 
 
+        function edit_dynamic_page(){
+            return (new DynamicPage())->update()->conclusion();
 
+        }
 
 
 

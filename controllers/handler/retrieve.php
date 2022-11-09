@@ -601,6 +601,11 @@
         }
 
 
+        function dynamic_page_info($id,$label = false){
+            $dynamic_page_instance = new DynamicPage();
+            $dynamic_page_instance->update_properties($id);
+            return $dynamic_page_instance->get_dynamic_page();
+        }
 
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
@@ -960,6 +965,13 @@
                     ))->data;
                 }
 
+            }
+
+            elseif ($table_name == "dynamic_pages"){
+                if ($data_table_request){
+                    $request_instance = new DynamicPage();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
             }
 
 

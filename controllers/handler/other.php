@@ -752,9 +752,11 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "dynamic_pages"){
+            $request_instance = new DynamicPage();
+            $result = $request_instance->delete($id)->conclusion();
 
-
-
+        }
 
         elseif ($table_name == "system_designers"){
             $request_instance = new SystemDesigner();

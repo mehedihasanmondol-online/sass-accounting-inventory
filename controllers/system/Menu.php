@@ -1145,6 +1145,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 244,
+                "menu_name" => "Dynamic page manager",
+                "parent_id" => 239,
+                "link" => "dynamic-page-manager",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
 

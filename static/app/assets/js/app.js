@@ -244,6 +244,9 @@ var urls = {
     sliders:{"url":"/sliders","page":"data-table"},
     slider_sorting:{"url":"/slider-sorting/:id","page":"slider-sorting"},
 
+
+    dynamic_page:{"url":"/dynamic-page/:id","page":"dynamic-page"},
+
 };
 
 
