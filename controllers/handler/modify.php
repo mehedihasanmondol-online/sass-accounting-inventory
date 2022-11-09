@@ -176,6 +176,13 @@
 
         }
 
+        function content_sorting(){
+            $request_instance = new ContentSorting();
+            return $request_instance->update()->conclusion();
+
+        }
+
+
 
 
 

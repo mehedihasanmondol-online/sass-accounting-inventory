@@ -2078,6 +2078,30 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     }
 
 
+                                    if (page_name === "product-sections"){
+                                        let button_template = $(".sorting-link").html();
+                                        if (button_template !== undefined) {
+                                            let button_html = Models.compiler(button_template,{
+                                                link:"section-sorting",
+                                                name:"Sorting",
+                                            });
+                                            $(".dt_colVis_buttons .btn-group").append(button_html);
+                                        }
+
+                                    }
+                                    else if (page_name === "product-section-blocks"){
+                                        let button_template = $(".sorting-link").html();
+                                        if (button_template !== undefined) {
+                                            let button_html = Models.compiler(button_template,{
+                                                link:"section-block-sorting/"+$routeParams.section_id,
+                                                name:"Sorting",
+                                            });
+                                            $(".dt_colVis_buttons .btn-group").append(button_html);
+                                        }
+
+                                    }
+
+
                                 }
                             };
                             let table = altair_datatables.dt_tableHeeshab(options);

@@ -57,7 +57,7 @@ class ProductSection
         $array_instance = new ArrayAction();
 
         $search_keyword = $requirement['search_keyword'] ?? '';
-        $type = $requirement['type'] ?? '';
+        $valid_block_data = $requirement['valid_block_data'] ?? 0;
         $ids = $requirement['ids'] ?? '';
         if (gettype($ids) != 'array'){
             $ids = explode(",",$ids);
@@ -71,11 +71,6 @@ class ProductSection
             ":delete" => 2,
         );
 
-        if ($type){
-            $sql .= " and product_sections.type = :type ";
-            $data[':type'] = $type;
-        }
-
         if ($search_keyword){
             $sql .= " and (product_sections.name like :name) ";
             $data[':name'] = "%".$search_keyword."%";
@@ -86,40 +81,30 @@ class ProductSection
             $sql .= " and product_sections.id in($join_ids) ";
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $access_instance = new Access($this->assistant->crud->connection);
-            $user_id = $this->assistant->client->logged_user_id();
-
-            $permission_product_sections = $access_instance->get_accesses($user_id,"permission_productSection","admin");
-            $ids = array();
-            foreach ($permission_product_sections as $productSection){
-                $ids[] = $productSection['value'];
-            }
-            $join_ids = $this->assistant->crud->sql_in_maker($ids);
-            $sql .= " and product_sections.id in($join_ids) ";
+        if ($valid_block_data){
+            $sql .= " order by priority asc ";
         }
-
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_productSection_types_property();
-        $productSection_types = array();
-        foreach ($setting_instance->productSection_types as $key => $value){
-            if ($value){
-                $productSection_types[] = $key;
-            }
-        }
-
-        if($productSection_types){
-            $join_productSection_types = $this->assistant->crud->sql_in_maker($productSection_types);
-            $sql .= " and product_sections.type in($join_productSection_types)";
-        }
-
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
+
         $debugger->data = $this->assistant->crud->retriever("product_sections",$columns,$sql,$data,true);
+
+        if ($valid_block_data){
+            $block_instance = new ProductSectionBlock($this->assistant->crud->connection);
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['blocks'] = $block_instance->get_product_section_blocks($item['id']);
+                $debugger->data[$index]['block_per_line_sm'] = round($item['block_per_line'] / 2);
+            }
+
+
+        }
+
+
+
+
+
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);
@@ -213,11 +198,11 @@ class ProductSection
                 $this->id = $this->assistant->crud->last_insert_id();
 
                 // update priority
-                $this->assistant->crud->modifier("product_sections","priority = :priority where id = :id",array(
+                $this->assistant->crud->modifier("product_sections","where id = :id",array(
                     "updates" => array(
                         "priority" => $this->id
                     ),
-                    ":condition_data" => array(
+                    "condition_data" => array(
                         ":id" => $this->id
                     )
                 ));

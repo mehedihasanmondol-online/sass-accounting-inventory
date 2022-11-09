@@ -81,15 +81,29 @@ class ProductSectionBlock
         $columns = $this->assistant->crud->columns_by_model(new App\ProductSectionBlock\Model\ProductSectionBlockListView());
         $sql = "left join branch_items on branch_items.item_id = product_section_blocks.description and branch_items.branch_id = product_section_blocks.additional 
         left join items on items.item_id = branch_items.item_id 
+        
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
+        
         left join branches on branches.branch_id = branch_items.branch_id 
         where product_section_blocks.section_id = :product_section_id and 
-        product_section_blocks.active = :active order by product_section_blocks.priority asc";
+        product_section_blocks.active = :active 
+        and (product_section_blocks.end_time = :empty_time or product_section_blocks.end_time > :current_time) 
+        order by product_section_blocks.priority asc";
         $data = array(
             ":product_section_id" => $product_section_id,
             ":active" => 1,
+            ":empty_time" => "0000-00-00 00:00:00",
+            ":current_time" => $this->assistant->time->current_time_stamp()
         );
-        return $this->assistant->crud->retriever("product_section_blocks",$columns,$sql,$data,true);
+        $result = $this->assistant->crud->retriever("product_section_blocks",$columns,$sql,$data,true);
 
+        foreach ($result as $index => $item){
+            $result[$index]['start_time_text'] = $this->assistant->time->text_date_time("",$item['start_time']);
+            $result[$index]['end_time_text'] = $this->assistant->time->text_date_time("",$item['end_time']);
+        }
+        return $result;
     }
 
     public function data_table_format_list($requirement=array()){
@@ -117,6 +131,7 @@ class ProductSectionBlock
             $sql .= " and product_section_blocks.section_id = :section_id ";
             $data[':section_id'] = $section_id;
         }
+
 
         $sql .= " and $data_table->like_sql 
          $data_table->order_sql ";
@@ -377,6 +392,12 @@ class ProductSectionBlock
         $this->time = $this->assistant->time->current_time_stamp();
         $this->start_time = $this->start_date." ".$this->start_minute;
         $this->end_time = $this->end_date." ".$this->end_minute;
+
+
+        if ($this->block_type != "flash_sale"){
+            $this->start_time = "0000-00-00 00:00:00";
+            $this->end_time = $this->start_time;
+        }
 
 
         return true;

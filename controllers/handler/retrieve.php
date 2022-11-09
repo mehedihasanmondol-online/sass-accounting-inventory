@@ -324,6 +324,14 @@
             return $request_instance->get_detail_product_section_block($id);
 
         }
+        function product_sections(){
+            $request_instance = new ProductSection();
+            return $request_instance->get_product_sections(array(
+                "valid_block_data" => 1
+            ))->conclusion();
+
+        }
+
 
 
         public function get_business_types($stock_type=0){
