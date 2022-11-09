@@ -742,6 +742,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "product_section_blocks"){
+            $request_instance = new ProductSectionBlock();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
         elseif ($table_name == "system_designers"){

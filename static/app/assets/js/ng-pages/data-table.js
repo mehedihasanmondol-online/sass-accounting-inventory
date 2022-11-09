@@ -98,9 +98,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
             },
             {
                 link:"add-product-section",
-                name:"Product section",
+                name:"Add product section",
                 label:"product-sections"
             },
+            {
+                link:"add-product-section-block/"+$routeParams.section_id,
+                name:"Add product section block",
+                label:"product-section-blocks"
+            },
+
 
 
 
@@ -652,10 +658,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                         else if (page_name === "product-section-blocks"){
                             $scope.query_data = {
-                                "sql":"where product_section_blocks.section_id = :section_id",
-                                "sql_data": {
-                                    ":section_id": $routeParams.section_id
-                                },
+                                "section_id":$routeParams.section_id,
                             };
                             $scope.page_title = "Product section blocks";
                             $scope.collection_name = "product_section_blocks";
@@ -668,6 +671,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return html;
                                     },
                                     orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        let html = $(".active-status-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            active:data
+                                        });
+                                    },
                                 },
 
                             ];

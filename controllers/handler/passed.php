@@ -50,6 +50,10 @@
         function add_courier(){
             return (new Courier())->add()->conclusion();
         }
+        function add_product_section_block(){
+            return (new ProductSectionBlock())->add()->conclusion();
+        }
+
 
         function add_manufacture_template(){
             return (new ManufactureTemplate())->add()->conclusion();

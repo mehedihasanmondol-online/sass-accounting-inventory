@@ -7,7 +7,7 @@
                     <div class="uk-grid" data-uk-grid-margin="">
                         <div class="parsley-row uk-width-medium-1-2">
                             <label>Name</label>
-                            <input class="md-input item-name-input" type="text" name="name" value="((item.name))" required>
+                            <input class="md-input item-name-input" type="text" name="name" value="((block.name))" required>
                         </div>
                         <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Block type">
                             <select class="layout-type-selectize" name="block_type">
@@ -18,12 +18,12 @@
                         <div class="parsley-row uk-width-medium-1-1">
                             <div class="uk-grid item-section uk-hidden" data-uk-grid-margin="">
                                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Store">
-                                    <select class="report-branch-selectize" name="branch_id">
+                                    <select class="report-branch-selectize double-selectize-height" name="branch_id">
                                         <option value="">Select delivery center</option>
                                     </select>
                                 </div>
                                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Item">
-                                    <select type="text" class="item-selectize" name="item_id" >
+                                    <select type="text" class="item-selectize double-selectize-height" name="item_id" >
                                         <option value="">Select item</option>
                                     </select>
                                 </div>
@@ -33,8 +33,8 @@
                                 <div class="uk-width-medium-1-2">
                                     <h5 class="uk-margin-top">Image</h5>
                                     <div class="image">
-                                        <input type="file" data-default-file="((item.image))" ng-if="item.block_type == 'image' || item.block_type == 'flash_sale'" class="dropify" name="image" accept="image/*">
-                                        <input type="file" ng-if="item.block_type == 'item'" class="dropify" name="image" accept="image/*">
+                                        <input type="file" data-default-file="((block.image))" ng-if="block.block_type == 'image' || block.block_type == 'flash_sale'" class="dropify" name="image" accept="image/*">
+                                        <input type="file" ng-if="block.block_type == 'item'" class="dropify" name="image" accept="image/*">
                                     </div>
                                     <div class="image-messages ">
                                         <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
@@ -43,8 +43,7 @@
                                 </div>
                                 <div class="parsley-row uk-width-medium-1-2 description">
                                     <label>Description</label>
-                                    <input ng-if="item.block_type == 'image'" class="md-input" type="text" name="description" value="((item.description))">
-                                    <input ng-if="item.block_type != 'item'" class="md-input" type="text" name="description">
+                                    <input class="md-input" type="text" name="description" value="((block.description))">
                                 </div>
                                 <div class="parsley-row uk-width-medium-1-2 uk-hidden flash-sale-section">
                                     <div class="uk-grid" data-uk-grid-margin="">
@@ -72,9 +71,9 @@
 
 
                         </div>
-                        <div class="parsley-row uk-width-medium-1-1">
+                        <div class="parsley-row uk-width-medium-1-1 link">
                             <label>Link</label>
-                            <input class="md-input" type="text" name="link" value="((item.link))">
+                            <input class="md-input" type="text" name="link" value="((block.link))">
                         </div>
 
 
@@ -93,8 +92,8 @@
                     <div class="md-card-content">
                         <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
                         <div class="uk-form-row">
-                            <input type="checkbox" ng-if="item.active" checked data-switchery id="user_edit_active" name="active" value="1">
-                            <input type="checkbox" ng-if="!item.active" data-switchery id="user_edit_active" name="active" value="1">
+                            <input type="checkbox" ng-if="block.active" checked data-switchery id="user_edit_active" name="active" value="1">
+                            <input type="checkbox" ng-if="!block.active" data-switchery id="user_edit_active" name="active" value="1">
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
 

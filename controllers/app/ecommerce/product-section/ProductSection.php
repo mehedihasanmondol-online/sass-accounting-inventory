@@ -179,7 +179,7 @@ class ProductSection
         $activity_instance->table_name = "product_sections";
         $activity_instance->device = $this->assistant->client->logged_user_device();
         $activity_instance->time = $this->assistant->time->current_time_stamp();
-        $activity_instance->link = "productSection/".$this->id;
+        $activity_instance->link = "product-section/".$this->id;
         $activity_instance->create();
     }
 

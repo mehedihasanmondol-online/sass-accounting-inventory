@@ -319,9 +319,11 @@
 
         }
 
+        function product_section_block_info($id){
+            $request_instance = new ProductSectionBlock();
+            return $request_instance->get_detail_product_section_block($id);
 
-
-
+        }
 
 
         public function get_business_types($stock_type=0){
@@ -926,6 +928,16 @@
                 }
 
             }
+            elseif ($table_name == "product_section_blocks"){
+                if ($data_table_request){
+                    $request_instance = new ProductSectionBlock();
+                    $result = $request_instance->data_table_format_list(array(
+                        "section_id" => $query_data['section_id'] ?? 0
+                    ))->data;
+                }
+
+            }
+
 
 
 

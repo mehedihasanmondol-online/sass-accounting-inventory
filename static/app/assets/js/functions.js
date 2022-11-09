@@ -6377,7 +6377,7 @@ Models.fancy_tree_resource = function(call_back){
 
 Models.dropify_resource = function(call_back){
     Models.multiple_script_loader([
-        "static/app/bower_components/dropify/dist/js/dropify.min.js",
+        "static/app/bower_components/dropify/dist/js/dropify.js",
     ],function () {
         Models.css_load("static/app/assets/skins/dropify/css/dropify.css",function () {
             call_back();

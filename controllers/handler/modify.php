@@ -170,6 +170,12 @@
             return $request_instance->update()->conclusion();
 
         }
+        function edit_product_section_block(){
+            $request_instance = new ProductSectionBlock();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
 
 
