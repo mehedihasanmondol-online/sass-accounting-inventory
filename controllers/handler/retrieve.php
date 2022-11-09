@@ -326,6 +326,14 @@
 
         }
 
+        function footer_section_info($id){
+            $request_instance = new FooterSection();
+            $request_instance->update_properties($id);
+            return $request_instance->get_footer_section();
+
+        }
+
+
         function product_section_block_info($id){
             $request_instance = new ProductSectionBlock();
             return $request_instance->get_detail_product_section_block($id);
@@ -338,6 +346,13 @@
             ))->conclusion();
 
         }
+
+        function dynamic_pages(){
+            $request_instance = new DynamicPage();
+            return $request_instance->get_dynamic_pages()->conclusion();
+
+        }
+
 
 
 
@@ -973,6 +988,13 @@
                     $result = $request_instance->data_table_format_list()->data;
                 }
             }
+            elseif ($table_name == "footer_sections"){
+                if ($data_table_request){
+                    $request_instance = new FooterSection();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+            }
+
 
 
 

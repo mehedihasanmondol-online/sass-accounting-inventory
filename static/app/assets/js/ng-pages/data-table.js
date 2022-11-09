@@ -111,6 +111,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add slider",
                 label:"sliders"
             },
+            {
+                link:"add-footer-section",
+                name:"Add footer section",
+                label:"footer-sections"
+            },
+
 
 
 
@@ -646,6 +652,17 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         let html = $(".footer-section-action").html();
                                         html = Models.compiler(html,data);
                                         return html;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        let result = "";
+                                        if (Number(data)){
+                                            result = "<span class='uk-badge uk-badge-success'>Yes</span>";
+                                        }
+                                        return result;
                                     },
                                     orderable:false
                                 },

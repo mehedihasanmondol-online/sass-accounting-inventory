@@ -247,6 +247,10 @@ var urls = {
 
     dynamic_page:{"url":"/dynamic-page/:id","page":"dynamic-page"},
 
+    add_footer_section:{"url":"/add-footer-section","page":"add-footer-section"},
+    footer_section:{"url":"/footer-section/:id","page":"footer-section"},
+    edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
+    footer_sections:{"url":"/footer-sections","page":"data-table"},
 };
 
 

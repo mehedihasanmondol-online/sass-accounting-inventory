@@ -57,13 +57,15 @@ class DynamicPage
 
     }
     public function get_dynamic_pages(){
+        $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new System\DynamicPage\Model\DynamicPageView());
         $sql = "where active = :active";
         $data = array(
             ":active" => 1,
         );
-        return $this->assistant->crud->retriever("dynamic_pages",$columns,$sql,$data,true);
-
+        $debugger->data = $this->assistant->crud->retriever("dynamic_pages",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
 
     }
 
