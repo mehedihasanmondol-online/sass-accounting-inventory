@@ -228,7 +228,7 @@ class FileAction
                         "before_file" => true,
                     );
                 }
-                else{
+                else if ($name){
                     $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
                     // Optionally you can rename the file on upload
                     $new_filename = uniqid();

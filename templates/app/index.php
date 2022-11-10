@@ -243,6 +243,10 @@
             <div ng-include="index_resources.login_recommended_url" onload="login_init()"></div>
         </div>
 
+        <div>
+            <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()"></ng-include>
+        </div>
+
         <!-- message box error -->
         <div class="md-card message-box uk-hidden-small" >
             <i class="material-icons message-box-close md-icon">close</i>

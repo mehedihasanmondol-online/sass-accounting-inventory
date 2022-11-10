@@ -73,7 +73,15 @@
 
 
 #ecommerce_category_bar {
-    background: #fff;
     z-index: 1111;
+    background: #fff;
 }
+#ecommerce_category_bar.uk-active {
+    background: transparent;
+}
+
+#ecommerce_category_bar.uk-active .pos-item-category-container {
+    background: #fff;
+}
+
 

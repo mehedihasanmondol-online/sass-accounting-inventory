@@ -1,0 +1,25 @@
+<footer id="page_content">
+    <div id="page_content_inner">
+        <hr class="md-hr" ng-if="footer_sections.length">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-1-4" ng-repeat="row in footer_sections">
+                <h3>((row.name))</h3>
+                <ul class="">
+                    <li ng-repeat="item in row.items">
+                        <div ng-if="item.type == 'manual'">
+                            <a href="#" ng-if="item.link == '' || item.link == '#'">
+                                <div ng-bind-html="((item.caption))"></div>
+                            </a>
+                            <a href="((item.link))" target="_blank" ng-if="item.link != '' && item.link != '#'">
+                                <div ng-bind-html="((item.caption))"></div>
+                            </a>
+                        </div>
+
+
+                        <a href="((dynamic_page_path))((item.label))" target="_blank" ng-if="item.type == 'page'">((item.page_name))</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

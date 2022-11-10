@@ -244,13 +244,13 @@ var urls = {
     sliders:{"url":"/sliders","page":"data-table"},
     slider_sorting:{"url":"/slider-sorting/:id","page":"slider-sorting"},
 
-
     dynamic_page:{"url":"/dynamic-page/:id","page":"dynamic-page"},
-
     add_footer_section:{"url":"/add-footer-section","page":"add-footer-section"},
     footer_section:{"url":"/footer-section/:id","page":"footer-section"},
     edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
     footer_sections:{"url":"/footer-sections","page":"data-table"},
+
+    shopping:{"url":"/shopping","page":"shopping"},
 };
 
 
@@ -596,7 +596,11 @@ app.filter('readable_number', function() {
         return Models.readable_number(input,fraction_digit);
     };
 });
-
+app.filter('image_type_by_block', [function() {
+    return function(input) {
+        return Models.image_type_by_block(input);
+    };
+}]);
 app.filter('branch_item_size_id', function() {
     return function(branch_item_id,sizes,cart_items) {
 
@@ -819,10 +823,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "customer",
         "company",
         "switch-site",
-        // "invoice",
-        // "bill",
-        // "receipt",
-        // "service",
+        "shopping",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -938,8 +939,18 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                     $(".category-button").removeClass("uk-active");
                                     $(this).addClass("uk-active");
                                 });
-                                altair_uikit.reinitialize_grid_margin();
 
+                                $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
+                                    $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
+                                    $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
+                                });
+
+                                $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
+                                    $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","15px");
+                                    $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
+                                });
+
+                                altair_uikit.reinitialize_grid_margin();
 
                             });
                         });
@@ -961,8 +972,45 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
             }
         });
+        $(".ecommerce-search-bar .md-top-bar").css("margin-left",$(".uk-navbar-brand").outerWidth());
+
     };
 
+    $rootScope.footer_sections = [];
+    $rootScope.dynamic_page_path = "";
+    $rootScope.footer_init_permission_checker = function(){
+        $scope.footer_switch = 0;
+        if (!Models.logged_user_id($rootScope) || Models.logged_user_type($rootScope) === "customer"){
+            $scope.footer_switch = 1;
+        }
+        let page_name = Models.page_name($location);
+        if (page_name === "login" || page_name === "logout" || page_name === "order"){
+            $scope.footer_switch = 0;
+        }
+
+        if (page_name === "shopping"){
+            $scope.footer_switch = 1;
+        }
+
+        if ($scope.footer_switch){
+            $("footer").removeClass("uk-hidden");
+        }
+        else{
+            $("footer").addClass("uk-hidden");
+        }
+
+    };
+
+    $rootScope.footer_init = function(){
+        Models.request_sender($http,"get","footer_sections",function (response) {
+            if (response.data.length){
+                $rootScope.footer_sections = response.data;
+                $timeout(function () {
+                    $rootScope.footer_init_permission_checker();
+                });
+            }
+        })
+    };
 
     // When nav template data loaded
     $scope.nav_init = function(){

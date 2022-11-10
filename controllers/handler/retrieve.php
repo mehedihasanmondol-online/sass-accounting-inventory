@@ -318,6 +318,12 @@
             return $request_instance->get_slider();
 
         }
+
+        function get_slider($position){
+            return (new Slider())->get_slider_by_position($position);
+
+        }
+
         
         function product_section_info($id){
             $request_instance = new ProductSection();
@@ -346,6 +352,12 @@
             ))->conclusion();
 
         }
+        function footer_sections(){
+            $request_instance = new FooterSection();
+            return $request_instance->get_footer_sections()->conclusion();
+
+        }
+
 
         function dynamic_pages(){
             $request_instance = new DynamicPage();

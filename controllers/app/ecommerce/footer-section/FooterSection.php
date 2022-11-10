@@ -55,7 +55,7 @@ class FooterSection
         $array_instance = new ArrayAction();
 
         $search_keyword = $requirement['search_keyword'] ?? '';
-        $type = $requirement['type'] ?? '';
+
         $ids = $requirement['ids'] ?? '';
         if (gettype($ids) != 'array'){
             $ids = explode(",",$ids);
@@ -69,10 +69,6 @@ class FooterSection
             ":delete" => 2,
         );
 
-        if ($type){
-            $sql .= " and footer_sections.type = :type ";
-            $data[':type'] = $type;
-        }
 
         if ($search_keyword){
             $sql .= " and (footer_sections.name like :name) ";
@@ -84,40 +80,16 @@ class FooterSection
             $sql .= " and footer_sections.id in($join_ids) ";
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $access_instance = new Access($this->assistant->crud->connection);
-            $user_id = $this->assistant->client->logged_user_id();
-
-            $permission_footer_sections = $access_instance->get_accesses($user_id,"permission_footer_section","admin");
-            $ids = array();
-            foreach ($permission_footer_sections as $footerSection){
-                $ids[] = $footerSection['value'];
-            }
-            $join_ids = $this->assistant->crud->sql_in_maker($ids);
-            $sql .= " and footer_sections.id in($join_ids) ";
-        }
-
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_footer_section_types_property();
-        $footerSection_types = array();
-        foreach ($setting_instance->footerSection_types as $key => $value){
-            if ($value){
-                $footerSection_types[] = $key;
-            }
-        }
-
-        if($footerSection_types){
-            $join_footer_section_types = $this->assistant->crud->sql_in_maker($footerSection_types);
-            $sql .= " and footer_sections.type in($join_footer_section_types)";
-        }
-
-
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("footer_sections",$columns,$sql,$data,true);
+
+        $block_instance = new FooterSectionItem($this->assistant->crud->connection);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['items'] = $block_instance->get_footer_section_items($item['id']);
+        }
+
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);

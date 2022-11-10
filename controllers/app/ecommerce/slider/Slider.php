@@ -51,6 +51,26 @@ class Slider
     public function get_slider(){
         return $this->assistant->crud->object_vars_by_model(new App\Slider\Model\SliderPropertyView(),$this);
     }
+
+    public function get_slider_by_position($position){
+        $columns = $this->assistant->crud->columns_by_model(new App\Slider\Model\SliderView());
+        $sql = "
+        where sliders.active = :active and sliders.location = :location ";
+        $data = array(
+            ":location" => $position,
+            ":active" => 1,
+        );
+
+        $result = $this->assistant->crud->retriever("sliders",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        $image_instance = new SliderImage($this->assistant->crud->connection);
+        $this->images = $image_instance->get_slider_images($this->id);
+        $this->location_name = (new StringAction())->readable_text($this->location);
+        return $this->get_slider();
+
+    }
    
     public function get_sliders($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
