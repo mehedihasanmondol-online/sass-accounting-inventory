@@ -250,7 +250,7 @@ var urls = {
     edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
     footer_sections:{"url":"/footer-sections","page":"data-table"},
 
-    shopping:{"url":"/shopping","page":"shopping"},
+    shopping:{"url":"/shopping/:category?/:keyword?","page":"shopping"},
 };
 
 
@@ -389,378 +389,7 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
 
 }]);
 
-app.filter('range', [function() {
-  return function(input, total) {
-    total = parseInt(total);
 
-    for (let i=0; i<total; i++) {
-        if (i>0){
-            input.push(i);
-        }
-
-    }
-
-    return input;
-  };
-}]);
-
-app.filter('if', [function() {
-  return function(input, result, comparism='',else_result) {
-      if (comparism !== ""){
-          if (input==comparism) {
-              return result;
-          }
-          else{
-              return else_result;
-          }
-      }
-      else{
-          if(input){
-              return result;
-          }
-          else{
-              return else_result;
-          }
-      }
-  };
-}]);
-
-app.filter('item_size', [function() {
-  return function(input,sizes) {
-      let size = Models.filter_in_array(sizes || [],{branch_item_size_id:input});
-      if (size){
-          return size.size || 'Unknown';
-      }
-      else{
-          return "Unknown";
-      }
-
-  };
-}]);
-
-app.filter('time', [function() {
-  return function(input) {
-      return moment(input).format("MMMM Do YYYY, h:mm:ss a");
-  };
-}]);
-
-app.filter('activity_icon', ['$rootScope',function($rootScope) {
-  return function(input) {
-      let type_of_activities = $rootScope.type_of_activities;
-      if (type_of_activities !== undefined){
-          let filter = Models.custom_filter(type_of_activities,"label",input);
-          if(filter !== undefined){
-              return filter.icon;
-          }
-      }
-  };
-}]);
-
-app.filter('activity_template', ['$rootScope',function($rootScope) {
-  return function(input) {
-        return Models.activity_template(input,$rootScope);
-  };
-}]);
-
-app.filter('controller_type_name', ['$rootScope',function($rootScope) {
-  return function(input) {
-        let id_type_name = Models.id_type_name(input,$rootScope);
-        let text = Models.readable_text(id_type_name);
-        return text;
-  };
-}]);
-
-app.filter('activate_worker', ['$rootScope',function($rootScope) {
-  return function(input, result="",else_result="") {
-      let activate_worker_id = Models.activate_worker_id($rootScope);
-      if (activate_worker_id === input){
-          return result;
-      }
-      else{
-          return else_result;
-      }
-  };
-}]);
-
-app.filter('default', [function() {
-  return function(input, result) {
-      if (input === undefined){
-          return result
-      }
-  };
-}]);
-app.filter('line_total', function() {
-    return function(input, objects,key_name) {
-        let item = Models.custom_filter(objects,key_name,input);
-        if(item !== undefined){
-            let price = Models.amount(item.selling_price * item.quantity);
-            return price;
-        }
-        else{
-            return 0;
-        }
-
-    };
-});
-app.filter('line_quantity', function() {
-    return function(input, objects,key_name) {
-        let item = Models.custom_filter(objects,key_name,input);
-        if(item !== undefined){
-            return item.quantity;
-        }
-        else{
-            return 0;
-        }
-
-    };
-});
-
-app.filter('net_stock', function() {
-    return function(item_id,stock, cart) {
-        let item_info = Models.filter_in_array(cart,{item_id:item_id});
-        if (item_info){
-            let reserve = item_info.quantity;
-            let net_quantity = stock - reserve;
-            return net_quantity;
-        }
-        else{
-            return stock;
-        }
-
-    };
-});
-
-app.filter('object_line_total', [function() {
-  return function(input) {
-      let item = input;
-      let price = item.price;
-      let sale = item.sale;
-      let vat = item.vat;
-      let quantity = item.quantity;
-
-      //for gather rice grand total
-      let line_total = 0;
-      if (item.sale){
-          line_total = item.sale*item.quantity;
-      }
-      else{
-          line_total = item.price*item.quantity;
-      }
-      let line_vat = line_total*(vat/100);
-      let line_total_with_vat = line_total+line_vat;
-      return line_total_with_vat;
-
-  };
-}]);
-
-app.filter('object_exist', function() {
-    return function(input, objects,key_name, result = 0,else_result='not found') {
-        let item = Models.custom_filter(objects,key_name,input);
-        if (item !== undefined){
-            if (result){
-                return result;
-            }
-            else{
-                return item;
-            }
-        }
-        else{
-            return else_result;
-        }
-
-    };
-});
-
-app.filter('point', ['$rootScope',function($rootScope) {
-  return function(input,quantity=0) {
-      return  Models.point_maker($rootScope,input,quantity);
-  };
-}]);
-
-app.filter('user_tooltip', function() {
-    return function(input) {
-        let html = $(".user-tooltip").html();
-        let compile = Handlebars.compile(html)(input);
-        return compile;
-    };
-});
-app.filter('readable_text', function() {
-    return function(input) {
-        return Models.readable_text(input);
-    };
-});
-
-app.filter('readable_number', function() {
-    return function(input,fraction_digit) {
-        input = input || 0;
-        return Models.readable_number(input,fraction_digit);
-    };
-});
-app.filter('image_type_by_block', [function() {
-    return function(input) {
-        return Models.image_type_by_block(input);
-    };
-}]);
-app.filter('branch_item_size_id', function() {
-    return function(branch_item_id,sizes,cart_items) {
-
-        let branch_item_size_id = 0;
-        let cart_item = Models.filter_in_array(cart_items,{branch_item_id:branch_item_id});
-        if (cart_item){
-            branch_item_size_id = cart_item.branch_item_size_id;
-        }
-        else if (sizes.length) {
-            branch_item_size_id = sizes[0].branch_item_size_id;
-        }
-        return branch_item_size_id;
-
-    };
-});
-
-
-
-app.directive("stalks",function () {
-    let template  = ""+
-        "<ul ng-if=\"stalk.stalk.length>0\">\n" +
-        '<li data-info="((stalk))" ng-repeat="stalk in stalk.stalk">'+
-        '<div class="tree-user">'+
-        '<a class="" href="network/((stalk.user_id))" data-uk-tooltip="{pos:\'right\'}" title="((stalk | user_tooltip))">'+
-        '<img src="((stalk.image))">'+
-        '<span>((stalk.name))</span>'+
-        '</a>'+
-        '</div>'+
-        '<!-- directive: stalks -->'+
-        '</li>'+
-        "</ul>\n";
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-app.service('service',['$rootScope',function ($rootScope) {
-    this.basic_info = {};
-    this.set_basic_info = function () {
-        $rootScope.$emit("set_basic_info");
-        this.basic_info = $rootScope.basic_info;
-    };
-    this.get_basic_info = function () {
-        return this.basic_info;
-    };
-
-    this.main_menu_reload = function () {
-        $rootScope.$emit("main_menu_reload");
-    };
-
-
-
-}]);
-
-
-app.directive("subMenus",function () {
-    let template  = ''+
-        '<ul ng-if="menu.menus.length>0">\n' +
-        '<li title="((menu.menu_name))" ng-repeat="menu in menu.menus " >\n' +
-        '<a href="((menu.link))">\n' +
-        '<span class="menu_title">((menu.menu_name))</span>\n' +
-        '</a>\n' +
-        '\n' +
-        '<!-- directive: sub-menus -->' +
-        '</li>\n' +
-        '</ul>\n';
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-
-app.directive("subTree",function () {
-    let template  = ''+
-        '<ul ng-if="item.tree.length>0">\n' +
-        '<li id="((item.id))" ng-repeat="item in item.tree " >\n' +
-        '((item.menu_name))\n' +
-        '<!-- directive: sub-tree -->' +
-        '</li>\n' +
-        '</ul>\n';
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-app.directive("subPartsTree",function () {
-    let template  = ''+
-        '<ul ng-if="item.tree.length>0">\n' +
-        '<li id="((item.id))" ng-repeat="item in item.tree " >\n' +
-        '((item.name))\n' +
-        '<!-- directive: sub-parts-tree -->' +
-        '</li>\n' +
-        '</ul>\n';
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-
-app.directive("subCategories",function () {
-    let template  = ''+
-        '<ul ng-if="category.categories.length>0">\n' +
-        '<li id="((category.id))" ng-repeat="category in category.categories " >\n' +
-        '((category.name))\n' +
-        '<!-- directive: sub-categories -->' +
-        '</li>\n' +
-        '</ul>\n';
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-/// sub document source
-app.directive("subDocumentSource",function () {
-    let template = '<ul class="md-list md-list-addon" data-uk-sortable="{group:\'connected-group\'}">\n' +
-        '                        <li id="((source.id))" ng-repeat="source in source.children">\n' +
-        '                            <div class="md-list-addon-element sortable-handler" ng-bind-html="source.icon">\n' +
-        '\n' +
-        '                            </div>\n' +
-        '                            <div class="md-list-content">\n' +
-        '                                <span class="md-list-heading">((source.name))</span>\n' +
-        '                                <span class="uk-text-small uk-text-muted">((source.description))</span>\n' +
-        '                            </div>\n' +
-        '<!-- directive: sub-document-source -->' +
-        '                        </li>\n' +
-        '                    </ul>';
-
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
-
-//sub account source
-app.directive("subAccountSource",function () {
-    let template = '<ul class="md-list md-list-addon uk-sortable" data-uk-sortable="{group:\'connected-group\'}">\n' +
-        '                        <li id="((source.id))" ng-repeat="source in source.children">\n' +
-        '                            <div class="md-list-addon-element sortable-handler" ng-bind-html="source.icon">\n' +
-        '\n' +
-        '                            </div>\n' +
-        '                            <div class="md-list-content">\n' +
-        '                                <span class="md-list-heading">((source.name))</span>\n' +
-        '                                <span class="uk-text-small uk-text-muted">((source.description))</span>\n' +
-        '                            </div>\n' +
-        '<!-- directive: sub-account-source -->' +
-        '                        </li>\n' +
-        '                    </ul>';
-
-    return {
-        restrict : "M",
-        replace : true,
-        template : template
-    };
-});
 
 /// install or import collections
 app.controller("install",['$scope','$http','$rootScope','service','$timeout',function ($scope,$http,$rootScope,service,$timeout) {
@@ -951,6 +580,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         });
 
     };
+    $rootScope.add_shopping_param = function(key,value){
+        $rootScope.shopping_url_updater.params[key] = value;
+        $rootScope.shopping_url_updater.execute();
+    };
     $rootScope.ecommerce_serach_bar_init = function(){
         Models.custom_selectize(".category-selectize",{
             onInitialize:function () {
@@ -1020,6 +653,28 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
     };
+    
+    $rootScope.shopping_url_updater = {
+        default_params:{
+            category:'All',
+            keyword:"Any"
+        },
+        params:{},
+        init:function () {
+            Object.assign(this.params,this.default_params);
+        },
+        execute:function () {
+            let url = "/shopping";
+            if (!angular.equals(this.default_params,this.params)){
+                url += "/"+ Object.values(this.params).join("/");
+            }
+            $location.path(url);
+        }
+    };
+
+    $rootScope.shopping_url_updater.init();
+
+    $rootScope.shopping_url_updater.execute()
 
     $rootScope.footer_sections = [];
     $rootScope.dynamic_page_path = "";
@@ -1163,7 +818,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                             PushPullNotification.init($http);
                         });
                     }
-                    $rootScope.ecommerce_mode_checker();
+
 
 
                     // branch selectize for switch branch for admin/system designer/employee
@@ -1409,6 +1064,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
            $scope.$applyAsync(function () {
                Models.get_basic_info($http,$rootScope,function (basic_data) {
 
+                   $rootScope.ecommerce_mode_checker();
 
                    Models.get_main_menus($http,$rootScope,function (menu_list) {
                        if (Models.logged_user_type($rootScope) !== 'admin'){
@@ -1714,9 +1370,12 @@ app.controller("help",['$scope','$http','$rootScope','service','$location','$rou
     });
 }]);
 
-// compress
+Models.multiple_script_loader([
+    "static/app/assets/js/ng-functions/utilities/filter.js",
+    "static/app/assets/js/ng-functions/utilities/service.js",
+    "static/app/assets/js/ng-functions/utilities/directive.js",
+],function () {
+    angular.bootstrap(document, ['heeshab']);
+});
 
-
-
-angular.bootstrap(document, ['heeshab']);
 
