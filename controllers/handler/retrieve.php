@@ -1293,6 +1293,16 @@
 
         }
 
+        function item_keywords($keyword,$skip=0){
+            $request_instance = new Item();
+            return $request_instance->item_keywords(array(
+                "search_keyword" => $keyword,
+                "category_id" => $_REQUEST['category_id'] ?? '',
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function get_report_requirement($page_label){
 
             $request_instance = new ReportPageRequirement();

@@ -161,6 +161,8 @@
             .initial-loading h1 {
                 margin: 0px;
             }
+
+            
         </style>
 
         <style class="consider">
@@ -185,7 +187,10 @@
         <link rel="manifest" href="<?php echo $web_site_hand_shack->customer_id; ?>-manifest.json?version=<?php echo $software_info['appVersion'] ?>">
         <?php endif; ?>
     </head>
-    <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
+    <body class="disable_transitions   page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
+
+        <div ng-if="ecommerce_mode" ng-init="ecommerce_mode_event()"></div>
+        <div ng-if="!ecommerce_mode" ng-init="ecommerce_mode_event()"></div>
         <!-- main header -->
         <header id="header_main" class="uk-hidden-small">
             <div class="header_main_content">
@@ -205,7 +210,7 @@
             </div>
         </header><!-- main header end -->
         <!-- main sidebar -->
-        <aside id="sidebar_main" class="uk-hidden-small">
+        <aside id="sidebar_main" class="uk-hidden-small" >
             <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="index_resources.main_header_url" onload="main_header_init()">
                 <!-- side bar main -->
             </div>

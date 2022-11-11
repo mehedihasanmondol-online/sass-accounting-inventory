@@ -1,10 +1,10 @@
 
 
-<a href="/" class="uk-navbar-brand uk-padding-remove">
+<a href="/" class="uk-navbar-brand uk-padding-remove ((ecommerce_mode | if : 'uk-hidden' : 0 : ''))">
     <img ng-src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="logo" width="71" height="15">
 </a>
 <!-- main sidebar switch -->
-<a href="#" aria-label="Main menu switch" id="sidebar_main_toggle" class="sSwitch sSwitch_left allow-offline">
+<a href="#" aria-label="Main menu switch" id="sidebar_main_toggle" class="sSwitch sSwitch_left allow-offline ((ecommerce_mode | if : 'uk-hidden'))">
     <span class="sSwitchIcon"></span>
 </a>
 <!-- secondary sidebar switch -->
@@ -27,6 +27,11 @@
 
 <div class="uk-navbar-flip">
     <ul class="uk-navbar-nav user_actions">
+
+        <li class="uk-hidden-small" ng-if="ecommerce_mode">
+            <a href="mailto:((basic_info.software_info.email))"><i class="material-icons md-light">email</i> ((basic_info.software_info.email))</a>
+        </li>
+        <li  ng-if="ecommerce_mode"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
 
         <li><a href="#" ng-if="search_switch" id="main_search_btn" data-uk-tooltip="" title="Search product" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">&#xE8B6;</i></a></li>
         <li ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light">message</i></a></li>

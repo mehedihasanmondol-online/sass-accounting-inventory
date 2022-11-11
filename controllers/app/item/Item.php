@@ -702,6 +702,42 @@ class Item
 
         return $debugger;
     }
+    public function item_keywords($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $category_id = $requirement['category_id'] ?? '';
+        $search_keyword = trim($search_keyword);
+
+
+        $sql = " 
+         where items.active = :active and 
+        (
+        items.name like :name_keyword
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($category_id){
+            $sql .= " and items.category_id = :category_id ";
+            $sql_data[':category_id'] = $category_id;
+        }
+
+
+        $sql .= " group by items.name limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSearchKeyword());
+        $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
+
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+
     public function items_with_stock_value($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

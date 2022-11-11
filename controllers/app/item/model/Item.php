@@ -130,6 +130,13 @@ class ItemBasicView extends Item{
     }
 }
 
+class ItemSearchKeyword extends Item{
+    public function __construct()
+    {
+        $this->name = "items.name";
+    }
+}
+
 class ItemStockValueView extends Item{
     public $unit_name = "default_unit_info.unit_name";
     public $brand = "brand_tag.tag as brand_name";

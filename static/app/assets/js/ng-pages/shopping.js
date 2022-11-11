@@ -21,16 +21,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $scope.document_sub_type = 'sale';
     $scope.default_customer_id = "";
 
-    $scope.item_categories = [
-        {
-            id:"",
-            tag:"All"
-        }
-    ];
-
-    $scope.category_switch = 0;
-
-
+    $rootScope.category_switch = 1;
 
     $scope.slider_init = function(){
         Models.request_sender($http,"get","get_slider",function (slider) {
@@ -97,15 +88,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                             }));
                             Models.payment_selectize($http,$scope,{
                                 onInitialize:function (instance) {
-                                    if ($scope.user_settings.payment_method === ""){
-                                        let options = Models.get_list_from_selectize(instance);
-                                        if (options.length){
-                                            instance.setValue(options[0].value);
-                                        }
-                                    }
-                                    else{
-                                        instance.setValue($scope.user_settings.payment_method);
-                                    }
+
                                 },
                                 onChange:function (value,instance) {
                                     $('.payment-method-names').text('');
@@ -288,43 +271,6 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                                 });
                             });
                         };
-
-
-                        Models.request_sender($http,"get","tags",function (data) {
-                            if (data.status){
-
-                                data.data.forEach(function (item) {
-                                    $scope.item_categories.push(item);
-                                });
-
-                                $scope.category_switch = 1;
-
-                                $timeout(function () {
-                                    Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
-                                        Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
-                                            $timeout(function () {
-                                                new Splide( '.splide',{
-                                                    autoWidth: true,
-                                                    pagination: false,
-                                                } ).mount();
-
-                                                $(".category-button").click(function () {
-                                                    $(".category-button").removeClass("uk-active");
-                                                    $(this).addClass("uk-active");
-
-                                                });
-
-
-                                            });
-                                        });
-                                    });
-                                });
-
-                            }
-                        },["'item_category'"]);
-
-
-
 
                         $timeout(function () {
                             altair_main_header.init();

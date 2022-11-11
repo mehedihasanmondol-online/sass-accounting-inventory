@@ -54,6 +54,7 @@ class SettingPropertyView{
     public $login_banner = true;
     public $favicon = true;
     public $email = true;
+    public $phone = true;
     public $company_name = true;
     public $construction_mode  =true;
     public $https = true;

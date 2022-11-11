@@ -829,6 +829,7 @@
 
                 // language switcher
                 altair_main_sidebar.lang_switcher();
+
             }
         },
         hide_sidebar: function() {

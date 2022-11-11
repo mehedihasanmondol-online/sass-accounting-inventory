@@ -13,14 +13,11 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
         Models.init_requirement();
         $scope.login_card_in_middle = function () {
             let height_of_window = $(window).height();
-            let card_height = $(".uk-container-center").closest("div").outerHeight();
+            let card_height = $(".login-container").closest("div").outerHeight();
             if (height_of_window > card_height){
                 let net_height = height_of_window - card_height;
                 if (Models.is_divisional(net_height,2)){
                     let one_side_height = net_height / 2;
-                    // $(".login_page").css({
-                    //     padding:one_side_height+"px 24px"
-                    // });
 
                     $(".login_page").addClass("middle-padding");
                     $(".dynamic-class").append(" .login_page.middle-padding{padding:"+one_side_height+"px 24px} ");
@@ -123,6 +120,9 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 $location.path(redirect_page);
 
                 altair_main_sidebar.init();
+
+                $rootScope.ecommerce_mode_checker();
+
 
 
             }
