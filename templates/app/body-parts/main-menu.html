@@ -8,3 +8,14 @@
     </li>
 
 </ul>
+
+<ul class="category-menu" ng-if="category_switch">
+    <li ng-repeat="menu in item_categories" class="">
+        <a href="shopping/((menu.tag))">
+            <span class="menu_icon"></span>
+            <span class="menu_title">((menu.tag))</span>
+        </a>
+
+    </li>
+
+</ul>

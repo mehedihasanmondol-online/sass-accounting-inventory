@@ -1,12 +1,16 @@
 
-
-<a href="/" class="uk-navbar-brand uk-padding-remove ((ecommerce_mode | if : 'uk-hidden' : 0 : ''))">
-    <img ng-src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="logo" width="71" height="15">
-</a>
 <!-- main sidebar switch -->
-<a href="#" aria-label="Main menu switch" id="sidebar_main_toggle" class="sSwitch sSwitch_left allow-offline ((ecommerce_mode | if : 'uk-hidden'))">
+<a href="#" ng-if="ecommerce_mode" aria-label="Main menu switch" id="sidebar_main_toggle" class="sSwitch sSwitch_left allow-offline   ((ecommerce_mode | if : 'uk-visible-small'))">
     <span class="sSwitchIcon"></span>
 </a>
+<a href="#" ng-if="!ecommerce_mode" aria-label="Main menu switch" id="sidebar_main_toggle" class="sSwitch sSwitch_left allow-offline">
+    <span class="sSwitchIcon"></span>
+</a>
+
+<a href="/" class="uk-navbar-brand uk-padding-remove ((ecommerce_mode | if : 'uk-hidden' : 0 : ''))">
+    <img ng-src="static/app/assets/img/default/default-logo.png?version=((AppVersion))" alt="logo" width="71" height="15">
+</a>
+
 <!-- secondary sidebar switch -->
 <a ng-if="document_switch && !shortcut_important_list_switch" href="#" aria-label="Secondary menu switch" id="sidebar_secondary_toggle" class="sSwitch sSwitch_right sidebar_secondary_check uk-hidden-large allow-offline">
     <span class="sSwitchIcon"></span>

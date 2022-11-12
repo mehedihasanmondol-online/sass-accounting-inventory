@@ -823,10 +823,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                 }
             });
 
+            $scope.branch_selectize_hidden();
+
 
         }
         else{
             $rootScope.ecommerce_mode = 0;
+            $scope.branch_selectize_visible();
         }
 
 
