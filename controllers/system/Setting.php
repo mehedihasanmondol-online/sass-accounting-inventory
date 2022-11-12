@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 8.1;
+    public $appVersion = 8.2;
 
 
     public $title = "digitCare ERP";
@@ -466,7 +466,7 @@ class Setting
 
     public function save_images(){
         $debugger = new Debugger();
-        if ($this->type == "software_favicon"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
+        if ($this->type == "software_favicon"  or $this->type == "software_logo"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
             $file_instance = new FileAction();
             $before_file = $_REQUEST['before_file'] ?? '';
             //upload  image

@@ -1091,7 +1091,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     if ($rootScope.basic_info !== undefined) {
                         if ($rootScope.basic_info.software_info !== undefined){
                             let software_info = $rootScope.basic_info.software_info;
-                            $(".sidebar_logo img").attr('src',software_info.logo);
+                            $(".sidebar_logo img,.uk-navbar-brand img").attr('src',software_info.logo);
                             $rootScope.currency = software_info.currency;
                         }
                     }
