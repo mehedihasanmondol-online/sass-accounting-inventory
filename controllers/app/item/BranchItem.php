@@ -511,6 +511,7 @@ class BranchItem
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
         $stock_required = $requirement['stock_required'] ?? 0;
         $inventory_type = $requirement['inventory_type'] ?? 0;
+        $shopping = $requirement['shopping'] ?? 0;
         $category_id = $requirement['category_id'] ?? '';
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
@@ -616,14 +617,14 @@ class BranchItem
         group_tag.tag like :group_keyword or 
         category_tag.tag like :category_keyword or 
         part_number_tag.tag like :part_keyword  
-        ) and branch_items.branch_id = :branch_id 
+        ) 
         ";
+
 
 
         $sql_data = array(
             ":active" => 1,
             ":assign" => 1,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
             ":name_keyword" => "%".$search_keyword."%",
             ":code_keyword" => "%".$search_keyword."%",
             ":barcode_keyword" => "%".$search_keyword."%",
@@ -633,6 +634,11 @@ class BranchItem
             ":part_keyword" => "%".$search_keyword."%",
             ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
+
+        if (!$shopping){
+            $sql .= " and branch_items.branch_id = :branch_id  ";
+            $sql_data[':branch_id'] = $this->assistant->client->logged_branch_id();
+        }
 
         if ($branch_item_ids){
             $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);

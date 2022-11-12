@@ -370,6 +370,10 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
        login_recommended_url:'templates/app/pages/login-recommend.html?version='+AppVersion,
        ecommerce_category:'templates/app/body-parts/ecommerce-category.html?version='+AppVersion,
        ecommerce_search_bar:'templates/app/body-parts/ecommerce-search-bar.html?version='+AppVersion,
+       ecommerce_navigator:'templates/app/body-parts/ecommerce-navigator.html?version='+AppVersion,
+       ecommerce_brand_filter:'templates/app/body-parts/ecommerce-brand-filter.html?version='+AppVersion,
+       ecommerce_group_filter:'templates/app/body-parts/ecommerce-group-filter.html?version='+AppVersion,
+       ecommerce_price_filter:'templates/app/body-parts/ecommerce-price-filter.html?version='+AppVersion,
    };
 
    $rootScope.active_status_action = function (exclude_pages=null) {
@@ -431,7 +435,7 @@ app.controller("install",['$scope','$http','$rootScope','service','$timeout',fun
 }]);
 
 // Page header to footer basic controller
-app.controller("basic",['$scope','$http','$rootScope','service','$location','$route','$timeout',function ($scope,$http,$rootScope,service,$location,$route,$timeout) {
+app.controller("basic",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     let non_requirement_pages = [
         'profile',
         'login',
@@ -536,50 +540,68 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $scope.main_menu_switch = 0;
     $scope.rootScope = $rootScope;
     $rootScope.category_switch = 0;
+    $rootScope.ecommerce_search_switch = 0;
+    $rootScope.navigator_switch = 0;
+    $rootScope.item_categories = [];
+    $rootScope.ecommerce_route = [];
 
     $rootScope.category_slide_init = function(){
         Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
-            Models.get_categories($http,$rootScope,function (categories) {
-                $scope.$applyAsync(function () {
-                    $rootScope.item_categories = categories;
-                    $timeout(function () {
-                        Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
-                            Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
-                                $timeout(function () {
-                                    new Splide( '.splide',{
-                                        autoWidth: true,
-                                        pagination: false,
-                                    } ).mount();
+            $timeout(function () {
+                Models.get_categories($http,$rootScope,function (categories) {
+                    $scope.$applyAsync(function () {
+                        $rootScope.item_categories = categories;
+                        $timeout(function () {
+                            Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
+                                Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
+                                    $timeout(function () {
+                                        new Splide( '.splide',{
+                                            autoWidth: true,
+                                            pagination: false,
+                                        } ).mount();
 
-                                    $(".category-button").click(function () {
-                                        $(".category-button").removeClass("uk-active");
-                                        $(this).addClass("uk-active");
+                                        $(".category-button").click(function () {
+                                            $(".category-button").removeClass("uk-active");
+                                            $(this).addClass("uk-active");
+                                        });
+
+                                        $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
+                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
+                                            $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
+                                        });
+
+                                        $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
+                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","15px");
+                                            $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
+                                        });
+
+                                        altair_uikit.reinitialize_grid_margin();
+
+
+
                                     });
-
-                                    $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
-                                        $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
-                                        $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
-                                    });
-
-                                    $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
-                                        $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","15px");
-                                        $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
-                                    });
-
-                                    altair_uikit.reinitialize_grid_margin();
-
-
-
                                 });
                             });
                         });
                     });
-                });
 
+                });
+            });
+
+        });
+
+    };
+    $rootScope.navigator_init = function(){
+        Models.script_load("static/app/assets/js/ng-functions/navigator.js",function () {
+            $scope.$applyAsync(function () {
+                $timeout(function () {
+
+                });
             });
         });
 
     };
+
     $rootScope.add_shopping_param = function(key,value){
         $rootScope.shopping_url_updater.params[key] = value;
         $rootScope.shopping_url_updater.execute();
@@ -589,25 +611,31 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             onInitialize:function () {
                 let that = this;
                 Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
-                    Models.get_categories($http,$rootScope,function (categories) {
-                        categories.forEach(function (item) {
-                            item.label = item.tag;
-                            item.value = item.id;
-                            that.addOption(item);
-                        });
-                        that.setValue("","silent");
-                    });
+                    $timeout(function () {
+                        Models.get_categories($http,$rootScope,function (categories) {
+                            categories.forEach(function (item) {
+                                item.label = item.tag;
+                                item.value = item.tag;
+                                that.addOption(item);
+                            });
 
+                            $rootScope.shopping_url_updater.set_search_param_from_url();
+                        });
+                    });
                 });
 
 
             },
             plugins: [],
             onChange:function (value) {
-                let search_instance = Models.get_selectize_instance("select.item-search-selectize");
-                if (search_instance){
-                    search_instance.clearOptions();
-                }
+                // let search_instance = Models.get_selectize_instance("select.item-search-selectize");
+                // if (search_instance){
+                //     search_instance.clearOptions();
+                // }
+                //
+
+                $rootScope.shopping_url_updater.params.category = value;
+                $rootScope.shopping_url_updater.execute();
             }
         });
 
@@ -639,13 +667,19 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         Models.custom_selectize(".item-search-selectize",{
             onInitialize:function(){
-                item_search_options.search(this,"")
+                item_search_options.search(this,"");
+                $rootScope.shopping_url_updater.set_search_param_from_url();
             },
             plugins: ["restore_on_backspace"],
             onType:function (value) {
                 item_search_options.search(this,value)
 
             },
+            onChange:function (value) {
+                console.log(value)
+                $rootScope.shopping_url_updater.params.keyword = value;
+                $rootScope.shopping_url_updater.execute();
+            }
         });
 
         $(".ecommerce-search-bar .md-top-bar").css("margin-left",$(".uk-navbar-brand").outerWidth());
@@ -653,6 +687,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
     };
+
+    $rootScope.shopping_url_param = false;
     
     $rootScope.shopping_url_updater = {
         default_params:{
@@ -665,30 +701,67 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         },
         execute:function () {
             let url = "/shopping";
-            if (!angular.equals(this.default_params,this.params)){
+            if (this.is_param_exist()){
                 url += "/"+ Object.values(this.params).join("/");
             }
-            $location.path(url);
-        }
+
+            $scope.$applyAsync(function () {
+                $location.path(url);
+            });
+
+        },
+        is_param_exist:function () {
+            return !angular.equals(this.default_params,this.params)
+        },
+        set_params_from_url:function () {
+            for (let key in this.default_params){
+                this.params[key] = $routeParams[key] || this.default_params[key];
+            }
+        },
+        set_category_param_from_url:function () {
+            if (this.default_params.category !== this.params.category ){
+                let category_selectize = Models.get_selectize_instance(".category-selectize");
+                if (category_selectize){
+                    category_selectize.addOption(
+                        {
+                            label:this.params.category,
+                            value:this.params.category,
+                        }
+                    );
+                    category_selectize.setValue(this.params.category,"silent");
+                }
+
+            }
+        },
+        set_search_param_from_url:function () {
+            if (this.default_params.keyword !== this.params.keyword ){
+                let search_selectize = Models.get_selectize_instance(".item-search-selectize");
+                if (search_selectize){
+                    search_selectize.addOption(
+                        {
+                            label:this.params.keyword,
+                            value:this.params.keyword,
+                        }
+                    );
+                    search_selectize.setValue(this.params.keyword,"silent");
+                }
+
+            }
+        },
+
     };
 
     $rootScope.shopping_url_updater.init();
 
-    $rootScope.shopping_url_updater.execute()
 
     $rootScope.footer_sections = [];
     $rootScope.dynamic_page_path = "";
     $rootScope.footer_init_permission_checker = function(){
         $scope.footer_switch = 0;
-        if (!Models.logged_user_id($rootScope) || Models.logged_user_type($rootScope) === "customer"){
-            $scope.footer_switch = 1;
-        }
+        $scope.footer_allow_pages = ["shopping"];
         let page_name = Models.page_name($location);
-        if (page_name === "login" || page_name === "logout" || page_name === "order"){
-            $scope.footer_switch = 0;
-        }
 
-        if (page_name === "shopping"){
+        if ($scope.footer_allow_pages.indexOf(page_name) !== -1) {
             $scope.footer_switch = 1;
         }
 
@@ -732,16 +805,32 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     };
 
     $rootScope.ecommerce_mode_checker = function(){
-        if ($rootScope.logged_user_type === 'customer' || !$rootScope.logged_user_type){
+        if (Models.logged_user_type($rootScope) === 'customer' || !Models.logged_user_type($rootScope)){
             Models.css_load("static/app/assets/css/pages/ecommerce.css",function () {
-                $("#page_content_inner").css("padding-top","50px");
                 Models.init_requirement();
             });
+
             $rootScope.ecommerce_mode = 1;
+            $rootScope.ecommerce_search_switch = 1;
+            $timeout(function () {
+                if (Models.page_name($location) === 'support'){
+                    $(".ecommerce-search-bar").addClass("uk-hidden");
+                    $("#page_content_inner").css("padding-top","0px");
+                }
+                else{
+                    $(".ecommerce-search-bar").removeClass("uk-hidden");
+                    $("#page_content_inner").css("padding-top","50px");
+                }
+            });
+
+
         }
         else{
             $rootScope.ecommerce_mode = 0;
         }
+
+
+
     };
 
     $scope.basic_info_init = function(){
@@ -1036,6 +1125,19 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
 
+    $scope.login_page_active = function(){
+        $("#header_main,#sidebar_main").addClass("uk-hidden");
+        $("#page_content").removeAttr("id");
+        $("body").addClass("login_page login_page_v2");
+    };
+
+    $scope.login_page_deactivate = function(){
+        $("#header_main,#sidebar_main").removeClass("uk-hidden");
+        $("#page_content").attr("id","page_content");
+        $("body").removeClass("login_page login_page_v2");
+    };
+
+
 
     $scope.login_check = function(){
         ///public page
@@ -1051,8 +1153,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         if(!$rootScope.basic_info.logged_user_id){
             // $location.path("/login");
-            $rootScope.logged = 0;
-            return false;
+            // $rootScope.logged = 0;
+            // return false;
         }
         else{
             $rootScope.logged = 1;
@@ -1060,12 +1162,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         }
     };
     $scope.page_controller = function(){
+        $scope.login_page_deactivate();
         Models.offline_db_init($scope,$http,function () {
            $scope.$applyAsync(function () {
                Models.get_basic_info($http,$rootScope,function (basic_data) {
-
-                   $rootScope.ecommerce_mode_checker();
-
                    Models.get_main_menus($http,$rootScope,function (menu_list) {
                        if (Models.logged_user_type($rootScope) !== 'admin'){
                            menu_list.forEach(function (item) {
@@ -1232,9 +1332,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                    });
 
-                   Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
-                       Models.user_location_activity($http,$scope,$rootScope);
-                   });
+
                });
            }) ;
         });
@@ -1329,8 +1427,19 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
             },[],other);
 
+            Models.get_basic_info($http,$rootScope,function (basic_data) {
+                $rootScope.ecommerce_mode_checker();
+                $rootScope.footer_init_permission_checker();
+
+                Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
+                    $timeout(function () {
+                        Models.user_location_activity($http,$scope,$rootScope);
+                    });
+
+                });
 
 
+            });
         }
 
         setTimeout(function () {

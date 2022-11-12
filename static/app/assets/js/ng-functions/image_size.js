@@ -1,6 +1,6 @@
 Models.image_size_by_block = function(block_number){
     let sizes = {
-        "1":"long",
+        "1":"over_long",
         "2":"rectangular",
         "3":"rectangular",
         "4":"square",
@@ -14,7 +14,7 @@ Models.image_size_by_block = function(block_number){
 Models.image_type_by_block = function(block_number){
     let result = null;
     let sizes = {
-        "1":"long",
+        "1":"over_long",
         "2":"rectangular",
         "3":"rectangular",
         "4":"square",
@@ -32,7 +32,7 @@ Models.image_type_by_block = function(block_number){
 Models.image_size_ratio = function(){
     let types = {
         over_long: {
-            width: 1220,
+            width: 2000,
             ratio: {
                 width: 1,
                 height: .2

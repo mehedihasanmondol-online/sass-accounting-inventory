@@ -1818,3 +1818,21 @@ footer li {
 footer li a {
 	color: #32577d;
 }
+
+.selectize-control.item-search-selectize {
+	margin-top: 0;
+}
+
+.item-search-selectize .selectize-input.items {
+	padding-top: 6px;
+	padding-bottom: 7px;
+}
+
+.ecommerce-search-bar .category-selectize .selectize-input.items {
+	padding-bottom: 0;
+	padding-top: 0;
+}
+
+.ecommerce-search-bar .selectize-control .selectize-input {
+	min-height: 36px;
+}

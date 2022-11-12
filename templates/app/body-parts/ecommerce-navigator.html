@@ -1,0 +1,10 @@
+<ul id="breadcrumbs" class="uk-padding-left uk-padding-right uk-margin-bottom" style="white-space: normal">
+    <li ng-repeat="item in ecommerce_route">
+        <a href=""><i class="material-icons">home</i> </a>
+    </li>
+    <li ng-repeat="item in ecommerce_route">
+        <a href="((item.link))" ng-if="item.click_able">((item.name))</a>
+        <span ng-if="!item.click_able">((item.name))</span>
+    </li>
+
+</ul>

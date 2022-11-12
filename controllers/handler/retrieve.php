@@ -907,6 +907,7 @@
                     $result = $request_instance->estimate_branch_items(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
                         "category_id" => $query_data['category_id'] ?? '',
+                        "shopping" => $query_data['shopping'] ?? '',
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }

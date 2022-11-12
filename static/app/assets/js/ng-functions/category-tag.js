@@ -9,7 +9,7 @@ Models.get_categories = function ($http,$rootScope,call_back) {
             if (data.status){
                 $rootScope.categories = [
                     {
-                        id:"",
+                        id:"All",
                         tag:"All"
                     }
                 ].concat(data.data);

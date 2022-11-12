@@ -5,7 +5,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $scope.total = 0;
     $scope.skip = 0;
     $scope.query_data = {
-        pos:true
+        shopping:true
     };
     $scope.next_load = 1;
     $scope.collection_name = "branch_items";
@@ -22,6 +22,9 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $scope.default_customer_id = "";
 
     $rootScope.category_switch = 1;
+    $scope.group_filter_switch = 0;
+    $scope.brand_filter_switch = 0;
+
 
     $scope.slider_init = function(){
         Models.request_sender($http,"get","get_slider",function (slider) {
@@ -60,6 +63,41 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         });
     };
 
+    $scope.filter_tags_load = function(){
+        Models.script_load("static/app/assets/js/ng-functions/search-filter-tag.js",function () {
+            Models.get_brands($http,$rootScope,function (data) {
+                $scope.item_brands = data;
+            });
+
+            Models.get_groups($http,$rootScope,function (data) {
+                $scope.item_groups = data;
+            });
+
+        });
+    };
+
+    $rootScope.shopping_url_updater.set_params_from_url();
+    if ($rootScope.shopping_url_updater.is_param_exist()){
+        $rootScope.shopping_url_param = true;
+        $rootScope.navigator_switch = 1;
+    }
+    else{
+        $rootScope.shopping_url_param = false;
+        $rootScope.navigator_switch = 0;
+    }
+
+    $rootScope.shopping_url_updater.set_search_param_from_url();
+    $rootScope.shopping_url_updater.set_category_param_from_url();
+
+    $rootScope.ecommerce_route = [
+        {
+            link:"products",
+            name:"Products",
+            click_able:true
+        },
+    ];
+
+    $scope.filter_tags_load();
 
     Models.script_load("static/app/assets/js/ng-functions/image_size.js",function () {
         Models.pos_resource(function () {
@@ -69,13 +107,13 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                     $scope.layout_type = $routeParams.layout;
                     $scope.layout_found = 1;
                 }
-
-
-                $scope.pos_switch = true;
                 Models.get_basic_info($http,$rootScope,function (data) {
                     $scope.software_info = Models.software_info($rootScope);
                     $rootScope.size_switch = $scope.software_info.item_additional_fields.size.active;
                     $rootScope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.group_filter_switch = $scope.software_info.item_additional_fields.group.active;
+                    $scope.brand_filter_switch = $scope.software_info.item_additional_fields.brand.active;
+
 
                     $scope.payment_selectize_init = function(){
                         let payment_template = $("#payment_form_template").html();
@@ -755,6 +793,8 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         });
                     };
 
+
+                    $scope.pos_switch = true;
 
 
                 });

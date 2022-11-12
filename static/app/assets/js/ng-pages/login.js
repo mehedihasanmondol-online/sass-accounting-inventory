@@ -3,13 +3,7 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
     let elements,body,page_content;
     let page_name = Models.page_name($location);
     $timeout(function () {
-        elements = $("#header_main,#sidebar_main");
-        body = $("body");
-        page_content = $("#page_content");
-        elements.addClass("uk-hidden");
-        page_content.removeAttr("id");
-        body.addClass("login_page login_page_v2");
-
+        $scope.login_page_active();
         Models.init_requirement();
         $scope.login_card_in_middle = function () {
             let height_of_window = $(window).height();
@@ -103,9 +97,7 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 }
 
 
-                elements.removeClass("uk-hidden");
-                page_content.attr("id","page_content");
-                body.removeClass("login_page login_page_v2");
+                $scope.login_page_deactivate();
 
                 if ($rootScope.logged_user_type === 'customer'){
                     Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {

@@ -200,7 +200,7 @@
 
 
 
-                <div ng-if="ecommerce_mode"  ng-include="index_resources.ecommerce_search_bar" onload="ecommerce_serach_bar_init()">
+                <div ng-if="ecommerce_mode && ecommerce_search_switch"  ng-include="index_resources.ecommerce_search_bar" onload="ecommerce_serach_bar_init()">
                     <!-- ecommerce search bar -->
                 </div>
 

@@ -114,7 +114,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                 else{
                     $scope.admin_home = 1;
                     if (!Models.logged_user_id($rootScope)){
-                        window.location = "login";
+                        $location.path("/shopping");
                     }
                     else{
                         let page_permission = Models.permission_of_part("dashboard",$rootScope);
@@ -204,10 +204,6 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
 
                             $scope.load_dashboard();
 
-
-
-
-
                         }
                         else{
                             $scope.loading = 0;
@@ -215,7 +211,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                             $scope.page_permission = 0;
 
                             if (Models.logged_user_type($rootScope) === 'customer'){
-                                $location.path("/invoice/sale")
+                                $location.path("/shopping")
                             }
                             else if (Models.logged_user_type($rootScope) === 'vendor'){
                                 $location.path("/bill/purchase")

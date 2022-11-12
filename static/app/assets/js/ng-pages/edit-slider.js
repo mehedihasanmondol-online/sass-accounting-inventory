@@ -9,7 +9,7 @@ app.register.controller("edit_slider",['$scope','$http','$rootScope','service','
                         Models.request_sender($http,"get","slider_info",function (data) {
                             $scope.item = data;
                             $timeout(function () {
-                                let upload_image_size = Models.get_upload_image_size("long");
+                                let upload_image_size = Models.get_upload_image_size("over_long");
 
 
                                 $(".dropify")
