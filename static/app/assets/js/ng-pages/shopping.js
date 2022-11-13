@@ -25,8 +25,10 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $scope.group_filter_switch = 0;
     $scope.brand_filter_switch = 0;
 
+    $scope.slider_type = $rootScope.mobile_device ? "mobile_main" : "main";
 
-    $scope.slider_init = function(){
+
+    $scope.slider_init = function(type){
         Models.request_sender($http,"get","get_slider",function (slider) {
             $scope.slider_loaded = true;
 
@@ -36,7 +38,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             else{
 
             }
-        },["'main'"]);
+        },["'"+type+"'"]);
 
     };
 
@@ -795,6 +797,9 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
 
 
                     $scope.pos_switch = true;
+
+
+                    altair_secondary_sidebar.init(true,function () {});
 
 
                 });

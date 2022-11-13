@@ -542,9 +542,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $rootScope.category_switch = 0;
     $rootScope.ecommerce_search_switch = 0;
     $rootScope.navigator_switch = 0;
+
     $rootScope.item_categories = [];
     $rootScope.ecommerce_route = [];
 
+    $rootScope.mobile_device = 0;
+    if ($window.width() <= 960){
+        $rootScope.mobile_device = 1;
+    }
 
     $rootScope.category_slide_init = function(){
         Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
@@ -609,8 +614,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     };
 
     $scope.ecommerce_search_bar_margin_set = function(){
-        $(".ecommerce-search-bar .md-top-bar").css("margin-left",$(".uk-navbar-brand").outerWidth());
+        $(".ecommerce-search-bar .md-top-bar").css("margin-left",175);
     };
+
     $rootScope.ecommerce_serach_bar_init = function(){
         Models.custom_selectize(".category-selectize",{
             onInitialize:function () {
@@ -674,6 +680,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             onInitialize:function(){
                 item_search_options.search(this,"");
                 $rootScope.shopping_url_updater.set_search_param_from_url();
+                $scope.ecommerce_search_bar_margin_set();
             },
             plugins: ["restore_on_backspace"],
             onType:function (value) {
@@ -687,7 +694,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
         });
 
-        $scope.ecommerce_search_bar_margin_set();
+
 
 
 

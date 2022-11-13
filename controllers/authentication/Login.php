@@ -240,7 +240,7 @@ class Login
         session_unset();
         $protocol = (new Server())->site_protocol();
         $main_domain = (new Client())->main_domain();
-        $root_path = $protocol.'://'.$main_domain.'/login';
+        $root_path = $protocol.'://'.$main_domain.'/shopping';
         $return_object['redirect_url'] = $root_path;
         return $return_object;
     }

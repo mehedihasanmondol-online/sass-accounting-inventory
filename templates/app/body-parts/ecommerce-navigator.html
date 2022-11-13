@@ -1,10 +1,14 @@
-<ul id="breadcrumbs" class="uk-padding-left uk-padding-right uk-margin-bottom" style="white-space: normal">
-    <li ng-repeat="item in ecommerce_route">
-        <a href=""><i class="material-icons">home</i> </a>
-    </li>
-    <li ng-repeat="item in ecommerce_route">
-        <a href="((item.link))" ng-if="item.click_able">((item.name))</a>
-        <span ng-if="!item.click_able">((item.name))</span>
-    </li>
+<div class="uk-position-relative">
+    <ul id="breadcrumbs" class="uk-padding-left uk-padding-right uk-margin-bottom" style="white-space: normal">
+        <li ng-repeat="item in ecommerce_route">
+            <a href=""><i class="material-icons">home</i> </a>
+        </li>
+        <li ng-repeat="item in ecommerce_route">
+            <a href="((item.link))" ng-if="item.click_able">((item.name))</a>
+            <span ng-if="!item.click_able">((item.name))</span>
+        </li>
 
-</ul>
+    </ul>
+
+    <button class="transparent-button ecommerce-filter-button uk-visible-small" data-uk-tooltip="" title="Filter" id="sidebar_secondary_toggle"><i class="material-icons md-icon">filter_list</i> </button>
+</div>

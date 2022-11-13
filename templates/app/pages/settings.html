@@ -195,7 +195,11 @@
                         <form class="software-logo" data-type="logo">
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-10-10 parsley-row">
-                                    <input type="file" class="dropify-logo" data-allowed-file-extensions="png" name="image" accept="image/png" data-default-file="((software.logo))">
+                                    <input type="file" class="dropify-logo" data-allowed-file-extensions="png jpg jpeg" name="image" accept="image/png, image/jpeg" data-default-file="((software.logo))" data-max-height="84" data-max-width="150" data-min-height="84" data-min-width="150">
+                                    <div>
+                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width">150</span> & </p>
+                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height">84</span></p>
+                                    </div>
                                     <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
                                 </div>
                             </div>

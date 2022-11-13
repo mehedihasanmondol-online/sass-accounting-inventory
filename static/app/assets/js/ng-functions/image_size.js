@@ -35,7 +35,7 @@ Models.image_size_ratio = function(){
             width: 2000,
             ratio: {
                 width: 1,
-                height: .2
+                height: .3
             }
         },
         long: {
