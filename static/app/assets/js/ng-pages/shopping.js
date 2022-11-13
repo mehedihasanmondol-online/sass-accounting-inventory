@@ -93,14 +93,9 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $rootScope.shopping_url_updater.set_search_param_from_url();
     $rootScope.shopping_url_updater.set_category_param_from_url();
 
+    $rootScope.ecommerce_route = $rootScope.navigation_generator($location);
+    console.log($rootScope.ecommerce_route)
 
-    $rootScope.ecommerce_route = [
-        {
-            link:"products",
-            name:"Products",
-            click_able:true
-        },
-    ];
 
     $scope.filter_tags_load();
 

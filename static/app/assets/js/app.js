@@ -551,6 +551,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         $rootScope.mobile_device = 1;
     }
 
+
     $rootScope.category_slide_init = function(){
         Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
             $timeout(function () {
@@ -607,6 +608,23 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         });
 
     };
+    $rootScope.navigation_generator = function($location){
+        $scope.path_array = $location.path().split("/");
+        $scope.path_array.shift();
+        $scope.routes = [];
+        $scope.path_array.forEach(function (path,index) {
+            $scope.routes.push(
+                {
+                    link:$scope.path_array.slice(0,index+1).join("/"),
+                    name:path,
+                    click_able:true
+                },
+            );
+        });
+        return $scope.routes;
+
+    };
+
 
     $rootScope.add_shopping_param = function(key,value){
         $rootScope.shopping_url_updater.params[key] = value;
