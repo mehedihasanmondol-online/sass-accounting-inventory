@@ -114,7 +114,13 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                 else{
                     $scope.admin_home = 1;
                     if (!Models.logged_user_id($rootScope)){
-                        $location.path("/shopping");
+                        if (Models.software_setting_by_key("ecommerce",$rootScope)){
+                            $location.path("/shopping");
+                        }
+                        else{
+                            window.location = "login";
+                        }
+
                     }
                     else{
                         let page_permission = Models.permission_of_part("dashboard",$rootScope);

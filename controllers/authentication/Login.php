@@ -240,7 +240,9 @@ class Login
         session_unset();
         $protocol = (new Server())->site_protocol();
         $main_domain = (new Client())->main_domain();
-        $root_path = $protocol.'://'.$main_domain.'/shopping';
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $root_path = $protocol.'://'.$main_domain.'/'.($setting_instance->ecommerce ? 'shopping' : 'login');
         $return_object['redirect_url'] = $root_path;
         return $return_object;
     }

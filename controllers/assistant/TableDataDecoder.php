@@ -14,6 +14,7 @@ class TableDataDecoder
     {
         $this->number_params = array(
             "https",
+            "ecommerce",
             "recurring_service",
             "service_notification",
             "due_notification",

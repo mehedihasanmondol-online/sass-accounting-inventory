@@ -23,7 +23,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                             $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                             $scope.inventory_type_tag_recommend = Models.inventory_type_tag_recommend($rootScope);
-
+                            $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
 
                             let item_id = $routeParams.item_id;
                             Models.request_sender($http,"get","item_info",function (data) {

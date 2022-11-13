@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 8.8;
+    public $appVersion = 8.9;
 
 
     public $title = "digitCare ERP";
@@ -28,6 +28,7 @@ class Setting
     public $company_name = "page71.org";
     public $construction_mode;
     public $https = 0;
+    public $ecommerce = 0;
     public $host_manager = 'vesta';
     public $multiple_branch = 1;
     public $business_type_id = 0;

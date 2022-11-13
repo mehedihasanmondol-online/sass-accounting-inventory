@@ -925,7 +925,7 @@ class SaleReturn
         $return_items = $return_item_instance->get_return_items($document_id);
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->branch_item_ids[] = $item['branch_item_id'];
         }

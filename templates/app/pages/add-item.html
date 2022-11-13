@@ -13,9 +13,18 @@
                                             <input class="md-input item-name-field" type="text" name="item_name" required  value="">
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row ((item_additional_fields.size.active | if : 'uk-hidden'))">
-                                            <label>Unit</label>
-                                            <input class="md-input" type="text" name="item_unit" required value="Pcs">
+                                        <div class="uk-width-large-1-1 parsley-row ">
+                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-width-medium-1-2 ((item_additional_fields.size.active | if : 'uk-hidden'))">
+                                                    <label>Unit</label>
+                                                    <input class="md-input" type="text" name="item_unit" required value="Pcs">
+                                                </div>
+                                                <div class="uk-width-medium-1-2" ng-if="ecommerce">
+                                                    <label>Weight per unit (KG)</label>
+                                                    <input class="md-input" type="text" name="weight_per_unit" required value="0">
+                                                </div>
+                                            </div>
+
                                         </div>
                                         <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.model_number.active">
                                             <label>Model number</label>
@@ -84,6 +93,18 @@
                                                 <button type="button" class="md-btn md-btn-wave waves-effect waves-button ((item.vat_type | if : 'uk-active' : 'percent'))" data-type="percent" style="min-width: auto;">%</button>
                                             </div>
                                         </div>
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="ecommerce">
+                                            <label>Short description</label>
+                                            <textarea id="short_description" data-word-count="" name="short_description"></textarea>
+                                            <div class="uk-text-small uk-text-muted" data-editor-id="short_description">
+                                                <div class="message"><span class="word-remaining">0</span> word remaining.</div>
+                                            </div>
+                                        </div>
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="ecommerce">
+                                            <label class="uk-margin-bottom uk-display-block uk-text-muted uk-text-small">Description</label>
+                                            <textarea id="description"  name="description" ></textarea>
+                                        </div>
+
                                         <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.batch.active">
                                             <label>Expire day</label>
                                             <input class="md-input" type="tel" name="expire_day">
@@ -173,7 +194,7 @@
                                 <div class="uk-width-large-1-2 uk-margin-top">
 
                                     <div class="uk-grid"  data-uk-grid-margin>
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-medium-10-10 parsley-row">
 
                                             <div class="uk-form-row">
                                                 <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
@@ -181,13 +202,38 @@
                                             </div>
 
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-medium-5-10 parsley-row">
                                             <h3 class="heading_a uk-margin-small-bottom">Image</h3>
-                                            <div class="item-image">
+                                            <div class="item-image image-by-size" data-image-type="square">
                                                 <input type="file" accept="image/*" class="dropify" name="image">
+                                            </div>
+                                            <div class="image-messages ">
+                                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
                                             </div>
 
                                         </div>
+                                        <div class="uk-width-medium-5-10" ng-if="ecommerce">
+                                            <h3 class="heading_a uk-margin-small-bottom">Video</h3>
+                                            <iframe class="uk-responsive-width item-video md-bg-grey-900" src="" frameborder="0" allowfullscreen></iframe>
+                                            <div class="uk-form-row uk-margin-top uk-margin-bottom">
+                                                <label>Youtube video id</label>
+                                                <input class="md-input item-video-field" type="text" name="video" value="((youtube_video_url))">
+
+                                            </div>
+                                        </div>
+
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="ecommerce">
+                                            <h3 class="heading_a uk-margin-small-bottom">Other image</h3>
+                                            <div class="more-item-image ">
+                                                <input type="file" class="multiple-file-uploader" name="images[]" placeholder="Add image" accept="image/*" multiple>
+                                                <div class="image-messages ">
+                                                    <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                                    <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <div class="uk-width-large-1-1 parsley-row">
                                             <h3 class="uk-accordion-title">Enrolment</h3>
                                             <div class="access-permission-branches">

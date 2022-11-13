@@ -45,6 +45,10 @@ trait ItemTrait
     public $country_of_origin = "";
     public $style = "";
     public $expire_day = "";
+    public $weight_per_unit = "";
+    public $short_description = "";
+    public $description = "";
+    public $video = "";
 
 }
 
@@ -103,6 +107,10 @@ class ItemView {
         $this->country_of_origin = "items.country_of_origin";
         $this->style = "items.style";
         $this->expire_day = "items.expire_day";
+        $this->weight_per_unit = "items.weight_per_unit";
+        $this->short_description = "items.short_description";
+        $this->description = "items.description";
+        $this->video = "items.video";
 
     }
 }

@@ -1147,7 +1147,7 @@ class Menu
             ),
             array(
                 "id" => 244,
-                "menu_name" => "Dynamic page manager",
+                "menu_name" => "Page manager",
                 "parent_id" => 239,
                 "link" => "dynamic-page-manager",
                 "icon" => "",
@@ -2033,6 +2033,17 @@ class Menu
             }
 
         }
+        if (!$setting_instance->ecommerce){
+            $exclude_links = ["courier-pricing-rules","couriers","product-sections","sliders","dynamic-page-manager","footer-sections"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
+            }
+
+        }
+
 
         if (!$setting_instance->doctor_and_patient){
             $index = $array_instance->index_number_in_array($list,"link","patient-report/statement");
@@ -2040,6 +2051,7 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+
         if (!$setting_instance->user_location_activity){
             $index = $array_instance->index_number_in_array($list,"link","user-location-activity");
             if (strlen($index)){
