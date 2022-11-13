@@ -573,12 +573,12 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                                         $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
                                             $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
-                                            $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
+                                            // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
                                         });
 
                                         $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
                                             $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","15px");
-                                            $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
+                                            // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
                                         });
 
                                         altair_uikit.reinitialize_grid_margin();
@@ -614,7 +614,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     };
 
     $scope.ecommerce_search_bar_margin_set = function(){
-        $(".ecommerce-search-bar .md-top-bar").css("margin-left",175);
+        // $(".ecommerce-search-bar .md-top-bar").css("margin-left",225);
     };
 
     $rootScope.ecommerce_serach_bar_init = function(){
