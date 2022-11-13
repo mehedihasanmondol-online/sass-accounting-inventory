@@ -909,7 +909,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         return;
                     }
 
-                    if ($rootScope.logged_user_type !== 'customer'){
+                    if ($rootScope.logged_user_type !== 'customer' && Models.logged_user_id($rootScope)){
                         $rootScope.branch_selectize_visible();
                     }
 
