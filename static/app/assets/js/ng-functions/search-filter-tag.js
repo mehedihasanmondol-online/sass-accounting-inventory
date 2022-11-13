@@ -8,10 +8,7 @@ Models.get_brands = function ($http,$rootScope,call_back) {
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
                 $rootScope.brands = [
-                    {
-                        id:"All",
-                        tag:"All"
-                    }
+
                 ].concat(data.data);
 
                 call_back($rootScope.brands);
@@ -28,10 +25,7 @@ Models.get_groups = function ($http,$rootScope,call_back) {
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
                 $rootScope.groups = [
-                    {
-                        id:"All",
-                        tag:"All"
-                    }
+
                 ].concat(data.data);
 
                 call_back($rootScope.groups);
@@ -48,10 +42,7 @@ Models.get_country_of_origins = function ($http,$rootScope,call_back) {
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
                 $rootScope.country_of_origins = [
-                    {
-                        id:"All",
-                        tag:"All"
-                    }
+
                 ].concat(data.data);
 
                 call_back($rootScope.country_of_origins);

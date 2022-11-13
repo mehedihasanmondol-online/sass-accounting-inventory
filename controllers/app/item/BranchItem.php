@@ -506,11 +506,18 @@ class BranchItem
         $array_instance = new ArrayAction();
         $inventory_type_recommended_tags = (new ItemInventoryType())->recommended_tags;
 
+        $ecommerce_category = $requirement['ecommerce_category'] ?? 0;
+        $ecommerce_group = $requirement['ecommerce_group'] ?? 0;
+        $ecommerce_brand = $requirement['ecommerce_brand'] ?? 0;
+        $ecommerce_keyword = $requirement['ecommerce_keyword'] ?? 0;
+
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = $ecommerce_keyword ? $ecommerce_keyword : $search_keyword;
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
         $stock_required = $requirement['stock_required'] ?? 0;
         $inventory_type = $requirement['inventory_type'] ?? 0;
+
         $shopping = $requirement['shopping'] ?? 0;
         $category_id = $requirement['category_id'] ?? '';
         if (gettype($branch_item_ids) != 'array'){
@@ -600,7 +607,7 @@ class BranchItem
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
-        left join tags as category_tag on category_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
         
@@ -657,8 +664,36 @@ class BranchItem
             $sql .= " and items.category_id = :category_id ";
             $sql_data[':category_id'] = $category_id;
 
+        }
+
+        if ($ecommerce_category){
+            $sql .= " and category_tag.tag = :category_name ";
+            $sql_data[':category_name'] = $ecommerce_category;
 
         }
+        if ($ecommerce_group){
+
+            if (gettype($ecommerce_group) != 'array'){
+                $ecommerce_group = explode(",",$ecommerce_group);
+            }
+            $join_groups = $this->assistant->crud->sql_in_maker($ecommerce_group);
+            $sql .= " and group_tag.tag in($join_groups) ";
+
+        }
+
+        if ($ecommerce_brand){
+
+            if (gettype($ecommerce_brand) != 'array'){
+                $ecommerce_brand = explode(",",$ecommerce_brand);
+            }
+            $join_brands = $this->assistant->crud->sql_in_maker($ecommerce_brand);
+            $sql .= " and brand_tag.tag in($join_brands) ";
+
+        }
+        
+
+        
+
 
 
 

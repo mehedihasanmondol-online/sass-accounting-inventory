@@ -27,18 +27,18 @@
     </div>
 
     <div class="uk-grid" data-uk-grid-margin>
-        <div class="uk-width-medium-2-10 uk-hidden-small" ng-if="shopping_url_param">
+        <div class="uk-width-medium-2-10 uk-hidden-small" ng-if="shopping_url_param  && !mobile_device">
             <div class="md-card" >
                 <div class="md-card-content">
-                    <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter">
+                    <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
                         <!-- brand filter -->
                     </div>
 
-                    <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter">
+                    <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
                         <!-- group filter -->
                     </div>
 
-                    <div ng-include="index_resources.ecommerce_price_filter">
+                    <div ng-include="index_resources.ecommerce_price_filter" onload="price_filter_loaded()">
                         <!-- price filter -->
                     </div>
 
@@ -179,18 +179,18 @@
 
     <aside id="sidebar_secondary" class="tabbed_sidebar">
         <div class="md-list-outside-inner">
-            <div class="uk-width-medium-2-10" ng-if="shopping_url_param">
+            <div class="uk-width-medium-2-10" ng-if="shopping_url_param && mobile_device">
                 <div class="md-card" >
                     <div class="md-card-content">
-                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter">
+                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
                             <!-- brand filter -->
                         </div>
 
-                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter">
+                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
                             <!-- group filter -->
                         </div>
 
-                        <div ng-include="index_resources.ecommerce_price_filter">
+                        <div ng-include="index_resources.ecommerce_price_filter" onload="price_filter_loaded()">
                             <!-- price filter -->
                         </div>
 

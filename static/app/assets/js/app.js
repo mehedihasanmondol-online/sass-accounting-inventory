@@ -250,7 +250,7 @@ var urls = {
     edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
     footer_sections:{"url":"/footer-sections","page":"data-table"},
 
-    shopping:{"url":"/shopping/:category?/:keyword?","page":"shopping"},
+    shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?","page":"shopping"},
 };
 
 
@@ -705,7 +705,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $rootScope.shopping_url_updater = {
         default_params:{
             category:'All',
-            keyword:"Any"
+            keyword:"Any",
+            brand:"Any",
+            min_price:"0",
+            max_price:"0",
+            group:"Any",
         },
         params:{},
         init:function () {

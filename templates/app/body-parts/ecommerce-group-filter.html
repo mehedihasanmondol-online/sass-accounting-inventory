@@ -1,7 +1,7 @@
 <div>
     <h3 class="heading_c">Groups</h3>
     <p ng-repeat="group in item_groups">
-        <input type="checkbox" id="group_((group.id))" data-md-icheck />
+        <input  class="group-checkbox"  type="checkbox" id="group_((group.id))" data-name="((group.tag))" data-md-icheck />
         <label for="group_((group.id))" class="inline-label">((group.tag))</label>
     </p>
     <hr class="md-hr uk-grid-divider">

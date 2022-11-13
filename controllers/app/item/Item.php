@@ -600,7 +600,7 @@ class Item
        
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
-        left join tags as category_tag on category_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
          where items.active = :active and 
         (
         items.name like :name_keyword or 

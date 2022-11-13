@@ -88,8 +88,11 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         $rootScope.navigator_switch = 0;
     }
 
+
+
     $rootScope.shopping_url_updater.set_search_param_from_url();
     $rootScope.shopping_url_updater.set_category_param_from_url();
+
 
     $rootScope.ecommerce_route = [
         {
@@ -100,6 +103,82 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     ];
 
     $scope.filter_tags_load();
+
+    $scope.brand_filter_loaded = function(){
+        $timeout(function () {
+            $rootScope.shopping_url_updater.params.brand.split(",").forEach(function (item) {
+                $(".brand-checkbox[data-name='"+item+"']").iCheck('check');
+            });
+            
+            $('.brand-checkbox').on('ifChanged', function(event){
+                $scope.$applyAsync(function () {
+                    let names = [];
+                    $('.brand-checkbox').each(function () {
+                        if ($(this).prop("checked")){
+                            names.push($(this).attr("data-name"));
+                        }
+                    });
+                    names = Models.unique_array(names);
+
+                    if (names.length){
+                        $rootScope.shopping_url_updater.params.brand = names.join(",");
+                    }
+                    else{
+                        $rootScope.shopping_url_updater.params.brand = $rootScope.shopping_url_updater.default_params.brand;
+                    }
+                    $rootScope.shopping_url_updater.execute();
+
+
+                });
+            });
+        },1000);
+
+    };
+    
+    $scope.group_filter_loaded = function(){
+        $timeout(function () {
+            $rootScope.shopping_url_updater.params.group.split(",").forEach(function (item) {
+                $(".group-checkbox[data-name='"+item+"']").iCheck('check');
+            });
+            
+            $('.group-checkbox').on('ifChanged', function(event){
+                $scope.$applyAsync(function () {
+                    let names = [];
+                    $('.group-checkbox').each(function () {
+                        if ($(this).prop("checked")){
+                            names.push($(this).attr("data-name"));
+                        }
+                    });
+                    names = Models.unique_array(names);
+
+                    if (names.length){
+                        $rootScope.shopping_url_updater.params.group = names.join(",");
+                    }
+                    else{
+                        $rootScope.shopping_url_updater.params.group = $rootScope.shopping_url_updater.default_params.group;
+                    }
+                    $rootScope.shopping_url_updater.execute();
+
+
+                });
+            });
+        },1000);
+
+    };
+
+    $scope.price_filter = function(){
+        $rootScope.shopping_url_updater.params.min_price = $("[name='min_price']").val();
+        $rootScope.shopping_url_updater.params.max_price = $("[name='max_price']").val();
+        $rootScope.shopping_url_updater.execute();
+    };
+
+    $scope.price_filter_loaded = function(){
+        $timeout(function () {
+            $("[name='min_price']").val($rootScope.shopping_url_updater.params.min_price);
+            $("[name='max_price']").val($rootScope.shopping_url_updater.params.max_price);
+        },1000);
+
+    };
 
     Models.script_load("static/app/assets/js/ng-functions/image_size.js",function () {
         Models.pos_resource(function () {
@@ -211,12 +290,20 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                     };
 
                     $scope.items_load = function(){
+                        $(".category-button[data-name='"+$rootScope.shopping_url_updater.params.category+"']").addClass("uk-active");
+
+                        $scope.merge_params_of_item_load = function(){
+                            if ($rootScope.shopping_url_updater.is_param_exist()){
+                                for (let key in $rootScope.shopping_url_updater.params){
+                                    if ($rootScope.shopping_url_updater.params[key] !== $rootScope.shopping_url_updater.default_params[key]){
+                                        $scope.query_data["ecommerce_"+key] = $rootScope.shopping_url_updater.params[key];
+                                    }
+                                }
+                            }
+                        };
                         $scope.contact_list_init = function(){
 
-                            let keyword_input = $(".header_main_search_input");
-                            if(keyword_input.length){
-                                $scope.query_data.search_keyword = keyword_input.val();
-                            }
+                            $scope.merge_params_of_item_load();
 
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 $timeout(function () {
@@ -241,17 +328,9 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                                 call_back();
                             });
                         };
+
                         $scope.contact_list_load = function(call_back=function () {}){
-
-                            let keyword_input = $(".header_main_search_input");
-                            if(keyword_input.length){
-                                $scope.query_data.search_keyword = keyword_input.val();
-                            }
-
-                            if($(".category-button.uk-active").length){
-                                $scope.query_data.category_id = $(".category-button.uk-active").attr("data-id");
-                            }
-
+                            $scope.merge_params_of_item_load();
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 call_back(data);
 
@@ -259,6 +338,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         };
 
                         $scope.contact_list_init();
+
                         $scope.inventory_type_selectize_init = function(){
                             $timeout(function () {
                                 Models.custom_selectize(".inventory-type-selectize",{
@@ -489,135 +569,6 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                             $scope.calculate();
                             Models.init_requirement();
                         };
-                        //
-
-                        $scope.hold_rows = [];
-                        $scope.add_to_hold = function(){
-                            let discount = $("[name='discount']").val();
-                            let cart_name = $("[name='cart_name']").val();
-                            let discount_type = $(".pos-discount-type button.uk-active").attr("data-type");
-                            let user_id = $(".cart-user-search").val();
-                            let items = {};
-                            for(let item of $scope.cart){
-                                items[item.branch_item_id] = {
-                                    quantity:item.quantity,
-                                    branch_item_size_id:item.branch_item_size_id,
-                                    branch_item_inventory_type_id:item.branch_item_inventory_type_id,
-                                };
-                            }
-                            let hold_data = {
-                                items:items,
-                                discount:discount,
-                                discount_type:discount_type,
-                                user_id: user_id,
-                                name:cart_name
-                            };
-                            let holds = $scope.holds();
-                            holds.push(hold_data);
-                            Cookies.set("holds",holds);
-                            $scope.clear_cart();
-                            Models.notify("Added in hold");
-                            $scope.hold_rows_details_data();
-                            let user_selector_1 = Models.get_selectize_instance($(".cart-user-search"));
-                            if (user_selector_1){
-                                user_selector_1.setValue("");
-                            }
-
-
-                        };
-                        $scope.holds = function(){
-                            let holds = [];
-                            let hold_cookies = Cookies.getJSON("holds");
-                            if (hold_cookies !== undefined){
-                                holds = hold_cookies;
-                            }
-                            return holds;
-                        };
-                        //
-                        $scope.hold_rows_details_data = function(){
-                            $scope.hold_rows = [];
-                            let branch_item_ids = [];
-                            let user_ids = [];
-                            for (let item of $scope.holds()){
-                                branch_item_ids = branch_item_ids.concat(Object.keys(item.items));
-                                user_ids.push(item.user_id);
-                            }
-
-                            Models.request_sender($http,"get","cart_users",function (response) {
-                                let users = response.data;
-
-                                Models.request_sender($http,"get","cart_items",function (response) {
-                                    let finds = response.data;
-                                    for(let item of $scope.holds()){
-                                        let item_keys = Object.keys(item.items);
-                                        let items_data = [];
-
-                                        for (let branch_item_id of item_keys){
-                                            let item_info = Models.filter_in_array(finds,{branch_item_id:branch_item_id});
-                                            item_info.quantity = item.items[branch_item_id].quantity;
-                                            item_info.branch_item_size_id = item.items[branch_item_id].branch_item_size_id;
-                                            item_info.branch_item_inventory_type_id = item.items[branch_item_id].branch_item_inventory_type_id;
-                                            items_data.push(item_info);
-
-                                        }
-                                        item.items_data = items_data;
-                                        let user_info = Models.filter_in_array(users,{user_id:item.user_id});
-                                        item.user_info = user_info;
-                                        $scope.hold_rows.push(item);
-                                    }
-
-
-                                },["'"+branch_item_ids+"'"]);
-
-
-
-                            },["'"+user_ids+"'"]);
-
-
-                        };
-
-                        $scope.hold_rows_details_data();
-                        $scope.restore_in_cart = function($index){
-                            let hold_data = $scope.hold_rows[$index];
-                            if (hold_data !== undefined){
-                                if (hold_data.user_info){
-                                    hold_data.user_info.label = hold_data.user_info.name;
-                                    hold_data.user_info.value = hold_data.user_info.user_id;
-                                    $(".cart-actions").each(function () {
-                                        let user_selector = $(this).find(".cart-user-search").get(0).selectize;
-                                        user_selector.addOption(hold_data.user_info);
-                                        user_selector.setValue(hold_data.user_info.user_id);
-                                    });
-
-                                }
-                                $timeout(function () {
-                                    $scope.clear_cart();
-                                    $("[name='discount']").val(hold_data.discount);
-                                    $(".pos-discount-type button").removeClass("uk-active");
-                                    $(".pos-discount-type button[data-type='"+hold_data.discount_type+"']").addClass("uk-active");
-
-                                    for(let cart_item of hold_data.items_data){
-                                        Cookies.set(cart_item.branch_item_id,{
-                                            "quantity": cart_item.quantity,
-                                            "branch_item_size_id": cart_item.branch_item_size_id || 0,
-                                            "branch_item_inventory_type_id": cart_item.branch_item_inventory_type_id || 0,
-                                        });
-                                    }
-                                    $scope.cart = hold_data.items_data;
-                                    $scope.calculate();
-                                    Models.init_requirement();
-                                    let holds = $scope.holds();
-                                    holds.splice($index,1);
-                                    Cookies.set("holds",holds);
-                                    $scope.hold_rows_details_data();
-                                });
-
-
-                            }
-                            else{
-                                Models.notify("Hold data undefined");
-                            }
-                        };
 
                         $scope.change_calculation = function(event){
                             if (event !== undefined){
@@ -626,14 +577,6 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                             }
 
                         };
-
-
-                        $(".hold-dropdown").on("show.uk.dropdown",function (e) {
-                            setTimeout(function () {
-                                $("input[name='cart_name']").focus();
-                            },500);
-
-                        });
 
                         $scope.payment_requirement = function(cart_actions){
                             let result = {
@@ -788,11 +731,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         $(".cart .uk-overflow-container").resize(function () {
                             Models.cart_items_columns_manage();
                         });
-                        /// document pos print
-                        $("#page_content").on("click",".pos-print",function () {
-                            Models.pos_print($http,$(this).attr("data-id"),$rootScope);
 
-                        });
                     };
 
 

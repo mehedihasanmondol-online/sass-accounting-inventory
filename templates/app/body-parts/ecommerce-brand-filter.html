@@ -1,7 +1,7 @@
 <div>
     <h3 class="heading_c">Brands</h3>
     <p ng-repeat="brand in item_brands">
-        <input type="checkbox" id="brand_((brand.id))" data-md-icheck />
+        <input class="brand-checkbox" type="checkbox" id="brand_((brand.id))" data-name="((brand.tag))" data-md-icheck />
         <label for="brand_((brand.id))" class="inline-label">((brand.tag))</label>
     </p>
     <hr class="md-hr uk-grid-divider">

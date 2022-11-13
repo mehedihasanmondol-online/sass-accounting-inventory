@@ -908,6 +908,10 @@
                         "search_keyword" => $query_data['search_keyword'] ?? '',
                         "category_id" => $query_data['category_id'] ?? '',
                         "shopping" => $query_data['shopping'] ?? '',
+                        "ecommerce_category" => $query_data['ecommerce_category'] ?? '',
+                        "ecommerce_group" => $query_data['ecommerce_group'] ?? '',
+                        "ecommerce_brand" => $query_data['ecommerce_brand'] ?? '',
+                        "ecommerce_keyword" => $query_data['ecommerce_keyword'] ?? '',
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }
