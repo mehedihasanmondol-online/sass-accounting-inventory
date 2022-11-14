@@ -1267,11 +1267,12 @@
 
 
 
-        function cart_items($branch_item_ids,$stock_required=1){
+        function cart_items($branch_item_ids,$stock_required=1,$shopping=0){
             $request_instance = new BranchItem();
             return $request_instance->estimate_branch_items(array(
                 "branch_item_ids" => $branch_item_ids,
                 "stock_required" => $stock_required,
+                "shopping" => $shopping,
             ),0,0,true)->conclusion();
 
         }

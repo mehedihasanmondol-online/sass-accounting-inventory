@@ -248,6 +248,10 @@
             <div ng-include="index_resources.login_recommended_url" onload="login_init()"></div>
         </div>
 
+        <!-- cart init -->
+        <div ng-include="'templates/app/body-parts/shopping-cart.html?version=((AppVersion))'" onload="load_cart()" ng-if="ecommerce_mode && ecommerce_cart_switch"></div>
+
+
         <div>
             <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()"></ng-include>
         </div>

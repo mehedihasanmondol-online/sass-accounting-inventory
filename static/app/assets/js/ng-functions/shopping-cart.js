@@ -1,4 +1,4 @@
-$rootScope.load_cart =  function(options = {}){
+Models.load_cart = function ($http,$rootScope,options = {}) {
     let default_options = {
         onInit:function () {
         },
@@ -10,10 +10,6 @@ $rootScope.load_cart =  function(options = {}){
 
     Object.assign(default_options,options);
 
-    default_options.onInit();
-
-    // for cart
-    $rootScope.cart_switch = 1;
     $rootScope.cart = [];
 
     let before_item = [];
@@ -36,14 +32,14 @@ $rootScope.load_cart =  function(options = {}){
                 $rootScope.cart.push(item);
             }
             else{
-                Cookies.remove(branch_item_id);
+                // Cookies.remove(branch_item_id);
             }
         }
 
         $rootScope.calculate();
         default_options.onCartItemsLoaded();
 
-    },["'"+before_item+"'"]);
+    },["'"+before_item+"'",0,1]);
 
     $rootScope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
         let branch_item_size_id = 0;
@@ -73,10 +69,6 @@ $rootScope.load_cart =  function(options = {}){
                     }
                 }
 
-
-
-
-
             }
 
             if ($rootScope.manufacture_switch){
@@ -100,6 +92,7 @@ $rootScope.load_cart =  function(options = {}){
             }
 
         }
+
         Models.add_to_cart($rootScope,$rootScope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
 
     };
@@ -119,6 +112,14 @@ $rootScope.load_cart =  function(options = {}){
         }
         else{
             $rootScope.delete_cart_item(index,branch_item_id);
+        }
+
+    };
+
+    $rootScope.change_calculation = function(event){
+        if (event !== undefined){
+            $rootScope.change_amount = Number($(event.target).val()) - $rootScope.net_payable_amount;
+
         }
 
     };
@@ -261,18 +262,6 @@ $rootScope.load_cart =  function(options = {}){
         },[],other);
     };
 
-    $timeout(function () {
-        Models.cart_size();
-        Models.cart_items_columns_manage();
+    default_options.onInit();
 
-    },1000);
-
-    $(window).resize(function () {
-        Models.cart_size();
-    });
-
-    $(".cart .uk-overflow-container").resize(function () {
-        Models.cart_items_columns_manage();
-    });
-
-};
+}

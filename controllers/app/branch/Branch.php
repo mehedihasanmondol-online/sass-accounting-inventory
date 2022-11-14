@@ -39,6 +39,7 @@ class Branch
     );
 
     public $default_branch_name = "Store delivery";
+    public $ecommerce_branch_name = "Website";
 
 
     public function __construct($connection = null)
@@ -111,12 +112,12 @@ class Branch
 
     }
 
-    public function default_branch(){
+    public function default_branch($name=""){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
         $sql = "
         where branches.name = :branch_name and branches.active != :delete ";
         $branch_by_name = $this->assistant->crud->retriever("branches",$columns,$sql,array(
-            ":branch_name" => $this->default_branch_name,
+            ":branch_name" => $name ? $name : $this->default_branch_name,
             ":delete" => 2,
         ));
 
@@ -134,6 +135,7 @@ class Branch
         }
 
     }
+
 
 
     function branches($type="branch"){

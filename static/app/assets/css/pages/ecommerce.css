@@ -97,3 +97,6 @@
     text-shadow: 0 0 2px black !important;
     display: inline-block !important;
 }
+.price-text{
+    font-size:30px
+}

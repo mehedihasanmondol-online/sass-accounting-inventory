@@ -178,6 +178,7 @@ class BranchItem
 
     }
 
+
     public function get_distributor_items(){
         $debugger = new Debugger();
 
@@ -234,8 +235,6 @@ class BranchItem
         );
 
         $filtered_data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
-
-
 
         $branch_item_ids = array();
         foreach ($filtered_data as $item){
@@ -402,6 +401,18 @@ class BranchItem
         return $branch_item_ids;
 
     }
+
+    public function get_branch_item_id($item_id,$branch_id){
+        $sql = "
+        where  branch_items.item_id = :item_id and branch_items.branch_id = :branch_id ";
+        $data = array(
+            ":item_id" => $item_id,
+            ":branch_id" => $branch_id,
+        );
+        $query_result = $this->assistant->crud->retriever("branch_items",'branch_item_id',$sql,$data);
+        return $query_result['branch_item_id'] ?? '';
+    }
+
 
 
 
@@ -642,9 +653,12 @@ class BranchItem
             ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
 
-        if (!$shopping){
-            $sql .= " and branch_items.branch_id = :branch_id  ";
-            $sql_data[':branch_id'] = $this->assistant->client->logged_branch_id();
+        $sql .= " and branch_items.branch_id = :branch_id  ";
+        $sql_data[':branch_id'] = $this->assistant->client->logged_branch_id();
+
+        if ($shopping){
+            $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->ecommerce_branch_name);
+            $sql_data[':branch_id'] = $default_branch['branch_id'] ?? '';
         }
 
         if ($branch_item_ids){

@@ -872,6 +872,39 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     };
 
+    $rootScope.ecommerce_cart_switch = 0;
+    $rootScope.ecommerce_cart_loaded = 0;
+    $scope.load_cart = function(){
+        Models.shopping_cart_resource(function () {
+            Models.script_load("static/app/assets/js/ng-functions/shopping-cart.js",function () {
+                $scope.$applyAsync(function () {
+                    Models.load_cart($http,$rootScope,{
+                        onInit:function () {
+                            $timeout(function () {
+                                Models.cart_size();
+                                Models.cart_items_columns_manage();
+
+                            },1000);
+
+                            $(window).resize(function () {
+                                Models.cart_size();
+                            });
+
+                            $(".cart .uk-overflow-container").resize(function () {
+                                Models.cart_items_columns_manage();
+                            });
+                        },
+                        onCartItemsLoaded:function () {
+                            $scope.$applyAsync(function () {
+                                $rootScope.ecommerce_cart_loaded = 1;
+                            })
+                        }
+                    });
+
+                });
+            });
+        });
+    };
     $scope.basic_info_init = function(){
         $("#sidebar_main,#header_main,.message-box").removeClass("uk-hidden-small");
         $("#page_content").removeClass("left-margin-remove-small");
@@ -1155,11 +1188,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $scope.ecommerce_mode_event = function(){
         if ($rootScope.ecommerce_mode){
+            $rootScope.ecommerce_cart_switch = 1;
 
         }
         else{
             $body.addClass('sidebar_main_open sidebar_main_swipe');
             altair_main_sidebar.init();
+            $rootScope.ecommerce_cart_switch = 0;
         }
     };
 

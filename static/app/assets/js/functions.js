@@ -6412,7 +6412,7 @@ Models.pos_resource = function(call_back){
         Models.multiple_script_loader([
             "static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js",
             "static/app/assets/js/plugins/jquery-pos-master/jquery.pos.js",
-            "static/app/assets/js/ng-functions/document.js",
+            "static/app/assets/js/ng-functions/sale-calculation.js",
             "static/app/assets/js/ng-functions/pos.js",
         ],function () {
             Models.handlebars_resource(function () {
@@ -6422,6 +6422,14 @@ Models.pos_resource = function(call_back){
         });
     });
 
+};
+
+Models.shopping_cart_resource = function(call_back){
+    Models.pos_resource(function () {
+        Models.script_load("static/app/assets/js/ng-functions/sale-order.js",function () {
+            call_back();
+        });
+    });
 };
 
 Models.sale_order_resource = function(call_back){

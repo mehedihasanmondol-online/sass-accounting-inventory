@@ -49,6 +49,10 @@
                             <!--Name-->
                             <h4 class="heading_c">((item.category_name))/((item.name))</h4>
                             <div class="uk-margin-top">
+                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
+                                <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
+                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
+
                                 <span class="uk-text-small  uk-badge uk-badge-success" ng-if="item.model != ''">((item.model_number)) </span>
                                 <span class="uk-text-small  uk-badge uk-badge-danger" ng-if="item.brand_name">((item.brand_name)) </span>
                             </div>
@@ -78,42 +82,69 @@
                             <div class="more_content " ng-bind-html="((item.short_description))"></div>
                             <div class="uk-margin-bottom"></div>
                             <!--Item price-->
-
-                            <div>
-                                <span class="uk-text-success uk-text-bold" ng-if="item.bonus_price > 0"  style="font-size:30px">((currency)) ((item.bonus_price | local_number))</span>
-                                <span class="uk-text-success uk-text-bold"  ng-if="item.bonus_price <= 0"  style="font-size:30px">((currency)) ((item.selling_price | local_number))</span>
-
-                            </div>
-                            <span ng-if="item.cash_back > 0" class="uk-badge uk-badge-warning uk-display-inline-block uk-margin-top uk-margin-bottom"> Cash back ((item.cash_back | local_number))%</span>
-                            <div class="" ng-if="item.bonus_quantity > 0">
-                                <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
-                                <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount | local_number)) ((currency))</span>
-                                <div class="uk-display-inline-block">Time remaining <span id="countDown" class="uk-display-inline-block uk-margin-left"></span></div>
+                            <div class="uk-text-muted uk-text-small uk-margin-bottom">
+                                <span ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
+                                <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
+                                <span ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
                             </div>
 
-                            <div class="uk-margin-top"></div>
-                            Add to cart
-                             add more
-                            <div class="md-card-list-item-date uk-margin-bottom ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
-                                <button href="#" class="transparent-button">
-                                    <i class="material-icons item-minus md-icon" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">remove</i>
-                                </button>
-                                <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
-                                <button class="transparent-button cart-item-add" data-item-id="((item.branch_item_id))">
-                                    <i class="material-icons item-plus md-icon" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event,true)">add</i>
-                                </button>
+                            <div class="price-text uk-text-success" ng-if="item.bonus_price <= 0">Price:
+                                ((item.selling_price)) ((currency))
                             </div>
-                             add to cart
-                            <div class="new-cart-button-area md-card-list-item-date  ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" >
-                                <button class="md-btn md-btn-success" data-uk-tooltip="" title="Add to cart" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event,true)" ><i class="material-icons md-24">add_shopping_cart</i> Add to cart </button>
-                            </div>
-                            <span class="uk-text-small uk-text-muted uk-display-block uk-margin-top uk-margin-bottom">Stock available: ((item.stock)) ((item.default_unit_name))</span>
+                            <div style="min-height: 22px;">
+                                <div class="price-text" ng-if="item.bonus_price > 0">
+                                    <div ng-if="item.promotion_category == 'ratio'">
+                                        <span  class="price-text uk-text-success"><del>((item.selling_price)) ((currency))</del></span>
+                                        <span class="uk-display-block ">
+                                            Price: ((item.bonus_price)) ((currency))
+                                        </span>
+                                    </div>
 
-                            <div class="((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
-                                <button class="md-btn md-btn-primary" data-ng-click="bag_open()">Checkout</button>
-                                <button class="md-btn md-btn-flat-primary" data-ng-click="previous_page()">Continue shoping</button>
+                                    <div ng-if="item.promotion_category == 'manual'">
+                                        <span  class="price-text uk-text-success">((item.selling_price)) ((currency))</span>
+                                        <div ng-repeat="bonus_rule in item.bonus_rules" class="uk-text-small uk-badge uk-badge-notification">
+                                            Buy: ((bonus_rule.sale_quantity))
+                                            <span ng-if="bonus_rule.bonus_type == 'amount'"> save ((bonus_rule.amount)) ((currency))</span>
+                                            <span ng-if="bonus_rule.bonus_type == 'quantity'"> get ((bonus_rule.amount)) free</span>
 
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="" ng-if="item.bonus_quantity > 0">
+                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
+                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
+                                </div>
                             </div>
+
+                            <div class="uk-display-inline-block" ng-if="item.bonus_quantity > 0">Time remaining <span id="countDown" class="uk-display-inline-block uk-margin-left"></span></div>
+
+
+                            <div ng-if="ecommerce_cart_loaded">
+                                <div class="uk-margin-top"></div>
+                                <!--Add to cart-->
+                                <!--add more-->
+                                <div class="md-card-list-item-date uk-margin-bottom ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
+                                    <button href="#" class="transparent-button">
+                                        <i class="material-icons item-minus md-icon" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">remove</i>
+                                    </button>
+                                    <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
+                                    <button class="transparent-button cart-item-add" data-item-id="((item.branch_item_id))">
+                                        <i class="material-icons item-plus md-icon" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event,true)">add</i>
+                                    </button>
+                                </div>
+                                <!--add to cart-->
+                                <div class="new-cart-button-area md-card-list-item-date  ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" >
+                                    <button class="md-btn md-btn-success" data-uk-tooltip="" title="Add to cart" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" ><i class="material-icons md-24">add_shopping_cart</i> Add to cart </button>
+                                </div>
+                                <div class="((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
+                                    <button class="md-btn md-btn-primary" data-ng-click="bag_open()">Checkout</button>
+                                    <button class="md-btn md-btn-flat-primary" data-ng-click="previous_page()">Continue shoping</button>
+
+                                </div>
+                            </div>
+
+
                             <div class="uk-grid uk-margin-top" data-uk-grid-margin="">
                                 <div ng-if="item.promotion_status == 1" class="uk-width-medium-1-2">
                                     <table class="uk-table">

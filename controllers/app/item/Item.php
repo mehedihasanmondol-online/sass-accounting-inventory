@@ -175,8 +175,19 @@ class Item
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
         $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
-        return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemEcommercePropertyView(),$this);
 
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->ecommerce_branch_name);
+
+        $branch_items = $branch_item_instance->estimate_branch_items(array(
+            "branch_item_ids" => $branch_item_instance->get_branch_item_id($this->item_id,$default_branch['branch_id'] ?? ''),
+            "shopping" => true
+        ),1)->data;
+
+
+        $item_info = $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemEcommercePropertyView(),$this);
+
+        return array_merge($item_info,$branch_items[0] ?? array());
     }
 
     public function update_config_properties($item_id){

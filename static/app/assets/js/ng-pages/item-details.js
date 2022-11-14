@@ -5,6 +5,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
     $scope.labor_cost_switch = 0;
     let item_id = $routeParams.item_id;
     $scope.customize_permission = 0;
+    $rootScope.rows = [];
     $scope.main_content_height_set = function(){
         let image_content = $(".image-content");
         let item_content = $(".item-content");
@@ -179,6 +180,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
                 Models.request_sender($http,"get","ecommerce_item_info",function (data) {
                     $scope.item = data;
+                    $rootScope.rows.push(data);
                     $timeout(function () {
                         $('.more_content').readmore({
                             speed: 100,
