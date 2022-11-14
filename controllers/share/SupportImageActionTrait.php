@@ -9,18 +9,18 @@
 trait SupportImageActionTrait
 {
 
-    public function save_images(){
+    public function save_images($input_name="",$support_id="",$prefix=""){
         $debugger = new Debugger();
         $file_instance = new FileAction();
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $time = $this->assistant->time->current_time_stamp();
         //upload document proof image
-        $upload_image = $file_instance->multiple_image_uploader("image","document proof");
+        $upload_image = $file_instance->multiple_image_uploader($input_name ? $input_name : "image",$prefix ? $prefix : "document proof");
         if ($upload_image->status){
             $upload_data = $upload_image->data;
             foreach ($upload_data as $image){
                 $support_image_instance->image = $image['file_path'];
-                $support_image_instance->support_id = $this->document_id;
+                $support_image_instance->support_id = $support_id ? $support_id :$this->document_id;
                 $support_image_instance->time = $time;
                 $support_image_instance->active = 1;
                 $support_image_instance->create();

@@ -12,6 +12,7 @@ class Item
     public $assistant;
 
     use \App\Item\Model\ItemTrait;
+    use SupportImageActionTrait;
 
     public $category = "";
     public $brand = "";
@@ -35,6 +36,7 @@ class Item
     public $size = "";
     public $size_ids = array();
     public $sizes = array();
+    public $images = array();
 
     public $stock_alerts = array();
 
@@ -142,6 +144,8 @@ class Item
             $this->inventory_type = join(",", $inventory_type_names);
             $this->inventory_types = $item_inventory_types;
         }
+
+        $this->images = (new SupportImage($this->assistant->crud->connection))->get_images($this->item_id);
         
         
         
@@ -1042,7 +1046,7 @@ class Item
                     $debugger_instance->add_message("Model number exist");
                 }
             }
-            $image_upload = $this->save_images();
+            $image_upload = $this->save_image();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
@@ -1076,6 +1080,15 @@ class Item
                     //save part number
                     $this->save_part_number();
                 }
+
+                if ($this->settings->ecommerce){
+                    // save more image preview
+                    $image_upload = $this->save_images("images",$this->item_id,"Item preview");
+                    if (!$image_upload->status){
+                        $debugger_instance->merge_issues_from_other($image_upload);
+                    }
+                }
+
 
 
                 //save branch item
@@ -1163,7 +1176,7 @@ class Item
                 }
             }
 
-            $image_upload = $this->save_images();
+            $image_upload = $this->save_image();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
@@ -1191,6 +1204,13 @@ class Item
                     $this->save_part_number();
                 }
 
+                if ($this->settings->ecommerce){
+                    // save more image preview
+                    $image_upload = $this->save_images("images",$this->item_id,"Item preview");
+                    if (!$image_upload->status){
+                        $debugger_instance->merge_issues_from_other($image_upload);
+                    }
+                }
 
 
                 // assign branch item
@@ -1706,6 +1726,10 @@ class Item
         $this->code = $_REQUEST['code'] ?? $this->code;
         $this->barcode = $_REQUEST['barcode'] ?? $this->barcode;
         $this->expire_day = $_REQUEST['expire_day'] ?? $this->expire_day;
+        $this->weight_per_unit = $_REQUEST['weight_per_unit'] ?? $this->weight_per_unit;
+        $this->short_description = $_REQUEST['short_description'] ?? $this->short_description;
+        $this->description = $_REQUEST['description'] ?? $this->description;
+        $this->video = $_REQUEST['video'] ?? $this->video;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){
@@ -1759,7 +1783,7 @@ class Item
 
         return $barcode;
     }
-    public function save_images(){
+    public function save_image(){
         $debugger = new Debugger();
         $file_instance = new FileAction();
 
@@ -1785,6 +1809,7 @@ class Item
 
         return $debugger;
     }
+
     public function delete($item_id){
         $debugger = new Debugger();
         try{

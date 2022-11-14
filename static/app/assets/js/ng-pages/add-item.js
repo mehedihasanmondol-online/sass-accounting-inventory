@@ -43,10 +43,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
 
                         }
                         $timeout(function () {
-                            $("#page_content").on("keyup",".item-video-field",function () {
-                                let url = "https://www.youtube.com/embed/"+$(this).val();
-                                $(".item-video").attr("src",url);
-                            });
+
 
                             Models.init_requirement();
                             altair_forms.textarea_autosize();
@@ -61,53 +58,53 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                             $(".image-messages .height").text(upload_image_size.height);
                             Models.dropify();
 
-                            Models.multiple_image_uploader().init({
-                                minHeight:upload_image_size.height,
-                                maxHeight:upload_image_size.height,
-                                minWidth:upload_image_size.width,
-                                maxWidth:upload_image_size.width,
-                            });
-
-
-                            let editor = Models.ck_editor_init();
-                            editor.init({
-                                element:"short_description",
-                                word_limit:$scope.short_description_word_limit,
-                                limit_counter:function(instance){
-                                    let message_elem = $("[data-editor-id='"+this.element+"']");
-                                    let value = instance.getData();
-                                    let count_word = Models.word_count(value);
-                                    if (count_word <= this.word_limit){
-                                        message_elem.find(".message").removeClass("uk-text-danger");
-                                    }
-                                    else{
-                                        message_elem.find(".message").addClass("uk-text-danger");
-                                    }
-                                    let remain = this.word_limit - count_word;
-                                    message_elem.find(".word-remaining").text(remain);
-                                },
-                                onInit:function (instance) {
-                                    ck_instance_short_desc = instance;
-                                    $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
-                                },
-                                onChange:function (instance) {
-                                    this.limit_counter(instance);
-                                }
-                            });
-
-                            $timeout(function () {
-                                editor.init({
-                                    element:"description",
-                                    onInit:function (instance) {
-                                        ck_instance_1 = instance;
-                                    },
+                            if ($scope.ecommerce){
+                                $("#page_content").on("keyup",".item-video-field",function () {
+                                    let url = "https://www.youtube.com/embed/"+$(this).val();
+                                    $(".item-video").attr("src",url);
                                 });
-                            },1000);
+                                Models.multiple_image_uploader().init({
+                                    minHeight:upload_image_size.height,
+                                    maxHeight:upload_image_size.height,
+                                    minWidth:upload_image_size.width,
+                                    maxWidth:upload_image_size.width,
+                                });
 
+                                let editor = Models.ck_editor_init();
+                                editor.init({
+                                    element:"short_description",
+                                    word_limit:$scope.short_description_word_limit,
+                                    limit_counter:function(instance){
+                                        let message_elem = $("[data-editor-id='"+this.element+"']");
+                                        let value = instance.getData();
+                                        let count_word = Models.word_count(value);
+                                        if (count_word <= this.word_limit){
+                                            message_elem.find(".message").removeClass("uk-text-danger");
+                                        }
+                                        else{
+                                            message_elem.find(".message").addClass("uk-text-danger");
+                                        }
+                                        let remain = this.word_limit - count_word;
+                                        message_elem.find(".word-remaining").text(remain);
+                                    },
+                                    onInit:function (instance) {
+                                        ck_instance_short_desc = instance;
+                                        $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                    },
+                                    onChange:function (instance) {
+                                        this.limit_counter(instance);
+                                    }
+                                });
 
-
-
-
+                                $timeout(function () {
+                                    editor.init({
+                                        element:"description",
+                                        onInit:function (instance) {
+                                            ck_instance_1 = instance;
+                                        },
+                                    });
+                                },1000);
+                            }
 
                             altair_forms.dynamic_fields_2();
                             Models.tags_maker("#item-size-selectize",{
@@ -239,6 +236,16 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
         other.data = {
             vat_type:vat_type,
         };
+
+        if ($scope.ecommerce){
+            other.data.short_description = ck_instance_short_desc.getData();
+            other.data.description = ck_instance_1.getData();
+            if (Models.word_count(other.data.short_description) > $scope.short_description_word_limit){
+                Models.notify("Too large short description");
+                return;
+            }
+        }
+
         if (!$scope.vat_switch){
             other.data.vat_amount = 0;
             other.data.vat = 0;

@@ -233,14 +233,55 @@
 
                                 </div>
 
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+                                <div class="uk-width-medium-5-10 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Default image</h3>
 
-                                    <div class="item-image">
+                                    <div class="item-image image-by-size" data-image-type="square">
                                         <input type="file" accept="image/*" data-default-file="((item.image))" class="dropify" name="image">
+                                    </div>
+                                    <div class="image-messages ">
+                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                    </div>
+                                </div>
+                                <div class="uk-width-medium-5-10 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Video</h3>
+                                    <iframe class="uk-responsive-width item-video md-bg-grey-900" src="" frameborder="0" allowfullscreen></iframe>
+                                    <div class="uk-form-row uk-margin-top uk-margin-bottom">
+                                        <label>Youtube video id</label>
+                                        <input class="md-input item-video-field" type="text" name="video" value="((youtube_video_url))">
+
                                     </div>
 
                                 </div>
+
+
+                                <div class="uk-width-medium-1-1 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom ">Other image</h3>
+
+                                    <div class="uk-grid" data-uk-grid-margin="" ng-if="item.images.length">
+                                        <div class="uk-width-medium-1-4 support-document-item uk-width-small-1-4 " ng-repeat="image_info in item.images">
+                                            <div class="md-card">
+                                                <div class="md-card-content">
+                                                    <div href="((image_info.image))" data-uk-lightbox="{group:'gallery'}">
+                                                        <img ng-src="((image_info.image))" alt="">
+                                                    </div>
+
+                                                    <span class="support-document-deleter" data-uk-tooltip="" title="Delete support document" data-id="((image_info.id))"><i class="material-icons">delete_forever</i> </span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="more-item-image heading_a_height_margin">
+                                        <input type="file" class="multiple-file-uploader" name="images[]" placeholder="Add image" accept="image/*" multiple>
+                                        <div class="image-messages ">
+                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
 
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <h3 class="uk-accordion-title">Enrolment</h3>

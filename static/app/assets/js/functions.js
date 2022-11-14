@@ -3403,7 +3403,10 @@ Models.ck_editor_init = function (size = "small") {
                 anchor:true,
                 onInit:function () {
 
-                }
+                },
+                onChange:function () {
+
+                },
             };
             this.script_load(function () {
                 Object.assign(default_options,options);
@@ -3415,6 +3418,9 @@ Models.ck_editor_init = function (size = "small") {
                 CKEDITOR.template_params = default_options.template_params;
                 let instance = CKEDITOR.replace( default_options.element );
                 default_options.onInit(instance);
+                instance.on("change",function () {
+                    default_options.onChange(instance);
+                });
 
             });
             return default_options;
@@ -3424,7 +3430,15 @@ Models.ck_editor_init = function (size = "small") {
     };
     return ck_editor;
 };
+Models.word_count = function(data){
+    let cont = data;
+    cont = cont.replace(/<[^>]*>/g," ");
+    cont = cont.replace(/\s+/g, ' ');
+    cont = cont.trim();
+    let n = cont.split(" ").length;
+    return n;
 
+};
 Models.number_conversion = function(number,type="e2b"){
     if (!Models.bangla_switch()){
         type = "b2e";
