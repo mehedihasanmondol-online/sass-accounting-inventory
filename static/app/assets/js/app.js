@@ -250,6 +250,7 @@ var urls = {
     edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
     footer_sections:{"url":"/footer-sections","page":"data-table"},
 
+    item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?","page":"shopping"},
 };
 
@@ -457,6 +458,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "company",
         "switch-site",
         "shopping",
+        "item-details",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [

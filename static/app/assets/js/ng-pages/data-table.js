@@ -2657,5 +2657,4 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
     });
 
-
 }]);

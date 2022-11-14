@@ -37,6 +37,7 @@ class Item
     public $size_ids = array();
     public $sizes = array();
     public $images = array();
+    public $rating_info = array();
 
     public $stock_alerts = array();
 
@@ -152,6 +153,29 @@ class Item
 
 
         return true;
+
+    }
+
+    public function get_ecommerce_item($item_id){
+        $item_info = $this->assistant->crud->retriever("items","item_id",
+            "
+            where items.code = :item_id or items.model_number = :item_id or items.item_id = :item_id 
+            "
+            ,array(
+            ":item_id" => $item_id
+        ));
+        $this->item_id = $item_info['item_id'] ?? '';
+        if ($this->item_id){
+            $this->update_properties($this->item_id);
+        }
+
+        $this->rating_info = (new ItemReview($this->assistant->crud->connection))->item_rating_data($this->item_id);
+
+        $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
+        $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
+        $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
+        $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
+        return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemEcommercePropertyView(),$this);
 
     }
 

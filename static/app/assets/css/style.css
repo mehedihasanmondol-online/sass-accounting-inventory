@@ -1840,3 +1840,10 @@ footer li a {
 .ecommerce-search-bar .selectize-control .selectize-input {
 	min-height: 36px;
 }
+
+.image-by-size img {
+	width: 100%;
+	height: auto;
+	max-height: 100%;
+	max-width: 100%;
+}

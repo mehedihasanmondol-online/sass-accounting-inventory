@@ -6535,9 +6535,7 @@ Models.data_table_resource = function(call_back){
         "static/app/assets/js/custom/datatables/datatables.uikit.min.js",
         "static/app/assets/js/pages/plugins_datatables.js",
     ],function () {
-        Models.handlebars_resource(function () {
-            call_back();
-        });
+        call_back();
 
     });
 

@@ -79,3 +79,21 @@
     padding-left: 0 !important;
     padding-right: 0 !important;
 }
+
+.video-thumbnail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    border: 1px solid #cecece;
+    height: calc(100% - 12px) !important;
+    margin-left: 5px;
+    margin-bottom: 10px;
+    width: calc(100% + -2px);
+    cursor: pointer;
+}
+
+.rapStar {
+    text-shadow: 0 0 2px black !important;
+    display: inline-block !important;
+}

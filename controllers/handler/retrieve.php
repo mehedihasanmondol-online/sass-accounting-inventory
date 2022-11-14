@@ -1011,6 +1011,15 @@
                     $result = $request_instance->data_table_format_list()->data;
                 }
             }
+            elseif ($table_name == "item_reviews"){
+                if ($data_table_request){
+                    $request_instance = new ItemReview();
+                    $result = $request_instance->data_table_format_list(array(
+                        "item_id" => $query_data['item_id'] ?? ''
+                    ))->data;
+                }
+            }
+
 
 
 
@@ -1344,6 +1353,11 @@
             $request_instance->update_properties($item_id);
             return $request_instance->get_item();
         }
+
+        function ecommerce_item_info($item_id){
+            return (new Item())->get_ecommerce_item($item_id);
+        }
+
 
         function service_info($id){
             $request_instance = new Service();

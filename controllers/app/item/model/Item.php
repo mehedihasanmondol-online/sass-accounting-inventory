@@ -329,5 +329,11 @@ class ItemPropertyView extends ItemView {
     public $barcode_blob = true;
     public $images = true;
 
+}
+
+class ItemEcommercePropertyView extends ItemPropertyView {
+    public $rating_info = true;
+
 
 }
+

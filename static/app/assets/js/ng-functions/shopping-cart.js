@@ -1,0 +1,278 @@
+$rootScope.load_cart =  function(options = {}){
+    let default_options = {
+        onInit:function () {
+        },
+        onCartItemsLoaded:function () {
+
+        }
+
+    };
+
+    Object.assign(default_options,options);
+
+    default_options.onInit();
+
+    // for cart
+    $rootScope.cart_switch = 1;
+    $rootScope.cart = [];
+
+    let before_item = [];
+    let cookies = Cookies.getJSON();
+    // console.log(cookies);
+    for (let x in cookies){
+        if(x !== 'PHPSESSID' && x !== 'holds' && x !== 'logged_user_id'){
+            before_item.push(x);
+        }
+    }
+
+    Models.request_sender($http,"get","cart_items",function (response) {
+        for (let branch_item_id of before_item){
+            let item = Models.filter_in_array(response.data,{branch_item_id:branch_item_id});
+            if (item){
+                let cart_ob = cookies[branch_item_id];
+                item.quantity = cart_ob.quantity;
+                item.branch_item_size_id = cart_ob.branch_item_size_id;
+                item.branch_item_inventory_type_id = cart_ob.branch_item_inventory_type_id;
+                $rootScope.cart.push(item);
+            }
+            else{
+                Cookies.remove(branch_item_id);
+            }
+        }
+
+        $rootScope.calculate();
+        default_options.onCartItemsLoaded();
+
+    },["'"+before_item+"'"]);
+
+    $rootScope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
+        let branch_item_size_id = 0;
+        let branch_item_inventory_type_id = 0;
+        if (quantity === ''){
+            quantity = 1;
+        }
+        quantity = Number(quantity);
+
+        if ($event){
+            $event.stopImmediatePropagation();
+            if ($rootScope.size_switch){
+                let size_selectize = Models.get_selectize_instance($($event.target).closest(".products-item").find("select.size-selectize"));
+                if (size_selectize){
+                    branch_item_size_id = size_selectize.getValue();
+                    if (branch_item_size_id === ''){
+                        Models.notify("Select a size first");
+                        return false;
+                    }
+                }
+                else{
+                    let cookie = Cookies.get(branch_item_id);
+
+                    if (cookie !== undefined){
+                        cookie = JSON.parse(cookie);
+                        branch_item_size_id = cookie.branch_item_size_id;
+                    }
+                }
+
+
+
+
+
+            }
+
+            if ($rootScope.manufacture_switch){
+                let inventory_type_selectize = Models.get_selectize_instance($($event.target).closest(".products-item").find("select.inventory-type-selectize"));
+                if (inventory_type_selectize){
+                    branch_item_inventory_type_id = inventory_type_selectize.getValue();
+                    if (branch_item_inventory_type_id === ''){
+                        Models.notify("Select a inventory type first");
+                        return false;
+                    }
+                }
+                else{
+                    let cookie = Cookies.get(branch_item_id);
+
+                    if (cookie !== undefined){
+                        cookie = JSON.parse(cookie);
+                        branch_item_inventory_type_id = cookie.branch_item_inventory_type_id;
+                    }
+                }
+
+            }
+
+        }
+        Models.add_to_cart($rootScope,$rootScope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
+
+    };
+    $rootScope.delete_cart_item = function($index,branch_item_id){
+        $rootScope.cart.splice($index, 1);
+        Cookies.remove(branch_item_id);
+        $rootScope.calculate();
+    };
+    $rootScope.left_to_cart = function(branch_item_id,$event){
+        $event.stopImmediatePropagation();
+        let index = Models.index_number($rootScope.cart,"branch_item_id",branch_item_id);
+        let item = $rootScope.cart[index];
+        let before_quantity = item.quantity;
+        let net_quantity = Number(before_quantity)-1;
+        if(net_quantity > 0 ){
+            Models.add_to_cart($rootScope,$rootScope, branch_item_id,net_quantity,true,null,item.branch_item_size_id,item.branch_item_inventory_type_id);
+        }
+        else{
+            $rootScope.delete_cart_item(index,branch_item_id);
+        }
+
+    };
+    
+    $rootScope.calculate = function(){
+        let calculation = Models.invoice_bill_calculation($rootScope,true,$rootScope.cart);
+        let calculate_data = calculation.calculation();
+        $rootScope.grand_total = calculate_data.grand_total;
+        $rootScope.actual_total_price = calculate_data.actual_total_price;
+        $rootScope.total_item = $rootScope.cart.length;
+        $rootScope.net_payable_amount = calculate_data.net_payable_amount;
+        $rootScope.round_amount = calculate_data.round_amount;
+        $rootScope.total_vat = calculate_data.total_vat;
+        $rootScope.discount = calculate_data.discount;
+        $rootScope.offer_discount = calculate_data.offer_discount;
+        $rootScope.total_bonus_amount = calculate_data.total_bonus_amount;
+        // $('.odometer').html($rootScope.total_amount);
+
+
+        if ($rootScope.cart.length){
+            $rootScope.change_calculation();
+        }
+
+        Models.init_requirement();
+        if (!$rootScope.cart.length){
+            Models.cart_size();
+        }
+
+
+    };
+    $rootScope.clear_cart = function(){
+        for (let item of $rootScope.cart){
+            Cookies.remove(item.branch_item_id);
+        }
+        $rootScope.cart = [];
+        $("[name='discount']").val("");
+        $rootScope.calculate();
+        Models.init_requirement();
+    };
+
+    $rootScope.submit = function($event){
+        let logged_user_type = Models.logged_user_type($rootScope);
+        if (!Models.logged_user_id($rootScope)){
+            Models.notify("Your are not logged yet!. <a href='login'>Login</a> required, if you want to checkout");
+            return;
+        }
+        let cart_actions = $($event.target).closest(".cart-actions");
+        let form = cart_actions.find(".checkout-form");
+        let other = {
+            form_name:form,
+            data:{
+                type_option:"sale",
+                document_type:"invoice",
+            }
+        };
+
+
+        let payment_requirement = $rootScope.payment_requirement(cart_actions);
+        Object.assign(other.data,payment_requirement);
+        if (!payment_requirement.bank_id){
+            Models.notify("Payment method required");
+            return;
+        }
+
+        if (!payment_requirement.receiver_id){
+            Models.notify("Customer required");
+            return;
+        }
+
+        let data_list = [];
+        for (let item of $rootScope.cart){
+            let rate = item.selling_price;
+
+            data_list = data_list.concat([
+                {
+                    name:"branch_item_id[]",
+                    value: item.branch_item_id
+                },
+                {
+                    name:"rate[]",
+                    value: rate
+                },
+                {
+                    name:"quantity[]",
+                    value: item.quantity
+                },
+                {
+                    name:"item_unit[]",
+                    value: item.default_unit_id
+                },
+                {
+                    name:"item_size[]",
+                    value: item.branch_item_size_id
+                },
+                {
+                    name:"item_inventory_type[]",
+                    value: item.branch_item_inventory_type_id
+                },
+
+
+                {
+                    name:"commission[]",
+                    value: 0
+                },
+
+            ]);
+
+        }
+        other.data_list = data_list;
+        let discount = $(".calculation").find("[name='discount']").val();
+        let discount_type = $(".discount-type .uk-active").attr("data-type");
+        other.data.discount = discount;
+        other.data.discount_type = discount_type;
+        $(".pos-payment-button").text("Loading...");
+        $rootScope.rootScope = $rootScope;
+        Models.request_sender($http,"post","order",function (response) {
+            if(response.status){
+                $(".pos-payment-button").text("Payment");
+                $rootScope.clear_cart();
+                $rootScope.sales_rows.unshift(response.data);
+
+                /// update stock by last stock updates from response data
+                Models.update_stocks($rootScope,response.stock_updates,$rootScope.rows);
+
+                // $rootScope.bag_switch();
+                $(".procceed-buttons").each(function () {
+                    let user_selectize = Models.get_selectize_instance($(this).find(".user-selector"));
+                    if (user_selectize){
+                        user_selectize.setValue($rootScope.default_customer_id);
+                    }
+                });
+
+                $("[name='cash_given']").val('');
+
+                Models.pos_print($http,response.data.document_id,$rootScope);
+            }
+            else{
+                $(".pos-payment-button").text("Failed");
+            }
+        },[],other);
+    };
+
+    $timeout(function () {
+        Models.cart_size();
+        Models.cart_items_columns_manage();
+
+    },1000);
+
+    $(window).resize(function () {
+        Models.cart_size();
+    });
+
+    $(".cart .uk-overflow-container").resize(function () {
+        Models.cart_items_columns_manage();
+    });
+
+};
