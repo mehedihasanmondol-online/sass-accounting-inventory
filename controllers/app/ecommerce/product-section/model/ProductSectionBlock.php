@@ -68,6 +68,7 @@ class ProductSectionBlockDataTableView extends ProductSectionBlock {
         $this->name = "product_section_blocks.name";
         $this->time = "product_section_blocks.time";
         $this->active = "product_section_blocks.active";
+        $this->block_type = "product_section_blocks.block_type";
 
     }
 }

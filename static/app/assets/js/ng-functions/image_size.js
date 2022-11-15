@@ -1,32 +1,23 @@
-Models.image_size_by_block = function(block_number){
-    let sizes = {
-        "1":"over_long",
-        "2":"rectangular",
-        "3":"rectangular",
-        "4":"square",
-        "5":"square",
-        "6":"square",
-    };
-    let type = sizes[block_number.toString()];
-    return image_size = Models.get_upload_image_size(type);
 
+Models.image_sizes = {
+    "1":"over_long",
+    "2":"rectangular",
+    "3":"rectangular",
+    "4":"square",
+    "5":"square",
+    "6":"square",
+    "7":"square",
+    "8":"square",
+    "9":"square",
+    "10":"square",
+};
+
+Models.image_size_by_block = function(block_number){
+    let type = Models.image_sizes[block_number.toString()];
+    return Models.get_upload_image_size(type);
 };
 Models.image_type_by_block = function(block_number){
-    let result = null;
-    let sizes = {
-        "1":"over_long",
-        "2":"rectangular",
-        "3":"rectangular",
-        "4":"square",
-        "5":"square",
-        "6":"square",
-    };
-    let type = sizes[block_number.toString()];
-    if (type !== undefined){
-        result = type;
-    }
-    return result;
-
+    return Models.image_sizes[block_number.toString()];
 };
 
 Models.image_size_ratio = function(){

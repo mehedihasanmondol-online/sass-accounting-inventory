@@ -33,10 +33,10 @@ app.register.controller("add_product_section_block",['$scope','$http','$rootScop
                                         label:"Item",
                                         value:"item",
                                     },
-                                    {
-                                        label:"Flash sale",
-                                        value:"flash_sale",
-                                    },
+                                    // {
+                                    //     label:"Flash sale",
+                                    //     value:"flash_sale",
+                                    // },
                                 ],
                                 onInitialize:function(){
                                     this.setValue('image');

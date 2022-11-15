@@ -572,6 +572,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"active",
                                     name:"Active"
                                 },
+                                {
+                                    label:"block_per_line",
+                                    name:"Block per line"
+                                },
+
 
 
                                 {
@@ -726,8 +731,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"active",
                                     name:"Active"
                                 },
-
-
+                                {
+                                    label:"block_type",
+                                    name:"Block type"
+                                },
                                 {
                                     label:"time",
                                     name:"Time"

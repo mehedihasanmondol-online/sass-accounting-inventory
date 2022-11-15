@@ -42,10 +42,10 @@ app.register.controller("edit_product_section_block",['$scope','$http','$rootSco
                                         label:"Item",
                                         value:"item",
                                     },
-                                    {
-                                        label:"Flash sale",
-                                        value:"flash_sale",
-                                    },
+                                    // {
+                                    //     label:"Flash sale",
+                                    //     value:"flash_sale",
+                                    // },
                                 ],
                                 onInitialize:function(){
                                     this.setValue($scope.block.block_type);

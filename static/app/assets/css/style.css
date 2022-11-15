@@ -1847,3 +1847,7 @@ footer li a {
 	max-height: 100%;
 	max-width: 100%;
 }
+
+.padding-like-main-header{
+	padding: 0 25px;
+}

@@ -16,6 +16,9 @@ trait ProductSectionTrait{
     public $priority = "";
     public $time = "";
     public $active = "";
+    public $small_device_width = "";
+    public $medium_device_width = "";
+    public $large_device_width = "";
 }
 
 class ProductSection{
@@ -46,6 +49,9 @@ class ProductSectionView extends ProductSection {
        $this->block_per_line = "product_sections.block_per_line";
        $this->time = "product_sections.time";
        $this->active = "product_sections.active";
+       $this->small_device_width = "product_sections.small_device_width";
+       $this->medium_device_width = "product_sections.medium_device_width";
+       $this->large_device_width = "product_sections.large_device_width";
 
     }
 }
@@ -60,6 +66,9 @@ class ProductSectionListView extends ProductSection {
         $this->block_per_line = "product_sections.block_per_line";
         $this->time = "product_sections.time";
         $this->active = "product_sections.active";
+        $this->small_device_width = "product_sections.small_device_width";
+        $this->medium_device_width = "product_sections.medium_device_width";
+        $this->large_device_width = "product_sections.large_device_width";
 
     }
 }

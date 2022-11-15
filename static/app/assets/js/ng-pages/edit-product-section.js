@@ -21,6 +21,29 @@ app.register.controller("edit_product_section",['$scope','$http','$rootScope','s
                         this.setValue($scope.product_section.layout_type);
                     }
                 });
+                let device_width_options = [
+                    // {
+                    //     label:"10/1",
+                    //     value:"1"
+                    // },
+
+                ];
+
+                for (let i = 1; i <= 10; i++){
+                    device_width_options.push({
+                        label:"10/"+i,
+                        value:i
+                    });
+                }
+
+                Models.custom_selectize(".device-width-selectize",{
+                    options:device_width_options,
+                    sortField:false,
+                    onInitialize:function () {
+                        this.setValue($(this.$input).attr("data-default-value"));
+                    }
+                });
+
 
 
 
@@ -32,7 +55,7 @@ app.register.controller("edit_product_section",['$scope','$http','$rootScope','s
             let others = {
                 form_name:".edit-product-section",
                 data: {
-                    section_id:$routeParams.id,
+                    id:$routeParams.id,
                     edit:1,
                 }
             };

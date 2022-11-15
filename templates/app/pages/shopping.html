@@ -1,4 +1,5 @@
 <div id="page_content_inner" ng-controller="shopping" class="uk-padding-horizontal-remove-small">
+
     <div ng-if="category_switch"  ng-include="index_resources.ecommerce_category" onload="category_slide_init()">
         <!-- category slide -->
     </div>
@@ -25,152 +26,155 @@
             Loading...
         </div>
     </div>
+    <div class="padding-like-main-header">
+        <div class="uk-grid" data-uk-grid-margin>
+            <div class="uk-width-medium-2-10 uk-hidden-small" ng-if="shopping_url_param  && !mobile_device">
+                <div class="md-card" >
+                    <div class="md-card-content">
+                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
+                            <!-- brand filter -->
+                        </div>
 
-    <div class="uk-grid" data-uk-grid-margin>
-        <div class="uk-width-medium-2-10 uk-hidden-small" ng-if="shopping_url_param  && !mobile_device">
-            <div class="md-card" >
-                <div class="md-card-content">
-                    <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
-                        <!-- brand filter -->
+                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
+                            <!-- group filter -->
+                        </div>
+
+                        <div ng-include="index_resources.ecommerce_price_filter" onload="price_filter_loaded()">
+                            <!-- price filter -->
+                        </div>
+
+
                     </div>
-
-                    <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
-                        <!-- group filter -->
-                    </div>
-
-                    <div ng-include="index_resources.ecommerce_price_filter" onload="price_filter_loaded()">
-                        <!-- price filter -->
-                    </div>
-
-
                 </div>
             </div>
-        </div>
-        <div class="((shopping_url_param | if : 'uk-width-medium-8-10' : true : 'uk-width-medium-10-10')) ">
-            <div class="uk-grid" data-uk-grid-margin >
-                <div class="uk-width-medium-1-1" ng-if="items_load_switch">
-                    <div class="products uk-grid-width-1-2  uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-5 " data-uk-grid="{gutter: 20, controls: '#products_sort'}">
 
-                        <div ng-repeat="item in rows" data-product-name="((item.name))" class="row_id_((item.id)) products-item" data-id="((item.id))" data-item-id="((item.branch_item_id))" data-object="">
-                            <div class="md-card md-card-hover-img">
-                                <div class="md-card-head uk-text-center uk-position-relative">
-                                    <img class="md-card-head-img" ng-src="((item.image))" alt="((item.name))"/>
-                                </div>
-                                <div class="md-card-content pos-item-info">
-                                    <div class="uk-margin-bottom">
-                                        <div class="ellipsis">
-                                            <h3 class="uk-margin-bottom-remove">((item.name))</h3>
-                                        </div>
-                                        <div class="uk-text-muted uk-text-small uk-margin-bottom">
-                                            <span ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
-                                            <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
-                                            <span ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
-                                        </div>
+            <div class="((shopping_url_param | if : 'uk-width-medium-8-10' : true : 'uk-width-medium-10-10')) ">
+                <div class="uk-grid" data-uk-grid-margin >
+                    <div class="uk-width-medium-1-1" ng-if="shopping_resource_loaded && navigator_switch" ng-init="items_load()">
+                        <div class="products uk-grid-width-1-2  uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-5 " data-uk-grid="{gutter: 20, controls: '#products_sort'}">
 
-                                        <div class="sub-heading" ng-if="item.bonus_price <= 0">Price:
-                                            ((item.selling_price)) ((currency))
-                                        </div>
-                                        <div style="min-height: 22px;">
-                                            <div class="sub-heading" ng-if="item.bonus_price > 0">
-                                                <div ng-if="item.promotion_category == 'ratio'">
-                                                    <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
-                                                    <span class="uk-display-block ">
+                            <div ng-repeat="item in rows" data-product-name="((item.name))" class="row_id_((item.id)) products-item" data-id="((item.id))" data-item-id="((item.branch_item_id))" data-object="">
+                                <div class="md-card md-card-hover-img">
+                                    <div class="md-card-head uk-text-center uk-position-relative">
+                                        <img class="md-card-head-img" ng-src="((item.image))" alt="((item.name))"/>
+                                    </div>
+                                    <div class="md-card-content pos-item-info">
+                                        <div class="uk-margin-bottom">
+                                            <div class="ellipsis">
+                                                <h3 class="uk-margin-bottom-remove">((item.name))</h3>
+                                            </div>
+                                            <div class="uk-text-muted uk-text-small uk-margin-bottom">
+                                                <span ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
+                                                <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
+                                                <span ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
+                                            </div>
+
+                                            <div class="sub-heading" ng-if="item.bonus_price <= 0">Price:
+                                                ((item.selling_price)) ((currency))
+                                            </div>
+                                            <div style="min-height: 22px;">
+                                                <div class="sub-heading" ng-if="item.bonus_price > 0">
+                                                    <div ng-if="item.promotion_category == 'ratio'">
+                                                        <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
+                                                        <span class="uk-display-block ">
                                             Price: ((item.bonus_price)) ((currency))
                                         </span>
-                                                </div>
+                                                    </div>
 
-                                                <div ng-if="item.promotion_category == 'manual'">
-                                                    <span  class="uk-text-muted ">Price: ((item.selling_price)) ((currency))</span>
-                                                    <div ng-repeat="bonus_rule in item.bonus_rules" class="uk-text-small uk-badge uk-badge-notification">
-                                                        Buy: ((bonus_rule.sale_quantity))
-                                                        <span ng-if="bonus_rule.bonus_type == 'amount'"> save ((bonus_rule.amount)) ((currency))</span>
-                                                        <span ng-if="bonus_rule.bonus_type == 'quantity'"> get ((bonus_rule.amount)) free</span>
+                                                    <div ng-if="item.promotion_category == 'manual'">
+                                                        <span  class="uk-text-muted ">Price: ((item.selling_price)) ((currency))</span>
+                                                        <div ng-repeat="bonus_rule in item.bonus_rules" class="uk-text-small uk-badge uk-badge-notification">
+                                                            Buy: ((bonus_rule.sale_quantity))
+                                                            <span ng-if="bonus_rule.bonus_type == 'amount'"> save ((bonus_rule.amount)) ((currency))</span>
+                                                            <span ng-if="bonus_rule.bonus_type == 'quantity'"> get ((bonus_rule.amount)) free</span>
 
+                                                        </div>
                                                     </div>
                                                 </div>
+
+                                                <div class="" ng-if="item.bonus_quantity > 0">
+                                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
+                                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
+                                                </div>
                                             </div>
 
-                                            <div class="" ng-if="item.bonus_quantity > 0">
-                                                <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
-                                                <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
+
+
+                                        </div>
+                                        <button class="md-btn md-btn-flat-primary md-btn-block ">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
+                                    </div>
+
+                                    <div class="cart-item-overlay-info">
+                                        <div data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">
+                                            <p class="item-total-amount"><span>((item.branch_item_id | line_total : cart: 'branch_item_id'))</span> tk</p>
+                                            <div class="uk-grid uk-margin-remove">
+                                                <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
+                                                    <button class="md-fab cart-item-left" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)"><i class="material-icons">remove</i></button>
+                                                </div>
+                                                <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
+                                                    <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
+                                                </div>
+                                                <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
+                                                    <button class="md-fab cart-item-add" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)"><i class="material-icons">add</i></button>
+                                                </div>
                                             </div>
+                                            <p>In Cart</p>
+                                        </div>
+                                        <div class="deactivated-item ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" data-ng-click="add_to_cart( ((item.branch_item_id)),$event )">
+                                            <p>Add to cart</p>
+                                        </div>
+                                        <div class="details" ng-if="software_info.item_additional_fields.size.active" ng-init="size_selectize_init()">
+                                            <div class="uk-input-group">
+                                                <div class="uk-margin-left" data-uk-tooltip="" title="Size">
+                                                    <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
+                                                        <option value="">Size</option>
+                                                        <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
+                                                    </select>
+                                                </div>
+                                                <div class="uk-input-group-addon">
+                                                    <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="details" ng-if="manufacture_switch" ng-init="inventory_type_selectize_init()">
+                                            <div class="uk-input-group uk-hidden">
+                                                <div class="uk-margin-left" data-uk-tooltip="" title="inventory_type">
+                                                    <select class="inventory-type-selectize" data-type="finish_goods">
+                                                        <option value="">inventory_type</option>
+                                                        <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+
                                         </div>
 
+                                        <div class="details" ng-if="!software_info.item_additional_fields.size.active">
+                                            <a data-uk-tooltip="" title="Details"  ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i> Details</a>
 
+                                        </div>
 
                                     </div>
-                                    <button class="md-btn md-btn-flat-primary md-btn-block ">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
                                 </div>
 
-                                <div class="cart-item-overlay-info">
-                                    <div data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">
-                                        <p class="item-total-amount"><span>((item.branch_item_id | line_total : cart: 'branch_item_id'))</span> tk</p>
-                                        <div class="uk-grid uk-margin-remove">
-                                            <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
-                                                <button class="md-fab cart-item-left" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)"><i class="material-icons">remove</i></button>
-                                            </div>
-                                            <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
-                                                <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
-                                            </div>
-                                            <div class="uk-width-medium-1-3 uk-padding-remove uk-width-small-1-3 uk-text-center">
-                                                <button class="md-fab cart-item-add" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)"><i class="material-icons">add</i></button>
-                                            </div>
-                                        </div>
-                                        <p>In Cart</p>
-                                    </div>
-                                    <div class="deactivated-item ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" data-ng-click="add_to_cart( ((item.branch_item_id)),$event )">
-                                        <p>Add to cart</p>
-                                    </div>
-                                    <div class="details" ng-if="software_info.item_additional_fields.size.active" ng-init="size_selectize_init()">
-                                        <div class="uk-input-group">
-                                            <div class="uk-margin-left" data-uk-tooltip="" title="Size">
-                                                <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
-                                                    <option value="">Size</option>
-                                                    <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
-                                                </select>
-                                            </div>
-                                            <div class="uk-input-group-addon">
-                                                <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
-
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-                                    <div class="details" ng-if="manufacture_switch" ng-init="inventory_type_selectize_init()">
-                                        <div class="uk-input-group uk-hidden">
-                                            <div class="uk-margin-left" data-uk-tooltip="" title="inventory_type">
-                                                <select class="inventory-type-selectize" data-type="finish_goods">
-                                                    <option value="">inventory_type</option>
-                                                    <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
-                                                </select>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                    <div class="details" ng-if="!software_info.item_additional_fields.size.active">
-                                        <a data-uk-tooltip="" title="Details"  ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i> Details</a>
-
-                                    </div>
-
-                                </div>
                             </div>
 
                         </div>
-
+                        <div class="empty-block" ng-if="!rows.length && first_load">
+                            <h5 class="">Empty</h5>
+                        </div>
                     </div>
-                    <div class="empty-block" ng-if="!rows.length && first_load">
-                        <h5 class="">Empty</h5>
+                    <div class="" ng-if="!shopping_resource_loaded && navigator_switch">
+                        <h5 class="">Searching...</h5>
                     </div>
-                </div>
-                <div class="" ng-if="!items_load_switch">
-                    <h5 class="">Searching...</h5>
                 </div>
             </div>
         </div>
     </div>
+
 
 
 

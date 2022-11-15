@@ -294,7 +294,10 @@ class ProductSection
         $areas = [
             'name' => 'required',
             'layout_type' => 'required',
-            'block_per_line' => 'required|positive_number|greater_than:0|less_than:7',
+            'block_per_line' => 'required|positive_number|greater_than:0|less_than:11',
+            'small_device_width' => 'required|integer|greater_than:0|less_than:11',
+            'medium_device_width' => 'required|integer|greater_than:0|less_than:11',
+            'large_device_width' => 'required|integer|greater_than:0|less_than:11',
         ];
         $areas = array_merge($areas,$update_areas);
 
@@ -318,6 +321,9 @@ class ProductSection
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->layout_type = $_REQUEST['layout_type'] ?? $this->layout_type;
         $this->block_per_line = $_REQUEST['block_per_line'] ?? $this->block_per_line;
+        $this->small_device_width = $_REQUEST['small_device_width'] ?? $this->small_device_width;
+        $this->medium_device_width = $_REQUEST['medium_device_width'] ?? $this->medium_device_width;
+        $this->large_device_width = $_REQUEST['large_device_width'] ?? $this->large_device_width;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;
