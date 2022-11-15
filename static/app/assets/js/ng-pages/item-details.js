@@ -6,6 +6,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
     let item_id = $routeParams.item_id;
     $scope.customize_permission = 0;
     $rootScope.rows = [];
+    $rootScope.navigator_switch = 1;
     $scope.main_content_height_set = function(){
         let image_content = $(".image-content");
         let item_content = $(".item-content");
@@ -180,6 +181,20 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
                 Models.request_sender($http,"get","ecommerce_item_info",function (data) {
                     $scope.item = data;
+                    $rootScope.ecommerce_route = [
+                        {
+                            link:"/shopping",
+                            name:"Shopping",
+                            click_able:true
+                        },
+                        {
+                            link:"/shopping/"+$routeParams.item_id,
+                            name:$scope.item.name,
+                            click_able:false
+                        },
+
+                    ];
+
                     $rootScope.rows.push(data);
                     $timeout(function () {
                         $('.more_content').readmore({
@@ -202,12 +217,12 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                         });
 
                         $("#tabs_1").on("change.uk.tab",function (event,active) {
-                            $(".documents-flow-table .md-card-content").css({
+                            $(".item-review-table .md-card-content").css({
                                 "padding-top": "0px"
                             });
                             let tab_name = active.find("a").text();
                             if (tab_name.toLowerCase() === "review"){
-                                $(".documents-flow-table").removeClass("uk-hidden");
+                                $(".item-review-table").removeClass("uk-hidden");
                                 let rating_instance = Models.rating_plugin();
                                 rating_instance.init({
                                     enabled: false,
@@ -223,7 +238,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                 })
                             }
                             else{
-                                $(".documents-flow-table").addClass("uk-hidden");
+                                $(".item-review-table").addClass("uk-hidden");
                             }
 
                         });

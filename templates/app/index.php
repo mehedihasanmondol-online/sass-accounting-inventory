@@ -192,7 +192,7 @@
         <div ng-if="ecommerce_mode" ng-init="ecommerce_mode_event()"></div>
         <div ng-if="!ecommerce_mode" ng-init="ecommerce_mode_event()"></div>
         <!-- main header -->
-        <header id="header_main" class="uk-hidden-small">
+        <header id="header_main" class="uk-hidden-small ((ecommerce_mode | if : 'ecommerce_header'))">
             <div class="header_main_content">
                 <nav class="uk-navbar" ng-if="nav_switch"  ng-include="index_resources.nav_url" onload="nav_init()">
                     <!-- nav bar -->

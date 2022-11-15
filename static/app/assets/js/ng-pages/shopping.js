@@ -10,6 +10,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $scope.next_load = 1;
     $scope.collection_name = "branch_items";
     $scope.rows = [];
+    $rootScope.rows = [];
     $scope.layout_type = $routeParams.layout;
 
     $scope.layout_found = 0;
@@ -67,6 +68,19 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         }
                     })
                 });
+
+                $timeout(function () {
+                    $(".product-sections").each(function () {
+                        let max_height = 0;
+                        $(this).find(".section-block-item").each(function () {
+                            if (max_height < $(this).outerHeight()){
+                                max_height = $(this).outerHeight();
+                            }
+                        });
+                        $(this).find(".section-block-item").css("min-height",max_height);
+
+                    })
+                },1000);
             }
         });
     };

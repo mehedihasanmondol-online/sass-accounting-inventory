@@ -76,7 +76,7 @@
                     </select>
                 </div>
                 <div class="uk-input-group-addon">
-                    <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
+                    <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
 
                 </div>
 
@@ -97,7 +97,7 @@
         </div>
 
         <div class="details" ng-if="!software_info.item_additional_fields.size.active">
-            <a data-uk-tooltip="" title="Details"  ng-class="allow-offline" href="item-details/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i> Details</a>
+            <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
 
         </div>
 

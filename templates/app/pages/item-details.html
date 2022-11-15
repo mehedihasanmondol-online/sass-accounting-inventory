@@ -1,4 +1,7 @@
 <div id="page_content_inner" data-ng-controller="item_details">
+    <div ng-if="navigator_switch"  ng-include="index_resources.ecommerce_navigator" onload="navigator_init()">
+        <!-- navigator -->
+    </div>
     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
         <div class="uk-width-medium-3-10">
             <div class="md-card">
@@ -47,7 +50,7 @@
                     <div class="uk-grid uk-grid-divider uk-grid-medium">
                         <div class="uk-width-large-1-1">
                             <!--Name-->
-                            <h4 class="heading_c">((item.category_name))/((item.name))</h4>
+                            <h4 class="heading_c">((item.name))</h4>
                             <div class="uk-margin-top">
                                 <span class="uk-text-small  uk-badge uk-badge-success" ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
                                 <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
@@ -227,7 +230,7 @@
                 </div>
             </div>
 
-            <div class="item-review-table">
+            <div class="item-review-table uk-hidden">
                 <div class="md-card uk-margin-medium-bottom">
                     <div class="md-card-content">
                         <div class="dt_colVis_buttons"></div>

@@ -140,6 +140,20 @@ app.filter('net_stock', function() {
     };
 });
 
+app.filter('item_url_id', function() {
+    return function(item,settings) {
+        let result = item.branch_item_id;
+        if (settings.model_number.active){
+            result = item.model_number;
+        }
+        else if (settings.code.active){
+            result = item.code;
+        }
+        return result;
+
+    };
+});
+
 app.filter('object_line_total', [function() {
     return function(input) {
         let item = input;

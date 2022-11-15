@@ -51,21 +51,20 @@ section.stickyHeaderBag span.bag i {
     color: #b5cc16;
 }
 section.stickyHeaderBag {
-    opacity: .7;
-    cursor: pointer;
-    position: fixed;
-    width: 65px;
-    height: 75px;
-    background: #B2E7E1;
-    right: 0;
-    top: calc(110px + 30%);
-    box-shadow: 0 0 16px -1px rgba(0,0,0,.75);
-    /* display: none; */
-    transition: .1s ease;
-    z-index: 50;
-    color: #7a0b0b;
+	opacity: .7;
+	cursor: pointer;
+	position: fixed;
+	width: 65px;
+	height: 75px;
+	background: #B2E7E1;
+	right: 0;
+	top: calc(20px + 30%);
+	box-shadow: 0 0 16px -1px rgba(0,0,0,.75);
+	/* display: none; */
+	transition: .1s ease;
+	z-index: 50;
+	color: #7a0b0b;
 }
-
 section.stickyHeaderBag div.total {
     height: 20px;
     width: 100%;
@@ -1850,4 +1849,13 @@ footer li a {
 
 .padding-like-main-header{
 	padding: 0 25px;
+}
+#header_main {
+	background: white;
+}
+#header_main .uk-navbar .uk-navbar-nav > li > a{
+	color: #332626;
+}
+#header_main * {
+	color: #444;
 }

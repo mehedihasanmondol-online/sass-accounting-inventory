@@ -10,7 +10,7 @@
 
                                 <li ng-repeat="block in section.blocks">
 
-                                    <div class="md-card" ng-if="block.block_type == 'image'">
+                                    <div class="md-card section-block-item" ng-if="block.block_type == 'image'">
                                         <a href="((block.link))">
                                             <div class="image-by-size" data-image-type="((section.block_per_line | image_type_by_block))">
                                                 <img ng-src="((block.image))"/>
@@ -21,7 +21,7 @@
                                         </a>
 
                                     </div>
-                                    <div ng-if="block.block_type == 'item'" class="products-item" ng-init="item=block">
+                                    <div ng-if="block.block_type == 'item'" class="products-item section-block-item" ng-init="item=block">
                                         <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
 
                                     </div>
@@ -40,8 +40,8 @@
                 </div>
                 <div class="" ng-if="section.layout_type == 'block'">
                     <div class="uk-grid " data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-((section.block_per_line)) uk-width-small-1-((section.block_per_line_sm)) " ng-repeat="block in section.blocks">
-                            <div class="md-card" ng-if="block.block_type == 'image'">
+                        <div class="uk-width-medium-1-((section.block_per_line)) uk-width-small-1-((section.block_per_line_sm))" ng-repeat="block in section.blocks">
+                            <div class="md-card section-block-item" ng-if="block.block_type == 'image'">
                                 <a href="((block.link))">
                                     <div class="image-by-size"  data-image-type="((section.block_per_line | image_type_by_block))">
                                         <img ng-src="((block.image))"/>
@@ -52,7 +52,7 @@
                                 </a>
                             </div>
 
-                            <div class="uk-display-block uk-position-relative products-item"  ng-if="block.block_type == 'item'" ng-init="item=block">
+                            <div class="uk-display-block uk-position-relative products-item section-block-item"  ng-if="block.block_type == 'item'" ng-init="item=block">
                                 <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
                             </div>
 
