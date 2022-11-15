@@ -19,6 +19,29 @@ app.register.controller("add_product_section",['$scope','$http','$rootScope','se
             }
         });
 
+        let device_width_options = [
+            // {
+            //     label:"10/1",
+            //     value:"1"
+            // },
+
+        ];
+
+        for (let i = 1; i <= 10; i++){
+            device_width_options.push({
+                label:"10/"+i,
+                value:i
+            });
+        }
+
+        Models.custom_selectize(".device-width-selectize",{
+            options:device_width_options,
+            sortField:false,
+            onInitialize:function () {
+
+            }
+        });
+
     });
     $scope.submit = function () {
         let other_data = {

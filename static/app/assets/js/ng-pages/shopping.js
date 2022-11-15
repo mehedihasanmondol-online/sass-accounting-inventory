@@ -59,6 +59,14 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             $scope.sections_loaded = true;
             if (section_data.data.length){
                 $scope.sections = section_data.data;
+
+                $scope.sections.forEach(function (item) {
+                    item.blocks.forEach(function (block) {
+                        if (block.block_type === 'item'){
+                            $rootScope.rows.push(block);
+                        }
+                    })
+                });
             }
         });
     };

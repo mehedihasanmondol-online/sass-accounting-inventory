@@ -18,7 +18,7 @@
         </div>
 
         <!--Sections-->
-        <div class="uk-margin-large-top product-sections" ng-include="'templates/app/body-parts/product-sections.html?version=((AppVersion))'" onload="sections_init()"></div>
+        <div class="uk-margin-large-top product-sections" ng-include="'templates/app/body-parts/product-sections.html?version=((AppVersion))'" ng-if="ecommerce_cart_loaded" onload="sections_init()"></div>
         <div ng-if="!sections_loaded" class="sections_loading">
             Loading...
         </div>
@@ -47,7 +47,7 @@
 
             <div class="((shopping_url_param | if : 'uk-width-medium-8-10' : true : 'uk-width-medium-10-10')) ">
                 <div class="uk-grid" data-uk-grid-margin >
-                    <div class="uk-width-medium-1-1" ng-if="shopping_resource_loaded && navigator_switch" ng-init="items_load()">
+                    <div class="uk-width-medium-1-1" ng-if="shopping_resource_loaded && navigator_switch && ecommerce_cart_loaded" ng-init="items_load()">
                         <div class="products uk-grid-width-1-2  uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-5 " data-uk-grid="{gutter: 20, controls: '#products_sort'}">
 
                             <div ng-repeat="item in rows" data-product-name="((item.name))" class="row_id_((item.id)) products-item" data-id="((item.id))" data-item-id="((item.branch_item_id))" data-object="">

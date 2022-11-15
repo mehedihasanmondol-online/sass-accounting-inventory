@@ -182,10 +182,10 @@ class ProductSection
             $this->form_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -245,10 +245,10 @@ class ProductSection
             $this->form_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -292,7 +292,7 @@ class ProductSection
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $areas = [
-            'name' => 'required',
+//            'name' => 'required',
             'layout_type' => 'required',
             'block_per_line' => 'required|positive_number|greater_than:0|less_than:11',
             'small_device_width' => 'required|integer|greater_than:0|less_than:11',

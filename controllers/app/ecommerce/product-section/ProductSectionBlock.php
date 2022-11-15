@@ -92,16 +92,28 @@ class ProductSectionBlock
         );
         $result = $this->assistant->crud->retriever("product_section_blocks",$columns,$sql,$data,true);
 
-        $bitem_ids = array();
+        $branch_item_ids = array();
         foreach ($result as $index => $item){
-//            if ($item['block_type'] == 'item'){
-//
-//            }
+            if ($item['block_type'] == 'item'){
+                $branch_item_ids[] = $item['description'];
+            }
         }
+
+        $branch_items = (new BranchItem($this->assistant->crud->connection))->estimate_branch_items(array(
+            "branch_item_ids" => $branch_item_ids,
+            "shopping" => true
+        ))->data;
+        $array_instance = new ArrayAction();
+
         foreach ($result as $index => $item){
             $result[$index]['start_time_text'] = $this->assistant->time->text_date_time("",$item['start_time']);
             $result[$index]['end_time_text'] = $this->assistant->time->text_date_time("",$item['end_time']);
+            $result[$index] = array_merge($item,$array_instance->query_in_array($branch_items,array(
+                "branch_item_id" => $item['description']
+            )));
+
         }
+
         return $result;
     }
 
