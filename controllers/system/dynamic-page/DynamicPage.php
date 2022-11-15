@@ -52,6 +52,7 @@ class DynamicPage
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->time_text = $this->assistant->time->text_date_time("",$this->time);
 
         return true;
 

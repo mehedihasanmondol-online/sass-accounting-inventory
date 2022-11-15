@@ -627,10 +627,18 @@
             return $debugger->conclusion();
         }
 
+        function ecommerce_other_settings_data(){
+            return (new EcommerceOtherSetting())->page_data()->conclusion();
+        }
 
         function dynamic_page_info($id,$label = false){
             $dynamic_page_instance = new DynamicPage();
-            $dynamic_page_instance->update_properties($id);
+            if ($label){
+                $dynamic_page_instance->update_properties_by_label($id);
+            }
+            else{
+                $dynamic_page_instance->update_properties($id);
+            }
             return $dynamic_page_instance->get_dynamic_page();
         }
 

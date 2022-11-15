@@ -137,7 +137,7 @@ var urls = {
     pos:{"url":"/pos/:layout?","page":"pos"},
     sale_order:{"url":"/sale-order/:layout?","page":"sale-order"},
     pos_print:{"url":"/pos-print/:order_id","page":"pos-print"},
-    about_page_settings:{"url":"/about-page-settings","page":"about-page-settings"},
+
     add_business_category:{"url":"/add-business-category","page":"add-business-category"},
     edit_business_category:{"url":"/edit-business-category/:id","page":"edit-business-category"},
     my_company:{"url":"/my-company/:member_id?","page":"my-company"},
@@ -245,10 +245,14 @@ var urls = {
     slider_sorting:{"url":"/slider-sorting/:id","page":"slider-sorting"},
 
     dynamic_page:{"url":"/dynamic-page/:id","page":"dynamic-page"},
+    dynamic_page_public:{"url":"/page/:label","page":"page"},
+
     add_footer_section:{"url":"/add-footer-section","page":"add-footer-section"},
     footer_section:{"url":"/footer-section/:id","page":"footer-section"},
     edit_footer_section:{"url":"/edit-footer-section/:id","page":"edit-footer-section"},
     footer_sections:{"url":"/footer-sections","page":"data-table"},
+
+    ecommerce_other_settings:{"url":"/ecommerce-other-settings","page":"ecommerce-other-settings"},
 
     item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?","page":"shopping"},
@@ -459,6 +463,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "switch-site",
         "shopping",
         "item-details",
+        "page",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -792,9 +797,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $rootScope.footer_sections = [];
     $rootScope.dynamic_page_path = "";
+    $scope.shopping_mode_pages = ["shopping","item-details","page"];
     $rootScope.footer_init_permission_checker = function(){
         $scope.footer_switch = 0;
-        $scope.footer_allow_pages = ["shopping"];
+        $scope.footer_allow_pages = $scope.shopping_mode_pages;
         let page_name = Models.page_name($location);
 
         if ($scope.footer_allow_pages.indexOf(page_name) !== -1) {
@@ -840,33 +846,44 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         $location.path("/login");
     };
 
+    $scope.ecommerce_feature_set = function () {
+        Models.css_load("static/app/assets/css/pages/ecommerce.css",function () {
+            Models.init_requirement();
+        });
+
+
+        $rootScope.ecommerce_search_switch = 1;
+        $timeout(function () {
+            if (Models.page_name($location) === 'support'){
+                $(".ecommerce-search-bar").addClass("uk-hidden");
+                $("#page_content_inner").css("padding-top","0px");
+            }
+            else{
+                $(".ecommerce-search-bar").removeClass("uk-hidden");
+                $("#page_content_inner").css("padding-top","50px");
+            }
+        });
+
+        $scope.branch_selectize_hidden();
+    };
+
+
     $rootScope.ecommerce_mode_checker = function(){
+
         if (Models.logged_user_type($rootScope) === 'customer' || !Models.logged_user_type($rootScope)){
-            Models.css_load("static/app/assets/css/pages/ecommerce.css",function () {
-                Models.init_requirement();
-            });
-
             $rootScope.ecommerce_mode = 1;
-            $rootScope.ecommerce_search_switch = 1;
-            $timeout(function () {
-                if (Models.page_name($location) === 'support'){
-                    $(".ecommerce-search-bar").addClass("uk-hidden");
-                    $("#page_content_inner").css("padding-top","0px");
-                }
-                else{
-                    $(".ecommerce-search-bar").removeClass("uk-hidden");
-                    $("#page_content_inner").css("padding-top","50px");
-                }
-            });
-
-            $scope.branch_selectize_hidden();
-
-
+            $scope.ecommerce_feature_set();
         }
         else{
             $rootScope.ecommerce_mode = 0;
             $scope.branch_selectize_visible();
         }
+
+        if (!$rootScope.ecommerce_mode && $scope.shopping_mode_pages.indexOf(Models.page_name($location)) !== -1) {
+            $rootScope.ecommerce_mode = 1;
+            $scope.ecommerce_feature_set();
+        }
+
 
 
 

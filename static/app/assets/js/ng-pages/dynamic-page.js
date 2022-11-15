@@ -4,6 +4,6 @@ app.register.controller("dynamic_page",['$scope','$http','$rootScope','service',
         Models.request_sender($http,"get","dynamic_page_info",function (data) {
             $scope.dynamic_page = data;
             // console.log(data);
-        },["'"+$routeParams.id+"'",1]);
+        },["'"+$routeParams.id+"'"]);
     })
 }]);

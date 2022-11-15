@@ -51,7 +51,6 @@
 
 }
 
-
 #ecommerce_category_bar {
     z-index: 1111;
     background: #fff;
@@ -101,3 +100,8 @@
     font-size:30px
 }
 
+
+.product-sections .uk-slidenav-position:hover .uk-slidenav {
+    display: block;
+    background: rgba(148, 76, 76, 0.37);
+}

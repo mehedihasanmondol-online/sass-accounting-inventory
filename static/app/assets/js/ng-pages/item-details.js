@@ -140,12 +140,15 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                 $(".total-review").text(dt.json.recordsTotal);
 
                                 dt.json.data.forEach(function (item) {
-                                    rating_instance.init({
-                                        enabled: false,
-                                        starHeight: 16,
-                                        step: true,
-                                        element:"#review_rating_" + item.id
+                                    $timeout(function () {
+                                        rating_instance.init({
+                                            enabled: false,
+                                            starHeight: 16,
+                                            step: true,
+                                            element:"#review_rating_" + item.id
+                                        });
                                     });
+
                                 })
                             });
                         }

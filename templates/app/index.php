@@ -249,7 +249,7 @@
         </div>
 
         <!-- cart init -->
-        <div ng-include="'templates/app/body-parts/shopping-cart.html?version=((AppVersion))'" onload="load_cart()" ng-if="ecommerce_mode && ecommerce_cart_switch"></div>
+        <div class="uk-hidden shopping-cart-content" ng-include="'templates/app/body-parts/shopping-cart.html?version=((AppVersion))'" onload="load_cart()" ng-if="ecommerce_mode && ecommerce_cart_switch"></div>
 
 
         <div>

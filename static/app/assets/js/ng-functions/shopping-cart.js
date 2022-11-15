@@ -264,4 +264,6 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
     default_options.onInit();
 
+    $(".shopping-cart-content").removeClass("uk-hidden");
+
 }

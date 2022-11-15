@@ -1,0 +1,26 @@
+
+<div id="page_content_inner" data-ng-controller="page">
+    <div class="padding-like-main-header">
+        <div class="uk-grid blog_article" data-uk-grid-margin>
+            <div class="uk-width-medium-1-1 uk-container-center">
+                <div class="md-card">
+                    <div class="md-card-content large-padding">
+                        <div class="uk-article">
+                            <h1 class="uk-article-title">((dynamic_page.title))</h1>
+                            <p class="uk-article-meta">
+                                Written on ((dynamic_page.time_text))
+                            </p>
+                            <p class="uk-article-lead">((dynamic_page.description))</p>
+                            <hr class="uk-article-divider">
+
+                            <div ng-bind-html="((dynamic_page.content))"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

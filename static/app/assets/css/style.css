@@ -1829,11 +1829,12 @@ footer li a {
 .item-search-selectize .selectize-input.items {
 	padding-top: 6px;
 	padding-bottom: 7px;
+	border: 0;
 }
-
 .ecommerce-search-bar .category-selectize .selectize-input.items {
 	padding-bottom: 0;
 	padding-top: 0;
+	border: 0;
 }
 
 .ecommerce-search-bar .selectize-control .selectize-input {
@@ -1859,3 +1860,8 @@ footer li a {
 #header_main * {
 	color: #444;
 }
+
+.ecommerce-search-bar{
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16) !important;
+}
+
