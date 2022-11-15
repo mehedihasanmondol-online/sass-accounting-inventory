@@ -1233,7 +1233,7 @@
 
 
 
-        function estimate_branch_items($keyword,$skip){
+        function estimate_branch_items($keyword,$skip,$shopping=false){
 
 
             $request_instance = new BranchItem();
@@ -1242,6 +1242,7 @@
                 "branch_item_ids" => $_REQUEST['branch_item_ids'] ?? '',
                 "stock_required" => $_REQUEST['stock_required'] ?? '',
                 "inventory_type" => $_REQUEST['inventory_type'] ?? null,
+                "shopping" => $shopping,
             ),100,$skip)->conclusion();
 
         }

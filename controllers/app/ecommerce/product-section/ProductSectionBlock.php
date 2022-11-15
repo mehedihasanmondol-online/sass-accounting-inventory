@@ -49,7 +49,7 @@ class ProductSectionBlock
 
     public function get_detail_product_section_block($id){
         $columns = $this->assistant->crud->columns_by_model(new \App\ProductSectionBlock\Model\ProductSectionBlockDetailView());
-        $sql = "left join branch_items on branch_items.item_id = product_section_blocks.description and branch_items.branch_id = product_section_blocks.additional 
+        $sql = "left join branch_items on branch_items.branch_item_id = product_section_blocks.description  
         left join items on items.item_id = branch_items.item_id 
         left join branches on branches.branch_id = branch_items.branch_id 
         left join product_sections on product_sections.id = product_section_blocks.section_id 
@@ -79,14 +79,7 @@ class ProductSectionBlock
 
     public function get_product_section_blocks($product_section_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ProductSectionBlock\Model\ProductSectionBlockListView());
-        $sql = "left join branch_items on branch_items.item_id = product_section_blocks.description and branch_items.branch_id = product_section_blocks.additional 
-        left join items on items.item_id = branch_items.item_id 
-        
-        left join tags as brand_tag on brand_tag.id = items.brand_id  
-        left join tags as group_tag on group_tag.id = items.group_id 
-        left join tags as category_tag on category_tag.id = items.category_id 
-        
-        left join branches on branches.branch_id = branch_items.branch_id 
+        $sql = "
         where product_section_blocks.section_id = :product_section_id and 
         product_section_blocks.active = :active 
         and (product_section_blocks.end_time = :empty_time or product_section_blocks.end_time > :current_time) 
@@ -99,6 +92,12 @@ class ProductSectionBlock
         );
         $result = $this->assistant->crud->retriever("product_section_blocks",$columns,$sql,$data,true);
 
+        $bitem_ids = array();
+        foreach ($result as $index => $item){
+//            if ($item['block_type'] == 'item'){
+//
+//            }
+        }
         foreach ($result as $index => $item){
             $result[$index]['start_time_text'] = $this->assistant->time->text_date_time("",$item['start_time']);
             $result[$index]['end_time_text'] = $this->assistant->time->text_date_time("",$item['end_time']);
@@ -388,7 +387,7 @@ class ProductSectionBlock
         $this->section_id = $_REQUEST['section_id'] ?? $this->section_id;
         $this->link = $_REQUEST['link'] ?? $this->link;
         $this->additional = $_REQUEST['branch_id'] ?? $this->additional;
-        $this->description = $_REQUEST['block_type'] == "item" ? $_REQUEST['item_id'] : $_REQUEST['description'];
+        $this->description = $_REQUEST['block_type'] == "item" ? $_REQUEST['branch_item_id'] : $_REQUEST['description'];
         $this->time = $this->assistant->time->current_time_stamp();
         $this->start_time = $this->start_date." ".$this->start_minute;
         $this->end_time = $this->end_date." ".$this->end_minute;

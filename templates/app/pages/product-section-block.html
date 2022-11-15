@@ -63,12 +63,13 @@
                                     </div>
                                 </div>
                                 <div class="uk-width-medium-1-2 parsley-row">
-                                    <div ng-if="block.block_type == 'block'">
-                                        <img src="((block.block_image))" alt="((block.block_name))">
+                                    <p>((block.item_name))</p>
+                                    <div ng-if="block.block_type == 'item'">
+                                        <img src="((block.item_image))" alt="((block.item_name))">
 
                                     </div>
                                     <div ng-if="block.block_type == 'image' || block.block_type == 'flash_sale'">
-                                        <img src="((block.image))">
+                                        <img src="((item.image))">
                                     </div>
 
                                 </div>

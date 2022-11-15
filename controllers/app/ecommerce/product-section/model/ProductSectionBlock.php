@@ -74,20 +74,6 @@ class ProductSectionBlockDataTableView extends ProductSectionBlock {
 }
 
 class ProductSectionBlockListView extends ProductSectionBlock {
-    public $item_name = "items.name as item_name";
-    public $branch_name = "branches.name as branch_name";
-    public $selling_price = "items.selling_price";
-    public $item_image = "items.image as item_image";
-
-    public $code = "items.code";
-    public $model_number = "items.model_number";
-    public $branch_item_id = "branch_items.branch_item_id";
-
-    public $brand = "brand_tag.tag as brand";
-    public $group_name = "group_tag.tag as group_name";
-    public $category = "category_tag.tag as category";
-    public $item_active_status = "items.active as item_active_status";
-
     public function __construct()
     {
         $this->id = "product_section_blocks.id";

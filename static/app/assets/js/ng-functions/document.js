@@ -29,6 +29,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
+        shopping:false,
         searchField: search_fields,
         defaultSearchField:search_fields,
         onChange:function () {
@@ -174,7 +175,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
             }
 
-        },["'"+keyword+"'",skip],other);
+        },["'"+keyword+"'",skip,default_options.shopping],other);
     }
     let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
     function ready(call_back){
