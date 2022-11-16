@@ -44,9 +44,14 @@
             return (new DeleteReason())->add()->conclusion();
         }
 
+
         function add_courier_pricing_rule(){
             return (new CourierPricingRule())->add()->conclusion();
         }
+        function login_signup(){
+            return (new Login())->login_signup()->conclusion();
+        }
+
         function add_courier(){
             return (new Courier())->add()->conclusion();
         }

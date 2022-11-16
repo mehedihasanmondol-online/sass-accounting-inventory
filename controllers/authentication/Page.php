@@ -35,6 +35,9 @@ class Page
         "doctor",
         "appointments",
         "shopping",
+        "item-details",
+        "page",
+        "login-signup",
     );
 
     function is_public_page($request_uri){

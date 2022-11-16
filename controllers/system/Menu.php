@@ -1944,6 +1944,18 @@ class Menu
                 "customer" => 1,
                 "side_bar_view" => 0
             );
+            $list[] = array(
+                "id" => 245,
+                "menu_name" => "order proceed",
+                "parent_id" => 0,
+                "link" => "order-proceed",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+
 
 
 

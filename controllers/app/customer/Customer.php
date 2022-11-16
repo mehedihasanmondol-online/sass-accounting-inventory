@@ -424,6 +424,10 @@ class Customer extends Profile
             unset($rules['bangla_name']);
         }
 
+        if (isset($_REQUEST['simple_registration'])){
+            unset($rules['address_line_1']);
+        }
+
         if (isset($_REQUEST['patient'])){
             $rules['birth_date'] = "required";
             $rules['gender'] = "required";

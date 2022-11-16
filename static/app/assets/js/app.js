@@ -87,7 +87,6 @@ var urls = {
     add_customer:{"url":"/add-customer","page":"add-customer-vendor"},
     add_distributor:{"url":"/add-distributor","page":"add-distributor"},
     add_company:{"url":"/add-company/:referral_token?","page":"add-customer-vendor"},
-    customer_registration:{"url":"/registration/:referral_token?","page":"add-customer-vendor"},
     vendor:{"url":"/vendor/:member_id","page":"customer-vendor"},
     customer:{"url":"/customer/:member_id","page":"customer-vendor"},
     distributor:{"url":"/distributor/:member_id","page":"distributor"},
@@ -256,6 +255,8 @@ var urls = {
 
     item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?","page":"shopping"},
+    customer_registration:{"url":"/login-signup/:reference?","page":"customer-login-registration"},
+    order_proceed:{"url":"/order-proceed","page":"order-proceed"},
 };
 
 
@@ -329,6 +330,10 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.bag_open = function(){
        $(".cart").removeClass("cart-hidden");
    };
+   $rootScope.bag_close = function(){
+       $(".cart").addClass("cart-hidden");
+   };
+
 
     $rootScope.branch_selectize_hidden = function () {
         $(".sidebar_actions").addClass("uk-hidden");
@@ -464,6 +469,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "shopping",
         "item-details",
         "page",
+        "login-signup",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -519,7 +525,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "account-source",
         "document-source",
         "mapping",
-        "manufacture-template"
+        "manufacture-template",
+        "order-proceed"
     ];
     let initial_pages = [
         "add-controller/system_designer",
@@ -798,7 +805,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $rootScope.footer_sections = [];
     $rootScope.dynamic_page_path = "";
-    $scope.shopping_mode_pages = ["shopping","item-details","page"];
+    $scope.shopping_mode_pages = ["shopping","item-details","page","login-signup","order-proceed"];
     $rootScope.footer_init_permission_checker = function(){
         $scope.footer_switch = 0;
         $scope.footer_allow_pages = $scope.shopping_mode_pages;
@@ -923,6 +930,20 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                             $scope.$applyAsync(function () {
                                 $rootScope.ecommerce_cart_loaded = 1;
                             })
+                        },
+                        onOrderButtonPress:function () {
+                            $scope.$applyAsync(function () {
+                                if (!Models.logged_user_id($rootScope)){
+                                    $location.path("/login-signup/order");
+                                    $rootScope.bag_close();
+
+                                }
+                                else{
+                                    $location.path("/order-proceed");
+                                    $rootScope.bag_close();
+                                }
+                            });
+
                         }
                     });
 

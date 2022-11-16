@@ -131,23 +131,7 @@
                 <hr class="hr">
                 <div class="cart-footer cart-actions">
                     <div class="procceed-buttons uk-margin-left uk-display-inline-block uk-padding-bottom uk-float-right  ((cart.length | if : '' : '' : 'uk-hidden')) " >
-
-                        <button type="button" class="md-btn md-btn-success uk-margin-small-top pos-payment-button" data-ng-click="submit($event)">Order</button>
-                        <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'top-right'}">
-                            <i class="material-icons md-icon" data-uk-tooltip="" title="Store">more_vert</i>
-                            <div class="uk-dropdown">
-                                <ul class="uk-nav uk-nav-dropdown">
-                                    <li class="paymnet-li">
-                                        <h5>Store</h5>
-                                        <form class="checkout-form" ng-init="payment_method_init()">
-                                            <div class="payment-form"></div>
-                                        </form>
-                                    </li>
-
-                                </ul>
-                            </div>
-                        </div>
-
+                        <button type="button" class="md-btn md-btn-success uk-margin-small-top pos-payment-button" data-ng-click="cart_order($event)">Order</button>
                     </div>
                     <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))"></p>
 

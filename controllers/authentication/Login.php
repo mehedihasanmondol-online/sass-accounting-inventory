@@ -246,4 +246,50 @@ class Login
         $return_object['redirect_url'] = $root_path;
         return $return_object;
     }
+
+    function login_signup(){
+        $debugger_instance = new Debugger();
+
+        $rule = [
+            "mobile" => "required|integer|min:10",
+            "password" => "required|min:8"
+        ];
+        $validator = new DataValidator();
+        $validation = $validator->validate($rule);
+
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $mobile = $_REQUEST['mobile'];
+            $min_mobile = substr($mobile,-10);
+            $sql = " where mobile like :mobile and active != :delete";
+            $data = array(
+                ":mobile" => "%".$min_mobile,
+                ":delete" => 2,
+            );
+            $expected_columns = "*";
+            $find = $this->assistant->crud->retriever("profiles",$expected_columns,$sql,$data);
+
+            if ($find){
+                if ($find['type'] == "customer"){
+                    $debugger_instance = $this->login();
+                }
+                else{
+                    $debugger_instance->add_message('You are not permitted');
+                }
+            }
+            else{
+                $_REQUEST['name'] = $_REQUEST['mobile'];
+                $_REQUEST['simple_registration'] = 1;
+
+                $registration = (new Customer($this->assistant->crud->connection))->add();
+                if ($registration->status){
+                    $debugger_instance = $this->login();
+                }
+            }
+
+        }
+        return $debugger_instance;
+    }
 }
