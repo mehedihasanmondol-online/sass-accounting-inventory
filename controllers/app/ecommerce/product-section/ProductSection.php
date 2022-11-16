@@ -294,10 +294,10 @@ class ProductSection
         $areas = [
 //            'name' => 'required',
             'layout_type' => 'required',
-            'block_per_line' => 'required|positive_number|greater_than:0|less_than:11',
-            'small_device_width' => 'required|integer|greater_than:0|less_than:11',
-            'medium_device_width' => 'required|integer|greater_than:0|less_than:11',
-            'large_device_width' => 'required|integer|greater_than:0|less_than:11',
+            'block_per_line' => 'required|positive_number|min_value:1|max_value:6',
+            'small_device_width' => 'required|integer|min_value:1|max_value:10',
+            'medium_device_width' => 'required|integer|min_value:1|max_value:10',
+            'large_device_width' => 'required|integer|min_value:1|max_value:10',
         ];
         $areas = array_merge($areas,$update_areas);
 

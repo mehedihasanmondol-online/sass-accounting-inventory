@@ -16,6 +16,8 @@
                 $validator->addValidator('greater_than', new CustomizeRules\GreaterThan());
                 $validator->addValidator('less_than', new CustomizeRules\LessThan());
                 $validator->setValidator('integer', new CustomizeRules\Interger());
+                $validator->setValidator('min_value', new CustomizeRules\MinValue());
+                $validator->setValidator('max_value', new CustomizeRules\MaxValue());
             }catch (Exception $exception){
                 $validate_object->status = false;
                 $validate_object->messages = [$exception->getMessage()];

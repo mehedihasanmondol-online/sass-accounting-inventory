@@ -7,10 +7,10 @@
 
                 <li><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
 
-                <li class="uk-active"><a href="#">Assurance</a></li>
+                <li><a href="#">Assurance</a></li>
                 <!--<li><a href="#">Socials</a></li>-->
                 <li><a href="#">Brand heading</a></li>
-                <li><a href="#">Brands</a></li>
+                <li class="uk-active"><a href="#">Brands</a></li>
             </ul>
             <ul id="ecommerce_content" class="uk-switcher uk-margin">
                 <!-- SEO --->
@@ -133,7 +133,7 @@
 
                                             <div class="uk-width-medium-3-10">
                                                 <label>Logo</label>
-                                                <input class="md-input" type="text" name="text" value="((software.ecommerce_logo.text))">
+                                                <input class="md-input"  type="text" name="text" value="((software.ecommerce_logo.text))">
                                             </div>
 
                                             <div class="uk-width-medium-3-10  parsley-row">
@@ -143,7 +143,7 @@
                                                     <label for="logo_switch" class="inline-label">Image</label>
                                                 </div>
                                                 <div class="image">
-                                                    <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.ecommerce_logo.image))">
+                                                    <input type="file" class="dropify" data-min-width="90" data-max-width="90" data-min-height="50" data-max-height="50" name="image" accept="image/*" data-default-file="((software.ecommerce_logo.image))">
                                                 </div>
                                                 <p class="uk-text-center uk-text-small uk-text-muted">90 x 50</p>
 
@@ -411,7 +411,10 @@
                                                         <div class="image">
                                                             <input type="file" class="dropify" name="image" accept="image/*">
                                                         </div>
-                                                        <p class="uk-text-center uk-text-small uk-text-muted">Estimate x 300</p>
+                                                        <div class="image-messages ">
+                                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -453,7 +456,10 @@
                                                         <div class="image" ng-if="edit_switch">
                                                             <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((edit_content.image))">
                                                         </div>
-                                                        <p class="uk-text-center uk-text-small uk-text-muted">Estimate x 300</p>
+                                                        <div class="image-messages ">
+                                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
+                                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
