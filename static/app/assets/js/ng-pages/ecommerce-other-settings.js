@@ -175,6 +175,35 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
             Models.dropify();
         });
     };
+// social
+    $scope.assurance_submit = function () {
+        let other_data = {
+            form_name:".assurance-form",
+        };
+        Models.request_sender($http,'update',"update_ecommerce_assurance",function (data) {
+            if (data.status){
+                $scope.software.ecommerce_assurance = data.data;
+                Models.notify("Update done");
+            }
+            else{
+                Models.notify("Update failed");
+            }
+
+        },[],other_data)
+    };
+
+    $scope.assurance_edit = function () {
+        $scope.edit_switch = 1;
+        $(".assurance-form [name='bonus']").val($scope.software.ecommerce_assurance.bonus);
+        $(".assurance-form [name='shipping']").val($scope.software.ecommerce_assurance.shipping);
+        $(".assurance-form [name='guarantee']").val($scope.software.ecommerce_assurance.guarantee);
+        $(".assurance-form [name='support']").val($scope.software.ecommerce_assurance.support);
+
+        $timeout(function () {
+            Models.init_requirement();
+            Models.dropify();
+        });
+    };
 
     $scope.script_submit = function () {
         let other_data = {

@@ -59,6 +59,7 @@ class TableDataDecoder
             "ecommerce_copyright_section",
             "service",
             "store_locator",
+            "ecommerce_assurance",
         );
 
     }

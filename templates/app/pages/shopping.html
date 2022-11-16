@@ -14,13 +14,15 @@
 
 
         </div>
-        <div ng-if="!slider_loaded" class="slider_loading">
+        <div ng-if="!slider_loaded" class="slider_loading" class="padding-like-main-header">
             Loading...
         </div>
 
+        <div class="padding-like-main-header uk-margin-medium-top" ng-include="'templates/app/body-parts/ecommerce-assurance.html?version=((AppVersion))'"></div>
+
         <!--Sections-->
         <div class="uk-margin-large-top product-sections" ng-include="'templates/app/body-parts/product-sections.html?version=((AppVersion))'" ng-if="ecommerce_cart_loaded" onload="sections_init()"></div>
-        <div ng-if="!sections_loaded" class="sections_loading">
+        <div ng-if="!sections_loaded" class="sections_loading"  class="padding-like-main-header">
             Loading...
         </div>
 

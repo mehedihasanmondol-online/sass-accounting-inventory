@@ -12,6 +12,7 @@ class EcommerceOtherSetting extends Setting
     
     public $ecommerce_logo;
     public $ecommerce_socials;
+    public $ecommerce_assurance;
     public $ecommerce_brand_heading;
 
     public function __construct($connection = null)
@@ -34,6 +35,30 @@ class EcommerceOtherSetting extends Setting
             "linkedin" => "",
             "youtube" => ""
         );
+
+        $this->ecommerce_assurance = array(
+            "bonus" => array(
+                "icon" => 'card_giftcard',
+                "heading" => 'BONUS PLUS',
+                "description" => 'Make fun of shopping and collect bonuses',
+            ),
+            "shipping" => array(
+                "icon" => 'local_shipping',
+                "heading" => 'FREE SHIPPING',
+                "description" => 'Free shipping on all orders over $99',
+            ),
+            "guarantee" => array(
+                "icon" => 'monetization_on',
+                "heading" => 'MONEY BACK GUARANTEE',
+                "description" => '30 Days money return guarantee',
+            ),
+            "support" => array(
+                "icon" => 'history',
+                "heading" => 'ONLINE SUPPORT 24/7',
+                "description" => 'Call us: (+100) 123 456 7890',
+            )
+        );
+
 
 
         $this->ecommerce_logo = array(
@@ -189,6 +214,31 @@ class EcommerceOtherSetting extends Setting
         return $debugger;
 
     }
+    public function update_assurance(){
+        $debugger = new Debugger();
+
+        foreach ($this->ecommerce_assurance as $feature => $option){
+            $debugger->data[$feature] = $option;
+            foreach ($option as $key => $value){
+                $debugger->data[$feature][$key] = $_REQUEST[$feature][$key] ?? $value;
+            }
+        }
+
+        $_REQUEST['type'] = "software_ecommerce_assurance";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
 
 
 

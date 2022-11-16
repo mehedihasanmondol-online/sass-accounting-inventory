@@ -5,9 +5,10 @@
             <ul class="uk-tab" data-uk-tab="{connect:'#ecommerce_content'}" id="tabs_1">
                 <li><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
 
-                <li class="uk-active"><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
+                <li><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
 
-                <li><a href="#">Socials</a></li>
+                <li class="uk-active"><a href="#">Assurance</a></li>
+                <!--<li><a href="#">Socials</a></li>-->
                 <li><a href="#">Brand heading</a></li>
                 <li><a href="#">Brands</a></li>
             </ul>
@@ -170,62 +171,38 @@
                     </div>
                 </li>
 
-                <!-- Socials --->
+                <!-- Assurance --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
                         <div class="uk-width-medium-8-10">
-                            <ul id="tab_socials" class="uk-switcher uk-margin-small-top">
+                            <ul id="tab_assurance" class="uk-switcher uk-margin-small-top">
                                 <li>
-                                    <ul class="md-list">
-                                        <li>
+                                    <ul class="md-list md-list-addon">
+                                        <li ng-repeat="(feature,option) in software.ecommerce_assurance">
+                                            <div class="md-list-addon-element">
+                                                <i class="md-list-addon-icon material-icons">((option.icon))</i>
+                                            </div>
                                             <div class="md-list-content">
-                                                <span class="md-list-heading">Facebook</span>
-                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.facebook))</span>
+                                                <span class="md-list-heading">((option.heading))</span>
+                                                <span class="uk-text-small uk-text-muted">((option.description))</span>
                                             </div>
                                         </li>
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Twitter</span>
-                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.ecommerce_socials.twitter))</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Linkedin</span>
-                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.linkedin))</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Youtube</span>
-                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.youtube))</span>
-                                            </div>
-                                        </li>
-
                                     </ul>
+
                                 </li>
                                 <li>
-                                    <form class="socials-form uk-margin-top uk-margin-bottom" data-ng-submit="socials_submit()">
+                                    <form class="assurance-form uk-margin-top uk-margin-bottom" data-ng-submit="assurance_submit()">
                                         <div class="uk-grid" data-uk-grid-margin="">
                                             <div class="uk-width-medium-1-1">
-                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-grid" data-uk-grid-margin="" ng-repeat="(feature,options) in software.ecommerce_assurance">
                                                     <div class="uk-width-medium-1-1">
-                                                        <label>Facebook</label>
-                                                        <input class="md-input" type="text" name="facebook" value="((software.ecommerce_socials.facebook))">
+                                                        <h3 class="heading_c">((feature))</h3>
+                                                        <hr class="md-hr">
                                                     </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Twitter</label>
-                                                        <input class="md-input" type="text" name="twitter" value="((software.ecommerce_socials.twitter))">
+                                                    <div class="uk-width-medium-1-2" ng-repeat="(key,option) in options">
+                                                        <label>((key))</label>
+                                                        <input class="md-input" type="text" name="((feature))[((key))]" value="((option))">
                                                     </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Linkedin</label>
-                                                        <input class="md-input" type="text" name="linkedin" value="((software.ecommerce_socials.linkedin))">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Youtube</label>
-                                                        <input class="md-input" type="text" name="youtube" value="((software.ecommerce_socials.youtube))">
-                                                    </div>
-
 
                                                 </div>
                                             </div>
@@ -243,13 +220,95 @@
                             </ul>
                         </div>
                         <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_socials'}">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_assurance'}">
                                 <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="socials_edit()">Edit</a></li>
+                                <li class=""><a href="#" data-ng-click="assurance_edit()">Edit</a></li>
                             </ul>
                         </div>
                     </div>
                 </li>
+                
+                <!-- Socials --->
+                <!--<li>-->
+                    <!--<div class="uk-grid uk-grid-medium" data-uk-grid-margin>-->
+                        <!--<div class="uk-width-medium-8-10">-->
+                            <!--<ul id="tab_socials" class="uk-switcher uk-margin-small-top">-->
+                                <!--<li>-->
+                                    <!--<ul class="md-list">-->
+                                        <!--<li>-->
+                                            <!--<div class="md-list-content">-->
+                                                <!--<span class="md-list-heading">Facebook</span>-->
+                                                <!--<span class="uk-text-small uk-text-muted">((software.ecommerce_socials.facebook))</span>-->
+                                            <!--</div>-->
+                                        <!--</li>-->
+                                        <!--<li>-->
+                                            <!--<div class="md-list-content">-->
+                                                <!--<span class="md-list-heading">Twitter</span>-->
+                                                <!--<span class="uk-text-small uk-text-muted uk-text-truncate">((software.ecommerce_socials.twitter))</span>-->
+                                            <!--</div>-->
+                                        <!--</li>-->
+                                        <!--<li>-->
+                                            <!--<div class="md-list-content">-->
+                                                <!--<span class="md-list-heading">Linkedin</span>-->
+                                                <!--<span class="uk-text-small uk-text-muted">((software.ecommerce_socials.linkedin))</span>-->
+                                            <!--</div>-->
+                                        <!--</li>-->
+                                        <!--<li>-->
+                                            <!--<div class="md-list-content">-->
+                                                <!--<span class="md-list-heading">Youtube</span>-->
+                                                <!--<span class="uk-text-small uk-text-muted">((software.ecommerce_socials.youtube))</span>-->
+                                            <!--</div>-->
+                                        <!--</li>-->
+
+                                    <!--</ul>-->
+                                <!--</li>-->
+                                <!--<li>-->
+                                    <!--<form class="socials-form uk-margin-top uk-margin-bottom" data-ng-submit="socials_submit()">-->
+                                        <!--<div class="uk-grid" data-uk-grid-margin="">-->
+                                            <!--<div class="uk-width-medium-1-1">-->
+                                                <!--<div class="uk-grid" data-uk-grid-margin="">-->
+                                                    <!--<div class="uk-width-medium-1-1">-->
+                                                        <!--<label>Facebook</label>-->
+                                                        <!--<input class="md-input" type="text" name="facebook" value="((software.ecommerce_socials.facebook))">-->
+                                                    <!--</div>-->
+                                                    <!--<div class="uk-width-medium-1-1">-->
+                                                        <!--<label>Twitter</label>-->
+                                                        <!--<input class="md-input" type="text" name="twitter" value="((software.ecommerce_socials.twitter))">-->
+                                                    <!--</div>-->
+                                                    <!--<div class="uk-width-medium-1-1">-->
+                                                        <!--<label>Linkedin</label>-->
+                                                        <!--<input class="md-input" type="text" name="linkedin" value="((software.ecommerce_socials.linkedin))">-->
+                                                    <!--</div>-->
+                                                    <!--<div class="uk-width-medium-1-1">-->
+                                                        <!--<label>Youtube</label>-->
+                                                        <!--<input class="md-input" type="text" name="youtube" value="((software.ecommerce_socials.youtube))">-->
+                                                    <!--</div>-->
+
+
+                                                <!--</div>-->
+                                            <!--</div>-->
+
+                                        <!--</div>-->
+                                        <!--<div class="uk-grid" data-uk-grid-margin="">-->
+                                            <!--<div class="uk-width-medium-1-2">-->
+                                                <!--<button class="md-btn md-btn-success" data-button-name="save">Update</button>-->
+                                            <!--</div>-->
+
+                                        <!--</div>-->
+                                    <!--</form>-->
+
+                                <!--</li>-->
+                            <!--</ul>-->
+                        <!--</div>-->
+                        <!--<div class="uk-width-medium-2-10">-->
+                            <!--<ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_socials'}">-->
+                                <!--<li class="uk-active"><a href="#">View</a></li>-->
+                                <!--<li class=""><a href="#" data-ng-click="socials_edit()">Edit</a></li>-->
+                            <!--</ul>-->
+                        <!--</div>-->
+                    <!--</div>-->
+                <!--</li>-->
+                
 
                 <!-- Brand heading --->
                 <li>

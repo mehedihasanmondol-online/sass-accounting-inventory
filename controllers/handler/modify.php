@@ -212,6 +212,11 @@
             return (new EcommerceOtherSetting())->update_socials()->conclusion();
 
         }
+        function update_ecommerce_assurance(){
+            return (new EcommerceOtherSetting())->update_assurance()->conclusion();
+
+        }
+
 
         function update_ecommerce_logo(){
             return (new EcommerceOtherSetting())->update_logo()->conclusion();
