@@ -1,0 +1,78 @@
+<div class="uk-grid" data-uk-grid-margin>
+    <div class="uk-width-1-1">
+        <!-- hidden content for cart element manage -->
+
+        <div class="uk-overflow-container">
+
+            <table class="uk-table cart-table">
+                <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Price</th>
+                    <th>Qnt</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-if="!cart.length">
+                    <td colspan="3">
+                        <div class="cart-message uk-text-center" ><h1>Cart empty</h1></div>
+                    </td>
+                </tr>
+                <tr class="cart-item" ng-repeat="item in cart" data-id="((item.branch_item_id))">
+                    <td class="uk-position-relative">
+                        <img class="img_thumb" ng-src="((item.image))" alt="">
+                        <a href="#" class="cart-delete-button " style="visibility: hidden" ng-click="delete_cart_item($index, ((item.branch_item_id)) )"><i class="material-icons md-icon" style="color:md-color-cyan-700">close</i></a>
+
+                        <span  data-uk-tooltip="{pos:'top'}" title="((item.name))">
+                            ((item.name))
+
+
+                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0 && item.promotion_category == 'ratio'">
+                                <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
+                                <span class="uk-display-block ">
+                                    Price: ((item.bonus_price)) ((currency))
+                                </span>
+                            </div>
+                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0 && item.promotion_category == 'manual'">
+                                Price:((item.selling_price)) ((currency))
+                            </div>
+
+                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price <= 0">
+                                Price:((item.selling_price)) ((currency))
+                            </div>
+                            <span ng-if="size_switch" class="uk-display-block uk-text-muted uk-text-small">
+                                Size: ((item.branch_item_size_id | item_size : item.sizes))
+                            </span>
+
+
+                        </span>
+                    </td>
+                    <td class="" >
+                        <span class="cart-line-total">((item.selling_price * item.quantity)) ((currency))</span>
+                        <span class="uk-margin-top uk-display-block" ng-if="item.bonus_amount > 0 && item.bonus_quantity <= 0" data-uk-tooltip="" title="Bonus amount">-((item.bonus_amount)) ((currency))</span>
+                    </td>
+                    <td>
+                        <div class="quantity-manager uk-text-center">
+                            <div class="uk-display-inline-block uk-position-relative">
+                                <button type="button" class="cart-item-add transparent-button" data-item-id="((item.branch_item_id))" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">
+                                    <i class="material-icons">keyboard_arrow_up</i>
+                                </button>
+
+                                <input type="tel" min="0" class="quantity hover uk-text-center" value="((item.quantity))" ng-init="quantity=item.quantity" ng-model="item.quantity" data-ng-keyup="add_to_cart( item.branch_item_id ,$event, item.quantity )">
+                                <button type="button" class="cart-item-remove transparent-button ((item.quantity | if : 'disabled' : '1' : ''))" data-item-id="((item.branch_item_id))" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">
+                                    <i class="material-icons">keyboard_arrow_down</i>
+                                </button>
+                            </div>
+
+                            <span class="uk-margin-top uk-display-block" ng-if="item.bonus_quantity > 0" data-uk-tooltip="" title="Bonus quantity">+((item.bonus_quantity))</span>
+                        </div>
+
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
