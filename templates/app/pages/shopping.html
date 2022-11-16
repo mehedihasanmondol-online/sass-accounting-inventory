@@ -12,7 +12,6 @@
     <div ng-if="!layout_found && !shopping_url_param" class="uk-margin-bottom">
         <div ng-include="'templates/app/body-parts/main-slider.html?version=((AppVersion))'" onload="slider_init(slider_type)">
 
-
         </div>
         <div ng-if="!slider_loaded" class="slider_loading" class="padding-like-main-header">
             Loading...
@@ -21,17 +20,15 @@
         <div class="padding-like-main-header uk-margin-medium-top" ng-include="'templates/app/body-parts/ecommerce-assurance.html?version=((AppVersion))'"></div>
 
         <!--Sections-->
-        <div class="uk-margin-large-top product-sections" ng-include="'templates/app/body-parts/product-sections.html?version=((AppVersion))'" ng-if="ecommerce_cart_loaded" onload="sections_init()"></div>
-        <div ng-if="!sections_loaded" class="sections_loading"  class="padding-like-main-header">
+        <div class="uk-margin-large-top product-sections" ng-include="'templates/app/body-parts/product-sections.html?version=((AppVersion))'" ng-if="ecommerce_cart_loaded && content_loading_permission" onload="sections_init()"></div>
+        <div ng-if="!sections_loaded && content_loading_permission" class="sections_loading"  class="padding-like-main-header">
             Loading...
         </div>
 
-        <div class="md-card ">
-            <!--Brands-->
-            <div class="uk-margin-large-top brands md-card-content" ng-include="'templates/app/body-parts/brands.html?version=((AppVersion))'" onload="brands_init()"></div>
-            <div ng-if="!brands_loaded" class="brands_loading ">
-                Loading...
-            </div>
+        <!--Brands-->
+        <div  class="uk-margin-large-top brands padding-like-main-header" ng-include="'templates/app/body-parts/brands.html?version=((AppVersion))'" onload="brands_init()" ng-if="content_loading_permission"></div>
+        <div ng-if="!brands_loaded && content_loading_permission" class="brands_loading ">
+            Loading...
         </div>
 
         

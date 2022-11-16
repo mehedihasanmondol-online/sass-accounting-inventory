@@ -549,6 +549,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $rootScope.category_switch = 0;
     $rootScope.ecommerce_search_switch = 0;
     $rootScope.navigator_switch = 0;
+    $rootScope.content_loading_permission = 0;
 
     $rootScope.item_categories = [];
     $rootScope.ecommerce_route = [];
@@ -882,6 +883,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         if (!$rootScope.ecommerce_mode && $scope.shopping_mode_pages.indexOf(Models.page_name($location)) !== -1) {
             $rootScope.ecommerce_mode = 1;
             $scope.ecommerce_feature_set();
+        }
+
+        if (Models.page_name($location) !== "shopping" && $rootScope.ecommerce_mode){
+            $rootScope.content_loading_permission = 1;
+        }
+        else{
+            $rootScope.content_loading_permission = 0;
         }
 
 

@@ -45,6 +45,9 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         $timeout(function () {
             Models.image_size_adjustment();
             UIkit.slideshow(".main-slider",{autoplay:true,animation:'swipe'});
+            $timeout(function () {
+                $rootScope.content_loading_permission = 1;
+            },3000);
         });
     };
 

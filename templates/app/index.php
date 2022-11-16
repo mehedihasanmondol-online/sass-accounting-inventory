@@ -265,11 +265,11 @@
         </div>
 
         <!-- cart init -->
-        <div class="uk-hidden shopping-cart-content" ng-include="'templates/app/body-parts/shopping-cart.html?version=((AppVersion))'" onload="load_cart()" ng-if="ecommerce_mode && ecommerce_cart_switch"></div>
+        <div class="uk-hidden shopping-cart-content" ng-include="'templates/app/body-parts/shopping-cart.html?version=((AppVersion))'" onload="load_cart()" ng-if="ecommerce_mode && ecommerce_cart_switch && content_loading_permission"></div>
 
 
         <div>
-            <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()"></ng-include>
+            <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()" ng-if="content_loading_permission"></ng-include>
         </div>
 
         <!-- message box error -->
