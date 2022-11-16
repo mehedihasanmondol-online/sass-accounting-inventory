@@ -1,7 +1,7 @@
 // ecommerce other settings
 app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.set_iframe = function(){
-        $("#tab_rsc iframe").attr("src",$scope.software.about_page_rsc.video_link);
+        $("#tab_rsc iframe").attr("src",$scope.software.ecommerce_rsc.video_link);
     };
     $scope.brands = [];
     $scope.edit_content = {};
@@ -28,7 +28,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                             placeholder:"Add keywords. Separated by comma(,)",
                             onInitialize:function () {
                                 let instance = this;
-                                let options = $scope.software.about_page_seo.keywords.split(",");
+                                let options = $scope.software.ecommerce_seo.keywords.split(",");
                                 for(let item of options){
                                     if (item !== ""){
                                         instance.addOption({
@@ -57,13 +57,13 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
         let other_data = {
             form_name:".seo-form",
             data:{
-                before_image:$scope.software.about_page_seo.image
+                before_image:$scope.software.ecommerce_seo.image
             }
         };
 
-        Models.request_sender($http,'update',"update_about_seo",function (data) {
+        Models.request_sender($http,'update',"update_ecommerce_seo",function (data) {
             if (data.status){
-                $scope.software.about_page_seo = data.data;
+                $scope.software.ecommerce_seo = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -75,13 +75,13 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
 
     $scope.seo_edit = function () {
         $scope.edit_switch = 1;
-        $(".seo-form [name='image']").attr("data-default-file",$scope.software.about_page_seo.image);
-        $(".seo-form [name='title']").val($scope.software.about_page_seo.title);
-        $(".seo-form [name='content']").val($scope.software.about_page_seo.content);
-        $(".seo-form [name='keywords']").val($scope.software.about_page_seo.keywords);
-        $(".seo-form [name='script']").val($scope.software.about_page_seo.script);
+        $(".seo-form [name='image']").attr("data-default-file",$scope.software.ecommerce_seo.image);
+        $(".seo-form [name='title']").val($scope.software.ecommerce_seo.title);
+        $(".seo-form [name='content']").val($scope.software.ecommerce_seo.content);
+        $(".seo-form [name='keywords']").val($scope.software.ecommerce_seo.keywords);
+        $(".seo-form [name='script']").val($scope.software.ecommerce_seo.script);
         let keyword_selectize = $(".seo-form [name='keywords']").get(0).selectize;
-        let options = $scope.software.about_page_seo.keywords.split(",");
+        let options = $scope.software.ecommerce_seo.keywords.split(",");
         for(let item of options){
             if (item !== ""){
                 keyword_selectize.addOption({
@@ -102,36 +102,17 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
         });
     };
 
-    /// banner bg
-    $scope.banner_bg_submit = function () {
+    /// ecommerce logo
+    $scope.ecommerce_logo_submit = function () {
         let other_data = {
-            form_name:".banner-bg-form",
+            form_name:".ecommerce-logo-form",
             data:{
-                before_image:$scope.software.about_page_banner_bg
+                before_image:$scope.software.ecommerce_logo.image
             }
         };
-        Models.request_sender($http,'update',"update_about_banner_bg",function (data) {
+        Models.request_sender($http,'update',"update_ecommerce_logo",function (data) {
             if (data.status){
-                $scope.software.about_page_banner_bg = data.data;
-                Models.notify("Update done");
-            }
-            else{
-                Models.notify("Update failed");
-            }
-
-        },[],other_data)
-    };
-    /// Custom price logo
-    $scope.banner_bg_submit = function () {
-        let other_data = {
-            form_name:".banner-bg-form",
-            data:{
-                before_image:$scope.software.about_page_custom_price_logo
-            }
-        };
-        Models.request_sender($http,'update',"update_about_custom_price_logo",function (data) {
-            if (data.status){
-                $scope.software.about_page_custom_price_logo = data.data;
+                $scope.software.ecommerce_logo = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -146,9 +127,9 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
         let other_data = {
             form_name:".form-heading-form",
         };
-        Models.request_sender($http,'update',"update_about_brand_heading",function (data) {
+        Models.request_sender($http,'update',"update_ecommerce_brand_heading",function (data) {
             if (data.status){
-                $scope.software.about_page_brand_heading = data.data;
+                $scope.software.ecommerce_brand_heading = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -159,7 +140,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
     };
     $scope.brand_heading_edit = function () {
         $scope.edit_switch = 1;
-        $(".form-heading-form [name='heading']").val($scope.software.about_page_brand_heading);
+        $(".form-heading-form [name='heading']").val($scope.software.ecommerce_brand_heading);
 
         $timeout(function () {
             Models.init_requirement();
@@ -171,9 +152,9 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
         let other_data = {
             form_name:".socials-form",
         };
-        Models.request_sender($http,'update',"update_about_socials",function (data) {
+        Models.request_sender($http,'update',"update_ecommerce_socials",function (data) {
             if (data.status){
-                $scope.software.about_page_socials = data.data;
+                $scope.software.ecommerce_socials = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -184,10 +165,10 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
     };
     $scope.socials_edit = function () {
         $scope.edit_switch = 1;
-        $(".socials-form [name='facebook']").val($scope.software.about_page_socials.facebook);
-        $(".socials-form [name='twitter']").val($scope.software.about_page_socials.twitter);
-        $(".socials-form [name='linkedin']").val($scope.software.about_page_socials.linkedin);
-        $(".socials-form [name='youtube']").val($scope.software.about_page_socials.youtube);
+        $(".socials-form [name='facebook']").val($scope.software.ecommerce_socials.facebook);
+        $(".socials-form [name='twitter']").val($scope.software.ecommerce_socials.twitter);
+        $(".socials-form [name='linkedin']").val($scope.software.ecommerce_socials.linkedin);
+        $(".socials-form [name='youtube']").val($scope.software.ecommerce_socials.youtube);
 
         $timeout(function () {
             Models.init_requirement();
@@ -199,9 +180,9 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
         let other_data = {
             form_name:".script-form",
         };
-        Models.request_sender($http,'update',"update_about_script",function (data) {
+        Models.request_sender($http,'update',"update_ecommerce_script",function (data) {
             if (data.status){
-                $scope.software.about_page_script = data.data;
+                $scope.software.ecommerce_script = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -212,7 +193,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
     };
     $scope.script_edit = function () {
         $scope.edit_switch = 1;
-        $(".script-form [name='script']").val($scope.software.about_page_script);
+        $(".script-form [name='script']").val($scope.software.ecommerce_script);
 
         $timeout(function () {
             Models.init_requirement();
@@ -250,7 +231,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                     });
 
                 }
-            },["'about_page_brands'","'"+id+"'"]);
+            },["'ecommerce_brands'","'"+id+"'"]);
         })
 
     };
@@ -326,21 +307,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
 
     $("#tabs_1").on("change.uk.tab",function (event,active) {
         let tab_name = active.find("a").text();
-
-        if (tab_name === "Features"){
-            if (!feature_condition){
-                $("#feature_taber").on("change.uk.tab",function (event,active) {
-                    let sub_tab_name = active.find("a").text();
-                    if (sub_tab_name !== "Edit"){
-                        $scope.feature_edit_hide();
-
-                    }
-                });
-                feature_condition = true;
-            }
-            Models.custom_selectize('.image-alignment-selectize');
-        }
-        else if (tab_name === "Brands"){
+        if (tab_name === "Brands"){
             if (!brand_condition){
                 $("#brand_taber").on("change.uk.tab",function (event,active) {
                     let sub_tab_name = active.find("a").text();
@@ -353,59 +320,6 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
             }
         }
         
-
-        else if (tab_name === "Teams"){
-            if (!teams_condition){
-                $("#team_taber").on("change.uk.tab",function (event,active) {
-                    let sub_tab_name = active.find("a").text();
-                    if (sub_tab_name !== "Edit"){
-                        $scope.team_edit_hide();
-
-                    }
-                });
-                teams_condition = true;
-            }
-        }
-        else if (tab_name === "QNA"){
-            if (!qna_condition){
-                $("#qna_taber").on("change.uk.tab",function (event,active) {
-                    let sub_tab_name = active.find("a").text();
-                    if (sub_tab_name !== "Edit"){
-                        $scope.qna_edit_hide();
-
-                    }
-                });
-                qna_condition = true;
-            }
-        }
-        else if (tab_name === "Videos"){
-            if (!about_page_videos_condition){
-                $("#about_page_videos_taber").on("change.uk.tab",function (event,active) {
-                    let sub_tab_name = active.find("a").text();
-                    if (sub_tab_name !== "Edit"){
-                        $scope.about_page_videos_edit_hide();
-
-                    }
-                });
-                about_page_videos_condition = true;
-            }
-
-        }
-
-        else if (tab_name === "Price plans"){
-            if (!price_plan_condition){
-                $("#price_plan_taber").on("change.uk.tab",function (event,active) {
-                    let sub_tab_name = active.find("a").text();
-                    if (sub_tab_name !== "Edit"){
-                        $scope.price_plan_edit_hide();
-
-                    }
-                });
-                price_plan_condition = true;
-            }
-        }
-
-
 
     });
 

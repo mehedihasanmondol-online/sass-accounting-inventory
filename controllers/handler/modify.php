@@ -198,6 +198,27 @@
 
         }
 
+        function update_ecommerce_seo(){
+            return (new EcommerceOtherSetting())->update_seo()->conclusion();
+
+        }
+
+        function update_ecommerce_brand_heading(){
+            return (new EcommerceOtherSetting())->update_brand_heading()->conclusion();
+
+        }
+
+        function update_ecommerce_socials(){
+            return (new EcommerceOtherSetting())->update_socials()->conclusion();
+
+        }
+
+        function update_ecommerce_logo(){
+            return (new EcommerceOtherSetting())->update_logo()->conclusion();
+
+        }
+
+
 
 
 

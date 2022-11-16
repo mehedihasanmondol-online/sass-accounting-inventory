@@ -124,17 +124,11 @@ class CustomerBulkMessageTemplateSettingPropertyView{
 }
 
 
-class AboutPageSettingPropertyView{
-    public $about_page_seo = true;
-    public $about_page_rsc = true;
-    public $about_page_thread = true;
-    public $about_page_price_info = true;
-    public $about_page_banner_bg = true;
-    public $about_page_socials = true;
-    public $about_page_footer_links = true;
-    public $about_page_brand_heading = true;
-    public $about_page_call_to_action = true;
-    public $about_page_custom_price_logo = true;
+class EcommercePageSettingPropertyView{
+    public $ecommerce_seo = true;
+    public $ecommerce_logo = true;
+    public $ecommerce_socials = true;
+    public $ecommerce_brand_heading = true;
 }
 
 

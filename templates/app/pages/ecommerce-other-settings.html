@@ -1,17 +1,17 @@
 <div id="page_content_inner" ng-controller="ecommerce_other_settings">
-    <h4>About page settings</h4>
+    <h4>Ecommerce page settings</h4>
     <div class="md-card">
         <div class="md-card-content">
-            <ul class="uk-tab" data-uk-tab="{connect:'#about_page_content'}" id="tabs_1">
-                <li class="uk-active"><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
+            <ul class="uk-tab" data-uk-tab="{connect:'#ecommerce_content'}" id="tabs_1">
+                <li><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
 
-                <li><a data-uk-tooltip="" title="About page logo" href="#">Logo</a></li>
+                <li><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
 
                 <li><a href="#">Socials</a></li>
                 <li><a href="#">Brand heading</a></li>
-                <li><a href="#">Brands</a></li>
+                <li class="uk-active"><a href="#">Brands</a></li>
             </ul>
-            <ul id="about_page_content" class="uk-switcher uk-margin">
+            <ul id="ecommerce_content" class="uk-switcher uk-margin">
                 <!-- SEO --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -22,13 +22,13 @@
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Title</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_seo.title))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_seo.title))</span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Content</span>
-                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_seo.content))</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.ecommerce_seo.content))</span>
                                             </div>
                                         </li>
 
@@ -36,21 +36,21 @@
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Keywords</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_seo.keywords))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_seo.keywords))</span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Image</span>
                                                 <span class="uk-text-small uk-text-muted">
-                                                    <img data-ng-src="((software.about_page_seo.image))">
+                                                    <img data-ng-src="((software.ecommerce_seo.image))">
                                                 </span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Head script</span>
-                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_seo.script))</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.ecommerce_seo.script))</span>
                                             </div>
                                         </li>
 
@@ -63,15 +63,15 @@
                                                 <div class="uk-grid" data-uk-grid-margin="">
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Title</label>
-                                                        <input class="md-input" type="text" name="title" value="((software.about_page_seo.title))">
+                                                        <input class="md-input" type="text" name="title" value="((software.ecommerce_seo.title))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Content</label>
-                                                        <textarea class="md-input" type="text" name="content">((software.about_page_seo.content))</textarea>
+                                                        <textarea class="md-input" type="text" name="content">((software.ecommerce_seo.content))</textarea>
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Head script</label>
-                                                        <textarea class="md-input" type="text" name="script" ng-bind-html="((software.about_page_seo.script))"></textarea>
+                                                        <textarea class="md-input" type="text" name="script" ng-bind-html="((software.ecommerce_seo.script))"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
@@ -83,7 +83,7 @@
 
                                                     <div class="uk-width-medium-1-1  parsley-row">
                                                         <div class="image">
-                                                            <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.about_page_seo.image))">
+                                                            <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.ecommerce_seo.image))">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -111,26 +111,33 @@
                     </div>
                 </li>
 
-                <!-- About page logo --->
+                <!-- Ecommerce page logo --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
                         <div class="uk-width-medium-8-10">
                             <ul id="tab_banner_bg" class="uk-switcher uk-margin-small-top">
                                 <li>
                                     <div class="">
-                                        <img data-ng-src="((software.about_page_custom_price_logo))">
+                                        <img data-ng-src="((software.ecommerce_logo.image))">
                                     </div>
-
+                                    <hr class="md-hr">
+                                    <div class="uk-margin-top">
+                                        <h2 class="heading_a">((software.ecommerce_logo.text))</h2>
+                                    </div>
                                 </li>
                                 <li>
-                                    <form class="banner-bg-form uk-margin-top uk-margin-bottom" data-ng-submit="banner_bg_submit()">
+                                    <form class="ecommerce-logo-form uk-margin-top uk-margin-bottom" data-ng-submit="ecommerce_logo_submit()">
                                         <div class="uk-grid" data-uk-grid-margin="">
                                             <div class="uk-width-medium-3-10  parsley-row">
                                                 <div class="image">
-                                                    <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.about_page_custom_price_logo))">
+                                                    <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.ecommerce_logo.image))">
                                                 </div>
-                                                <p class="uk-text-center uk-text-small uk-text-muted">170 x 95</p>
+                                                <p class="uk-text-center uk-text-small uk-text-muted">90 x 50</p>
 
+                                            </div>
+                                            <div class="uk-width-medium-1-1">
+                                                <label>Logo</label>
+                                                <input class="md-input" type="text" name="text" value="((software.ecommerce_logo.text))">
                                             </div>
 
 
@@ -165,25 +172,25 @@
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Facebook</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.facebook))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.facebook))</span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Twitter</span>
-                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_socials.twitter))</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.ecommerce_socials.twitter))</span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Linkedin</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.linkedin))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.linkedin))</span>
                                             </div>
                                         </li>
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Youtube</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.youtube))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_socials.youtube))</span>
                                             </div>
                                         </li>
 
@@ -196,19 +203,19 @@
                                                 <div class="uk-grid" data-uk-grid-margin="">
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Facebook</label>
-                                                        <input class="md-input" type="text" name="facebook" value="((software.about_page_socials.facebook))">
+                                                        <input class="md-input" type="text" name="facebook" value="((software.ecommerce_socials.facebook))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Twitter</label>
-                                                        <input class="md-input" type="text" name="twitter" value="((software.about_page_socials.twitter))">
+                                                        <input class="md-input" type="text" name="twitter" value="((software.ecommerce_socials.twitter))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Linkedin</label>
-                                                        <input class="md-input" type="text" name="linkedin" value="((software.about_page_socials.linkedin))">
+                                                        <input class="md-input" type="text" name="linkedin" value="((software.ecommerce_socials.linkedin))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
                                                         <label>Youtube</label>
-                                                        <input class="md-input" type="text" name="youtube" value="((software.about_page_socials.youtube))">
+                                                        <input class="md-input" type="text" name="youtube" value="((software.ecommerce_socials.youtube))">
                                                     </div>
 
 
@@ -246,7 +253,7 @@
                                         <li>
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Heading</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_brand_heading))</span>
+                                                <span class="uk-text-small uk-text-muted">((software.ecommerce_brand_heading))</span>
                                             </div>
                                         </li>
                                     </ul>
@@ -256,7 +263,7 @@
                                         <div class="uk-grid" data-uk-grid-margin="">
                                             <div class="uk-width-medium-1-1">
                                                 <label>Heading</label>
-                                                <input class="md-input" type="text" name="heading" value="((software.about_page_brand_heading))">
+                                                <input class="md-input" type="text" name="heading" value="((software.ecommerce_brand_heading))">
                                             </div>
 
                                         </div>
@@ -283,6 +290,7 @@
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
                         <div class="uk-width-medium-8-10">
+                            <p ng-if="!brands.length" class="uk-text-center">Empty</p>
                             <ul id="tab_brands" class="uk-switcher uk-margin-small-top">
                                 <li>
                                     <div class="uk-grid uk-grid-width-large-1-5 uk-grid-width-medium-1-3 uk-sortable" data-uk-grid-margin data-uk-sortable>

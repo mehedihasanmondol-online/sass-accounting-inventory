@@ -216,10 +216,10 @@ class ProductSectionBlock
             $this->form_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             $image_upload = $this->save_images();
             if (!$image_upload->status){
@@ -284,10 +284,10 @@ class ProductSectionBlock
             $this->form_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             $image_upload = $this->save_images();
             if (!$image_upload->status){

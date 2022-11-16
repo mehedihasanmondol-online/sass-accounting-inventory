@@ -497,8 +497,9 @@
 
 
 
-
-
+        function add_brand(){
+            return (new EcommercePageBrand())->add()->conclusion();
+        }
 
 
 

@@ -8,19 +8,17 @@
 
 class EcommerceOtherSetting extends Setting
 {
-    public $about_page_seo;
-
-    public $about_page_custom_price_logo;
-
-    public $about_page_banner_bg;
-    public $about_page_socials;
-    public $about_page_brand_heading;
+    public $ecommerce_seo;
+    
+    public $ecommerce_logo;
+    public $ecommerce_socials;
+    public $ecommerce_brand_heading;
 
     public function __construct($connection = null)
     {
         parent::__construct($connection);
 
-        $this->about_page_seo = array(
+        $this->ecommerce_seo = array(
             "title" => "title",
             "content" => "",
             "image" => "",
@@ -30,7 +28,7 @@ class EcommerceOtherSetting extends Setting
 
 
 
-        $this->about_page_socials = array(
+        $this->ecommerce_socials = array(
             "facebook" => "",
             "twitter" => "",
             "linkedin" => "",
@@ -38,31 +36,32 @@ class EcommerceOtherSetting extends Setting
         );
 
 
-        $this->about_page_banner_bg = "static/app/assets/img/default/no-image.png";
+        $this->ecommerce_logo = array(
+            "image" => "static/app/assets/img/default/default-logo.png",
+            "text" => "Logo"
+        );
 
 
     }
-    function update_about_page_property(){
-        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AboutPageSettingPropertyView(),$this);
+    function update_ecommerce_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EcommercePageSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
 
-    function get_about_page_setting(){
+    function get_ecommerce_setting(){
         return array_merge(
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AboutPageSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EcommercePageSettingPropertyView(),$this)
         );
     }
 
 
     public function page_data(){
         $debugger = new Debugger();
-
-        $debugger->add_property('qna',array());
         $debugger->add_property('brands',(new EcommercePageBrand($this->assistant->crud->connection))->get_brands());
 
-        $this->update_about_page_property();
+        $this->update_ecommerce_property();
 
-        $debugger->add_property('software_info',$this->get_about_page_setting());
+        $debugger->add_property('software_info',$this->get_ecommerce_setting());
 
         return $debugger;
     }
@@ -70,7 +69,7 @@ class EcommerceOtherSetting extends Setting
     public function update_seo(){
         $debugger = new Debugger();
         $image_path = $_REQUEST['before_image'] ?? '';
-        $image_upload = (new FileAction())->image_uploader("image","about page seo");
+        $image_upload = (new FileAction())->image_uploader("image","ecommerce page seo");
         if ($image_upload->status){
             $image_path = $image_upload->data['file_path'];
         }
@@ -84,7 +83,7 @@ class EcommerceOtherSetting extends Setting
         );
 
         // description update
-        $_REQUEST['type'] = "software_about_page_seo";
+        $_REQUEST['type'] = "software_ecommerce_seo";
         $_REQUEST['value'] = json_encode($debugger->data);
 
         $update = $this->update_from_request();
@@ -100,16 +99,21 @@ class EcommerceOtherSetting extends Setting
     public function update_logo(){
         $debugger = new Debugger();
         $image_path = $_REQUEST['before_image'] ?? '';
-        $image_upload = (new FileAction())->image_uploader("image","about page logo");
+        $image_upload = (new FileAction())->image_uploader("image","ecommerce page logo");
         if ($image_upload->status){
             $image_path = $image_upload->data['file_path'];
         }
 
         $debugger->data = $image_path;
+        $debugger->data = array(
+            "image" => $image_path,
+            "text" => $_REQUEST['text'] ?? '',
+        );
+
 
         // description update
-        $_REQUEST['type'] = "software_about_page_custom_price_logo";
-        $_REQUEST['value'] = $debugger->data;
+        $_REQUEST['type'] = "software_ecommerce_logo";
+        $_REQUEST['value'] = json_encode($debugger->data);
 
         $update = $this->update_from_request();
         if ($update->status){
@@ -129,7 +133,7 @@ class EcommerceOtherSetting extends Setting
         $debugger->data = $_REQUEST['heading'] ?? '';
 
         // description update
-        $_REQUEST['type'] = "software_about_page_brand_heading";
+        $_REQUEST['type'] = "software_ecommerce_brand_heading";
         $_REQUEST['value'] = $debugger->data;
 
         $update = $this->update_from_request();
@@ -153,7 +157,7 @@ class EcommerceOtherSetting extends Setting
             "youtube" => $_REQUEST['youtube'] ?? '',
         );
 
-        $_REQUEST['type'] = "software_about_page_socials";
+        $_REQUEST['type'] = "software_ecommerce_socials";
         $_REQUEST['value'] = json_encode($debugger->data);
 
 

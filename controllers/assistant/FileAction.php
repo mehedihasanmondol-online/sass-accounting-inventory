@@ -13,7 +13,7 @@ class FileAction
             "profile" => "static/app/assets/img/default/profile.png",
             "item" => "static/app/assets/img/default/item.png",
             "drug" => "static/app/assets/img/default/drug.png",
-            "logo" => "static/app/assets/img/default/logo.png",
+            "logo" => "static/app/assets/img/default/default-logo.png",
             "banner" => "static/app/assets/img/default/banner.png",
             "long_banner" => "static/app/assets/img/default/banner-long.jpg",
             "challan" => "static/app/assets/img/default/challan.png",
