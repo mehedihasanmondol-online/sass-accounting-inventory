@@ -108,6 +108,25 @@
         <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png?version=<?php echo $software_info['appVersion'] ?>">
 
         <?php endif; ?>
+
+        <?php if ($setting_instance->ecommerce) {
+
+            $ecommerce_setting_instance = new EcommerceOtherSetting($setting_instance->assistant->crud->connection);
+            $ecommerce_setting_instance->update_ecommerce_property();
+            $software_info = array_merge($software_info,$ecommerce_setting_instance->get_ecommerce_setting());
+
+            ?>
+
+        <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.'' ?>" />
+        <meta property="og:type"          content="website" />
+        <meta property="og:title"         content="<?php echo $software_info['ecommerce_seo']['title']?>" />
+        <meta property="og:description"   content="<?php echo $software_info['ecommerce_seo']['content']?>" />
+        <meta property="og:image"         content="<?php echo (new FileAction())->file_url($software_info['ecommerce_seo']['image']);?>?version=<?php echo $ecommerce_setting_instance->appVersion ?>" />
+        <meta name="description" content="<?php echo $software_info['ecommerce_seo']['content']?>" />
+        <meta name="keywords" content="<?php echo $software_info['ecommerce_seo']['keywords']?>" />
+        <?php echo $software_info['ecommerce_seo']['script'] ?? ''?>
+        <?php } ?>
+
         <style>
             @media (max-width: 767px) {
                 .uk-visible-medium {
@@ -197,9 +216,6 @@
                 <nav class="uk-navbar" ng-if="nav_switch"  ng-include="index_resources.nav_url" onload="nav_init()">
                     <!-- nav bar -->
                 </nav>
-
-
-
                 <div ng-if="ecommerce_mode && ecommerce_search_switch"  ng-include="index_resources.ecommerce_search_bar" onload="ecommerce_serach_bar_init()">
                     <!-- ecommerce search bar -->
                 </div>

@@ -94,6 +94,13 @@ class AppRenderRequirement
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$setting_instance)
         );
 
+        if ($setting_instance->ecommerce){
+            $ecommerce_setting_instance = new EcommerceOtherSetting($setting_instance->assistant->crud->connection);
+            $ecommerce_setting_instance->update_ecommerce_property();
+            $this->software_info = array_merge($this->software_info,$ecommerce_setting_instance->get_ecommerce_setting());
+
+        }
+
         $this->document_types = $document_instance->document_types;
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();

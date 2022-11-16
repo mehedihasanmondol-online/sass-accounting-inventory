@@ -23,6 +23,17 @@
         <div ng-if="!sections_loaded" class="sections_loading">
             Loading...
         </div>
+
+        <div class="md-card ">
+            <!--Brands-->
+            <div class="uk-margin-large-top brands md-card-content" ng-include="'templates/app/body-parts/brands.html?version=((AppVersion))'" onload="brands_init()"></div>
+            <div ng-if="!brands_loaded" class="brands_loading ">
+                Loading...
+            </div>
+        </div>
+
+        
+        
     </div>
     <div class="padding-like-main-header">
         <div class="uk-grid" data-uk-grid-margin>

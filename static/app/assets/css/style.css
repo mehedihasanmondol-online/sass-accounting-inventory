@@ -1865,3 +1865,16 @@ footer li a {
 	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16) !important;
 }
 
+
+#header_main .sSwitch::before {
+	background: #444;
+}
+
+#header_main .sSwitch .sSwitchIcon, #header_main .sSwitch .sSwitchIcon::before, #header_main .sSwitch .sSwitchIcon::after {
+	background: #444;
+}
+
+.logo-text {
+	text-transform: uppercase;
+	margin-top: 13px;
+}

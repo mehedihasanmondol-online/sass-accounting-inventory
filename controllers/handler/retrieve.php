@@ -631,6 +631,11 @@
             return (new EcommerceOtherSetting())->page_data()->conclusion();
         }
 
+        function brands_data(){
+            return (new EcommercePageBrand())->brands_data()->conclusion();
+        }
+
+
         function dynamic_page_info($id,$label = false){
             $dynamic_page_instance = new DynamicPage();
             if ($label){
@@ -1096,6 +1101,7 @@
 
             return $result;
         }
+
 
 
         function estimate_controllers($keyword,$skip=0,$controller_type=null){

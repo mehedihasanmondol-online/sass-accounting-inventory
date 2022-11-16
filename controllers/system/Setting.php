@@ -20,7 +20,7 @@ class Setting
     public $currency = "$";
     public $time_zone = "Asia/Dhaka";
     public $time_format = "d m Y";
-    public $logo = "static/app/assets/img/default/no-image.png";
+    public $logo = "static/app/assets/img/default/default-logo.png";
     public $login_banner = "static/app/assets/img/default/no-image.png";
     public $favicon = "favicon.ico";
     public $email = "info@page71.org";
@@ -467,57 +467,60 @@ class Setting
 
     public function save_images(){
         $debugger = new Debugger();
-        if ($this->type == "software_favicon"  or $this->type == "software_logo"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
-            $file_instance = new FileAction();
-            $before_file = $_REQUEST['before_file'] ?? '';
-            //upload  image
-            $upload__image = $file_instance->image_uploader("image",$this->type);
-            if ($upload__image->status){
-                $upload_data = $upload__image->data;
-                $this->value = $upload_data['file_path'];
-            }
-            else{
-                $this->value = $before_file;
-            }
-            $this->file = $this->value;
-            if ($this->type == "software_logo"){
-
-                $server_file = 0;
-
-                if (
-                    strlen(strpos($this->file, "http://"))
-                    or
-                    strlen(strpos($this->file, "https://"))
-                ){
-                    $server_file = 1;
+        if (!isset($this->ecommerce_seo)){
+            if ($this->type == "software_favicon"  or $this->type == "software_logo"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
+                $file_instance = new FileAction();
+                $before_file = $_REQUEST['before_file'] ?? '';
+                //upload  image
+                $upload__image = $file_instance->image_uploader("image",$this->type);
+                if ($upload__image->status){
+                    $upload_data = $upload__image->data;
+                    $this->value = $upload_data['file_path'];
                 }
                 else{
-                    $server_file = 1;
+                    $this->value = $before_file;
+                }
+                $this->file = $this->value;
+                if ($this->type == "software_logo"){
+
+                    $server_file = 0;
+
+                    if (
+                        strlen(strpos($this->file, "http://"))
+                        or
+                        strlen(strpos($this->file, "https://"))
+                    ){
+                        $server_file = 1;
+                    }
+                    else{
+                        $server_file = 1;
+                    }
+
+                    copy($server_file ? $this->file : PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
                 }
 
-                copy($server_file ? $this->file : PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
             }
-
-        }
-        elseif ($this->type == "software_pos_print_view") {
-            $file_instance = new FileAction();
-            $before_file = $_REQUEST['before_file'] ?? '';
+            elseif ($this->type == "software_pos_print_view") {
+                $file_instance = new FileAction();
+                $before_file = $_REQUEST['before_file'] ?? '';
 
 
-            //upload  image
-            $upload__image = $file_instance->image_uploader("image",$this->type,'',false);
-            if ($upload__image->status){
-                $upload_data = $upload__image->data;
-                $this->file = $upload_data['file_path'];
+                //upload  image
+                $upload__image = $file_instance->image_uploader("image",$this->type,'',false);
+                if ($upload__image->status){
+                    $upload_data = $upload__image->data;
+                    $this->file = $upload_data['file_path'];
+                }
+                else{
+                    $this->file = $before_file;
+                }
+
+                $decode_value = json_decode($this->value,true);
+                $decode_value['image'] = $this->file;
+                $this->value = json_encode($decode_value);
+                $this->file = '';
+
             }
-            else{
-                $this->file = $before_file;
-            }
-
-            $decode_value = json_decode($this->value,true);
-            $decode_value['image'] = $this->file;
-            $this->value = json_encode($decode_value);
-            $this->file = '';
 
         }
 

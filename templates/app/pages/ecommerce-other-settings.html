@@ -5,11 +5,11 @@
             <ul class="uk-tab" data-uk-tab="{connect:'#ecommerce_content'}" id="tabs_1">
                 <li><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
 
-                <li><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
+                <li class="uk-active"><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
 
                 <li><a href="#">Socials</a></li>
                 <li><a href="#">Brand heading</a></li>
-                <li class="uk-active"><a href="#">Brands</a></li>
+                <li><a href="#">Brands</a></li>
             </ul>
             <ul id="ecommerce_content" class="uk-switcher uk-margin">
                 <!-- SEO --->
@@ -117,27 +117,35 @@
                         <div class="uk-width-medium-8-10">
                             <ul id="tab_banner_bg" class="uk-switcher uk-margin-small-top">
                                 <li>
-                                    <div class="">
-                                        <img data-ng-src="((software.ecommerce_logo.image))">
-                                    </div>
-                                    <hr class="md-hr">
+
                                     <div class="uk-margin-top">
                                         <h2 class="heading_a">((software.ecommerce_logo.text))</h2>
+                                    </div>
+                                    <hr class="md-hr">
+                                    <div class="">
+                                        <img data-ng-src="((software.ecommerce_logo.image))">
                                     </div>
                                 </li>
                                 <li>
                                     <form class="ecommerce-logo-form uk-margin-top uk-margin-bottom" data-ng-submit="ecommerce_logo_submit()">
                                         <div class="uk-grid" data-uk-grid-margin="">
+
+                                            <div class="uk-width-medium-3-10">
+                                                <label>Logo</label>
+                                                <input class="md-input" type="text" name="text" value="((software.ecommerce_logo.text))">
+                                            </div>
+
                                             <div class="uk-width-medium-3-10  parsley-row">
+                                                <div class="uk-form-row uk-margin-bottom">
+                                                    <input type="checkbox" ng-if="software.ecommerce_logo.image_switch" checked data-switchery id="logo_switch" name="active" value="1">
+                                                    <input type="checkbox" ng-if="!software.ecommerce_logo.image_switch" data-switchery id="logo_switch" name="active" value="1">
+                                                    <label for="logo_switch" class="inline-label">Image</label>
+                                                </div>
                                                 <div class="image">
                                                     <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.ecommerce_logo.image))">
                                                 </div>
                                                 <p class="uk-text-center uk-text-small uk-text-muted">90 x 50</p>
 
-                                            </div>
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Logo</label>
-                                                <input class="md-input" type="text" name="text" value="((software.ecommerce_logo.text))">
                                             </div>
 
 

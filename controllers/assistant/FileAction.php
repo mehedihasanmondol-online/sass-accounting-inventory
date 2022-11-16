@@ -376,4 +376,14 @@ class FileAction
 
     }
 
+    function file_url($file_path){
+
+        if (preg_match('/^http/',$file_path)){
+            return $file_path;
+        }
+        else{
+            return (new Server())->site_protocol().'://'.(new Client())->main_domain().'/'.$file_path;
+        }
+    }
+
 }

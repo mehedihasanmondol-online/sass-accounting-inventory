@@ -8,7 +8,8 @@
 </a>
 
 <a href="/" class="uk-navbar-brand uk-padding-remove ((ecommerce_mode | if : 'uk-hidden' : 0 : ''))">
-    <img src="static/app/assets/img/default/default-logo.png?version=((AppVersion))" alt="logo" width="71" height="15">
+    <img ng-if="basic_info.software_info.ecommerce_logo.image_switch == 1" src="static/app/assets/img/default/default-logo.png?version=((AppVersion))" alt="logo" width="71" height="15">
+    <h2 class="uk-display-inline-block logo-text" ng-if="basic_info.software_info.ecommerce_logo.image_switch != 1">((basic_info.software_info.ecommerce_logo.text))</h2>
 </a>
 
 <!-- secondary sidebar switch -->

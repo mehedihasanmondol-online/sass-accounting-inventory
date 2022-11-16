@@ -47,11 +47,19 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             UIkit.slideshow(".main-slider",{autoplay:true,animation:'swipe'});
         });
     };
+
     $scope.section_slider_uikit = function(id){
         $timeout(function () {
             let slider = $("#slider_"+id).closest(".section-slider");
             Models.image_size_adjustment();
             UIkit.slider(slider,{infinite:false,autoplayInterval: '5000'});
+        });
+    };
+
+    $scope.brand_slider_uikit = function(){
+        $timeout(function () {
+            Models.image_size_adjustment();
+            UIkit.slider($(".brand-slider"),{infinite:false,autoplayInterval: '5000'});
         });
     };
 
@@ -84,6 +92,17 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             }
         });
     };
+
+    $scope.brands_loaded = false;
+    $scope.brands_init = function(){
+        Models.request_sender($http,"get","brands_data",function (brand_data) {
+            $scope.brands_loaded = true;
+            if (brand_data.data.length){
+                $scope.brands = brand_data.data;
+            }
+        });
+    };
+
 
     $scope.filter_tags_load = function(){
         Models.script_load("static/app/assets/js/ng-functions/search-filter-tag.js",function () {

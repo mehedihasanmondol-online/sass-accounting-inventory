@@ -53,6 +53,16 @@ class EcommercePageBrand
 
 
     }
+
+    public function brands_data(){
+        $debugger = new Debugger();
+        $debugger->data = $this->get_brands();
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+
+
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
