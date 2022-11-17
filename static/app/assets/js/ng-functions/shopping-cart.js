@@ -1,5 +1,6 @@
 Models.load_cart = function ($http,$rootScope,options = {}) {
     let default_options = {
+        ecommerce_mode:false,
         onInit:function () {
         },
         onCartItemsLoaded:function () {
@@ -8,14 +9,14 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
         onOrderButtonPress:function () {
 
         },
-        order:function () {
+        order:function ($event,call_back=function () {}) {
             let logged_user_type = Models.logged_user_type($rootScope);
             if (!Models.logged_user_id($rootScope)){
                 Models.notify("Your are not logged yet!. <a href='login'>Login</a> required, if you want to checkout");
                 return;
             }
             let cart_actions = $($event.target).closest(".cart-actions");
-            let form = cart_actions.find(".checkout-form");
+            let form = cart_actions.find(".checkout-form").length ? cart_actions.find(".checkout-form") : $(".checkout-form");
             let other = {
                 form_name:form,
                 data:{
@@ -23,19 +24,6 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
                     document_type:"invoice",
                 }
             };
-
-
-            let payment_requirement = $rootScope.payment_requirement(cart_actions);
-            Object.assign(other.data,payment_requirement);
-            if (!payment_requirement.bank_id){
-                Models.notify("Payment method required");
-                return;
-            }
-
-            if (!payment_requirement.receiver_id){
-                Models.notify("Customer required");
-                return;
-            }
 
             let data_list = [];
             for (let item of $rootScope.cart){
@@ -77,35 +65,55 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
             }
             other.data_list = data_list;
-            let discount = $(".calculation").find("[name='discount']").val();
-            let discount_type = $(".discount-type .uk-active").attr("data-type");
-            other.data.discount = discount;
-            other.data.discount_type = discount_type;
-            $(".pos-payment-button").text("Loading...");
-            $rootScope.rootScope = $rootScope;
-            Models.request_sender($http,"post","order",function (response) {
+            if (!default_options.ecommerce_mode){
+                let discount = $(".calculation").find("[name='discount']").val();
+                let discount_type = $(".discount-type .uk-active").attr("data-type");
+                other.data.discount = discount;
+                other.data.discount_type = discount_type;
+                $(".pos-payment-button").text("Loading...");
+            }
+
+            let function_name = "order";
+            if (default_options.ecommerce_mode){
+                function_name = "ecommerce_order"
+            }
+
+
+            Models.request_sender($http,"post",function_name,function (response) {
                 if(response.status){
-                    $(".pos-payment-button").text("Payment");
+
                     $rootScope.clear_cart();
-                    $rootScope.sales_rows.unshift(response.data);
 
-                    /// update stock by last stock updates from response data
-                    Models.update_stocks($rootScope,response.stock_updates,$rootScope.rows);
+                    if (!default_options.ecommerce_mode){
+                        $(".pos-payment-button").text("Payment");
+                        $rootScope.sales_rows.unshift(response.data);
 
-                    $(".procceed-buttons").each(function () {
-                        let user_selectize = Models.get_selectize_instance($(this).find(".user-selector"));
-                        if (user_selectize){
-                            user_selectize.setValue($rootScope.default_customer_id);
-                        }
-                    });
+                        /// update stock by last stock updates from response data
+                        Models.update_stocks($rootScope,response.stock_updates,$rootScope.rows);
 
-                    $("[name='cash_given']").val('');
+                        $(".procceed-buttons").each(function () {
+                            let user_selectize = Models.get_selectize_instance($(this).find(".user-selector"));
+                            if (user_selectize){
+                                user_selectize.setValue($rootScope.default_customer_id);
+                            }
+                        });
 
-                    Models.pos_print($http,response.data.document_id,$rootScope);
+                        $("[name='cash_given']").val('');
+
+                        Models.pos_print($http,response.data.document_id,$rootScope);
+                    }
+
+
+
                 }
                 else{
-                    $(".pos-payment-button").text("Failed");
+                    if (!default_options.ecommerce_mode){
+                        $(".pos-payment-button").text("Failed");
+                    }
+
                 }
+
+                call_back(response);
             },[],other);
         }
 
@@ -239,6 +247,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
         $rootScope.discount = calculate_data.discount;
         $rootScope.offer_discount = calculate_data.offer_discount;
         $rootScope.total_bonus_amount = calculate_data.total_bonus_amount;
+        $rootScope.total_transport_cost = calculate_data.total_transport_cost;
         // $('.odometer').html($rootScope.total_amount);
 
 
@@ -270,5 +279,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
     default_options.onInit();
 
     $(".shopping-cart-content").removeClass("uk-hidden");
+
+    return default_options;
 
 }

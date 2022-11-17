@@ -14,6 +14,7 @@ class Courier
     use \App\Courier\Model\CourierTrait;
 
     public $areas = array();
+    public $assign = 0;
     public function __construct($connection = null)
     {
 
@@ -37,6 +38,9 @@ class Courier
 
         if (!$result){
             $this->time = $this->assistant->time->current_time_stamp();
+        }
+        else{
+            $this->assign = true;
         }
 
         $area_item_instance = new CourierArea($this->assistant->crud->connection);
@@ -84,40 +88,16 @@ class Courier
             $sql .= " and couriers.id in($join_ids) ";
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $access_instance = new Access($this->assistant->crud->connection);
-            $user_id = $this->assistant->client->logged_user_id();
-
-            $permission_couriers = $access_instance->get_accesses($user_id,"permission_courier","admin");
-            $ids = array();
-            foreach ($permission_couriers as $courier){
-                $ids[] = $courier['value'];
-            }
-            $join_ids = $this->assistant->crud->sql_in_maker($ids);
-            $sql .= " and couriers.id in($join_ids) ";
-        }
-
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_courier_types_property();
-        $courier_types = array();
-        foreach ($setting_instance->courier_types as $key => $value){
-            if ($value){
-                $courier_types[] = $key;
-            }
-        }
-
-        if($courier_types){
-            $join_courier_types = $this->assistant->crud->sql_in_maker($courier_types);
-            $sql .= " and couriers.type in($join_courier_types)";
-        }
-
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("couriers",$columns,$sql,$data,true);
+
+        $courier_area_instance = new CourierArea($this->assistant->crud->connection);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['areas'] = $courier_area_instance->get_courier_areas($item['id']);
+        }
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);

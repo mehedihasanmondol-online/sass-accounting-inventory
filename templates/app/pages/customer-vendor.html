@@ -3,7 +3,8 @@
 
         <div  class="uk-form-stacked ">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class=" ((my_profile | if : 'uk-width-medium-7-10' : 1 : 'uk-width-medium-1-1'))">
+
+                <div class="((my_profile | if : 'uk-width-medium-7-10' : 1 : 'uk-width-medium-1-1'))">
                     <div class="md-card">
                         <input type="hidden"  name="user_id" value="">
                         <div class="user_heading" data-uk-sticky="{ top: 48, media: 960 }">
@@ -31,84 +32,106 @@
                             </ul>
                             <ul id="user_edit_tabs_content" class="uk-switcher uk-margin">
                                 <li>
-                                    <div class="uk-margin-top uk-margin-bottom">
-                                        <h3 class="full_width_in_card heading_c">
-                                            General info <a ng-if="dfdfdf" href="db-settings/((user.user_id))" class="uk-float-right" data-uk-tooltip="" title="Database settings"><i class="material-icons md-icon">settings_input_composite</i> </a>
-                                        </h3>
-                                        <div class="uk-grid" data-uk-grid-margin>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Company name</b></label>
-                                                <br>
-                                                ((user.name))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label ><b>Address</b></label>
-                                                <br>
-                                                ((user.address))
-                                            </div>
+                                    <div class="uk-grid" data-uk-grid-margin>
+                                        <div class="uk-width-medium-3-10"  ng-if="my_profile">
+                                            <h3 class="full_width_in_card heading_c">
+                                                Account
+                                            </h3>
+                                            <ul class="md-list md-list-addon">
+                                                <li>
+                                                    <div class="md-list-addon-element">
+                                                        <i class="md-list-addon-icon material-icons">library_books</i>
+                                                    </div>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading"><a href="invoice/sale">Orders</a></span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
 
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Contact person</b></label>
-                                                <br>
-                                                ((user.contact_person))
-                                            </div>
-
-                                            <div class="uk-width-medium-1-2">
-                                                <label ><b>Mobile</b></label>
-                                                <br>
-                                                ((user.mobile))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>2nd contact</b></label>
-                                                <br>
-                                                ((user.second_contact))
-                                            </div>
-                                            <div class="uk-width-medium-1-1" ng-if="user.patient">
-                                                <div class="uk-grid" data-uk-grid-margin="">
+                                        <div class="((my_profile | if : 'uk-width-medium-7-10' : 1 : 'uk-width-medium-1-1'))">
+                                            <div class="uk-margin-top uk-margin-bottom">
+                                                <h3 class="full_width_in_card heading_c">
+                                                    General info <a ng-if="dfdfdf" href="db-settings/((user.user_id))" class="uk-float-right" data-uk-tooltip="" title="Database settings"><i class="material-icons md-icon">settings_input_composite</i> </a>
+                                                </h3>
+                                                <div class="uk-grid" data-uk-grid-margin>
                                                     <div class="uk-width-medium-1-2">
-                                                        <label ><b>Age</b></label>
+                                                        <label><b>Company name</b></label>
                                                         <br>
-                                                        ((user.age))
+                                                        ((user.name))
                                                     </div>
                                                     <div class="uk-width-medium-1-2">
-                                                        <label ><b>Gender</b></label>
+                                                        <label ><b>Address</b></label>
                                                         <br>
-                                                        ((user.gender))
-                                                    </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <label ><b>Doctor</b></label>
-                                                        <br>
-                                                        ((user.doctor_name))
-                                                    </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <label ><b>Hospital</b></label>
-                                                        <br>
-                                                        ((user.chamber))
-                                                    </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <label ><b>Therapy schedule</b></label>
-                                                        <br>
-                                                        ((user.therapy_schedule_date_string))
-                                                    </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <label ><b>Death date</b></label>
-                                                        <br>
-                                                        ((user.death_date))
+                                                        ((user.address))
                                                     </div>
 
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Contact person</b></label>
+                                                        <br>
+                                                        ((user.contact_person))
+                                                    </div>
 
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label ><b>Mobile</b></label>
+                                                        <br>
+                                                        ((user.mobile))
+                                                    </div>
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>2nd contact</b></label>
+                                                        <br>
+                                                        ((user.second_contact))
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1" ng-if="user.patient">
+                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Age</b></label>
+                                                                <br>
+                                                                ((user.age))
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Gender</b></label>
+                                                                <br>
+                                                                ((user.gender))
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Doctor</b></label>
+                                                                <br>
+                                                                ((user.doctor_name))
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Hospital</b></label>
+                                                                <br>
+                                                                ((user.chamber))
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Therapy schedule</b></label>
+                                                                <br>
+                                                                ((user.therapy_schedule_date_string))
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label ><b>Death date</b></label>
+                                                                <br>
+                                                                ((user.death_date))
+                                                            </div>
+
+
+
+
+
+                                                        </div>
+
+                                                    </div>
 
 
 
                                                 </div>
 
                                             </div>
-
-
-
                                         </div>
-
                                     </div>
+
+
                                 </li>
 
                             </ul>
@@ -116,7 +139,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="uk-width-medium-3-10"   ng-if="my_profile">
+                <div class="uk-width-medium-3-10"   ng-if="!my_profile">
                     <div class="uk-grid uk-grid-width-medium-1-1" data-uk-grid="{gutter: 20}" data-show-delay="280" >
                         <!--- Title settings -->
                         <div>

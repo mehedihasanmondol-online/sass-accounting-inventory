@@ -416,8 +416,9 @@ class Sale
             ":delete" => 2,
         );
         if ($document_id){
-            $sql .= ' and invoice_sales.document_id = :document_id ';
+            $sql .= ' and (invoice_sales.document_id = :document_id or documents.member_id = :member_id)';
             $data[':document_id'] = $document_id;
+            $data[':member_id'] = $document_id;
         }
         if ($receiver_id){
             $sql .= ' and documents.receiver_id = :receiver_id ';
@@ -427,6 +428,7 @@ class Sale
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+
         }
 
         if ($search_keyword){
@@ -706,10 +708,6 @@ class Sale
             'transport_cost' => 'numeric|positive_number',
             'labor_cost' => 'numeric|positive_number',
 
-
-
-
-
         ];
 
         if ($this->settings->service['active']){
@@ -880,6 +878,7 @@ class Sale
                 "promotion_category" => $filter['promotion_category'],
                 "promotion_start_time" => $filter['promotion_start_time'],
                 "promotion_end_time" => $filter['promotion_end_time'],
+                "weight_per_unit" => $filter['weight_per_unit'],
                 "vat" => $filter['vat_amount'],
                 "vat_type" => $filter['vat_type'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
@@ -990,6 +989,11 @@ class Sale
 
         }
 
+        if ($this->settings->ecommerce){
+            $this->total_transport_cost = $this->shipping_calculation();
+
+        }
+
         if ($this->settings->service['active']){
             foreach ($this->services as $service){
                 $calculated_data['grand_total'] += $service['cost'];
@@ -1077,6 +1081,57 @@ class Sale
         return $line_total_data;
     }
 
+    public function shipping_calculation(){
+        $total_transport_cost = 0;
+        if ($this->courier_id){
+            $array_instance = new ArrayAction();
+
+            $courier_instance = new Courier();
+            $courier_instance->update_properties($this->courier_id);
+            if (!$courier_instance->assign){
+                throw new Exception("Courier info not found");
+            }
+            else{
+                $rule_area = $array_instance->query_in_array($courier_instance->areas,array(
+                    "area_id" => $this->courier_area
+                ));
+
+                if ($rule_area){
+                    $pricing_rule_instance = new CourierPricingRule($this->assistant->crud->connection);
+                    $pricing_rule_instance->update_properties($rule_area['rule_id']);
+                    if ($pricing_rule_instance->assign){
+                        foreach ($this->items as $item_info){
+                            $quantity = $item_info['flat_quantity'];
+                            $courier_unit = $item_info['weight_per_unit'] * $quantity;
+                            $rule_found = false;
+
+                            foreach($pricing_rule_instance->rule_items as $rule_item){
+                                if ($courier_unit <= $rule_item['unit']){
+                                    $total_transport_cost += $rule_item['rate'];
+                                    $rule_found = true;
+                                    break;
+                                }
+
+                            }
+                            if(!$rule_found){
+                                $last_rule = $pricing_rule_instance->rule_items[count($pricing_rule_instance->rule_items) - 1];
+                                $total_transport_cost += $last_rule['rate'];
+                            }
+                        }
+                    }
+                    else{
+                        throw new Exception("Pricing rule info not found");
+                    }
+                }
+                else{
+                    throw new Exception("Rule area info not found");
+                }
+            }
+
+        }
+        return $total_transport_cost;
+
+    }
 
     public function form_data_collection(){
         $this->duplication_remove_of_request_items();
@@ -1090,7 +1145,10 @@ class Sale
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
-        
+        $this->courier_area = $_REQUEST['area'] ?? $this->courier_area;
+        $this->courier_id = $_REQUEST['courier'] ?? $this->courier_id;
+        $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
+
         $this->vat = $_REQUEST['vat'] ?? $this->vat;
         $this->vat = empty($this->vat) ? 0 : $this->vat;
         $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;

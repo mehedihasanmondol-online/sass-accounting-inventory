@@ -1,0 +1,130 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 11/1/2021
+ * Time: 10:43 AM
+ */
+
+class EcommerceSaleOrder
+{
+    public $assistant;
+
+    public $document_id = "";
+    public $amount = "";
+    public $items = array();
+
+    public function __construct($connection = null)
+    {
+
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function form_data_validator($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            //// sale items
+            'branch_item_id' => 'array|required',
+            "branch_item_id.*" => "required",
+            "rate" => "array",
+            "rate.*" => "required|numeric|positive_number",
+            "quantity" => "array",
+            "quantity.*" => "required|numeric|positive_number",
+
+            "item_unit" => "array",
+            "item_unit.*" => "required",
+            "bank_id" => "required",
+            "courier" => "required",
+            "area" => "required",
+            "shipping_address" => "required",
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+            "bank_id" => "Payment method required"
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $_REQUEST['note'] = 'Ecommerce sale';
+        $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['receiver_id'] = $this->assistant->client->logged_user_id();
+
+        return true;
+    }
+
+    public function add_sale(){
+
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        $result = $sale_instance->add();
+        $this->document_id = $sale_instance->document_id;
+        $this->amount = $sale_instance->net_payable_amount;
+        $this->items = $sale_instance->items;
+        return $result;
+    }
+
+    public function add_payment(){
+        $debugger = new Debugger();
+        $debugger->status = 1;
+        $bank_id = $_REQUEST['bank_id'] ?? 'cash_on_delivery';
+        if ($bank_id != 'cash_on_delivery'){
+            $_REQUEST['note'] = 'From ecommerce';
+            $_REQUEST['document_id'] = $this->document_id;
+            $_REQUEST['amount'] = $this->amount;
+            $_REQUEST['bank_reconciliation'] = 1;
+            $debugger = (new Payment($this->assistant->crud->connection))->add();
+        }
+        return $debugger;
+    }
+
+
+    public function add(){
+        $debugger = new Debugger();
+
+        try{
+            $validation = $this->form_data_validator();
+            if (!$validation->status){
+                $debugger->merge_issues_from_other($validation);
+            }
+            else{
+                $this->form_data_collection();
+
+                new MysqlTransaction(function ($transaction) use(&$debugger){
+
+                    $sale = $this->add_sale();
+                    if ($sale->status){
+                        $debugger->data = $sale->data;
+                        $payment = $this->add_payment();
+                    }
+                    else{
+                        $debugger->merge_issues_from_other($sale);
+                    }
+
+                    if (!$debugger->issue_found()){
+                        $debugger->status = 1;
+                        $transaction->status = 1;
+                        $debugger->add_message('Order done');
+                    }
+
+                },function ($transaction) use(&$debugger){
+                    $debugger->add_error($transaction->error);
+                },$this->assistant->crud->connection);
+
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+}

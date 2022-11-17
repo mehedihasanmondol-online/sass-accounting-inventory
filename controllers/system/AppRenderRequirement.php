@@ -133,7 +133,14 @@ class AppRenderRequirement
             $this->assistant->client->unset_logged_branch();
         }
 
+        if (($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()) and $setting_instance->ecommerce ){
+            $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->ecommerce_branch_name);
+            $this->logged_branch_id = $default_branch['branch_id'] ?? '';
+            $this->assistant->client->set_logged_branch($this->logged_branch_id);
+        }
+
         $this->logged_branch_id = $this->assistant->client->logged_branch_id();
+
 
         if ($this->logged_branch_id){
             $branch_instance->update_properties($this->logged_branch_id);

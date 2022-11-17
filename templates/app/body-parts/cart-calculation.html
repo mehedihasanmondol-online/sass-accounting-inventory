@@ -1,0 +1,10 @@
+<div class="total uk-margin-small-right">
+    <span class="uk-display-block">Item value = ((actual_total_price)) ((currency))</span>
+    <span class="uk-display-block" ng-if="software_info.invoice_bill_options.vat == 1">Vat = ((total_vat)) ((currency))</span>
+    <span ng-if="total_bonus_amount > 0" class="uk-display-block">Promotional discount = ((total_bonus_amount)) ((currency))</span>
+    <span class="uk-display-block"  ng-if="discount > 0">Discount = ((discount)) ((currency))</span>
+    <span ng-if="total_transport_cost > 0" class="uk-display-block">Courier = ((total_transport_cost)) ((currency))</span>
+    <span class="uk-display-block">Net payable amount = ((net_payable_amount)) ((currency))</span>
+    <span ng-if="change_amount > 0" class="uk-display-block">Change = ((change_amount)) ((currency))</span>
+
+</div>

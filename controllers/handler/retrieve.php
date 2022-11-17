@@ -357,6 +357,19 @@
             return $request_instance->get_footer_sections()->conclusion();
 
         }
+        function couriers(){
+            $request_instance = new Courier();
+            return $request_instance->get_couriers()->conclusion();
+
+        }
+
+        function courier_pricing_rules(){
+            $request_instance = new CourierPricingRule();
+            return $request_instance->get_courier_pricing_rules()->conclusion();
+
+        }
+
+
 
 
         function dynamic_pages(){
@@ -430,11 +443,6 @@
         function main_menus(){
             $request_instance = new Menu();
             return $request_instance->main_menus();
-        }
-
-        function courier_pricing_rules(){
-            $request_instance = new CourierPricingRule();
-            return $request_instance->get_courier_pricing_rules()->conclusion();
         }
 
         function controller_enrol_basic_info($controller_type,$connection = null){

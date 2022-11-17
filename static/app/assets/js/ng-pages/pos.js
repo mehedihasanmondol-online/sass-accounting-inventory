@@ -47,6 +47,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 payment_switch:data.payment_switch,
                                 bank_reconciliation:0,
                             }));
+
                             Models.payment_selectize($http,$scope,{
                                 onInitialize:function (instance) {
                                     if ($scope.user_settings.payment_method === ""){

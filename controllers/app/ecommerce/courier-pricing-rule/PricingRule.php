@@ -14,6 +14,7 @@ class CourierPricingRule
     use \App\CourierPricingRule\Model\CourierPricingRuleTrait;
 
     public $rule_items = array();
+    public $assign = 0;
     public function __construct($connection = null)
     {
 
@@ -37,6 +38,9 @@ class CourierPricingRule
 
         if (!$result){
             $this->time = $this->assistant->time->current_time_stamp();
+        }
+        else{
+            $this->assign = 1;
         }
 
         $rule_item_instance = new CourierPricingRuleItem($this->assistant->crud->connection);

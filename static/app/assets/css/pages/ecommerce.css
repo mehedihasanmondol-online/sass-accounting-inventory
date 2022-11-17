@@ -109,3 +109,9 @@
 .xzoom{
     box-shadow: none !important;
 }
+
+@media print {
+    .stickyHeaderBag{
+        display: none;
+    }
+}

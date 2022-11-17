@@ -282,6 +282,7 @@ class Login
             else{
                 $_REQUEST['name'] = $_REQUEST['mobile'];
                 $_REQUEST['simple_registration'] = 1;
+                $_REQUEST['active'] = 1;
 
                 $registration = (new Customer($this->assistant->crud->connection))->add();
                 if ($registration->status){

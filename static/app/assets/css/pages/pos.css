@@ -479,3 +479,6 @@
     right: -40px;
 }
 
+.payment-method-names:empty {
+    border: 0;
+}

@@ -910,6 +910,7 @@ return array(
     'EarningTransfer' => $baseDir . '/../app/transfer/earning-transfer/EarningTransfer.php',
     'EcommerceOtherSetting' => $baseDir . '/../app/ecommerce/EcommerceOtherSetting.php',
     'EcommercePageBrand' => $baseDir . '/../app/ecommerce/about-page-brand/EcommercePageBrand.php',
+    'EcommerceSaleOrder' => $baseDir . '/../app/invoice/sale/EcommerceSaleOrder.php',
     'ElementTransactionCogsValueFixer' => $baseDir . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
     'ElementTransactionDuplicateDelete' => $baseDir . '/../app/chart-of-accounts/migration/element-transaction-fixer/ElementTransactionDuplicateDelete.php',
     'ElementTransactionUpdateOfBranchItemIncrement' => $baseDir . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',

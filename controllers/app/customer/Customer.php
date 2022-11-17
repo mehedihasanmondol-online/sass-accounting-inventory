@@ -490,10 +490,14 @@ class Customer extends Profile
         $this->patient = $_REQUEST['patient'] ?? $this->patient;
 
         /// password encripted by md5
-        if (!$this->user_id){
-            $string_instance = new StringAction();
-            $this->password = $string_instance->password_generator();
+
+        if (!isset($_REQUEST['simple_registration'])){
+            if (!$this->user_id){
+                $string_instance = new StringAction();
+                $this->password = $string_instance->password_generator();
+            }
         }
+
 
         $this->generated_password = $this->password;
         $this->password = md5($this->password);

@@ -862,9 +862,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         $rootScope.ecommerce_search_switch = 1;
         $timeout(function () {
-            if (Models.page_name($location) === 'support'){
+            let double_size_header_pages = ['support','invoice'];
+            if (double_size_header_pages.indexOf(Models.page_name($location)) !== -1){
                 $(".ecommerce-search-bar").addClass("uk-hidden");
                 $("#page_content_inner").css("padding-top","0px");
+                $rootScope.ecommerce_search_switch = 0;
             }
             else{
                 $(".ecommerce-search-bar").removeClass("uk-hidden");
@@ -910,7 +912,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         Models.shopping_cart_resource(function () {
             Models.script_load("static/app/assets/js/ng-functions/shopping-cart.js",function () {
                 $scope.$applyAsync(function () {
-                    Models.load_cart($http,$rootScope,{
+                    $rootScope.shopping_cart = Models.load_cart($http,$rootScope,{
                         onInit:function () {
                             $timeout(function () {
                                 Models.cart_size();
@@ -944,7 +946,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                 }
                             });
 
-                        }
+                        },
+                        ecommerce_mode:true
                     });
 
                 });
@@ -1566,6 +1569,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         setTimeout(function () {
             Models.ng_page_nivigation_off();
         },500);
+
+
+        $(window).animate({ scrollTop: 0 }, 200);
 
 
 

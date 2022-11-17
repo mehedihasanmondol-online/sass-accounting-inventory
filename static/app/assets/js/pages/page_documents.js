@@ -48,7 +48,7 @@ altair_documents  = {
                         $scope.rows.unshift(item);
                     }
                     $scope.timeout(function () {
-                        altair_documents.open_document($http,$scope,document_id);
+                        altair_documents.open_document($http,$scope,items.length ? items[0].document_id : document_id);
                     });
                 },with_delete)
             }
@@ -3357,6 +3357,7 @@ altair_documents  = {
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
 
 
+
         if ($scope.public_view && document_id){
             let before_public_view_item = $(".md-list li.public-view");
             if (before_public_view_item.length){
@@ -3382,10 +3383,12 @@ altair_documents  = {
 
 
 
+
             Models.get_document($http,$scope,invoice_id,function (data) {
 
                 data.currency = $scope.root.currency;
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
+                data.public_view = $scope.public_view;
                 data.software_info = Models.software_info($scope.root);
 
                 if ($scope.requisition_mode){

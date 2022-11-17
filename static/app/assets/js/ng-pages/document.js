@@ -6,6 +6,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
     Models.multiple_script_loader([
         "static/app/assets/js/pages/page_documents.js",
         "static/app/assets/js/ng-functions/document.js",
+        "static/app/assets/js/ng-functions/sale-calculation.js",
         "static/app/assets/js/ng-functions/item.js",
         "static/app/assets/js/ng-functions/pos.js",
     ],function () {
@@ -49,9 +50,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 }
 
 
-
-
-
                                 if ($routeParams.public_view !== undefined){
                                     if (Number($routeParams.public_view)){
                                         $scope.public_view = true;
@@ -67,6 +65,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 let logged_user_id = Models.logged_user_id($rootScope);
                                 if (!logged_user_id){
+                                    $scope.public_view = true;
+                                }
+                                if (Models.logged_user_type($rootScope) === "customer"){
                                     $scope.public_view = true;
                                 }
 

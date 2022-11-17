@@ -1191,6 +1191,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'EarningTransfer' => __DIR__ . '/../..' . '/../app/transfer/earning-transfer/EarningTransfer.php',
         'EcommerceOtherSetting' => __DIR__ . '/../..' . '/../app/ecommerce/EcommerceOtherSetting.php',
         'EcommercePageBrand' => __DIR__ . '/../..' . '/../app/ecommerce/about-page-brand/EcommercePageBrand.php',
+        'EcommerceSaleOrder' => __DIR__ . '/../..' . '/../app/invoice/sale/EcommerceSaleOrder.php',
         'ElementTransactionCogsValueFixer' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
         'ElementTransactionDuplicateDelete' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/element-transaction-fixer/ElementTransactionDuplicateDelete.php',
         'ElementTransactionUpdateOfBranchItemIncrement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',

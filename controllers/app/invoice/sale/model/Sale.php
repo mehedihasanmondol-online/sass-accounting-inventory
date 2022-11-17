@@ -46,6 +46,9 @@ trait SaleTrait{
     public $bonus_total = "";
     public $adjustment_discount = "";
     public $service_total = "";
+    public $shipping_address = "";
+    public $courier_id = "";
+    public $courier_area = "";
 }
 class Sale
 {
