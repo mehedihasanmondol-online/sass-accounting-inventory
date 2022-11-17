@@ -140,8 +140,8 @@
                                     <button class="md-btn md-btn-success" data-uk-tooltip="" title="Add to cart" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" ><i class="material-icons md-24">add_shopping_cart</i> Add to cart </button>
                                 </div>
                                 <div class="((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
-                                    <button class="md-btn md-btn-primary" data-ng-click="bag_open()">Checkout</button>
-                                    <button class="md-btn md-btn-flat-primary" data-ng-click="previous_page()">Continue shoping</button>
+                                    <button class="md-btn md-btn-primary uk-margin-bottom" data-ng-click="bag_open()">Checkout</button>
+                                    <button class="md-btn md-btn-flat-primary uk-margin-bottom" style="margin-left: 0" data-ng-click="previous_page()">Continue shoping</button>
 
                                 </div>
                             </div>
