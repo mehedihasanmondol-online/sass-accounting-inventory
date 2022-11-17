@@ -51,6 +51,10 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         });
     };
 
+    $scope.shopping_without_slider = function(){
+        $rootScope.content_loading_permission = 1;
+    };
+
     $scope.section_slider_uikit = function(id){
         $timeout(function () {
             let slider = $("#slider_"+id).closest(".section-slider");
@@ -109,11 +113,11 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
 
     $scope.filter_tags_load = function(){
         Models.script_load("static/app/assets/js/ng-functions/search-filter-tag.js",function () {
-            Models.get_brands($http,$rootScope,function (data) {
+            Models.get_brand_tags($http,$rootScope,function (data) {
                 $scope.item_brands = data;
             });
 
-            Models.get_groups($http,$rootScope,function (data) {
+            Models.get_group_tags($http,$rootScope,function (data) {
                 $scope.item_groups = data;
             });
 
@@ -223,6 +227,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                 $rootScope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                 $scope.group_filter_switch = $scope.software_info.item_additional_fields.group.active;
                 $scope.brand_filter_switch = $scope.software_info.item_additional_fields.brand.active;
+
 
                 $scope.items_load = function(){
                     $(".category-button[data-name='"+$rootScope.shopping_url_updater.params.category+"']").addClass("uk-active");

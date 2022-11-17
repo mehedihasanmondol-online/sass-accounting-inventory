@@ -106,7 +106,7 @@
     content: "";
     position: absolute;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 65px);
     background: black;
     z-index: -1;
     left: 0;
@@ -355,6 +355,11 @@
 .pos-item-info > div {
     min-height: 100px;
 }
+.pos-item-info > .item-content {
+    min-height: 100px;
+}
+
+
 .left-padding-remove{
     padding-left: 0px;
 }
@@ -481,4 +486,13 @@
 
 .payment-method-names:empty {
     border: 0;
+}
+
+.detail-button {
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    background: white;
+    border-radius: 50%;
+    z-index: 999;
 }

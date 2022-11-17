@@ -737,6 +737,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "ecommerce_page_brands"){
+            $request_instance = new EcommercePageBrand();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
         elseif ($table_name == "product_sections"){
             $request_instance = new ProductSection();
             $result = $request_instance->delete($id)->conclusion();

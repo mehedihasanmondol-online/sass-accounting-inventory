@@ -276,7 +276,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                         });
 
                     }
-                },["'ecommerce_brands'","'"+id+"'"]);
+                },["'ecommerce_page_brands'","'"+id+"'"]);
             })
 
         };

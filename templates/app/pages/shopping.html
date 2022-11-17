@@ -30,10 +30,9 @@
         <div ng-if="!brands_loaded && content_loading_permission" class="brands_loading ">
             Loading...
         </div>
-
-        
-        
     </div>
+    <div ng-if="!layout_found && shopping_url_param"  ng-init="shopping_without_slider()"></div>
+
     <div class="padding-like-main-header">
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-medium-2-10 uk-hidden-small ecommerce-filter-content" ng-if="shopping_url_param  && !mobile_device">
@@ -59,7 +58,7 @@
             <div class="((shopping_url_param | if : 'uk-width-medium-8-10' : true : 'uk-width-medium-10-10')) ">
                 <div class="uk-grid" data-uk-grid-margin >
                     <div class="uk-width-medium-1-1" ng-if="shopping_resource_loaded && navigator_switch && ecommerce_cart_loaded" ng-init="items_load()">
-                        <div class="products uk-grid-width-1-2  uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-5 " data-uk-grid="{gutter: 20, controls: '#products_sort'}">
+                        <div class="products uk-grid-width-1-2  uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-5 " data-uk-grid="{gutter: 20, controls: '#products_sort',animation:false}">
 
                             <div ng-repeat="item in rows" data-product-name="((item.name))" class="row_id_((item.id)) products-item" data-id="((item.id))" data-item-id="((item.branch_item_id))" data-object="">
                                 <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
@@ -88,11 +87,11 @@
             <div class="uk-width-medium-2-10" ng-if="shopping_url_param && mobile_device">
                 <div class="md-card" >
                     <div class="md-card-content">
-                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter?version=((AppVersion))" onload="brand_filter_loaded()">
+                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
                             <!-- brand filter -->
                         </div>
 
-                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter?version=((AppVersion))" onload="group_filter_loaded()">
+                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
                             <!-- group filter -->
                         </div>
 

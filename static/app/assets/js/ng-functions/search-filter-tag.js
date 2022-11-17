@@ -1,51 +1,51 @@
 //for add item category an spcifications manage
 
-Models.get_brands = function ($http,$rootScope,call_back) {
-    if($rootScope.brands !== undefined){
-        call_back($rootScope.brands);
+Models.get_brand_tags = function ($http,$rootScope,call_back) {
+    if($rootScope.brand_tags !== undefined){
+        call_back($rootScope.brand_tags);
     }
     else{
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
-                $rootScope.brands = [
+                $rootScope.brand_tags = [
 
                 ].concat(data.data);
 
-                call_back($rootScope.brands);
+                call_back($rootScope.brand_tags);
             }
         },["'item_brand'"])
     }
 };
 
-Models.get_groups = function ($http,$rootScope,call_back) {
-    if($rootScope.groups !== undefined){
-        call_back($rootScope.groups);
+Models.get_group_tags = function ($http,$rootScope,call_back) {
+    if($rootScope.group_tags !== undefined){
+        call_back($rootScope.group_tags);
     }
     else{
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
-                $rootScope.groups = [
+                $rootScope.group_tags = [
 
                 ].concat(data.data);
 
-                call_back($rootScope.groups);
+                call_back($rootScope.group_tags);
             }
         },["'item_group'"])
     }
 };
 
-Models.get_country_of_origins = function ($http,$rootScope,call_back) {
-    if($rootScope.country_of_origins !== undefined){
-        call_back($rootScope.country_of_origins);
+Models.get_country_of_origin_tags = function ($http,$rootScope,call_back) {
+    if($rootScope.country_of_origin_tags !== undefined){
+        call_back($rootScope.country_of_origin_tags);
     }
     else{
         Models.request_sender($http,"get","tags",function (data) {
             if (data.status){
-                $rootScope.country_of_origins = [
+                $rootScope.country_of_origin_tags = [
 
                 ].concat(data.data);
 
-                call_back($rootScope.country_of_origins);
+                call_back($rootScope.country_of_origin_tags);
             }
         },["'item_country_of_origin'"])
     }

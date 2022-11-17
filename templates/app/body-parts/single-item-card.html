@@ -1,9 +1,13 @@
 <div class="md-card md-card-hover-img">
     <div class="md-card-head uk-text-center uk-position-relative">
         <img class="md-card-head-img" ng-src="((item.image))" alt="((item.name))"/>
+
+        <a data-uk-tooltip="" title="Details" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="detail-button"><i class="material-icons md-24 md-icon">more_vert</i></a>
+
+
     </div>
     <div class="md-card-content pos-item-info">
-        <div class="uk-margin-bottom">
+        <div class="uk-margin-bottom pos-item-content">
             <div class="ellipsis">
                 <h3 class="uk-margin-bottom-remove">((item.name))</h3>
             </div>
@@ -45,7 +49,8 @@
 
 
         </div>
-        <button class="md-btn md-btn-flat-primary md-btn-block ">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
+        <button class="md-btn md-btn-flat-primary md-btn-block cursor-pointer uk-position-relative" style="z-index: 111"  data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
+
     </div>
 
     <div class="cart-item-overlay-info">
@@ -67,6 +72,7 @@
         <div class="deactivated-item ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" data-ng-click="add_to_cart( ((item.branch_item_id)),$event )">
             <p>Add to cart</p>
         </div>
+
         <div class="details" ng-if="software_info.item_additional_fields.size.active" ng-init="size_selectize_init()">
             <div class="uk-input-group">
                 <div class="uk-margin-left" data-uk-tooltip="" title="Size">
@@ -75,10 +81,7 @@
                         <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
                     </select>
                 </div>
-                <div class="uk-input-group-addon">
-                    <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
 
-                </div>
 
             </div>
 
@@ -96,10 +99,6 @@
 
         </div>
 
-        <div class="details" ng-if="!software_info.item_additional_fields.size.active">
-            <a data-uk-tooltip="" title="Details" style="height: 43px;margin-top:3px" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i></a>
-
-        </div>
 
     </div>
 </div>

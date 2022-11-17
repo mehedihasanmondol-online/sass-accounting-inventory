@@ -1174,6 +1174,10 @@ body > .content-preloader {
 	#header_main {
 		padding-right: 0;
 	}
+	.padding-like-main-header{
+		padding-right: 0 !important;
+		padding-left: 0 !important;
+	}
 
 
 }

@@ -115,3 +115,10 @@
         display: none;
     }
 }
+
+.detail-button {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
