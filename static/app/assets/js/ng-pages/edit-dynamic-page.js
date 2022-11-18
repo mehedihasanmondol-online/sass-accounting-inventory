@@ -5,7 +5,7 @@ app.register.controller("edit_dynamic_page",['$scope','$http','$rootScope','serv
     Models.get_basic_info($http,$rootScope,function (basic_info) {
         let main_domain = Models.main_domain($rootScope);
         let site_protocol = Models.site_protocol($rootScope);
-        let page_link = site_protocol + "://" + main_domain+"/";
+        let page_link = site_protocol + "://" + main_domain+"/page/";
         $scope.page_link = page_link;
         let ck_instance_1 = null;
         Models.request_sender($http,"get","dynamic_page_info",function (page_info) {

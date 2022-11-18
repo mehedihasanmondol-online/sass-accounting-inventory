@@ -631,7 +631,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             $scope.routes.push(
                 {
                     link:$scope.path_array.slice(0,index+1).join("/"),
-                    name:path,
+                    name:Models.readable_text(path),
                     click_able:true
                 },
             );
@@ -804,7 +804,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
     $rootScope.footer_sections = [];
-    $rootScope.dynamic_page_path = "";
+    $rootScope.dynamic_page_path = "page/";
     $scope.shopping_mode_pages = ["shopping","item-details","page","login-signup","order-proceed"];
     $rootScope.footer_init_permission_checker = function(){
         $scope.footer_switch = 0;
