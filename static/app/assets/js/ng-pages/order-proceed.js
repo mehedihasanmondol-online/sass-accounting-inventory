@@ -37,7 +37,7 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
     $scope.order_proceed_init = function(){
         Models.get_basic_info($http,$rootScope,function () {
             $timeout(function () {
-                Models.init_requirement();
+
 
                 let options = {
                     type:"courier_area",
@@ -112,22 +112,16 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                                     default_courier = item.id;
                                 }
                             }
+
                             if (!default_found && data.length){
                                 default_courier = data[0].id;
                             }
 
-                            let storage_courier = localStorage.getItem('default_courier');
-                            if (storage_courier !== undefined && storage_courier !== 'undefined' && storage_courier){
-                                let check = Models.filter_in_array(data,{id:storage_courier});
-                                if (check){
-                                    default_courier = storage_courier;
-                                }
-
+                            if (Number(Models.logged_user($rootScope).last_courier)){
+                                default_courier = Models.logged_user($rootScope).last_courier;
                             }
-                            else{
-                                localStorage.setItem('default_courier',default_courier);
 
-                            }
+                            selectize.setValue(default_courier);
 
 
                         });
@@ -150,6 +144,9 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                                     area.value = area.area_id;
                                     location_selectize.addOption(area);
                                 }
+                                if (Number(Models.logged_user($rootScope).last_courier_area)){
+                                    location_selectize.setValue(Models.logged_user($rootScope).last_courier_area);
+                                }
 
                             }
                         }
@@ -158,6 +155,10 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     },
 
                 });
+
+                $("[name='shipping_address']").val(Models.logged_user($rootScope).last_shipping_address);
+
+                Models.init_requirement();
 
             });
 

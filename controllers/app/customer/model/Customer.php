@@ -82,6 +82,9 @@ class CustomerView extends Customer {
 class CustomerPropertyView extends CustomerView {
     public $therapy_schedule_date_string = true;
     public $therapy_schedule_dates = true;
+    public $last_courier = true;
+    public $last_courier_area = true;
+    public $last_shipping_address = true;
 }
 
 class CustomerListView extends Customer {

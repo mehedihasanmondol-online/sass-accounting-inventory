@@ -21,6 +21,9 @@ class Customer extends Profile
     public $amount = 0;
     public $assigned = 0;
     public $age = 0;
+    public $last_shipping_address = '';
+    public $last_courier = 0;
+    public $last_courier_area = 0;
 
     public $therapy_schedule_date_string = '';
     public $therapy_schedule_dates = array();
@@ -83,6 +86,19 @@ class Customer extends Profile
 
         $this->therapy_schedule_date_string = join(", ",$therapy_schedule_dates);
         $this->therapy_schedule_dates = $therapy_schedule_dates;
+
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
+        if ($setting_instance->ecommerce){
+            $last_invoice = (new Sale($this->assistant->crud->connection))->get_last_shipping_invoice_sale($user_id);
+            if ($last_invoice){
+                $this->last_courier = $last_invoice['courier_id'];
+                $this->last_courier_area = $last_invoice['courier_area'];
+                $this->last_shipping_address = $last_invoice['shipping_address'];
+            }
+        }
 
 
         return true;

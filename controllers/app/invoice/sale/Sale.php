@@ -91,6 +91,18 @@ class Sale
         return $result['date'] ?? date("Y-m-d");
     }
 
+    public function get_last_shipping_invoice_sale($receiver_id){
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        where documents.active != :delete and documents.receiver_id = :receiver_id and invoice_sales.courier_id != :zero
+         order by documents.time desc limit 1";
+        return $this->assistant->crud->retriever("invoice_sales","*",$sql,array(
+            ":delete" => 2,
+            ":receiver_id" => $receiver_id,
+            ":zero" => 0
+        ));
+    }
+
+
     public function get_sale(){
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
     }
@@ -1086,7 +1098,7 @@ class Sale
         if ($this->courier_id){
             $array_instance = new ArrayAction();
 
-            $courier_instance = new Courier();
+            $courier_instance = new Courier($this->assistant->crud->connection);
             $courier_instance->update_properties($this->courier_id);
             if (!$courier_instance->assign){
                 throw new Exception("Courier info not found");
