@@ -90,36 +90,9 @@
                                 <span ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
                             </div>
 
-                            <div class="price-text uk-text-success" ng-if="item.bonus_price <= 0">Price:
-                                ((item.selling_price)) ((currency))
-                            </div>
-                            <div style="min-height: 22px;">
-                                <div class="price-text" ng-if="item.bonus_price > 0">
-                                    <div ng-if="item.promotion_category == 'ratio'">
-                                        <span  class="price-text uk-text-success"><del>((item.selling_price)) ((currency))</del></span>
-                                        <span class="uk-display-block ">
-                                            Price: ((item.bonus_price)) ((currency))
-                                        </span>
-                                    </div>
+                            <div ng-include="'templates/app/body-parts/single-item-price-info.html?version=((AppVersion))'"></div>
 
-                                    <div ng-if="item.promotion_category == 'manual'">
-                                        <span  class="price-text uk-text-success">((item.selling_price)) ((currency))</span>
-                                        <div ng-repeat="bonus_rule in item.bonus_rules" class="uk-text-small uk-badge uk-badge-notification">
-                                            Buy: ((bonus_rule.sale_quantity))
-                                            <span ng-if="bonus_rule.bonus_type == 'amount'"> save ((bonus_rule.amount)) ((currency))</span>
-                                            <span ng-if="bonus_rule.bonus_type == 'quantity'"> get ((bonus_rule.amount)) free</span>
-
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="" ng-if="item.bonus_quantity > 0">
-                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
-                                    <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
-                                </div>
-                            </div>
-
-                            <div class="uk-display-inline-block" ng-if="item.bonus_quantity > 0">Time remaining <span id="countDown" class="uk-display-inline-block uk-margin-left"></span></div>
+                            <div class="uk-display-inline-block uk-margin-top" ng-if="item.bonus_quantity > 0">Time remaining <span id="countDown" class="uk-display-inline-block uk-margin-left"></span></div>
 
 
                             <div ng-if="ecommerce_cart_loaded">
@@ -159,8 +132,8 @@
                                         <tbody ng-if="item.promotion_category == 'ratio'">
                                             <tr ng-repeat="rule in item.promotion_rules">
                                                 <td colspan="2">Buy ((rule.sale_quantity)) get
-                                                    <span ng-if="rule.bonus_type == 'quantity'">((rule.amount | local_number))</span>
-                                                    <span ng-if="rule.bonus_type != 'quantity'">((rule.amount | local_number)) ((currency))</span>
+                                                    <span ng-if="rule.bonus_type == 'quantity'">((rule.amount))</span>
+                                                    <span ng-if="rule.bonus_type != 'quantity'">((rule.amount)) ((currency))</span>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -168,8 +141,8 @@
                                         <tbody ng-if="item.promotion_category != 'ratio'">
                                             <tr ng-repeat="rule in item.promotion_rules">
                                                 <td colspan="2">Buy minimum ((rule.sale_quantity)) get
-                                                    <span ng-if="rule.bonus_type == 'quantity'">((rule.amount | local_number))</span>
-                                                    <span ng-if="rule.bonus_type != 'quantity'">((rule.amount | local_number)) ((currency))</span>
+                                                    <span ng-if="rule.bonus_type == 'quantity'">((rule.amount))</span>
+                                                    <span ng-if="rule.bonus_type != 'quantity'">((rule.amount)) ((currency))</span>
                                                 </td>
                                             </tr>
                                         </tbody>

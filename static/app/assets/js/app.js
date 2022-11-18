@@ -1510,10 +1510,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             Models.page_title_generator($location,$scope,$rootScope);
             /// destroy the before initiate data table for error handle of invoice/document page
             if ($( '#dt_tableHeeshab' ).length){
-                let table = $( '#dt_tableHeeshab' ).dataTable().api();
-                if (table.context.length){
-                    table.destroy();
-                }
+                // let table = $( '#dt_tableHeeshab' ).dataTable().api();
+                // if (table.context.length){
+                //     table.destroy();
+                // }
             }
 
 

@@ -251,7 +251,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
                         if (Number(data.promotion_status)){
                             Models.countdown_plugin().init({
-                                end_time:data.end_time,
+                                end_time:data.promotion_end_time,
                                 onFinish:function () {
                                     $route.reload();
                                 }

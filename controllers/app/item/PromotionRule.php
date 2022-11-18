@@ -48,8 +48,8 @@ class PromotionRule
 
         $result = $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
         foreach ($result as $index => $item){
-            $result[$index]['sale_quantity'] = $this->assistant->number->amount($item['sale_quantity'],2);
-            $result[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+            $result[$index]['sale_quantity'] = $this->assistant->number->amount($item['sale_quantity']);
+            $result[$index]['amount'] = $this->assistant->number->amount($item['amount']);
         }
         return $result;
 

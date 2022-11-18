@@ -1,0 +1,28 @@
+<div class="sub-heading" ng-if="item.bonus_price <= 0">Price:
+    ((item.selling_price)) ((currency))
+</div>
+<div style="min-height: 22px;">
+    <div class="sub-heading" ng-if="item.bonus_price > 0">
+        <div ng-if="item.promotion_category == 'ratio'">
+            <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
+            <span class="uk-display-block ">
+                                            Price: ((item.bonus_price)) ((currency))
+                                        </span>
+        </div>
+
+        <div ng-if="item.promotion_category == 'manual'">
+            <span  class="uk-text-muted ">Price: ((item.selling_price)) ((currency))</span>
+            <div ng-repeat="bonus_rule in item.bonus_rules" class="uk-text-small uk-badge uk-badge-notification">
+                Buy: ((bonus_rule.sale_quantity))
+                <span ng-if="bonus_rule.bonus_type == 'amount'"> save ((bonus_rule.amount)) ((currency))</span>
+                <span ng-if="bonus_rule.bonus_type == 'quantity'"> get ((bonus_rule.amount)) free</span>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="" ng-if="item.bonus_quantity > 0">
+        <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity > 0">Buy 1 get ((item.bonus_quantity)) free</span>
+        <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
+    </div>
+</div>
