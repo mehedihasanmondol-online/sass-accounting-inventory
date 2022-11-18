@@ -50,8 +50,8 @@
 
                 <hr class="hr">
                 <div class="cart-footer cart-actions">
-                    <div class="procceed-buttons uk-margin-left uk-display-inline-block uk-padding-bottom uk-float-right  ((cart.length | if : '' : '' : 'uk-hidden')) " >
-                        <button type="button" class="md-btn md-btn-success uk-margin-small-top pos-payment-button" data-ng-click="cart_order($event)">Order</button>
+                    <div class="procceed-buttons uk-margin-left  uk-padding-bottom ((cart.length | if : '' : '' : 'uk-hidden')) " >
+                        <button type="button" class="md-btn md-btn-success md-btn-block uk-margin-small-top pos-payment-button" data-ng-click="cart_order($event)">Place Order</button>
                     </div>
                     <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))"></p>
 

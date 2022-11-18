@@ -87,6 +87,13 @@ class Item
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->item_units = $item_unit_instance->get_units($this->item_id);
         $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
+        if ($this->promotion_start_time == "0000-00-00 00:00:00"){
+            $this->promotion_start_time = $this->assistant->time->current_time_stamp();
+        }
+        if ($this->promotion_end_time == "0000-00-00 00:00:00"){
+            $this->promotion_end_time = $this->assistant->time->current_time_stamp();
+        }
+
         $this->promotion_rules_property_update();
 
         if ($this->item_additional_fields['rack']['active']){
@@ -319,9 +326,12 @@ class Item
         $this->promotion_rules = $promotion_rule_instance->get_promotion_rules($this->item_id);
 
         $current_time = $this->assistant->time->current_time_stamp();
-        $this->promotion_status = 0;
-        if ($this->promotion_start_time <= $current_time and $this->promotion_end_time >= $current_time ){
+
+        if ($this->promotion_start_time <= $current_time and $this->promotion_end_time >= $current_time && $this->promotion_status){
             $this->promotion_status = 1;
+        }
+        else{
+            $this->promotion_status = 0;
         }
 
     }
