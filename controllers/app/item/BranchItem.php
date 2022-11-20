@@ -521,6 +521,8 @@ class BranchItem
         $ecommerce_group = $requirement['ecommerce_group'] ?? 0;
         $ecommerce_brand = $requirement['ecommerce_brand'] ?? 0;
         $ecommerce_keyword = $requirement['ecommerce_keyword'] ?? 0;
+        $ecommerce_min_price = $requirement['ecommerce_min_price'] ?? 0;
+        $ecommerce_max_price = $requirement['ecommerce_max_price'] ?? 0;
 
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = $ecommerce_keyword ? $ecommerce_keyword : $search_keyword;
@@ -681,6 +683,18 @@ class BranchItem
             $sql_data[':category_name'] = $ecommerce_category;
 
         }
+        if ($ecommerce_min_price){
+            $sql .= " and items.selling_price >= :ecommerce_min_price ";
+            $sql_data[':ecommerce_min_price'] = $ecommerce_min_price;
+
+        }
+        if ($ecommerce_max_price){
+            $sql .= " and items.selling_price <= :ecommerce_max_price ";
+            $sql_data[':ecommerce_max_price'] = $ecommerce_max_price;
+
+        }
+
+
         if ($ecommerce_group){
 
             if (gettype($ecommerce_group) != 'array'){

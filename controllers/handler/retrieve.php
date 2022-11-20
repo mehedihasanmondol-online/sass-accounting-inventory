@@ -933,6 +933,8 @@
                         "ecommerce_group" => $query_data['ecommerce_group'] ?? '',
                         "ecommerce_brand" => $query_data['ecommerce_brand'] ?? '',
                         "ecommerce_keyword" => $query_data['ecommerce_keyword'] ?? '',
+                        "ecommerce_min_price" => $query_data['ecommerce_min_price'] ?? '',
+                        "ecommerce_max_price" => $query_data['ecommerce_max_price'] ?? '',
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }

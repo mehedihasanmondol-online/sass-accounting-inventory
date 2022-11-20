@@ -437,6 +437,7 @@ class SaleReturn
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "original_branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -522,7 +523,7 @@ class SaleReturn
             $returnable = $array_instance->query_in_array($returnable_items,array(
                 "branch_item_id" => $item['branch_item_id'],
                 "branch_item_size_id" => $item['branch_item_size_id'],
-                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+                "branch_item_inventory_type_id" => $item['original_branch_item_inventory_type_id'],
                 "document_id" => $item['challan_id'],
                 "batch" => $item['batch'],
             ));
@@ -544,6 +545,7 @@ class SaleReturn
         }
         return $debugger;
     }
+
     public function set_sale_connector_data(){
         $sale_instance = new Sale($this->assistant->crud->connection);
         foreach (array_unique($this->sale_document_ids) as $sale_document_id){
@@ -573,8 +575,8 @@ class SaleReturn
             $sale_return_item_instance->create();
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
-            $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
+            $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['sale_document_id']);
         }
     }
 

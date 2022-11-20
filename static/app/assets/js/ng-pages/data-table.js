@@ -147,7 +147,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:-1,
                                     render:function (data) {
-                                        let html = $(".item-action").html();
+                                        let html = $(".item-action").html() || '';
                                         let logged_user_type = Models.logged_user_type($rootScope);
                                         data.logged_user_type = logged_user_type;
                                         let template = Handlebars.compile(html)(data);

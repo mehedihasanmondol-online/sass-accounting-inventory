@@ -2,14 +2,24 @@ Models.cart_size = function () {
     let window_height = $(window).height();
     let header_height = $("#header_main").outerHeight();
     let close_tools_height = $(".cart .cart-close-tools").outerHeight();
-    let heading_table_height = $(".cart .heading-table").outerHeight();
     let calculation_height = $(".cart .calculation").outerHeight();
-    let hr_height = $(".cart hr").outerHeight();
+    let hr_height = 30;
     let footer_height = $(".cart-footer").outerHeight();
     footer_height = footer_height > 75 ? footer_height : 75;
-    let total_other_height = header_height + close_tools_height + heading_table_height + calculation_height + hr_height + footer_height;
+    let total_other_height = close_tools_height + calculation_height + hr_height + footer_height;
     let net_height = window_height - (total_other_height + header_height);
     $(".cart .pos-content .uk-overflow-container").height(net_height);
+    // console.log({
+    //     window_height,
+    //     header_height,
+    //     close_tools_height,
+    //     calculation_height,
+    //     hr_height,
+    //     footer_height,
+    //     total_other_height,
+    //     net_height,
+    //
+    // })
     $(".cart").css({top:header_height+"px"});
 
 };

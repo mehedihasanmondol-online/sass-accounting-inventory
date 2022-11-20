@@ -751,7 +751,16 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         execute:function () {
             let url = "/shopping";
             if (this.is_param_exist()){
-                url += "/"+ Object.values(this.params).join("/");
+                let upto_index = 0;
+                let i = 0;
+                for (let index in this.params){
+
+                    if (this.params[index] != this.default_params[index]){
+                        upto_index = i;
+                    }
+                    i++;
+                }
+                url += "/"+ Object.values(this.params).slice(0,upto_index+1).join("/");
             }
 
             $scope.$applyAsync(function () {
