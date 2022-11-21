@@ -24,12 +24,12 @@ class ItemReview
     public function update_properties($id){
         $columns = $this->assistant->crud->columns_by_model(new App\ItemReview\Model\ItemReviewView());
         $sql = "
-        where item_batches.id = :id";
+        where item_reviews.id = :id";
         $data = array(
             ":id" => $id,
         );
 
-        $result = $this->assistant->crud->retriever("item_batches",$columns,$sql,$data);
+        $result = $this->assistant->crud->retriever("item_reviews",$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
@@ -39,7 +39,7 @@ class ItemReview
     }
 
     public function create(){
-        $create = $this->assistant->crud->creator("item_batches",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $create = $this->assistant->crud->creator("item_reviews",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();
         return $create;
     }
@@ -73,7 +73,10 @@ class ItemReview
                 "star_number" => 1
             ),
         );
-        $rating_data = $this->assistant->crud->retriever("item_reviews","rating","where item_id = :item_id",array(
+        $rating_data = $this->assistant->crud->retriever("item_reviews","rating","
+        left join branch_items on branch_items.branch_item_id = item_reviews.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        where items.item_id = :item_id",array(
             ":item_id" => $item_id
         ),true);
 
@@ -122,7 +125,9 @@ class ItemReview
 
         $columns = $this->assistant->crud->columns_by_model(new \App\ItemReview\Model\ItemReviewDataTableView());
 
-        $sql = "left join items on items.item_id = item_reviews.item_id 
+        $sql = "
+        left join branch_items on branch_items.branch_item_id = item_reviews.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
          left join documents on documents.document_id = item_reviews.document_id 
         left join profiles on profiles.user_id = documents.receiver_id 
          where  item_reviews.active != :delete 
@@ -131,7 +136,7 @@ class ItemReview
             ":delete" => 2,
         );
         if ($item_id){
-            $sql .= " and item_reviews.item_id = :item_id ";
+            $sql .= " and items.item_id = :item_id ";
             $data[':item_id'] = $item_id;
         }
 

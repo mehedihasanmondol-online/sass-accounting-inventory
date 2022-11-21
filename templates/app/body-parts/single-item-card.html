@@ -2,7 +2,7 @@
     <div class="md-card-head uk-text-center uk-position-relative">
         <img class="md-card-head-img" ng-src="((item.image))" alt="((item.name))"/>
 
-        <a data-uk-tooltip="" title="Details" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="detail-button"><i class="material-icons md-24 md-icon">more_vert</i></a>
+        <a  ng-if="basic_info.software_info.ecommerce" data-uk-tooltip="" title="Details" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="detail-button"><i class="material-icons md-24 md-icon">more_vert</i></a>
 
 
     </div>

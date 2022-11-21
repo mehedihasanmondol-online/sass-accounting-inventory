@@ -65,6 +65,7 @@ Models.countdown_plugin = function () {
     };
     return countdown_plugin;
 };
+
 Models.rating_plugin = function () {
     let rating_plugin = {
         script_load:function (call_back) {

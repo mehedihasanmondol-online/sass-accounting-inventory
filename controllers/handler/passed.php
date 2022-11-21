@@ -35,6 +35,12 @@
             $request_instance = new PosOrder();
             return $request_instance->add()->conclusion();
         }
+
+        function save_item_review(){
+            $request_instance = new SaleReview();
+            return $request_instance->save_review()->conclusion();
+        }
+
         function ecommerce_order(){
             $request_instance = new EcommerceSaleOrder();
             return $request_instance->add()->conclusion();

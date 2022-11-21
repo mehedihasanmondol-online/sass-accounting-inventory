@@ -1108,6 +1108,7 @@ return array(
     'SaleReturnItem' => $baseDir . '/../app/invoice/sale-return/SaleReturnItem.php',
     'SaleReturnOption' => $baseDir . '/../app/document/document-type-options/invoice-types/SaleReturnOption.php',
     'SaleReturnOptionSwitch' => $baseDir . '/../app/document/document-type-options/invoice-types/switches/SaleReturnOptionSwitch.php',
+    'SaleReview' => $baseDir . '/../app/invoice/sale/SaleReview.php',
     'SaleService' => $baseDir . '/../app/invoice/sale/SaleService.php',
     'SaleServiceProcessStatus' => $baseDir . '/../app/invoice/sale/SaleServiceProcessStatus.php',
     'SaleUndelivered' => $baseDir . '/../app/invoice/sale/SaleUndelivered.php',

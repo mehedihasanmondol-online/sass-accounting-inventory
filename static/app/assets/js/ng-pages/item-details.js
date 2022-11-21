@@ -147,7 +147,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                             step: true,
                                             element:"#review_rating_" + item.id
                                         });
-                                    });
+                                    },1000);
 
                                 })
                             });

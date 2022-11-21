@@ -98,6 +98,8 @@ class SaleItemDocumentView extends SaleItem {
     public $document_member_id = "documents.member_id as document_member_id";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $rating = "case when item_reviews.id is null then 0 else item_reviews.rating end as rating";
+    public $review = "item_reviews.review";
     public function __construct()
     {
         $this->id = "invoice_sale_items.id";
@@ -126,6 +128,7 @@ class SaleItemDocumentView extends SaleItem {
 class SaleItemDocumentCustomPropertyView{
     public $return_possibility = 0;
     public $line_action = 0;
+    public $review_action = 0;
     public $adjustable_quantity = 0;
     public $undelivered_bonus_quantity = 0;
     public $selected_unit_adjustable_quantity = 0;

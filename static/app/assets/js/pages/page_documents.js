@@ -3527,12 +3527,20 @@ altair_documents  = {
 
                                 });
 
-                                if (recognition_items){
+                                if (recognition_items && (Models.logged_user_type($scope.root) === "admin" || Models.logged_user_type($scope.root) === "system_designer")){
                                     $("button[data-type='recognition']").removeClass("uk-hidden");
                                 }
                                 else{
                                     $("button[data-type='recognition']").addClass("uk-hidden");
                                 }
+
+                                if (data.software_info.ecommerce && (Models.logged_user_type($scope.root) === "customer")){
+                                    $("button[data-type='review']").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $("button[data-type='review']").addClass("uk-hidden");
+                                }
+
 
                                 if (!delivery_items && document_info.delivery_status === "undelivered"){
                                     $(".report-view-type button[data-type='stock']").addClass("uk-hidden");
@@ -3769,7 +3777,7 @@ altair_documents  = {
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
-                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view").addClass("uk-hidden");
+                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view,.review-form").addClass("uk-hidden");
                                 }
                                 function common_show() {
                                     $(".details-view").removeClass("uk-hidden");
@@ -3863,6 +3871,29 @@ altair_documents  = {
                                     $(".details-view-content").removeClass("uk-hidden");
                                 }
 
+                                if (type === "review"){
+                                    let rating = Models.rating_plugin();
+                                    form_common_show();
+                                    disabled_save_button();
+                                    $(".item-row,.details-view-line,.review-action-view,.review-form").removeClass("uk-hidden");
+
+                                    $(".rating").each(function () {
+
+                                        rating.init({
+                                            element:this,
+                                            starHeight: 13,
+                                            onClick:function (score) {
+                                                $(this).next("[name='rating[]']").val(score);
+                                            }
+                                        },function () {
+                                            altair_uikit.reinitialize_grid_margin();
+                                        });
+                                    });
+
+                                }
+
+
+                                save_button_visibility(type);
 
 
 
@@ -3889,6 +3920,13 @@ altair_documents  = {
                                         $(this).closest(".details-view-line").find(".return-checkbox[type='checkbox']").iCheck('check');
                                     });
                                 }
+                                else if (active_tab === "review"){
+
+                                    $(".review-action-view").each(function () {
+                                        $(this).find(".review-checkbox[type='checkbox']").iCheck('check');
+                                    });
+                                }
+
 
                             });
 
@@ -3896,10 +3934,9 @@ altair_documents  = {
                                 all_deselect();
                             });
 
-                            /// save button show/hide by checkbox available
-                            $(".save-all-form input[type='checkbox'],.return-adjust-view input[type='checkbox']").on('ifChanged', function(event){
-                                let active_tab = $(".report-view-type button.uk-active").attr("data-type");
-                                $(".stock-save-button,.return-save-button").addClass("disabled");
+                            function save_button_visibility(active_tab){
+                                $(".stock-save-button,.return-save-button,.review-save-button").addClass("disabled");
+
                                 if (active_tab === "stock"){
                                     let total_checked = 0;
                                     $(".for-stock").each(function () {
@@ -3937,10 +3974,25 @@ altair_documents  = {
                                         $(".return-save-button").removeClass("disabled");
                                     }
                                 }
+                                else if (active_tab === "review"){
+                                    let total_checked = 0;
+                                    $(".review-action-view").each(function () {
+                                        let status = $(this).find("[type='checkbox']").prop("checked");
+                                        if (status){
+                                            total_checked++;
+                                        }
+                                    });
+                                    if (total_checked){
 
-
+                                        $(".review-save-button").removeClass("disabled");
+                                    }
+                                }
+                            }
+                            /// save button show/hide by checkbox available
+                            $(".save-all-form input[type='checkbox'],.return-adjust-view input[type='checkbox'],.review-action-view input[type='checkbox']").on('ifChanged', function(event){
+                                let active_tab = $(".report-view-type button.uk-active").attr("data-type");
+                                save_button_visibility(active_tab);
                             });
-
 
 
                             function stock_form_fix(){
@@ -4045,6 +4097,27 @@ altair_documents  = {
                                 customization();
                             });
 
+                            $("#page_content").on("click",".save-all-review-button",function (e) {
+                                e.preventDefault();
+                                e.stopImmediatePropagation();
+                                let other = {
+                                    form_name:'.save-all-form',
+                                    data:{
+                                        document_id:$document_preview.data().document_id,
+                                    }
+                                };
+
+                                Models.request_sender($http,"post",'save_item_review',function (response) {
+                                    // console.log(response);
+                                    if (response.status){
+                                        Models.notify("Thank's for review");
+                                        altair_documents.open_document($http,$scope,$document_preview.data().document_id);
+                                    }
+
+                                },[],other)
+                            });
+
+
                             $("#page_content").on("click",".clear-button",function (e) {
                                 e.preventDefault();
                                 e.stopImmediatePropagation();
@@ -4123,6 +4196,9 @@ altair_documents  = {
 
 
                             Models.init_requirement();
+
+
+
                         })
                     }
 

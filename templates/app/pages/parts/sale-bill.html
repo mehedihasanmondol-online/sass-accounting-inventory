@@ -279,17 +279,20 @@
                     <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
 
                     {{#if stock_customization}}
-                    {{#if delivery}}
-                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
-                    {{/if}}
-                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Short</button>
-                    {{/if}}
-                    {{#ifCond document_type '==' '2'}}
-                    {{#if return_adjustment}}
-                        {{#if return}}
-                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="return">Return</button>
+                        {{#if delivery}}
+                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
                         {{/if}}
+                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Short</button>
                     {{/if}}
+
+                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="review">Review</button>
+
+                    {{#ifCond document_type '==' '2'}}
+                        {{#if return_adjustment}}
+                            {{#if return}}
+                            <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="return">Return</button>
+                            {{/if}}
+                        {{/if}}
                     {{/ifCond}}
 
                 </div>
@@ -480,7 +483,11 @@
                             </td>
                         </tr>
                         {{#if ../customization}}
+
+
                         <tr class="uk-table-middle details-view-line uk-hidden">
+
+
                             <td colspan="5" class="form-area">
                                 <div class="line-form" data-id="{{id}}" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
                                     <input type="hidden" name="{{id}}_branch_item_id" value="{{branch_item_id}}">
@@ -546,8 +553,46 @@
                                             {{/if}}
                                         {{/if}}
 
+                                        <tr>
+                                            <td colspan="6">
+
+                                            </td>
+                                        </tr>
+
 
                                     </table>
+
+                                    {{#if ../software_info.ecommerce}}
+                                    <div class="uk-grid review-form" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-8-10 uk-margin-top uk-margin-bottom">
+                                            <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
+                                                <div class="uk-width-medium-2-10 uk-text-right">
+                                                    Rating
+                                                </div>
+                                                <div class="uk-width-medium-8-10">
+                                                    <div class="rating" value="{{rating}}" {{#if review_action }} {{else}} disabled="" {{/if}}></div>
+                                                    <input type="hidden" name="rating[]" value="0">
+                                                </div>
+                                                <div class="uk-width-medium-2-10 uk-text-right">
+                                                    Review
+                                                </div>
+                                                <div class="uk-width-medium-8-10">
+                                                    {{#if review_action}}
+                                                        <label>Enter review</label>
+                                                        <textarea class="md-input autosized" name="review[]"></textarea>
+                                                        <p>{{review}}</p>
+
+                                                    {{else}}
+                                                        {{review}}
+                                                        <input type="hidden" name="review[]" value="">
+                                                    {{/if}}
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{/if}}
                                 </div>
 
                             </td>
@@ -560,6 +605,19 @@
 
                             </td>
                             {{/if}}
+
+                            {{#if review_action}}
+                                <td class="uk-text-center review-action-view">
+                                    <p class="uk-margin-top-30 uk-text-right uk-margin-bottom">
+                                        <input class="review-checkbox" checked type="checkbox" name="{{id}}_review_select" id="item_{{id}}" data-md-icheck />
+                                        <label for="item_{{id}}" class="inline-label"></label>
+                                    </p>
+                                </td>
+                            {{else}}
+
+                            {{/if}}
+
+
 
                             {{#if ../return_adjustment}}
                                 {{#if line_action}}
@@ -584,6 +642,15 @@
                         <button class="md-btn md-btn-flat md-btn-small clear-button">clear</button>
                     </div>
                     {{/if}}
+
+                    {{#if review_customization}}
+                    <div class="uk-width-medium-1-1 uk-text-right review-save-button uk-margin-top all-save-buttons uk-hidden ">
+                        <button class="md-btn md-btn-primary md-btn-small save-all-review-button">Send review</button>
+                        <button class="md-btn md-btn-flat md-btn-small clear-button">clear</button>
+                    </div>
+                    {{/if}}
+
+
 
                     {{#if return_adjustment}}
 
@@ -1483,7 +1550,6 @@
                                     </div>
                                     {{/ifCond}}
                                 {{/ifCond}}
-
 
                             </div>
 

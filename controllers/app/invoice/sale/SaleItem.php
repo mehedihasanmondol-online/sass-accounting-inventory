@@ -77,6 +77,8 @@ class SaleItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_reviews on item_reviews.branch_item_id = invoice_sale_items.branch_item_id and invoice_sale_items.document_id = item_reviews.document_id
+        
         
         where invoice_sale_items.document_id = :document_id";
         $data = array(
@@ -122,6 +124,15 @@ class SaleItem
             if ($sale_document_item_custom_view->adjustable_quantity <= 0 ){
                 $sale_document_item_custom_view->adjustable_quantity = 0;
             }
+
+
+            if ($sale_document_item->review or $sale_document_item->rating){
+                $sale_document_item_custom_view->review_action = 0;
+            }
+            else{
+                $sale_document_item_custom_view->review_action = 1;
+            }
+
 
             if ($sale_document_item_custom_view->adjustable_quantity or $sale_document_item_custom_view->return_possibility){
                 $sale_document_item_custom_view->line_action = 1;

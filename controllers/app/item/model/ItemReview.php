@@ -12,7 +12,7 @@ trait ItemReviewTrait
 {
     public $id = "";
     public $document_id = "";
-    public $item_id = "";
+    public $branch_item_id = "";
     public $rating = "";
     public $review = "";
     public $active = "";
@@ -46,7 +46,7 @@ class ItemReviewView extends ItemReview{
     {
         $this->id = "item_reviews.id";
         $this->document_id = "item_reviews.document_id";
-        $this->item_id = "item_reviews.item_id";
+        $this->branch_item_id = "item_reviews.branch_item_id";
         $this->review = "item_reviews.review";
         $this->rating = "item_reviews.rating";
         $this->time = "item_reviews.time";

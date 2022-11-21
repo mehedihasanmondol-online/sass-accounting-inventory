@@ -1389,6 +1389,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleReturnItem' => __DIR__ . '/../..' . '/../app/invoice/sale-return/SaleReturnItem.php',
         'SaleReturnOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/SaleReturnOption.php',
         'SaleReturnOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/SaleReturnOptionSwitch.php',
+        'SaleReview' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleReview.php',
         'SaleService' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleService.php',
         'SaleServiceProcessStatus' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleServiceProcessStatus.php',
         'SaleUndelivered' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleUndelivered.php',

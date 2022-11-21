@@ -283,7 +283,18 @@ class Sale
                 $sale_document_custom_property_view->stock_customization = 1;
             }
 
-            if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
+
+            if ($this->assistant->client->logged_user_type() == "customer"){
+                $sale_document_custom_property_view->stock_customization = 0;
+                if ($this->settings->ecommerce and $array_instance->query_in_array($sale_document_custom_property_view->items,array("review_action" => 1))){
+                    $sale_document_custom_property_view->review_customization = 1;
+
+                }
+            }
+
+
+
+            if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment or $sale_document_custom_property_view->review_customization){
                 $sale_document_custom_property_view->customization = 1;
             }
             if ($this->assistant->client->logged_user_type() != "customer"){

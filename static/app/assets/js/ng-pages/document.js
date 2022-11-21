@@ -4,6 +4,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
     $rootScope.document_switch = 1;
     $scope.document_resource_url = 'templates/app/pages/parts/loading.html?version='+$rootScope.AppVersion;
     Models.multiple_script_loader([
+        "static/app/assets/js/ng-functions/ecommerce-item.js",
         "static/app/assets/js/pages/page_documents.js",
         "static/app/assets/js/ng-functions/document.js",
         "static/app/assets/js/ng-functions/sale-calculation.js",
@@ -67,9 +68,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if (!logged_user_id){
                                     $scope.public_view = true;
                                 }
-                                if (Models.logged_user_type($rootScope) === "customer"){
-                                    $scope.public_view = true;
-                                }
+                                // if (Models.logged_user_type($rootScope) === "customer"){
+                                //     $scope.public_view = true;
+                                // }
 
                                 ///model for  documents
                                 $scope.document_resource = [
@@ -381,6 +382,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.document_add_permission = 0;
                                     sub_type_selector.closest("li").addClass("uk-hidden");
                                 }
+                                
                                 if ($scope.public_view){
                                     $scope.document_add_permission = false;
                                     md_list.addClass("uk-hidden");
