@@ -42,7 +42,7 @@ Models.cart_items_columns_manage = function () {
 
 };
 
-Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null,branch_item_size_id=0,branch_item_inventory_type_id=0,message_show=true) {
+Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null,branch_item_size_id=0,branch_item_inventory_type_id=0,message_show=true,stock_required=true) {
     let item = Cookies.getJSON(branch_item_id);
     amount = Number(amount);
 
@@ -70,11 +70,14 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
 
         if(info_of_product !== undefined){
 
-            let stock = Models.stock_checker($rootScope,info_of_product,stock_ids,null,[],message_show);
+            if (stock_required){
+                let stock = Models.stock_checker($rootScope,info_of_product,stock_ids,null,[],message_show);
 
-            if (new_amount > stock){
-                new_amount = stock;
+                if (new_amount > stock){
+                    new_amount = stock;
+                }
             }
+
 
             let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
             $scope.cart[index].quantity = new_amount;
@@ -97,9 +100,11 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
             item_info = Models.custom_filter($scope.rows,"branch_item_id",branch_item_id);
         }
 
-        let stock = Models.stock_checker($rootScope,item_info,stock_ids,null,[],message_show);
-        if (stock <= 0){
-            return false;
+        if (stock_required) {
+            let stock = Models.stock_checker($rootScope, item_info, stock_ids, null, [], message_show);
+            if (stock <= 0) {
+                return false;
+            }
         }
 
 
@@ -289,6 +294,51 @@ Models.point_maker = function($rootScope,object,quantity=0) {
 
 };
 
+Models.sales_request_data_load = function ($http, $scope, $rootScope, $timeout,call_back,not_more_call_back=function () {}) {
+    let data = {
+        "columns": "*",
+        "sql":"",
+        "sql_data": {}
+    };
+    Object.assign(data,$scope.sales_query_data);
+    let sales_collection_name = $scope.sales_collection_name;
+    let sales_skip = $scope.sales_skip;
+    if ($scope.sales_next_load){
+        let method = "request_data_list('" + sales_collection_name + "','" + $scope.sales_limit + "','" + sales_skip + "')";
+
+        let extra_data = Models.retrive_request_object(method);
+        extra_data['query_data'] = JSON.stringify(data);
+        let form_data = Models.form_data_maker("", extra_data);
+        Models.$http($http, form_data, function (response, status) {
+            let finds = response.data || [];
+            if (finds.length) {
+                for (let item of finds) {
+                    /// check duplicate has been exist , but check first data length maximum 5000
+                    if ($scope.sales_rows.length <= 5000){
+                        if (Models.unique_checker($scope.sales_rows,item)){
+                            $scope.sales_rows.push(item);
+                            $scope.sales_skip += 1;
+                        }
+                    }
+                    else{
+                        $scope.sales_rows.push(item);
+                        $scope.sales_skip += 1;
+                    }
+                }
+            }
+            else if($scope.sales_rows){
+                not_more_call_back();
+                $scope.sales_next_load = 0;
+            }
+
+            $timeout(function () {
+                call_back(response, status);
+            });
+
+        });
+    }
+
+};
 
 Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos_print_data') {
     let print_setting = Models.user_setting_by_key("pos_print",$rootScope);

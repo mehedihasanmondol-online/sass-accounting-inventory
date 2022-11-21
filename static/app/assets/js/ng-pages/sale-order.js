@@ -475,7 +475,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     }
 
                                 }
-                                Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
+                                Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id,false,false);
 
                             };
                             $scope.delete_cart_item = function($index,branch_item_id){
@@ -490,7 +490,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 let before_quantity = item.quantity;
                                 let net_quantity = Number(before_quantity)-1;
                                 if(net_quantity > 0 ){
-                                    Models.add_to_cart($rootScope,$scope, branch_item_id,net_quantity,true,null,item.branch_item_size_id,item.branch_item_inventory_type_id);
+                                    Models.add_to_cart($rootScope,$scope, branch_item_id,net_quantity,true,null,item.branch_item_size_id,item.branch_item_inventory_type_id,false,false);
                                 }
                                 else{
                                     $scope.delete_cart_item(index,branch_item_id);
