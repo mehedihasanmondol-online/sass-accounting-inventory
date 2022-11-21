@@ -1,12 +1,17 @@
 <div class="uk-slidenav-position main-slider" ng-if="main_slider.images.length && !mobile_device">
     <ul class="uk-slideshow">
-        <li ng-repeat="item in main_slider.images">
-            <a href="((item.link))">
-                <div class="image-by-size" data-image-type="over_long">
-                    <img ng-src="((item.image))" alt="((item.caption))">
-                </div>
+        <li ng-repeat="item in main_slider.images" class="bg_overlay">
+            <div class="image-by-size" data-image-type="over_long">
+                <img ng-src="((item.image))" alt="((item.caption))">
+                <div class="justify-center position-absolute-full-size">
+                    <div>
+                        <h2 class="light-text-color uk-article-title">((item.name))</h2>
+                        <p class="light-text-color uk-text-italic uk-article-lead">((item.caption))</p>
+                        <a href="((item.link))" class="md-btn md-btn-success">Shop now</a>
+                    </div>
 
-            </a>
+                </div>
+            </div>
             <div ng-if="$last" ng-init="main_slider_uikit()"></div>
 
         </li>

@@ -179,6 +179,7 @@ class Slider
             $slider_image_instance->caption = $item['caption'];
             $slider_image_instance->image = $item['image'];
             $slider_image_instance->link = $item['link'];
+            $slider_image_instance->name = $item['name'];
             $slider_image_instance->time = $this->assistant->time->current_time_stamp();
             $slider_image_instance->active = 1;
 
@@ -210,6 +211,7 @@ class Slider
                     "image" => $image['file_path'],
                     "caption" => $_REQUEST['caption'][$index] ?? '',
                     "link" => $_REQUEST['link'][$index] ?? '',
+                    "name" => $_REQUEST['slide_name'][$index] ?? '',
                 );
             }
         }
@@ -241,10 +243,10 @@ class Slider
             }
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -298,10 +300,10 @@ class Slider
                 $debugger_instance->merge_issues_from_other($image_data);
             }
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $name_exist = $this->is_name_exist();
-            if ($name_exist){
-                $debugger_instance->add_message("Name already used");
-            }
+//            $name_exist = $this->is_name_exist();
+//            if ($name_exist){
+//                $debugger_instance->add_message("Name already used");
+//            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;

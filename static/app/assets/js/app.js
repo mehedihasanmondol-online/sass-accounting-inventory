@@ -879,7 +879,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
             else{
                 $(".ecommerce-search-bar").removeClass("uk-hidden");
-                $("#page_content_inner").css("padding-top","50px");
+                $("#page_content_inner").css("padding-top","55px");
             }
         });
 

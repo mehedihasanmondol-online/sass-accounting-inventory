@@ -1,5 +1,5 @@
 <div class="padding-like-main-header">
-    <div class="uk-grid" data-uk-grid-margin="">
+    <div class="uk-grid uk-grid-medium" data-uk-grid-margin="">
         <div class="uk-width-((section.small_device_width))-10 uk-width-medium-((section.medium_device_width))-10 uk-width-large-((section.large_device_width))-10" ng-if="section.blocks.length" ng-repeat="section in sections">
             <div class="product-sections uk-margin-bottom" >
                 <h3 class="heading_a uk-margin-bottom">((section.name))</h3>
@@ -10,15 +10,18 @@
 
                                 <li ng-repeat="block in section.blocks">
 
-                                    <div class="md-card section-block-item" ng-if="block.block_type == 'image'">
-                                        <a href="((block.link))">
-                                            <div class="image-by-size" data-image-type="((section.block_per_line | image_type_by_block))">
-                                                <img ng-src="((block.image))"/>
+                                    <div class="md-card section-block-item bg_overlay" ng-if="block.block_type == 'image'">
+                                        <div class="image-by-size" data-image-type="((section.block_per_line | image_type_by_block))">
+                                            <img ng-src="((block.image))"/>
+                                            <div class="justify-center position-absolute-full-size">
+                                                <div>
+                                                    <h3 class="light-text-color">((block.name))</h3>
+                                                    <p class="light-text-color uk-text-italic">((block.description))</p>
+                                                    <a href="((block.link))" class="md-btn md-btn-success">Shop now</a>
+                                                </div>
+
                                             </div>
-                                            <div class="content md-card-content">
-                                                <p>((block.description))</p>
-                                            </div>
-                                        </a>
+                                        </div>
 
                                     </div>
                                     <div ng-if="block.block_type == 'item'" class="products-item section-block-item" ng-init="item=block">
@@ -39,17 +42,21 @@
                     </div>
                 </div>
                 <div class="" ng-if="section.layout_type == 'block'">
-                    <div class="uk-grid " data-uk-grid-margin="">
+                    <div class="uk-grid uk-grid-small" data-uk-grid-margin="">
                         <div class="uk-width-medium-1-((section.block_per_line)) uk-width-small-1-((section.block_per_line_sm))" ng-repeat="block in section.blocks">
-                            <div class="md-card section-block-item" ng-if="block.block_type == 'image'">
-                                <a href="((block.link))">
-                                    <div class="image-by-size"  data-image-type="((section.block_per_line | image_type_by_block))">
-                                        <img ng-src="((block.image))"/>
+                            <div class="md-card section-block-item bg_overlay" ng-if="block.block_type == 'image'">
+                                <div class="image-by-size"  data-image-type="((section.block_per_line | image_type_by_block))">
+                                    <img ng-src="((block.image))"/>
+                                    <div class="justify-center position-absolute-full-size">
+                                        <div>
+                                            <h3 class="light-text-color">((block.name))</h3>
+                                            <p class="light-text-color uk-text-italic">((block.description))</p>
+                                            <a href="((block.link))" class="md-btn md-btn-success">Shop now</a>
+                                        </div>
+
                                     </div>
-                                    <div class="content md-card-content">
-                                        <p>((block.description))</p>
-                                    </div>
-                                </a>
+
+                                </div>
                             </div>
 
                             <div class="uk-display-block uk-position-relative products-item section-block-item"  ng-if="block.block_type == 'item'" ng-init="item=block">

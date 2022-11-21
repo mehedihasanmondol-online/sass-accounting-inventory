@@ -23,6 +23,10 @@
                                         <p class="label">Image (($index + 1))</p>
                                         <div class="uk-input-group">
                                             <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="parsley-row uk-width-medium-1-1">
+                                                    <label>Slide name</label>
+                                                    <input class="md-input item-name-input" type="text" name="slide_name[]"  value="((row.name))">
+                                                </div>
                                                 <div class="uk-width-medium-1-1">
                                                     <div class="image">
                                                         <input type="file" data-default-file="((row.image))" class="dropify" name="image[]" accept="image/*">
@@ -94,6 +98,10 @@
             <p class="label">Image {{sl}}</p>
             <div class="uk-input-group">
                 <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="parsley-row uk-width-medium-1-1">
+                        <label>Slide name</label>
+                        <input class="md-input item-name-input" type="text" name="slide_name[]">
+                    </div>
                     <div class="uk-width-medium-1-1">
                         <div class="image">
                             <input type="file" class="dropify" name="image[]" accept="image/*">
@@ -108,6 +116,8 @@
                         <label>Caption</label>
                         <input class="md-input item-name-input" type="text" name="caption[]">
                     </div>
+
+
                     <div class="parsley-row uk-width-medium-1-2">
                         <label>Link</label>
                         <input class="md-input item-name-input" type="text" name="link[]">

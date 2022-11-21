@@ -1834,11 +1834,13 @@ footer li a {
 	padding-top: 6px;
 	padding-bottom: 7px;
 	border: 0;
+	border-radius: 50px;
 }
 .ecommerce-search-bar .category-selectize .selectize-input.items {
 	padding-bottom: 0;
 	padding-top: 0;
 	border: 0;
+	border-radius: 50px;
 }
 
 .ecommerce-search-bar .selectize-control .selectize-input {
@@ -1865,9 +1867,6 @@ footer li a {
 	color: #444;
 }
 
-.ecommerce-search-bar{
-	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16) !important;
-}
 
 
 #header_main .sSwitch::before {
@@ -1884,4 +1883,36 @@ footer li a {
 }
 .ecommerce-assurance .material-icons {
 	font-size: 40px;
+}
+#top_bar {
+	padding-bottom: 15px;
+	height: 55px;
+}
+.ecommerce-search-bar{
+	box-shadow: none !important;
+}
+
+.ecommerce-search-fields {
+	border: 1px solid #39f;
+	border-radius: 50px;
+}
+
+.pos-item-category-container ul{
+	padding: 5px 5px !important;
+}
+
+.justify-center{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.light-text-color{
+	color:white
+}
+.position-absolute-full-size{
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	top: 0;
+	left: 0;
 }
