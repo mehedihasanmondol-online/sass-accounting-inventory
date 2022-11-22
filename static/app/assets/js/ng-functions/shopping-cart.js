@@ -279,6 +279,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$timeout,options = {}) {
 
         Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
 
+        $rootScope.bag_open();
     };
     $rootScope.delete_cart_item = function($index,branch_item_id){
         $rootScope.cart.splice($index, 1);
