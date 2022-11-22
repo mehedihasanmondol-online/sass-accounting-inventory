@@ -223,6 +223,9 @@ Models.load_cart = function ($http,$scope,$rootScope,$timeout,options = {}) {
     };
 
     $rootScope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
+        if ($event) {
+            $event.preventDefault();
+        }
         let branch_item_size_id = 0;
         let branch_item_inventory_type_id = 0;
         if (quantity === ''){

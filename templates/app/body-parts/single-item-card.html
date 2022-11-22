@@ -14,15 +14,16 @@
             </div>
             <div ng-include="'templates/app/body-parts/single-item-price-info.html?version=((AppVersion))'"></div>
         </div>
-        <div class="uk-text-center">
-            <a  ng-if="ecommerce_mode" ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn md-btn-flat-primary cursor-pointer uk-position-relative" style="z-index: 3">Details</a>
+        <div class="uk-text-center" ng-if="ecommerce_mode">
+            <button class="md-btn md-btn-flat-primary cursor-pointer uk-position-relative left-padding-remove" style="z-index: 111;padding-left: 0;padding-right: 0;min-width: 35px"  data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )"><i class='material-icons'>((item.branch_item_id | object_exist : cart :'branch_item_id' : " add_shopping_cart " : "shopping_cart"))</i></button>
+            <a ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn md-btn-flat-primary cursor-pointer uk-position-relative" style="z-index: 3">Details</a>
 
         </div>
         <button  ng-if="!ecommerce_mode" class="md-btn md-btn-flat-primary md-btn-block cursor-pointer uk-position-relative" style="z-index: 111"  data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
 
     </div>
 
-    <div class="cart-item-overlay-info">
+    <div class="cart-item-overlay-info"  ng-if="!ecommerce_mode">
         <div data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">
             <p class="item-total-amount"><span>((item.branch_item_id | line_total : cart: 'branch_item_id'))</span> tk</p>
             <div class="uk-grid uk-margin-remove">

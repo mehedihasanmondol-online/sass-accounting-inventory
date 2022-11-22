@@ -25,7 +25,9 @@
 
                                     </div>
                                     <div ng-if="block.block_type == 'item'" class="products-item section-block-item" ng-init="item=block">
-                                        <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
+                                        <a href="item-details/((item | item_url_id : basic_info.software_info.item_additional_fields))">
+                                            <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
+                                        </a>
 
                                     </div>
                                     <div ng-if="$last" ng-init="section_slider_uikit( ((section.id)) )"></div>
@@ -60,7 +62,9 @@
                             </div>
 
                             <div class="uk-display-block uk-position-relative products-item section-block-item"  ng-if="block.block_type == 'item'" ng-init="item=block">
-                                <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
+                                <a href="item-details/((item | item_url_id : basic_info.software_info.item_additional_fields))">
+                                    <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
+                                </a>
                             </div>
 
 
