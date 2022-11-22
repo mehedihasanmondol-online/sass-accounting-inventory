@@ -129,3 +129,7 @@
 .bg_overlay:hover::before {
     background: rgba(55, 6, 6, 0.46);
 }
+.uk-dotnav > * > * {
+    height: 10px;
+    width: 10px;
+}
