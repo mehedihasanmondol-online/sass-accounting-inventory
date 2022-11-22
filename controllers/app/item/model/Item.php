@@ -9,6 +9,8 @@
 namespace App\Item\Model;
 
 
+use System\Tag\Model\TagListView;
+
 trait ItemTrait
 {
     public $id = "";
@@ -136,6 +138,17 @@ class ItemBasicView extends Item{
         $this->item_id = "items.item_id";
         $this->name = "items.name";
     }
+}
+
+class ItemStyleTags extends TagListView {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->tag = "items.style as tag";
+        $this->id = "items.id";
+        $this->type = "style";
+    }
+
 }
 
 class ItemSearchKeyword extends Item{

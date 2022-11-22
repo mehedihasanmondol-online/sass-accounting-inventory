@@ -38,17 +38,26 @@
             <div class="uk-width-medium-2-10 uk-hidden-small ecommerce-filter-content" ng-if="shopping_url_param  && !mobile_device">
                 <div class="md-card" >
                     <div class="md-card-content">
-                        <div ng-if="brand_filter_switch" ng-include="index_resources.ecommerce_brand_filter" onload="brand_filter_loaded()">
+                        <div ng-if="brand_filter_switch" ng-include="'templates/app/body-parts/ecommerce-brand-filter.html?version=((AppVersion))'" onload="brand_filter_loaded()">
                             <!-- brand filter -->
                         </div>
 
-                        <div ng-if="group_filter_switch" ng-include="index_resources.ecommerce_group_filter" onload="group_filter_loaded()">
+                        <div ng-if="group_filter_switch" ng-include="'templates/app/body-parts/ecommerce-group-filter.html?version=((AppVersion))'" onload="group_filter_loaded()">
                             <!-- group filter -->
                         </div>
 
-                        <div ng-include="index_resources.ecommerce_price_filter" onload="price_filter_loaded()">
+                        <div ng-if="style_filter_switch"  ng-include="'templates/app/body-parts/ecommerce-style-filter.html?version=((AppVersion))'" onload="style_filter_loaded()">
+                            <!-- style filter -->
+                        </div>
+                        <div ng-if="size_filter_switch"  ng-include="'templates/app/body-parts/ecommerce-size-filter.html?version=((AppVersion))'" onload="size_filter_loaded()">
+                            <!-- size filter -->
+                        </div>
+                        
+
+                        <div ng-include="'templates/app/body-parts/ecommerce-price-filter.html?version=((AppVersion))'" onload="price_filter_loaded()">
                             <!-- price filter -->
                         </div>
+                        
 
 
                     </div>

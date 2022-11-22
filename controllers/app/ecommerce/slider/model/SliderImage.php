@@ -18,6 +18,7 @@ trait SliderImageTrait{
     public $time = "";
     public $active = "";
     public $name = "";
+    public $button_text = "";
 }
 
 class SliderImage{
@@ -50,6 +51,7 @@ class SliderImageView extends SliderImage {
        $this->time = "slider_images.time";
        $this->active = "slider_images.active";
        $this->name = "slider_images.name";
+       $this->button_text = "slider_images.button_text";
 
     }
 }
@@ -63,6 +65,7 @@ class SliderImageListView extends SliderImage {
         $this->caption = "slider_images.caption";
         $this->link = "slider_images.link";
         $this->name = "slider_images.name";
+        $this->button_text = "slider_images.button_text";
     }
 }
 
@@ -78,6 +81,7 @@ class SliderImageDataTableView extends SliderImage {
         $this->time = "slider_images.time";
         $this->active = "slider_images.active";
         $this->name = "slider_images.name";
+        $this->button_text = "slider_images.button_text";
 
     }
 }

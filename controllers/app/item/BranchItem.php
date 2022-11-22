@@ -523,6 +523,8 @@ class BranchItem
         $ecommerce_keyword = $requirement['ecommerce_keyword'] ?? 0;
         $ecommerce_min_price = $requirement['ecommerce_min_price'] ?? 0;
         $ecommerce_max_price = $requirement['ecommerce_max_price'] ?? 0;
+        $ecommerce_style = $requirement['ecommerce_style'] ?? 0;
+        $ecommerce_size = $requirement['ecommerce_size'] ?? 0;
 
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = $ecommerce_keyword ? $ecommerce_keyword : $search_keyword;
@@ -541,7 +543,7 @@ class BranchItem
         $join_sql = "";
         $size_join_sql = "
         left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
-        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id and item_sizes.active = '1' 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
         ";
 
@@ -714,6 +716,28 @@ class BranchItem
             $sql .= " and brand_tag.tag in($join_brands) ";
 
         }
+
+        if ($ecommerce_size){
+
+            if (gettype($ecommerce_size) != 'array'){
+                $ecommerce_size = explode(",",$ecommerce_size);
+            }
+            $join_sizes = $this->assistant->crud->sql_in_maker($ecommerce_size);
+            $sql .= " and size_tag.tag in($join_sizes) ";
+
+        }
+        
+        if ($ecommerce_style){
+
+            if (gettype($ecommerce_style) != 'array'){
+                $ecommerce_style = explode(",",$ecommerce_style);
+            }
+            $join_styles = $this->assistant->crud->sql_in_maker($ecommerce_style);
+            $sql .= " and items.style in($join_styles) ";
+
+        }
+        
+        
         
 
         

@@ -179,7 +179,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                     this.limit_counter(instance);
                                                 }
                                             });
-                                        },1000);
+                                        },2000);
 
 
                                         $("#page_content").on("keyup",".item-video-field",function () {

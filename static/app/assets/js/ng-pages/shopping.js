@@ -23,6 +23,8 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
     $rootScope.category_switch = 1;
     $scope.group_filter_switch = 0;
     $scope.brand_filter_switch = 0;
+    $scope.style_filter_switch = 0;
+    $scope.size_filter_switch = 0;
 
     $scope.slider_type = $rootScope.mobile_device ? "mobile_main" : "main";
 
@@ -120,6 +122,14 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             Models.get_group_tags($http,$rootScope,function (data) {
                 $scope.item_groups = data;
             });
+            Models.get_style_tags($http,$rootScope,function (data) {
+                $scope.item_styles = data;
+            });
+            Models.get_size_tags($http,$rootScope,function (data) {
+                $scope.item_sizes = data;
+            });
+
+
 
         });
     };
@@ -206,6 +216,71 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
 
     };
 
+    $scope.size_filter_loaded = function(){
+        $timeout(function () {
+            $rootScope.shopping_url_updater.params.size.split(",").forEach(function (item) {
+                $(".size-checkbox[data-name='"+item+"']").iCheck('check');
+            });
+            
+            $('.size-checkbox').on('ifChanged', function(event){
+                $scope.$applyAsync(function () {
+                    let names = [];
+                    $('.size-checkbox').each(function () {
+                        if ($(this).prop("checked")){
+                            names.push($(this).attr("data-name"));
+                        }
+                    });
+                    names = Models.unique_array(names);
+
+                    if (names.length){
+                        $rootScope.shopping_url_updater.params.size = names.join(",");
+                    }
+                    else{
+                        $rootScope.shopping_url_updater.params.size = $rootScope.shopping_url_updater.default_params.size;
+                    }
+                    $rootScope.shopping_url_updater.execute();
+
+
+                });
+            });
+        },1000);
+
+    };
+
+    
+    $scope.style_filter_loaded = function(){
+        $timeout(function () {
+            $rootScope.shopping_url_updater.params.style.split(",").forEach(function (item) {
+                $(".style-checkbox[data-name='"+item+"']").iCheck('check');
+            });
+            
+            $('.style-checkbox').on('ifChanged', function(event){
+                $scope.$applyAsync(function () {
+                    let names = [];
+                    $('.style-checkbox').each(function () {
+                        if ($(this).prop("checked")){
+                            names.push($(this).attr("data-name"));
+                        }
+                    });
+                    names = Models.unique_array(names);
+
+                    if (names.length){
+                        $rootScope.shopping_url_updater.params.style = names.join(",");
+                    }
+                    else{
+                        $rootScope.shopping_url_updater.params.style = $rootScope.shopping_url_updater.default_params.style;
+                    }
+                    $rootScope.shopping_url_updater.execute();
+
+
+                });
+            });
+        },1000);
+
+    };
+
+    
+    
     $scope.price_filter = function(){
         $rootScope.shopping_url_updater.params.min_price = $("[name='min_price']").val();
         $rootScope.shopping_url_updater.params.max_price = $("[name='max_price']").val();
@@ -227,6 +302,8 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                 $rootScope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                 $scope.group_filter_switch = $scope.software_info.item_additional_fields.group.active;
                 $scope.brand_filter_switch = $scope.software_info.item_additional_fields.brand.active;
+                $scope.style_filter_switch = $scope.software_info.item_additional_fields.style.active;
+                $scope.size_filter_switch = $scope.software_info.item_additional_fields.size.active;
 
 
                 $scope.items_load = function(){
@@ -359,11 +436,6 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             });
         });
     });
-
-
-
-
-
 
 }]);
 

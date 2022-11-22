@@ -16,6 +16,39 @@ Models.get_brand_tags = function ($http,$rootScope,call_back) {
         },["'item_brand'"])
     }
 };
+Models.get_size_tags = function ($http,$rootScope,call_back) {
+    if($rootScope.size_tags !== undefined){
+        call_back($rootScope.size_tags);
+    }
+    else{
+        Models.request_sender($http,"get","tags",function (data) {
+            if (data.status){
+                $rootScope.size_tags = [
+
+                ].concat(data.data);
+
+                call_back($rootScope.size_tags);
+            }
+        },["'item_size'"])
+    }
+};
+
+Models.get_style_tags = function ($http,$rootScope,call_back) {
+    if($rootScope.style_tags !== undefined){
+        call_back($rootScope.style_tags);
+    }
+    else{
+        Models.request_sender($http,"get","get_style_tags",function (data) {
+            if (data.status){
+                $rootScope.style_tags = [
+
+                ].concat(data.data);
+
+                call_back($rootScope.style_tags);
+            }
+        })
+    }
+};
 
 Models.get_group_tags = function ($http,$rootScope,call_back) {
     if($rootScope.group_tags !== undefined){

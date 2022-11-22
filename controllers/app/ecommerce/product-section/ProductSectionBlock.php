@@ -398,6 +398,7 @@ class ProductSectionBlock
         $this->block_type = $_REQUEST['block_type'] ?? $this->block_type;
         $this->section_id = $_REQUEST['section_id'] ?? $this->section_id;
         $this->link = $_REQUEST['link'] ?? $this->link;
+        $this->button_text = $_REQUEST['button_text'] ?? $this->button_text;
         $this->additional = $_REQUEST['branch_id'] ?? $this->additional;
         $this->description = $_REQUEST['block_type'] == "item" ? $_REQUEST['branch_item_id'] : $_REQUEST['description'];
         $this->time = $this->assistant->time->current_time_stamp();

@@ -935,6 +935,8 @@
                         "ecommerce_keyword" => $query_data['ecommerce_keyword'] ?? '',
                         "ecommerce_min_price" => $query_data['ecommerce_min_price'] ?? '',
                         "ecommerce_max_price" => $query_data['ecommerce_max_price'] ?? '',
+                        "ecommerce_style" => $query_data['ecommerce_style'] ?? '',
+                        "ecommerce_size" => $query_data['ecommerce_size'] ?? '',
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }
@@ -1356,6 +1358,10 @@
             $tag_instance = new Tag();
             return $tag_instance->get_tags($type)->conclusion();
         }
+        function get_style_tags(){
+            return (new Item())->get_style_tags()->conclusion();
+        }
+
         function initial_accounts($business_type_id){
             $request_instance = new InitialAccountHead();
             return $request_instance->get($business_type_id)->conclusion();

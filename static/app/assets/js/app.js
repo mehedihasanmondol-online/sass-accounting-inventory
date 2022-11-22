@@ -254,7 +254,7 @@ var urls = {
     ecommerce_other_settings:{"url":"/ecommerce-other-settings","page":"ecommerce-other-settings"},
 
     item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
-    shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?","page":"shopping"},
+    shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?/:style?/:size?","page":"shopping"},
     customer_registration:{"url":"/login-signup/:reference?","page":"customer-login-registration"},
     order_proceed:{"url":"/order-proceed","page":"order-proceed"},
 };
@@ -381,9 +381,6 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
        ecommerce_category:'templates/app/body-parts/ecommerce-category.html?version='+AppVersion,
        ecommerce_search_bar:'templates/app/body-parts/ecommerce-search-bar.html?version='+AppVersion,
        ecommerce_navigator:'templates/app/body-parts/ecommerce-navigator.html?version='+AppVersion,
-       ecommerce_brand_filter:'templates/app/body-parts/ecommerce-brand-filter.html?version='+AppVersion,
-       ecommerce_group_filter:'templates/app/body-parts/ecommerce-group-filter.html?version='+AppVersion,
-       ecommerce_price_filter:'templates/app/body-parts/ecommerce-price-filter.html?version='+AppVersion,
    };
 
    $rootScope.active_status_action = function (exclude_pages=null) {
@@ -743,6 +740,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             min_price:"0",
             max_price:"0",
             group:"Any",
+            style:"Any",
+            size:"Any",
         },
         params:{},
         init:function () {
@@ -1524,7 +1523,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     table.destroy();
                 }
             }
-            
+
         }
 
 

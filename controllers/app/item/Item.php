@@ -623,6 +623,22 @@ class Item
         return $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
     }
 
+    public function get_style_tags(){
+        $debugger = new Debugger();
+        $sql = "
+         where items.active = :active and items.style != :empty group by items.style";
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStyleTags());
+
+        $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,array(
+            ":active" => 1,
+            ":empty" => "",
+        ),true);
+
+        $debugger->status = 1;
+        return $debugger;
+    }
+
+
     public function estimate_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

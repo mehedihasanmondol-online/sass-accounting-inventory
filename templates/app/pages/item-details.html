@@ -52,12 +52,9 @@
                             <!--Name-->
                             <h4 class="heading_c">((item.name))</h4>
                             <div class="uk-margin-top">
-                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
-                                <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
-                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
-
-                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="item.model != ''">((item.model_number)) </span>
-                                <span class="uk-text-small  uk-badge uk-badge-danger" ng-if="item.brand_name">((item.brand_name)) </span>
+                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.model_number.active">((item.model_number))</span>
+                                <span ng-if="basic_info.software_info.item_additional_fields.brand.active && basic_info.software_info.item_additional_fields.model_number.active">-</span>
+                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.brand.active">((item.brand))</span>
                             </div>
                             <div class="uk-margin-top">
                                 <div id="rating" value="((item.rating_info.average))"></div>
@@ -84,11 +81,6 @@
                             <div class="more_content " ng-bind-html="((item.short_description))"></div>
                             <div class="uk-margin-bottom"></div>
                             <!--Item price-->
-                            <div class="uk-text-muted uk-text-small uk-margin-bottom">
-                                <span ng-if="software_info.item_additional_fields.model_number.active">((item.model_number))</span>
-                                <span ng-if="software_info.item_additional_fields.brand.active && software_info.item_additional_fields.model_number.active">-</span>
-                                <span ng-if="software_info.item_additional_fields.brand.active">((item.brand))</span>
-                            </div>
 
                             <div ng-include="'templates/app/body-parts/single-item-price-info.html?version=((AppVersion))'"></div>
 

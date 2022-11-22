@@ -22,6 +22,7 @@ trait ProductSectionBlockTrait{
     public $end_time = "";
     public $time = "";
     public $active = "";
+    public $button_text = "";
 }
 
 class ProductSectionBlock{
@@ -58,6 +59,7 @@ class ProductSectionBlockView extends ProductSectionBlock {
        $this->end_time = "product_section_blocks.end_time";
        $this->time = "product_section_blocks.time";
        $this->active = "product_section_blocks.active";
+       $this->button_text = "product_section_blocks.button_text";
 
     }
 }
@@ -69,6 +71,7 @@ class ProductSectionBlockDataTableView extends ProductSectionBlock {
         $this->time = "product_section_blocks.time";
         $this->active = "product_section_blocks.active";
         $this->block_type = "product_section_blocks.block_type";
+        $this->button_text = "product_section_blocks.button_text";
 
     }
 }
@@ -89,6 +92,7 @@ class ProductSectionBlockListView extends ProductSectionBlock {
         $this->end_time = "product_section_blocks.end_time";
         $this->time = "product_section_blocks.time";
         $this->active = "product_section_blocks.active";
+        $this->button_text = "product_section_blocks.button_text";
 
     }
 }
@@ -114,6 +118,7 @@ class ProductSectionBlockDetailView extends ProductSectionBlock {
         $this->end_time = "product_section_blocks.end_time";
         $this->time = "product_section_blocks.time";
         $this->active = "product_section_blocks.active";
+        $this->button_text = "product_section_blocks.button_text";
 
     }
 }

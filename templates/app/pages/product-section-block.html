@@ -43,12 +43,19 @@
                                                 </li>
 
 
-                                                <li>
+                                                <li ng-if="block.block_type == 'image'">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Link </span>
                                                         <span class="uk-text-small uk-text-muted">((block.link))</span>
                                                     </div>
                                                 </li>
+                                                <li ng-if="block.block_type == 'image'">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Button text </span>
+                                                        <span class="uk-text-small uk-text-muted">((block.button_text))</span>
+                                                    </div>
+                                                </li>
+
                                                 <li>
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Priority </span>

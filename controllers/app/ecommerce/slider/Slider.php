@@ -180,6 +180,7 @@ class Slider
             $slider_image_instance->image = $item['image'];
             $slider_image_instance->link = $item['link'];
             $slider_image_instance->name = $item['name'];
+            $slider_image_instance->button_text = $item['button_text'];
             $slider_image_instance->time = $this->assistant->time->current_time_stamp();
             $slider_image_instance->active = 1;
 
@@ -212,6 +213,7 @@ class Slider
                     "caption" => $_REQUEST['caption'][$index] ?? '',
                     "link" => $_REQUEST['link'][$index] ?? '',
                     "name" => $_REQUEST['slide_name'][$index] ?? '',
+                    "button_text" => $_REQUEST['button_text'][$index] ?? '',
                 );
             }
         }
