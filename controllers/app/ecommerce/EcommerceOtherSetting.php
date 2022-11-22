@@ -14,6 +14,7 @@ class EcommerceOtherSetting extends Setting
     public $ecommerce_socials;
     public $ecommerce_assurance;
     public $ecommerce_brand_heading;
+    public $ecommerce_login_banner;
 
     public function __construct($connection = null)
     {
@@ -69,6 +70,7 @@ class EcommerceOtherSetting extends Setting
 
 
     }
+
     function update_ecommerce_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EcommercePageSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
@@ -134,7 +136,9 @@ class EcommerceOtherSetting extends Setting
         $debugger->data = array(
             "image" => $image_path,
             "text" => $_REQUEST['text'] ?? '',
+            "image_switch" => $_REQUEST['active'] ?? 0,
         );
+        $debugger->data['image_switch'] = intval($debugger->data['image_switch']);
 
         if ($image_path){
             $server_file = 0;
@@ -167,6 +171,31 @@ class EcommerceOtherSetting extends Setting
         return $debugger;
 
     }
+    
+    public function update_login_banner(){
+        $debugger = new Debugger();
+        $image_path = $_REQUEST['before_image'] ?? '';
+        $image_upload = (new FileAction())->image_uploader("image","ecommerce page login_banner");
+        if ($image_upload->status){
+            $image_path = $image_upload->data['file_path'];
+        }
+
+        $debugger->data = $image_path;
+
+        // description update
+        $_REQUEST['type'] = "software_ecommerce_login_banner";
+        $_REQUEST['value'] = $debugger->data;
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->status = 1;
+            $debugger->add_message('Changed has been saved');
+        }
+
+        return $debugger;
+
+    }
+    
 
 
 

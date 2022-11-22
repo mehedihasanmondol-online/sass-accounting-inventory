@@ -130,6 +130,7 @@ class EcommercePageSettingPropertyView{
     public $ecommerce_socials = true;
     public $ecommerce_assurance = true;
     public $ecommerce_brand_heading = true;
+    public $ecommerce_login_banner = true;
 }
 
 

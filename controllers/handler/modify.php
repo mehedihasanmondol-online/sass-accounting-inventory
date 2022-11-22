@@ -223,9 +223,10 @@
 
         }
 
+        function update_ecommerce_login_banner(){
+            return (new EcommerceOtherSetting())->update_login_banner()->conclusion();
 
-
-
+        }
 
         function edit_item(){
             $request_instance = new Item();

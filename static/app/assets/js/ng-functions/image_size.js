@@ -6,10 +6,6 @@ Models.image_sizes = {
     "4":"square",
     "5":"square",
     "6":"square",
-    "7":"square",
-    "8":"square",
-    "9":"square",
-    "10":"square",
 };
 
 Models.image_size_by_block = function(block_number){
@@ -58,6 +54,14 @@ Models.image_size_ratio = function(){
                 height: .4
             }
         },
+        medium_rectangular: {
+            width: 600,
+            ratio: {
+                width: 1,
+                height: .4
+            }
+        },
+
 
         rectangular_plus: {
             width: 960,

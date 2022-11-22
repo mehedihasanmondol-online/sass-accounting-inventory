@@ -1,28 +1,38 @@
 <div id="page_content_inner" ng-controller="customer_login_registration">
     <div class="uk-grid" data-uk-grid-margin="">
-        <div class="uk-width-medium-1-2 uk-container-center uk-margin-medium-top">
+        <div class="uk-width-medium-8-10 uk-margin-medium-top">
+
             <div class="md-card">
                 <div class="md-card-content">
-                    <form class="registration-form" id="form" data-ng-submit="submit()">
-                        <div class="uk-grid" data-uk-grid-margin="">
-                            <div class="uk-width-medium-1-1">
-                                <label for="mobile">Mobile</label>
-                                <input class="md-input" type="tel" name="mobile" required id="mobile" >
-                            </div>
-                            <div class="uk-width-medium-1-1 password-relative">
-                                <label for="password">Password</label>
-                                <input class="md-input" type="password"  id="password" name="password"/>
-                                <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
-                            </div>
-                            <div class="uk-width-medium-1-1">
-                                <button class="md-btn md-btn-primary">Sign up / Login</button>
-                            </div>
+                    <div class="uk-grid uk-margin-large-bottom" data-uk-grid-margin="">
 
+                        <div class="uk-width-medium-5-10">
+                            <div class="image-by-size" data-image-type="medium_rectangular">
+                                <img ng-src="((basic_info.software_info.ecommerce_login_banner))" alt="login banner">
+                            </div>
                         </div>
+                        <div class="uk-width-medium-5-10">
+                            <h2 class="heading_a uk-margin-bottom">((basic_info.software_info.company_name)) Login</h2>
+                            <form class="registration-form" id="form" data-ng-submit="submit()">
+                                <div class="uk-grid" data-uk-grid-margin="">
+                                    <div class="uk-width-medium-1-1">
+                                        <label for="mobile">Mobile</label>
+                                        <input class="md-input" type="tel" name="mobile" required id="mobile" >
+                                    </div>
+                                    <div class="uk-width-medium-1-1 password-relative">
+                                        <label for="password">Password</label>
+                                        <input class="md-input" type="password"  id="password" name="password"/>
+                                        <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
+                                    </div>
+                                    <div class="uk-width-medium-1-1">
+                                        <button class="md-btn md-btn-primary">Sign up / Login</button>
+                                    </div>
 
+                                </div>
+                            </form>
+                        </div>
+                    </div>
 
-
-                    </form>
 
 
                 </div>

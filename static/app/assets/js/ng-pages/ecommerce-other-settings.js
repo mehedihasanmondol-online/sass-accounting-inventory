@@ -13,7 +13,6 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     Models.request_sender($http,"get","ecommerce_other_settings_data",function (data) {
-                        // console.log(data);
                         $scope.software = data.software_info;
                         $scope.brands = data.brands;
                         $timeout(function () {
@@ -29,6 +28,18 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                             $(".brand-add-form .image-messages .width").text(upload_image_size.width);
                             $(".brand-add-form .image-messages .height").text(upload_image_size.height);
                             Models.dropify('.brand-add-form .dropify');
+
+                            upload_image_size = Models.get_upload_image_size('medium_rectangular');
+                            $(".ecommerce-login_banner-form .dropify")
+                                .attr("data-min-width",upload_image_size.width)
+                                .attr("data-max-width",upload_image_size.width)
+                                .attr("data-min-height",upload_image_size.height)
+                                .attr("data-max-height",upload_image_size.height);
+                            $(".ecommerce-login_banner-form .image-messages .width").text(upload_image_size.width);
+                            $(".ecommerce-login_banner-form .image-messages .height").text(upload_image_size.height);
+                            Models.dropify('.ecommerce-login_banner-form .dropify');
+
+
 
                             Models.init_requirement();
                             Models.dropify({});
@@ -130,6 +141,10 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                 if (data.status){
                     $scope.software.ecommerce_logo = data.data;
                     Models.notify("Update done");
+                    $timeout(function () {
+                        Models.init_requirement();
+                    });
+
                 }
                 else{
                     Models.notify("Update failed");
@@ -138,6 +153,28 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
             },[],other_data)
         };
 
+        /// ecommerce login_banner
+        $scope.ecommerce_login_banner_submit = function () {
+            let other_data = {
+                form_name:".ecommerce-login_banner-form",
+                data:{
+                    before_image:$scope.software.ecommerce_login_banner
+                }
+            };
+            Models.request_sender($http,'update',"update_ecommerce_login_banner",function (data) {
+                if (data.status){
+                    $scope.software.ecommerce_login_banner = data.data;
+                    Models.notify("Update done");
+
+                }
+                else{
+                    Models.notify("Update failed");
+                }
+
+            },[],other_data)
+        };
+
+        
         // brand heading
         $scope.brand_heading_submit = function () {
             let other_data = {
