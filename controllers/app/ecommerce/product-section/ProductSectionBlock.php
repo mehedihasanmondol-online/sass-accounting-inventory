@@ -130,7 +130,8 @@ class ProductSectionBlock
         $columns = $this->assistant->crud->columns_by_model(new \App\ProductSectionBlock\Model\ProductSectionBlockDataTableView());
 
         $section_id = $requirement['section_id'] ?? 0;
-        $sql = " 
+        $sql = " left join branch_items on branch_items.branch_item_id = product_section_blocks.description 
+        left join items on items.item_id = branch_items.item_id 
          where  product_section_blocks.active != :delete 
          ";
 
@@ -336,7 +337,7 @@ class ProductSectionBlock
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'name' => 'required',
+//            'name' => 'required',
             'block_type' => 'required',
             'link' => 'required',
             'section_id' => 'required',

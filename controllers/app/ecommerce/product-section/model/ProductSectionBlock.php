@@ -67,7 +67,7 @@ class ProductSectionBlockDataTableView extends ProductSectionBlock {
     public function __construct()
     {
         $this->id = "product_section_blocks.id";
-        $this->name = "product_section_blocks.name";
+        $this->name = "case when items.name is null then product_section_blocks.name else items.name end as name";
         $this->time = "product_section_blocks.time";
         $this->active = "product_section_blocks.active";
         $this->block_type = "product_section_blocks.block_type";

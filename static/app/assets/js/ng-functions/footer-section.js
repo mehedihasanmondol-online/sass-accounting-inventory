@@ -65,7 +65,9 @@ Models.footer_section_type_selectize = function ($http,$rootScope) {
                     line_item.find(".manual-link").addClass("uk-hidden");
                     line_item.find(".page-selectize").removeClass("uk-hidden");
                 }
+                altair_uikit.reinitialize_grid_margin();
             }
+
         }
     });
 };

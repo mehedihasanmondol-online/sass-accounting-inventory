@@ -52,9 +52,10 @@
                             <!--Name-->
                             <h4 class="heading_c">((item.name))</h4>
                             <div class="uk-margin-top">
-                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.model_number.active">((item.model_number))</span>
+                                <span data-uk-tooltip="" title="Model number" class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.model_number.active">((item.model_number))</span>
                                 <span ng-if="basic_info.software_info.item_additional_fields.brand.active && basic_info.software_info.item_additional_fields.model_number.active">-</span>
-                                <span class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.brand.active">((item.brand))</span>
+                                <span data-uk-tooltip="" title="Brand" class="uk-text-small  uk-badge uk-badge-success" ng-if="basic_info.software_info.item_additional_fields.brand.active">((item.brand))</span>
+                                <span data-uk-tooltip="" title="Style" class="uk-text-small  uk-badge uk-badge-notification" ng-if="basic_info.software_info.item_additional_fields.style.active">((item.style))</span>
                             </div>
                             <div class="uk-margin-top">
                                 <div id="rating" value="((item.rating_info.average))"></div>
