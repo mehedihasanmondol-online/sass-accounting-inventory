@@ -276,6 +276,7 @@ class BranchItemSelectizeView {
     public $style = "items.style";
     public $code = "items.code";
     public $brand = "brand_tag.tag as brand";
+    public $image = "items.image";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
     public $promotion_start_time = "items.promotion_start_time";
