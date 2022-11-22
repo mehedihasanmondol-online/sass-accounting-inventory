@@ -874,11 +874,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             if (double_size_header_pages.indexOf(Models.page_name($location)) !== -1){
                 $(".ecommerce-search-bar").addClass("uk-hidden");
                 $("#page_content_inner").css("padding-top","0px");
+                $("#page_content_inner").css("padding-bottom","100px");
                 $rootScope.ecommerce_search_switch = 0;
             }
             else{
                 $(".ecommerce-search-bar").removeClass("uk-hidden");
                 $("#page_content_inner").css("padding-top","70px");
+                $("#page_content_inner").css("padding-bottom","0px");
             }
         });
 
