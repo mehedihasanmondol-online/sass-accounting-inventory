@@ -137,3 +137,6 @@
     display: inline-block;
     margin-left: 0px;
 }
+.item-detail-content .size-selectize {
+    width: 150px;
+}

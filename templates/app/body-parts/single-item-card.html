@@ -41,32 +41,7 @@
         <div class="deactivated-item ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" data-ng-click="add_to_cart( ((item.branch_item_id)),$event )">
             <p>Add to cart</p>
         </div>
-
-        <div class="details" ng-if="software_info.item_additional_fields.size.active" ng-init="size_selectize_init()">
-            <div class="uk-input-group">
-                <div class="uk-margin-left" data-uk-tooltip="" title="Size">
-                    <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
-                        <option value="">Size</option>
-                        <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
-                    </select>
-                </div>
-
-
-            </div>
-
-        </div>
-        <div class="details" ng-if="manufacture_switch" ng-init="inventory_type_selectize_init()">
-            <div class="uk-input-group uk-hidden">
-                <div class="uk-margin-left" data-uk-tooltip="" title="inventory_type">
-                    <select class="inventory-type-selectize" data-type="finish_goods">
-                        <option value="">inventory_type</option>
-                        <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
-                    </select>
-                </div>
-
-            </div>
-
-        </div>
+        <div ng-include="'templates/app/body-parts/single-item-size-inventory-type.html?version=((AppVersion))'"></div>
 
 
     </div>

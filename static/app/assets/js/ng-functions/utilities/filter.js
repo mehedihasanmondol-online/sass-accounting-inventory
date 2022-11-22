@@ -227,15 +227,17 @@ app.filter('image_type_by_block', [function() {
 }]);
 app.filter('branch_item_size_id', function() {
     return function(branch_item_id,sizes,cart_items) {
-
         let branch_item_size_id = 0;
-        let cart_item = Models.filter_in_array(cart_items,{branch_item_id:branch_item_id});
-        if (cart_item){
-            branch_item_size_id = cart_item.branch_item_size_id;
+        if (sizes !== undefined){
+            let cart_item = Models.filter_in_array(cart_items,{branch_item_id:branch_item_id});
+            if (cart_item){
+                branch_item_size_id = cart_item.branch_item_size_id;
+            }
+            else if (sizes.length) {
+                branch_item_size_id = sizes[0].branch_item_size_id;
+            }
         }
-        else if (sizes.length) {
-            branch_item_size_id = sizes[0].branch_item_size_id;
-        }
+
         return branch_item_size_id;
 
     };

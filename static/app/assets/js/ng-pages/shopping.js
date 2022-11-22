@@ -359,58 +359,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
 
                     $scope.contact_list_init();
 
-                    $scope.inventory_type_selectize_init = function(){
-                        $timeout(function () {
-                            Models.custom_selectize(".inventory-type-selectize",{
-                                onInitialize:function () {
-                                    let default_option = Models.filter_in_array(Models.get_list_from_selectize(this),{
-                                        label:Models.basic_info_by_key('inventory_types',$rootScope).finish_goods
-                                    });
-                                    if (default_option){
-                                        this.setValue(default_option.value);
-                                    }
-                                    else{
-                                        Models.notify("Finish goods stock not found");
-                                    }
-                                },
-                            });
-                        });
-                    };
-                    $scope.size_selectize_init = function(){
-                        $timeout(function () {
-                            Models.custom_selectize(".size-selectize",{
-                                onInitialize:function () {
-                                    this.setValue($(this.$input).attr("data-default-value"),"silent");
-                                },
-                                onChange:function (value) {
-                                    let instance = this;
-                                    if (value === ''){
-                                        Models.notify('Select a size');
-                                    }
-                                    else{
-                                        let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
-                                        let inventory_type_id = 0;
-                                        if (inventory_type_selectize){
-                                            inventory_type_id = inventory_type_selectize.getValue();
-                                        }
-                                        let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
-                                        let index = Models.index_number($rootScope.cart,"branch_item_id",branch_item_id);
-                                        if (index !== -1){
-                                            let item = $rootScope.cart[index];
-                                            $scope.$applyAsync(function () {
-                                                if (!Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value,inventory_type_id)){
-                                                    instance.setValue(item.branch_item_size_id,'silent');
-                                                }
 
-                                            });
-
-                                        }
-
-                                    }
-                                }
-                            });
-                        });
-                    };
 
                     $timeout(function () {
                         altair_main_header.init();

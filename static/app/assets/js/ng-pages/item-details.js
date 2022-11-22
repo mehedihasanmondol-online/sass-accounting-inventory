@@ -7,6 +7,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
     $scope.customize_permission = 0;
     $rootScope.rows = [];
     $rootScope.navigator_switch = 1;
+    $scope.item_loaded = 0;
     $scope.main_content_height_set = function(){
         let image_content = $(".image-content");
         let item_content = $(".item-content");
@@ -184,6 +185,8 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
                 Models.request_sender($http,"get","ecommerce_item_info",function (data) {
                     $scope.item = data;
+                    $scope.item.size_field_show = 1;
+                    $scope.item_loaded = 1;
                     $rootScope.ecommerce_route = [
                         {
                             link:"/shopping",

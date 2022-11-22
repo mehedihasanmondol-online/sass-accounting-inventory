@@ -1,4 +1,4 @@
-Models.load_cart = function ($http,$rootScope,options = {}) {
+Models.load_cart = function ($http,$scope,$rootScope,$timeout,options = {}) {
     let default_options = {
         ecommerce_mode:false,
         onInit:function () {
@@ -152,6 +152,76 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
     },["'"+before_item+"'",0,1]);
 
+    $rootScope.inventory_type_selectize_init = function(inventory_types){
+        $timeout(function () {
+            Models.custom_selectize(".inventory-type-selectize",{
+                onInitialize:function () {
+                    let instance = this;
+                    inventory_types.forEach(function (item) {
+                        instance.addOption({
+                            label:item.inventory_type,
+                            value:item.branch_item_inventory_type_id,
+                        });
+                    });
+                    let default_option = Models.filter_in_array(Models.get_list_from_selectize(this),{
+                        label:Models.basic_info_by_key('inventory_types',$rootScope).finish_goods
+                    });
+                    if (default_option){
+                        this.setValue(default_option.value);
+                    }
+                    else{
+                        Models.notify("Finish goods stock not found");
+                    }
+                },
+            });
+        });
+    };
+    $rootScope.size_selectize_init = function(sizes){
+        $timeout(function () {
+            Models.custom_selectize(".size-selectize",{
+                plugins:[],
+                onInitialize:function () {
+                    let instance = this;
+                    sizes.forEach(function (item) {
+                        instance.addOption({
+                            label:item.size,
+                            value:item.branch_item_size_id,
+                        });
+                    });
+
+                    this.setValue($(this.$input).attr("data-default-value"),"silent");
+                },
+                onChange:function (value) {
+                    let instance = this;
+                    if (value === ''){
+                        Models.notify('Select a size');
+                    }
+                    else{
+                        let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
+                        let inventory_type_id = 0;
+                        if (inventory_type_selectize){
+                            inventory_type_id = inventory_type_selectize.getValue();
+                        }
+
+                        let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
+                        let index = Models.index_number($rootScope.cart,"branch_item_id",branch_item_id);
+                        if (index !== -1){
+                            let item = $rootScope.cart[index];
+                            $scope.$applyAsync(function () {
+                                if (!Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value,inventory_type_id)){
+                                    instance.setValue(item.branch_item_size_id,'silent');
+                                }
+
+                            });
+
+                        }
+
+                    }
+                }
+            });
+        });
+    };
+
     $rootScope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
         let branch_item_size_id = 0;
         let branch_item_inventory_type_id = 0;
@@ -162,7 +232,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
         if ($event){
             $event.stopImmediatePropagation();
-            if ($rootScope.size_switch){
+            if (Models.software_setting_by_key("item_additional_fields",$rootScope).size.active){
                 let size_selectize = Models.get_selectize_instance($($event.target).closest(".products-item").find("select.size-selectize"));
                 if (size_selectize){
                     branch_item_size_id = size_selectize.getValue();
@@ -182,7 +252,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
             }
 
-            if ($rootScope.manufacture_switch){
+            if (Models.software_setting_by_key("item_additional_fields",$rootScope).inventory_type.active){
                 let inventory_type_selectize = Models.get_selectize_instance($($event.target).closest(".products-item").find("select.inventory-type-selectize"));
                 if (inventory_type_selectize){
                     branch_item_inventory_type_id = inventory_type_selectize.getValue();
@@ -204,7 +274,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
 
         }
 
-        Models.add_to_cart($rootScope,$rootScope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
+        Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
 
     };
     $rootScope.delete_cart_item = function($index,branch_item_id){
@@ -234,7 +304,7 @@ Models.load_cart = function ($http,$rootScope,options = {}) {
         }
 
     };
-    
+
     $rootScope.calculate = function(){
         let calculation = Models.invoice_bill_calculation($rootScope,true,$rootScope.cart);
         let calculate_data = calculation.calculation();

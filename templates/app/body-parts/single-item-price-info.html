@@ -1,11 +1,11 @@
-<div class="sub-heading" ng-if="item.bonus_price <= 0">Price:
+<div class="sub-heading ((item_loaded | if : 'price-text uk-text-success' : 1 : '')) " ng-if="item.bonus_price <= 0">Price:
     ((item.selling_price)) ((currency))
 </div>
 <div style="min-height: 22px;">
-    <div class="sub-heading" ng-if="item.bonus_price > 0">
+    <div class="sub-heading " ng-if="item.bonus_price > 0">
         <div ng-if="item.promotion_category == 'ratio'">
             <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
-            <span class="uk-display-block ">
+            <span class="uk-display-block ((item_loaded | if : 'price-text uk-text-success' : 1 : ''))">
                                             Price: ((item.bonus_price)) ((currency))
                                         </span>
         </div>

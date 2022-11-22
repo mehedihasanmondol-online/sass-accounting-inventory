@@ -2,9 +2,9 @@
     <div ng-if="navigator_switch"  ng-include="index_resources.ecommerce_navigator" onload="navigator_init()">
         <!-- navigator -->
     </div>
-    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+    <div class="uk-grid uk-grid-medium" data-uk-grid-margin ng-if="item_loaded">
         <div class="uk-width-medium-3-10">
-            <div class="md-card">
+            <div class="md-card " >
                 <div class="md-card-content image-content">
                     <div class="uk-margin-bottom uk-text-center">
                         <div class="image-by-size" data-image-type="square">
@@ -44,7 +44,7 @@
             </div>
 
         </div>
-        <div class="uk-width-medium-5-10  item-detail-content">
+        <div class="uk-width-medium-5-10 row_id_((item.id)) products-item  item-detail-content" data-product-name="((item.name))" data-id="((item.id))" data-item-id="((item.branch_item_id))">
             <div class="md-card">
                 <div class="md-card-content item-content">
                     <div class="uk-grid uk-grid-divider uk-grid-medium">
@@ -89,6 +89,17 @@
 
                             <div ng-if="ecommerce_cart_loaded">
                                 <div class="uk-margin-top"></div>
+
+                                <div class="uk-input-group uk-margin-bottom">
+                                    <span class="uk-input-group-addon" ng-if="basic_info.software_info.item_additional_fields.size.active">
+                                        Size
+                                    </span>
+                                    <div ng-include="'templates/app/body-parts/single-item-size-inventory-type.html?version=((AppVersion))'"></div>
+
+
+                                </div>
+                                <hr class="md-hr uk-grid-divider" ng-if="basic_info.software_info.item_additional_fields.size.active">
+
                                 <!--Add to cart-->
                                 <!--add more-->
                                 <div class="md-card-list-item-date uk-margin-bottom ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
