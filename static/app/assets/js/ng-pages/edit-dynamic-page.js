@@ -52,7 +52,7 @@ app.register.controller("edit_dynamic_page",['$scope','$http','$rootScope','serv
             other_data.data.content = ck_instance_1.getData();
             Models.request_sender($http,'update',"edit_dynamic_page",function (data) {
                 if (data.status){
-                    // $location.path("/edit-dynamic-page/"+data.id);
+                    $location.path("/dynamic-page/"+data.id);
                     Models.add_action(data,$location);
                 }
 

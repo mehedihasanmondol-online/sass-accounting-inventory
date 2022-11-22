@@ -1147,7 +1147,7 @@ class Menu
             ),
             array(
                 "id" => 244,
-                "menu_name" => "Page manager",
+                "menu_name" => "Page",
                 "parent_id" => 239,
                 "link" => "dynamic-page-manager",
                 "icon" => "",
@@ -1162,7 +1162,7 @@ class Menu
 
             array(
                 "id" => 147,
-                "menu_name" => "Footer section",
+                "menu_name" => "Footer",
                 "parent_id" => 239,
                 "link" => "footer-sections",
                 "icon" => "",

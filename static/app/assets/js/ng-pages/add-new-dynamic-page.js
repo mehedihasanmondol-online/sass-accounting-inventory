@@ -40,7 +40,7 @@ app.register.controller("add_dynamic_page",['$scope','$http','$rootScope','servi
             other_data.data.content = ck_instance_1.getData();
             Models.request_sender($http,'post',"add_dynamic_page",function (data) {
                 if (data.status){
-                    $location.path("/edit-dynamic-page/"+data.id);
+                    $location.path("/dynamic-page/"+data.id);
                     Models.add_action(data,$location);
                 }
 
