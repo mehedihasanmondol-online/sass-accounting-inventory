@@ -323,11 +323,13 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         $scope.merge_params_of_item_load();
 
                         Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
+                            $rootScope.rows = $scope.rows;
                             $timeout(function () {
                                 $scope.first_load = true;
                                 Models.scroll_finish(".products",function () {
                                     $scope.$applyAsync(function () {
                                         $scope.contact_list_load(function () {
+
                                         });
                                     });
                                 });
@@ -350,6 +352,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                         $scope.merge_params_of_item_load();
                         Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                             call_back(data);
+                            $rootScope.rows = $scope.rows;
 
                         });
                     };

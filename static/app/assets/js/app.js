@@ -878,7 +878,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
             else{
                 $(".ecommerce-search-bar").removeClass("uk-hidden");
-                $("#page_content_inner").css("padding-top","55px");
+                $("#page_content_inner").css("padding-top","70px");
             }
         });
 
@@ -905,12 +905,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         if (Models.page_name($location) !== "shopping" && $rootScope.ecommerce_mode){
             $rootScope.content_loading_permission = 1;
         }
-        else{
-            $rootScope.content_loading_permission = 0;
-        }
-
-
-
 
     };
 

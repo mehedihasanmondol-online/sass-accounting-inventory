@@ -352,9 +352,9 @@
 .md-card.md-card-overlay .md-card-overlay-content {
     z-index: 2;
 }
-.pos-item-info > div {
-    min-height: 100px;
-}
+/*.pos-item-info > div {*/
+    /*min-height: 100px;*/
+/*}*/
 .pos-item-info > .item-content {
     min-height: 100px;
 }
