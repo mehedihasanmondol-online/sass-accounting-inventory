@@ -42,7 +42,7 @@ class OpeningBalanceSheetMaker extends BranchItem
         try{
 
             $wExcel = new Ellumilel\ExcelWriter();
-            $wExcel->setTmpDir(PROJECT_ROOT."initializer/tmp");
+            $wExcel->setTmpDir((new FileAction())->tmp_directory());
             $wExcel->setAuthor('Digit.care');
 
             $branches = (new Branch($this->assistant->crud->connection))->all_type_branches()->data;
@@ -65,8 +65,8 @@ class OpeningBalanceSheetMaker extends BranchItem
             }
 
             $folder = 'uploads/export/excel/sheet';
-            echo $folder.(new Client())->main_domain().'_items-opening-balance-importer.xlsx';
-            $file_url = (new FileAction())->folder_maker($folder).(new Client())->main_domain().'_items-opening-balance-importer.xlsx';
+            echo $folder.(new Client())->main_domain().'-items-opening-balance-importer.xlsx';
+            $file_url = (new FileAction())->folder_maker($folder).(new Client())->main_domain().'-items-opening-balance-importer.xlsx';
 
 
             $backup_url = PROJECT_ROOT.$file_url;
