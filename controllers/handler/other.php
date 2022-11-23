@@ -763,6 +763,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "footer_sections"){
+            $request_instance = new FooterSection();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
         elseif ($table_name == "system_designers"){
             $request_instance = new SystemDesigner();

@@ -140,17 +140,20 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                 });
                                 $(".total-review").text(dt.json.recordsTotal);
 
-                                dt.json.data.forEach(function (item) {
-                                    $timeout(function () {
-                                        rating_instance.init({
-                                            enabled: false,
-                                            starHeight: 16,
-                                            step: true,
-                                            element:"#review_rating_" + item.id
-                                        });
-                                    },1000);
+                                rating_instance.script_load(function () {
+                                    dt.json.data.forEach(function (item) {
+                                        $timeout(function () {
+                                            rating_instance.rating({
+                                                enabled: false,
+                                                starHeight: 16,
+                                                step: true,
+                                                element:"#review_rating_" + item.id
+                                            });
+                                        },2000);
 
-                                })
+                                    })
+                                });
+
                             });
                         }
 

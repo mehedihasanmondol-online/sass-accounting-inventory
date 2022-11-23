@@ -136,7 +136,7 @@ class DeleteReason
         $validation_instance = new DataValidator();
         $rules = [
             'reason' => 'required',
-            'description' => 'required',
+//            'description' => 'required',
             'password' => 'required',
             'table_name' => 'required',
             'affected_id' => 'required',

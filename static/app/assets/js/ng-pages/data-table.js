@@ -2252,10 +2252,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                             else if (page_name === "vendors"){
                                                                 delete_type = "vendor_delete";
                                                             }
+                                                            else{
+                                                                delete_type = $scope.collection_name;
+                                                            }
 
                                                             password_confirm_data.data.table_name = table_name;
                                                             password_confirm_data.data.affected_id = id;
                                                             password_confirm_data.data.delete_type = delete_type;
+                                                            password_confirm_data.data.description = data.description || '';
                                                             Models.request_sender($http,"post","add_delete_reason",function (reason_response) {
                                                                 if(reason_response.status){
 
@@ -2264,18 +2268,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
                                                             row.remove().draw(false);
-                                                            Models.set_offline_connection($rootScope,function (connection) {
-                                                                connection.remove({
-                                                                    from:table_name,
-                                                                    where:{
-                                                                        id:Number(id)
-                                                                    }
-                                                                }).then(function (row_deleted) {
 
-                                                                }).catch(function (error) {
-                                                                    Models.notify(error.message)
-                                                                });
-                                                            });
                                                         }
                                                     },["'"+table_name+"'",id]);
                                                 }

@@ -76,6 +76,16 @@ Models.rating_plugin = function () {
             });
 
         },
+        rating:function(options={}){
+            let default_options = {
+                element:"#rating",
+                length:5,
+                colorFront: 'red'
+            };
+            Object.assign(default_options,options);
+            $(default_options.element).jsRapStar(default_options);
+
+        },
         init:function (options={},script_load=function () {}) {
             let default_options = {
                 element:"#rating",
