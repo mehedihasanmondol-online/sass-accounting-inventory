@@ -938,7 +938,7 @@
                         "ecommerce_style" => $query_data['ecommerce_style'] ?? '',
                         "ecommerce_size" => $query_data['ecommerce_size'] ?? '',
                         "inventory_type" => 'finish_goods',
-                    ),$limit,$skip,true)->conclusion();
+                    ),$limit,$skip)->conclusion();
                 }
 
 

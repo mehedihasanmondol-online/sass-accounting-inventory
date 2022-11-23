@@ -86,6 +86,13 @@ class EcommerceSaleOrder
         return $debugger;
     }
 
+    public function update_user_name(){
+        $name = $_REQUEST['name'] ?? '';
+        if ($name){
+            (new Profile($this->assistant->crud->connection))->change_user_name($name,$this->assistant->client->logged_user_id());
+        }
+    }
+
 
     public function add(){
         $debugger = new Debugger();
@@ -100,6 +107,7 @@ class EcommerceSaleOrder
 
                 new MysqlTransaction(function ($transaction) use(&$debugger){
 
+                    $this->update_user_name();
                     $sale = $this->add_sale();
                     if ($sale->status){
                         $debugger->data = $sale->data;

@@ -519,6 +519,16 @@ class Profile
 
     }
 
+    public function change_user_name($name,$user_id){
+        return $this->assistant->crud->modifier("profiles","name = :name where user_id = :user_id",array(
+            ":name" => $name,
+            ":user_id" => $user_id,
+        ));
+
+    }
+
+
+
 
 
 

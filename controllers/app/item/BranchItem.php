@@ -826,6 +826,7 @@ class BranchItem
                 $debugger->data[$index]['size_field_show'] = 1;
             }
 
+
             if ($debugger->data[$index]['promotion_status']){
                 $debugger->data[$index]['bonus_rules'] = $array_instance->aasort_by_order($array_instance->query_in_array($promotion_rules,array("item_id" => $item_id),true),"sale_quantity","desc");
 

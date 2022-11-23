@@ -81,6 +81,9 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
 
             Models.request_sender($http,"post",function_name,function (response) {
                 if(response.status){
+                    if ($("[name='name']").length){
+                        $rootScope.basic_info.logged_user.name = $("[name='name']").val();
+                    }
 
                     $rootScope.clear_cart();
 
