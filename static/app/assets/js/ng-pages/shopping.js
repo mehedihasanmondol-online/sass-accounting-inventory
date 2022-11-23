@@ -104,6 +104,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
 
                 $timeout(function () {
                     $scope.section_block_height_set();
+                    altair_uikit.reinitialize_grid_margin();
                 },1000);
             }
         });
