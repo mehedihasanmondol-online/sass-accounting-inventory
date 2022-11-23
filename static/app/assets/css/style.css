@@ -191,8 +191,8 @@ section.stickyHeaderBag:hover {
 	background: transparent;
 }
 .sidebar_logo img {
-	width: 200px;
-	height: 80px;
+	max-width: 200px;
+	max-height: 80px;
 }
 #sidebar_main .sidebar_main_header .sidebar_logo {
 	height: 82px;

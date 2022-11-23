@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 2.8;
+    public $appVersion = 2.9;
 
 
     public $title = "digitCare ERP";
@@ -481,23 +481,23 @@ class Setting
                     $this->value = $before_file;
                 }
                 $this->file = $this->value;
-                if ($this->type == "software_logo"){
-
-                    $server_file = 0;
-
-                    if (
-                        strlen(strpos($this->file, "http://"))
-                        or
-                        strlen(strpos($this->file, "https://"))
-                    ){
-                        $server_file = 1;
-                    }
-                    else{
-                        $server_file = 1;
-                    }
-
-                    copy($server_file ? $this->file : PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
-                }
+//                if ($this->type == "software_logo"){
+//
+//                    $server_file = 0;
+//
+//                    if (
+//                        strlen(strpos($this->file, "http://"))
+//                        or
+//                        strlen(strpos($this->file, "https://"))
+//                    ){
+//                        $server_file = 1;
+//                    }
+//                    else{
+//                        $server_file = 1;
+//                    }
+//
+//                    copy($server_file ? $this->file : PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
+//                }
 
             }
             elseif ($this->type == "software_pos_print_view") {

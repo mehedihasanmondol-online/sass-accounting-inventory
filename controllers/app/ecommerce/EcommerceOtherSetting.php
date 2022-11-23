@@ -140,23 +140,23 @@ class EcommerceOtherSetting extends Setting
         );
         $debugger->data['image_switch'] = intval($debugger->data['image_switch']);
 
-        if ($image_path){
-            $server_file = 0;
-
-            if (
-                strlen(strpos($image_path, "http://"))
-                or
-                strlen(strpos($image_path, "https://"))
-            ){
-                $server_file = 1;
-            }
-            else{
-                $server_file = 1;
-            }
-
-            copy($server_file ? $image_path : PROJECT_ROOT.$image_path,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
-
-        }
+//        if ($image_path){
+//            $server_file = 0;
+//
+//            if (
+//                strlen(strpos($image_path, "http://"))
+//                or
+//                strlen(strpos($image_path, "https://"))
+//            ){
+//                $server_file = 1;
+//            }
+//            else{
+//                $server_file = 1;
+//            }
+//
+//            copy($server_file ? $image_path : PROJECT_ROOT.$image_path,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
+//
+//        }
 
         // description update
         $_REQUEST['type'] = "software_ecommerce_logo";

@@ -1034,13 +1034,23 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     }
 
 
+                    $scope.set_default_logo = function(){
+                        let image = basic_info.software_info.logo;
+                        if (basic_info.software_info.ecommerce){
+                            if (basic_info.software_info.ecommerce_logo.image_switch) {
+                                image = basic_info.software_info.ecommerce_logo.image;
+                            }
+                        }
+                        $(".sidebar_logo img,.nav-logo").attr("src",image);
+
+                    };
+                    $scope.set_default_logo();
 
                     // branch selectize for switch branch for admin/system designer/employee
                     $scope.deactive_branch = function(instance){
                         $rootScope.basic_info.logged_branch_id = undefined;
                         $rootScope.basic_info.logged_branch = undefined;
-                        let software_info = basic_info.software_info;
-                        $(".sidebar_logo img").attr("src",software_info.logo);
+                        $scope.set_default_logo();
                         instance.setValue("","silent");
                         $route.reload();
                     };
