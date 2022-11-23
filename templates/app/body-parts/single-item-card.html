@@ -19,7 +19,7 @@
             <a ng-class="allow-offline" href="item-details/((item | item_url_id : software_info.item_additional_fields))" class="md-btn md-btn-flat-primary cursor-pointer uk-position-relative" style="z-index: 3">Details</a>
 
         </div>
-        <button  ng-if="!ecommerce_mode" class="md-btn md-btn-flat-primary md-btn-block cursor-pointer uk-position-relative" style="z-index: 111"  data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
+        <button  ng-if="!ecommerce_mode" class="md-btn md-btn-flat-primary md-btn-block "  data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" class="activated-item  ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))" data-ng-click="add_to_cart( ((branch_item_id)),$event )">((item.branch_item_id | object_exist : cart :'branch_item_id' : 'Add more' : 'Add to cart'))</button>
 
     </div>
 
@@ -42,7 +42,7 @@
         <div class="deactivated-item ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" data-ng-click="add_to_cart( ((item.branch_item_id)),$event )">
             <p>Add to cart</p>
         </div>
-        <div ng-include="'templates/app/body-parts/single-item-size-inventory-type.html?version=((AppVersion))'"></div>
+        <div class="details" ng-include="'templates/app/body-parts/single-item-size-inventory-type.html?version=((AppVersion))'"></div>
 
 
     </div>

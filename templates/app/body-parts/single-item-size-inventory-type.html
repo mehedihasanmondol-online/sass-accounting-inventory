@@ -1,4 +1,5 @@
-<div class="details" ng-if="basic_info.software_info.item_additional_fields.inventory_type.active" >
+
+<div ng-if="basic_info.software_info.item_additional_fields.inventory_type.active" >
     <div class="uk-margin-left uk-hidden" data-uk-tooltip="" title="inventory_type">
         <select class="inventory-type-selectize" data-type="finish_goods">
             <option value="">inventory_type</option>
@@ -7,7 +8,7 @@
         <span ng-init="inventory_type_selectize_init(item.inventory_types)"></span>
     </div>
 </div>
-<div class="details" ng-if="basic_info.software_info.item_additional_fields.size.active">
+<div ng-if="basic_info.software_info.item_additional_fields.size.active">
     <div class="uk-margin-left ((item.size_field_show | if : '' : '1' : 'uk-hidden'))" data-uk-tooltip="" title="Size">
         <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
             <option value="">Size</option>
