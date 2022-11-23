@@ -282,6 +282,7 @@ class BranchItemSelectizeView {
     public $promotion_start_time = "items.promotion_start_time";
     public $promotion_end_time = "items.promotion_end_time";
     public $expire_day = "items.expire_day";
+    public $url_name = "items.url_name";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -307,6 +308,7 @@ class BranchItemPosView {
     public $promotion_category = "items.promotion_category";
     public $promotion_start_time = "items.promotion_start_time";
     public $promotion_end_time = "items.promotion_end_time";
+    public $url_name = "items.url_name";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

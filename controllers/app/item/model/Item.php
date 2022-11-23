@@ -51,6 +51,7 @@ trait ItemTrait
     public $short_description = "";
     public $description = "";
     public $video = "";
+    public $url_name = "";
 
 }
 
@@ -113,6 +114,7 @@ class ItemView {
         $this->short_description = "items.short_description";
         $this->description = "items.description";
         $this->video = "items.video";
+        $this->url_name = "items.url_name";
 
     }
 }

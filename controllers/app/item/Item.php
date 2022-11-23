@@ -166,7 +166,7 @@ class Item
     public function get_ecommerce_item($item_id){
         $item_info = $this->assistant->crud->retriever("items","item_id",
             "
-            where items.code = :item_id or items.model_number = :item_id or items.item_id = :item_id 
+            where items.code = :item_id or items.model_number = :item_id or items.item_id = :item_id  or items.url_name = :item_id 
             "
             ,array(
             ":item_id" => $item_id
@@ -1074,6 +1074,20 @@ class Item
 
         return $debugger;
     }
+
+    public function generate_url_name(){
+        $url_name = substr($this->name,0,200);
+        $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+
+        $last_update_instance->update_properties("item_url_name",$url_name,"","");
+        $next_amount = intval($last_update_instance->value) + 1;
+        $last_update_instance->value = $next_amount;
+
+        $this->url_name = $url_name .($next_amount > 1 ? " ".$next_amount : '');
+        $last_update_instance->assign();
+
+
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -1176,6 +1190,8 @@ class Item
                     //save stock alert
                     $this->save_stock_alert();
                 }
+
+                $this->generate_url_name();
 
                 //save item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -1303,6 +1319,9 @@ class Item
                     $this->save_stock_alert();
                 }
 
+                if (!$this->url_name){
+                    $this->generate_url_name();
+                }
 
 
                 //update item

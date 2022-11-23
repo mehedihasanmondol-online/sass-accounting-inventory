@@ -143,7 +143,10 @@ app.filter('net_stock', function() {
 app.filter('item_url_id', function() {
     return function(item,settings) {
         let result = item.branch_item_id;
-        if (settings.model_number.active){
+        if (item.url_name !== ""){
+            result = item.url_name;
+        }
+        else if (settings.model_number.active){
             result = item.model_number;
         }
         else if (settings.code.active){
