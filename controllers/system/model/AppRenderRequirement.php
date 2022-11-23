@@ -54,4 +54,5 @@ class AppRenderRequirementPropertyView{
     public $profile_tag_types = true;
     public $inventory_types = true;
     public $stock_types = true;
+    public $default_branch_names = true;
 }

@@ -46,6 +46,7 @@ class AppRenderRequirement
     public $profile_tag_types = array();
     public $inventory_types = array();
     public $stock_types = array();
+    public $default_branch_names = array();
 
     public function __construct($connection=null)
     {
@@ -77,6 +78,8 @@ class AppRenderRequirement
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
+
+        $this->default_branch_names = $branch_instance->recommended_names;
 
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();

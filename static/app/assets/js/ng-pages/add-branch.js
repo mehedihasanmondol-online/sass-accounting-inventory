@@ -44,6 +44,8 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
     Models.dropify_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
+                $scope.default_branch_names = Models.default_branch_names($rootScope);
+
                 $timeout(function () {
                     Models.init_requirement();
                     Models.dropify({

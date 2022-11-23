@@ -140,3 +140,6 @@
 .item-detail-content .size-selectize {
     width: 150px;
 }
+#document_preview .rating span {
+    font-size: 30px;
+}

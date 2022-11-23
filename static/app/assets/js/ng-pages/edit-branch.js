@@ -24,6 +24,7 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
     Models.dropify_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
+                $scope.default_branch_names = Models.default_branch_names($rootScope);
                 $scope.type = Models.id_type_name($routeParams.branch_id,$rootScope);
                 let page_name = Models.page_name($location);
                 if (page_name === "edit-my-company"){

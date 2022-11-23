@@ -41,12 +41,16 @@ class Branch
     public $default_branch_name = "Store delivery";
     public $ecommerce_branch_name = "Website";
 
+    public $recommended_names = array();
+
 
     public function __construct($connection = null)
     {
 
         $this->model = new App\Branch\Model\Branch();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->recommended_names = array($this->ecommerce_branch_name,$this->default_branch_name);
 
     }
 

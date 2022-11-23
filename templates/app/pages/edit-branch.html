@@ -48,8 +48,28 @@
 
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
-                                            <label for="user_name">Center name</label>
-                                            <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
+                                            <div class="uk-input-group">
+                                                <div>
+                                                    <label for="user_name">Name</label>
+                                                    <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
+                                                </div>
+                                                <span class="uk-input-group-addon" style="padding: 0px">
+                                                    <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                                        <i class="material-icons md-icon">help_outline</i>
+                                                        <div class="uk-dropdown">
+                                                            <div>
+                                                                <p class="uk-text-bold">Suggestion</p>
+                                                            </div>
+                                                            <ul class="uk-nav uk-nav-dropdown">
+                                                                <li style="white-space: initial;line-height: 20px;" ng-repeat="name in default_branch_names">((name))</li>
+
+                                                            </ul>
+
+                                                        </div>
+                                                    </div>
+                                                </span>
+                                            </div>
+
                                         </div>
                                         <div class="uk-width-medium-1-2 ">
                                             <label for="address">Address</label>

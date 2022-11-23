@@ -6316,6 +6316,11 @@ Models.inventory_type_tag_recommend = function($rootScope){
 
     return inventory_types.join(", ");
 };
+
+Models.default_branch_names = function($rootScope){
+    return $rootScope.basic_info.default_branch_names || [];
+};
+
 Models.template_params = function(){
     return [
         {

@@ -606,15 +606,17 @@
                             </td>
                             {{/if}}
 
-                            {{#if review_action}}
-                                <td class="uk-text-center review-action-view">
-                                    <p class="uk-margin-top-30 uk-text-right uk-margin-bottom">
-                                        <input class="review-checkbox" checked type="checkbox" name="{{id}}_review_select" id="item_{{id}}" data-md-icheck />
-                                        <label for="item_{{id}}" class="inline-label"></label>
-                                    </p>
-                                </td>
-                            {{else}}
+                            {{#if ../review_customization}}
+                                {{#if review_action}}
+                                    <td class="uk-text-center review-action-view">
+                                        <p class="uk-margin-top-30 uk-text-right uk-margin-bottom">
+                                            <input class="review-checkbox" checked type="checkbox" name="{{id}}_review_select" id="item_{{id}}" data-md-icheck />
+                                            <label for="item_{{id}}" class="inline-label"></label>
+                                        </p>
+                                    </td>
+                                {{else}}
 
+                                {{/if}}
                             {{/if}}
 
 
