@@ -100,6 +100,10 @@ class ProductSection
                 if ($item['block_per_line'] > 1 and $debugger->data[$index]['block_per_line_xs'] < 2){
                     $debugger->data[$index]['block_per_line_xs'] = 2;
                 }
+
+                if ($debugger->data[$index]['block_per_line_xs'] > 2){
+                    $debugger->data[$index]['block_per_line_xs'] = 2;
+                }
             }
 
 
