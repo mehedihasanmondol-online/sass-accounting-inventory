@@ -62,6 +62,8 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
             let slider = $("#slider_"+id).closest(".section-slider");
             Models.image_size_adjustment();
             UIkit.slider(slider,{infinite:false,autoplayInterval: '5000'});
+
+            $scope.section_block_height_set();
         });
     };
 
@@ -72,6 +74,18 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         });
     };
 
+    $scope.section_block_height_set = function(){
+        $(".product-sections").each(function () {
+            let max_height = 0;
+            $(this).find(".section-block-item").each(function () {
+                if (max_height < $(this).outerHeight()){
+                    max_height = $(this).outerHeight();
+                }
+            });
+            $(this).find(".section-block-item").css("min-height",max_height);
+
+        })
+    };
     $scope.sections_init = function(){
         Models.request_sender($http,"get","product_sections",function (section_data) {
             $scope.sections_loaded = true;
@@ -87,16 +101,7 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
                 });
 
                 $timeout(function () {
-                    $(".product-sections").each(function () {
-                        let max_height = 0;
-                        $(this).find(".section-block-item").each(function () {
-                            if (max_height < $(this).outerHeight()){
-                                max_height = $(this).outerHeight();
-                            }
-                        });
-                        $(this).find(".section-block-item").css("min-height",max_height);
-
-                    })
+                    $scope.section_block_height_set();
                 },1000);
             }
         });
