@@ -40,7 +40,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 1,
+                "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1,

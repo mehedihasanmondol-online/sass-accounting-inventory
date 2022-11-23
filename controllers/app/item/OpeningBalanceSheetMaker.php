@@ -64,10 +64,14 @@ class OpeningBalanceSheetMaker extends BranchItem
 
             }
 
-            $backup_url = PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx';
+            $folder = 'uploads/export/excel-sheet';
+            $file_url = (new FileAction())->folder_maker($folder).(new Client())->main_domain().'-items-opening-balance-importer.xlsx';
+
+            $backup_url = PROJECT_ROOT.$file_url;
             if (!(new FileAction())->file_deleter($backup_url)){
                 $debugger->add_error("Before file not deleted");
             }
+            $debugger->data = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/".$file_url;
 
             $wExcel->writeToFile($backup_url);
 

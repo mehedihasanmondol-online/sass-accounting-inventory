@@ -194,7 +194,7 @@ class BranchItemSizeExportView {
     public $quantity = "0 as quantity";
     public $purchase_price = "items.purchase_price as rate";
     public $size = "size_tag.tag as size";
-    public $item_size_id = "item_sizes.id as item_size_id";
+    public $size_id = "item_sizes.id as size_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public function __construct()
     {
