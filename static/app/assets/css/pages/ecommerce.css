@@ -102,9 +102,9 @@
     width: 30px;
     height: 60px;
 }
-.products-item:hover .md-card {
-    background: whitesmoke;
-}
+/*.products-item:hover .md-card {*/
+    /*background: whitesmoke;*/
+/*}*/
 .xzoom{
     box-shadow: none !important;
 }
