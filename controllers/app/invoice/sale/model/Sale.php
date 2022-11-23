@@ -96,6 +96,8 @@ class SaleView extends Sale {
         $this->adjustment_discount = "invoice_sales.adjustment_discount";
         $this->service_total = "invoice_sales.service_total";
         $this->due_day = "invoice_sales.due_day";
+        $this->shipping_address = "invoice_sales.shipping_address";
+        $this->courier_id = "invoice_sales.courier_id";
     }
 }
 
@@ -141,6 +143,11 @@ class SaleOverDueView extends Sale {
         $this->issue_date = "invoice_sales.issue_date";
         $this->document_id = "invoice_sales.document_id";
     }
+}
+
+class SaleCourierView {
+    public $courier_name = "couriers.name as courier_name";
+    public $courier_area = "tags.tag as courier_area";
 }
 
 class SaleDocumentCustomPropertyView{

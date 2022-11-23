@@ -85,17 +85,34 @@
                     <address>
                         {{#ifCond document_type '==' '1'}}
                             <p><strong>{{receiver_company_name}}</strong></p>
-                            <p>{{receiver_contact_person}}</p>
-                            <p>{{receiver_address}}</p>
                             <p class="uk-text-bold">{{receiver_mobile_number}}</p>
+                            <p>{{receiver_contact_person}}</p>
+
+                            {{#ifCond shipping_address '==' ''}}
+                            <p>{{receiver_address}}</p>
+                            {{/ifCond}}
+
+                            {{#ifCond shipping_address '!==' ''}}
+                                <p class="uk-margin-top"><strong>Shipping address</strong></p>
+                                <p>{{shipping_address}}</p>
+                                <p class="uk-margin-top">
+                                    Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
+                                </p>
+                            {{/ifCond}}
+
                         {{/ifCond}}
 
                         {{#ifCond document_type '==' '2'}}
                             <p><strong>{{sender_company_name}}</strong></p>
+                            <p class="uk-text-bold">{{sender_mobile}}</p>
                             <p>{{sender_contact_person}}</p>
                             <p>{{sender_address}}</p>
-                            <p class="uk-text-bold">{{sender_mobile}}</p>
+
                         {{/ifCond}}
+
+
+
+
 
 
 
@@ -1001,10 +1018,11 @@
                         <p class="document-note">
                             <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
                             <span class="content">
-                        {{note}}
-                        </span>
+                                {{note}}
+                            </span>
                         </p>
                         {{/ifCond}}
+
                     </div>
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
                         <div class="uk-grid signature-line">

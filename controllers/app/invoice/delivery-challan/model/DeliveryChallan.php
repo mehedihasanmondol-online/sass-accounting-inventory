@@ -66,6 +66,7 @@ class DeliveryChallanDocumentView extends DeliveryChallanView {
     public $check_user_id = "checked_documents.user_id as check_user_id";
 
     public $branch_id = "documents.branch_id";
+    public $shipping_address = "invoice_sales.shipping_address";
 
     public function __construct()
     {

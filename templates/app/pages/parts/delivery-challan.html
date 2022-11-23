@@ -37,15 +37,25 @@
                         <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_company_name}}</span>
                     </div>
                     <div>
+                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_mobile_number}}</span>
+                    </div>
+                    <div>
                         <span class="uk-text-muted uk-text-bold"></span> {{receiver_contact_person}}
                     </div>
-
+                    {{#ifCond shipping_address '==' ''}}
                     <div>
                         <span class="uk-text-muted uk-text-bold"></span> {{receiver_address}}
                     </div>
-                    <div>
-                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_mobile_number}}</span>
-                    </div>
+                    {{/ifCond}}
+
+
+                    {{#ifCond shipping_address '!==' ''}}
+                    <p class="uk-margin-top uk-margin-bottom-remove"><strong>Shipping address</strong></p>
+                    <p class="uk-margin-top-remove">{{shipping_address}}</p>
+                    <p class="uk-margin-top">
+                        Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
+                    </p>
+                    {{/ifCond}}
 
                 </div>
             </div>

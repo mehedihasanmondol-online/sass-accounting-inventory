@@ -52,7 +52,6 @@ class Sale
         $this->settings->update_required_document_property();
         $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
-
     }
 
     public function update_properties($document_id){
@@ -105,6 +104,24 @@ class Sale
 
     public function get_sale(){
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
+    }
+
+    public function courier_info($document_id){
+        $result = array(
+            "courier_name" => "",
+            "courier_area" => "",
+        );
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleCourierView());
+        return array_merge($result,$this->assistant->crud->retriever("invoice_sales",$columns,
+            "left join couriers on couriers.id = invoice_sales.courier_id 
+            left join tags on tags.id = invoice_sales.courier_area
+            where document_id = :document_id
+            "
+            ,array(
+                ":document_id" => $document_id
+            ))
+        );
     }
 
 
@@ -334,9 +351,12 @@ class Sale
                 ),
                 (new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id))
                 );
-
-
             }
+
+            if ($sale_document->courier_id){
+                $maintainer_info = array_merge($maintainer_info,$this->courier_info($sale_document->document_id));
+            }
+
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
                 get_object_vars($sale_document_custom_property_view),

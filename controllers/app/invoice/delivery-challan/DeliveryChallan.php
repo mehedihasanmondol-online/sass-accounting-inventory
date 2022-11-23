@@ -142,6 +142,10 @@ class DeliveryChallan
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id,$challan_document->branch_id);
 
+        if ($challan_document->shipping_address){
+            $maintainer_info = array_merge($maintainer_info,(new Sale($this->assistant->crud->connection))->courier_info($challan_document->document_id_of));
+        }
+
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
 
         foreach ($document_action_permissions as $action => $value){

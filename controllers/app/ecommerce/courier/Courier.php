@@ -132,6 +132,7 @@ class Courier
 
     }
 
+
     public function is_name_exist(){
         $sql = " where name = :name and active != :active ";
 
