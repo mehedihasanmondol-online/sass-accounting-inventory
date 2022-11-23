@@ -36,13 +36,13 @@
         <li class="uk-hidden-small" ng-if="ecommerce_mode">
             <a href="mailto:((basic_info.software_info.email))"><i class="material-icons md-light">email</i> ((basic_info.software_info.email))</a>
         </li>
-        <li class="uk-hidden-small" ng-if="ecommerce_mode"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
-        <li class="uk-hidden-small" ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light">message</i></a></li>
-        <li class="uk-visible-small" ng-if="logged_user_type == 'customer' && engagement_switch">
-            <a class="uk-display-inline-block" href="tel:((basic_info.software_info.phone))">((basic_info.software_info.phone))</a>
-            <a class="uk-display-inline-block" href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a>
 
-        </li>
+        <li class="uk-hidden-small"  ng-if="ecommerce_mode"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
+        <li class="uk-visible-small"  ng-if="ecommerce_mode && !logged_user_type"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
+
+        <li class="uk-hidden-small" ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a></li>
+        <li class="uk-visible-small" ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a></li>
+
         <li ><a href="#" ng-if="search_switch" id="main_search_btn" data-uk-tooltip="" title="Search product" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">&#xE8B6;</i></a></li>
 
         <li><a href="#" id="full_screen_toggle" data-uk-tooltip title="Full screen" class="allow-offline uk-visible-large"><i class="material-icons md-24 md-light">fullscreen</i></a></li>
