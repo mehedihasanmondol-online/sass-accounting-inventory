@@ -96,6 +96,7 @@ class ProductSection
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['blocks'] = $block_instance->get_product_section_blocks($item['id']);
                 $debugger->data[$index]['block_per_line_sm'] = round($item['block_per_line'] / 2);
+                $debugger->data[$index]['block_per_line_xs'] = round($item['block_per_line'] / 3);
             }
 
 
