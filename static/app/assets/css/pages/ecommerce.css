@@ -96,9 +96,15 @@
 
 .product-sections .uk-slidenav-position:hover .uk-slidenav {
     display: block;
-    background: rgba(148, 76, 76, 0.37);
+    background: rgba(148, 76, 76, 0.52);
 }
-
+.product-sections .uk-slidenav {
+    width: 30px;
+    height: 60px;
+}
+.products-item:hover .md-card {
+    background: whitesmoke;
+}
 .xzoom{
     box-shadow: none !important;
 }

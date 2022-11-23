@@ -60,7 +60,7 @@ app.register.controller("edit_slider",['$scope','$http','$rootScope','service','
                                     fields_on_load = true;
                                 }
                                 let instance = altair_forms.dynamic_fields(null,true,fields_on_load,function () {
-                                    // $scope.image_requirement();
+                                    $scope.image_requirement();
                                     Models.init_requirement();
                                 });
 
