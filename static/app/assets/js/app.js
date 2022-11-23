@@ -1044,7 +1044,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $(".sidebar_logo img,.nav-logo").attr("src",image);
 
                     };
-                    $scope.set_default_logo();
+                    $timeout(function () {
+                        $scope.set_default_logo();
+                    });
+
 
                     // branch selectize for switch branch for admin/system designer/employee
                     $scope.deactive_branch = function(instance){
