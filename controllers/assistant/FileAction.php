@@ -35,7 +35,7 @@ class FileAction
         $result = "";
         $date_root = PROJECT_ROOT.$directory;
         if (!file_exists($date_root)){
-            $status = mkdir($date_root,0755,true);
+            $status = mkdir($date_root,0777,true);
             if (!$status){
                 return "";
             }
