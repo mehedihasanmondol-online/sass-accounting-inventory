@@ -45,7 +45,7 @@
                 </div>
                 <div class="" ng-if="section.layout_type == 'block'">
                     <div class="uk-grid uk-grid-small" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-((section.block_per_line)) uk-width-small-1-((section.block_per_line_sm)) uk-width-1-((section.block_per_line_xs))" ng-repeat="block in section.blocks">
+                        <div class="uk-width-medium-1-((section.block_per_line)) uk-width-1-((section.block_per_line_sm))" ng-repeat="block in section.blocks">
                             <div class="md-card section-block-item bg_overlay" ng-if="block.block_type == 'image'">
                                 <div class="image-by-size"  data-image-type="((section.block_per_line | image_type_by_block))">
                                     <img ng-src="((block.image))"/>
