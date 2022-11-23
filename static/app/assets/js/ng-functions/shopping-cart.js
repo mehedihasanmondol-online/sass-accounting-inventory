@@ -1,4 +1,4 @@
-Models.load_cart = function ($http,$scope,$rootScope,$timeout,options = {}) {
+Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options = {}) {
     let default_options = {
         ecommerce_mode:false,
         onInit:function () {
@@ -278,8 +278,16 @@ Models.load_cart = function ($http,$scope,$rootScope,$timeout,options = {}) {
         }
 
         Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
+        if (!$rootScope.mobile_device){
+            if (Models.page_name($location) !== "order-proceed"){
+                $rootScope.bag_open();
+            }
 
-        $rootScope.bag_open();
+        }
+        else{
+            Models.notify("Added in cart");
+        }
+
     };
     $rootScope.delete_cart_item = function($index,branch_item_id){
         $rootScope.cart.splice($index, 1);

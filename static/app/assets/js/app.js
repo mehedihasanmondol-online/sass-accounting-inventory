@@ -916,7 +916,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         Models.shopping_cart_resource(function () {
             Models.script_load("static/app/assets/js/ng-functions/shopping-cart.js",function () {
                 $scope.$applyAsync(function () {
-                    $rootScope.shopping_cart = Models.load_cart($http,$scope,$rootScope,$timeout,{
+                    $rootScope.shopping_cart = Models.load_cart($http,$scope,$rootScope,$location,$timeout,{
                         onInit:function () {
                             $timeout(function () {
                                 Models.cart_size();
