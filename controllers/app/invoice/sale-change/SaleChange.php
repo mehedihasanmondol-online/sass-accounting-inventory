@@ -449,7 +449,7 @@ class SaleChange
                 "change_in_default_unit_id" => $change_in_filter['default_unit_id'],
                 "change_in_name" => $change_in_filter['name'],
                 "change_in_size" => '',
-                "change_in_batch" => $item_change_in_batches[$index],
+                "change_in_batch" => $item_change_in_batches[$index] ?? 0,
                 "change_in_expire_date" => '',
                 "change_in_inventory_type" => '',
                 "change_in_combined_stock_id" => '',
@@ -466,6 +466,8 @@ class SaleChange
                 "change_out_size" => '',
                 "change_out_inventory_type" => '',
                 "change_out_combined_stock_id" => '',
+                "change_out_batch" => '',
+                "change_out_expire_date" => '',
                 "change_out_item_id" =>$change_out_item_id,
 
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -711,6 +713,7 @@ class SaleChange
                 }
             }
             else{
+                echo $item['change_in_name'];
                 $debugger->add_error($item['change_in_name']." already return");
             }
         }

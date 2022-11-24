@@ -201,7 +201,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
                     }
                     else{
                         let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
-                        let inventory_type_id = 0;
+                        let inventory_type_id = '';
                         if (inventory_type_selectize){
                             inventory_type_id = inventory_type_selectize.getValue();
                         }
@@ -229,8 +229,8 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
         if ($event) {
             $event.preventDefault();
         }
-        let branch_item_size_id = 0;
-        let branch_item_inventory_type_id = 0;
+        let branch_item_size_id = '';
+        let branch_item_inventory_type_id = '';
         if (quantity === ''){
             quantity = 1;
         }

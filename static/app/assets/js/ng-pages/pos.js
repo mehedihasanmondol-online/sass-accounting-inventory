@@ -236,7 +236,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                             }
                                             else{
                                                 let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
-                                                let inventory_type_id = 0;
+                                                let inventory_type_id = '';
                                                 if (inventory_type_selectize){
                                                     inventory_type_id = inventory_type_selectize.getValue();
                                                 }
@@ -358,8 +358,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             },["'"+before_item+"'"]);
 
                             $scope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
-                                let branch_item_size_id = 0;
-                                let branch_item_inventory_type_id = 0;
+                                let branch_item_size_id = '';
+                                let branch_item_inventory_type_id = '';
                                 if (quantity === ''){
                                     quantity = 1;
                                 }
@@ -584,8 +584,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         for(let cart_item of hold_data.items_data){
                                             Cookies.set(cart_item.branch_item_id,{
                                                 "quantity": cart_item.quantity,
-                                                "branch_item_size_id": cart_item.branch_item_size_id || 0,
-                                                "branch_item_inventory_type_id": cart_item.branch_item_inventory_type_id || 0,
+                                                "branch_item_size_id": cart_item.branch_item_size_id || '',
+                                                "branch_item_inventory_type_id": cart_item.branch_item_inventory_type_id || '',
                                             });
                                         }
                                         $scope.cart = hold_data.items_data;
