@@ -1,4 +1,4 @@
-<div class="sidebar_logo">
+<div class="sidebar_logo" ng-if="basic_info.software_info.ecommerce">
     <div ng-if="basic_info.software_info.ecommerce_logo.image_switch == 1">
         <a href="/" class="sSidebar_hide sidebar_logo_large no_load allow-offline">
             <img class="logo_regular" src="static/app/assets/img/default/default-logo.png?version=((AppVersion))" alt="" width="" height="">
@@ -16,6 +16,18 @@
     </div>
 
 </div>
+
+<div class="sidebar_logo" ng-if="!basic_info.software_info.ecommerce">
+    <a href="/" class="sSidebar_hide sidebar_logo_large no_load allow-offline">
+        <img class="logo_regular" src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="" width="" height="">
+        <img class="logo_light" src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="" width="" height="">
+    </a>
+    <a href="/" class="sSidebar_show sidebar_logo_small no_load allow-offline">
+        <img class="logo_regular" src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="" width="" height="">
+        <img class="logo_light" src="static/app/assets/img/default/logo.png?version=((AppVersion))" alt="" width="" height="">
+    </a>
+</div>
+
 <div class="sidebar_actions uk-hidden" title="Branch">
     <div class="uk-grid" data-uk-grid-margin="">
         <div class="uk-width-medium-1-1 not-allow-offline">
