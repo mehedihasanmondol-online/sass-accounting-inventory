@@ -368,7 +368,7 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.branch_undo_switch = 0;
    $rootScope.previous_page_url = "";
    $rootScope.redirectable_url = "";
-   $rootScope.ecommerce_mode = 1;
+   $rootScope.ecommerce_mode = 0;
    $rootScope.notification_informer = function () {}
    $rootScope.index_resources = {
        nav_url:'templates/app/body-parts/nav.html?version='+AppVersion,
@@ -890,7 +890,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $rootScope.ecommerce_mode_checker = function(){
 
-        if (Models.logged_user_type($rootScope) === 'customer' || !Models.logged_user_type($rootScope)){
+        if ((Models.logged_user_type($rootScope) === 'customer' || !Models.logged_user_type($rootScope)) && Models.software_setting_by_key("ecommerce",$rootScope)){
             $rootScope.ecommerce_mode = 1;
             $scope.ecommerce_feature_set();
         }
@@ -904,9 +904,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             $scope.ecommerce_feature_set();
         }
 
+        if (Models.page_name($location) == "login"){
+            $rootScope.ecommerce_mode = 0;
+        }
+
         if (Models.page_name($location) !== "shopping" && $rootScope.ecommerce_mode){
             $rootScope.content_loading_permission = 1;
         }
+
 
     };
 
@@ -1172,6 +1177,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                 $scope.menus = menu_list;
                                 $timeout(function () {
                                     Models.active_menu($location);
+
+                                    if (!$rootScope.ecommerce_mode){
+                                        $body.addClass('sidebar_main_open sidebar_main_swipe');
+                                    }
+
                                     altair_main_sidebar.init();
                                     $(".menu_section").removeClass("uk-hidden");
                                     setConnected(Models.connection);
@@ -1258,8 +1268,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         }
         else{
-            $body.addClass('sidebar_main_open sidebar_main_swipe');
-            altair_main_sidebar.init();
             $rootScope.ecommerce_cart_switch = 0;
         }
     };

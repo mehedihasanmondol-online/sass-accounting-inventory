@@ -2062,7 +2062,7 @@ class Menu
 
         }
         if (!$setting_instance->ecommerce){
-            $exclude_links = ["courier-pricing-rules","couriers","product-sections","sliders","dynamic-page-manager","footer-sections"];
+            $exclude_links = ["courier-pricing-rules","couriers","product-sections","sliders","dynamic-page-manager","footer-sections","ecommerce-other-settings"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){
