@@ -276,7 +276,7 @@ class Distributor extends Profile
         $id_information_instance = new IdInformation();
         $distributor_stock_instance =  new DistributorStock($this->assistant->crud->connection);
         //save stock_alert
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
+        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $branch_item_id){
             $distributor_stock_instance->update_properties($this->user_id,$branch_item_id);
             $distributor_stock_instance->branch_item_id = $branch_item_id;
             $distributor_stock_instance->item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
