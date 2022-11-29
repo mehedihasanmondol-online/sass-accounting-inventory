@@ -1,8 +1,15 @@
 .uk-navbar-brand img {
-    max-height: 50px;
-    width: 80px;
+    max-height: 40px;
+    width: 100px;
     margin-top: 0px;
 }
+
+.uk-navbar-brand img.full {
+    max-height: 80px;
+    width: 200px;
+    margin-top: 10px;
+}
+
 .pos-item-category-container {
     padding: 0px 40px;
 }
@@ -148,4 +155,8 @@
 }
 #document_preview .rating span {
     font-size: 30px;
+}
+
+#ecommerce_category_bar.uk-active,.nav-logo-margin {
+    margin-left: 245px;
 }

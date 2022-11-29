@@ -4569,10 +4569,13 @@ Models.multiple_image_uploader = function () {
         },
         init:function (options={},call_back = function () {}) {
             let default_options = {
-                element:".multiple-file-uploader"
+                element:".multiple-file-uploader",
+                message:"Add support document",
             };
+            Object.assign(default_options,options);
             this.script_load(function () {
                 $(default_options.element).imageuploadify();
+                $(default_options.element).next("div").find(".imageuploadify-message").html(default_options.message);
 
             });
             return default_options;

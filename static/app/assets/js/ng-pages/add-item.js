@@ -68,6 +68,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     maxHeight:upload_image_size.height,
                                     minWidth:upload_image_size.width,
                                     maxWidth:upload_image_size.width,
+                                    message:"Add more images"
                                 });
 
                                 let editor = Models.ck_editor_init();

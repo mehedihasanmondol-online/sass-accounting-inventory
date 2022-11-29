@@ -558,10 +558,21 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $rootScope.item_categories = [];
     $rootScope.ecommerce_route = [];
 
+    $scope.device_detector = function(){
+        $rootScope.mobile_device = 0;
+        if ($window.width() <= 960){
+            $rootScope.mobile_device = 1;
+        }
+    };
+
     $rootScope.mobile_device = 0;
-    if ($window.width() <= 960){
-        $rootScope.mobile_device = 1;
-    }
+    $scope.device_detector();
+
+    $(window).resize(function () {
+        $scope.$applyAsync(function () {
+            $scope.device_detector();
+        });
+    });
 
 
     $rootScope.category_slide_init = function(){
@@ -590,7 +601,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                         });
 
                                         $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
-                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","15px");
+                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","30px");
                                             // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
                                         });
 
@@ -879,7 +890,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
             else{
                 $(".ecommerce-search-bar").removeClass("uk-hidden");
-                $("#page_content_inner").css("padding-top","70px");
+                $("#page_content_inner").css("padding-top","85px");
                 $("#page_content_inner").css("padding-bottom","0px");
             }
         });
