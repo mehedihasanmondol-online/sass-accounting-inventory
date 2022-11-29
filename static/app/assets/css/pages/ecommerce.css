@@ -160,3 +160,7 @@
 #ecommerce_category_bar.uk-active,.nav-logo-margin {
     margin-left: 245px;
 }
+
+#ecommerce_category_bar.uk-active {
+    width: calc(100% - 245px) !important;
+}
