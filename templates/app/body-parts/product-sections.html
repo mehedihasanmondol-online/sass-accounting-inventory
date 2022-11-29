@@ -15,9 +15,9 @@
                                             <img ng-src="((block.image))"/>
                                             <div class="justify-center position-absolute-full-size">
                                                 <div class="uk-text-center">
-                                                    <h3 class="light-text-color">((block.name))</h3>
-                                                    <p class="light-text-color uk-text-italic">((block.description))</p>
-                                                    <a href="((block.link))" class="md-btn md-btn-success">((block.button_text))</a>
+                                                    <h3 class="light-text-color ((mobile_device | if : 'heading_c' ))">((block.name))</h3>
+                                                    <p class="light-text-color uk-text-italic ((mobile_device | if : 'uk-margin-remove' ))">((block.description))</p>
+                                                    <a href="((block.link))" class="md-btn md-btn-success ((mobile_device | if : 'md-btn-small' ))">((block.button_text))</a>
                                                 </div>
 
                                             </div>
@@ -51,9 +51,9 @@
                                     <img ng-src="((block.image))"/>
                                     <div class="justify-center position-absolute-full-size">
                                         <div class="uk-text-center">
-                                            <h3 class="light-text-color">((block.name))</h3>
-                                            <p class="light-text-color uk-text-italic">((block.description))</p>
-                                            <a href="((block.link))" class="md-btn md-btn-success">((block.button_text))</a>
+                                            <h3 class="light-text-color ((mobile_device | if : 'heading_c' ))">((block.name))</h3>
+                                            <p class="light-text-color uk-text-italic  ((mobile_device | if : 'uk-margin-remove' ))">((block.description))</p>
+                                            <a href="((block.link))" class="md-btn md-btn-success ((mobile_device | if : 'md-btn-small' ))">((block.button_text))</a>
                                         </div>
 
                                     </div>
