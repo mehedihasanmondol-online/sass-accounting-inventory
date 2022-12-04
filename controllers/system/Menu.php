@@ -265,7 +265,7 @@ class Menu
 
         $list[] = array(
             "id" => 169,
-            "menu_name" => "App activation",
+            "menu_name" => "App balance",
             "parent_id" => 190,
             "link" => "app-activation",
             "icon" => "",
