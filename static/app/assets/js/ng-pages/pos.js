@@ -782,7 +782,17 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                                         $("[name='cash_given']").val('');
 
-                                        Models.pos_print($http,response.data.document_id,$rootScope);
+                                        Models.pos_print($http,response.data.document_id,$rootScope,'get_pos_print_data',function () {
+                                            $scope.$applyAsync(function () {
+                                                $rootScope.basic_info.company_balance = response.company_balance;
+                                                $timeout(function () {
+                                                    $scope.payment_check($rootScope,$location);
+                                                },1000);
+                                            });
+
+                                        });
+
+
                                     }
                                     else{
                                         $(".pos-payment-button").text("Failed");

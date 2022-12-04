@@ -63,8 +63,15 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
         $setting_instance->set_manufacture_item_additional_field();
         $settings = $software_info;
 
+        if($sale_order_print){
+            $print_data = (new PosSaleOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
 
-        $print_data = (new PosSaleOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
+        }
+        else{
+            $print_data = (new PosOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
+
+        }
+
         if ($print_data){
 
             $order_info = $print_data['order_info'];

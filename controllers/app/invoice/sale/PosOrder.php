@@ -125,6 +125,7 @@ class PosOrder
                     $sale = $this->add_sale();
                     if ($sale->status){
                         $debugger->data = $sale->data;
+                        $debugger->add_property('company_balance',$sale->company_balance);
 
                         $payment = $this->add_payment();
 

@@ -28,6 +28,10 @@
 
         <div class="md-card-content" ng-if="activation_process == 'done'">
             <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                <div class="uk-margin-bottom">
+                    <span class="uk-alert uk-display-inline-block" ng-if="balance.invoice_balance < 0">You have ((balance.pending_invoice)) Ecommerce sale. </span>
+
+                </div>
                 <span class="uk-display-block">Your current invoice balance</span>
                 <span class="uk-display-block" style="font-size: 40px;">((balance.invoice_balance))</span>
                 <span >Which is valid till. </span>

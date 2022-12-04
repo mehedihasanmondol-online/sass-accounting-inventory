@@ -340,7 +340,7 @@ Models.sales_request_data_load = function ($http, $scope, $rootScope, $timeout,c
 
 };
 
-Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos_print_data') {
+Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos_print_data',call_back=function () {}) {
     let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
     if (print_setting.printer_type !== ''){
         Models.request_sender($http,"get",function_name,function (response) {
@@ -357,6 +357,8 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
                             // download:true
                         }),function (response) {
 
+                            call_back();
+
                             if (typeof response == "object"){
                                 Models.informer(data);
                             }
@@ -369,6 +371,8 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
                                 }
                             }
 
+
+
                         },true,'http://127.0.0.1:5253/pos-print.php',false)
                     // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
             }
@@ -377,6 +381,7 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
 
     }
     else{
+        call_back();
 
         /// temporary solution of pos print
 
