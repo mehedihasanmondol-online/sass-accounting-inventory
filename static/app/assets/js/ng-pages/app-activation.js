@@ -1,6 +1,8 @@
 // add transport
 app.register.controller("app_activation",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.activation_process = 'start';
+    $scope.balance_checking = 1;
+
     Models.get_basic_info($http,$rootScope,function () {
         $timeout(function () {
             Models.init_requirement();
@@ -8,6 +10,14 @@ app.register.controller("app_activation",['$scope','$http','$rootScope','service
                 $scope.activation_process = 'done';
             }
 
+        });
+
+        Models.request_sender($http,"other","app_balance",function (response) {
+            $scope.balance_checking = 0;
+            if (response.status){
+                $scope.balance = response.data;
+                $scope.balance.invoice_balance_expire_text = moment($scope.balance.invoice_balance_expire).format('MMMM Do YYYY, h:mm:ss a');
+            }
         });
 
         $scope.submit = function () {

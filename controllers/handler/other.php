@@ -1046,4 +1046,10 @@ class other{
         return $return_object;
     }
 
+
+    public function app_balance(){
+        return (new WebSiteHandShack())->app_balance();
+
+    }
+
 }

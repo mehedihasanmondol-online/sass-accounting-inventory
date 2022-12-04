@@ -1466,6 +1466,20 @@ class Sale
 
                 $this->save_activity($this->document_id,"add");
 
+                if ((new AppENV())->S_MODE){
+                    $balance_info = (new WebSiteHandShack())->decrement_app_balance();
+                    $debugger_instance->add_property('company_balance',$balance_info['data']['invoice_balance'] ?? 0);
+                    if (!$balance_info['status']){
+                        $debugger_instance->add_message("Balance decrement issue created");
+                        $debugger_instance->messages = array_merge($debugger_instance->messages,$balance_info['messages']);
+                        $debugger_instance->errors = array_merge($debugger_instance->errors,$balance_info['errors']);
+                    }
+                }
+                else{
+                    $debugger_instance->add_property('company_balance',1);
+                }
+
+
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;

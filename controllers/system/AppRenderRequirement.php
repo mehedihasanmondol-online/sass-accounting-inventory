@@ -17,7 +17,7 @@ class AppRenderRequirement
     public $main_domain = "digitcare.click";
     public $site_protocol = "http";
     public $sub_domain = null;
-    public $company_balance = 1;
+    public $company_balance = 0;
     public $accounts_map = 0;
     public $accounts_category = 0;
     public $sales_taxes_category_id = 0;
@@ -79,6 +79,18 @@ class AppRenderRequirement
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
 
+        if ((new AppENV())->S_MODE){
+            $balance_info = (new WebSiteHandShack())->app_balance()['data'];
+            $this->company_balance = $balance_info['invoice_balance'] ?? 0;
+            $expire_time = $balance_info['invoice_balance_expire'] ?? $this->assistant->time->current_time_stamp();
+            if ($expire_time <= $this->assistant->time->current_time_stamp()){
+                $this->company_balance = 0;
+            }
+        }
+        else{
+            $this->company_balance = 1;
+        }
+
         $this->default_branch_names = $branch_instance->recommended_names;
 
         $setting_instance->update_property();
@@ -108,8 +120,6 @@ class AppRenderRequirement
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
         $this->user_settings = (new SettingsByProfile($this->assistant->crud->connection))->settings_by_controller()->data;
-
-
 
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);

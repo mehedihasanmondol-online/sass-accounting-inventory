@@ -452,7 +452,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "login-info-helper",
         "branch-error",
         "offline",
-        "user-settings",
+        "app-activation",
     ];
 
     let public_pages = [
@@ -1321,6 +1321,16 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             return true;
         }
     };
+
+    $scope.payment_check = function($rootScope,$location){
+        // check company balance is available
+        if (Number(Models.basic_info_by_key('company_balance',$rootScope)) <= 0){
+            if ($scope.non_requirement_pages.indexOf(Models.page_name($location,[2])) === -1 || $scope.non_requirement_pages.indexOf(Models.page_name($location)) === -1 ){
+                $location.path("/app-activation");
+            }
+        }
+    };
+
     $scope.page_controller = function(){
         $scope.login_page_deactivate();
         Models.offline_db_init($scope,$http,function () {
@@ -1353,42 +1363,27 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                            $rootScope.logged = 1;
                            $rootScope.denied_page_switch = 0;
                        };
-                       $scope.payment_check = function(){
-                           // check company balance is available if the site is sub domain
-                           if (Number(basic_data.company_balance) < 0 && !basic_data.is_main_domain){
-                               $scope.non_requirement_pages.push("payments");
-                               let optional_page = $scope.non_requirement_pages.indexOf(page_name);
-                               let root_optional_page = $scope.non_requirement_pages.indexOf(page);
-                               if (optional_page === -1 || root_optional_page === -1 ){
-                                   Models.request_sender($http,"get","sub_domain_balance",function (balance_info) {
-                                       if (Number(balance_info.company_balance < 0)){
-                                           $location.path("/payments");
-                                       }
-                                       else{
-                                           $rootScope.basic_info.company_balance = balance_info.company_balance;
-                                       }
-                                   });
-                               }
-                           }
-                       };
+
+
 
                        let logged_user_id = $rootScope.basic_info.logged_user_id;
 
                        let public_page = $scope.public_pages.indexOf(page_name);
                        let root_public_page = $scope.public_pages.indexOf(page);
 
+                       if (controller_type === "admin"){
+                           $scope.payment_check($rootScope,$location);
+                       }
+
                        if (public_page !== -1){
                            $scope.access_open();
-                           $scope.payment_check();
                            return false;
                        }
                        else if (root_public_page !== -1 ){
                            $scope.access_open();
-                           $scope.payment_check();
                            return false;
                        }
                        else{
-                           $scope.payment_check();
                            basic_data = $rootScope.basic_info;
                            if (controller_type === "system_designer"){
                                let root_initial_page = $scope.initial_pages.indexOf(page_name);
@@ -1421,6 +1416,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                            }
                        }
+
+
+
 
                        if (controller_type === "system_designer"){
                            return ;
@@ -1546,10 +1544,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             Models.page_title_generator($location,$scope,$rootScope);
             /// destroy the before initiate data table for error handle of invoice/document page
             if ($( '#dt_tableHeeshab' ).length){
-                let table = $( '#dt_tableHeeshab' ).dataTable().api();
-                if (table.context.length){
-                    table.destroy();
+                if ($( '#dt_tableHeeshab' ).dataTable !== undefined){
+                    let table = $( '#dt_tableHeeshab' ).dataTable().api();
+                    if (table.context.length){
+                        table.destroy();
+                    }
                 }
+
             }
 
         }

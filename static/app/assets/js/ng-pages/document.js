@@ -936,6 +936,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             $location.path($rootScope.redirectable_url);
                                                             $rootScope.redirectable_url = "";
                                                         }
+
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");
                                                         if (button_name !== "save_draft"){
                                                             let new_document_data = data.data;
@@ -959,6 +960,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 /// update price by last price updates from response data
                                                                 Models.update_item($rootScope,data.item_updates);
                                                                 Models.update_customer($rootScope,data.customer_update);
+                                                                $rootScope.basic_info.company_balance = data.company_balance;
+                                                                $timeout(function () {
+                                                                    $scope.payment_check($rootScope,$location);
+                                                                },1000);
+
 
                                                             }
 
