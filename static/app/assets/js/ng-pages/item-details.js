@@ -48,16 +48,6 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                     targets:0,
                                     render:function (data) {
                                         data.time = moment(data.time).format("MMMM Do YYYY");
-                                        setTimeout(function () {
-                                            rating_instance.rating({
-                                                enabled: false,
-                                                starHeight: 16,
-                                                step: true,
-                                                element:"#review_rating_" + data.id+":not(.rapStar)"
-                                            });
-                                        },2000);
-
-
                                         return Handlebars.compile($(".review-template").html() || "")(data);
                                     },
                                     orderable:false
@@ -154,6 +144,23 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                                         });
                                         $(".total-review").text(dt.json.recordsTotal);
 
+                                        $("#tabs_1").on("change.uk.tab",function (event,active) {
+                                            let tab_name = active.find("a").text();
+                                            if (tab_name === "Review"){
+                                                dt.json.data.forEach(function (item) {
+                                                    rating_instance.rating({
+                                                        enabled: false,
+                                                        starHeight: 16,
+                                                        step: true,
+                                                        element:"#review_rating_" + item.id
+                                                    });
+
+
+                                                })
+                                            }
+
+
+                                        });
                                     });
                                 }
 
