@@ -577,60 +577,49 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $rootScope.category_slide_init = function(){
         Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
-            $timeout(function () {
-                Models.get_categories($http,$rootScope,function (categories) {
-                    $scope.$applyAsync(function () {
-                        $rootScope.item_categories = categories;
-                        $timeout(function () {
-                            Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
-                                Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
-                                    $timeout(function () {
-                                        new Splide( '.splide',{
-                                            autoWidth: true,
-                                            pagination: false,
-                                        } ).mount();
+            Models.get_categories($http,$rootScope,function (categories) {
+                $scope.$applyAsync(function () {
+                    $rootScope.item_categories = categories;
+                    $timeout(function () {
+                        Models.css_load("static/app/assets/js/plugins/splide-4.1.3/dist/css/splide.min.css",function () {
+                            Models.script_load("static/app/assets/js/plugins/splide-4.1.3/dist/js/splide.min.js",function () {
+                                $timeout(function () {
+                                    new Splide( '.splide',{
+                                        autoWidth: true,
+                                        pagination: false,
+                                    } ).mount();
 
-                                        $(".category-button").click(function () {
-                                            $(".category-button").removeClass("uk-active");
-                                            $(this).addClass("uk-active");
-                                        });
-
-                                        $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
-                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
-                                            // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
-                                        });
-
-                                        $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
-                                            $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","30px");
-                                            // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
-                                        });
-
-                                        altair_uikit.reinitialize_grid_margin();
-
-
-
+                                    $(".category-button").click(function () {
+                                        $(".category-button").removeClass("uk-active");
+                                        $(this).addClass("uk-active");
                                     });
+
+                                    $("#ecommerce_category_bar").on("active.uk.sticky",function (e) {
+                                        $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","0");
+                                        // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",$(".uk-navbar-brand").outerWidth());
+                                    });
+
+                                    $("#ecommerce_category_bar").on("inactive.uk.sticky",function (e) {
+                                        $("#ecommerce_category_bar").closest(".uk-sticky-placeholder").css("margin-bottom","30px");
+                                        // $("#ecommerce_category_bar .pos-item-category-container").css("margin-left",0);
+                                    });
+
+                                    altair_uikit.reinitialize_grid_margin();
+
+
+
                                 });
                             });
                         });
                     });
-
                 });
+
             });
 
         });
 
     };
-    $rootScope.navigator_init = function(){
-        Models.script_load("static/app/assets/js/ng-functions/navigator.js",function () {
-            $scope.$applyAsync(function () {
-                $timeout(function () {
 
-                });
-            });
-        });
-
-    };
     $rootScope.navigation_generator = function($location){
         $scope.path_array = $location.path().split("/");
         $scope.path_array.shift();
@@ -663,16 +652,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             onInitialize:function () {
                 let that = this;
                 Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
-                    $timeout(function () {
-                        Models.get_categories($http,$rootScope,function (categories) {
-                            categories.forEach(function (item) {
-                                item.label = item.tag;
-                                item.value = item.tag;
-                                that.addOption(item);
-                            });
-
-                            $rootScope.shopping_url_updater.set_search_param_from_url();
+                    Models.get_categories($http,$rootScope,function (categories) {
+                        categories.forEach(function (item) {
+                            item.label = item.tag;
+                            item.value = item.tag;
+                            that.addOption(item);
                         });
+
+                        $rootScope.shopping_url_updater.set_search_param_from_url();
                     });
                 });
 
