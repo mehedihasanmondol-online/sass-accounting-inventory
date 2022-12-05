@@ -26,7 +26,7 @@
                                     </div>
                                     <div ng-if="block.block_type == 'item'" class="products-item section-block-item" ng-init="item=block">
                                         <a href="item-details/((item | item_url_id : basic_info.software_info.item_additional_fields))">
-                                            <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'"></div>
+                                            <div ng-include="'templates/app/body-parts/single-item-card.html?version=((AppVersion))'" ></div>
                                         </a>
 
                                     </div>
@@ -34,7 +34,7 @@
                                 </li>
 
                             </ul>
-                            <div ng-init="section_slider_uikit( ((section.id)) )"></div>
+                            <!--<div ng-init="section_slider_uikit( ((section.id)) )"></div>-->
                         </div>
 
                         <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-previous" data-uk-slider-item="previous"></a>
