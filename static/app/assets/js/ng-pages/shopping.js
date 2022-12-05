@@ -61,10 +61,10 @@ app.register.controller("shopping",['$scope','$http','$rootScope','service','$lo
         $timeout(function () {
             let slider = $("#slider_"+id).closest(".section-slider");
             Models.image_size_adjustment();
-            UIkit.slider(slider,{autoplayInterval: '5000'});
+            UIkit.slider(slider,{infinite:true,autoplay:true,autoplayInterval: '5000'});
 
             $scope.section_block_height_set();
-        });
+        },2000);
     };
 
     $scope.brand_slider_uikit = function(){

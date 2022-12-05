@@ -660,6 +660,10 @@ class BranchItem
         $sql .= " and branch_items.branch_id = :branch_id  ";
         $sql_data[':branch_id'] = $this->assistant->client->logged_branch_id();
 
+        if ($shopping){
+            $ecommerce_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->ecommerce_branch_name);
+            $sql_data[':branch_id'] = $ecommerce_branch['branch_id'] ?? '';
+        }
 
         if ($branch_item_ids){
             $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
