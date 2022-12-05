@@ -878,6 +878,18 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             Models.init_requirement();
         });
 
+        if (!$rootScope.item_categories.length){
+            Models.script_load("static/app/assets/js/ng-functions/category-tag.js",function () {
+                $timeout(function () {
+                    Models.get_categories($http, $rootScope, function (categories) {
+                        $scope.$applyAsync(function () {
+                            $rootScope.item_categories = categories;
+                        });
+                    });
+                },500);
+            });
+        }
+
 
         $rootScope.ecommerce_search_switch = 1;
         $timeout(function () {
