@@ -26,140 +26,144 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
         }
     };
 
+    let rating_instance;
+
     $scope.review_table_load = function(){
         Models.data_table_resource(function () {
-            Models.handlebars_resource(function () {
-                $timeout(function () {
-                    $scope.columnDefs = [];
-                    $scope.order = [];
-                    let page_name = Models.page_name($location);
-                    $scope.query_data = {
-                        item_id:$scope.item.item_id
-                    };
+            rating_instance.script_load(function () {
+                Models.handlebars_resource(function () {
+                    $scope.$applyAsync(function () {
+                        $timeout(function () {
+                            $scope.columnDefs = [];
+                            $scope.order = [];
+                            let page_name = Models.page_name($location);
+                            $scope.query_data = {
+                                item_id:$scope.item.item_id
+                            };
 
-                    $scope.page_title = "Item reviews";
-                    $scope.collection_name = "item_reviews";
-                    $scope.columnDefs = [
-                        {
-                            targets:0,
-                            render:function (data) {
-                                data.time = moment(data.time).format("MMMM Do YYYY");
-                                return Handlebars.compile($(".review-template").html() || "")(data);
-                            },
-                            orderable:false
-                        },
-                    ];
-
-                    $scope.table_columns_format = [
-                        {
-                            label:null,
-                            name:"Review"
-                        },
-                    ];
-
-
-                    // make table required format
-                    $scope.column_format = [];
-                    let i = 0;
-                    for(let item of $scope.table_columns_format){
-                        let ob = {
-                            data:item.label
-                        };
-                        if (item.label === null){
-                            ob.defaultContent = "";
-                        }
-                        // if label is time sortable by time assign
-                        if (Models.connection) {
-                            if (item.label === "time") {
-                                $scope.order = [[i, 'desc']]
-                            }
-                        }
-                        if (!Models.connection){
-                            if (item.label === "time"){
-                                $scope.order = [[i,'desc']]
-                            }
-                        }
-
-                        $scope.column_format.push(ob);
-                        i++;
-                    }
-                    let data = {
-                        "columns": "*",
-                        "sql":"",
-                        "sql_data": {},
-                        "table_name":$scope.collection_name,
-                        "data_table":true
-                    };
-
-                    Object.assign(data,$scope.query_data);
-                    let data_object = Models.retrive_request_object("request_data_list()");
-                    data_object['query_data']=JSON.stringify(data);
-                    // console.log(data_object);
-                    // let form_data = Models.form_data_maker("",data_object);
-                    $timeout(function () {
-                        let options = {
-                            "processing": true,
-                            "serverSide": true,
-                            "ajax":{
-                                url:"request",
-                                data:data_object,
-                            },
-                            "columns":$scope.column_format,
-                            "columnDefs":$scope.columnDefs,
-                            "order":$scope.order,
-                            pressExport:function (e, dt, node, config) {
-                                let params = dt.ajax.params();
-                                let options = {
-                                    table_name:$scope.collection_name,
-                                    limit:0,
-                                    skip:params.start,
-                                    data:{
-                                        title:$scope.page_title,
-                                    },
-                                };
-
-                                Models.export_data_from_data_table($http,options);
-                            },
-                            onTableInit:function (table) {
-                                $timeout(function () {
-                                    $(".dataTables_filter [type='search']").attr("placeholder", "Search...");
-                                    $(".item-review-table .dt_colVis_buttons,.item-review-table #dt_tableHeeshab_filter").addClass("uk-hidden");
-                                },500);
-
-                            }
-                        };
-                        let table = altair_datatables.dt_tableHeeshab(options);
-                        if (table !== undefined){
-                            table.on("draw",function (e,dt) {
-                                let rating_instance = Models.rating_plugin();
-                                rating_instance.init({
-                                    enabled: false,
-                                    starHeight: 16,
-                                    step: true,
-                                    element:".rating"
-                                });
-                                $(".total-review").text(dt.json.recordsTotal);
-
-                                rating_instance.script_load(function () {
-                                    dt.json.data.forEach(function (item) {
-                                        $timeout(function () {
+                            $scope.page_title = "Item reviews";
+                            $scope.collection_name = "item_reviews";
+                            $scope.columnDefs = [
+                                {
+                                    targets:0,
+                                    render:function (data) {
+                                        data.time = moment(data.time).format("MMMM Do YYYY");
+                                        setTimeout(function () {
                                             rating_instance.rating({
                                                 enabled: false,
                                                 starHeight: 16,
                                                 step: true,
-                                                element:"#review_rating_" + item.id
+                                                element:"#review_rating_" + data.id+":not(.rapStar)"
                                             });
                                         },2000);
 
-                                    })
-                                });
+
+                                        return Handlebars.compile($(".review-template").html() || "")(data);
+                                    },
+                                    orderable:false
+                                },
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:null,
+                                    name:"Review"
+                                },
+                            ];
+
+
+                            // make table required format
+                            $scope.column_format = [];
+                            let i = 0;
+                            for(let item of $scope.table_columns_format){
+                                let ob = {
+                                    data:item.label
+                                };
+                                if (item.label === null){
+                                    ob.defaultContent = "";
+                                }
+                                // if label is time sortable by time assign
+                                if (Models.connection) {
+                                    if (item.label === "time") {
+                                        $scope.order = [[i, 'desc']]
+                                    }
+                                }
+                                if (!Models.connection){
+                                    if (item.label === "time"){
+                                        $scope.order = [[i,'desc']]
+                                    }
+                                }
+
+                                $scope.column_format.push(ob);
+                                i++;
+                            }
+                            let data = {
+                                "columns": "*",
+                                "sql":"",
+                                "sql_data": {},
+                                "table_name":$scope.collection_name,
+                                "data_table":true
+                            };
+
+                            Object.assign(data,$scope.query_data);
+                            let data_object = Models.retrive_request_object("request_data_list()");
+                            data_object['query_data']=JSON.stringify(data);
+                            // console.log(data_object);
+                            // let form_data = Models.form_data_maker("",data_object);
+                            $timeout(function () {
+                                let options = {
+                                    "processing": true,
+                                    "serverSide": true,
+                                    "ajax":{
+                                        url:"request",
+                                        data:data_object,
+                                    },
+                                    "columns":$scope.column_format,
+                                    "columnDefs":$scope.columnDefs,
+                                    "order":$scope.order,
+                                    pressExport:function (e, dt, node, config) {
+                                        let params = dt.ajax.params();
+                                        let options = {
+                                            table_name:$scope.collection_name,
+                                            limit:0,
+                                            skip:params.start,
+                                            data:{
+                                                title:$scope.page_title,
+                                            },
+                                        };
+
+                                        Models.export_data_from_data_table($http,options);
+                                    },
+                                    onTableInit:function (table) {
+                                        $timeout(function () {
+                                            $(".dataTables_filter [type='search']").attr("placeholder", "Search...");
+                                            $(".item-review-table .dt_colVis_buttons,.item-review-table #dt_tableHeeshab_filter").addClass("uk-hidden");
+                                        },500);
+
+                                    }
+                                };
+                                let table = altair_datatables.dt_tableHeeshab(options);
+                                if (table !== undefined){
+                                    table.on("draw",function (e,dt) {
+
+                                        rating_instance.rating({
+                                            enabled: false,
+                                            starHeight: 16,
+                                            step: true,
+                                            element:".rating"
+                                        });
+                                        $(".total-review").text(dt.json.recordsTotal);
+
+                                    });
+                                }
 
                             });
-                        }
-
+                        },200)
                     });
-                },200)
-            })
+
+                })
+            });
+
 
         });
     };
@@ -295,7 +299,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
 
                         });
-                        let rating_instance = Models.rating_plugin();
+                        rating_instance = Models.rating_plugin();
                         rating_instance.init({
                             enabled: false,
                             starHeight: 16,

@@ -181,7 +181,10 @@ class Item
         $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
-        $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
+        if ($this->barcode){
+            $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
+
+        }
 
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->ecommerce_branch_name);
