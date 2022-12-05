@@ -108,13 +108,19 @@ class ProductSectionBlock
         foreach ($result as $index => $item){
             $result[$index]['start_time_text'] = $this->assistant->time->text_date_time("",$item['start_time']);
             $result[$index]['end_time_text'] = $this->assistant->time->text_date_time("",$item['end_time']);
-            $result[$index] = array_merge($item,$array_instance->query_in_array($branch_items,array(
-                "branch_item_id" => $item['description']
-            )));
 
+            if ($item['block_type'] == "item"){
+                $branch_item = $array_instance->query_in_array($branch_items,array(
+                    "branch_item_id" => $item['description']
+                ));
+                $result[$index] = array_merge($item,$branch_item);
+                if (!$branch_item){
+                    unset($result[$index]);
+                }
+            }
         }
 
-        return $result;
+        return array_values($result);
     }
 
     public function data_table_format_list($requirement=array()){

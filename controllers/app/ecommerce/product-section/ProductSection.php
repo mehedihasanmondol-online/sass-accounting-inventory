@@ -96,8 +96,7 @@ class ProductSection
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['blocks'] = $block_instance->get_product_section_blocks($item['id']);
                 $debugger->data[$index]['block_per_line_sm'] = round($item['block_per_line'] / 2);
-
-                if ($array_instance->query_in_array($debugger->data[$index]['blocks'],array("block_type" => "item"))){
+                if ($array_instance->filter_in_array($debugger->data[$index]['blocks'],array("block_type" => "item"))){
                     $debugger->data[$index]['block_per_line_xs'] = round($item['block_per_line'] / 3);
                     if ($item['block_per_line'] > 1 and $debugger->data[$index]['block_per_line_xs'] < 2){
                         $debugger->data[$index]['block_per_line_xs'] = 2;
