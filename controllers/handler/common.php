@@ -203,9 +203,6 @@ class common extends db
                     } catch (PDOException $e) {
                         $return_object['errors'][] = $e->getMessage();
                     }
-
-
-
                     if (!$latest_db_schema){
                         $return_object['errors'][] = "Latest database schema empty";
                     }
@@ -220,12 +217,10 @@ class common extends db
                     // compare together and make expected query
                     foreach ($latest_db_schema as $latest_table_schema){
                         $table_name = $latest_table_schema['table_name'];
-
                         $filter_keys = array(
                             "table_name" => $table_name
                         );
                         $old_table_schema = $array_instance->filter_in_array($old_db_schema,$filter_keys,false);
-
                         // if old table not found as current table name
                         if (!$old_table_schema){
 
@@ -336,7 +331,6 @@ class common extends db
                         // if any change into old and latest table schema
                         elseif($latest_table_schema != $old_table_schema){
 
-
                             $update_params = array();
                             $auto_increment = "";
 
@@ -347,13 +341,8 @@ class common extends db
                                 $old_column_filter_keys = array(
                                     "Field" => $column_name
                                 );
-
                                 $old_column = $array_instance->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
                                 if ($old_column != $column){
-                                    if ($column_name == 'response_url'){
-
-                                        (new ExecutionPrintAssistant())->print_array($column);
-                                    }
                                     $column_type = $column['Type'];
                                     $type_explode = explode("(",rtrim($column_type,")"));
                                     $type_name = $type_explode[0];
@@ -423,11 +412,6 @@ class common extends db
                             }
                             else{
                                 $auto_increment = "";
-                            }
-
-                            if ($table_name == 'payments'){
-
-                                (new ExecutionPrintAssistant())->print_array($update_query);
                             }
 
                             // make index query
