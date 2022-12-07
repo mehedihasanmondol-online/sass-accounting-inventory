@@ -10,7 +10,7 @@ class OnlineReceiptCollection
 {
     public $assistant;
 
-    public $customer_id = "";
+    public $receiver_id = "";
     public $response_url = "";
     public $amount = "";
     public $document_id = "";
@@ -25,7 +25,7 @@ class OnlineReceiptCollection
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'customer_id' => 'required',
+            'receiver_id' => 'required',
             'response_url' => 'required',
             'amount' => 'required|positive_number|numeric',
         ];
@@ -44,16 +44,16 @@ class OnlineReceiptCollection
     }
 
     public function form_data_collection(){
-        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
         $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
         $this->amount = $_REQUEST['amount'] ?? $this->amount;
+
+        $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->online_payment_branch_name);
+        $this->assistant->client->set_logged_branch($default_branch['branch_id'] ?? '');
         return true;
     }
 
     public function add_receipt(){
-        $_REQUEST['note'] = 'Online collection';
         $_REQUEST['issue_date'] = date("Y-m-d");
-        $_REQUEST['receiver_id'] = $this->customer_id;
 
         $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('online_collection'));
         $_REQUEST['amount'] = array($this->amount);
@@ -68,7 +68,7 @@ class OnlineReceiptCollection
     public function add_payment(){
         $_REQUEST['document_id'] = $this->document_id;
         $_REQUEST['amount'] = $this->amount;
-        $_REQUEST['reconciliation_payment'] = 1;
+        $_REQUEST['bank_reconciliation'] = 1;
         return (new Payment($this->assistant->crud->connection))->add();
 
     }

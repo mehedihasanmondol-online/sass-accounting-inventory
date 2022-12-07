@@ -47,9 +47,9 @@ class BankCash
         }
     }
 
-    function get_bank_cashes($branch_id){
+    function get_bank_cashes($branch_id,$with_assign=true){
         $debugger = new Debugger();
-        $debugger->data = (new AccountHead())->bank_type_heads($branch_id);
+        $debugger->data = (new AccountHead())->bank_type_heads($branch_id,$with_assign);
         $debugger->status = 1;
         return $debugger;
     }

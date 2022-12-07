@@ -306,6 +306,7 @@ class Payment
         $this->transaction_number = $_REQUEST['transaction_number'] ?? $this->transaction_number;
         $this->reconciliation_payment = 0;
         $this->reconciliation_payment = $_REQUEST['bank_reconciliation'] ?? $this->reconciliation_payment;
+        $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
         $this->user_id = $this->assistant->client->logged_user_id();
         $this->active = 1;
         if ($this->reconciliation_payment){
@@ -876,6 +877,8 @@ class Payment
                         }
                     }
 
+                    $this->request_to_response_url();
+
                     $debugger_instance->add_property('payment_status',$this->assign_payment_status());
 
                     $this->payment_status = $debugger_instance->payment_status;
@@ -1058,7 +1061,12 @@ class Payment
                         if (!$generate_accounts->status){
                             $debugger_instance->merge_issues_from_other($generate_accounts);
                         }
+
                     }
+
+                    $this->update_properties($this->document_id);
+
+                    $this->request_to_response_url();
 
 
                     $this->assign_payment_status();
@@ -1090,6 +1098,26 @@ class Payment
 
 
         return $debugger_instance;
+    }
+
+
+    public function request_to_response_url(){
+
+        if ($this->response_url){
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $this->response_url);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+            if (!$status){
+                throw new Exception("Errors from invoice package set");
+
+            }
+        }
     }
 
     public function delete($document_id){

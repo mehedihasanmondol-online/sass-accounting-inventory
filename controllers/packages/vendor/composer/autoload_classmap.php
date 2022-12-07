@@ -967,6 +967,7 @@ return array(
     'OneSheet\\ExcelFinalizer' => $baseDir . '/customization/onesheet-excel-file-maker/Finalizer.php',
     'OneSheet\\ExcelSheetFile' => $baseDir . '/customization/onesheet-excel-file-maker/SheetFile.php',
     'OneSheet\\ExcelWriter' => $baseDir . '/customization/onesheet-excel-file-maker/Writer.php',
+    'OnlineReceiptCollection' => $baseDir . '/../app/receipt/voucher/OnlineReceiptCollection.php',
     'OpeningBalanceBankCashOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceBankCashOption.php',
     'OpeningBalanceSheetMaker' => $baseDir . '/../app/item/OpeningBalanceSheetMaker.php',
     'OpeningBalanceStockOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',

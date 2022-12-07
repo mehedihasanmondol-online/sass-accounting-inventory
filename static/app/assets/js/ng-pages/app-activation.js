@@ -21,6 +21,7 @@ app.register.controller("app_activation",['$scope','$http','$rootScope','service
 
 
                 Models.request_sender($http,"other","domain_payment_address",function (response) {
+                    console.log(response)
                     $scope.payment_address = response.data;
                 },["'"+$scope.balance.customer_mobile+"'"]);
             }

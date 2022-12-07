@@ -1248,6 +1248,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OneSheet\\ExcelFinalizer' => __DIR__ . '/../..' . '/customization/onesheet-excel-file-maker/Finalizer.php',
         'OneSheet\\ExcelSheetFile' => __DIR__ . '/../..' . '/customization/onesheet-excel-file-maker/SheetFile.php',
         'OneSheet\\ExcelWriter' => __DIR__ . '/../..' . '/customization/onesheet-excel-file-maker/Writer.php',
+        'OnlineReceiptCollection' => __DIR__ . '/../..' . '/../app/receipt/voucher/OnlineReceiptCollection.php',
         'OpeningBalanceBankCashOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceBankCashOption.php',
         'OpeningBalanceSheetMaker' => __DIR__ . '/../..' . '/../app/item/OpeningBalanceSheetMaker.php',
         'OpeningBalanceStockOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',

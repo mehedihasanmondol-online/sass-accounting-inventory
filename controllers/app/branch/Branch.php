@@ -40,6 +40,7 @@ class Branch
 
     public $default_branch_name = "Store delivery";
     public $ecommerce_branch_name = "Website";
+    public $online_payment_branch_name = "Online payment";
 
     public $recommended_names = array();
 

@@ -28,7 +28,7 @@ class WebSiteHandShack
     {
         if ((new Server())->is_localhost()){
             $this->site_address = "http://localhost/";
-            $this->app_site_address = "http://app.localhost/";
+            $this->app_site_address = "http://accounting-inventory.com/";
         }
 
         if (isset($_SESSION['domain_config'])){
@@ -160,9 +160,8 @@ class WebSiteHandShack
             $raw_response = curl_exec($curl);
             $response = json_decode($raw_response,true);
             $status = $response['status'] ?? 0;
-
             if ($status){
-                $response['data'] = $this->site_address."payment/".$response['data']['user_id'];
+                $response['data'] = $this->site_address."packages/".(new Client())->main_domain()."/".$response['data']['user_id'];
                 return $response;
             }
         }catch (Exception $exception){

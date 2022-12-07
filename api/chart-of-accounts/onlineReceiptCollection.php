@@ -12,7 +12,7 @@ require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST"){
-    $response = new OnlineReceiptCollection();
+    $response = (new OnlineReceiptCollection())->add();
 }
 elseif ($_SERVER["REQUEST_METHOD"] == "GET"){
 

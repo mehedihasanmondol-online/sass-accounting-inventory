@@ -1052,7 +1052,7 @@ Models.user_menu_init = function($http,$rootScope,call_back){
 
             let main_menus = Models.filter_in_array(data,{[controller_type]:1,active:1},true);
 
-            if (main_menus !== undefined && $rootScope.basic_info.logged_user_id !==undefined){
+            if (main_menus.length && Models.logged_user_id($rootScope)){
                 let parent_menus = Models.custom_filter(main_menus,"parent_id",0,true);
                 let menu_list = [];
                 for (let x in parent_menus){

@@ -22,6 +22,7 @@ trait PaymentTrait{
     public $time = "";
     public $payment_mode = "";
     public $reconciliation_payment = "";
+    public $response_url = "";
 }
 
 class Payment
@@ -51,6 +52,7 @@ class PaymentView extends Payment {
         $this->bank_id = "payments.bank_id";
         $this->document_id_of = "payments.document_id_of";
         $this->active = "payments.active";
+        $this->response_url = "payments.response_url";
     }
 }
 
