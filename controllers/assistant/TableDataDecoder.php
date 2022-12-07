@@ -28,6 +28,7 @@ class TableDataDecoder
             "store_locator_scan_range",
             "sms_expiration_minute",
             "user_location_activity",
+            "app_balance_view",
         );
         $this->json_params = array(
             "construction_mode",

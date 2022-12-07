@@ -2023,6 +2023,7 @@ class Menu
         $setting_instance->update_branch_types_property();
         $setting_instance->update_required_document_property();
         $setting_instance->update_pos_property();
+        $setting_instance->update_app_balance_view_property();
 
         foreach ($setting_instance->branch_types as $branch_type => $value){
             if (!$value){
@@ -2079,6 +2080,14 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+
+        if (!$setting_instance->app_balance_view){
+            $index = $array_instance->index_number_in_array($list,"link","app-activation");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         if (!$setting_instance->user_location_activity){
             $index = $array_instance->index_number_in_array($list,"link","user-location-activity");

@@ -61,6 +61,7 @@
             $setting_instance->set_manufacture_item_additional_field();
             $setting_instance->update_engagement_property();
             $setting_instance->update_sms_expiration_minute_property();
+            $setting_instance->update_app_balance_view_property();
             return $setting_instance->get_all_setting();
         }
 

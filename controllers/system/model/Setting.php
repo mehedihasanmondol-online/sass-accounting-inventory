@@ -109,6 +109,9 @@ class ItemAdditionalFieldsSettingPropertyView{
 class StoreLocatorSettingPropertyView{
     public $store_locator = true;
 }
+class AppBalanceSettingPropertyView{
+    public $app_balance_view = true;
+}
 
 class DoctorAndPatientSettingPropertyView{
     public $doctor_and_patient = true;

@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 4.5;
+    public $appVersion = 4.6;
 
 
     public $title = "digitCare ERP";
@@ -54,6 +54,7 @@ class Setting
     public $pos_print_view = array();
     public $store_locator = array();
     public $sms_expiration_minute = 5;
+    public $app_balance_view = 1;
 
 
     public $file = "";
@@ -268,6 +269,12 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_app_balance_view_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
+
 
 
     function update_required_document_property(){
@@ -355,6 +362,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StoreLocatorSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }
