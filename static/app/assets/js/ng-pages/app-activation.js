@@ -2,6 +2,7 @@
 app.register.controller("app_activation",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.activation_process = 'start';
     $scope.balance_checking = 1;
+    $scope.payment_address = '';
 
     Models.get_basic_info($http,$rootScope,function () {
         $timeout(function () {
@@ -17,6 +18,11 @@ app.register.controller("app_activation",['$scope','$http','$rootScope','service
             if (response.status){
                 $scope.balance = response.data;
                 $scope.balance.invoice_balance_expire_text = moment($scope.balance.invoice_balance_expire).format('MMMM Do YYYY, h:mm:ss a');
+
+
+                Models.request_sender($http,"other","domain_payment_address",function (response) {
+                    $scope.payment_address = response.data;
+                },["'"+$scope.balance.customer_mobile+"'"]);
             }
         });
 

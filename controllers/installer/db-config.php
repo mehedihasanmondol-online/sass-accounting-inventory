@@ -10,16 +10,19 @@
 	    protected $db_name = "admin_digitcare";
 	    protected $db_user_name = "admin_digitcare";
 	    protected $db_password = "x34KxcGsTV";
+	    protected $default_db = true;
 
 	    public function __construct()
         {
             if (file_exists(PROJECT_ROOT.'.env')){
+
                 $arr = M1\Env\Parser::parse(file_get_contents(PROJECT_ROOT.'.env'));
                 if(isset($arr['DB_NAME'])){
                     $this->db_host = $arr['DB_HOST'] ?? '';
                     $this->db_name = $arr['DB_NAME'] ?? '';
                     $this->db_user_name = $arr['DB_USER_NAME'] ?? '';
                     $this->db_password = $arr['DB_USER_PASSWORD'] ?? '';
+                    $this->default_db = false;
                 }
                 elseif(($arr['S_MODE'] ?? false)){// SASS mode
                     if (isset($_REQUEST['server_support'])){

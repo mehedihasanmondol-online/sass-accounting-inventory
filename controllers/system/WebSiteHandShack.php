@@ -9,6 +9,7 @@
 class WebSiteHandShack
 {
     public $site_address = "https://digit.care/";
+    public $app_site_address = "https://app.digit.care/";
     public $customer_id = 0;
 
     public $default_config = array(
@@ -27,6 +28,7 @@ class WebSiteHandShack
     {
         if ((new Server())->is_localhost()){
             $this->site_address = "http://localhost/";
+            $this->app_site_address = "http://app.localhost/";
         }
 
         if (isset($_SESSION['domain_config'])){
@@ -143,6 +145,33 @@ class WebSiteHandShack
         return $debugger->conclusion();
 
     }
+
+    public function domain_payment_address($mobile){
+        $debugger = new Debugger();
+        $debugger->data = "";
+        try{
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $this->app_site_address.'api/user/customerByMobile.php?mobile='.$mobile);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+
+            if ($status){
+                $response['data'] = $this->site_address."payment/".$response['data']['user_id'];
+                return $response;
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger->conclusion();
+
+    }
+
 
     public function decrement_app_balance(){
         $debugger = new Debugger();

@@ -353,6 +353,8 @@ class Profile
 
     }
 
+
+
     public function is_email_exist(){
         $sql = " where email = :email and active != :active ";
 
@@ -369,6 +371,19 @@ class Profile
             return false;
         }
         return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data);
+
+    }
+
+    public function profile_by_mobile($mobile){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
+        $sql = " where mobile like :mobile and active != :active ";
+
+        $sql_data = array(
+            ":mobile" => "%".substr($mobile,-10),
+            ":active" => 2,
+        );
+
+        return $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data);
 
     }
 

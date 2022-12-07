@@ -1052,4 +1052,10 @@ class other{
 
     }
 
+    public function domain_payment_address($mobile){
+        return (new WebSiteHandShack())->domain_payment_address($mobile);
+
+    }
+
+
 }

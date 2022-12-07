@@ -1,0 +1,121 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: mhnoy
+ * Date: 12/7/2022
+ * Time: 6:16 AM
+ */
+
+class OnlineReceiptCollection
+{
+    public $assistant;
+
+    public $customer_id = "";
+    public $response_url = "";
+    public $amount = "";
+    public $document_id = "";
+
+    public function __construct($connection = null)
+    {
+
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function form_data_validator(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'customer_id' => 'required',
+            'response_url' => 'required',
+            'amount' => 'required|positive_number|numeric',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
+        $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
+        $this->amount = $_REQUEST['amount'] ?? $this->amount;
+        return true;
+    }
+
+    public function add_receipt(){
+        $_REQUEST['note'] = 'Online collection';
+        $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['receiver_id'] = $this->customer_id;
+
+        $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('online_collection'));
+        $_REQUEST['amount'] = array($this->amount);
+
+        $receipt_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
+        $result = $receipt_instance->add();
+        $this->document_id = $receipt_instance->document_id;
+
+        return $result;
+    }
+
+    public function add_payment(){
+        $_REQUEST['document_id'] = $this->document_id;
+        $_REQUEST['amount'] = $this->amount;
+        $_REQUEST['reconciliation_payment'] = 1;
+        return (new Payment($this->assistant->crud->connection))->add();
+
+    }
+
+
+    public function add(){
+        $debugger = new Debugger();
+
+        try{
+            $validation = $this->form_data_validator();
+            if (!$validation->status){
+                $debugger->merge_issues_from_other($validation);
+            }
+            else{
+                $this->form_data_collection();
+
+                new MysqlTransaction(function ($transaction) use(&$debugger){
+
+                    $receipt = $this->add_receipt();
+                    if ($receipt->status){
+                        $debugger->data = $receipt->data;
+                        $payment = $this->add_payment();
+                        if (!$payment->status){
+                            $debugger->merge_issues_from_other($payment);
+                        }
+                    }
+                    else{
+                        $debugger->merge_issues_from_other($receipt);
+                    }
+
+                    if (!$debugger->issue_found()){
+                        $debugger->status = 1;
+                        $transaction->status = 1;
+                        $debugger->add_message('Collection request received');
+                    }
+
+
+                },function ($transaction) use(&$debugger){
+                    $debugger->add_error($transaction->error);
+                },$this->assistant->crud->connection);
+
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+}
