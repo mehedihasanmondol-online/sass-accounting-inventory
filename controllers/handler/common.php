@@ -347,12 +347,13 @@ class common extends db
                                 $old_column_filter_keys = array(
                                     "Field" => $column_name
                                 );
-                                if ($column_name == 'response_url'){
 
-                                    (new ExecutionPrintAssistant())->print_array($column);
-                                }
                                 $old_column = $array_instance->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
                                 if ($old_column != $column){
+                                    if ($column_name == 'response_url'){
+
+                                        (new ExecutionPrintAssistant())->print_array($column);
+                                    }
                                     $column_type = $column['Type'];
                                     $type_explode = explode("(",rtrim($column_type,")"));
                                     $type_name = $type_explode[0];
@@ -422,6 +423,11 @@ class common extends db
                             }
                             else{
                                 $auto_increment = "";
+                            }
+
+                            if ($table_name == 'payments'){
+
+                                (new ExecutionPrintAssistant())->print_array($update_query);
                             }
 
                             // make index query
