@@ -203,6 +203,9 @@ class common extends db
                     } catch (PDOException $e) {
                         $return_object['errors'][] = $e->getMessage();
                     }
+
+                    (new ExecutionPrintAssistant())->print_array($requirement);
+                    
                     if (!$latest_db_schema){
                         $return_object['errors'][] = "Latest database schema empty";
                     }
@@ -341,6 +344,9 @@ class common extends db
                                 $old_column_filter_keys = array(
                                     "Field" => $column_name
                                 );
+                                if ($column_name == 'response_url'){
+
+                                }
                                 $old_column = $array_instance->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
                                 if ($old_column != $column){
                                     $column_type = $column['Type'];
