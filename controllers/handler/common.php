@@ -336,9 +336,6 @@ class common extends db
                         // if any change into old and latest table schema
                         elseif($latest_table_schema != $old_table_schema){
 
-                            if ($table_name == "payments"){
-                                (new ExecutionPrintAssistant())->print_array($latest_table_schema);
-                            }
 
                             $update_params = array();
                             $auto_increment = "";
@@ -352,6 +349,7 @@ class common extends db
                                 );
                                 if ($column_name == 'response_url'){
 
+                                    (new ExecutionPrintAssistant())->print_array($column);
                                 }
                                 $old_column = $array_instance->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
                                 if ($old_column != $column){
