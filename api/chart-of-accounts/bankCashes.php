@@ -15,7 +15,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
 }
 elseif ($_SERVER["REQUEST_METHOD"] == "GET"){
-    $response = (new BankCash())->get_bank_cashes(null,false);
+    $assistant = new CommonAssistant();
+    $default_branch = (new Branch($assistant->crud->connection))->default_branch((new Branch($assistant->crud->connection))->online_payment_branch_name);
+
+    $response = (new BankCash())->get_bank_cashes($default_branch['branch_id'] ?? '',true);
 
 }
 else{
