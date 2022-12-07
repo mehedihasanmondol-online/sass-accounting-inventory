@@ -220,9 +220,7 @@ class common extends db
                     // compare together and make expected query
                     foreach ($latest_db_schema as $latest_table_schema){
                         $table_name = $latest_table_schema['table_name'];
-                        if ($table_name == "payments"){
-                            (new ExecutionPrintAssistant())->print_array($latest_table_schema);
-                        }
+
                         $filter_keys = array(
                             "table_name" => $table_name
                         );
@@ -338,6 +336,9 @@ class common extends db
                         // if any change into old and latest table schema
                         elseif($latest_table_schema != $old_table_schema){
 
+                            if ($table_name == "payments"){
+                                (new ExecutionPrintAssistant())->print_array($latest_table_schema);
+                            }
 
                             $update_params = array();
                             $auto_increment = "";
