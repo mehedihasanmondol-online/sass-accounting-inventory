@@ -34,6 +34,7 @@
                         $this->db_name = $_SESSION['domain_config']['db_name'];
                         $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
                         $this->db_password = $_SESSION['domain_config']['db_password'];
+                        $this->default_db = false;
                     }
                     else{
                         try{
@@ -43,6 +44,7 @@
                             $this->db_name = $_SESSION['domain_config']['db_name'] ?? '';
                             $this->db_user_name = $_SESSION['domain_config']['db_user_name'] ?? '';
                             $this->db_password = $_SESSION['domain_config']['db_password'] ?? '';
+                            $this->default_db = false;
 
                         }catch (Exception $exception){
 
