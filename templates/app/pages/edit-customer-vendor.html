@@ -71,8 +71,8 @@
                                             <input class="md-input" id="user_name" type="text" name="contact_person"  required value="((user.contact_person))">
                                         </div>
                                         <div class="uk-width-medium-1-2">
-                                            <label>2nd contact</label>
-                                            <input class="md-input" type="tel" name="second_contact" value="((user.second_contact))">
+                                            <label>Other contact</label>
+                                            <textarea class="md-input" name="second_contact">((user.second_contact))</textarea>
                                         </div>
                                         <div class="uk-width-medium-1-2" ng-if="doctor_and_patient && user_type == 'customer'">
                                             <div class="uk-form-row">
