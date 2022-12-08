@@ -23,6 +23,7 @@ trait PaymentTrait{
     public $payment_mode = "";
     public $reconciliation_payment = "";
     public $response_url = "";
+    public $image = "";
 }
 
 class Payment
@@ -70,6 +71,7 @@ class PaymentDataTableView extends Payment {
         $this->time = "payments.time";
         $this->note = "payments.note";
         $this->transaction_number = "payments.transaction_number";
+        $this->image = "payments.image";
     }
 }
 

@@ -24,10 +24,12 @@ class Payment
     public $receiver_id = "";
     public $payment_status = "";
     public $document_member_id = "";
+
     public $advance_payment_adjustment = 0;
 
     public $payment_document_info;
     public $money_receipt_reference = array();
+    public $online_image_url = "";
 
     public function __construct($connection=null)
     {
@@ -273,6 +275,8 @@ class Payment
         $this->assistant->crud->creator("payments",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
+
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
@@ -307,7 +311,9 @@ class Payment
         $this->reconciliation_payment = 0;
         $this->reconciliation_payment = $_REQUEST['bank_reconciliation'] ?? $this->reconciliation_payment;
         $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
+        $this->online_image_url = $_REQUEST['online_image_url'] ?? $this->online_image_url;
         $this->user_id = $this->assistant->client->logged_user_id();
+
         $this->active = 1;
         if ($this->reconciliation_payment){
             $this->active = 0;
@@ -319,6 +325,7 @@ class Payment
 
     public function document_data_collection(){
         $this->payment_document_info->update_properties($this->document_id_of);
+        $this->receiver_id = $this->payment_document_info->receiver_id;
 
         if ($this->payment_document_info->active == 2){
             throw new Exception("Document deleted");
@@ -567,6 +574,31 @@ class Payment
         $accounts_manager_instance->add_registry($document_element_id,$this->payment_document_info->receiver_id,'',$this->amount,$this->description_text,'','',0,$account_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
+    }
+    public function save_image(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        //upload logo image
+        $upload_image = $file_instance->image_uploader("image","payment proof image");
+        if ($upload_image->status){
+            $upload_data = $upload_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_image);
+        }
+
+        if (!$this->image && $this->online_image_url){
+            $this->image = $this->online_image_url;
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
     }
 
     public function assign_payment_status(){
@@ -854,7 +886,14 @@ class Payment
 
             $this->form_data_collection();
             $this->document_data_collection();
+
+            if (!$this->user_id){
+                $this->user_id = $this->receiver_id;
+            }
+
             $this->payment_validation();
+
+            $this->save_image();
 
 
 

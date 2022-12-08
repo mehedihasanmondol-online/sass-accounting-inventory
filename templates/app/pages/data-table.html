@@ -334,6 +334,14 @@
     <script class="mark-save-button" type="dataTableData">
         <button class="md-btn save-marked uk-hidden">Save marked</button>
     </script>
+    <script class="payment-note" type="dataTableData-template">
+        {{note}}
+        {{#ifCond image '!==' ''}}
+        <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'document_{{document_id}}'}">Attachment</button>
+        {{/ifCond}}
+
+    </script>
+
 
     <script class="payment-request-action" type="dataTableData">
         {{#ifCond active '==' "0"}}

@@ -1209,6 +1209,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return template;
                                     }
                                 },
+                                {
+                                    targets:5,
+                                    render:function (data,type,row) {
+                                        return Handlebars.compile($(".payment-note").html() || '')(row);
+                                    }
+                                },
+
 
 
 
