@@ -85,6 +85,14 @@ class ProfileListSaleReferenceSelectizeView extends Profile {
     }
 }
 
+class ProfileListTextMessageView extends Profile {
+
+    public function __construct()
+    {
+        $this->mobile = "profiles.mobile";
+    }
+}
+
 
 class ProfileWithPasswordView extends ProfileView {
     public function __construct()

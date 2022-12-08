@@ -1031,7 +1031,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $rootScope.branch_selectize_visible();
                     }
 
-                    if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'sale_representative'){
+                    if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'customer' || $rootScope.logged_user_type === 'sale_representative'){
                         $rootScope.branch_selectize_hidden();
                     }
 

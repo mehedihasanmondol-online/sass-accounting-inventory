@@ -217,7 +217,12 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                             $scope.page_permission = 0;
 
                             if (Models.logged_user_type($rootScope) === 'customer'){
-                                $location.path("/shopping")
+                                if (Models.software_setting_by_key("ecommerce",$rootScope)){
+                                    $location.path("/shopping");
+                                }
+                                else{
+                                    $location.path("/invoice/sale")
+                                }
                             }
                             else if (Models.logged_user_type($rootScope) === 'vendor'){
                                 $location.path("/bill/purchase")

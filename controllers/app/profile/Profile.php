@@ -263,6 +263,20 @@ class Profile
         return $debugger;
     }
 
+    public function get_profiles_for_text_messages($user_ids){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListTextMessageView());
+
+        $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+
+        $sql = "
+        where profiles.user_id in($join_user_ids) ";
+
+        if (!$user_ids){
+            return array();
+        }
+
+        return $this->assistant->crud->retriever("profiles",$columns,$sql,array(),true);
+    }
 
 
 
