@@ -1052,6 +1052,12 @@ class other{
 
     }
 
+    public function get_page_videos(){
+        return (new WebSiteHandShack())->get_page_videos();
+
+    }
+
+
     public function domain_payment_address($mobile){
         return (new WebSiteHandShack())->domain_payment_address($mobile);
 

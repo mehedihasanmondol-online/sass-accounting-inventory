@@ -6302,7 +6302,20 @@ Models.accounts_selectize = function(options){
         },
     });
 };
+Models.get_page_videos = function ($http,$rootScope,call_back) {
+    if ($rootScope.page_videos !== undefined){
+        call_back($rootScope.page_videos);
+    }
+    else{
+        Models.request_sender($http,"other","get_page_videos",function (data) {
+            if (data.data !== undefined){
+                call_back(data.data);
+                $rootScope.page_videos = data.data;
+            }
+        })
+    }
 
+};
 Models.admin_tag_recommend = function($rootScope){
     let profile_tag_types = [];
     for(let key in $rootScope.basic_info.profile_tag_types){

@@ -1323,6 +1323,27 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         }
     };
 
+
+    $scope.page_video = null;
+    $scope.page_video_suggesion = function(){
+        Models.get_page_videos($http,$rootScope,function (page_videos) {
+            let page_video = Models.filter_in_array(page_videos,{url:Models.page_name($location)});
+            if (page_video){
+                $scope.page_video = 'https://www.youtube.com/embed/' + page_video.video_id + '?rel=0';
+
+                $timeout(function () {
+                    $("#page_video_modal").on("show.uk.modal",function () {
+                        $(this).find("iframe").attr("src",$scope.page_video);
+                    });
+                })
+            }
+            else{
+                $scope.page_video = null;
+            }
+        });
+    };
+
+
     $scope.page_controller = function(){
         $scope.login_page_deactivate();
         Models.offline_db_init($scope,$http,function () {
@@ -1579,6 +1600,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             Models.get_basic_info($http,$rootScope,function (basic_data) {
                 $rootScope.ecommerce_mode_checker();
                 $rootScope.footer_init_permission_checker();
+                $scope.page_video_suggesion();
 
                 Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
                     $timeout(function () {

@@ -286,6 +286,19 @@
 
         </div>
 
+        <div id="page_video_modal" class="uk-modal">
+            <div class="uk-modal-dialog">
+                <button type="button" class="uk-modal-close uk-close"></button>
+                <div class="md-card-head md-bg-grey-900 about-page-video-box">
+                    <div class="uk-cover  uk-height-1-1 transform-origin-50">
+                        <iframe width="100%" src="about:blank" frameborder="0" allowfullscreen style="max-height:100%;min-height: 300px" title="Brand video player"></iframe width="100">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
         <script type="process-template" class="process-template">
             <i class="material-icons close-button">close</i>
             <div class="download-process display-table">

@@ -145,6 +145,30 @@ class WebSiteHandShack
         return $debugger->conclusion();
 
     }
+    public function get_page_videos(){
+        $debugger = new Debugger();
+        try{
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/system/PageVideos.php');
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+
+            if ($status){
+                return $response;
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger->conclusion();
+
+    }
+
 
     public function domain_payment_address($mobile){
         $debugger = new Debugger();

@@ -41,11 +41,12 @@
         <li class="uk-visible-small"  ng-if="ecommerce_mode && !logged_user_type"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
 
         <li class="uk-hidden-small" ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a></li>
-        <li class="uk-visible-small" ng-if="logged_user_type == 'customer' && engagement_switch"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a></li>
+        <li class="uk-visible-small" ng-if="logged_user_type == 'customer' && engagement_switch && !page_video"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light md-icon">message</i></a></li>
 
         <li ><a href="#" ng-if="search_switch" id="main_search_btn" data-uk-tooltip="" title="Search product" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">&#xE8B6;</i></a></li>
 
         <li><a href="#" id="full_screen_toggle" data-uk-tooltip title="Full screen" class="allow-offline uk-visible-large"><i class="material-icons md-24 md-light">fullscreen</i></a></li>
+        <li data-url="((page_video))" data-uk-modal="{target:'#page_video_modal'}" ng-if="page_video"><a href="#" id="help_video_button" data-uk-tooltip title="Help video" class="allow-offline"><i class="material-icons md-24 md-light">ondemand_video</i></a></li>
 
         <li data-uk-dropdown="{mode:'click',pos:'bottom-right'}" ng-if="basic_info.logged_user_id">
             <a href="" class="user_action_image allow-offline"><img class="md-user-image" ng-src="((basic_info.logged_user.image))" alt="Account control"/></a>
