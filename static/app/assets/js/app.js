@@ -1329,13 +1329,16 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         Models.get_page_videos($http,$rootScope,function (page_videos) {
             let page_video = Models.filter_in_array(page_videos,{url:Models.page_name($location)});
             if (page_video){
-                $scope.page_video = 'https://www.youtube.com/embed/' + page_video.video_id + '?rel=0';
+                if (page_video.video_id !== ""){
+                    $scope.page_video = 'https://www.youtube.com/embed/' + page_video.video_id + '?rel=0';
 
-                $timeout(function () {
-                    $("#page_video_modal").on("show.uk.modal",function () {
-                        $(this).find("iframe").attr("src",$scope.page_video);
-                    });
-                })
+                    $timeout(function () {
+                        $("#page_video_modal").on("show.uk.modal",function () {
+                            $(this).find("iframe").attr("src",$scope.page_video);
+                        });
+                    })
+                }
+
             }
             else{
                 $scope.page_video = null;
