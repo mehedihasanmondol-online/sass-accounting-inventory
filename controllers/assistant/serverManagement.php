@@ -326,9 +326,8 @@ class ServerManagement
         try {
 
             $db_info = (new WebSiteHandShack())->get_domain_config();
-            throw new Exception((new ExecutionPrintAssistant())->print_array($db_info));
             $db_engine = "mysql";
-            $db_host = $db_info['db_host'];
+            $db_host = $db_info['mysql_host_name'];
             $db_name = $db_info['db_name'];
             $db_user_name = $db_info['db_user_name'];
             $db_password = $db_info['db_password'];
