@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 }
 elseif ($_SERVER["REQUEST_METHOD"] == "GET"){
     header('Content-Type: application/json');
-    echo json_encode((new other())->main_database_backup());
+    echo json_encode((new other())->main_database_backup(true));
     return;
 }
 else{

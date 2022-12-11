@@ -310,7 +310,7 @@ class other{
         return $table_schema;
     }
 
-    function main_database_backup(){
+    function main_database_backup($domain_force=false){
         $debugger = new Debugger();
 
         if ($this->assistant->client->is_main_domain()){
@@ -328,7 +328,7 @@ class other{
 
                 $file_url = '';
 
-                if ((new Server())->is_online_host()){
+                if ((new Server())->is_online_host() or $domain_force){
                     $folder = 'uploads/export/database';
                     $file_url = $file_instance->folder_maker($folder).(new Client())->main_domain().'_production.sql';
                 }
