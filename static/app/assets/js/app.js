@@ -1327,9 +1327,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $scope.page_video = null;
     $scope.page_video_suggesion = function(){
         Models.get_page_videos($http,$rootScope,function (page_videos) {
-            let page_video = Models.filter_in_array(page_videos,{url:Models.page_name($location)});
-            let page_video2 = Models.filter_in_array(page_videos,{url:Models.page_name($location,[2])});
-            if (page_video || page_video2){
+            let page_video = Models.filter_in_array(page_videos,{url:Models.page_name($location)}) || Models.filter_in_array(page_videos,{url:Models.page_name($location,[2])});
+            if (page_video){
                 if (page_video.video_id !== ""){
                     $scope.page_video = 'https://www.youtube.com/embed/' + page_video.video_id + '?rel=0';
 
