@@ -17,6 +17,11 @@
             if (file_exists(PROJECT_ROOT.'.env')){
 
                 $arr = M1\Env\Parser::parse(file_get_contents(PROJECT_ROOT.'.env'));
+
+                if (($arr['S_MODE'] ?? false) and isset($_REQUEST['server_support'])){
+                    return true;
+                }
+
                 if(isset($arr['DB_NAME'])){
                     $this->db_host = $arr['DB_HOST'] ?? '';
                     $this->db_name = $arr['DB_NAME'] ?? '';
@@ -25,9 +30,6 @@
                     $this->default_db = false;
                 }
                 elseif(($arr['S_MODE'] ?? false)){// SASS mode
-                    if (isset($_REQUEST['server_support'])){
-                        return true;
-                    }
 
                     if (isset($_SESSION['domain_config'])){
                         $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
