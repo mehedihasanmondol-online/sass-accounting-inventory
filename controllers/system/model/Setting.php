@@ -70,6 +70,7 @@ class SettingPropertyView{
     public $service = true;
     public $user_location_activity = true;
     public $ecommerce = true;
+    public $footer_mark = true;
 }
 
 class BranchSettingPropertyView{

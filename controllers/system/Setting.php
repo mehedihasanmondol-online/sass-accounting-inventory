@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 4.9;
+    public $appVersion = 5.0;
 
 
     public $title = "digitCare ERP";
@@ -53,6 +53,7 @@ class Setting
     public $service = array();
     public $pos_print_view = array();
     public $store_locator = array();
+    public $footer_mark = array();
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
 
@@ -73,6 +74,11 @@ class Setting
             "active" => 0,
             "default_process_status" => array(),
         );
+        $this->footer_mark = array(
+            "active" => 1,
+            "mark" => "Powered by digitCare",
+        );
+
 
 
         $this->invoice_optional_inputs = array(
@@ -268,6 +274,7 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+
 
     function update_app_balance_view_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this);

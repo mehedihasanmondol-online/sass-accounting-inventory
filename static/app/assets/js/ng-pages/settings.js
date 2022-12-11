@@ -264,6 +264,28 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
+                        else if (form_type === 'footer_mark'){
+                            other.form_name = this_form;
+                            let active = 0;
+                            let default_process_status = [];
+                            let status = this_form.find("[name='active']").prop("checked");
+                            if (status){
+                                active = 1;
+                            }
+
+                            let obj = {
+                                scan_range:this_form.find("[name='mark']").val() || 1,
+                                active:active
+                            };
+
+                            let value = JSON.stringify(obj);
+                            let data = {
+                                type: "software_"+form_type,
+                                value: value,
+                            };
+                            other.data = data;
+                        }
+
 
 
                         else if (form_type === 'offline'){
