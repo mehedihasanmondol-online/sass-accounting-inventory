@@ -322,7 +322,7 @@ class ServerManagement
         return true;
     }
 
-    function import_db_copy_of($domain,$file_name=""){
+    function import_db_copy_of($domain,$file_url=""){
         try {
 
             $db_info = (new Connection())->db_info();
@@ -333,7 +333,7 @@ class ServerManagement
             $db_password = $db_info['db_password'];
             $dump = new Rah\Danpu\Dump;
             $dump
-                ->file(PROJECT_ROOT.($file_name ? $file_name : 'initializer/export/database/'.$domain.'_production.sql'))
+                ->file($file_url ? $file_url : PROJECT_ROOT.'uploads/export/database/'.$domain.'_production.sql')
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)

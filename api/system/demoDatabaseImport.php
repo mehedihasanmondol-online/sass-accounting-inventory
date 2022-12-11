@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     if (isset($_REQUEST['import_domain'])){
         $server_manager = new ServerManagement();
         try{
-            $db_import = $server_manager->import_db_copy_of($_REQUEST['import_domain'],$_REQUEST['file_name']);
+            $db_import = $server_manager->import_db_copy_of($_REQUEST['import_domain'],$_REQUEST['file_url']);
 
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());

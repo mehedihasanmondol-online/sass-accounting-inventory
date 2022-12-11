@@ -342,6 +342,8 @@ class other{
                 }
                 $debugger->data = $file_url;
 
+                $debugger->add_property("file_url",PROJECT_ROOT.$file_url);
+
                 $dump->start(PROJECT_ROOT.$file_url);
 
             } catch (Exception $e) {
