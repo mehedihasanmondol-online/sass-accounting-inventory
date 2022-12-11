@@ -4,67 +4,8 @@
     use DeviceDetector\DeviceDetector;
     use DeviceDetector\Parser\Device\DeviceParserAbstract;
 
-class common extends db
+class common extends Connection
     {
-        protected $host_of_db;
-        protected $name_of_db;
-        protected $name_of_db_user;
-        protected $password_of_user;
-        public $connection;
-        public $main_domain_connection;
-        public $sub_domain_connection;
-        public $connection_status = 1;
-        public $initial_data;
-
-        function __construct($connection_object=null)
-        {
-            parent::__construct();
-//            global $db_host, $db_name, $db_password, $db_user_name;
-            $this->host_of_db = $this->db_host;
-            $this->name_of_db = $this->db_name;
-            $this->name_of_db_user = $this->db_user_name;
-            $this->password_of_user = $this->db_password;
-            if ((new Server())->is_localhost()){
-                $local_db_info = new local_db();
-                $this->host_of_db = $local_db_info->db_host;
-                $this->name_of_db = $local_db_info->db_name;
-                $this->name_of_db_user = $local_db_info->db_user_name;
-                $this->password_of_user = $local_db_info->db_password;
-                
-            }
-
-            $this->initial_data = new initial_data();
-            /// main domain connection
-            try {
-                $main_domain_pdo = new PDO("mysql:host=$this->host_of_db;dbname=$this->name_of_db", $this->name_of_db_user, $this->password_of_user);
-//                $pdo->exec("set names utf8");
-//                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                $this->main_domain_connection = $main_domain_pdo;
-                $this->connection = $this->main_domain_connection;
-            } catch (PDOException $e) {
-                $this->connection_status = 0;
-                die("Database connection failed");
-            }
-
-
-            if ($connection_object){
-                $this->connection = $connection_object;
-            }
-
-
-
-        }
-
-        function db_info(){
-            $info = array(
-                "db_host" => $this->host_of_db,
-                "db_name" => $this->name_of_db,
-                "db_user_name" => $this->name_of_db_user,
-                "db_password" => $this->password_of_user
-
-            );
-            return $info;
-        }
 
         function get_db_tables_schema($connection=null)
         {

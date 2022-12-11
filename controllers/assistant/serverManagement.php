@@ -322,6 +322,45 @@ class ServerManagement
         return true;
     }
 
+    function import_db_copy_of($domain){
+        try {
+            $connection = new Connection();
+
+            /// clear if before tables found
+            $db_schema = (new common())->get_db_tables_schema($connection->connection);
+            $truncate_tables = array();
+
+            foreach ($db_schema as $table){
+                $truncate_tables[] = "TRUNCATE `".$table['table_name']."`";
+            }
+            if ($truncate_tables){
+                $truncate_sql = join(";",$truncate_tables);
+                $connection->connection->exec($truncate_sql);
+            }
+
+
+            $db_info = $connection->db_info();
+            $db_engine = "mysql";
+            $db_host = $db_info['db_host'];
+            $db_name = $db_info['db_name'];
+            $db_user_name = $db_info['db_user_name'];
+            $db_password = $db_info['db_password'];
+            $dump = new Rah\Danpu\Dump;
+            $dump
+                ->file(PROJECT_ROOT.'initializer/export/database/'.$domain.'_production.sql')
+                ->dsn("$db_engine:dbname=$db_name;host=$db_host")
+                ->user($db_user_name)
+                ->pass($db_password)
+                ->tmp($this->tmp_directory());
+
+            new Rah\Danpu\Import($dump);
+        } catch (Exception $e) {
+            throw new Exception('Import failed with message: ' . $e->getMessage());
+        }
+        return true;
+    }
+
+
     function import_chart_of_accounts(){
         (new ExportAccountsRequirement())->export();
         $import_instance = new ImportAccountsRequirement();
