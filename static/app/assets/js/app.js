@@ -888,6 +888,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         });
 
         $scope.branch_selectize_hidden();
+        $("#footer").removeClass("uk-hidden");
+
     };
 
 
