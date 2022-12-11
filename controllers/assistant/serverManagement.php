@@ -324,22 +324,8 @@ class ServerManagement
 
     function import_db_copy_of($domain,$file_name=""){
         try {
-            $connection = new Connection();
 
-            /// clear if before tables found
-            $db_schema = (new common())->get_db_tables_schema($connection->connection);
-            $truncate_tables = array();
-
-            foreach ($db_schema as $table){
-                $truncate_tables[] = "TRUNCATE `".$table['table_name']."`";
-            }
-            if ($truncate_tables){
-                $truncate_sql = join(";",$truncate_tables);
-                $connection->connection->exec($truncate_sql);
-            }
-
-
-            $db_info = $connection->db_info();
+            $db_info = (new Connection())->db_info();
             $db_engine = "mysql";
             $db_host = $db_info['db_host'];
             $db_name = $db_info['db_name'];
@@ -357,6 +343,24 @@ class ServerManagement
         } catch (Exception $e) {
             throw new Exception('Import failed with message: ' . $e->getMessage());
         }
+        return true;
+    }
+
+    function clear_database(){
+        $connection = new Connection();
+
+        /// clear if before tables found
+        $db_schema = (new common())->get_db_tables_schema($connection->connection);
+        $truncate_tables = array();
+
+        foreach ($db_schema as $table){
+            $truncate_tables[] = "TRUNCATE `".$table['table_name']."`";
+        }
+        if ($truncate_tables){
+            $truncate_sql = join(";",$truncate_tables);
+            $connection->connection->exec($truncate_sql);
+        }
+
         return true;
     }
 
