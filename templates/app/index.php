@@ -273,7 +273,7 @@
         </div>
 
         <div  id="footer" class="uk-hidden">
-            <a href="((basic_info.software_info.footer_mark.link))">((basic_info.software_info.footer_mark.mark))</a>
+            <a target="_blank" href="((basic_info.software_info.footer_mark.link))">((basic_info.software_info.footer_mark.mark))</a>
         </div>
 
 

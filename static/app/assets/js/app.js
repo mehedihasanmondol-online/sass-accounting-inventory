@@ -831,6 +831,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     $rootScope.footer_init_permission_checker();
                 });
             }
+
+            $("#footer").removeClass("uk-hidden");
         })
     };
 
@@ -888,7 +890,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         });
 
         $scope.branch_selectize_hidden();
-        $("#footer").removeClass("uk-hidden");
+
 
     };
 
