@@ -326,6 +326,7 @@ class ServerManagement
         try {
 
             $db_info = (new Connection())->db_info();
+            throw new Exception((new ExecutionPrintAssistant())->print_array($db_info));
             $db_engine = "mysql";
             $db_host = $db_info['db_host'];
             $db_name = $db_info['db_name'];
