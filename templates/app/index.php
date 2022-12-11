@@ -272,7 +272,7 @@
             <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()" ng-if="content_loading_permission"></ng-include>
         </div>
 
-        <div  id="footer" class="uk-hidden">
+        <div  id="footer" class="uk-hidden" ng-if="basic_info.software_info.footer_mark.active">
             <a target="_blank" href="((basic_info.software_info.footer_mark.link))">((basic_info.software_info.footer_mark.mark))</a>
         </div>
 
