@@ -351,17 +351,16 @@ class ServerManagement
 
         /// clear if before tables found
         $db_schema = (new common())->get_db_tables_schema($connection->connection);
-        $truncate_tables = array();
+        $tables = array();
 
         foreach ($db_schema as $table){
-            $truncate_tables[] = "TRUNCATE `".$table['table_name']."`";
-        }
-        if ($truncate_tables){
-            $truncate_sql = join(";",$truncate_tables);
-            $connection->connection->exec($truncate_sql);
+            $tables[] = "`".$table['table_name']."`";
         }
 
-        echo $truncate_sql;
+        if ($tables){
+            $drop_sql = "DROP TABLE IF EXISTS ".join(",",$tables).";";
+            $connection->connection->exec($drop_sql);
+        }
 
         return true;
     }

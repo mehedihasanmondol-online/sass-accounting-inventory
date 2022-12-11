@@ -5,7 +5,6 @@
  * Date: 7/7/2021
  * Time: 9:37 AM
  */
-
 define("PROJECT_ROOT",__DIR__."/../system/../../");
 
 require_once PROJECT_ROOT."api/security.php";
@@ -15,7 +14,7 @@ $response = new Debugger();
 if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $server_manager = new ServerManagement();
     try{
-        $db_import = $server_manager->clear_database();
+        $response->data = $server_manager->clear_database();
 
     }catch (Exception $exception){
         $response->add_error($exception->getMessage());
