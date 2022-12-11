@@ -361,6 +361,8 @@ class ServerManagement
             $connection->connection->exec($truncate_sql);
         }
 
+        echo $truncate_sql;
+
         return true;
     }
 
