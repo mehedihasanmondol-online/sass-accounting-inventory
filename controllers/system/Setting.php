@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 5.0;
+    public $appVersion = 5.1;
 
 
     public $title = "digitCare ERP";
@@ -77,6 +77,7 @@ class Setting
         $this->footer_mark = array(
             "active" => 1,
             "mark" => "Powered by digitCare",
+            "link" => "https://digit.care",
         );
 
 

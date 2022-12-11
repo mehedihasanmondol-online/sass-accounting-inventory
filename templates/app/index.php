@@ -272,8 +272,8 @@
             <ng-include src="'templates/app/body-parts/footer.html'" onload="footer_init()" ng-if="content_loading_permission"></ng-include>
         </div>
 
-        <div id="footer" ng-if="ecommerce_mode" ng-bind-html="((basic_info.software_info.footer_mark.mark))">
-
+        <div id="footer" ng-if="ecommerce_mode" >
+            <a href="((basic_info.software_info.footer_mark.link))">((basic_info.software_info.footer_mark.mark))</a>
         </div>
 
 

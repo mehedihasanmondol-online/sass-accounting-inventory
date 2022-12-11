@@ -1918,4 +1918,5 @@ footer li a {
 }
 #footer {
 	line-height: 30px;
+	position: initial;
 }

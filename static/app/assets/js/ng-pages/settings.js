@@ -274,7 +274,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             }
 
                             let obj = {
-                                scan_range:this_form.find("[name='mark']").val() || 1,
+                                mark:this_form.find("[name='mark']").val(),
+                                link:this_form.find("[name='link']").val(),
                                 active:active
                             };
 
