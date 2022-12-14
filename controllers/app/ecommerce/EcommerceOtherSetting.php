@@ -15,6 +15,7 @@ class EcommerceOtherSetting extends Setting
     public $ecommerce_assurance;
     public $ecommerce_brand_heading;
     public $ecommerce_login_banner;
+    public $ecommerce_assurance_switch = 1;
 
     public function __construct($connection = null)
     {
@@ -140,24 +141,6 @@ class EcommerceOtherSetting extends Setting
         );
         $debugger->data['image_switch'] = intval($debugger->data['image_switch']);
 
-//        if ($image_path){
-//            $server_file = 0;
-//
-//            if (
-//                strlen(strpos($image_path, "http://"))
-//                or
-//                strlen(strpos($image_path, "https://"))
-//            ){
-//                $server_file = 1;
-//            }
-//            else{
-//                $server_file = 1;
-//            }
-//
-//            copy($server_file ? $image_path : PROJECT_ROOT.$image_path,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
-//
-//        }
-
         // description update
         $_REQUEST['type'] = "software_ecommerce_logo";
         $_REQUEST['value'] = json_encode($debugger->data);
@@ -257,6 +240,35 @@ class EcommerceOtherSetting extends Setting
         $_REQUEST['value'] = json_encode($debugger->data);
 
 
+        $switch_update = $this->update_assurance_switch();
+        if (!$switch_update->status){
+            $debugger->add_message('Assurance switch update failed');
+        }
+        else{
+            $debugger->add_property("ecommerce_assurance_switch",intval($switch_update->data));
+        }
+
+        $update = $this->update_from_request();
+
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
+    public function update_assurance_switch(){
+        $debugger = new Debugger();
+
+        $debugger->data = $_REQUEST['active'] ?? 0;
+
+        $_REQUEST['type'] = "software_ecommerce_assurance_switch";
+        $_REQUEST['value'] = $debugger->data;
+
+
         $update = $this->update_from_request();
         if ($update->status){
             $debugger->add_message('Changed has been saved');
@@ -267,6 +279,7 @@ class EcommerceOtherSetting extends Setting
         return $debugger;
 
     }
+
 
 
 

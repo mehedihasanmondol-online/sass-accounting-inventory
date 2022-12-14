@@ -1312,7 +1312,7 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
-                "id" => 195,
+                "id" => 246,
                 "menu_name" => "Patient",
                 "parent_id" => 105,
                 "link" => "patient-report/statement",

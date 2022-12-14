@@ -135,6 +135,7 @@ class EcommercePageSettingPropertyView{
     public $ecommerce_assurance = true;
     public $ecommerce_brand_heading = true;
     public $ecommerce_login_banner = true;
+    public $ecommerce_assurance_switch = true;
 }
 
 

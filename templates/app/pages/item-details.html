@@ -44,7 +44,7 @@
             </div>
 
         </div>
-        <div class="uk-width-medium-5-10 row_id_((item.id)) products-item  item-detail-content" data-product-name="((item.name))" data-id="((item.id))" data-item-id="((item.branch_item_id))">
+        <div class="((basic_info.software_info.ecommerce_assurance_switch | if : 'uk-width-medium-5-10' : 1 : 'uk-width-medium-7-10')) row_id_((item.id)) products-item  item-detail-content" data-product-name="((item.name))" data-id="((item.id))" data-item-id="((item.branch_item_id))">
             <div class="md-card">
                 <div class="md-card-content item-content">
                     <div class="uk-grid uk-grid-divider uk-grid-medium">
@@ -163,7 +163,7 @@
             </div>
 
         </div>
-        <div class="uk-width-medium-2-10">
+        <div class="uk-width-medium-2-10" ng-if="basic_info.software_info.ecommerce_assurance_switch">
             <div class="md-card">
                 <div class="uk-grid ecommerce-assurance uk-padding-top uk-padding-bottom" data-uk-grid-margin="">
                     <div class="uk-width-1-1" ng-repeat="(feature,option) in basic_info.software_info.ecommerce_assurance">

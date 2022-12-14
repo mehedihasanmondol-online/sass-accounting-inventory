@@ -228,7 +228,7 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
                 Models.dropify();
             });
         };
-// social
+
         $scope.assurance_submit = function () {
             let other_data = {
                 form_name:".assurance-form",
@@ -236,11 +236,16 @@ app.register.controller("ecommerce_other_settings",['$scope','$http','$rootScope
             Models.request_sender($http,'update',"update_ecommerce_assurance",function (data) {
                 if (data.status){
                     $scope.software.ecommerce_assurance = data.data;
+                    $scope.software.ecommerce_assurance_switch = data.ecommerce_assurance_switch;
                     Models.notify("Update done");
                 }
                 else{
                     Models.notify("Update failed");
                 }
+                $timeout(function () {
+                    Models.init_requirement();
+                });
+
 
             },[],other_data)
         };

@@ -3,12 +3,12 @@
     <div class="md-card">
         <div class="md-card-content">
             <ul class="uk-tab" data-uk-tab="{connect:'#ecommerce_content'}" id="tabs_1">
-                <li class="uk-active"><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
+                <li><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
 
                 <li><a data-uk-tooltip="" title="Ecommerce page logo" href="#">Logo</a></li>
                 <li><a href="#">Login banner</a></li>
 
-                <li><a href="#">Assurance</a></li>
+                <li class="uk-active"><a href="#">Assurance</a></li>
                 <!--<li><a href="#">Socials</a></li>-->
                 <li><a href="#">Brand heading</a></li>
                 <li><a href="#">Brands</a></li>
@@ -226,23 +226,33 @@
                         <div class="uk-width-medium-8-10">
                             <ul id="tab_assurance" class="uk-switcher uk-margin-small-top">
                                 <li>
-                                    <ul class="md-list md-list-addon">
-                                        <li ng-repeat="(feature,option) in software.ecommerce_assurance">
-                                            <div class="md-list-addon-element">
-                                                <i class="md-list-addon-icon material-icons">((option.icon))</i>
-                                            </div>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">((option.heading))</span>
-                                                <span class="uk-text-small uk-text-muted">((option.description))</span>
-                                            </div>
-                                        </li>
-                                    </ul>
+                                    <div class="uk-grid" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-7-10">
+                                            <ul class="md-list md-list-addon">
+                                                <li ng-repeat="(feature,option) in software.ecommerce_assurance">
+                                                    <div class="md-list-addon-element">
+                                                        <i class="md-list-addon-icon material-icons">((option.icon))</i>
+                                                    </div>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">((option.heading))</span>
+                                                        <span class="uk-text-small uk-text-muted">((option.description))</span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="uk-width-medium-3-10">
+                                            <span class="uk-badge uk-badge-success" ng-if="software.ecommerce_assurance_switch">Active</span>
+                                            <span class="uk-badge" ng-if="!software.ecommerce_assurance_switch">Deactivate</span>
+
+                                        </div>
+                                    </div>
+
 
                                 </li>
                                 <li>
                                     <form class="assurance-form uk-margin-top uk-margin-bottom" data-ng-submit="assurance_submit()">
                                         <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
+                                            <div class="uk-width-medium-8-10">
                                                 <div class="uk-grid" data-uk-grid-margin="" ng-repeat="(feature,options) in software.ecommerce_assurance">
                                                     <div class="uk-width-medium-1-1">
                                                         <h3 class="heading_c">((feature))</h3>
@@ -254,6 +264,13 @@
                                                     </div>
 
                                                 </div>
+
+
+                                            </div>
+                                            <div class="uk-width-medium-2-10">
+                                                <input type="checkbox" ng-if="software.ecommerce_assurance_switch" checked data-switchery id="ecommerce_assurance_switch" name="active" value="1">
+                                                <input type="checkbox" ng-if="!software.ecommerce_assurance_switch" data-switchery id="ecommerce_assurance_switch" name="active" value="1">
+                                                <label for="ecommerce_assurance_switch" class="inline-label">Active</label>
                                             </div>
 
                                         </div>

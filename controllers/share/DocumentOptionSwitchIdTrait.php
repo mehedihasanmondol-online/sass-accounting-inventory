@@ -21,6 +21,7 @@ trait DocumentOptionSwitchIdTrait
         $document_action_instance->check = 7;
         $document_action_instance->delivery = 8;
         $document_action_instance->payment = 9;
+        $document_action_instance->lc = 10;
         $switches = get_object_vars($document_action_instance);
         unset($switches['total_available_action']);
 

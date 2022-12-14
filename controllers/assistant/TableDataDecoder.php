@@ -29,6 +29,7 @@ class TableDataDecoder
             "sms_expiration_minute",
             "user_location_activity",
             "app_balance_view",
+            "ecommerce_assurance_switch",
         );
         $this->json_params = array(
             "footer_mark",
