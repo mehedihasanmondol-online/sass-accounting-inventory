@@ -142,9 +142,6 @@ class SaleDraftClone
         foreach ($support_images as $item){
             foreach (get_object_vars(new \Record\SupportImage\Model\SupportImageView()) as $key => $value){
                 if ($value and ($item[$key] ?? '')){
-                    if ($key == "image"){
-                        $item[$key] = $file_instance->file_copier($item[$key],$this->document_id);
-                    }
                     $support_image_instance->$key = $item[$key];
                 }
             }

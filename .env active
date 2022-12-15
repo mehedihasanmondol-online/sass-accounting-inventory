@@ -1,0 +1,8 @@
+# server mode
+S_MODE=true
+
+#is user uploads file goes to external storage? then which folder use this app define below variable
+# like EXTERNAL_STORAGE=digitcare
+
+EXTERNAL_STORAGE=0
+
