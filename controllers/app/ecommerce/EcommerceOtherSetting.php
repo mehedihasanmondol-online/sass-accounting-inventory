@@ -229,6 +229,7 @@ class EcommerceOtherSetting extends Setting
     public function update_assurance(){
         $debugger = new Debugger();
 
+
         foreach ($this->ecommerce_assurance as $feature => $option){
             $debugger->data[$feature] = $option;
             foreach ($option as $key => $value){
@@ -239,6 +240,8 @@ class EcommerceOtherSetting extends Setting
         $_REQUEST['type'] = "software_ecommerce_assurance";
         $_REQUEST['value'] = json_encode($debugger->data);
 
+        $update = $this->update_from_request();
+
 
         $switch_update = $this->update_assurance_switch();
         if (!$switch_update->status){
@@ -247,8 +250,6 @@ class EcommerceOtherSetting extends Setting
         else{
             $debugger->add_property("ecommerce_assurance_switch",intval($switch_update->data));
         }
-
-        $update = $this->update_from_request();
 
         if ($update->status){
             $debugger->add_message('Changed has been saved');
