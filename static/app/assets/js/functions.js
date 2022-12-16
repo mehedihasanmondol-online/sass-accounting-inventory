@@ -1078,6 +1078,9 @@ Models.user_menu_init = function($http,$rootScope,call_back){
                 }
                 call_back(menu_list);
             }
+            else{
+                call_back([]);
+            }
 
         });
     });

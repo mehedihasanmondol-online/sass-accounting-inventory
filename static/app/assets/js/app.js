@@ -1180,6 +1180,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     // Get main menus data and initiate main menu
                     $scope.menu_init = function(){
                         if ($rootScope.basic_info!== undefined){
+
                             Models.user_menu_init($http,$rootScope,function (menu_list) {
                                 $scope.menus = menu_list;
                                 $timeout(function () {
@@ -1205,6 +1206,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     Models.get_main_menus($http,$rootScope,function (menu_list) {
                         $timeout(function () {
                             $scope.menu_init();
+
 
                             /// save menu list in offline db
                             if (Models.connection){
