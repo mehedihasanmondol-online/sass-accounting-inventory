@@ -553,7 +553,7 @@ class Item
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
         }
         if ($this->item_additional_fields['size']['active']){
-            $sizes = (new ItemSize($this->assistant->crud->connection))->get_multiple_item_sizes($item_ids);
+            $sizes = (new ItemSize($this->assistant->crud->connection))->get_multiple_item_sizes($item_ids,1);
         }
 
 

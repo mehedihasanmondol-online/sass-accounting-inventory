@@ -58,7 +58,7 @@ class ItemSize
         return $result;
     }
 
-    public function get_multiple_item_sizes($item_ids){
+    public function get_multiple_item_sizes($item_ids,$only_active=0){
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -68,6 +68,11 @@ class ItemSize
         where item_sizes.item_id in($join_ids) ";
         $data = array(
         );
+
+        if ($only_active){
+            $sql .= " and item_sizes.active = :active ";
+            $data[':active'] = 1;
+        }
         if (!$item_ids){
             return array();
         }
