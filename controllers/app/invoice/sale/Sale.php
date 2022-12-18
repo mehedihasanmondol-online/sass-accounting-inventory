@@ -1033,8 +1033,7 @@ class Sale
         }
 
         if ($this->settings->ecommerce){
-            $this->total_transport_cost = $this->shipping_calculation();
-
+            $this->total_transport_cost += $this->shipping_calculation();
         }
 
         if ($this->settings->service['active']){
@@ -1565,6 +1564,8 @@ class Sale
         $sale_instance = new Sale($this->assistant->crud->connection);
         $sale_instance->update_properties($this->document_id);
         $this->edit_sale_info = $sale_instance->get_sale();
+
+
         if ($this->document_id){
             $this->grand_total = $sale_instance->grand_total - ($sale_instance->total_labor_cost + $sale_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
             $this->net_payable_amount = $this->grand_total - $sale_instance->flat_discount;
