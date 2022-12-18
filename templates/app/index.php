@@ -278,20 +278,20 @@
 
 
         <!-- message box error -->
-        <div class="md-card message-box uk-hidden-small" >
+        <div class="md-card message-box uk-hidden-small hidden-print" >
             <i class="material-icons message-box-close md-icon">close</i>
             <div class="md-card-content">
 
             </div>
         </div>
-        <div class="footer-informer">
+        <div class="footer-informer hidden-print">
             <div class="content">
 
             </div>
 
         </div>
 
-        <div id="page_video_modal" class="uk-modal">
+        <div id="page_video_modal" class="uk-modal hidden-print">
             <div class="uk-modal-dialog">
                 <button type="button" class="uk-modal-close uk-close"></button>
                 <div class="md-card-head md-bg-grey-900 about-page-video-box">

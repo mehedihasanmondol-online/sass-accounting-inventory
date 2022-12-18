@@ -1495,6 +1495,12 @@ span.fancytree-title .uk-dropdown p {
 		background: rgba(0, 0, 0, 0.085) !important;
 	}
 
+	/*#document_preview .invoice_content{*/
+		/*height:auto !important;*/
+	/*}*/
+
+	footer {page-break-after: avoid;}
+
 
 
 }

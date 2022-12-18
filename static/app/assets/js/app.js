@@ -1342,6 +1342,10 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $("#page_video_modal").on("show.uk.modal",function () {
                             $(this).find("iframe").attr("src",$scope.page_video);
                         });
+                        $("#page_video_modal").on("hide.uk.modal",function () {
+                            $(this).find("iframe").attr("src","about:blank");
+                        });
+
                     })
                 }
 
