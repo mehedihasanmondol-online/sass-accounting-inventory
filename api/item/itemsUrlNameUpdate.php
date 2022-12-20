@@ -12,11 +12,11 @@ require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST"){
-
+    $response = (new ItemUrlNameUpdate())->execute();
 
 }
 elseif ($_SERVER["REQUEST_METHOD"] == "GET"){
-    $response = (new ItemUrlNameUpdate())->execute();
+
 
 }
 else{
