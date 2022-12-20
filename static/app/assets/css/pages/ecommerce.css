@@ -187,3 +187,7 @@
     background-position-y: -76px;
     background-size: 110px;
 }
+
+.xzoom-preview{
+    z-index: 99;
+}
