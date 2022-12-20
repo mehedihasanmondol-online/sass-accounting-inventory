@@ -329,6 +329,7 @@ class ItemSimpleView {
     public function __construct()
     {
         $this->item_id = "items.item_id";
+        $this->name = "items.name";
 
 
     }

@@ -1097,14 +1097,14 @@ class Item
     }
 
     public function generate_url_name(){
-        $url_name = str_replace(" ","-",substr($this->name,0,200));
+        $url_name = strtolower(str_replace(" ","-",substr($this->name,0,200)));
         $last_update_instance = new LastUpdate($this->assistant->crud->connection);
 
         $last_update_instance->update_properties("item_url_name",$url_name,"","");
         $next_amount = intval($last_update_instance->value) + 1;
         $last_update_instance->value = $next_amount;
 
-        $this->url_name = $url_name .($next_amount > 1 ? " ".$next_amount : '');
+        $this->url_name = $url_name .($next_amount > 1 ? "-".$next_amount : '');
         $last_update_instance->assign();
 
 
