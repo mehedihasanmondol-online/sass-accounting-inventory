@@ -217,6 +217,24 @@ class Item
 
     }
 
+    public function update_seo_properties($url_name){
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSEOView());
+        $sql = "
+        where items.url_name = :url_name";
+        $data = array(
+            ":url_name" => $url_name,
+        );
+
+        $result = $this->assistant->crud->retriever("items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
+
     public function get_item_by_barcode($code){
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSimpleView());
         $sql = "

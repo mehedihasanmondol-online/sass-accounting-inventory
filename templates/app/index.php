@@ -109,23 +109,46 @@
 
         <?php endif; ?>
 
-        <?php if ($setting_instance->ecommerce) {
+        <?php
 
+
+        if ($setting_instance->ecommerce) {
             $ecommerce_setting_instance = new EcommerceOtherSetting($setting_instance->assistant->crud->connection);
             $ecommerce_setting_instance->update_ecommerce_property();
             $software_info = array_merge($software_info,$ecommerce_setting_instance->get_ecommerce_setting());
 
+            if((new Page())->get_page_name() == "item-details"){
+                $item_instance = new Item($setting_instance->assistant->crud->connection);
+                $item_instance->update_seo_properties((new Page())->get_page_property());
+                $item_instance->short_description = strip_tags($item_instance->short_description);
+
+                ?>
+                <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.$_SERVER['REQUEST_URI']; ?>" />
+                <meta property="og:type"          content="website" />
+                <meta property="og:title"         content="<?php echo $item_instance->name?>" />
+                <meta property="og:description"   content="<?php echo $item_instance->short_description; ?>" />
+                <meta property="og:image"         content="<?php echo (new FileAction())->file_url($item_instance->image);?>?version=<?php echo $software_info['appVersion'] ?>" />
+                <meta name="description" content="<?php echo $item_instance->short_description?>" />
+                <?php
+            }else{
             ?>
 
-        <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.'' ?>" />
-        <meta property="og:type"          content="website" />
-        <meta property="og:title"         content="<?php echo $software_info['ecommerce_seo']['title']?>" />
-        <meta property="og:description"   content="<?php echo $software_info['ecommerce_seo']['content']?>" />
-        <meta property="og:image"         content="<?php echo (new FileAction())->file_url($software_info['ecommerce_seo']['image']);?>?version=<?php echo $ecommerce_setting_instance->appVersion ?>" />
-        <meta name="description" content="<?php echo $software_info['ecommerce_seo']['content']?>" />
-        <meta name="keywords" content="<?php echo $software_info['ecommerce_seo']['keywords']?>" />
-        <?php echo $software_info['ecommerce_seo']['script'] ?? ''?>
+
+
+            <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.'' ?>" />
+            <meta property="og:type"          content="website" />
+            <meta property="og:title"         content="<?php echo $software_info['ecommerce_seo']['title']?>" />
+            <meta property="og:description"   content="<?php echo $software_info['ecommerce_seo']['content']?>" />
+            <meta property="og:image"         content="<?php echo (new FileAction())->file_url($software_info['ecommerce_seo']['image']);?>?version=<?php echo $ecommerce_setting_instance->appVersion ?>" />
+            <meta name="description" content="<?php echo $software_info['ecommerce_seo']['content']?>" />
+            <?php } ?>
+
+            <meta name="keywords" content="<?php echo $software_info['ecommerce_seo']['keywords']?>" />
+            <?php echo $software_info['ecommerce_seo']['script'] ?? ''?>
         <?php } ?>
+
+
+
 
         <style>
             @media (max-width: 767px) {

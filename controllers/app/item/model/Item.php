@@ -312,6 +312,18 @@ class ItemConfigView {
 
     }
 }
+
+class ItemSEOView {
+    use ItemTrait;
+    public function __construct()
+    {
+        $this->name = "items.name";
+        $this->short_description = "items.short_description";
+        $this->image = "items.image";
+
+    }
+}
+
 class ItemSimpleView {
     use ItemTrait;
     public function __construct()

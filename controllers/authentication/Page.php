@@ -42,8 +42,7 @@ class Page
 
     function is_public_page($request_uri){
         $result = false;
-        $request_page = $request_uri;
-        $request_page = trim($request_page,"/");
+        $request_page = trim($request_uri,"/");
         $explode_page = explode("/",$request_page);
         $root_page = $explode_page[0];
         $public_pages = $this->public_pages;
@@ -53,4 +52,17 @@ class Page
         }
         return $result;
     }
+
+    function get_page_name($request_uri=""){
+        $request_uri = $request_uri ? $request_uri : $_SERVER['REQUEST_URI'];
+        $explode_page = explode("/",trim($request_uri,"/"));
+        return $explode_page[0];
+    }
+
+    function get_page_property($request_uri=""){
+        $request_uri = $request_uri ? $request_uri : $_SERVER['REQUEST_URI'];
+        $explode_page = explode("/",trim($request_uri,"/"));
+        return $explode_page[1];
+    }
+
 }

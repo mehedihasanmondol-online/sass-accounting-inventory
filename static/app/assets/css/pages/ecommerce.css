@@ -164,3 +164,26 @@
 #ecommerce_category_bar.uk-active {
     width: calc(100% - 245px) !important;
 }
+
+.social-icon {
+    height: 30px;
+    width: 30px;
+    display: inline-block;
+}
+.social-icon.twitter {
+    background: url(../../icons/socials.png);
+    background-position: -8px;
+    background-size: 110px;
+}
+.social-icon.facebook {
+    background: url(../../icons/socials.png);
+    background-size: 110px;
+    background-position-x: -8px;
+    background-position-y: -4px;
+}
+.social-icon.pinterest {
+    background: url(../../icons/socials.png);
+    background-position-x: -72px;
+    background-position-y: -76px;
+    background-size: 110px;
+}

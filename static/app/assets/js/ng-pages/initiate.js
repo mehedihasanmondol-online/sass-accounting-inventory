@@ -27,7 +27,7 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
     };
     $scope.main_database_backup = function () {
         Models.request_sender($http,'other','main_database_backup',function (data,status) {
-            console.log(data);
+
             if (data.status){
                 Models.add_action(data,$location);
 

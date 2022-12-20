@@ -3,7 +3,7 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
     Models.get_basic_info($http,$rootScope,function () {
         $scope.cron_types = Models.cron_types($rootScope);
         $scope.url_start = "/crons";
-        $scope.active = "ending_balance_update";
+        $scope.active = "invoice_overdue_reminder";
         $scope.title = "";
         $scope.error = 0;
         if ($scope.cron_types){

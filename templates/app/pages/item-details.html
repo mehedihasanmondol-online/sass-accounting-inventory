@@ -78,6 +78,16 @@
                                     </div>
                                 </div>
 
+                                <div class="uk-display-inline-block uk-button-dropdown uk-margin-large-left" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
+                                    <i class="material-icons md-icon" data-uk-tooltip="" title="Share">share</i>
+                                    <div class="uk-dropdown">
+                                        <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=((item_url))" class="social-icon facebook"></a>
+                                        <a target="_blank" href="https://twitter.com/intent/tweet?url=((item_url))&text=((item.name))" class="social-icon twitter"></a>
+                                        <!--<a target="_blank" href="https://pinterest.com/pin/create/button/?url=((item_url))&media=((item.image))&description=((item.name))" class="social-icon pinterest"></a>-->
+                                    </div>
+                                </div>
+
+
                             </div>
                             <hr class="md-hr uk-grid-divider">
                             <div class="more_content " ng-bind-html="((item.short_description))"></div>

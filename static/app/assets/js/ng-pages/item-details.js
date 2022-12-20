@@ -28,6 +28,8 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
 
     let rating_instance;
 
+    $scope.item_url = "";
+
     $scope.review_table_load = function(){
         Models.data_table_resource(function () {
             rating_instance.script_load(function () {
@@ -195,6 +197,7 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
                 $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                 $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                 $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
+                $scope.item_url = Models.site_protocol($rootScope) + "://" + Models.main_domain($rootScope) + "/item-details/"+$routeParams.item_id;
 
 
                 Models.request_sender($http,"get","ecommerce_item_info",function (data) {
