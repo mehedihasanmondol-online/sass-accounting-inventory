@@ -66,6 +66,7 @@ class SaleQuotation extends SaleDraft
             $draft_document->total_vat= $this->assistant->number->amount($draft_document->total_vat,2);
             $draft_document->total_transport_cost= $this->assistant->number->amount($draft_document->total_transport_cost,2);
             $draft_document->total_labor_cost= $this->assistant->number->amount($draft_document->total_labor_cost,2);
+            $draft_document->discount= $this->assistant->number->amount($draft_document->discount,2);
 
             $draft_document_custom_property_view->different_date = 0;
             $draft_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$draft_document->time);

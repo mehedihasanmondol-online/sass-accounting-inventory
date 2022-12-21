@@ -394,6 +394,11 @@
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
         }
+        function edit_quotation_draft(){
+            $request_instance = new SaleDraftEdit();
+            return $request_instance->edit()->conclusion();
+        }
+
         function edit_purchase_draft(){
             $request_instance = new PurchaseDraftEdit();
             return $request_instance->edit()->conclusion();

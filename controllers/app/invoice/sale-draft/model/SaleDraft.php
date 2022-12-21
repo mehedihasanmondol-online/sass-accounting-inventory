@@ -54,6 +54,7 @@ class SaleDraftView extends SaleDraft {
         $this->total_labor_cost = "invoice_draft_sales.total_labor_cost";
         $this->total_transport_cost = "invoice_draft_sales.total_transport_cost";
         $this->due_day = "invoice_draft_sales.due_day";
+        $this->other_note = "invoice_draft_sales.other_note";
     }
 }
 
@@ -83,7 +84,7 @@ class SaleDraftRequisitionDocumentView extends SaleDraftView {
     public $creator_id = "documents.creator_id";
     public $branch_id = "documents.branch_id";
     public $document_type = "documents.type as document_type";
-    public $document_type_option = "documents.type as document_type_option";
+    public $document_type_option = "documents.type_option as document_type_option";
     public $member_id = "documents.member_id";
     public $time = "documents.time";
 

@@ -437,6 +437,12 @@
             $request_instance = new SaleDraftClone();
             return $request_instance->draft_to_sale()->conclusion();
         }
+
+        function quotation_to_invoice(){
+            $request_instance = new SaleDraftClone();
+            return $request_instance->quotation_to_sale()->conclusion();
+        }
+
         function draft_to_purchase(){
             $request_instance = new PurchaseDraftClone();
             return $request_instance->draft_to_Purchase()->conclusion();

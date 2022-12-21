@@ -1494,7 +1494,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit cash sales draft
-                                        else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
+                                        else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
                                             let edit_data = $('#document_edit_form').data();
                                             let document_id = edit_data.document_id;
                                             let logged_user_type = Models.logged_user_type($rootScope);
@@ -1559,10 +1559,23 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 document_save_process = 1;
                                                 let function_name = "edit_cash_sale_draft";
                                                 let send_type = "update";
-                                                if (button_name === "save_invoice"){
-                                                    function_name = "draft_to_invoice";
-                                                    send_type = "post";
+
+                                                if ($scope.quotation_mode){
+                                                    function_name = "edit_quotation_draft";
                                                 }
+
+                                                if (button_name === "save_invoice"){
+                                                    send_type = "post";
+                                                    if ($scope.quotation_mode){
+                                                        function_name = "quotation_to_invoice";
+                                                    }
+                                                    else{
+                                                        function_name = "draft_to_invoice";
+                                                    }
+
+                                                }
+
+
                                                 Models.request_sender($http,send_type,function_name,function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){

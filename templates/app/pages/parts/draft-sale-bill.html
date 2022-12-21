@@ -739,6 +739,13 @@
 
                 </div>
 
+                {{#ifCond document_type_option '==' '46'}}
+                <div class="uk-width-medium-1-1">
+                    <label>Other note</label>
+                    <input class="md-input" name="other_note" type="text"  value="{{other_note}}">
+                </div>
+                {{/ifCond}}
+
 
 
             </div>
@@ -1189,8 +1196,20 @@
                         purchase
                         {{/ifCond}}
 
+
+
+
                     </button>
-                    <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save draft</button>
+                    <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save
+
+                        {{#ifCond document_type_option '==' '46'}}
+                        quotation
+                        {{/ifCond}}
+
+                        {{#ifCond document_type_option '!==' '46'}}
+                        draft
+                        {{/ifCond}}
+                    </button>
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
 
                 </div>
