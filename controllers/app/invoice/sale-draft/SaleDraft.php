@@ -59,6 +59,18 @@ class SaleDraft extends Sale
             $data[':document_id'] = $document_id;
         }
 
+        //// quotation document
+        if ($this->document_type_option_id == 46){
+            $sql .= ' and  documents.type_option = :type_option  ';
+            $data[':type_option'] = 46;
+        }
+        else{
+            $sql .= ' and  documents.type_option != :type_option  ';
+            $data[':type_option'] = 46;
+        }
+
+
+
         if ($receiver_id){
             $sql .= ' and documents.receiver_id = :receiver_id ';
             $data[':receiver_id'] = $receiver_id;
@@ -85,6 +97,8 @@ class SaleDraft extends Sale
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
         }
+
+
 
         if ($search_keyword){
             $sql .= " and 

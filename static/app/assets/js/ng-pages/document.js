@@ -27,6 +27,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 $scope.doc_type = 'invoice';
 
                                 $scope.requisition_mode = 0;
+                                $scope.quotation_mode = 0;
                                 $scope.distributor_id = Models.logged_user_id($rootScope);
 
                                 $scope.current_date = moment().format("YYYY-MM-DD");
@@ -104,6 +105,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/draft-sale-bill.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"quotation",
+                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                        add_button:true,
+                                    },
+
                                     {
                                         type: "invoice",
                                         option:"requisition",
@@ -333,6 +341,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.requisition_mode = 1;
                                 }
 
+
+
+
+
                                 let url_document_sub_type = $routeParams.document_sub_type || $scope.default_document_sub_type;
 
                                 if (logged_user_type !== "system_designer"){
@@ -345,6 +357,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 }
                                 else{
                                     $scope.default_document_sub_type = url_document_sub_type;
+                                }
+
+                                if ($scope.default_document_sub_type === "quotation"){
+                                    $scope.quotation_mode = 1;
                                 }
 
 
@@ -738,6 +754,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if ($scope.requisition_mode){
                                     $scope.query_data.requisition_mode = $scope.requisition_mode;
                                 }
+                                if ($scope.quotation_mode){
+                                    $scope.query_data.quotation_mode = $scope.quotation_mode;
+                                }
+
 
 
 
@@ -850,7 +870,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.document_sub_type){
                                         /// add cash sales invoice
-                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft"  || $scope.document_sub_type === "requisition" ){
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation"  || $scope.document_sub_type === "requisition" ){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved
@@ -919,6 +939,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 if (button_name === "save_draft"){
                                                     function_name = "add_invoice_draft";
                                                 }
+
                                                 if ($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
                                                     function_name = "add_invoice_draft";
                                                 }
@@ -927,6 +948,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     function_name = "add_requisition";
                                                     other.data.requisition_mode = 1;
                                                 }
+
+                                                if ($scope.quotation_mode){
+                                                    function_name = "add_quotation";
+                                                    other.data.quotation_mode = 1;
+                                                }
+
 
 
                                                 Models.request_sender($http,"post",function_name,function (data) {

@@ -1386,6 +1386,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleMeta' => __DIR__ . '/../..' . '/../interface/invoice/sale/SaleMeta.php',
         'SaleOrder' => __DIR__ . '/../..' . '/../app/invoice/sale-order/SaleOrder.php',
         'SaleOrderItem' => __DIR__ . '/../..' . '/../app/invoice/sale-order/SaleOrderItem.php',
+        'SaleQuotation' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleQuotation.php',
+        'SaleQuotationOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/SaleQuotationOptionSwitch.php',
         'SaleRecord' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleRecord.php',
         'SaleReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/SaleReport.php',
         'SaleRepresentative' => __DIR__ . '/../..' . '/../app/profile/SaleRepresentative.php',

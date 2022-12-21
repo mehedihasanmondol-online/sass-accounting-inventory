@@ -49,6 +49,7 @@ trait SaleTrait{
     public $shipping_address = "";
     public $courier_id = "";
     public $courier_area = "";
+    public $other_note = "";
 }
 class Sale
 {

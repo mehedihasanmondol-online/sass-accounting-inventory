@@ -58,6 +58,7 @@ class SaleDraftItem
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = invoice_draft_sale_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
         left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_draft_sale_items.branch_item_size_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 

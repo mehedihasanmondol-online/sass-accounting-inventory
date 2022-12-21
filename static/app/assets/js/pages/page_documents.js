@@ -268,6 +268,7 @@ altair_documents  = {
                         manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                         doctor_and_patient:Models.software_setting_by_key('doctor_and_patient',$scope.root),
                     };
+                    console.log(context)
                     let user_type = "customer";
                     if ($scope.doc_type === "bill"){
                         user_type = "vendor";
@@ -328,7 +329,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "draft"  ||$scope.document_sub_type === "requisition" ||$scope.document_sub_type === "purchase"){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" ||$scope.document_sub_type === "requisition" ||$scope.document_sub_type === "purchase"){
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
@@ -462,7 +463,7 @@ altair_documents  = {
                 e.preventDefault();
                 altair_md.card_show_hide($document_card,insert_form,function () {
                     show_form(function () {
-                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
+                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition"){
 
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -1032,7 +1033,7 @@ altair_documents  = {
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }
 
-                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
+                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition"){
                                                     setTimeout(function () {
                                                         invoice_calculation.calculation();
                                                     },500);
@@ -1140,7 +1141,7 @@ altair_documents  = {
                         data_list
                     };
 
-                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'requisition'){
+                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'requisition'){
                         other.data.selling_price = this_service.find("[name='new_rate']").val();
                         other.data.purchase_price = 1;
                     }
@@ -1541,7 +1542,7 @@ altair_documents  = {
                 $scope.http = $http;
 
                 let item_create = false;
-                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'purchase'){
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'purchase'){
                     item_create = true;
                 }
 
@@ -1612,7 +1613,7 @@ altair_documents  = {
                 $scope.http = $http;
 
                 let service_create = false;
-                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'purchase'){
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'purchase'){
                     service_create = true;
                 }
 
@@ -2956,7 +2957,7 @@ altair_documents  = {
 
                             change_calculator.calculation();
                         }
-                        else if($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
+                        else if($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition"){
                             altair_documents.invoice_bill_form_requirement($scope,$http,true);
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -2975,7 +2976,7 @@ altair_documents  = {
                             altair_documents.requisition_form_requirement($scope,$http,true);
                         }
 
-                        if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft'  )){
+                        if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation'  )){
 
                             $('#lc').on('ifChecked', function(event){
                                 $(".lc-field").removeClass("uk-hidden");

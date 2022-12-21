@@ -367,6 +367,12 @@
             return $request_instance->add()->conclusion();
 
         }
+        function add_quotation(){
+            $request_instance = new SaleQuotation();
+            return $request_instance->add()->conclusion();
+
+        }
+
 
         function add_invoice_clone(){
             $request_instance = new SaleDraftClone();

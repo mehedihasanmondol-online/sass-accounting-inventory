@@ -1105,6 +1105,8 @@ return array(
     'SaleMeta' => $baseDir . '/../interface/invoice/sale/SaleMeta.php',
     'SaleOrder' => $baseDir . '/../app/invoice/sale-order/SaleOrder.php',
     'SaleOrderItem' => $baseDir . '/../app/invoice/sale-order/SaleOrderItem.php',
+    'SaleQuotation' => $baseDir . '/../app/invoice/sale/SaleQuotation.php',
+    'SaleQuotationOptionSwitch' => $baseDir . '/../app/document/document-type-options/invoice-types/switches/SaleQuotationOptionSwitch.php',
     'SaleRecord' => $baseDir . '/../app/invoice/sale/SaleRecord.php',
     'SaleReport' => $baseDir . '/../app/chart-of-accounts/report/SaleReport.php',
     'SaleRepresentative' => $baseDir . '/../app/profile/SaleRepresentative.php',

@@ -1190,6 +1190,7 @@ class Sale
         $this->courier_area = $_REQUEST['area'] ?? $this->courier_area;
         $this->courier_id = $_REQUEST['courier'] ?? $this->courier_id;
         $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
+        $this->other_note = $_REQUEST['other_note'] ?? $this->other_note;
 
         $this->vat = $_REQUEST['vat'] ?? $this->vat;
         $this->vat = empty($this->vat) ? 0 : $this->vat;
