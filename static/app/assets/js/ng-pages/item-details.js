@@ -181,157 +181,170 @@ app.register.controller("item_details",['$scope','$http','$rootScope','service',
         "static/app/assets/js/ng-functions/image_size.js",
         "static/app/assets/js/plugins/Lightweight-jQuery-Read-More-Link-Plugin-Readmore-js/readmore.js"
     ],function () {
-        $scope.$applyAsync(function () {
-            Models.get_basic_info($http,$rootScope,function () {
-                if (Models.logged_user_type($rootScope) !== "auditor"){
-                    $scope.customize_permission = 1;
-                }
-                let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
-                if (invoice_optional_inputs){
-                    if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
-                        $scope.vat_switch = 1;
+        Models.clip_board_resource(function () {
+            $scope.$applyAsync(function () {
+                Models.get_basic_info($http,$rootScope,function () {
+                    if (Models.logged_user_type($rootScope) !== "auditor"){
+                        $scope.customize_permission = 1;
                     }
+                    let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
+                    if (invoice_optional_inputs){
+                        if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
+                            $scope.vat_switch = 1;
+                        }
 
 
-                }
-                $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
-                $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
-                $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
-                $scope.item_url = Models.site_protocol($rootScope) + "://" + Models.main_domain($rootScope) + "/item-details/"+$routeParams.item_id;
+                    }
+                    $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+                    $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
+                    $scope.item_url = Models.site_protocol($rootScope) + "://" + Models.main_domain($rootScope) + "/item-details/"+$routeParams.item_id;
 
 
-                Models.request_sender($http,"get","ecommerce_item_info",function (data) {
-                    $scope.item = data;
-                    $scope.item.size_field_show = 1;
-                    $scope.item_loaded = 1;
-                    $rootScope.ecommerce_route = [
-                        {
-                            link:"/shopping",
-                            name:"Shopping",
-                            click_able:true
-                        },
-                        {
-                            link:"/shopping/"+$routeParams.item_id,
-                            name:$scope.item.name,
-                            click_able:false
-                        },
+                    Models.request_sender($http,"get","ecommerce_item_info",function (data) {
+                        $scope.item = data;
+                        $scope.item.size_field_show = 1;
+                        $scope.item_loaded = 1;
+                        $rootScope.ecommerce_route = [
+                            {
+                                link:"/shopping",
+                                name:"Shopping",
+                                click_able:true
+                            },
+                            {
+                                link:"/shopping/"+$routeParams.item_id,
+                                name:$scope.item.name,
+                                click_able:false
+                            },
 
-                    ];
+                        ];
 
-                    $rootScope.rows.push(data);
-                    $timeout(function () {
-                        $('.more_content').readmore({
-                            speed: 100,
-                            collapsedHeight: 140,
-                            heightMargin: 10,
-                            moreLink: '<a href="#">Read More</a>',
-                            lessLink: '<a href="#">Close</a>',
-                            embedCSS: true,
-                            blockCSS: 'display: block; width: 100%;',
-                            startOpen: false,
-                            blockProcessed: function() {},
-                            beforeToggle: function(){},
-                            afterToggle: function(){
+                        $rootScope.rows.push(data);
+                        $timeout(function () {
+                            $('.more_content').readmore({
+                                speed: 100,
+                                collapsedHeight: 140,
+                                heightMargin: 10,
+                                moreLink: '<a href="#">Read More</a>',
+                                lessLink: '<a href="#">Close</a>',
+                                embedCSS: true,
+                                blockCSS: 'display: block; width: 100%;',
+                                startOpen: false,
+                                blockProcessed: function() {},
+                                beforeToggle: function(){},
+                                afterToggle: function(){
+                                    if ($window.width() >= 768){
+                                        $scope.main_content_height_set();
+
+                                    }
+                                }
+                            });
+
+                            $("#tabs_1").on("change.uk.tab",function (event,active) {
+                                $(".item-review-table .md-card-content").css({
+                                    "padding-top": "0px"
+                                });
+                                let tab_name = active.find("a").text();
+                                if (tab_name.toLowerCase() === "review"){
+                                    $(".item-review-table").removeClass("uk-hidden");
+                                    let rating_instance = Models.rating_plugin();
+                                    rating_instance.init({
+                                        enabled: false,
+                                        starHeight: 16,
+                                        step: true,
+                                        element:".rating"
+                                    });
+                                    rating_instance.init({
+                                        enabled: false,
+                                        starHeight: 16,
+                                        step: true,
+                                        element:"#rating2"
+                                    })
+                                }
+                                else{
+                                    $(".item-review-table").addClass("uk-hidden");
+                                }
+
+                            });
+
+                            altair_md.checkbox_radio();
+                            altair_forms.switches();
+
+                            if (Number(data.promotion_status)){
+                                Models.countdown_plugin().init({
+                                    end_time:data.promotion_end_time,
+                                    onFinish:function () {
+                                        $route.reload();
+                                    }
+                                });
+                            }
+                            Models.image_zoom_plugin().init({},function (instance) {
+                                altair_uikit.reinitialize_grid_margin();
                                 if ($window.width() >= 768){
                                     $scope.main_content_height_set();
-
                                 }
-                            }
-                        });
 
-                        $("#tabs_1").on("change.uk.tab",function (event,active) {
-                            $(".item-review-table .md-card-content").css({
-                                "padding-top": "0px"
-                            });
-                            let tab_name = active.find("a").text();
-                            if (tab_name.toLowerCase() === "review"){
-                                $(".item-review-table").removeClass("uk-hidden");
-                                let rating_instance = Models.rating_plugin();
-                                rating_instance.init({
-                                    enabled: false,
-                                    starHeight: 16,
-                                    step: true,
-                                    element:".rating"
+                                $(".video-thumbnail").on("mouseenter",function () {
+                                    let video_preview = $(".video-preview");
+                                    let video_link = $(this).attr("data-video-link");
+                                    video_preview.removeClass("uk-hidden");
+                                    $(".xzoom").addClass("uk-hidden");
+                                    if ($(".video-preview").attr("src") === ""){
+                                        video_preview.attr("src",video_link);
+                                        $window.resize();
+                                    }
+                                    $(".xzoom-thumbs").find(".xzoom-gallery").removeClass("xactive");
+                                    $(this).addClass("xactive").css({
+                                        "border-color":"#4aaad2"
+                                    });
                                 });
-                                rating_instance.init({
-                                    enabled: false,
-                                    starHeight: 16,
-                                    step: true,
-                                    element:"#rating2"
-                                })
-                            }
-                            else{
-                                $(".item-review-table").addClass("uk-hidden");
-                            }
+                                $(".video-thumbnail").trigger("mouseenter");
 
-                        });
-
-                        altair_md.checkbox_radio();
-                        altair_forms.switches();
-
-                        if (Number(data.promotion_status)){
-                            Models.countdown_plugin().init({
-                                end_time:data.promotion_end_time,
-                                onFinish:function () {
-                                    $route.reload();
-                                }
-                            });
-                        }
-                        Models.image_zoom_plugin().init({},function (instance) {
-                            altair_uikit.reinitialize_grid_margin();
-                            if ($window.width() >= 768){
-                                $scope.main_content_height_set();
-                            }
-
-                            $(".video-thumbnail").on("mouseenter",function () {
-                                let video_preview = $(".video-preview");
-                                let video_link = $(this).attr("data-video-link");
-                                video_preview.removeClass("uk-hidden");
-                                $(".xzoom").addClass("uk-hidden");
-                                if ($(".video-preview").attr("src") === ""){
-                                    video_preview.attr("src",video_link);
-                                    $window.resize();
-                                }
-                                $(".xzoom-thumbs").find(".xzoom-gallery").removeClass("xactive");
-                                $(this).addClass("xactive").css({
-                                    "border-color":"#4aaad2"
+                                $(".xzoom-gallery").on("mouseenter",function () {
+                                    $(".video-preview").addClass("uk-hidden");
+                                    $(".xzoom").removeClass("uk-hidden");
+                                    $(".video-thumbnail").removeClass("xactive").css({
+                                        "border-color":"#cecece"
+                                    });
                                 });
+
+
                             });
-                            $(".video-thumbnail").trigger("mouseenter");
-
-                            $(".xzoom-gallery").on("mouseenter",function () {
-                                $(".video-preview").addClass("uk-hidden");
-                                $(".xzoom").removeClass("uk-hidden");
-                                $(".video-thumbnail").removeClass("xactive").css({
-                                    "border-color":"#cecece"
-                                });
+                            rating_instance = Models.rating_plugin();
+                            rating_instance.init({
+                                enabled: false,
+                                starHeight: 16,
+                                step: true
+                            });
+                            rating_instance.init({
+                                enabled: false,
+                                starHeight: 16,
+                                step: true,
+                                element:"#rating2"
                             });
 
+                            Models.image_size_adjustment();
+                            let clipboard = new ClipboardJS('.link-copy');
+                            clipboard.on('success', function(e) {
+                                $(e.trigger).attr("title","Link copied");
+                                UIkit.tooltip(e.trigger).show();
+                                setTimeout(function () {
+                                    $(e.trigger).attr("title","Copy to clipboard");
+                                    UIkit.tooltip(e.trigger).hide();
+                                },1000)
+
+                            });
+                            $scope.review_table_load();
+
+
 
                         });
-                        rating_instance = Models.rating_plugin();
-                        rating_instance.init({
-                            enabled: false,
-                            starHeight: 16,
-                            step: true
-                        });
-                        rating_instance.init({
-                            enabled: false,
-                            starHeight: 16,
-                            step: true,
-                            element:"#rating2"
-                        });
-
-                        Models.image_size_adjustment();
-
-                        $scope.review_table_load();
+                    },["'"+item_id+"'"]);
+                });
+            })
+        });
 
 
-
-                    });
-                },["'"+item_id+"'"]);
-            });
-        })
     });
 
 
