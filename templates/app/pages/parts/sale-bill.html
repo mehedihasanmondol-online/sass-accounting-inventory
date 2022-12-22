@@ -442,9 +442,22 @@
                             <td>{{calc @index '+' 1}}. </td>
                             <td>
                                 <span class="uk-text-bold">{{name}}</span>
+                                {{#if ../software_info.item_additional_fields.rack.document_view}}
                                 <span class="uk-display-block hidden-print">
-                                    {{#if ../software_info.item_additional_fields.rack.document_view}} Rack: {{rack}} {{/if}}
+                                     Rack: {{rack}}
                                 </span>
+                                {{/if}}
+
+                                {{#ifCond ../document_type '==' 1}}
+                                    {{#if ../software_info.item_additional_fields.delivery_time.document_view}}
+                                        {{#ifCond delivery_time '>' 0}}
+                                        <span class="uk-display-block hidden-print">
+                                            Delivered in {{delivery_time}} days
+                                        </span>
+                                        {{/ifCond}}
+                                    {{/if}}
+                                {{/ifCond}}
+
                             </td>
 
                             {{#if ../software_info.item_additional_fields.size.document_view}}

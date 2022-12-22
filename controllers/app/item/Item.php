@@ -154,9 +154,9 @@ class Item
         }
 
         $this->images = (new SupportImage($this->assistant->crud->connection))->get_images($this->item_id);
-        
-        
-        
+
+
+
 
 
         return true;
@@ -361,7 +361,7 @@ class Item
         $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
-        $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
+        $this->barcode_blob = $this->barcode ? (new EncryptAction())->barcode_generator($this->barcode) : '';
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }
@@ -1097,7 +1097,7 @@ class Item
     }
 
     public function generate_url_name(){
-        $url_name = strtolower(str_replace(" ","-",substr($this->name,0,200)));
+        $url_name = str_replace(" ","-",(new StringAction())->substr_word($this->name,200));
         $last_update_instance = new LastUpdate($this->assistant->crud->connection);
 
         $last_update_instance->update_properties("item_url_name",$url_name,"","");
@@ -1655,6 +1655,7 @@ class Item
             'barcode' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
+            'delivery_time' => 'required',
             'style' => 'required',
             'rack_id' => 'required',
             'sizes' => 'required',
@@ -1692,6 +1693,10 @@ class Item
         if (!$this->item_additional_fields['barcode']['required']) {
             unset($rules['barcode']);
         }
+        if (!$this->item_additional_fields['delivery_time']['required']) {
+            unset($rules['delivery_time']);
+        }
+
 
 
 
@@ -1831,6 +1836,7 @@ class Item
         $this->short_description = $_REQUEST['short_description'] ?? $this->short_description;
         $this->description = $_REQUEST['description'] ?? $this->description;
         $this->video = $_REQUEST['video'] ?? $this->video;
+        $this->delivery_time = $_REQUEST['delivery_time'] ?? $this->delivery_time;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){

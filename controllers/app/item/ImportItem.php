@@ -77,6 +77,7 @@ class ImportItem
                     "bangla_item_name" => $row[$columns['bangla_item_name']],
                     "barcode" => $row[$columns['barcode']],
                     "active" => $row[$columns['active']],
+                    "delivery_time" => $row[$columns['delivery_time']],
 
                 );
 
@@ -114,6 +115,7 @@ class ImportItem
                 $_REQUEST['brand'] = $item['brand'];
                 $_REQUEST['style'] = $item['style'];
                 $_REQUEST['country_of_origin'] = $item['country_of_origin'];
+                $_REQUEST['delivery_time'] = $item['delivery_time'];
 
 
                 /// group tag id

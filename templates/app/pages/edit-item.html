@@ -48,6 +48,11 @@
                                     <label>Style</label>
                                     <input class="md-input" type="text" name="style" value="((item.style))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.delivery_time.active">
+                                    <label>Delivery day</label>
+                                    <input class="md-input" type="text" name="delivery_time" value="((item.delivery_time))">
+                                </div>
+
 
 
                                 <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size.active">
@@ -204,6 +209,7 @@
                                     <label>Country of origin</label>
                                     <input class="md-input" type="text" name="country_of_origin" value="((item.country_of_origin))">
                                 </div>
+
 
 
 

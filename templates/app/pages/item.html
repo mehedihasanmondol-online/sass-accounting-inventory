@@ -41,6 +41,13 @@
                                                         <span class="uk-text-small uk-text-muted">((item.style)) </span>
                                                     </div>
                                                 </li>
+                                                <li ng-if="item_additional_fields.delivery_time.active">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Delivery day</span>
+                                                        <span class="uk-text-small uk-text-muted">((item.delivery_time)) </span>
+                                                    </div>
+                                                </li>
+
 
                                                 <li ng-if="item_additional_fields.size.active">
                                                     <div class="md-list-content">

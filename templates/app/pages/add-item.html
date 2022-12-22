@@ -34,6 +34,10 @@
                                             <label>Style</label>
                                             <input class="md-input" type="text" name="style" value="">
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.delivery_time.active">
+                                            <label>Delivery day</label>
+                                            <input class="md-input" type="text" name="delivery_time">
+                                        </div>
 
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size.active">
                                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">

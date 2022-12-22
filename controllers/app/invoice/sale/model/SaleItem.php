@@ -91,6 +91,7 @@ class SaleItemDocumentView extends SaleItem {
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
     public $model_number = "items.model_number";
+    public $delivery_time = "items.delivery_time";
     public $code = "items.code";
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
