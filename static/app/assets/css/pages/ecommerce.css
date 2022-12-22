@@ -165,24 +165,6 @@
     width: calc(100% - 245px) !important;
 }
 
-.social-icon {
-    height: 32px;
-    width: 32px;
-    display: inline-block;
-    background-image: url(../../icons/socials.png);
-    background-size: 120px;
-}
-.social-icon.twitter {
-    background-position: -8px;
-}
-.social-icon.facebook {
-    background-position-x: -8px;
-    background-position-y: -4px;
-}
-.social-icon.whatsapp {
-    background-position-x: -44px;
-    background-position-y: -83px;
-}
 
 .xzoom-preview{
     z-index: 99;

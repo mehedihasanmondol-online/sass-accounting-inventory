@@ -60,10 +60,10 @@ class Page
         return $explode_page[0];
     }
 
-    function get_page_property($request_uri=""){
+    function get_page_property($request_uri="",$property_index=1){
         $request_uri = $request_uri ? $request_uri : $_SERVER['REQUEST_URI'];
         $explode_page = explode("/",trim($request_uri,"/"));
-        return $explode_page[1];
+        return $explode_page[$property_index] ?? '';
     }
 
 }

@@ -112,6 +112,8 @@
         <?php
 
 
+
+
         if ($setting_instance->ecommerce) {
             $ecommerce_setting_instance = new EcommerceOtherSetting($setting_instance->assistant->crud->connection);
             $ecommerce_setting_instance->update_ecommerce_property();
@@ -130,7 +132,28 @@
                 <meta property="og:image"         content="<?php echo (new FileAction())->file_url($item_instance->image);?>?version=<?php echo $software_info['appVersion'] ?>" />
                 <meta name="description" content="<?php echo $item_instance->short_description?>" />
                 <?php
-            }else{
+            }
+            elseif((new Page())->get_page_name() == "invoice"  or (new Page())->get_page_name() == "bill" ){
+                $seo_info = array();
+                if ((new Page())->get_page_property() == "sale" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new Sale($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+                if ($seo_info){
+
+
+                ?>
+                <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.$_SERVER['REQUEST_URI']; ?>" />
+                <meta property="og:type"          content="website" />
+                <meta property="og:title"         content="<?php echo $seo_info['title']?>" />
+                <meta property="og:description"   content="<?php echo $seo_info['description']; ?>" />
+                <meta property="og:image"         content="<?php echo $seo_info['image'];?>" />
+                <meta name="description" content="<?php echo $seo_info['description']?>" />
+                <?php }
+            }
+
+
+            else{
             ?>
 
 

@@ -43,6 +43,31 @@ class Document
         return true;
 
     }
+    
+    public function update_properties_by_member_id($member_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentView());
+        $sql = "
+        where documents.member_id = :member_id";
+        $data = array(
+            ":member_id" => $member_id,
+        );
+
+        $result = $this->assistant->crud->retriever("documents",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+        return true;
+
+    }
+
 
     public function get_unpaid_documents($receiver_id,$document_type_option_id=0){
         $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentUnpaidView());

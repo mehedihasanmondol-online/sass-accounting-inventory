@@ -3391,6 +3391,13 @@ altair_documents  = {
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.public_view = $scope.public_view;
                 data.software_info = Models.software_info($scope.root);
+                data.logged_user_id = Models.logged_user_id($scope.root);
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "quotation"){
+                    data.share_url = Models.site_protocol($scope.root) + "://" + Models.main_domain($scope.root) + "/"+$scope.doc_type +"/"+$scope.document_sub_type+"/"+data.member_id+"/1";
+                    data.share_title = data.document_type_option_name + " | "+data.member_id + " at "+data.document_time;
+
+                }
+
 
                 if ($scope.requisition_mode){
                     data.stock_customization = 0;
@@ -4398,6 +4405,19 @@ altair_documents  = {
 
                 info_helper_width(".invoice-changed-info-helper");
                 $(".changed-view-type button:nth-of-type(1)").click();
+
+                if ($(".link-copy").length){
+                    let clipboard = new ClipboardJS('.link-copy');
+                    clipboard.on('success', function(e) {
+                        $(e.trigger).attr("title","Link copied");
+                        UIkit.tooltip(e.trigger).show();
+                        setTimeout(function () {
+                            $(e.trigger).attr("title","Copy to clipboard");
+                            UIkit.tooltip(e.trigger).hide();
+                        },1000)
+
+                    });
+                }
 
 
             },extra_data);
