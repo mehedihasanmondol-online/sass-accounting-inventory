@@ -81,7 +81,7 @@ class TableDataDecoder
                     $software_info[$key] = floatval($filter['value']);
                 }
                 elseif(strlen($array_action->index_number_in_list($this->json_params,$key))){
-                    $software_info[$key] = array_merge($value,json_decode($filter['value'],true));
+                    $software_info[$key] = $array_action->array_merge_recursive_ex($value,json_decode($filter['value'],true));
                 }
                 else{
                     $software_info[$key] = $filter['value'];
