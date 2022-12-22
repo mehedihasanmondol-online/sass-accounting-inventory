@@ -55,8 +55,9 @@ class SaleDraft extends Sale
             ":delete" => 2,
         );
         if ($document_id){
-            $sql .= ' and invoice_draft_sales.document_id = :document_id ';
+            $sql .= ' and (invoice_draft_sales.document_id = :document_id or documents.member_id = :member_id) ';
             $data[':document_id'] = $document_id;
+            $data[':member_id'] = $document_id;
         }
 
         //// quotation document

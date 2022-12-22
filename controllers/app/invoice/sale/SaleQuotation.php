@@ -113,6 +113,59 @@ class SaleQuotation extends SaleDraft
 
     }
 
+    public function get_seo_information($document_id){
+        $seo_data = array(
+            "image" => "",
+            "description" => "",
+            "title" => ""
+        );
+        $sale_item_instance = new SaleDraftItem($this->assistant->crud->connection);
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties_by_member_id($document_id);
+        $this->update_properties($document_instance->document_id);
+
+        $this->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$this->issue_date);
+
+        $this->items = $sale_item_instance->get_requisition_items($document_instance->document_id);
+
+        $invoice_instance = new InvoiceType();
+
+        $filter = (new ArrayAction())->query_in_array($invoice_instance->options,array(
+            "id" => $this->document_type_option_id
+        ));
+        $seo_data['title'] = $filter['name']." | ".$document_instance->member_id." from ".$this->settings->company_name." at ".$this->issue_date;
+
+        $item_lines = array();
+
+        foreach ($this->items as $item){
+            $line_params = array();
+            if ($this->settings->item_additional_fields['size']['active']){
+                $line_params[] = $item['size'];
+            }
+            if ($this->settings->item_additional_fields['inventory_type']['active']){
+                $line_params[] = $item['inventory_type'];
+            }
+            if ($this->settings->item_additional_fields['brand']['active']){
+                $line_params[] = $item['brand'];
+            }
+            if ($this->settings->item_additional_fields['brand']['active']){
+                $line_params[] = $item['brand'];
+            }
+            $item_lines[] = $item['name']." ".join("-",$line_params). " = ".$item['quantity'].$item['unit_name'];
+
+        }
+
+        $seo_data['description'] = join(" , ",$item_lines);
+
+        $seo_data['image'] = (new FileAction())->file_url($this->settings->logo)."?version=".$this->settings->appVersion;
+        $ecommerce_instance = new EcommerceOtherSetting($this->assistant->crud->connection);
+        $ecommerce_instance->update_ecommerce_property();
+        if ($ecommerce_instance->ecommerce_seo['image']){
+            $seo_data['image'] = (new FileAction())->file_url($ecommerce_instance->ecommerce_seo['image'])."?version=".$this->settings->appVersion;
+        }
+        return $seo_data;
+
+    }
 
 
 

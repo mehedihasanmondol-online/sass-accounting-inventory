@@ -139,6 +139,16 @@
                     $seo_info = (new Sale($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
 
                 }
+                elseif ((new Page())->get_page_property() == "quotation" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new SaleQuotation($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+                elseif ((new Page())->get_page_property() == "purchase" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new Purchase($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+
+
                 if ($seo_info){
 
 
@@ -168,9 +178,37 @@
 
             <meta name="keywords" content="<?php echo $software_info['ecommerce_seo']['keywords']?>" />
             <?php echo $software_info['ecommerce_seo']['script'] ?? ''?>
+        <?php }
+
+        elseif((new Page())->get_page_name() == "invoice"  or (new Page())->get_page_name() == "bill" ){
+
+                $seo_info = array();
+                if ((new Page())->get_page_property() == "sale" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new Sale($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+                elseif ((new Page())->get_page_property() == "quotation" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new SaleQuotation($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+                elseif ((new Page())->get_page_property() == "purchase" and (new Page())->get_page_property("",2)){
+                    $seo_info = (new Purchase($setting_instance->assistant->crud->connection))->get_seo_information((new Page())->get_page_property("",2));
+
+                }
+
+
+                if ($seo_info){
+
+                    ?>
+                    <meta property="og:url"           content="<?php echo $protocol.'://'.$main_domain.$_SERVER['REQUEST_URI']; ?>" />
+                    <meta property="og:type"          content="website" />
+                    <meta property="og:title"         content="<?php echo $seo_info['title']?>" />
+                    <meta property="og:description"   content="<?php echo $seo_info['description']; ?>" />
+                    <meta property="og:image"         content="<?php echo $seo_info['image'];?>" />
+                    <meta name="description" content="<?php echo $seo_info['description']?>" />
+                <?php } ?>
+
         <?php } ?>
-
-
 
 
         <style>

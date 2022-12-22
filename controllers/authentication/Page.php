@@ -38,7 +38,9 @@ class Page
         "item-details",
         "page",
         "login-signup",
-        "invoice",
+        "invoice/sale",
+        "invoice/quotation",
+        "bill/purchase",
     );
 
     function is_public_page($request_uri){
@@ -46,9 +48,10 @@ class Page
         $request_page = trim($request_uri,"/");
         $explode_page = explode("/",$request_page);
         $root_page = $explode_page[0];
+        $sub_root_page = $explode_page[0]."/".($explode_page[1] ?? '');
         $public_pages = $this->public_pages;
         $array_action = new ArrayAction();
-        if (strlen($array_action->index_number_in_list($public_pages,$request_page)) or  strlen($array_action->index_number_in_list($public_pages,$root_page))){
+        if (strlen($array_action->index_number_in_list($public_pages,$request_page)) or  strlen($array_action->index_number_in_list($public_pages,$sub_root_page)) or  strlen($array_action->index_number_in_list($public_pages,$root_page))){
             $result = true;
         }
         return $result;

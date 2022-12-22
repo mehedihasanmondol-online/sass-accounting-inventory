@@ -467,7 +467,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "item-details",
         "page",
         "login-signup",
-        "invoice",
+        "invoice/sale",
+        "invoice/quotation",
+        "bill/purchase",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -876,7 +878,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         $rootScope.ecommerce_search_switch = 1;
         $timeout(function () {
-            let double_size_header_pages = ['support','invoice'];
+            let double_size_header_pages = ['support','invoice','bill'];
             if (double_size_header_pages.indexOf(Models.page_name($location)) !== -1){
                 $(".ecommerce-search-bar").addClass("uk-hidden");
                 $("#page_content_inner").css("padding-top","0px");
