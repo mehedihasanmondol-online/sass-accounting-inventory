@@ -38,6 +38,7 @@ class Page
         "item-details",
         "page",
         "login-signup",
+        "invoice",
     );
 
     function is_public_page($request_uri){

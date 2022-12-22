@@ -467,6 +467,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "item-details",
         "page",
         "login-signup",
+        "invoice",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -1596,6 +1597,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         $rootScope.search_switch = 0;
         $rootScope.shortcut_important_list_switch = 0;
         $rootScope.document_switch = 0;
+        $rootScope.public_document_view = 0;
         if (!Models.connection && Models.offline_switch){
             setConnected(false);
         }

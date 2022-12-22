@@ -1926,3 +1926,7 @@ footer li a {
 	line-height: 30px;
 	position: initial;
 }
+
+#dummy_aside + .document {
+	padding-left: 240px;
+}

@@ -69,6 +69,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if (!logged_user_id){
                                     $scope.public_view = true;
                                 }
+                                else if(logged_user_id && $rootScope.ecommerce_mode){
+                                    $scope.public_view = true;
+                                }
                                 // if (Models.logged_user_type($rootScope) === "customer"){
                                 //     $scope.public_view = true;
                                 // }
@@ -402,6 +405,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if ($scope.public_view){
                                     $scope.document_add_permission = false;
                                     md_list.addClass("uk-hidden");
+                                    $rootScope.public_document_view = 1;
+                                    $rootScope.shortcut_important_list_switch = 1;
                                 }
                                 else{
                                     if (md_list.hasClass("uk-hidden")){
