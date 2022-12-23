@@ -300,7 +300,7 @@ class Setting
 
             $option_data = array();
             foreach ($document_type['options'] as $option){
-                $option_data[$option['label']] = 1;
+                $option_data[$option['label']] = 0;
             }
             $this->required_documents[$document_type['label']] = $option_data;
         }
