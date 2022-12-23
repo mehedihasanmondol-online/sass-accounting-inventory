@@ -55,6 +55,10 @@
         {{/if}}
         {{/if}}
 
+        {{#ifCond document_type_option '==' 46}}
+        <p class="uk-margin-top uk-margin-bottom">{{other_note}}</p>
+        {{/ifCond}}
+
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-small-2-5">
                 <div class="uk-margin-medium-bottom">
@@ -445,7 +449,7 @@
 
                 {{#ifCond document_type_option '==' 'quotation'}}
                 <div class="uk-width-medium-1-1">
-                    <label>Other note</label>
+                    <label>Header note</label>
                     <input class="md-input" name="other_note" type="text"  value="">
                 </div>
                 {{/ifCond}}
@@ -754,7 +758,7 @@
 
                 {{#ifCond document_type_option '==' '46'}}
                 <div class="uk-width-medium-1-1">
-                    <label>Other note</label>
+                    <label>Header note</label>
                     <input class="md-input" name="other_note" type="text"  value="{{other_note}}">
                 </div>
                 {{/ifCond}}
