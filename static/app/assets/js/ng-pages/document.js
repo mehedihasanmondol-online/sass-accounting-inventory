@@ -3,6 +3,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
     $scope.timeout = $timeout;
     $rootScope.document_switch = 1;
     $scope.document_resource_url = 'templates/app/pages/parts/loading.html?version='+$rootScope.AppVersion;
+    HeaderNoteEditor = null;
     Models.handlebars_resource(function () {
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/ecommerce-item.js",
@@ -961,6 +962,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     if ($scope.quotation_mode){
                                                         function_name = "add_quotation";
                                                         other.data.quotation_mode = 1;
+                                                        other.data.other_note = HeaderNoteEditor.getData();
                                                     }
 
 
@@ -1571,7 +1573,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                     if ($scope.quotation_mode){
                                                         function_name = "edit_quotation_draft";
+                                                        other.data.other_note = HeaderNoteEditor.getData();
                                                     }
+
 
                                                     if (button_name === "save_invoice"){
                                                         send_type = "post";
@@ -1583,6 +1587,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                         }
 
                                                     }
+
+
 
 
                                                     Models.request_sender($http,send_type,function_name,function (data) {

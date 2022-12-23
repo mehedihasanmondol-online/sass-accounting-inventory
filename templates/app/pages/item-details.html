@@ -58,9 +58,9 @@
                                 <span data-uk-tooltip="" title="Style" class="uk-text-small  uk-badge uk-badge-notification" ng-if="basic_info.software_info.item_additional_fields.style.active">((item.style))</span>
                             </div>
                             <div class="uk-margin-top">
-                                <div id="rating" value="((item.rating_info.average))" style="vertical-align: top"></div>
+                                <div id="rating" class="uk-margin-top" value="((item.rating_info.average))" style="vertical-align: top"></div>
 
-                                <div class="uk-display-inline-block uk-button-dropdown" style="vertical-align: top;" data-uk-dropdown="{mode:'hover',pos:'bottom-left'}">
+                                <div class="uk-display-inline-block uk-margin-top uk-button-dropdown" style="vertical-align: top;" data-uk-dropdown="{mode:'hover',pos:'bottom-left'}">
                                     <span class="uk-text-muted cursor-pointer">((item.rating_info.average)) <i class="material-icons">keyboard_arrow_down</i></span>
                                     <div class="uk-dropdown">
                                         <div class="display-table">
@@ -78,12 +78,12 @@
                                     </div>
                                 </div>
 
-                                <div class="uk-display-inline-block uk-margin-large-left uk-margin-top">
+                                <span class="uk-margin-large-left uk-hidden-small" > </span>
+                                <div class="uk-display-inline-block  uk-margin-top">
+                                    <a target="_blank" href="https://api.whatsapp.com/send?text=((item_url))" class="social-icon whatsapp"></a>
                                     <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=((item_url))" class="social-icon facebook"></a>
                                     <a target="_blank" href="https://twitter.com/intent/tweet?url=((item_url))&text=((item.name))" class="social-icon twitter"></a>
-                                    <a target="_blank" href="https://api.whatsapp.com/send?text=((item_url))" class="social-icon whatsapp"></a>
-
-                                    <a href="#" class="link-copy" data-clipboard-text="((item_url))" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">code</i></a>
+                                    <a href="#" class="link-copy" data-clipboard-text="((item_url))" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">content_paste</i></a>
                                 </div>
 
 

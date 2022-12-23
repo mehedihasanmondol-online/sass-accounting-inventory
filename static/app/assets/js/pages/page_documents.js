@@ -268,7 +268,6 @@ altair_documents  = {
                         manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                         doctor_and_patient:Models.software_setting_by_key('doctor_and_patient',$scope.root),
                     };
-                    console.log(context)
                     let user_type = "customer";
                     if ($scope.doc_type === "bill"){
                         user_type = "vendor";
@@ -599,6 +598,17 @@ altair_documents  = {
 
                             });
 
+
+
+                        }
+
+                        if ($scope.document_sub_type === 'quotation'){
+                            Models.ck_editor_init().init({
+                                element:"HeaderNoteCKEditor",
+                                onInit:function (instance) {
+                                    HeaderNoteEditor = instance;
+                                },
+                            });
 
 
                         }
@@ -2990,6 +3000,17 @@ altair_documents  = {
                                 $('#lc').iCheck('check');
                             }
 
+
+
+                        }
+
+                        if ($scope.document_sub_type === 'quotation'){
+                            Models.ck_editor_init().init({
+                                element:"HeaderNoteCKEditor",
+                                onInit:function (instance) {
+                                    HeaderNoteEditor = instance;
+                                },
+                            });
 
 
                         }

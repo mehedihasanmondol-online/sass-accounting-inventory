@@ -8,10 +8,10 @@
             <div class="md-card-dropdown not-allow-offline" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">share</i>
                 <div class="uk-dropdown">
+                    <a target="_blank" href="https://api.whatsapp.com/send?text={{share_url}}" class="social-icon whatsapp"></a>
                     <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{share_url}}" class="social-icon facebook"></a>
                     <a target="_blank" href="https://twitter.com/intent/tweet?url={{share_url}}&text={{share_title}}" class="social-icon twitter"></a>
-                    <a target="_blank" href="https://api.whatsapp.com/send?text={{share_url}}" class="social-icon whatsapp"></a>
-                    <a href="#" class="link-copy" data-clipboard-text="{{share_url}}" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">code</i></a>
+                    <a href="#" class="link-copy" data-clipboard-text="{{share_url}}" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">content_paste</i></a>
 
                 </div>
             </div>
@@ -55,9 +55,7 @@
         {{/if}}
         {{/if}}
 
-        {{#ifCond document_type_option '==' 46}}
-        <p class="uk-margin-top uk-margin-bottom">{{other_note}}</p>
-        {{/ifCond}}
+
 
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-small-2-5">
@@ -107,6 +105,9 @@
                 {{/ifCond}}
             </div>
         </div>
+        {{#ifCond document_type_option '==' 46}}
+        <div class="uk-margin-top uk-margin-bottom">{{{other_note}}}</div>
+        {{/ifCond}}
 
         <div class="uk-grid uk-margin-large-bottom">
             {{#if items.length}}
@@ -351,16 +352,17 @@
                         </p>
                         {{/ifCond}}
                     </div>
+                    {{#ifCond document_type_option '!=' 46}}
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
                         <div class="uk-grid signature-line">
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box"></div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box"></div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
-                                {{#ifCond document_type_option '!=' 46}}
+
                                 <div class="signature">
                                     <p class="uk-text-center uk-text-small">Distributor's signature</p>
                                 </div>
-                                {{/ifCond}}
+
                             </div>
 
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
@@ -377,6 +379,7 @@
                             </div>
                         </div>
                     </div>
+                    {{/ifCond}}
 
 
                 </div>
@@ -450,7 +453,7 @@
                 {{#ifCond document_type_option '==' 'quotation'}}
                 <div class="uk-width-medium-1-1">
                     <label>Header note</label>
-                    <input class="md-input" name="other_note" type="text"  value="">
+                    <textarea name="other_note" id="HeaderNoteCKEditor"></textarea>
                 </div>
                 {{/ifCond}}
 
@@ -629,7 +632,16 @@
 
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
-                    <label>Note</label>
+                    <label>
+                        {{#ifCond document_type_option '==' 'quotation'}}
+                        Footer note
+                        {{/ifCond}}
+
+                        {{#ifCond document_type_option '!=' 'quotation'}}
+                        Note
+                        {{/ifCond}}
+
+                    </label>
                     <input name="note" class="md-input">
                 </div>
 
@@ -759,7 +771,8 @@
                 {{#ifCond document_type_option '==' '46'}}
                 <div class="uk-width-medium-1-1">
                     <label>Header note</label>
-                    <input class="md-input" name="other_note" type="text"  value="{{other_note}}">
+                    <textarea name="other_note" id="HeaderNoteCKEditor">{{{other_note}}}</textarea>
+
                 </div>
                 {{/ifCond}}
 
