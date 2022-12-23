@@ -1097,7 +1097,7 @@ class Item
     }
 
     public function generate_url_name(){
-        $url_name = str_replace(" ","-",(new StringAction())->substr_word($this->name,200));
+        $url_name = (new StringAction())->substr_word((new StringAction())->clear_unwanted_character($this->name),200);
         $last_update_instance = new LastUpdate($this->assistant->crud->connection);
 
         $last_update_instance->update_properties("item_url_name",$url_name,"","");

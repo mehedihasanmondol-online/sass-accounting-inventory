@@ -54,6 +54,13 @@ class StringAction
 
     }
 
+    function clear_unwanted_character($string){
+        $string = strtolower(preg_replace("/([-]+|[.]+|[ ]+|[&]+|[,]+|[']+|[\"]+|[\n]+)/","-",trim($string)));
+        return preg_replace("/([-]+)/","-",$string);
+
+    }
+
+
     function substr_word($body,$maxlength){
         if (strlen($body)<$maxlength) return $body;
         $body = substr($body, 0, $maxlength);
