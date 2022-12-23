@@ -28,24 +28,29 @@ class ItemUrlNameUpdate
             new MysqlTransaction(function ($transaction) use(&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $item_instance = new Item($this->assistant->crud->connection);
+                $delete_before = (new LastUpdate($this->assistant->crud->connection))->delete_last_update("item_url_name");
 
-                foreach ($this->get_items() as $item){
-                    $item_instance->name = $item['name'];
-                    $item_instance->generate_url_name();
+                if ($delete_before){
+                    $item_instance = new Item($this->assistant->crud->connection);
 
-                    $this->assistant->crud->modifier("items","where item_id = :item_id",array(
-                        "updates" => array(
-                            "url_name" => $item_instance->url_name
-                        ),
-                        "condition_data" => array(
-                            ":item_id" => $item['item_id']
-                        )
-                    ));
+                    foreach ($this->get_items() as $item){
+                        $item_instance->name = $item['name'];
+                        $item_instance->generate_url_name();
+
+                        $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+                            "updates" => array(
+                                "url_name" => $item_instance->url_name
+                            ),
+                            "condition_data" => array(
+                                ":item_id" => $item['item_id']
+                            )
+                        ));
+                    }
+
+
+                    $transaction->status = 1;
                 }
 
-
-                $transaction->status = 1;
 
 
             },function ($transaction) use(&$debugger){

@@ -81,6 +81,20 @@ class LastUpdate
     public function add(){
         return $this->assistant->crud->creator("last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
+
+    public function delete_last_update($type,$type_option=""){
+        $sql = "where type = :type ";
+        $sql_data = array(
+            ":type" => $type
+        );
+        if ($type_option){
+            $sql .= " and type_option = :type_option ";
+            $sql_data[':type_option'] = $type_option;
+        }
+
+        return $this->assistant->crud->deleter("last_updates",$sql,$sql_data);
+    }
+
     public function update(){
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
         return $this->assistant->crud->modifier("last_updates",$sql,array(
