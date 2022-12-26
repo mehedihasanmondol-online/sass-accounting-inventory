@@ -63,6 +63,7 @@ class TableDataDecoder
             "service",
             "store_locator",
             "ecommerce_assurance",
+            "dbid",
         );
 
     }

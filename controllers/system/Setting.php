@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 6.4;
+    public $appVersion = 6.5;
 
 
     public $title = "digitCare ERP";
@@ -54,6 +54,7 @@ class Setting
     public $pos_print_view = array();
     public $store_locator = array();
     public $footer_mark = array();
+    public $dbid = array();
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
 
@@ -284,6 +285,17 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_dbid_property(){
+        $this->store_locator = array(
+            "active" => 0,
+            "id" => '',
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DBIDSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
+
 
     function update_app_balance_view_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this);
@@ -336,6 +348,7 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+
     function update_customer_bulk_message_template_property(){
         $this->customer_bulk_message_templates = array(
             "admin_registration" => "admin_registration",
@@ -379,6 +392,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StoreLocatorSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DBIDSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }

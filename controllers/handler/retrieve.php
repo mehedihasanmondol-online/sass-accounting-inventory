@@ -62,6 +62,7 @@
             $setting_instance->update_engagement_property();
             $setting_instance->update_sms_expiration_minute_property();
             $setting_instance->update_app_balance_view_property();
+            $setting_instance->update_dbid_property();
             return $setting_instance->get_all_setting();
         }
 

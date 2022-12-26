@@ -223,6 +223,8 @@ class Sale
         $sale_document->adjustment_discount= $this->assistant->number->amount($sale_document->adjustment_discount,2);
 
 
+        $this->settings->update_dbid_property();
+
         $sale_document_custom_property_view = new \App\Sale\Model\SaleDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
@@ -243,6 +245,9 @@ class Sale
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
 
         if (!$only_calculation_fields){
+            if ($this->settings->dbid['active'] and $this->settings->dbid['id']){
+                $sale_document_custom_property_view->dbid = $this->settings->dbid['id'];
+            }
             $sale_document_custom_property_view->different_date = 0;
             $sale_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->time);
             $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date);
@@ -747,32 +752,35 @@ class Sale
 
         $change_view = new SaleChangeViewMeta();
 
-        $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
-        $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
-        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
-        $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
-        $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
-        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
-        $change_view->delivered_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
-        $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
-        $change_view->return_items = $return_item_instance->get_sale_return_items($document_id);
-        $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
-        $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
-        $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
-        $change_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
+        if ($this->assistant->client->logged_user_id()){
+            $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
+            $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
+            $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+            $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
+            $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
+            $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+            $change_view->delivered_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
+            $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
+            $change_view->return_items = $return_item_instance->get_sale_return_items($document_id);
+            $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
+            $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
+            $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
+            $change_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
 
-        if ($this->settings->service['active']){
-            $change_view->process_status_list = (new SaleServiceProcessStatus($this->assistant->crud->connection))->get_sale_service_process_status_list($document_id);
+            if ($this->settings->service['active']){
+                $change_view->process_status_list = (new SaleServiceProcessStatus($this->assistant->crud->connection))->get_sale_service_process_status_list($document_id);
 
+            }
+
+            if ($change_view->undelivered_items){
+                $change_view->undelivered_available = 1;
+            }
+
+            if ($change_view->delivered_items or $change_view->payments or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items or $change_view->process_status_list){
+                $change_view->all_change_available = 1;
+            }
         }
 
-        if ($change_view->undelivered_items){
-            $change_view->undelivered_available = 1;
-        }
-
-        if ($change_view->delivered_items or $change_view->payments or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items or $change_view->process_status_list){
-            $change_view->all_change_available = 1;
-        }
 
         return get_object_vars($change_view);
     }

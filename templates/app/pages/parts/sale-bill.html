@@ -159,6 +159,8 @@
                 </div>
                 {{/if}}
 
+
+
                 {{#ifCond document_type '==' 2}}
 
                     {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
@@ -213,7 +215,15 @@
                         <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sale_person_mobile}}
                     </div>
                     {{/if}}
+
+                    {{#if dbid}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">DBID: </span> {{dbid}}
+
+                    </div>
+                    {{/if}}
                 {{/ifCond}}
+
                 {{#ifCond coordinator_names '!==' ''}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}

@@ -110,6 +110,10 @@ class ItemAdditionalFieldsSettingPropertyView{
 class StoreLocatorSettingPropertyView{
     public $store_locator = true;
 }
+class DBIDSettingPropertyView{
+    public $dbid = true;
+}
+
 class AppBalanceSettingPropertyView{
     public $app_balance_view = true;
 }

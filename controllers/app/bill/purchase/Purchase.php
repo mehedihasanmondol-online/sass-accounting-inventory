@@ -455,11 +455,13 @@ class Purchase
     public function document_change_view_data($document_id){
 
         $change_view = new PurchaseChangeViewMeta();
-        $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
-        $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
+        if ($this->assistant->client->logged_user_id()) {
+            $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
+            $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
 
-        if ($change_view->return_items){
-            $change_view->all_change_available = 1;
+            if ($change_view->return_items) {
+                $change_view->all_change_available = 1;
+            }
         }
 
         return get_object_vars($change_view);
