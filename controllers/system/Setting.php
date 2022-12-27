@@ -57,6 +57,7 @@ class Setting
     public $dbid = array();
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
+    public $item_warranty = 0;
 
 
     public $file = "";

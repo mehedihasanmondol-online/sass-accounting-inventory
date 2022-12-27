@@ -38,6 +38,11 @@
                                             <label>Delivery day</label>
                                             <input class="md-input" type="text" name="delivery_time">
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="basic_info.software_info.item_warranty">
+                                            <label>Warranty day</label>
+                                            <input class="md-input" type="text" name="warranty_day">
+                                        </div>
+
 
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size.active">
                                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">

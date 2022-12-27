@@ -30,6 +30,7 @@ class TableDataDecoder
             "user_location_activity",
             "app_balance_view",
             "ecommerce_assurance_switch",
+            "item_warranty",
         );
         $this->json_params = array(
             "footer_mark",

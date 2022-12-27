@@ -78,6 +78,11 @@ class ImportItem
                     "barcode" => $row[$columns['barcode']],
                     "active" => $row[$columns['active']],
                     "delivery_time" => $row[$columns['delivery_time']],
+                    "warranty_day" => $row[$columns['warranty_day']],
+                    "short_description" => $row[$columns['short_description']],
+                    "description" => $row[$columns['description']],
+                    "expire_day" => $row[$columns['expire_day']],
+                    "weight_per_unit" => $row[$columns['weight_per_unit']],
 
                 );
 
@@ -116,6 +121,11 @@ class ImportItem
                 $_REQUEST['style'] = $item['style'];
                 $_REQUEST['country_of_origin'] = $item['country_of_origin'];
                 $_REQUEST['delivery_time'] = $item['delivery_time'];
+                $_REQUEST['warranty_day'] = $item['warranty_day'];
+                $_REQUEST['short_description'] = $item['short_description'];
+                $_REQUEST['description'] = $item['description'];
+                $_REQUEST['expire_day'] = $item['expire_day'];
+                $_REQUEST['weight_per_unit'] = $item['weight_per_unit'];
 
 
                 /// group tag id

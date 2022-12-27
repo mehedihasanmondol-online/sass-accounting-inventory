@@ -1837,6 +1837,7 @@ class Item
         $this->description = $_REQUEST['description'] ?? $this->description;
         $this->video = $_REQUEST['video'] ?? $this->video;
         $this->delivery_time = $_REQUEST['delivery_time'] ?? $this->delivery_time;
+        $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){

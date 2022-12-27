@@ -47,6 +47,13 @@
                                                         <span class="uk-text-small uk-text-muted">((item.delivery_time)) </span>
                                                     </div>
                                                 </li>
+                                                <li ng-if="basic_info.software_info.item_warranty">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Warranty day</span>
+                                                        <span class="uk-text-small uk-text-muted">((item.warranty_day)) </span>
+                                                    </div>
+                                                </li>
+
 
 
                                                 <li ng-if="item_additional_fields.size.active">
