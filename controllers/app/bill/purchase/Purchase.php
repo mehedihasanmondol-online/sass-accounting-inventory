@@ -573,6 +573,8 @@ class Purchase
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $labels = $_REQUEST['label'] ?? array();
+        $labels_tags = $_REQUEST['labels'] ?? array();
 
         $stock_type_instance = new ItemStockType();
 
@@ -609,7 +611,10 @@ class Purchase
                 throw new Exception("Branch item not found");
             }
 
-            $this->items[] = array(
+
+
+
+            $item = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
@@ -621,6 +626,7 @@ class Purchase
                 "size" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
+                "label" => 0,
                 "promotion_status" => $filter['promotion_status'],
                 "expire_date" =>
                     (($filter['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['batch']['active'])
@@ -630,6 +636,45 @@ class Purchase
                 "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
+
+            if ($this->settings->item_warranty){
+                $label_instance = new ItemLabel($this->assistant->crud->connection);
+                $label_tags = $array_instance->remove_empty_elements(explode(",",$labels_tags[$index] ?? ''));
+
+
+                if ($label_tags and count($label_tags) != $item_quantities[$index]){
+                    throw new Exception("Serials and quantity must be equal of ".($index+1)." no. item");
+                }
+
+                if ($label_tags){
+                    foreach ($label_tags as $label_tag){
+                        $this->items[] = array_merge($item,array(
+                            "quantity" => 1,
+                            "label" => $label_instance->get_next_label($label_tag,$filter['warranty_day'])
+                        ));
+                    }
+
+                }
+                elseif(($labels[$index] ?? '') and $item['quantity'] == 1){
+                    $this->items[] = array_merge($item,array(
+                        "label" => $label_instance->get_next_label($labels[$index] ?? '',$filter['warranty_day'])
+                    ));
+                }
+                elseif(($labels[$index] ?? '') and $item['quantity'] !== 1){
+                    throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");
+                }
+
+                else{
+                    $this->items[] = $item;
+                }
+            }
+            else{
+                $this->items[] = $item;
+            }
+
+
+
+
 
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
@@ -839,7 +884,7 @@ class Purchase
             }
 
             // item stock account entry
-            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch);
+            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['label']);
 
         }
 
@@ -862,6 +907,7 @@ class Purchase
             $purchase_item_instance->unit_id = $item['unit_id'];
             $purchase_item_instance->vat_type = 'flat';
             $purchase_item_instance->expire_date = $item['expire_date'];
+            $purchase_item_instance->label = $item['label'];
             $purchase_item_instance->batch = $this->batch;
 
             $purchase_item_instance->create();

@@ -27,6 +27,7 @@ trait PurchaseItemTrait{
     public $combined_stock_id = "";
     public $expire_date = "";
     public $batch = "";
+    public $label = "";
 }
 
 class PurchaseItem

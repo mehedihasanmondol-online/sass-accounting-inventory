@@ -19,6 +19,7 @@ trait DocumentBaseStockTrait{
     public $active = "";
     public $expire_date = "";
     public $batch = "";
+    public $label = "";
 }
 
 
@@ -54,6 +55,7 @@ class DocumentBaseStockView {
         $this->rate = "$table_name.rate";
         $this->expire_date = "$table_name.expire_date";
         $this->batch = "$table_name.batch";
+        $this->label = "$table_name.label";
 
     }
 }
@@ -72,6 +74,7 @@ class DocumentBaseBatchStockView {
         $this->rate = "$table_name.rate";
         $this->expire_date = "$table_name.expire_date";
         $this->batch = "$table_name.batch";
+        $this->label = "$table_name.label";
 
     }
 }

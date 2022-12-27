@@ -1742,6 +1742,8 @@ altair_documents  = {
                             labels_instance.addItem(Models.get_string(label)+i);
 
                         }
+
+                        Models.selectize_height_reinitialized(labels_instance);
                     }
                 }
                 else{
@@ -1765,6 +1767,7 @@ altair_documents  = {
                 value:label
             });
             labels_instance.addItem(label);
+            Models.selectize_height_reinitialized(labels_instance);
             service_item_element.find("[name='label[]']").val("").focus();
 
         }

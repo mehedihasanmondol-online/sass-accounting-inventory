@@ -162,7 +162,11 @@ class AccountsRecalculation
                                                 $element_transaction['connector_id'],
                                                 $element_transaction['subjective_amount'],
                                                 $element_transaction['secondary_alternate_account_id'],
-                                                $element_transaction['tag']);
+                                                $element_transaction['tag'],
+                                                $element_transaction['expire_date'],
+                                                $element_transaction['batch'],
+                                                $element_transaction['label']
+                                            );
                                         }
 
                                         $generate = $accounts_manager->execute();

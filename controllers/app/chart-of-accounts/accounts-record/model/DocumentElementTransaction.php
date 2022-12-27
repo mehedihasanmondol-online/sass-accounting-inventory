@@ -27,6 +27,7 @@ trait DocumentElementTransactionTrait{
     public $time = "";
     public $expire_date = "";
     public $batch = "";
+    public $label = "";
 
 }
 
@@ -70,6 +71,7 @@ class DocumentElementTransactionView extends DocumentElementTransaction {
         $this->tag = "document_element_transactions.tag";
         $this->expire_date = "document_element_transactions.expire_date";
         $this->batch = "document_element_transactions.batch";
+        $this->label = "document_element_transactions.label";
 
     }
 }
