@@ -41,7 +41,9 @@ class BranchItem
     public $settings;
     public $manufacture = 0;
     public $batch = 0;
+    public $label = 0;
     public $expire_date = '';
+    public $warranty_day = '';
 
     public function __construct($connection = null)
     {
@@ -1034,6 +1036,9 @@ class BranchItem
         $this->rate = $_REQUEST['price'] ?? $this->rate;
         $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
         $this->expire_date = $_REQUEST['expire_date'] ?? $this->expire_date;
+        $this->label = $_REQUEST['label'] ?? $this->label;
+
+
 
         $unit_instance = new Unit($this->assistant->crud->connection);
         $item_instance = new Item($this->assistant->crud->connection);
@@ -1092,6 +1097,7 @@ class BranchItem
         $increment_instance->document_id = $this->document_id;
         $increment_instance->batch = $this->batch;
         $increment_instance->expire_date = $this->expire_date;
+        $increment_instance->label = $this->label;
         $increment_instance->create();
     }
 
@@ -1186,6 +1192,11 @@ class BranchItem
                     $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
 
                 }
+
+                if ($this->settings->item_warranty){
+                    $this->label = (new ItemLabel($this->assistant->crud->connection))->get_next_label($this->label,$this->warranty_day);
+                }
+
 
 
                 $accounts = $this->generate_financial_accounts();

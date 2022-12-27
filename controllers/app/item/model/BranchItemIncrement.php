@@ -24,6 +24,7 @@ trait BranchItemIncrementTrait{
     public $combined_stock_id = "";
     public $batch = "";
     public $expire_date = "";
+    public $label = ""; /// for warranty feature
 }
 
 class BranchItemIncrement

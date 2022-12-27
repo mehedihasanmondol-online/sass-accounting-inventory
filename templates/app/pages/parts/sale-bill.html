@@ -2160,6 +2160,7 @@
             <p class="uk-text-large">{{service_id}}.</p>
         </div>
         <div class="uk-width-medium-9-10">
+            <input type="hidden" name="dom_serial[]" value="{{service_id}}">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-4-10" >
 
@@ -2221,11 +2222,37 @@
                     </select>
                 </div>
 
+                {{#ifCond document_type_option '===' 'purchase'}}
+                    {{#if software_info.item_warranty}}
+                        <div class="uk-width-medium-2-10 old-item-field">
+                            <label>Serial</label>
+                            <input type="text" class="md-input" name="label[]"/>
 
+                            <div>
+                                <input class="serial-generator" type="checkbox" data-switchery id="serial_generator_{{service_id}}"  value="1">
+                                <label for="serial_generator_{{service_id}}" class="inline-label"></label>
+                                <span class="uk-text-small uk-text-muted uk-display-block">Generate serials</span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-8-10 labels-field-area uk-hidden" data-uk-tooltip="" title="Serials">
+                            <input class="labels" type="text" name="labels[]"/>
+                        </div>
+                    {{else}}
+                        <div class="uk-width-medium-2-10 old-item-field">
+                            <label>Total</label>
+                            <input type="text" class="md-input" name="total[]" readonly/>
+                        </div>
+
+                    {{/if}}
+
+                {{/ifCond}}
+
+                {{#ifCond document_type_option '===' 'sale'}}
                 <div class="uk-width-medium-2-10 old-item-field">
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
+                {{/ifCond}}
 
                 {{#ifCond document_type_option '===' 'purchase'}}
                     {{#if software_info.item_additional_fields.batch.active}}

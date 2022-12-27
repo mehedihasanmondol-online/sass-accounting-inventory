@@ -943,6 +943,15 @@ altair_documents  = {
 
         });
 
+        Models.tags_maker(".labels",{
+            plugins: {
+                'remove_button': {
+                    label: ''
+                }
+            },
+            placeholder:"Serials",
+        });
+
         Models.branch_item_finder($http,$scope.root,{
             key_name:key_name,
             document_type:$scope.doc_type,
@@ -1711,7 +1720,54 @@ altair_documents  = {
             }
         });
 
+        if ($scope.document_sub_type === 'purchase'){
+            $(".serial-generator").on("change",function (e) {
+                e.stopImmediatePropagation();
+                let service_item = $(this).closest(".service-item");
+                let status = $(this).prop("checked");
 
+                if (status){
+                    service_item.find(".labels-field-area").removeClass("uk-hidden");
+                    let label = service_item.find("[name='label[]']").val();
+                    let quantity = service_item.find("[name='quantity[]']").val();
+                    let labels_instance = Models.get_selectize_instance(service_item.find("[name='labels[]']"));
+                    if (labels_instance){
+                        labels_instance.clearOptions();
+                        let number = Models.get_number(label);
+                        for (let i = number; i < number + Number(quantity); i++){
+                            labels_instance.addOption({
+                                label:Models.get_string(label)+i,
+                                value:Models.get_string(label)+i
+                            });
+                            labels_instance.addItem(Models.get_string(label)+i);
+
+                        }
+                    }
+                }
+                else{
+                    service_item.find(".labels-field-area").addClass("uk-hidden");
+                }
+            });
+
+        }
+
+
+
+    },
+    item_label_add:function(service_item_element){
+        let label = service_item_element.find("[name='label[]']").val();
+        let labels_instance = Models.get_selectize_instance(service_item_element.find("[name='labels[]']"));
+
+        if (labels_instance){
+            service_item_element.find(".labels-field-area").removeClass("uk-hidden");
+            labels_instance.addOption({
+                label:label,
+                value:label
+            });
+            labels_instance.addItem(label);
+            service_item_element.find("[name='label[]']").val("").focus();
+
+        }
     },
 
     manufacture_form_requirement:function($scope,$http,edit=false,dropDownOption=true){

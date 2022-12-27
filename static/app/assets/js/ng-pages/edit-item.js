@@ -81,6 +81,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                                                 }
                                                                 $(".stock-customization [name='quantity']").val(0);
+                                                                $(".stock-customization [name='label']").val("");
                                                                 $(".stock-customization [name='item_id']").val(stock_info.item_id);
                                                                 $(".stock-customization [name='branch_id']").val(stock_info.branch_id);
                                                                 $(".stock-customization [name='assign']").val(stock_info.assign);
@@ -265,6 +266,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 let assign = $(".stock-customization [name='assign']").val();
                                                 let branch_item_id = $(".stock-customization [name='branch_item_id']").val();
                                                 let expire_date = $(".stock-customization [name='expire_date']").val();
+                                                let label = $(".stock-customization [name='label']").val();
                                                 let unit_id = $(".unit-selectize").val();
                                                 let size_id = $(".size-selectize").val();
                                                 let inventory_type_id = $(".inventory-type-selectize").val();
@@ -281,7 +283,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                         price:rate,
                                                         branch_id:branch_id,
                                                         branch_item_id:branch_item_id,
-                                                        expire_date:expire_date
+                                                        expire_date:expire_date,
+                                                        label:label
                                                     }
                                                 };
 

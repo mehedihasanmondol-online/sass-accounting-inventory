@@ -85,6 +85,7 @@ class BranchItemDistributorView {
 class BranchItemRateView {
     use BranchItemTrait;
     public $purchase_price = "items.purchase_price";
+    public $warranty_day = "items.warranty_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
