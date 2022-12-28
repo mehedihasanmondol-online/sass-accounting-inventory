@@ -80,11 +80,12 @@ class DocumentBaseStock
         return $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
 
     }
-    public function get_batch_wise_document_base_stocks($batch){
+    public function get_warranty_serial_wise_document_base_stocks($warranty_serials){
         $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
-        $sql = " where batch = :batch  and stock > :empty ";
+        $join_serials = $this->assistant->crud->sql_in_maker($warranty_serials);
+
+        $sql = " where warranty_serial in($join_serials)  and stock > :empty ";
         $data = array(
-            ":batch" => $batch,
             ":empty" => 0,
         );
 

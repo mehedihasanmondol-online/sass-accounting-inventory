@@ -40,6 +40,7 @@ class PurchaseItem
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
         $setting_instance->set_manufacture_item_additional_field();
+        $setting_instance->update_property();
 
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
@@ -70,9 +71,10 @@ class PurchaseItem
         $item_ids = array();
 
         $batch = "";
+        $warranty_serials = array();
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
-            $batch = $item['batch'];
+            $warranty_serials[] = $item['warranty_serial'];
         }
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
@@ -82,6 +84,11 @@ class PurchaseItem
             $document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_batch_wise_document_base_stocks($batch);
 
         }
+        if ($setting_instance->item_warranty){
+            $document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_warranty_serial_wise_document_base_stocks($warranty_serials);
+
+        }
+
 
         foreach ($result as $index => $item){
             $purchase_document_item = new \App\PurchaseItem\Model\PurchaseItemDocumentView();
@@ -132,6 +139,37 @@ class PurchaseItem
 
             }
 
+            if ($setting_instance->item_warranty) {
+                ///// returnable quantity based on document base stock availibility
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
+                    $additional_stock_id = $item['combined_stock_id'];
+                } elseif ($setting_instance->item_additional_fields['size']['active']) {
+                    $additional_stock_id = $item['branch_item_size_id'];
+
+                } elseif ($setting_instance->is_manufacture_switch_on()) {
+                    $additional_stock_id = $item['branch_item_inventory_type_id'];
+
+                }
+
+                $filter_document_base_stocks = $array_instance->query_in_array($document_base_stocks, array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                    "batch" => $item['batch'],
+                    "warranty_serial" => $item['warranty_serial'],
+                ),true);
+                $net_document_base_stock = 0;
+                foreach($filter_document_base_stocks as $base_stock){
+                    $net_document_base_stock += $base_stock['stock'];
+                }
+
+                $purchase_document_item_custom_view->returnable_quantity = $net_document_base_stock;
+
+                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item_custom_view->returnable_quantity);
+
+            }
+
+
             if ($purchase_document_item_custom_view->returnable_quantity){
                 $purchase_document_item_custom_view->line_action = 1;
             }
@@ -150,19 +188,21 @@ class PurchaseItem
         return $result;
 
     }
-    public function item_return_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+    public function item_return_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id,$warranty_serial){
         return $this->assistant->crud->modifier("bill_purchase_items",
             "return_quantity = return_quantity + :flat_quantity 
             where document_id = :document_id 
             and branch_item_id = :branch_item_id
             and branch_item_size_id = :branch_item_size_id
             and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and warranty_serial = :warranty_serial
             "
             ,array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
             ":branch_item_size_id" => $branch_item_size_id,
             ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":warranty_serial" => $warranty_serial,
             ":document_id" => $document_id
         ));
 

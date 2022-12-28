@@ -71,6 +71,7 @@ class PurchaseItemCopyView extends PurchaseItem {
         $this->vat_type = "bill_purchase_items.vat_type";
         $this->expire_date = "bill_purchase_items.expire_date";
         $this->batch = "bill_purchase_items.batch";
+        $this->warranty_serial = "bill_purchase_items.warranty_serial";
     }
 }
 class PurchaseItemDocumentView extends PurchaseItem {
@@ -104,6 +105,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
         $this->return_quantity = "bill_purchase_items.return_quantity";
         $this->expire_date = "bill_purchase_items.expire_date";
         $this->batch = "bill_purchase_items.batch";
+        $this->warranty_serial = "bill_purchase_items.warranty_serial";
     }
 }
 

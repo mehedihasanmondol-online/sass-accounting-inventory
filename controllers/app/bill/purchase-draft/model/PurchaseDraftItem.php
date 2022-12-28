@@ -53,6 +53,7 @@ class PurchaseDraftCopyItemView extends PurchaseDraftItem {
         $this->vat_type = "bill_draft_purchase_items.vat_type";
         $this->batch = "bill_draft_purchase_items.batch";
         $this->expire_date = "bill_draft_purchase_items.expire_date";
+        $this->warranty_serial = "bill_draft_purchase_items.warranty_serial";
     }
 }
 
@@ -78,6 +79,7 @@ class PurchaseItemDocumentView extends PurchaseDraftItem {
         $this->vat = "bill_draft_purchase_items.vat";
         $this->grand_line_total = "bill_draft_purchase_items.grand_line_total";
         $this->return_quantity = "bill_draft_purchase_items.return_quantity";
+        $this->warranty_serial = "bill_draft_purchase_items.warranty_serial";
 
     }
 }

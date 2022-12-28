@@ -148,6 +148,7 @@ class PurchaseCustomization
                         "remark" => $remark,
                         "batch" => $purchase_instance->batch,
                         "expire_date" => $purchase_item['expire_date'],
+                        "warranty_serial" => $purchase_item['warranty_serial'],
                     );
 
 
