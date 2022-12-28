@@ -386,6 +386,7 @@ class SaleChange
         $item_change_in_inventory_types = $_REQUEST['change_in_item_inventory_type'] ?? array();
         $item_change_in_rates = $_REQUEST['change_in_rate'] ?? array();
         $item_change_in_batches = $_REQUEST['change_in_batch'] ?? array();
+        $item_change_in_warranty_seriales = $_REQUEST['change_in_warranty_serial'] ?? array();
 
         $item_change_out_quantities = $_REQUEST['change_out_quantity'] ?? array();
         $item_change_out_units = $_REQUEST['change_out_item_unit'] ?? array();
@@ -450,6 +451,7 @@ class SaleChange
                 "change_in_name" => $change_in_filter['name'],
                 "change_in_size" => '',
                 "change_in_batch" => $item_change_in_batches[$index] ?? 0,
+                "change_in_warranty_serial" => $item_change_in_warranty_seriales[$index] ?? 0,
                 "change_in_expire_date" => '',
                 "change_in_inventory_type" => '',
                 "change_in_combined_stock_id" => '',
@@ -467,6 +469,7 @@ class SaleChange
                 "change_out_inventory_type" => '',
                 "change_out_combined_stock_id" => '',
                 "change_out_batch" => '',
+                "change_out_warranty_serial" => '',
                 "change_out_expire_date" => '',
                 "change_out_item_id" =>$change_out_item_id,
 
@@ -601,6 +604,65 @@ class SaleChange
 
 
         }
+        if ($setting_instance->item_warranty) {
+            $adjustment_requirement_list = array();
+
+            foreach ($this->items as $item){
+                $adjustment_requirement_list[] = array(
+                    "combined_stock_id" => $item["change_out_combined_stock_id"],
+                    "branch_item_size_id" => $item["change_out_branch_item_size_id"],
+                    "branch_item_inventory_type_id" => $item["change_out_branch_item_inventory_type_id"],
+                    "branch_item_id" => $item["change_out_branch_item_id"],
+                    "flat_quantity" => $item["change_out_flat_quantity"],
+                );
+            }
+
+            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($adjustment_requirement_list,$this->assistant->client->logged_branch_id());
+
+
+
+            $batch_wise_items = array();
+
+            foreach ($this->items as $delivery_item){
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['change_out_combined_stock_id'];
+                }
+                elseif ($setting_instance->item_additional_fields['size']['active']){
+                    $additional_stock_id = $delivery_item['change_out_branch_item_size_id'];
+
+                }
+                elseif ($setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['change_out_branch_item_inventory_type_id'];
+
+                }
+
+                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                    "branch_item_id" => $delivery_item['change_out_branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                ));
+
+
+
+                foreach ($stock_adjustment['adjustment_items'] as $item){
+                    $batch_wise_items[] = array_merge($delivery_item,array(
+                        "change_out_quantity" =>$unit_instance->item_unit_quantity($item['amount'],$delivery_item['change_out_default_unit_id'],$delivery_item['change_out_unit_id'],$array_instance->filter_in_array($this->items_units,array(
+                            "item_id" => $delivery_item['change_out_item_id'],
+                        )),$delivery_item['change_out_default_unit_id']),
+                        "change_out_flat_quantity" => $item['amount'],
+                        "change_out_batch" => $item['batch'],
+                        "change_out_warranty_serial" => $item['warranty_serial'],
+                        "change_out_expire_date" => $item['expire_date'],
+                    ));
+                }
+            }
+            $this->change_out_items = $batch_wise_items;
+
+
+
+
+        }
+        
 
     }
 
@@ -702,6 +764,7 @@ class SaleChange
                 "branch_item_size_id" => $item['change_in_branch_item_size_id'],
                 "branch_item_inventory_type_id" => $item['change_in_branch_item_inventory_type_id'],
                 "batch" => $item['change_in_batch'],
+                "warranty_serial" => $item['change_in_warranty_serial'],
             ));
             if ($changeable){
                 $this->change_out_items[$index]['sale_document_id'] = $changeable['sale_document_id'];
@@ -713,7 +776,6 @@ class SaleChange
                 }
             }
             else{
-                echo $item['change_in_name'];
                 $debugger->add_error($item['change_in_name']." already return");
             }
         }
@@ -750,11 +812,12 @@ class SaleChange
             $sale_change_in_item_instance->line_total = $item['change_in_line_total'];
             $sale_change_in_item_instance->expire_date = $item['change_in_expire_date'];
             $sale_change_in_item_instance->batch = $item['change_in_batch'];
+            $sale_change_in_item_instance->warranty_serial = $item['change_in_warranty_serial'];
             $sale_change_in_item_instance->challan_id = $item['challan_id'];
             $sale_change_in_item_instance->create();
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['change_in_branch_item_size_id'],$item['change_in_branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['change_in_branch_item_size_id'],$item['change_in_branch_item_inventory_type_id'],$item['challan_id'],$item['change_in_batch'],$item['change_in_warranty_serial']);
             $sale_item_instance->item_change_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['change_in_branch_item_size_id'],$item['change_in_branch_item_inventory_type_id'],$item['sale_document_id']);
         }
 
@@ -775,10 +838,11 @@ class SaleChange
             $sale_change_out_item_instance->challan_id = $item['challan_id'];
             $sale_change_out_item_instance->expire_date = $item['change_out_expire_date'];
             $sale_change_out_item_instance->batch = $item['change_out_batch'];
+            $sale_change_out_item_instance->warranty_serial = $item['change_out_warranty_serial'];
             $sale_change_out_item_instance->create();
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['change_out_flat_quantity']),$item['change_out_branch_item_id'],$item['change_out_branch_item_size_id'],$item['change_out_branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['change_out_flat_quantity']),$item['change_out_branch_item_id'],$item['change_out_branch_item_size_id'],$item['change_out_branch_item_inventory_type_id'],$item['challan_id'],$item['change_out_batch'],$item['change_out_warranty_serial']);
         }
 
     }
@@ -886,7 +950,7 @@ class SaleChange
                 $change_in_description .= " - ".$item['change_in_inventory_type'];
             }
             /// in stock account entry
-            $accounts_manager_instance->add_registry(14,$this->receiver_id,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids),$item['change_in_flat_rate'],0,"",$item['change_in_expire_date'],$item['change_in_batch']);
+            $accounts_manager_instance->add_registry(14,$this->receiver_id,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids),$item['change_in_flat_rate'],0,"",$item['change_in_expire_date'],$item['change_in_batch'],$item['change_in_warranty_serial']);
 
 
 
@@ -913,7 +977,7 @@ class SaleChange
             }
 
             // out stock account entry
-            $accounts_manager_instance->add_registry(16,$this->receiver_id,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids),$item['change_out_flat_rate'],0,"",$item['change_out_expire_date'],$item['change_out_batch']);
+            $accounts_manager_instance->add_registry(16,$this->receiver_id,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids),$item['change_out_flat_rate'],0,"",$item['change_out_expire_date'],$item['change_out_batch'],$item['change_out_warranty_serial']);
 
         }
 
@@ -1135,14 +1199,14 @@ class SaleChange
         $change_out_items = $sale_change_out_item_instance->get_change_out_items($document_id);
         foreach ($change_in_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id'],$item['batch'],$item['warranty_serial']);
             $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->change_in_branch_item_ids[] = $item['branch_item_id'];
         }
         foreach ($change_out_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
 
-            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id'],$item['batch'],$item['warranty_serial']);
             $this->change_out_branch_item_ids[] = $item['branch_item_id'];
         }
 

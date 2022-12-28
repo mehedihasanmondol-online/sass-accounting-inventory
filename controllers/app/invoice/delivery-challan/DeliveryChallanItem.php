@@ -262,6 +262,7 @@ class DeliveryChallanItem
                     "branch_item_inventory_type_id" => $_REQUEST['branch_item_inventory_type_id'][$index],
                     "branch_item_size_id" => $_REQUEST['branch_item_size_id'][$index],
                     "batch" => $_REQUEST['batch'][$index],
+                    "warranty_serial" => $_REQUEST['warranty_serial'][$index],
                 );
             }
 
@@ -290,6 +291,7 @@ class DeliveryChallanItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = invoice_delivery_challan_items.batch 
+        left join item_warranty_serials on item_warranty_serials.id = invoice_delivery_challan_items.warranty_serial 
         
         where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and documents.branch_id = :branch_id 
         
@@ -306,6 +308,7 @@ class DeliveryChallanItem
                 $line_strings[] = " invoice_delivery_challan_items.branch_item_size_id = '".$exclude['branch_item_size_id']."' ";
                 $line_strings[] = " invoice_delivery_challan_items.branch_item_inventory_type_id = '".$exclude['branch_item_inventory_type_id']."' ";
                 $line_strings[] = " invoice_delivery_challan_items.batch = '".$exclude['batch']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.warranty_serial = '".$exclude['warranty_serial']."' ";
                 $sql .= " and not (". join(" and ",$line_strings).") ";
             }
 
@@ -374,35 +377,44 @@ class DeliveryChallanItem
 
     }
 
-    public function item_change_in_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+    public function item_change_in_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id,$batch,$warranty_serial){
         return $this->assistant->crud->modifier("invoice_delivery_challan_items",
             "change_in_quantity = change_in_quantity + :flat_quantity 
             where document_id = :document_id 
             and branch_item_id = :branch_item_id
             and branch_item_size_id = :branch_item_size_id
             and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and batch = :batch 
+            and warranty_serial = :warranty_serial 
             ",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
             ":branch_item_size_id" => $branch_item_size_id,
             ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
-            ":document_id" => $document_id
+            ":batch" => $batch,
+            ":warranty_serial" => $warranty_serial,
+            ":document_id" => $document_id,
+
         ));
 
     }
 
-    public function item_change_out_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+    public function item_change_out_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id,$batch,$warranty_serial){
         return $this->assistant->crud->modifier("invoice_delivery_challan_items",
             "change_out_quantity = change_out_quantity + :flat_quantity 
             where document_id = :document_id 
             and branch_item_id = :branch_item_id
             and branch_item_size_id = :branch_item_size_id
             and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and batch = :batch 
+            and warranty_serial = :warranty_serial 
             ",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
             ":branch_item_size_id" => $branch_item_size_id,
             ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":batch" => $batch,
+            ":warranty_serial" => $warranty_serial,
             ":document_id" => $document_id
         ));
 

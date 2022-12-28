@@ -2031,6 +2031,7 @@ altair_documents  = {
                         let document = Models.filter_in_array(options,{
                             document_id:value
                         });
+                        console.log(document)
                         if (document){
                             total_adjustable_quantity = document.selected_unit_adjustable_quantity;
                             unit_name = document.unit_name;
@@ -2325,6 +2326,9 @@ altair_documents  = {
                         let inventory_type_id = 0;
                         let batch_name = "";
                         let batch = "";
+                        let warranty_serial_name = "";
+                        let warranty_serial = "";
+                        
                         
 
                         let rate = 0;
@@ -2347,6 +2351,9 @@ altair_documents  = {
                             rate = document.rate;
                             batch = document.batch;
                             batch_name = document.batch_name;
+                            warranty_serial = document.warranty_serial;
+                            warranty_serial_name = document.warranty_serial_name;
+                            
                         }
 
                         $(this.$input).closest(".service-item").find(".changeable-quantity").text(total_adjustable_quantity+unit_name);
@@ -2354,7 +2361,9 @@ altair_documents  = {
                         $(this.$input).closest(".service-item").find("[name='change_in_quantity[]']").focus();
                         $(this.$input).closest(".service-item").find("[name='change_in_batch[]']").val(batch);
                         $(this.$input).closest(".service-item").find("[name='batch_name[]']").val(batch_name);
-
+                        $(this.$input).closest(".service-item").find("[name='change_in_warranty_serial[]']").val(warranty_serial);
+                        $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
+                        
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-inventory-type"));
@@ -2446,6 +2455,7 @@ altair_documents  = {
                                                     branch_item_id:line_branch_item_id,
                                                     branch_item_size_id:$(line_element).find("select.change-in-document-service-size").val() || '',
                                                     batch:$(line_element).find("input.change-in-document-service-batch").val() || '',
+                                                    warranty_serial:$(line_element).find("input.change-in-document-service-warranty-serial").val() || '',
                                                 });
                                             }
                                         }
@@ -2473,6 +2483,11 @@ altair_documents  = {
                                                     name:"batch[]",
                                                     value: item.batch
                                                 },
+                                                {
+                                                    name:"warranty_serial[]",
+                                                    value: item.warranty_serial
+                                                },
+                                                
 
 
                                             ]);

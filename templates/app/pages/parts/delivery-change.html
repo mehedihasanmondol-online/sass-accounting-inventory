@@ -599,6 +599,19 @@
 
                 </div>
                 {{/if}}
+                
+                {{#if software_info.item_warranty}}
+                <div class="uk-width-medium-2-10 disabled">
+                    <label>Serial</label>
+                    <input type="text" class="md-input " name="warranty_serial_name[]" value=""/>
+                    <div>
+                        <input type="hidden" class="md-input change-in-document-service-warranty-serial" name="change_in_warranty_serial[]" />
+                    </div>
+
+                </div>
+                {{/if}}
+                
+                
 
 
             </div>

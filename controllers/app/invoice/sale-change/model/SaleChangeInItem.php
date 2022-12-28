@@ -24,6 +24,7 @@ trait SaleChangeInItemTrait{
     public $line_total = "";
     public $expire_date = "";
     public $batch = "";
+    public $warranty_serial = "";
 
 }
 
@@ -82,6 +83,7 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
         $this->challan_id = "invoice_delivery_change_in_items.challan_id";
         $this->expire_date = "invoice_delivery_change_in_items.expire_date";
         $this->batch = "invoice_delivery_change_in_items.batch";
+        $this->warranty_serial = "invoice_delivery_change_in_items.warranty_serial";
 
     }
 }

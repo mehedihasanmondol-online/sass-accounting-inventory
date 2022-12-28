@@ -28,6 +28,7 @@ trait SaleChangeOutItemTrait{
     public $line_purchase_price = "";
     public $expire_date = "";
     public $batch = "";
+    public $warranty_serial = "";
 
 }
 
@@ -86,6 +87,7 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
         $this->challan_id = "invoice_delivery_change_out_items.challan_id";
         $this->expire_date = "invoice_delivery_change_out_items.expire_date";
         $this->batch = "invoice_delivery_change_out_items.batch";
+        $this->warranty_serial = "invoice_delivery_change_out_items.warranty_serial";
 
     }
 }
