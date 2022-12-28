@@ -21,13 +21,8 @@ app.register.controller("import_opening_stock",['$scope','$http','$rootScope','s
             Models.request_sender($http,'other','items_opening_balance_importer',function (data,status) {
                 if (data.status){
                     Models.add_action(data,$location);
-
-                    let main_domain = Models.main_domain($rootScope);
-                    let site_protocol = Models.site_protocol($rootScope);
-                    let link = site_protocol + "://" + main_domain + "/initializer/items-opening-balance-importer.xlsx";
-
                     Models.file_downloader($http,{
-                        file_path:link,
+                        file_path:data.data,
                         file_name:"Item opening balance importer "
                     },function () {
 

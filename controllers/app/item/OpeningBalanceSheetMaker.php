@@ -16,7 +16,7 @@ class OpeningBalanceSheetMaker extends BranchItem
         "branch_id" => "string",
         "item_id" => "string",
         "branch_item_id" => "string",
-        "unit_id" => "string"
+        "unit_id" => "string",
     );
 
     public function __construct($connection = null)
@@ -31,6 +31,11 @@ class OpeningBalanceSheetMaker extends BranchItem
             $this->headers['inventory_type'] = "string";
             $this->headers['inventory_type_id'] = "string";
         }
+
+        if($this->settings->item_warranty){
+            $this->headers['warranty_serials'] = "string";
+        }
+
 
 
 
