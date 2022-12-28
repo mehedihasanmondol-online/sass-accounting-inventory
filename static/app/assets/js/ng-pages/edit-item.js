@@ -255,6 +255,79 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                         });
 
 
+                                        if (Models.software_setting_by_key("item_warranty",$rootScope)){
+                                            Models.tags_maker(".labels",{
+                                                plugins: {
+                                                    'remove_button': {
+                                                        label: ''
+                                                    }
+                                                },
+                                                placeholder:"Serials",
+                                            });
+
+                                            $(".serial-generator").on("change",function (e) {
+
+                                                e.stopImmediatePropagation();
+                                                let service_item = $(this).closest(".service-item");
+                                                let status = $(this).prop("checked");
+
+                                                if (status){
+                                                    service_item.find(".warranty-serials-field-area").removeClass("uk-hidden");
+                                                    let warranty_serial = service_item.find("[name='warranty_serial']").val();
+                                                    let quantity = service_item.find("[name='quantity']").val();
+                                                    let warranty_serials_instance = Models.get_selectize_instance(service_item.find("[name='warranty_serials']"));
+
+                                                    if (warranty_serials_instance){
+                                                        warranty_serials_instance.clearOptions();
+                                                        let number = Models.get_number(warranty_serial);
+                                                        for (let i = number; i < number + Number(quantity); i++){
+                                                            warranty_serials_instance.addOption({
+                                                                label:Models.get_string(warranty_serial)+i,
+                                                                value:Models.get_string(warranty_serial)+i
+                                                            });
+                                                            warranty_serials_instance.addItem(Models.get_string(warranty_serial)+i);
+
+                                                        }
+
+                                                        Models.selectize_height_reinitialized(warranty_serials_instance);
+                                                    }
+
+
+                                                }
+                                                else{
+                                                    service_item.find(".warranty-serials-field-area").addClass("uk-hidden");
+                                                }
+                                            });
+                                            $("#page_content").on("keyup keydown",".service-item input",function (e) {
+                                                // enter button submit off and code move to serial tag field
+                                                let keyCode = e.keyCode || e.which;
+                                                if (keyCode === 13 || keyCode === 9) {
+                                                    if ($(e.target).attr('name') === 'warranty_serial' && e.type === 'keyup'){
+                                                        let service_item_element = $(e.target).closest(".service-item");
+                                                        let warranty_serial = service_item_element.find("[name='warranty_serial']").val();
+                                                        let warranty_serials_instance = Models.get_selectize_instance(service_item_element.find("[name='warranty_serials']"));
+
+                                                        if (warranty_serials_instance){
+                                                            service_item_element.find(".warranty-serials-field-area").removeClass("uk-hidden");
+                                                            warranty_serials_instance.addOption({
+                                                                label:warranty_serial,
+                                                                value:warranty_serial
+                                                            });
+                                                            warranty_serials_instance.addItem(warranty_serial);
+                                                            Models.selectize_height_reinitialized(warranty_serials_instance);
+                                                            service_item_element.find("[name='warranty_serial']").val("").focus();
+
+                                                        }
+                                                    }
+                                                    e.stopImmediatePropagation();
+                                                    e.preventDefault();
+                                                    return false;
+                                                }
+                                            });
+                                            altair_uikit.reinitialize_grid_margin();
+
+                                        }
+
 
 
                                         $(".update-stock-button").click(function () {
@@ -266,7 +339,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 let assign = $(".stock-customization [name='assign']").val();
                                                 let branch_item_id = $(".stock-customization [name='branch_item_id']").val();
                                                 let expire_date = $(".stock-customization [name='expire_date']").val();
-                                                let label = $(".stock-customization [name='label']").val();
+                                                let warranty_serial = $(".stock-customization [name='warranty_serial']").val();
+                                                let warranty_serials = $(".stock-customization [name='warranty_serials']").val();
                                                 let unit_id = $(".unit-selectize").val();
                                                 let size_id = $(".size-selectize").val();
                                                 let inventory_type_id = $(".inventory-type-selectize").val();
@@ -284,7 +358,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                         branch_id:branch_id,
                                                         branch_item_id:branch_item_id,
                                                         expire_date:expire_date,
-                                                        label:label
+                                                        warranty_serial:warranty_serial,
+                                                        warranty_serials:warranty_serials
                                                     }
                                                 };
 
@@ -300,6 +375,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                             })
                                         });
+
 
 
                                         $(".promotion-update-button").click(function () {

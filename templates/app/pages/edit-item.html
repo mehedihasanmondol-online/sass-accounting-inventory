@@ -320,7 +320,7 @@
                                                 <input type="hidden" name="item_id">
                                                 <input type="hidden" name="assign" value="0">
                                                 <input type="hidden" name="branch_item_id">
-                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-grid service-item" data-uk-grid-margin="">
                                                     <div class="uk-width-medium-1-2">
                                                         <label>Rate</label>
                                                         <input type="tel" name="rate" class="md-input" value="0">
@@ -351,10 +351,22 @@
                                                         <label>Expire date</label>
                                                         <input data-uk-datepicker="{format:'YYYY-MM-DD'}" type="text" name="expire_date" class="md-input" value="">
                                                     </div>
-                                                    <div class="uk-width-medium-1-2" ng-if="basic_info.software_info.item_warranty">
-                                                        <label>Label</label>
-                                                        <input type="text" name="label" class="md-input" value="">
+
+                                                    <div class="uk-width-medium-3-10" ng-if="basic_info.software_info.item_warranty">
+                                                        <label>Serial</label>
+                                                        <input type="text" class="md-input" name="warranty_serial"/>
+
                                                     </div>
+                                                    <div class="uk-width-medium-3-10">
+                                                        <span class="uk-text-small uk-text-muted uk-display-block">Generate serials</span>
+                                                        <input class="serial-generator" type="checkbox" data-switchery id="serial_generator_{{service_id}}"  value="1">
+                                                        <label for="serial_generator_{{service_id}}" class="inline-label"></label>
+
+                                                    </div>
+                                                    <div ng-if="basic_info.software_info.item_warranty" class="uk-width-medium-10-10 warranty-serials-field-area uk-hidden" data-uk-tooltip="" title="Serials">
+                                                        <input class="labels" type="text" name="warranty_serials"/>
+                                                    </div>
+
                                                 </div>
 
                                                 <div class="uk-text-center uk-margin-top">

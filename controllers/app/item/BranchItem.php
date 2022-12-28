@@ -41,7 +41,9 @@ class BranchItem
     public $settings;
     public $manufacture = 0;
     public $batch = 0;
-    public $label = 0;
+    public $warranty_serial = 0;
+    public $warranty_serial_tags = "";
+    public $warranty_serials = array();
     public $expire_date = '';
     public $warranty_day = '';
 
@@ -1036,7 +1038,8 @@ class BranchItem
         $this->rate = $_REQUEST['price'] ?? $this->rate;
         $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
         $this->expire_date = $_REQUEST['expire_date'] ?? $this->expire_date;
-        $this->label = $_REQUEST['label'] ?? $this->label;
+        $this->warranty_serial = $_REQUEST['warranty_serial'] ?? $this->warranty_serial;
+        $this->warranty_serial_tags = $_REQUEST['warranty_serials'] ?? $this->warranty_serial_tags;
 
 
 
@@ -1078,27 +1081,77 @@ class BranchItem
             }
         }
 
+
+        if ($this->settings->item_warranty){
+            $array_instance = new ArrayAction();
+            $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
+            $warranty_serial_tags = $array_instance->remove_empty_elements(explode(",",$this->warranty_serial_tags));
+
+
+            if ($warranty_serial_tags and count($warranty_serial_tags) != $this->quantity){
+                throw new Exception("Serials and quantity must be equal");
+            }
+
+            if ($warranty_serial_tags){
+                foreach ($warranty_serial_tags as $warranty_serial_tag){
+                    $this->warranty_serials[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item_instance->warranty_day);
+                }
+
+            }
+            elseif(($this->warranty_serial) and $this->quantity == 1){
+                $this->warranty_serial = $warranty_serial_instance->get_next_warranty_serial($this->warranty_serial,$item_instance->warranty_day);
+            }
+            elseif($this->warranty_serial and $this->quantity !== 1){
+                throw new Exception("Quantity must be 1 when serial number available ");
+            }
+
+        }
+
         
         
         return true;
     }
 
     public function save_increment_data(){
-        $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
-        $increment_instance->branch_item_id = $this->branch_item_id;
-        $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
-        $increment_instance->branch_item_size_id = $this->branch_item_size_id;
-        $increment_instance->combined_stock_id = $this->combined_stock_id;
-        $increment_instance->unit_id = $this->unit_id;
-        $increment_instance->rate = $this->rate;
-        $increment_instance->time = $this->time;
-        $increment_instance->quantity = $this->quantity;
-        $increment_instance->flat_quantity = $this->flat_quantity;
-        $increment_instance->document_id = $this->document_id;
-        $increment_instance->batch = $this->batch;
-        $increment_instance->expire_date = $this->expire_date;
-        $increment_instance->label = $this->label;
-        $increment_instance->create();
+        if ($this->warranty_serials){
+            foreach ($this->warranty_serials as $warranty_serial){
+                $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+                $increment_instance->branch_item_id = $this->branch_item_id;
+                $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
+                $increment_instance->branch_item_size_id = $this->branch_item_size_id;
+                $increment_instance->combined_stock_id = $this->combined_stock_id;
+                $increment_instance->unit_id = $this->unit_id;
+                $increment_instance->rate = $this->rate;
+                $increment_instance->time = $this->time;
+                $increment_instance->quantity = 1;
+                $increment_instance->flat_quantity = $this->flat_quantity;
+                $increment_instance->document_id = $this->document_id;
+                $increment_instance->batch = $this->batch;
+                $increment_instance->expire_date = $this->expire_date;
+                $increment_instance->warranty_serial = $warranty_serial;
+                $increment_instance->create();
+            }
+
+
+        }
+        else{
+            $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+            $increment_instance->branch_item_id = $this->branch_item_id;
+            $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
+            $increment_instance->branch_item_size_id = $this->branch_item_size_id;
+            $increment_instance->combined_stock_id = $this->combined_stock_id;
+            $increment_instance->unit_id = $this->unit_id;
+            $increment_instance->rate = $this->rate;
+            $increment_instance->time = $this->time;
+            $increment_instance->quantity = $this->quantity;
+            $increment_instance->flat_quantity = $this->flat_quantity;
+            $increment_instance->document_id = $this->document_id;
+            $increment_instance->batch = $this->batch;
+            $increment_instance->expire_date = $this->expire_date;
+            $increment_instance->warranty_serial = $this->warranty_serial;
+            $increment_instance->create();
+        }
+
     }
 
 
@@ -1152,7 +1205,18 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),'',$this->flat_rate,0,"",$this->expire_date,$this->batch);
+        if ($this->warranty_serials){
+            foreach ($this->warranty_serials as $warranty_serial){
+                $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,1,$description,join(',',$advance_sources),'',$this->flat_rate,0,"",$this->expire_date,$this->batch,$warranty_serial);
+
+            }
+
+        }
+        else{
+            $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),'',$this->flat_rate,0,"",$this->expire_date,$this->batch,$this->warranty_serial);
+
+        }
+
 
         return $accounts_manager_instance->execute();
     }
@@ -1171,6 +1235,8 @@ class BranchItem
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->increment_form_data_collection();
+
+
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -1192,11 +1258,6 @@ class BranchItem
                     $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
 
                 }
-
-                if ($this->settings->item_warranty){
-                    $this->label = (new ItemLabel($this->assistant->crud->connection))->get_next_label($this->label,$this->warranty_day);
-                }
-
 
 
                 $accounts = $this->generate_financial_accounts();
