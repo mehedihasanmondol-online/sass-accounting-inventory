@@ -27,7 +27,7 @@ trait PurchaseItemTrait{
     public $combined_stock_id = "";
     public $expire_date = "";
     public $batch = "";
-    public $label = "";
+    public $warranty_serial = "";
 }
 
 class PurchaseItem

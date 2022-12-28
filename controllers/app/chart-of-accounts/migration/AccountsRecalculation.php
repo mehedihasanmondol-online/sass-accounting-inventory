@@ -165,7 +165,7 @@ class AccountsRecalculation
                                                 $element_transaction['tag'],
                                                 $element_transaction['expire_date'],
                                                 $element_transaction['batch'],
-                                                $element_transaction['label']
+                                                $element_transaction['warranty_serial']
                                             );
                                         }
 

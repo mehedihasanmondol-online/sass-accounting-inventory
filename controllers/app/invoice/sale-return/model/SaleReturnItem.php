@@ -23,6 +23,7 @@ trait SaleReturnItemTrait{
     public $line_total = "";
     public $expire_date = "";
     public $batch = "";
+    public $warranty_serial = "";
 
 }
 
@@ -84,6 +85,7 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
         $this->challan_id = "invoice_sale_return_items.challan_id";
         $this->expire_date = "invoice_sale_return_items.expire_date";
         $this->batch = "invoice_sale_return_items.batch";
+        $this->warranty_serial = "invoice_sale_return_items.warranty_serial";
 
     }
 }

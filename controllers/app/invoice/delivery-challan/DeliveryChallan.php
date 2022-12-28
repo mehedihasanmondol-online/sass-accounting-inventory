@@ -281,6 +281,7 @@ class DeliveryChallan
             $challan_item_instance->invoice_bonus_quantity_available = $item['invoice_bonus_available'];
             $challan_item_instance->batch = $item['batch'];
             $challan_item_instance->expire_date = $item['expire_date'];
+            $challan_item_instance->warranty_serial = $item['warranty_serial'];
 
 
             $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];
@@ -381,6 +382,7 @@ class DeliveryChallan
         $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
 
+
         foreach ($this->items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -403,7 +405,7 @@ class DeliveryChallan
             $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
                 join(',',$advance_sources),
                 join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
-                $item['flat_rate'],0,"",$item['expire_date'],$item['batch']);
+                $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
                 $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,

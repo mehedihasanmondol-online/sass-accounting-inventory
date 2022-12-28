@@ -2226,7 +2226,7 @@
                     {{#if software_info.item_warranty}}
                         <div class="uk-width-medium-2-10 old-item-field">
                             <label>Serial</label>
-                            <input type="text" class="md-input" name="label[]"/>
+                            <input type="text" class="md-input" name="warranty_serial[]"/>
 
                             <div>
                                 <input class="serial-generator" type="checkbox" data-switchery id="serial_generator_{{service_id}}"  value="1">
@@ -2234,8 +2234,8 @@
                                 <span class="uk-text-small uk-text-muted uk-display-block">Generate serials</span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-8-10 labels-field-area uk-hidden" data-uk-tooltip="" title="Serials">
-                            <input class="labels" type="text" name="labels[]"/>
+                        <div class="uk-width-medium-8-10 warranty-serials-field-area uk-hidden" data-uk-tooltip="" title="Serials">
+                            <input class="labels" type="text" name="warranty_serials[]"/>
                         </div>
                     {{else}}
                         <div class="uk-width-medium-2-10 old-item-field">

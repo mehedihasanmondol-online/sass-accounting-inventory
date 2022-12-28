@@ -37,7 +37,7 @@ class DocumentBaseStockUpdate
 
     }
 
-    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$additional_service_ids,$description,$additional_stock_id,$connector_ids,$batch){
+    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$additional_service_ids,$description,$additional_stock_id,$connector_ids,$batch,$warranty_serial){
         $this->sync_data[] = array(
             "offset" => 0,
             "limit" => $this->item_per_line,
@@ -45,6 +45,7 @@ class DocumentBaseStockUpdate
             "branch_item_id" => $branch_item_id,
             "additional_stock_id" => $additional_stock_id,
             "batch" => $batch,
+            "warranty_serial" => $warranty_serial,
             "expected_amount" => $amount,
             "purchase_price" => $amount,
             "document_element_id" => $document_element_id,
@@ -68,11 +69,16 @@ class DocumentBaseStockUpdate
             $branch_item_id = $item['branch_item_id'];
             $additional_stock_id = $item['additional_stock_id'];
             $batch = $item['batch'];
+            $warranty_serial = $item['warranty_serial'];
 
             $more_and = "";
             if ($batch){
                 $more_and .= " and batch = '$batch' ";
             }
+            if ($warranty_serial){
+                $more_and .= " and warranty_serial = '$warranty_serial' ";
+            }
+
             $additional_sql_array[] = " id in( select id from (
             select id from $this->table_name where branch_item_id = '$branch_item_id' and additional_stock_id = '$additional_stock_id' $more_and and stock > '0' and branch_id = '$this->branch_id' limit $offset,$limit 
              ) as ids )";

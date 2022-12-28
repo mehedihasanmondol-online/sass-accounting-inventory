@@ -395,6 +395,7 @@ class SaleReturn
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $batches = $_REQUEST['batch'] ?? array();
+        $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
 
@@ -444,6 +445,7 @@ class SaleReturn
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "batch" => $batches[$index] ?? 0,
+                "warranty_serial" => $warranty_serials[$index] ?? 0,
                 "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -519,6 +521,7 @@ class SaleReturn
         $array_instance = new ArrayAction();
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $returnable_items = $challan_item_instance->get_returnable_items($this->receiver_id,$this->branch_item_ids,$this->challan_ids);
+
         foreach ($this->items as $index => $item){
             $returnable = $array_instance->query_in_array($returnable_items,array(
                 "branch_item_id" => $item['branch_item_id'],
@@ -526,6 +529,7 @@ class SaleReturn
                 "branch_item_inventory_type_id" => $item['original_branch_item_inventory_type_id'],
                 "document_id" => $item['challan_id'],
                 "batch" => $item['batch'],
+                "warranty_serial" => $item['warranty_serial'],
             ));
             if ($returnable){
                 $this->items[$index]['sale_document_id'] = $returnable['sale_document_id'];
@@ -572,10 +576,11 @@ class SaleReturn
             $sale_return_item_instance->challan_id = $item['challan_id'];
             $sale_return_item_instance->expire_date = $item['expire_date'];
             $sale_return_item_instance->batch = $item['batch'];
+            $sale_return_item_instance->warranty_serial = $item['warranty_serial'];
             $sale_return_item_instance->create();
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['sale_document_id']);
         }
     }
@@ -642,7 +647,7 @@ class SaleReturn
             }
 
             /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate'],0,"",$item['expire_date'],$item['batch']);
+            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
 
         }
 
@@ -927,7 +932,7 @@ class SaleReturn
         $return_items = $return_item_instance->get_return_items($document_id);
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->branch_item_ids[] = $item['branch_item_id'];
         }

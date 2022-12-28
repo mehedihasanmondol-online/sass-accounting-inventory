@@ -155,6 +155,7 @@ class SaleCustomization
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
         $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
         $setting_instance->set_manufacture_item_additional_field();
@@ -250,6 +251,7 @@ class SaleCustomization
                                 "flat_rate" => $flat_rate,
                                 "bonus_quantity" => 0,
                                 "batch" => "",
+                                "warranty_serial" => "",
                                 "expire_date" => "",
                             );
 
@@ -316,6 +318,50 @@ class SaleCustomization
                         "flat_quantity" => $item['amount'],
                         "batch" => $item['batch'],
                         "expire_date" => $item['expire_date'],
+                    ));
+                }
+            }
+            $this->delivery_items = $batch_wise_items;
+
+
+        }
+
+        if ($setting_instance->item_warranty) {
+            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->delivery_items,$this->assistant->client->logged_branch_id());
+
+
+            $batch_wise_items = array();
+
+            foreach ($this->delivery_items as $delivery_item){
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['combined_stock_id'];
+                }
+                elseif ($setting_instance->item_additional_fields['size']['active']){
+                    $additional_stock_id = $delivery_item['branch_item_size_id'];
+
+                }
+                elseif ($setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
+
+                }
+
+                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                    "branch_item_id" => $delivery_item['branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                ));
+
+
+
+                foreach ($stock_adjustment['adjustment_items'] as $item){
+                    $batch_wise_items[] = array_merge($delivery_item,array(
+                        "quantity" =>$item_unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($items_units,array(
+                            "item_id" => $delivery_item['item_id'],
+                        )),$delivery_item['default_unit_id']),
+                        "flat_quantity" => $item['amount'],
+                        "batch" => $item['batch'],
+                        "expire_date" => $item['expire_date'],
+                        "warranty_serial" => $item['warranty_serial'],
                     ));
                 }
             }

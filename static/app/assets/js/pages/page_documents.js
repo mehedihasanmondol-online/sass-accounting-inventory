@@ -1727,27 +1727,27 @@ altair_documents  = {
                 let status = $(this).prop("checked");
 
                 if (status){
-                    service_item.find(".labels-field-area").removeClass("uk-hidden");
-                    let label = service_item.find("[name='label[]']").val();
+                    service_item.find(".warranty-serials-field-area").removeClass("uk-hidden");
+                    let warranty_serial = service_item.find("[name='warranty_serial[]']").val();
                     let quantity = service_item.find("[name='quantity[]']").val();
-                    let labels_instance = Models.get_selectize_instance(service_item.find("[name='labels[]']"));
-                    if (labels_instance){
-                        labels_instance.clearOptions();
-                        let number = Models.get_number(label);
+                    let warranty_serials_instance = Models.get_selectize_instance(service_item.find("[name='warranty_serials[]']"));
+                    if (warranty_serials_instance){
+                        warranty_serials_instance.clearOptions();
+                        let number = Models.get_number(warranty_serial);
                         for (let i = number; i < number + Number(quantity); i++){
-                            labels_instance.addOption({
-                                label:Models.get_string(label)+i,
-                                value:Models.get_string(label)+i
+                            warranty_serials_instance.addOption({
+                                label:Models.get_string(warranty_serial)+i,
+                                value:Models.get_string(warranty_serial)+i
                             });
-                            labels_instance.addItem(Models.get_string(label)+i);
+                            warranty_serials_instance.addItem(Models.get_string(warranty_serial)+i);
 
                         }
 
-                        Models.selectize_height_reinitialized(labels_instance);
+                        Models.selectize_height_reinitialized(warranty_serials_instance);
                     }
                 }
                 else{
-                    service_item.find(".labels-field-area").addClass("uk-hidden");
+                    service_item.find(".warranty-serials-field-area").addClass("uk-hidden");
                 }
             });
 
@@ -1756,19 +1756,19 @@ altair_documents  = {
 
 
     },
-    item_label_add:function(service_item_element){
-        let label = service_item_element.find("[name='label[]']").val();
-        let labels_instance = Models.get_selectize_instance(service_item_element.find("[name='labels[]']"));
+    item_warranty_serial_add:function(service_item_element){
+        let warranty_serial = service_item_element.find("[name='warranty_serial[]']").val();
+        let warranty_serials_instance = Models.get_selectize_instance(service_item_element.find("[name='warranty_serials[]']"));
 
-        if (labels_instance){
-            service_item_element.find(".labels-field-area").removeClass("uk-hidden");
-            labels_instance.addOption({
-                label:label,
-                value:label
+        if (warranty_serials_instance){
+            service_item_element.find(".warranty-serials-field-area").removeClass("uk-hidden");
+            warranty_serials_instance.addOption({
+                label:warranty_serial,
+                value:warranty_serial
             });
-            labels_instance.addItem(label);
-            Models.selectize_height_reinitialized(labels_instance);
-            service_item_element.find("[name='label[]']").val("").focus();
+            warranty_serials_instance.addItem(warranty_serial);
+            Models.selectize_height_reinitialized(warranty_serials_instance);
+            service_item_element.find("[name='warranty_serial[]']").val("").focus();
 
         }
     },
@@ -2022,6 +2022,9 @@ altair_documents  = {
                         let inventory_type_id = 0;
                         let batch_name = "";
                         let batch = "";
+                        let warranty_serial_name = "";
+                        let warranty_serial = "";
+                        
 
 
                         let rate = 0;
@@ -2042,12 +2045,18 @@ altair_documents  = {
                             rate = document.rate;
                             batch = document.batch;
                             batch_name = document.batch_name;
+                            warranty_serial = document.warranty_serial;
+                            warranty_serial_name = document.warranty_serial_name;
+                            
                         }
 
                         $(this.$input).closest(".service-item").find(".returnable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='rate[]']").val(rate);
                         $(this.$input).closest(".service-item").find("[name='batch[]']").val(batch);
                         $(this.$input).closest(".service-item").find("[name='batch_name[]']").val(batch_name);
+                        $(this.$input).closest(".service-item").find("[name='warranty_serial[]']").val(warranty_serial);
+                        $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
+                        
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-inventory-type"));
@@ -2134,6 +2143,7 @@ altair_documents  = {
                                                     branch_item_id:line_branch_item_id,
                                                     branch_item_size_id:$(line_element).find("select.document-service-size").val() || '',
                                                     batch:$(line_element).find("input.document-service-batch").val() || '',
+                                                    warranty_serial:$(line_element).find("input.document-service-warranty_serial").val() || '',
                                                 });
                                             }
                                         }
@@ -2143,6 +2153,7 @@ altair_documents  = {
                                         };
 
                                         let data_list = [];
+                                        console.log(excludes);
                                         for (let item of excludes){
                                             data_list = data_list.concat([
                                                 {
@@ -2161,6 +2172,11 @@ altair_documents  = {
                                                     name:"batch[]",
                                                     value: item.batch
                                                 },
+                                                {
+                                                    name:"warranty_serial[]",
+                                                    value: item.warranty_serial
+                                                },
+                                                
 
 
                                             ]);

@@ -139,7 +139,7 @@ class DocumentBaseStock
 
             }
 
-            $document_base_stock_update_instance->add_item_requirement($registry['branch_item_id'],abs($registry['flat_quantity']),'',array(),"",$additional_stock_id,array(),"");
+            $document_base_stock_update_instance->add_item_requirement($registry['branch_item_id'],abs($registry['flat_quantity']),'',array(),"",$additional_stock_id,array(),"","");
 
         }
 
@@ -189,6 +189,7 @@ class DocumentBaseStock
                                     "amount" => $item['expected_amount'],
                                     "batch" => $dc_item['batch'],
                                     "expire_date" => $dc_item['expire_date'],
+                                    "warranty_serial" => $dc_item['warranty_serial'],
                                 );
 
 
@@ -219,6 +220,7 @@ class DocumentBaseStock
                                     "amount" => $dc_item['stock'],
                                     "batch" => $dc_item['batch'],
                                     "expire_date" => $dc_item['expire_date'],
+                                    "warranty_serial" => $dc_item['warranty_serial'],
                                 );
 
                                 $purchase_price += $dc_item['rate'] * $dc_item['stock'];

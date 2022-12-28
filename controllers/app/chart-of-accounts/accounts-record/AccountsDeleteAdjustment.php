@@ -46,7 +46,8 @@ class AccountsDeleteAdjustment
                     $transaction['secondary_alternate_account_id'],
                     $transaction['tag'],
                     $transaction['expire_date'],
-                    $transaction['batch']
+                    $transaction['batch'],
+                    $transaction['warranty_serial']
                     );
             }
 

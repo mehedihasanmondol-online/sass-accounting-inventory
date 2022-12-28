@@ -95,7 +95,7 @@ class AccountsManager
         }
     }
 
-    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag='',$expire_date="",$batch="",$label=""){
+    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag='',$expire_date="",$batch="",$warranty_serial=""){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
@@ -111,7 +111,7 @@ class AccountsManager
             }
 
 
-            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch ? $batch : 0,$label))->get_meta();
+            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch ? $batch : 0,$warranty_serial ? $warranty_serial : 0))->get_meta();
 
         }
 
@@ -282,13 +282,13 @@ class AccountsManager
                         $document_base_stock_instance->branch_id = $this->branch_id;
                         $document_base_stock_instance->expire_date = $registry['expire_date'];
                         $document_base_stock_instance->batch = $registry['batch'];
-                        $document_base_stock_instance->label = $registry['label'];
+                        $document_base_stock_instance->warranty_serial = $registry['warranty_serial'];
                         $document_base_stock_instance->active = 1;
 
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids,$registry['batch']);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids,$registry['batch'],$registry['warranty_serial']);
 
                     }
 
@@ -969,7 +969,7 @@ class AccountsManager
                 $document_element_transaction_instance->tag = $registry['tag'];
                 $document_element_transaction_instance->expire_date = $registry['expire_date'];
                 $document_element_transaction_instance->batch = $registry['batch'];
-                $document_element_transaction_instance->label = $registry['label'];
+                $document_element_transaction_instance->warranty_serial = $registry['warranty_serial'];
                 $document_element_transaction_instance->create();
             }
 

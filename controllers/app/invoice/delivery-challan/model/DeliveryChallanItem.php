@@ -30,6 +30,7 @@ trait DeliveryChallanItemTrait{
     public $invoice_bonus_quantity_available = "";
     public $batch = "";
     public $expire_date = "";
+    public $warranty_serial = "";
 
 }
 
@@ -135,6 +136,7 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $adjustable_quantity = "invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity as adjustable_quantity";
     public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";
@@ -146,6 +148,7 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
         $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
         $this->batch = "invoice_delivery_challan_items.batch";
         $this->expire_date = "invoice_delivery_challan_items.expire_date";
+        $this->warranty_serial = "invoice_delivery_challan_items.warranty_serial";
     }
 }
 
@@ -175,6 +178,7 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
         $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
         $this->expire_date = "invoice_delivery_challan_items.expire_date";
         $this->batch = "invoice_delivery_challan_items.batch";
+        $this->warranty_serial = "invoice_delivery_challan_items.warranty_serial";
     }
 }
 

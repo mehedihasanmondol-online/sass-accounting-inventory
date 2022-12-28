@@ -682,8 +682,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         // enter button submit off
                                         if (keyCode === 13 || keyCode === 9) {
                                             if ($scope.document_sub_type === "purchase"){
-                                                if ($(e.target).attr('name') === 'label[]' && e.type === 'keyup'){
-                                                    altair_documents.item_label_add($(e.target).closest(".service-item"));
+                                                if ($(e.target).attr('name') === 'warranty_serial[]' && e.type === 'keyup'){
+                                                    altair_documents.item_warranty_serial_add($(e.target).closest(".service-item"));
                                                 }
                                             }
                                             e.stopImmediatePropagation();

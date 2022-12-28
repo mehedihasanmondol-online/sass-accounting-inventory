@@ -20,9 +20,9 @@ class AccountsRegistryMeta
     public $tag = "";
     public $expire_date = "";
     public $batch = "";
-    public $label = "";
+    public $warranty_serial = "";
 
-    public function __construct($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id="",$connector_id="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null,$expire_date="",$batch="",$label="")
+    public function __construct($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id="",$connector_id="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null,$expire_date="",$batch="",$warranty_serial="")
     {
         $this->secondary_alternate_account_id = $secondary_alternate_account_id;
         $this->user_id = $user_id;
@@ -36,7 +36,7 @@ class AccountsRegistryMeta
         $this->tag = $tag;
         $this->expire_date = $expire_date;
         $this->batch = $batch;
-        $this->label = $label;
+        $this->warranty_serial = $warranty_serial;
     }
 
     public function get_meta(){

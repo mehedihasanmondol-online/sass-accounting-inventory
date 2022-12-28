@@ -6,25 +6,25 @@
  * Time: 9:04 AM
  */
 
-namespace App\ItemLabel\Model;
+namespace App\ItemWarrantySerial\Model;
 
-trait ItemLabelTrait
+trait ItemWarrantySerialTrait
 {
     public $id = "";
-    public $label = "";
+    public $warranty_serial = "";
     public $warranty_expire = "";
     public $time = "";
 
 }
 
 
-class ItemLabel
+class ItemWarrantySerial
 {
-    use ItemLabelTrait;
+    use ItemWarrantySerialTrait;
 }
 
-class ItemLabelSchema implements \ModelInterface{
-    use ItemLabelTrait;
+class ItemWarrantySerialSchema implements \ModelInterface{
+    use ItemWarrantySerialTrait;
     public function get_schema(){
         /// to be continue when available time
 
@@ -37,14 +37,14 @@ class ItemLabelSchema implements \ModelInterface{
     }
 }
 
-class ItemLabelView extends ItemLabel{
+class ItemWarrantySerialView extends ItemWarrantySerial{
 
     public function __construct()
     {
-        $this->warranty_expire = "item_labels.warranty_expire";
-        $this->label = "item_labels.label";
-        $this->id = "item_labels.id";
-        $this->time = "item_labels.time";
+        $this->warranty_expire = "item_warranty_serials.warranty_expire";
+        $this->warranty_serial = "item_warranty_serials.warranty_serial";
+        $this->id = "item_warranty_serials.id";
+        $this->time = "item_warranty_serials.time";
 
     }
 }
