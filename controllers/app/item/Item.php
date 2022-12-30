@@ -155,6 +155,7 @@ class Item
 
         $this->images = (new SupportImage($this->assistant->crud->connection))->get_images($this->item_id);
 
+        $this->warranty_switch = intval($this->warranty_switch);
 
 
 
@@ -1661,6 +1662,7 @@ class Item
             'sizes' => 'required',
             'inventory_types' => 'required',
             'expire_day' => 'required|numeric|positive_number',
+            'warranty_day' => 'required|integer|positive_number|min:1',
         ];
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
@@ -1696,9 +1698,12 @@ class Item
         if (!$this->item_additional_fields['delivery_time']['required']) {
             unset($rules['delivery_time']);
         }
-
-
-
+        if (!$this->settings->item_warranty) {
+            unset($rules['warranty_day']);
+        }
+        elseif(!isset($_REQUEST['warranty_switch'])){
+            unset($rules['warranty_day']);
+        }
 
 
         if (!$this->manufacture) {
@@ -1806,6 +1811,9 @@ class Item
 
         $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->warranty_switch = 0;
+        $this->warranty_switch = $_REQUEST['warranty_switch'] ?? $this->warranty_switch;
+
         $this->promotion_start_time = $_REQUEST['promotion_start_time'] ?? $this->promotion_start_time;
         $this->promotion_end_time = $_REQUEST['promotion_end_time'] ?? $this->promotion_end_time;
         $this->promotion_status = 0;

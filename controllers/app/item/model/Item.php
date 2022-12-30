@@ -54,6 +54,7 @@ trait ItemTrait
     public $url_name = "";
     public $delivery_time = "";
     public $warranty_day = "";
+    public $warranty_switch = "";
 
 }
 
@@ -119,6 +120,7 @@ class ItemView {
         $this->url_name = "items.url_name";
         $this->delivery_time = "items.delivery_time";
         $this->warranty_day = "items.warranty_day";
+        $this->warranty_switch = "items.warranty_switch";
 
     }
 }

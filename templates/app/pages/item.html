@@ -48,11 +48,18 @@
                                                     </div>
                                                 </li>
                                                 <li ng-if="basic_info.software_info.item_warranty">
-                                                    <div class="md-list-content">
+                                                    <div class="md-list-content" ng-if="item.warranty_switch">
                                                         <span class="md-list-heading">Warranty day</span>
                                                         <span class="uk-text-small uk-text-muted">((item.warranty_day)) </span>
                                                     </div>
+                                                    <div class="md-list-content" ng-if="!item.warranty_switch">
+                                                        <span class="md-list-heading">Warranty</span>
+                                                        <span class="uk-text-small uk-text-muted">No </span>
+                                                    </div>
+
                                                 </li>
+
+
 
 
 

@@ -53,9 +53,20 @@
                                     <input class="md-input" type="text" name="delivery_time" value="((item.delivery_time))">
                                 </div>
                                 <div class="uk-width-large-1-1 parsley-row" ng-if="basic_info.software_info.item_warranty">
-                                    <label>Warranty day</label>
-                                    <input class="md-input" type="text" name="warranty_day" value="((item.warranty_day))">
+                                    <div class="uk-grid" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-4-10">
+                                            <input type="checkbox" ng-if="item.warranty_switch" checked data-switchery id="user_edit_warranty_switch" name="warranty_switch" value="1">
+                                            <input type="checkbox" ng-if="!item.warranty_switch" data-switchery id="user_edit_warranty_switch" name="warranty_switch" value="1">
+                                            <label for="user_edit_warranty_switch" class="inline-label">Warranty</label>
+                                        </div>
+                                        <div class="uk-width-medium-6-10">
+                                            <label>Warranty day</label>
+                                            <input class="md-input" type="text" name="warranty_day" value="((item.warranty_day))">
+                                        </div>
+                                    </div>
+                                    
                                 </div>
+                                
 
 
 
