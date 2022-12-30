@@ -38,6 +38,19 @@ class ItemWarrantySerial
 
     }
 
+    public function is_exist($warranty_serial){
+        $sql = "
+        where item_warranty_serials.warranty_serial = :warranty_serial";
+        $data = array(
+            ":warranty_serial" => $warranty_serial,
+        );
+
+        return $this->assistant->crud->retriever("item_warranty_serials",'id',$sql,$data);
+
+    }
+
+
+
     public function create(){
         $create = $this->assistant->crud->creator("item_warranty_serials",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();
@@ -45,10 +58,15 @@ class ItemWarrantySerial
     }
 
     public function get_next_warranty_serial($warranty_serial,$warranty_day){
+        if ($this->is_exist($warranty_serial)){
+            throw new Exception($warranty_serial." exist");
+        }
+
         $this->warranty_serial = $warranty_serial;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->warranty_expire = $this->assistant->time->next_time($warranty_day,0,0,"Y-m-d",$this->time);
         $this->create();
+
         return $this->id;
     }
 
@@ -67,6 +85,24 @@ class ItemWarrantySerial
         }
         return $this->assistant->crud->retriever("item_warranty_serials",$columns,$sql,$data,true);
     }
+
+
+    public function get_multiple_item_warranty_serials_by_tags($warranty_serial_tags){
+        if (gettype($warranty_serial_tags) != 'array'){
+            $warranty_serial_tags = explode(",",$warranty_serial_tags);
+        }
+        $join_ids = $this->assistant->crud->sql_in_maker($warranty_serial_tags);
+        $columns = $this->assistant->crud->columns_by_model(new \App\ItemWarrantySerial\Model\ItemWarrantySerialView());
+        $sql = "
+        where item_warranty_serials.warranty_serial in($join_ids) ";
+        $data = array(
+        );
+        if (!$warranty_serial_tags){
+            return array();
+        }
+        return $this->assistant->crud->retriever("item_warranty_serials",$columns,$sql,$data,true);
+    }
+
 
 
 

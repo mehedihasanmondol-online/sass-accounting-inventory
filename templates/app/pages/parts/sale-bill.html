@@ -416,7 +416,11 @@
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Expire</th>
                             {{/if}}
+                            {{#if software_info.item_warranty}}
+                            <th>Serial</th>
+                            {{/if}}
                             {{/ifCond}}
+
 
 
 
@@ -492,7 +496,11 @@
                             {{#if ../software_info.item_additional_fields.batch.document_view}}
                             <td>{{formatted_date expire_date}} </td>
                             {{/if}}
+                            {{#if ../software_info.item_warranty}}
+                            <td>{{warranty_serial_name}} </td>
+                            {{/if}}
                             {{/ifCond}}
+
 
 
 
@@ -559,6 +567,15 @@
                                                     <option value="">Enter number</option>
                                                 </select>
                                             </td>
+
+                                            {{#if ../software_info.item_warranty}}
+                                            <td class="label-scan-selector-area" data-uk-tooltip="" title="Serials">
+                                                <input class="labels" type="text" name="{{id}}_warranty_serial[]"/>
+                                            </td>
+
+                                            {{/if}}
+
+
                                         </tr>
                                         <tr class="requisition-view">
                                             <td colspan="2">

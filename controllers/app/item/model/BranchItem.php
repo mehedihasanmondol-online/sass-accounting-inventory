@@ -119,6 +119,7 @@ class BranchItemStockView {
     public $unit_name = "default_unit_info.unit_name";
     public $name = "items.name";
     public $warranty_day = "items.warranty_day";
+    public $warranty_switch = "items.warranty_switch";
     public $default_unit_id = "items.default_unit_id";
     public $expire_day = "items.expire_day";
     public $min = "item_stock_alerts.min";
@@ -262,6 +263,7 @@ class BranchItemStockSaleView {
     public $max = "item_stock_alerts.max";
     public $weight_per_unit = "items.weight_per_unit";
     public $warranty_day = "items.warranty_day";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

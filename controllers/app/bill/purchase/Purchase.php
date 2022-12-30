@@ -645,6 +645,10 @@ class Purchase
                 if ($warranty_serial_tags and count($warranty_serial_tags) != $item_quantities[$index]){
                     throw new Exception("Serials and quantity must be equal of ".($index+1)." no. item");
                 }
+                elseif ((!$warranty_serial_tags and !($warranty_serials[$index] ?? '')) and $filter['warranty_switch']){
+                    throw new Exception("Serial required of ".($index+1)." no. item");
+                }
+
 
                 if ($warranty_serial_tags){
                     foreach ($warranty_serial_tags as $warranty_serial_tag){

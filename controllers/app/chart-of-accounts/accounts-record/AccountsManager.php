@@ -332,6 +332,7 @@ class AccountsManager
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $item['additional_stock_id'],
                     "batch" => $item['batch'],
+                    "warranty_serial" => $item['warranty_serial'],
                 ),true,false,true);
                 if ($pending_index){
                     foreach ($pending_index as $p_index => $pending){
@@ -344,6 +345,7 @@ class AccountsManager
                         "branch_item_id" => $item['branch_item_id'],
                         "additional_stock_id" => $item['additional_stock_id'],
                         "batch" => $item['batch'],
+                        "warranty_serial" => $item['warranty_serial'],
                     );
                 }
 
@@ -352,6 +354,7 @@ class AccountsManager
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $item['additional_stock_id'],
                     "batch" => $item['batch'],
+                    "warranty_serial" => $item['warranty_serial'],
                 ),true);
 
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
@@ -420,6 +423,7 @@ class AccountsManager
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
                             "batch" => $item['batch'],
+                            "warranty_serial" => $item['warranty_serial'],
                         ),true,false,true);
                         foreach ($pending_index as $p_index => $pending){
                             unset($this->document_base_stock_update_instance->adjustable_items[$p_index]);
@@ -450,6 +454,7 @@ class AccountsManager
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
                             "batch" => $item['batch'],
+                            "warranty_serial" => $item['warranty_serial'],
                         ),true,false,true);
                         foreach ($pending_index as $p_index => $pending){
                             $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
@@ -550,13 +555,23 @@ class AccountsManager
             $stock_items = $branch_item_instance->get_stocks($branch_items_ids);
 
             $batch_ids = array();
+            $warranty_serial_ids = array();
+            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
             foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
                 $batch_ids[] = $adjustable_item['batch'];
+                $warranty_serial_ids[] = $adjustable_item['warranty_serial'];
             }
+
             $item_batches = array();
             if ($this->settings->item_additional_fields['batch']['active']) {
                 $item_batches = (new ItemBatch($this->assistant->crud->connection))->get_multiple_item_batches($batch_ids);
             }
+
+            $warranty_serials = array();
+            if ($this->settings->item_warranty) {
+                $warranty_serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($warranty_serial_ids);
+            }
+
 
             foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
 
@@ -602,6 +617,18 @@ class AccountsManager
                     $message .= ")";
 
                 }
+
+                if ($this->settings->item_warranty) {
+                    $warranty_serial_info = $array_instance->query_in_array($warranty_serials,array(
+                        "id" => $adjustable_item['warranty_serial']
+                    ));
+
+                    $message .= " (warranty_serial: ";
+                    $message .= $warranty_serial_info['warranty_serial'] ?? '';
+                    $message .= ")";
+
+                }
+
                 $debugger->add_message($message);
 
             }

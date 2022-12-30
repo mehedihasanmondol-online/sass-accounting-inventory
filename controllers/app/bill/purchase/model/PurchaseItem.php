@@ -88,6 +88,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $flat_vat = "bill_purchase_items.vat_amount as flat_vat";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";

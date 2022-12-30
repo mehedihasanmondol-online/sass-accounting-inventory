@@ -215,8 +215,10 @@ class SaleCustomization
 
                 $centers = $_REQUEST[$sale_item_id."_stock_out_center"] ?? array();
                 $center_quantities = $_REQUEST[$sale_item_id."_stock_out_quantity"] ?? array();
+                $warranty_serials = $_REQUEST[$sale_item_id."_warranty_serial"] ?? array();
                 foreach ($centers as $index => $center_id){
                     $quantity = $center_quantities[$index] ?? 0;
+                    $serials = $warranty_serials[$index] ?? 0;
                     if ($logged_branch_id == $center_id){
                         $stock_item = $array_instance->query_in_array($item_stocks,array(
                             "branch_item_id" => $sale_item['branch_item_id']
@@ -237,11 +239,13 @@ class SaleCustomization
                                 "item_id" => $item_id,
                                 "branch_id" => $center_id,
                                 "quantity" => $quantity,
+                                "serials" => $array_instance->remove_empty_elements(explode(",",$serials)),
                                 "unit_id" => $sale_item['unit_id'],
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? '',
                                 "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? '',
                                 "rate" => $sale_item['rate'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
+                                "warranty_switch" => $stock_item['warranty_switch'],
                                 "name" => $sale_item['name'],
                                 "size" =>  '',
                                 "inventory_type" => '',
@@ -251,7 +255,7 @@ class SaleCustomization
                                 "flat_rate" => $flat_rate,
                                 "bonus_quantity" => 0,
                                 "batch" => "",
-                                "warranty_serial" => "",
+                                "warranty_serial" => 0,
                                 "expire_date" => "",
                             );
 
@@ -327,48 +331,50 @@ class SaleCustomization
         }
 
         if ($setting_instance->item_warranty) {
-            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->delivery_items,$this->assistant->client->logged_branch_id());
-
-
             $batch_wise_items = array();
-
-            foreach ($this->delivery_items as $delivery_item){
-                $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
-                    $additional_stock_id = $delivery_item['combined_stock_id'];
-                }
-                elseif ($setting_instance->item_additional_fields['size']['active']){
-                    $additional_stock_id = $delivery_item['branch_item_size_id'];
-
-                }
-                elseif ($setting_instance->is_manufacture_switch_on()){
-                    $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
-
-                }
-
-                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
-                    "branch_item_id" => $delivery_item['branch_item_id'],
-                    "additional_stock_id" => $additional_stock_id,
+            foreach ($this->delivery_items as $index => $delivery_item){
+                $stock_item = $array_instance->query_in_array($item_stocks,array(
+                    "branch_item_id" => $delivery_item['branch_item_id']
                 ));
 
+                if ($setting_instance->item_warranty and $delivery_item['warranty_switch']){
+                    if (!$delivery_item['serials']){
+                        throw new Exception("Serial required of ".($index + 1)." no. item");
+                    }
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($delivery_item['serials']);
+//                    $this->assistant->print_array($serials);
+                    foreach ($delivery_item['serials'] as $serial){
+                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                            throw new Exception(" Serial ($serial) not found of ".$stock_item['name']." ");
+                        }
+                    }
 
+                    if (count($serials) != count($delivery_item['serials'])){
+                        throw new Exception("Serial not matched with quantity of ".$stock_item['name']."");
+                    }
 
-                foreach ($stock_adjustment['adjustment_items'] as $item){
-                    $batch_wise_items[] = array_merge($delivery_item,array(
-                        "quantity" =>$item_unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($items_units,array(
-                            "item_id" => $delivery_item['item_id'],
-                        )),$delivery_item['default_unit_id']),
-                        "flat_quantity" => $item['amount'],
-                        "batch" => $item['batch'],
-                        "expire_date" => $item['expire_date'],
-                        "warranty_serial" => $item['warranty_serial'],
-                    ));
+                    foreach ($serials as $warranty_serial){
+                        $batch_wise_items[] = array_merge($delivery_item,array(
+                            "quantity" =>1,
+                            "flat_quantity" => 1,
+                            "warranty_serial" => $warranty_serial['id'],
+                        ));
+                    }
                 }
+                else{
+                    $batch_wise_items[] = $delivery_item;
+                }
+
+
             }
+
             $this->delivery_items = $batch_wise_items;
 
 
         }
+
+//        $this->assistant->print_array($this->delivery_items);
+//        throw new Exception("test");
 
     }
     public function validate_quantity_of_items(){

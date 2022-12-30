@@ -316,6 +316,7 @@ class ItemConfigView {
         $this->notification_switch = "items.notification_switch";
         $this->promotion_status = "items.promotion_status";
         $this->warranty_day = "items.warranty_day";
+        $this->warranty_switch = "items.warranty_switch";
 
     }
 }

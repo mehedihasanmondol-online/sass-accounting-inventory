@@ -1091,6 +1091,9 @@ class BranchItem
             if ($warranty_serial_tags and count($warranty_serial_tags) != $this->quantity){
                 throw new Exception("Serials and quantity must be equal");
             }
+            elseif ((!$warranty_serial_tags and !$this->warranty_serial) and $item_instance->warranty_switch){
+                throw new Exception("Serial required");
+            }
 
             if ($warranty_serial_tags){
                 foreach ($warranty_serial_tags as $warranty_serial_tag){
