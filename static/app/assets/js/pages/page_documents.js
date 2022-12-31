@@ -2013,6 +2013,21 @@ altair_documents  = {
 
                 });
 
+                if ($scope.document_sub_type === 'return' && $scope.doc_type === 'invoice'){
+                    Models.tags_maker(".labels",{
+                        onChange:function () {
+                            Models.selectize_height_reinitialized(this);
+                        },
+                        create:null,
+                        plugins: {
+                            'remove_button': {
+                                label: ''
+                            }
+                        },
+                        placeholder:"Serials",
+                    });
+                }
+
                 Models.custom_selectize("#form_document_services .challan-id-selectize",{
                     dropDownAnimation:dropDownAnimation,
                     onChange:function (value) {
@@ -2036,7 +2051,6 @@ altair_documents  = {
                         let document = Models.filter_in_array(options,{
                             document_id:value
                         });
-                        console.log(document)
                         if (document){
                             total_adjustable_quantity = document.selected_unit_adjustable_quantity;
                             unit_name = document.unit_name;
@@ -2046,13 +2060,10 @@ altair_documents  = {
                             
                             inventory_type_name = document.inventory_type;
                             inventory_type_id = document.branch_item_inventory_type_id;
-                            
 
                             rate = document.rate;
                             batch = document.batch;
                             batch_name = document.batch_name;
-                            warranty_serial = document.warranty_serial;
-                            warranty_serial_name = document.warranty_serial_name;
                             
                         }
 
@@ -2066,7 +2077,8 @@ altair_documents  = {
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-inventory-type"));
-                        
+                        let warranty_serial_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".labels"));
+
                         if (unit_selectize){
                             unit_selectize.clearOptions();
                             unit_selectize.addOption({
@@ -2083,7 +2095,8 @@ altair_documents  = {
                             });
                             size_selectize.setValue(size_id);
 
-                        } 
+                        }
+
                         if (inventory_type_selectize){
                             inventory_type_selectize.clearOptions();
                             inventory_type_selectize.addOption({
@@ -2092,7 +2105,27 @@ altair_documents  = {
                             });
                             inventory_type_selectize.setValue(inventory_type_id);
 
-                        } 
+                        }
+                        if (warranty_serial_selectize){
+                            warranty_serial_selectize.clearOptions();
+                            warranty_serial_selectize.clearOptions();
+                            if (document){
+                                document.warranty_serials.forEach(function (item) {
+                                    warranty_serial_selectize.addOption({
+                                        label:item.serial_id,
+                                        value:item.serial
+                                    });
+                                });
+
+                                if(document.warranty_serials.length){
+                                    warranty_serial_selectize.setValue(document.warranty_serials[0].serial);
+                                }
+                            }
+
+
+
+                        }
+
 
                     },
                     sortField:false,
@@ -2159,7 +2192,6 @@ altair_documents  = {
                                         };
 
                                         let data_list = [];
-                                        console.log(excludes);
                                         for (let item of excludes){
                                             data_list = data_list.concat([
                                                 {
@@ -2191,6 +2223,7 @@ altair_documents  = {
                                         other.data_list = data_list;
 
                                         Models.request_sender($http,"get","returnable_items",function (response) {
+                                            console.log(response)
                                             if (response.status){
                                                 
                                                 for(let item of response.data){

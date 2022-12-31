@@ -556,7 +556,7 @@ class AccountsManager
 
             $batch_ids = array();
             $warranty_serial_ids = array();
-            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
+
             foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
                 $batch_ids[] = $adjustable_item['batch'];
                 $warranty_serial_ids[] = $adjustable_item['warranty_serial'];
@@ -618,12 +618,12 @@ class AccountsManager
 
                 }
 
-                if ($this->settings->item_warranty) {
+                if ($this->settings->item_warranty and $adjustable_item['warranty_serial']) {
                     $warranty_serial_info = $array_instance->query_in_array($warranty_serials,array(
                         "id" => $adjustable_item['warranty_serial']
                     ));
 
-                    $message .= " (warranty_serial: ";
+                    $message .= " (warranty serial: ";
                     $message .= $warranty_serial_info['warranty_serial'] ?? '';
                     $message .= ")";
 

@@ -284,7 +284,7 @@ class SaleReturn
             "rate" => "array",
             "rate.*" => "required|numeric|positive_number",
             "quantity" => "array",
-            "quantity.*" => "required|numeric|positive_number",
+            "quantity.*" => "required|numeric|positive_number|min:1",
 
             "item_unit" => "array",
             "item_unit.*" => "required",
@@ -473,6 +473,29 @@ class SaleReturn
         $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
 
 
+        if ($this->settings->item_warranty){
+            $new_items = array();
+            foreach ($this->items as $index => $item){
+                $serials = $array_instance->remove_empty_elements(explode(",",$item['warranty_serial']));
+                if (count($serials) != $item['quantity']){
+                    throw new Exception("Quantity and serials must be equal of ".$item['name']);
+                }
+
+                if (count($serials) > 1){
+                    foreach ($serials as  $serial){
+                        $new_items[] = array_merge($item,array(
+                            "quantity" => 1,
+                            "warranty_serial" => $serial
+                        ));
+                    }
+                }
+                else{
+                    $new_items[] = $item;
+                }
+            }
+
+            $this->items = $new_items;
+        }
 
         foreach ($this->items as $index => $item){
             $branch_item_id = $item['branch_item_id'];

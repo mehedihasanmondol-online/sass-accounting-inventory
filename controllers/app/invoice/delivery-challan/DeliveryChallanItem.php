@@ -43,6 +43,7 @@ class DeliveryChallanItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = invoice_delivery_challan_items.batch 
+        left join item_warranty_serials on item_warranty_serials.id = invoice_delivery_challan_items.warranty_serial 
         
         where invoice_delivery_challan_items.document_id = :document_id";
         $data = array(
@@ -249,6 +250,36 @@ class DeliveryChallanItem
 
 
         }
+
+        /// warranty serials group create
+
+        foreach ($result as $index => $item){
+            $warranty_serials = array();
+            $filter = $array_instance->filter_in_array($result,array(
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "document_id" => $item['document_id'],
+                "batch" => $item['batch'],
+            ),true);
+            $adjustable_quantity = 0;
+            $selected_unit_adjustable_quantity = 0;
+            foreach ($filter as $f){
+                $warranty_serials[] = array(
+                    "serial" => $f['warranty_serial_name'],
+                    "serial_id" => $f['warranty_serial'],
+                );
+                $adjustable_quantity += $f['adjustable_quantity'];
+                $selected_unit_adjustable_quantity += $f['selected_unit_adjustable_quantity'];
+            }
+
+            $result[$index]['warranty_serials'] = $warranty_serials;
+            $result[$index]['adjustable_quantity'] = $adjustable_quantity;
+            $result[$index]['selected_unit_adjustable_quantity'] = $selected_unit_adjustable_quantity;
+
+        }
+
+
         return $result;
     }
     public function get_changeable_items($receiver_id,$branch_item_ids,$document_ids=array()){
@@ -333,6 +364,8 @@ class DeliveryChallanItem
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
+
+
         foreach ($result as $index => $item){
             $delivery_challan_changeable_item = new \App\DeliveryChallanItem\Model\DeliveryChallanItemChangeableView();
             foreach ($item as $key => $value){
@@ -352,6 +385,38 @@ class DeliveryChallanItem
 
 
         }
+
+        /// warranty serials group create
+
+        foreach ($result as $index => $item){
+            $warranty_serials = array();
+            $filter = $array_instance->filter_in_array($result,array(
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "document_id" => $item['document_id'],
+                "batch" => $item['batch'],
+            ),true);
+            $adjustable_quantity = 0;
+            $selected_unit_adjustable_quantity = 0;
+            foreach ($filter as $f){
+                $warranty_serials[] = array(
+                    "serial" => $f['warranty_serial_name'],
+                    "serial_id" => $f['warranty_serial'],
+                );
+                $adjustable_quantity += $f['adjustable_quantity'];
+                $selected_unit_adjustable_quantity += $f['selected_unit_adjustable_quantity'];
+            }
+
+            $result[$index]['warranty_serials'] = $warranty_serials;
+            $result[$index]['adjustable_quantity'] = $adjustable_quantity;
+            $result[$index]['selected_unit_adjustable_quantity'] = $selected_unit_adjustable_quantity;
+
+        }
+
+
+
+
         return $result;
     }
 
