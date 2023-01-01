@@ -445,7 +445,8 @@ class SaleReturn
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "batch" => $batches[$index] ?? 0,
-                "warranty_serial" => $warranty_serials[$index] ?? 0,
+                "warranty_serial" => $warranty_serials[$index] ?? "",
+                "warranty_switch" => $filter['warranty_switch'],
                 "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -476,21 +477,36 @@ class SaleReturn
         if ($this->settings->item_warranty){
             $new_items = array();
             foreach ($this->items as $index => $item){
-                $serials = $array_instance->remove_empty_elements(explode(",",$item['warranty_serial']));
-                if (count($serials) != $item['quantity']){
-                    throw new Exception("Quantity and serials must be equal of ".$item['name']);
-                }
+                if ($item['warranty_switch']){
+                    if (!$item['warranty_serial']){
+                        throw new Exception("Serial required of ".$item['name']);
+                    }
 
-                if (count($serials) > 1){
+                    $tags = $array_instance->remove_empty_elements(explode(",",$item['warranty_serial']));
+                    if (count($tags) != $item['quantity']){
+                        throw new Exception("Quantity and serials must be equal of ".$item['name']);
+                    }
+
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($tags);
+
+                    foreach ($tags as $serial){
+                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']." ");
+                        }
+                    }
+
+
                     foreach ($serials as  $serial){
                         $new_items[] = array_merge($item,array(
                             "quantity" => 1,
-                            "warranty_serial" => $serial
+                            "warranty_serial" => $serial['id']
                         ));
                     }
                 }
                 else{
-                    $new_items[] = $item;
+                    $new_items[] = array_merge($item,array(
+                        "warranty_serial" => 0
+                    ));;
                 }
             }
 

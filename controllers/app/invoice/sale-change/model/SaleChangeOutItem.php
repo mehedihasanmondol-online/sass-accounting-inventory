@@ -78,6 +78,10 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_delivery_change_out_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_delivery_change_out_items.branch_item_inventory_type_id";
+
+        $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
         $this->quantity = "invoice_delivery_change_out_items.quantity";
         $this->unit_id = "invoice_delivery_change_out_items.unit_id";
         $this->document_id = "invoice_delivery_change_out_items.document_id";
