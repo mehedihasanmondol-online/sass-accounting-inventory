@@ -71,6 +71,7 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_change_in_items.branch_item_id";
