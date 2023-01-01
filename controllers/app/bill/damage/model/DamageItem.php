@@ -23,6 +23,7 @@ trait DamageItemTrait{
     public $line_total = "";
     public $expire_date = "";
     public $batch = "";
+    public $warranty_serial = "";
 }
 
 
@@ -66,6 +67,7 @@ class DamageItemDocumentView extends DamageItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->unit_id = "bill_damage_out_items.unit_id";
@@ -77,6 +79,7 @@ class DamageItemDocumentView extends DamageItem {
         $this->line_total = "bill_damage_out_items.line_total";
         $this->expire_date = "bill_damage_out_items.expire_date";
         $this->batch = "bill_damage_out_items.batch";
+        $this->warranty_serial = "bill_damage_out_items.warranty_serial";
     }
 }
 

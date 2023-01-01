@@ -569,9 +569,8 @@ class AccountsManager
 
             $warranty_serials = array();
             if ($this->settings->item_warranty) {
-                $warranty_serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($warranty_serial_ids);
+                $warranty_serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials($warranty_serial_ids);
             }
-
 
             foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
 
@@ -626,6 +625,8 @@ class AccountsManager
                     $message .= " (warranty serial: ";
                     $message .= $warranty_serial_info['warranty_serial'] ?? '';
                     $message .= ")";
+
+
 
                 }
 

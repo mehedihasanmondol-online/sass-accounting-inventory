@@ -112,6 +112,9 @@
                         {{#if software_info.item_additional_fields.batch.document_view}}
                         <th>Batch</th>
                         {{/if}}
+                        {{#if software_info.item_warranty}}
+                        <th>Serial </th>
+                        {{/if}}
                         <th class="">Quantity</th>
                     </tr>
                     </thead>
@@ -139,6 +142,9 @@
                         {{/if}}
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_warranty}}
+                        <td>{{warranty_serial_name}} </td>
                         {{/if}}
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
@@ -450,6 +456,10 @@
 
                 </div>
                 {{/if}}
+                <div class="uk-width-medium-2-10 warranty-serials-field-area" data-uk-tooltip="" title="Serials">
+                    <input class="labels" type="text" name="warranty_serial[]"/>
+                </div>
+
                 <div class="uk-hidden">
                     <label>Rate</label>
                     <input type="hidden" class="md-input" name="rate[]" >

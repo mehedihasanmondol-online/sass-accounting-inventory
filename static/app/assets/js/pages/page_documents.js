@@ -2845,6 +2845,18 @@ altair_documents  = {
 
         });
 
+        if (Models.software_setting_by_key("item_warranty",$scope.root)){
+            Models.tags_maker(".labels",{
+                plugins: {
+                    'remove_button': {
+                        label: ''
+                    }
+                },
+                placeholder:"Serials",
+            });
+        }
+
+
 
         $scope.http = $http;
         Models.branch_item_finder($http,$scope.root,{

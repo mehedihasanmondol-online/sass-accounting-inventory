@@ -116,6 +116,7 @@ class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
     public $document_time = "documents.time";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
 
     public function __construct()
     {
