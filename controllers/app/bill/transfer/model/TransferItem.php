@@ -24,6 +24,7 @@ trait TransferItemTrait{
     public $delivered_quantity = "";
     public $expire_date = "";
     public $batch = "";
+    public $warranty_serial = "";
 }
 
 class TransferItem
@@ -69,6 +70,7 @@ class TransferItemDocumentView extends TransferItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
     public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->unit_id = "bill_transfer_items.unit_id";

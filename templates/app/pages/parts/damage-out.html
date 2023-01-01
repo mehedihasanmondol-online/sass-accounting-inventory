@@ -456,9 +456,12 @@
 
                 </div>
                 {{/if}}
+
+                {{#if software_info.item_warranty}}
                 <div class="uk-width-medium-2-10 warranty-serials-field-area" data-uk-tooltip="" title="Serials">
                     <input class="labels" type="text" name="warranty_serial[]"/>
                 </div>
+                {{/if}}
 
                 <div class="uk-hidden">
                     <label>Rate</label>

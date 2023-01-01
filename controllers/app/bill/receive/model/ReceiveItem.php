@@ -22,6 +22,7 @@ trait ReceiveItemTrait{
     public $rate = "";
     public $line_total = "";
     public $batch = "";
+    public $warranty_serial = "";
     public $expire_date = "";
     public $grand_line_total = "";
     public $transfer_branch_item_id = "";
@@ -30,6 +31,7 @@ trait ReceiveItemTrait{
     public $transfer_combined_stock_id = "";
     public $transfer_batch = "";
     public $transfer_expire_date = "";
+    public $transfer_warranty_serial = "";
 }
 
 class ReceiveItem
@@ -74,6 +76,7 @@ class ReceiveItemDocumentView extends ReceiveItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
     public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->id = "bill_receive_items.id";
@@ -97,6 +100,8 @@ class ReceiveItemDocumentView extends ReceiveItem {
         $this->batch = "bill_receive_items.batch";
         $this->transfer_batch = "bill_receive_items.transfer_batch";
         $this->transfer_expire_date = "bill_receive_items.transfer_expire_date";
+        $this->warranty_serial = "bill_receive_items.warranty_serial";
+        $this->transfer_warranty_serial = "bill_receive_items.transfer_warranty_serial";
     }
 }
 

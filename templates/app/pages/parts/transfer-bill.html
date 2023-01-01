@@ -189,6 +189,9 @@
                             <th>Batch</th>
                             <th>Expire date</th>
                             {{/if}}
+                            {{#if software_info.item_warranty}}
+                            <th>Serial </th>
+                            {{/if}}
                             <th class="">Quantity</th>
                             {{#ifCond document_type_option '==' 8}}
                             <th class="">Delivered quantity</th>
@@ -225,6 +228,9 @@
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
                         <td>{{formatted_date expire_date}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_warranty}}
+                        <td>{{warranty_serial_name}} </td>
                         {{/if}}
                         <td>{{quantity}} {{unit_name}}</td>
                         <td>{{delivered_quantity}} {{default_unit_name}}</td>
@@ -537,7 +543,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-6-10" >
+                <div class="uk-width-medium-4-10" >
                     {{#if manufacture_switch}}
 
                     <div class="uk-input-group" >
@@ -582,6 +588,12 @@
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
                     </select>
+                </div>
+                {{/if}}
+
+                {{#if software_info.item_warranty}}
+                <div class="uk-width-medium-2-10 warranty-serials-field-area" data-uk-tooltip="" title="Serials">
+                    <input class="labels" type="text" name="warranty_serial[]"/>
                 </div>
                 {{/if}}
 

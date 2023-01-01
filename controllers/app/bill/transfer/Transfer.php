@@ -386,6 +386,7 @@ class Transfer
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $warranty_serials = $_REQUEST["warranty_serial"] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -442,7 +443,11 @@ class Transfer
                 "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
                 "promotion_category" => $stock_item['promotion_category'],
-                "item_id" => $item_id
+                "item_id" => $item_id,
+                "warranty_serial" => 0,
+                "warranty_switch" => $stock_item['warranty_switch'],
+                "serials" => $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? '')),
+
             ); /// line total,grand total,offer total etc added in calculation function
 
 
@@ -452,6 +457,43 @@ class Transfer
         }
 
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+        if ($setting_instance->item_warranty) {
+            $serial_wise_items = array();
+            foreach ($this->items as $index => $item){
+                if ($item['warranty_switch']){
+                    if (!$item['serials']){
+                        throw new Exception("Serial required of ".$item['name']);
+                    }
+                    if ($item['quantity'] != count($item['serials'])){
+                        throw new Exception("Serial not matched with quantity of ".$item['name']);
+                    }
+
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                    foreach ($item['serials'] as $serial){
+                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
+                        }
+                    }
+
+                    foreach ($serials as $warranty_serial){
+                        $serial_wise_items[] = array_merge($item,array(
+                            "quantity" =>1,
+                            "warranty_serial" => $warranty_serial['id'],
+                        ));
+                    }
+                }
+                else{
+                    $serial_wise_items[] = $item;
+                }
+
+
+            }
+
+            $this->items = $serial_wise_items;
+
+
+        }
 
         foreach ($this->items as $index => $item){
             $branch_item_id = $item['branch_item_id'];
@@ -555,6 +597,7 @@ class Transfer
             $item['transfer_combined_stock_id'] = $item['combined_stock_id'];
             $item['transfer_batch'] = $item['batch'];
             $item['transfer_expire_date'] = $item['expire_date'];
+            $item['transfer_warranty_serial'] = $item['warranty_serial'];
             $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
                 "item_id" => $item['item_id'],
             ));
@@ -774,7 +817,7 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(36,'',$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch']);
+            $accounts_manager_instance->add_registry(36,'',$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch'],$item['warranty_serial']);
 
         }
 
@@ -797,6 +840,7 @@ class Transfer
             $transfer_item_instance->unit_id = $item['unit_id'];
             $transfer_item_instance->batch = $item['batch'];
             $transfer_item_instance->expire_date = $item['expire_date'];
+            $transfer_item_instance->warranty_serial = $item['warranty_serial'];
 
             $transfer_item_instance->create();
         }
@@ -818,6 +862,7 @@ class Transfer
             $receive_item_instance->transfer_combined_stock_id = $item['transfer_combined_stock_id'];
             $receive_item_instance->transfer_expire_date = $item['transfer_expire_date'];
             $receive_item_instance->transfer_batch = $item['transfer_batch'];
+            $receive_item_instance->transfer_warranty_serial = $item['transfer_warranty_serial'];
 
             $receive_item_instance->quantity = $item['quantity'];
             $receive_item_instance->flat_quantity = $item['flat_quantity'];
@@ -827,6 +872,7 @@ class Transfer
             $receive_item_instance->unit_id = $item['unit_id'];
             $receive_item_instance->batch = $item['batch'];
             $receive_item_instance->expire_date = $item['expire_date'];
+            $receive_item_instance->warranty_serial = $item['warranty_serial'];
 
             $receive_item_instance->create();
         }

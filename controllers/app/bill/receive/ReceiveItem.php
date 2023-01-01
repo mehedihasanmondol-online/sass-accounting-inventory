@@ -44,7 +44,7 @@ class ReceiveItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = bill_receive_items.batch 
-        
+        left join item_warranty_serials on item_warranty_serials.id = bill_receive_items.warranty_serial 
         left join documents on documents.document_id = bill_receive_items.document_id 
         where bill_receive_items.document_id = :document_id";
         $data = array(
@@ -79,7 +79,7 @@ class ReceiveItem
 
     }
 
-    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch){
+    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$warranty_serial){
 
         return $this->assistant->crud->modifier("bill_receive_items","where 
         document_id = :document_id 
@@ -87,6 +87,7 @@ class ReceiveItem
          and branch_item_size_id = :branch_item_size_id 
          and branch_item_inventory_type_id = :branch_item_inventory_type_id 
          and batch = :batch 
+         and warranty_serial = :warranty_serial 
          ",array(
              "updates" => array(
                  "delivered_quantity" => $quantity
@@ -97,6 +98,7 @@ class ReceiveItem
                 ":branch_item_size_id" => $branch_item_size_id,
                 ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
                 ":batch" => $batch,
+                ":warranty_serial" => $warranty_serial,
             )
 
         ));

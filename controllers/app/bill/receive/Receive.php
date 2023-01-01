@@ -248,6 +248,7 @@ class Receive
                 "branch_item_size_id" => '',
                 "branch_item_inventory_type_id" => '',
                 "batch" => 0,
+                "warranty_serial" => 0,
                 "expire_date" => '',
                 "quantity" => $_REQUEST['quantity'][$index],
 
@@ -258,6 +259,7 @@ class Receive
                 "transfer_branch_item_inventory_type_id" => '',
                 "transfer_combined_stock_id" => '',
                 "transfer_batch" => '',
+                "transfer_warranty_serial" => '',
                 "transfer_expire_date" => '',
             );
 
@@ -278,12 +280,14 @@ class Receive
                 $current_item['transfer_combined_stock_id'] = $receive_item['transfer_combined_stock_id'];
                 $current_item['transfer_batch'] = $receive_item['transfer_batch'];
                 $current_item['transfer_expire_date'] = $receive_item['transfer_expire_date'];
+                $current_item['transfer_warranty_serial'] = $receive_item['transfer_warranty_serial'];
 
                 $current_item['branch_item_id'] = $receive_item['branch_item_id'];
                 $current_item['branch_item_size_id'] = $receive_item['branch_item_size_id'];
                 $current_item['branch_item_inventory_type_id'] = $receive_item['branch_item_inventory_type_id'];
                 $current_item['batch'] = $receive_item['batch'];
                 $current_item['expire_date'] = $receive_item['expire_date'];
+                $current_item['warranty_serial'] = $receive_item['warranty_serial'];
                 $current_item['unit_id'] = $receive_item['unit_id'];
                 $current_item['rate'] = $receive_item['rate'];
                 $current_item['name'] = $receive_item['name'];
@@ -374,6 +378,7 @@ class Receive
                 ,$item['branch_item_size_id']
                 ,$item['branch_item_inventory_type_id']
                 ,$item['batch']
+                ,$item['warranty_serial']
             );
 
             $transfer_item_instance->update_delivered_quantity($item['flat_quantity'],$this->transfer_document_id
@@ -381,6 +386,7 @@ class Receive
                 ,$item['transfer_branch_item_size_id']
                 ,$item['transfer_branch_item_inventory_type_id']
                 ,$item['transfer_batch']
+                ,$item['warranty_serial']
             );
 
         }
@@ -474,7 +480,7 @@ class Receive
                     $description .= " - ".$item['inventory_type'];
                 }
 
-                $accounts_manager_instance->add_registry(36,'',$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_flat_quantity']),"Transfer damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['transfer_expire_date'],$item['transfer_batch']);
+                $accounts_manager_instance->add_registry(36,'',$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_flat_quantity']),"Transfer damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['transfer_expire_date'],$item['transfer_batch'],$item['transfer_warranty_serial']);
 
             }
 
@@ -505,7 +511,7 @@ class Receive
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch']);
+            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch'],$item['warranty_serial']);
         }
 
         return $accounts_manager_instance->execute();
