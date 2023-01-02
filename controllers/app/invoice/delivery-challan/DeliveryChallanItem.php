@@ -253,7 +253,6 @@ class DeliveryChallanItem
         }
 
         /// warranty serials group create
-
         foreach ($result as $index => $item){
             $warranty_serials = array();
             $filter = $array_instance->filter_in_array($result,array(

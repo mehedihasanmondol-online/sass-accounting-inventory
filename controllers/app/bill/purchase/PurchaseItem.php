@@ -111,36 +111,7 @@ class PurchaseItem
             $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - $purchase_document_item->return_quantity);
 
 
-            if ($setting_instance->item_additional_fields['batch']['active']) {
-                ///// returnable quantity based on document base stock availibility
-                $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
-                    $additional_stock_id = $item['combined_stock_id'];
-                } elseif ($setting_instance->item_additional_fields['size']['active']) {
-                    $additional_stock_id = $item['branch_item_size_id'];
-
-                } elseif ($setting_instance->is_manufacture_switch_on()) {
-                    $additional_stock_id = $item['branch_item_inventory_type_id'];
-
-                }
-
-                $filter_document_base_stocks = $array_instance->query_in_array($document_base_stocks, array(
-                    "branch_item_id" => $item['branch_item_id'],
-                    "additional_stock_id" => $additional_stock_id,
-                    "batch" => $item['batch'],
-                ),true);
-                $net_document_base_stock = 0;
-                foreach($filter_document_base_stocks as $base_stock){
-                    $net_document_base_stock += $base_stock['stock'];
-                }
-
-                $purchase_document_item_custom_view->returnable_quantity = $net_document_base_stock;
-
-                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item_custom_view->returnable_quantity);
-
-            }
-
-            if ($setting_instance->item_warranty) {
+            if ($setting_instance->item_additional_fields['batch']['active'] or $setting_instance->item_warranty) {
                 ///// returnable quantity based on document base stock availibility
                 $additional_stock_id = '';
                 if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
@@ -170,7 +141,6 @@ class PurchaseItem
 
             }
 
-
             if ($purchase_document_item_custom_view->returnable_quantity){
                 $purchase_document_item_custom_view->line_action = 1;
             }
@@ -186,6 +156,47 @@ class PurchaseItem
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchaseItem\Model\purchaseItemDocumentView(),$purchase_document_item),get_object_vars($purchase_document_item_custom_view));
 
         }
+
+        /// warranty serials group create
+        if ($setting_instance->item_warranty){
+            foreach ($result as $index => $item){
+                $number_type_fields = array("return_quantity","flat_quantity","quantity","rate","line_total","","vat","flat_vat","grand_line_total","returnable_quantity","line_action","selected_unit_returnable_quantity");
+                $warranty_serials = array();
+                $filter = $array_instance->filter_in_array($result,array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+                    "branch_item_size_id" => $item['branch_item_size_id'],
+                    "batch" => $item['batch'],
+                ),true);
+                $adjustable_quantity = 0;
+                $selected_unit_adjustable_quantity = 0;
+                $number_field_values = array();
+                foreach ($number_type_fields as $type_field){
+                    $number_field_values[$type_field] = 0;
+                }
+
+                foreach ($filter as $f){
+                    $warranty_serials[] = array(
+                        "serial" => $f['warranty_serial_name'],
+                        "serial_id" => $f['warranty_serial'],
+                    );
+
+                    $adjustable_quantity += $f['adjustable_quantity'];
+                    $selected_unit_adjustable_quantity += $f['selected_unit_adjustable_quantity'];
+
+                    foreach ($number_type_fields as $type_field){
+                        $number_field_values[$type_field] += $f[$type_field];
+                    }
+
+                }
+
+                $result[$index]['warranty_serials'] = $warranty_serials;
+
+
+            }
+        }
+
+
         return $result;
 
     }
