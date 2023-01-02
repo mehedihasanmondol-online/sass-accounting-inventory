@@ -626,6 +626,7 @@ class Purchase
                 "size" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
+                "warranty_serial_ids" => array(),
                 "warranty_serial" => 0,
                 "promotion_status" => $filter['promotion_status'],
                 "expire_date" =>
@@ -636,6 +637,8 @@ class Purchase
                 "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
+
+
 
             if ($this->settings->item_warranty){
                 $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
@@ -649,33 +652,22 @@ class Purchase
                     throw new Exception("Serial required of ".($index+1)." no. item");
                 }
 
+                $serial_ids = array();
 
                 if ($warranty_serial_tags){
                     foreach ($warranty_serial_tags as $warranty_serial_tag){
-                        $this->items[] = array_merge($item,array(
-                            "quantity" => 1,
-                            "warranty_serial" => $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$filter['warranty_day'])
-                        ));
+                        $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$filter['warranty_day']);
                     }
-
                 }
                 elseif(($warranty_serials[$index] ?? '') and $item['quantity'] == 1){
-                    $this->items[] = array_merge($item,array(
-                        "warranty_serial" => $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$filter['warranty_day'])
-                    ));
+                    $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$filter['warranty_day']);
                 }
                 elseif(($warranty_serials[$index] ?? '') and $item['quantity'] !== 1){
                     throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");
                 }
-
-                else{
-                    $this->items[] = $item;
-                }
+                $item['warranty_serial_ids'] = $serial_ids;
             }
-            else{
-                $this->items[] = $item;
-            }
-
+            $this->items[] = $item;
 
 
 
@@ -688,6 +680,10 @@ class Purchase
 
 
         foreach ($this->items as $index => $item){
+
+            $filter = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $item['branch_item_id']
+            ));
 
             $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
                 $array_instance->query_in_array($this->item_units,array(
@@ -887,8 +883,19 @@ class Purchase
                 $description .= " - ".$item['inventory_type'];
             }
 
-            // item stock account entry
-            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+            if ($item['warranty_serial_ids']){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    // item stock account entry
+                    $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],1,"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$warranty_serial_id);
+
+                }
+
+            }
+            else{
+                // item stock account entry
+                $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+
+            }
 
         }
 
@@ -897,7 +904,9 @@ class Purchase
 
     public function save_purchase_items(){
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
+        $purchase_item_instance_warranty_serial = new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $purchase_item_instance->document_id = $this->document_id;
+
         foreach ($this->items as $item){
             $purchase_item_instance->branch_item_id = $item['branch_item_id'];
             $purchase_item_instance->branch_item_size_id = $item['branch_item_size_id'];
@@ -911,10 +920,21 @@ class Purchase
             $purchase_item_instance->unit_id = $item['unit_id'];
             $purchase_item_instance->vat_type = 'flat';
             $purchase_item_instance->expire_date = $item['expire_date'];
-            $purchase_item_instance->warranty_serial = $item['warranty_serial'];
             $purchase_item_instance->batch = $this->batch;
 
             $purchase_item_instance->create();
+
+            $purchase_item_instance->id = $this->assistant->crud->last_insert_id();
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $purchase_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                    $purchase_item_instance_warranty_serial->document_item_row_id = $purchase_item_instance->id;
+                    $purchase_item_instance_warranty_serial->create();
+                }
+
+            }
+
         }
         return true;
     }

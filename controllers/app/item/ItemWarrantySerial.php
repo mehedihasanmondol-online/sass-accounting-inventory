@@ -59,7 +59,7 @@ class ItemWarrantySerial
 
     public function get_next_warranty_serial($warranty_serial,$warranty_day){
         if ($this->is_exist($warranty_serial)){
-            throw new Exception($warranty_serial." exist");
+            throw new Exception($warranty_serial." serial exist");
         }
 
         $this->warranty_serial = $warranty_serial;

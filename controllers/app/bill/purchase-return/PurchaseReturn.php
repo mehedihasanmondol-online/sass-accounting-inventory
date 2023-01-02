@@ -388,6 +388,8 @@ class PurchaseReturn
     public function save_return_items(){
         $purchase_return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
+        $purchase_return_item_instance_warranty_serial = new PurchaseReturnItemWarrantySerial($this->assistant->crud->connection);
+
         foreach ($this->items as $item){
             $purchase_return_item_instance->branch_item_id = $item['branch_item_id'];
             $purchase_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
@@ -401,8 +403,18 @@ class PurchaseReturn
             $purchase_return_item_instance->line_total = $item['line_total'];
             $purchase_return_item_instance->remark = $item['remark'];
             $purchase_return_item_instance->expire_date = $item['expire_date'];
-            $purchase_return_item_instance->warranty_serial = $item['warranty_serial'];
             $purchase_return_item_instance->create();
+
+            $purchase_return_item_instance->id = $this->assistant->crud->last_insert_id();
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $purchase_return_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                    $purchase_return_item_instance_warranty_serial->document_item_row_id = $purchase_return_item_instance->id;
+                    $purchase_return_item_instance_warranty_serial->create();
+                }
+
+            }
 
             /// return quantity increment in purchase items
             $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
@@ -474,8 +486,16 @@ class PurchaseReturn
                 $description .= " - ".$item['inventory_type'];
             }
 
+            if ($item['warranty_serial_ids']) {
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id) {
+                    $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],1,"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$warranty_serial_id);
 
-            $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+                }
+            }
+            else{
+                $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+
+            }
 
         }
 

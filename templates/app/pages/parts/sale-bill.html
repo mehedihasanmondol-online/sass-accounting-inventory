@@ -598,10 +598,23 @@
                                             {{#if line_action}}
                                             <tr class="return-row return-adjust-view">
                                                 <td class="quantity-selector-area">
+                                                    {{#if serial_field}}
+                                                    <div class="uk-margin-top uk-position-relative warranty-serials-area">
+                                                        <label class="uk-text-small uk-text-muted uk-margin-top uk-display-block">Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
+
+                                                        <input class="labels" type="text" name="{{id}}_warranty_serial"/>
+
+                                                    </div>
+                                                    <div class="uk-margin-top uk-hidden">
+                                                        <label>Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
+                                                        <input name="{{id}}_return_quantity" type="tel" class="md-input" value="0">
+                                                    </div>
+                                                    {{else}}
                                                     <div class="uk-margin-top">
                                                         <label>Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
                                                         <input name="{{id}}_return_quantity" type="tel" class="md-input">
                                                     </div>
+                                                    {{/if}}
 
                                                 </td>
                                                 <td>

@@ -49,8 +49,22 @@ class PurchaseReturnItem
 
         $result = $this->assistant->crud->retriever("bill_purchase_return_items",$columns,$sql,$data,true);
 
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
+        $document_item_row_ids = array();
+        foreach ($result as $item){
+            $document_item_row_ids[] = $item['id'];
+        }
+
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new PurchaseReturnItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_purchase_return_item_warranty_serials($document_item_row_ids);
+
+        }
+
         foreach ($result as $index => $item){
-            $return_document_item = new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView();
+            $return_document_item = new \App\PurchaseReturnItem\Model\PurchaseReturnItemPropertyView();
             foreach ($item as $key => $value){
                 $return_document_item->$key = $value;
             }
@@ -59,7 +73,19 @@ class PurchaseReturnItem
             $return_document_item->rate = $this->assistant->number->amount($return_document_item->rate,2);
             $return_document_item->line_total = $this->assistant->number->amount($return_document_item->line_total,2);
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView(),$return_document_item));
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                foreach ((new ArrayAction())->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true) as $serial_item){
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+                }
+                $return_document_item->warranty_serial_name = join(", ",$serial_names);
+
+
+
+            }
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturnItem\Model\PurchaseReturnItemPropertyView(),$return_document_item));
 
         }
         return $result;

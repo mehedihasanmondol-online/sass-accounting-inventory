@@ -84,11 +84,11 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
+    public $warranty_switch = "items.warranty_switch";
     public $document_member_id = "documents.member_id as document_member_id";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $flat_vat = "bill_purchase_items.vat_amount as flat_vat";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";
@@ -114,4 +114,6 @@ class PurchaseItemDocumentCustomPropertyView{
     public $returnable_quantity = 0;
     public $line_action = 0;
     public $selected_unit_returnable_quantity = 0;
+    public $warranty_serial_name = '';
+    public $serial_field = 0;
 }

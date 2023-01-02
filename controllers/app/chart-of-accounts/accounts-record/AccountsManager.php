@@ -95,7 +95,7 @@ class AccountsManager
         }
     }
 
-    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag='',$expire_date="",$batch="",$warranty_serial=""){
+    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag='',$expire_date="",$batch="",$warranty_serial=0){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate

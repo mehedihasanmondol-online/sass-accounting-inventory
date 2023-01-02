@@ -1950,3 +1950,9 @@ footer li a {
     background-position-x: -44px;
     background-position-y: -83px;
 }
+
+.warranty-serials-area label {
+	position: absolute;
+	top: -30px;
+	left: 7px;
+}

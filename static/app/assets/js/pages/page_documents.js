@@ -4027,7 +4027,7 @@ altair_documents  = {
                                 },
                             });
 
-                            if ($scope.document_sub_type === "sale"){
+                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"){
                                 Models.tags_maker(".labels",{
                                     plugins: {
                                         'remove_button': {
@@ -4035,6 +4035,7 @@ altair_documents  = {
                                         }
                                     },
                                     placeholder:"Serials",
+
                                 });
                             }
 

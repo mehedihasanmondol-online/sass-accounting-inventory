@@ -67,9 +67,10 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
     public $bangla_item_name = "items.bangla_item_name";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "bill_purchase_return_items.id";
         $this->branch_item_id = "bill_purchase_return_items.branch_item_id";
         $this->branch_item_size_id = "bill_purchase_return_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_purchase_return_items.branch_item_inventory_type_id";
@@ -117,5 +118,9 @@ class PurchaseReturnChangeItemDocumentView extends PurchaseReturnItem {
 
 class PurchaseReturnItemBasicView {
     public $document_id = "bill_purchase_return_items.document_id";
+
+}
+class PurchaseReturnItemPropertyView extends PurchaseReturnItemDocumentView{
+    public $warranty_serial_name = true;
 
 }

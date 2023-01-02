@@ -70,12 +70,13 @@ class PurchaseItem
         $result = $this->assistant->crud->retriever("bill_purchase_items",$columns,$sql,$data,true);
 
         $item_ids = array();
+        $document_item_row_ids = array();
 
         $batch = "";
-        $warranty_serials = array();
+
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
-            $warranty_serials[] = $item['warranty_serial'];
+            $document_item_row_ids[] = $item['id'];
         }
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
@@ -85,10 +86,15 @@ class PurchaseItem
             $document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_batch_wise_document_base_stocks($batch);
 
         }
+
+        $items_serials = array();
         if ($setting_instance->item_warranty){
-            $document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_warranty_serial_wise_document_base_stocks($warranty_serials);
+            $items_serials = (new PurchaseItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_purchase_item_warranty_serials($document_item_row_ids);
+
 
         }
+
+
 
 
         foreach ($result as $index => $item){
@@ -111,7 +117,40 @@ class PurchaseItem
             $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - $purchase_document_item->return_quantity);
 
 
-            if ($setting_instance->item_additional_fields['batch']['active'] or $setting_instance->item_warranty) {
+
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                $net_document_base_stock = 0;
+
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+
+                $warranty_serials = array();
+                foreach ($filter_serials as $serial_item){
+                    $warranty_serials[] = $serial_item['warranty_serial'];
+                }
+
+                $serial_document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_warranty_serial_wise_document_base_stocks($warranty_serials);
+
+                foreach ($filter_serials as $serial_item){
+                    $filter_document_base_stock = $array_instance->query_in_array($serial_document_base_stocks, array(
+                        "warranty_serial" => $serial_item['warranty_serial'],
+                    ));
+                    $net_document_base_stock += $filter_document_base_stock['stock'] ?? 0;
+                    $warranty_serials[] = $serial_item['warranty_serial'];
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+
+                }
+
+                $purchase_document_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+                $purchase_document_item_custom_view->serial_field = 1;
+                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($net_document_base_stock);
+
+
+            }
+
+
+            if ($setting_instance->item_additional_fields['batch']['active']) {
                 ///// returnable quantity based on document base stock availibility
                 $additional_stock_id = '';
                 if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
@@ -128,18 +167,18 @@ class PurchaseItem
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $additional_stock_id,
                     "batch" => $item['batch'],
-                    "warranty_serial" => $item['warranty_serial'],
                 ),true);
                 $net_document_base_stock = 0;
                 foreach($filter_document_base_stocks as $base_stock){
                     $net_document_base_stock += $base_stock['stock'];
                 }
 
-                $purchase_document_item_custom_view->returnable_quantity = $net_document_base_stock;
-
-                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item_custom_view->returnable_quantity);
+                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($net_document_base_stock);
 
             }
+
+
+
 
             if ($purchase_document_item_custom_view->returnable_quantity){
                 $purchase_document_item_custom_view->line_action = 1;
@@ -155,45 +194,6 @@ class PurchaseItem
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchaseItem\Model\purchaseItemDocumentView(),$purchase_document_item),get_object_vars($purchase_document_item_custom_view));
 
-        }
-
-        /// warranty serials group create
-        if ($setting_instance->item_warranty){
-            foreach ($result as $index => $item){
-                $number_type_fields = array("return_quantity","flat_quantity","quantity","rate","line_total","","vat","flat_vat","grand_line_total","returnable_quantity","line_action","selected_unit_returnable_quantity");
-                $warranty_serials = array();
-                $filter = $array_instance->filter_in_array($result,array(
-                    "branch_item_id" => $item['branch_item_id'],
-                    "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
-                    "branch_item_size_id" => $item['branch_item_size_id'],
-                    "batch" => $item['batch'],
-                ),true);
-                $adjustable_quantity = 0;
-                $selected_unit_adjustable_quantity = 0;
-                $number_field_values = array();
-                foreach ($number_type_fields as $type_field){
-                    $number_field_values[$type_field] = 0;
-                }
-
-                foreach ($filter as $f){
-                    $warranty_serials[] = array(
-                        "serial" => $f['warranty_serial_name'],
-                        "serial_id" => $f['warranty_serial'],
-                    );
-
-                    $adjustable_quantity += $f['adjustable_quantity'];
-                    $selected_unit_adjustable_quantity += $f['selected_unit_adjustable_quantity'];
-
-                    foreach ($number_type_fields as $type_field){
-                        $number_field_values[$type_field] += $f[$type_field];
-                    }
-
-                }
-
-                $result[$index]['warranty_serials'] = $warranty_serials;
-
-
-            }
         }
 
 

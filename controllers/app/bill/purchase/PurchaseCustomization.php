@@ -67,6 +67,7 @@ class PurchaseCustomization
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
         $setting_instance->set_manufacture_item_additional_field();
+        $setting_instance->update_property();
 
         foreach ($this->purchase_item_ids as $index => $id){
             $branch_item_id = $_REQUEST[$id."_branch_item_id"];
@@ -122,6 +123,10 @@ class PurchaseCustomization
                 $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($purchase_item['branch_item_id'],"option"));
 
                 $quantity = $_REQUEST[$purchase_item_id."_return_quantity"] ?? 0;
+                $warranty_serials = $array_instance->remove_empty_elements(explode(",",$_REQUEST[$purchase_item_id."_warranty_serial"] ?? ''));
+                if ($warranty_serials){
+                    $quantity = count($warranty_serials);
+                }
                 $remark = $_REQUEST[$purchase_item_id."_remarks"] ?? '';
 
                 $stock_item = $array_instance->query_in_array($item_stocks,array(
@@ -148,7 +153,10 @@ class PurchaseCustomization
                         "remark" => $remark,
                         "batch" => $purchase_instance->batch,
                         "expire_date" => $purchase_item['expire_date'],
-                        "warranty_serial" => $purchase_item['warranty_serial'],
+                        "serials" => $warranty_serials,
+                        "warranty_serial_ids" => array(),
+                        "warranty_switch" => $stock_item['warranty_switch'],
+                        "warranty_serial" => 0,
                     );
 
 
@@ -176,6 +184,33 @@ class PurchaseCustomization
                 }
 
             }
+        }
+
+        if ($setting_instance->item_warranty) {
+            foreach ($this->return_items as $index => $item){
+                if ($item['warranty_switch']){
+                    if (!$item['serials']){
+                        throw new Exception("Serial required of ".$item['name']);
+                    }
+
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                    foreach ($item['serials'] as $serial){
+                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
+                        }
+                    }
+
+                    $serial_ids = array();
+                    foreach ($serials as $warranty_serial){
+                        $serial_ids[] = $warranty_serial['id'];
+                    }
+                    $this->return_items[$index]['warranty_serial_ids'] = $serial_ids;
+                }
+
+            }
+
+
+
         }
 
     }
