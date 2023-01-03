@@ -101,6 +101,7 @@ class SaleItemDocumentView extends SaleItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $rating = "case when item_reviews.id is null then 0 else item_reviews.rating end as rating";
     public $review = "item_reviews.review";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
         $this->id = "invoice_sale_items.id";
@@ -135,6 +136,8 @@ class SaleItemDocumentCustomPropertyView{
     public $selected_unit_adjustable_quantity = 0;
     public $selected_unit_bonus_quantity = 0;
     public $rack = true;
+    public $serial_field = true;
+
 }
 
 

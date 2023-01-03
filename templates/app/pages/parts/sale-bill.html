@@ -562,13 +562,13 @@
                                                     <option value="">Branch</option>
                                                 </select>
                                             </td>
-                                            <td class="quantity-selector-area" data-uk-tooltip="" title="Quantity">
+                                            <td class="quantity-selector-area {{#if serial_field}} uk-hidden {{/if}}" data-uk-tooltip="" title="Quantity">
                                                 <select name="{{id}}_stock_out_quantity[]" class="quantity-field" multiple>
                                                     <option value="">Enter number</option>
                                                 </select>
                                             </td>
 
-                                            {{#if ../software_info.item_warranty}}
+                                            {{#if serial_field}}
                                             <td class="label-scan-selector-area" data-uk-tooltip="" title="Serials">
                                                 <input class="labels" type="text" name="{{id}}_warranty_serial[]"/>
                                             </td>
@@ -600,7 +600,7 @@
                                                 <td class="quantity-selector-area">
                                                     {{#if serial_field}}
                                                     <div class="uk-margin-top uk-position-relative warranty-serials-area">
-                                                        <label class="uk-text-small uk-text-muted uk-margin-top uk-display-block">Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
+                                                        <label class="uk-text-small uk-text-muted uk-margin-top uk-display-block">Enter serial (Max: {{selected_unit_returnable_quantity}})</label>
 
                                                         <input class="labels" type="text" name="{{id}}_warranty_serial"/>
 

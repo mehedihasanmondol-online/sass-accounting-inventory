@@ -59,6 +59,8 @@ class SaleItem
     }
 
     public function get_sale_items($document_id){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleItemDocumentView());
@@ -161,6 +163,9 @@ class SaleItem
             }
             $sale_document_item_custom_view->rack = join(",",$rack_names);
 
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                $sale_document_item_custom_view->serial_field = 1;
+            }
 
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleItem\Model\SaleItemDocumentView(),$sale_document_item),get_object_vars($sale_document_item_custom_view));

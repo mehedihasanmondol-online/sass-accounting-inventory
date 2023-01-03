@@ -52,14 +52,23 @@ class DeliveryChallanItem
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
         $item_ids = array();
 
-
+        $document_item_row_ids = array();
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
         }
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_challan_item_warranty_serials($document_item_row_ids);
+        }
+
 
         foreach ($result as $index => $item){
             $delivery_challan_document_item = new \App\DeliveryChallanItem\Model\DeliveryChallanItemDocumentView();
@@ -73,6 +82,19 @@ class DeliveryChallanItem
             $delivery_challan_document_item->return_quantity = $this->assistant->number->amount($delivery_challan_document_item->return_quantity);
 
             $delivery_challan_document_item_custom_property_view = new \App\DeliveryChallanItem\Model\DeliveryChallanDocumentItemCustomPropertyView();
+
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $warranty_serials[] = $serial_item['warranty_serial'];
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+                }
+
+                $delivery_challan_document_item_custom_property_view->warranty_serial_name = join(", ",$serial_names);
+                $delivery_challan_document_item_custom_property_view->serial_field = 1;
+            }
 
             $delivery_challan_document_item_custom_property_view->selected_unit_bonus_quantity = $unit_instance->item_unit_quantity($delivery_challan_document_item->bonus_quantity,$delivery_challan_document_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(
                 "item_id" => $delivery_challan_document_item->item_id
@@ -92,6 +114,8 @@ class DeliveryChallanItem
 
 
         }
+
+
         return $result;
 
     }
@@ -251,34 +275,6 @@ class DeliveryChallanItem
 
 
         }
-
-        /// warranty serials group create
-        foreach ($result as $index => $item){
-            $warranty_serials = array();
-            $filter = $array_instance->filter_in_array($result,array(
-                "branch_item_id" => $item['branch_item_id'],
-                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
-                "branch_item_size_id" => $item['branch_item_size_id'],
-                "document_id" => $item['document_id'],
-                "batch" => $item['batch'],
-            ),true);
-            $adjustable_quantity = 0;
-            $selected_unit_adjustable_quantity = 0;
-            foreach ($filter as $f){
-                $warranty_serials[] = array(
-                    "serial" => $f['warranty_serial_name'],
-                    "serial_id" => $f['warranty_serial'],
-                );
-                $adjustable_quantity += $f['adjustable_quantity'];
-                $selected_unit_adjustable_quantity += $f['selected_unit_adjustable_quantity'];
-            }
-
-            $result[$index]['warranty_serials'] = $warranty_serials;
-            $result[$index]['adjustable_quantity'] = $adjustable_quantity;
-            $result[$index]['selected_unit_adjustable_quantity'] = $selected_unit_adjustable_quantity;
-
-        }
-
 
         return $result;
     }

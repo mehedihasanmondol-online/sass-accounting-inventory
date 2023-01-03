@@ -215,10 +215,15 @@ class SaleCustomization
 
                 $centers = $_REQUEST[$sale_item_id."_stock_out_center"] ?? array();
                 $center_quantities = $_REQUEST[$sale_item_id."_stock_out_quantity"] ?? array();
-                $warranty_serials = $_REQUEST[$sale_item_id."_warranty_serial"] ?? array();
+                $warranty_serials = $_REQUEST[$sale_item_id."_warranty_serial"] ?? '';
                 foreach ($centers as $index => $center_id){
                     $quantity = $center_quantities[$index] ?? 0;
-                    $serials = $warranty_serials[$index] ?? 0;
+                    $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
+
+                    if ($serials){
+                        $quantity = count($serials);
+                    }
+
                     if ($logged_branch_id == $center_id){
                         $stock_item = $array_instance->query_in_array($item_stocks,array(
                             "branch_item_id" => $sale_item['branch_item_id']
@@ -239,7 +244,7 @@ class SaleCustomization
                                 "item_id" => $item_id,
                                 "branch_id" => $center_id,
                                 "quantity" => $quantity,
-                                "serials" => $array_instance->remove_empty_elements(explode(",",$serials)),
+                                "serials" => $serials,
                                 "unit_id" => $sale_item['unit_id'],
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? '',
                                 "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? '',
@@ -255,8 +260,9 @@ class SaleCustomization
                                 "flat_rate" => $flat_rate,
                                 "bonus_quantity" => 0,
                                 "batch" => "",
-                                "warranty_serial" => 0,
                                 "expire_date" => "",
+                                "warranty_serial" => 0,
+                                "warranty_serial_ids" => array(),
                             );
 
 
@@ -290,7 +296,6 @@ class SaleCustomization
 
 
         if ($setting_instance->item_warranty) {
-            $batch_wise_items = array();
             foreach ($this->delivery_items as $index => $delivery_item){
                 if ($delivery_item['warranty_switch']){
                     if (!$delivery_item['serials']){
@@ -300,30 +305,19 @@ class SaleCustomization
                         throw new Exception("Serial not matched with quantity of ".$delivery_item['name']);
                     }
 
+
+
                     $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($delivery_item['serials']);
                     foreach ($delivery_item['serials'] as $serial){
                         if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
                             throw new Exception(" Serial ($serial) not found of ".$delivery_item['name']);
                         }
                     }
-
                     foreach ($serials as $warranty_serial){
-                        $batch_wise_items[] = array_merge($delivery_item,array(
-                            "quantity" =>1,
-                            "flat_quantity" => 1,
-                            "warranty_serial" => $warranty_serial['id'],
-                        ));
+                        $this->delivery_items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
                     }
                 }
-                else{
-                    $batch_wise_items[] = $delivery_item;
-                }
-
-
             }
-
-            $this->delivery_items = $batch_wise_items;
-
 
         }
 

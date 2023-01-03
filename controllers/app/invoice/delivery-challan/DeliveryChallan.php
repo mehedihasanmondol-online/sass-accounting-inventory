@@ -33,6 +33,7 @@ class DeliveryChallan
     public $sale_person = "";
     public $doctor = "";
     public $delivery_status = "";
+    public $settings;
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
@@ -49,6 +50,8 @@ class DeliveryChallan
         $this->sale_document_info->update_properties($sale_document_id);
         $this->branch_id = $this->sale_document_info->branch_id;
 
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
 
 
     }
@@ -254,6 +257,7 @@ class DeliveryChallan
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
+        $delivery_challan_item_instance_warranty_serial = new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection);
 
         $unit_instance = new Unit($this->assistant->crud->connection);
 
@@ -313,6 +317,15 @@ class DeliveryChallan
             $this->items[$index]['bonus_line_total'] = $bonus_line_total;
 
             $challan_item_instance->create();
+            $challan_item_instance->id = $this->assistant->crud->last_insert_id();
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $delivery_challan_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                    $delivery_challan_item_instance_warranty_serial->document_item_row_id = $challan_item_instance->id;
+                    $delivery_challan_item_instance_warranty_serial->create();
+                }
+
+            }
 
             /// sale item delivered quantity update
             $sale_item_instance->item_delivered_increment($challan_item_instance->flat_quantity,$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->sale_document_id);
@@ -402,16 +415,34 @@ class DeliveryChallan
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
-                join(',',$advance_sources),
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
-                $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
-            if ($item['bonus_quantity']){
-                //bonus item stock account entry
-                $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+            if ($item['warranty_serial_ids']){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
+                        join(',',$advance_sources),
+                        join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
+                        $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
+                    if ($item['bonus_quantity']){
+                        //bonus item stock account entry
+                        $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+                            join(',',$advance_sources),
+                            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
+                            $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
+                    }
+                }
+
+            }
+            else{
+                $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
                     join(',',$advance_sources),
                     join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
-                    $item['flat_rate']);
+                    $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+                if ($item['bonus_quantity']){
+                    //bonus item stock account entry
+                    $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+                        join(',',$advance_sources),
+                        join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
+                        $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+                }
             }
 
         }
