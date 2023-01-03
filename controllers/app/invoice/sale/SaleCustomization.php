@@ -91,6 +91,7 @@ class SaleCustomization
                 $delivery_challan_instance->sale_person = $sale_data['sale_person_id'];
                 $delivery_challan_instance->sales_coordinator_ids = explode(",",$sale_data['coordinator_ids']);
                 $delivered = $delivery_challan_instance->add();
+
                 if ($delivered->status){
                     $debugger_instance->add_property("document_id",$this->document_id);
                     $debugger_instance->add_property("delivery_status",$delivered->delivery_status);
@@ -223,7 +224,6 @@ class SaleCustomization
                     if ($serials){
                         $quantity = count($serials);
                     }
-
                     if ($logged_branch_id == $center_id){
                         $stock_item = $array_instance->query_in_array($item_stocks,array(
                             "branch_item_id" => $sale_item['branch_item_id']
@@ -296,21 +296,21 @@ class SaleCustomization
 
 
         if ($setting_instance->item_warranty) {
-            foreach ($this->delivery_items as $index => $delivery_item){
-                if ($delivery_item['warranty_switch']){
-                    if (!$delivery_item['serials']){
-                        throw new Exception("Serial required of ".$delivery_item['name']);
+            foreach ($this->delivery_items as $index => $item){
+                if ($item['warranty_switch']){
+                    if (!$item['serials']){
+                        throw new Exception("Serial required of ".$item['name']);
                     }
-                    if ($delivery_item['quantity'] != count($delivery_item['serials'])){
-                        throw new Exception("Serial not matched with quantity of ".$delivery_item['name']);
+                    if ($item['quantity'] != count($item['serials'])){
+                        throw new Exception("Serial not matched with quantity of ".$item['name']);
                     }
 
 
 
-                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($delivery_item['serials']);
-                    foreach ($delivery_item['serials'] as $serial){
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                    foreach ($item['serials'] as $serial){
                         if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
-                            throw new Exception(" Serial ($serial) not found of ".$delivery_item['name']);
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
                         }
                     }
                     foreach ($serials as $warranty_serial){

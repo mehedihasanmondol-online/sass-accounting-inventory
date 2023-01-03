@@ -389,6 +389,7 @@ class PurchaseReturn
         $purchase_return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_return_item_instance_warranty_serial = new PurchaseReturnItemWarrantySerial($this->assistant->crud->connection);
+        $purchase_item_instance_warranty_serial = new PurchaseItemWarrantySerial($this->assistant->crud->connection);
 
         foreach ($this->items as $item){
             $purchase_return_item_instance->branch_item_id = $item['branch_item_id'];
@@ -412,6 +413,10 @@ class PurchaseReturn
                     $purchase_return_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
                     $purchase_return_item_instance_warranty_serial->document_item_row_id = $purchase_return_item_instance->id;
                     $purchase_return_item_instance_warranty_serial->create();
+
+                    /// serial wise return adjusted updated
+                    $purchase_item_instance_warranty_serial->item_adjusted($item['row_id'],$warranty_serial_id);
+
                 }
 
             }

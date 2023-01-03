@@ -120,7 +120,7 @@ class PurchaseReturnItemBasicView {
     public $document_id = "bill_purchase_return_items.document_id";
 
 }
-class PurchaseReturnItemPropertyView extends PurchaseReturnItemDocumentView{
+class PurchaseReturnItemPropertyView{
     public $warranty_serial_name = true;
 
 }

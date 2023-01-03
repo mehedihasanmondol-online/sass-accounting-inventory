@@ -417,13 +417,13 @@ class DeliveryChallan
 
             if ($item['warranty_serial_ids']){
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
-                    $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
+                    $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],1,"Delivery item ".$description,
                         join(',',$advance_sources),
                         join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
                         $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
                     if ($item['bonus_quantity']){
                         //bonus item stock account entry
-                        $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+                        $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],1,"Delivery bonus item ".$description,
                             join(',',$advance_sources),
                             join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
                             $item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
@@ -548,17 +548,20 @@ class DeliveryChallan
                 //save challan items information
                 $this->save_challan_items();
 
+
                 /// save accounts entries
                 $generate_accounts = $this->generate_accounts();
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+
                 $this->save_activity($this->document_id,"add");
 
                 $sale_instance = new Sale($this->assistant->crud->connection);
                 $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
                 $this->delivery_status = $debugger_instance->delivery_status ?? '';
+
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

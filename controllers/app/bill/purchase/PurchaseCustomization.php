@@ -157,6 +157,7 @@ class PurchaseCustomization
                         "warranty_serial_ids" => array(),
                         "warranty_switch" => $stock_item['warranty_switch'],
                         "warranty_serial" => 0,
+                        "row_id" => $purchase_item_id,
                     );
 
 

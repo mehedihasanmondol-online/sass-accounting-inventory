@@ -2115,13 +2115,13 @@ altair_documents  = {
                             if (document){
                                 document.warranty_serials.forEach(function (item) {
                                     warranty_serial_selectize.addOption({
-                                        label:item.serial,
-                                        value:item.serial
+                                        label:item.warranty_serial_name,
+                                        value:item.warranty_serial_name
                                     });
                                 });
 
                                 if(document.warranty_serials.length){
-                                    warranty_serial_selectize.setValue(document.warranty_serials[0].serial);
+                                    warranty_serial_selectize.setValue(document.warranty_serials[0].warranty_serial_name);
                                 }
                             }
 

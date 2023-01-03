@@ -26,6 +26,9 @@ class SaleReturnItem
     }
 
     public function get_return_items($document_id){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
         $columns = $this->assistant->crud->columns_by_model(new App\SaleReturnItem\Model\SaleReturnItemDocumentView());
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_sale_return_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
@@ -50,6 +53,21 @@ class SaleReturnItem
         );
         $result = $this->assistant->crud->retriever("invoice_sale_return_items",$columns,$sql,$data,true);
 
+        $document_item_row_ids = array();
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
+        }
+
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new SaleReturnItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_sale_return_item_warranty_serials($document_item_row_ids);
+
+
+        }
+
+        $array_instance = new ArrayAction();
+
         foreach ($result as $index => $item){
             $return_document_item = new \App\SaleReturnItem\Model\SaleReturnItemDocumentView();
             foreach ($item as $key => $value){
@@ -60,7 +78,21 @@ class SaleReturnItem
             $return_document_item->rate = $this->assistant->number->amount($return_document_item->rate,2);
             $return_document_item->line_total = $this->assistant->number->amount($return_document_item->line_total,2);
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturnItem\Model\SaleReturnItemDocumentView(),$return_document_item));
+            $sale_return_item_custom_view = new \App\SaleReturnItem\Model\SaleReturnItemPropertyView();
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $warranty_serials[] = $serial_item['warranty_serial'];
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+
+                }
+
+                $sale_return_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+            }
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturnItem\Model\SaleReturnItemDocumentView(),$return_document_item),get_object_vars($sale_return_item_custom_view));
 
         }
         return $result;

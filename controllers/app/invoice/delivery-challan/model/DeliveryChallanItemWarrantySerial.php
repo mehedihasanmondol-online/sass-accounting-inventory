@@ -12,6 +12,7 @@ trait DeliveryChallanItemWarrantySerialTrait{
     public $id = "";
     public $warranty_serial = "";
     public $document_item_row_id = "";
+    public $adjusted = "";
 }
 
 class DeliveryChallanItemWarrantySerial
@@ -45,6 +46,7 @@ class DeliveryChallanItemWarrantySerialDocumentView extends DeliveryChallanItemW
     public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
+        $this->adjusted = "invoice_delivery_challan_item_warranty_serials.adjusted";
         $this->warranty_serial = "invoice_delivery_challan_item_warranty_serials.warranty_serial";
         $this->document_item_row_id = "invoice_delivery_challan_item_warranty_serials.document_item_row_id";
     }

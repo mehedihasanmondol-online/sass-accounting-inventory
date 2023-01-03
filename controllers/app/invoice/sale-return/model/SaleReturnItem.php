@@ -71,9 +71,10 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "invoice_sale_return_items.id";
         $this->branch_item_id = "invoice_sale_return_items.branch_item_id";
         $this->branch_item_size_id = "invoice_sale_return_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_sale_return_items.branch_item_inventory_type_id";
@@ -93,6 +94,11 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
 class SaleReturnItemSaleDocumentView extends SaleReturnItemDocumentView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
+
+}
+
+class SaleReturnItemPropertyView {
+    public $warranty_serial_name = "";
 
 }
 

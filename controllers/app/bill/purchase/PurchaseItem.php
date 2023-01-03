@@ -133,10 +133,15 @@ class PurchaseItem
                 $serial_document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_warranty_serial_wise_document_base_stocks($warranty_serials);
 
                 foreach ($filter_serials as $serial_item){
+
                     $filter_document_base_stock = $array_instance->query_in_array($serial_document_base_stocks, array(
                         "warranty_serial" => $serial_item['warranty_serial'],
                     ));
-                    $net_document_base_stock += $filter_document_base_stock['stock'] ?? 0;
+
+                    if (!$serial_item['adjusted']){
+                        $net_document_base_stock += $filter_document_base_stock['stock'] ?? 0;
+                    }
+
                     $warranty_serials[] = $serial_item['warranty_serial'];
                     $serial_names[] = $serial_item['warranty_serial_name'];
 
@@ -144,6 +149,7 @@ class PurchaseItem
 
                 $purchase_document_item_custom_view->warranty_serial_name = join(", ",$serial_names);
                 $purchase_document_item_custom_view->serial_field = 1;
+                $purchase_document_item_custom_view->serials = $filter_serials;
                 $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($net_document_base_stock);
 
 

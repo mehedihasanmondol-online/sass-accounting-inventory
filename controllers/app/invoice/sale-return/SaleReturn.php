@@ -430,10 +430,17 @@ class SaleReturn
                 throw new Exception("Branch item not found");
             }
 
+            $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
+            $quantity = $item_quantities[$index];
+            if ($serials){
+                $quantity = count($serials);
+            }
+
+
             $arranged_item = array(
                 "branch_item_id" => $branch_item_id,
                 "challan_id" => $challan_ids[$index],
-                "quantity" => $item_quantities[$index],
+                "quantity" => $quantity,
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
@@ -447,6 +454,8 @@ class SaleReturn
                 "batch" => $batches[$index] ?? 0,
                 "warranty_serial" => $warranty_serials[$index] ?? "",
                 "warranty_switch" => $filter['warranty_switch'],
+                "warranty_serial_ids" => array(),
+                "serials" => $serials,
                 "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -475,42 +484,26 @@ class SaleReturn
 
 
         if ($this->settings->item_warranty){
-            $new_items = array();
             foreach ($this->items as $index => $item){
                 if ($item['warranty_switch']){
-                    if (!$item['warranty_serial']){
+                    if (!$item['serials']){
                         throw new Exception("Serial required of ".$item['name']);
                     }
-
-                    $tags = $array_instance->remove_empty_elements(explode(",",$item['warranty_serial']));
-                    if (count($tags) != $item['quantity']){
-                        throw new Exception("Quantity and serials must be equal of ".$item['name']);
+                    if ($item['quantity'] != count($item['serials'])){
+                        throw new Exception("Serial not matched with quantity of ".$item['name']);
                     }
 
-                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($tags);
-
-                    foreach ($tags as $serial){
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                    foreach ($item['serials'] as $serial){
                         if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
-                            throw new Exception(" Serial ($serial) not found of ".$item['name']." ");
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
                         }
                     }
-
-
-                    foreach ($serials as  $serial){
-                        $new_items[] = array_merge($item,array(
-                            "quantity" => 1,
-                            "warranty_serial" => $serial['id']
-                        ));
+                    foreach ($serials as $warranty_serial){
+                        $this->items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
                     }
                 }
-                else{
-                    $new_items[] = array_merge($item,array(
-                        "warranty_serial" => 0
-                    ));;
-                }
             }
-
-            $this->items = $new_items;
         }
 
         foreach ($this->items as $index => $item){
@@ -568,11 +561,12 @@ class SaleReturn
                 "branch_item_inventory_type_id" => $item['original_branch_item_inventory_type_id'],
                 "document_id" => $item['challan_id'],
                 "batch" => $item['batch'],
-                "warranty_serial" => $item['warranty_serial'],
             ));
+
             if ($returnable){
                 $this->items[$index]['sale_document_id'] = $returnable['sale_document_id'];
                 $this->items[$index]['expire_date'] = $returnable['expire_date'];
+                $this->items[$index]['row_id'] = $returnable['id'];
                 $this->sale_document_ids[] = $returnable['sale_document_id'];
                 if ($returnable['selected_unit_adjustable_quantity'] < $item['quantity'] ){
                     $debugger->add_message("Too more adjustment of ".$item['name']);
@@ -601,6 +595,9 @@ class SaleReturn
         $sale_return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
         $challan_item_instance =new DeliveryChallanItem($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $delivery_challan_item_instance_warranty_serial = new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection);
+        $sale_return_item_instance_warranty_serial = new SaleReturnItemWarrantySerial($this->assistant->crud->connection);
+
         foreach ($this->items as $item){
             $sale_return_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
@@ -617,6 +614,20 @@ class SaleReturn
             $sale_return_item_instance->batch = $item['batch'];
             $sale_return_item_instance->warranty_serial = $item['warranty_serial'];
             $sale_return_item_instance->create();
+
+            $sale_return_item_instance->id = $this->assistant->crud->last_insert_id();
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $sale_return_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                    $sale_return_item_instance_warranty_serial->document_item_row_id = $sale_return_item_instance->id;
+                    $sale_return_item_instance_warranty_serial->create();
+
+                    /// serial wise return adjusted updated
+                    $delivery_challan_item_instance_warranty_serial->item_adjusted($item['row_id'],$warranty_serial_id);
+
+                }
+
+            }
 
             /// return quantity increment in sale items,challan item
             $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
@@ -685,8 +696,17 @@ class SaleReturn
                 $description .= " - ".$item['inventory_type'];
             }
 
-            /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+            if ($item['warranty_serial_ids']) {
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id) {
+                    /// stock item account entry
+                    $accounts_manager_instance->add_registry(9, $this->receiver_id, $item['branch_item_id'], 1, "Return item " . $description, join(',', $advance_sources), join(",", $sale_connector_ids), $item['rate'], 0, "", $item['expire_date'], $item['batch'], $warranty_serial_id);
+                }
+            }
+            else{
+                /// stock item account entry
+                $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+
+            }
 
         }
 

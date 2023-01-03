@@ -174,6 +174,9 @@ class DeliveryChallanItem
 
     public function get_returnable_items($receiver_id,$branch_item_ids,$document_ids=array()){
 
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
         $excludes = array();
 
         foreach (($_REQUEST['exclude_challan_id'] ?? array()) as $index => $challan_id ){
@@ -247,26 +250,58 @@ class DeliveryChallanItem
         $sql .= ' having adjustable_quantity > 0 order by documents.time desc ';
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
         $item_ids = array();
+        $document_item_row_ids = array();
         $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
 
         foreach ($result as $index => $item){
             $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
         }
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_challan_item_warranty_serials($document_item_row_ids);
+        }
+
         foreach ($result as $index => $item){
             $delivery_challan_returnable_item = new \App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView();
+
             foreach ($item as $key => $value){
                 $delivery_challan_returnable_item->$key = $value;
             }
+
+
+
             $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($delivery_challan_returnable_item->adjustable_quantity);
             $delivery_challan_returnable_item->rate = $this->assistant->number->amount($delivery_challan_returnable_item->rate);
             $delivery_challan_returnable_item->time = $this->assistant->time->text_date_time(TIME_FORMAT,$delivery_challan_returnable_item->time);
 
             $delivery_challan_returnable_item_custom_property_view = new \App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableCustomPropertyView();
 
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $net_returnable_stock = 0;
+
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $s_index => $serial_item){
+                    if (!$serial_item['adjusted']){
+                        $net_returnable_stock += 1;
+                    }
+                    else{
+                        unset($filter_serials[$s_index]);
+                    }
+                }
+                $filter_serials = array_values($filter_serials);
+
+                $delivery_challan_returnable_item_custom_property_view->warranty_serials = $filter_serials;
+                $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($net_returnable_stock);
+
+
+
+            }
             $delivery_challan_returnable_item_custom_property_view->selected_unit_adjustable_quantity = $unit_instance->item_unit_quantity($delivery_challan_returnable_item->adjustable_quantity,$delivery_challan_returnable_item->default_unit_id,$delivery_challan_returnable_item->unit_id,$array_instance->query_in_array($items_units,array(
                 "item_id" => $delivery_challan_returnable_item->item_id
             ),true),$delivery_challan_returnable_item->default_unit_id);

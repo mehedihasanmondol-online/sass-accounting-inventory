@@ -116,4 +116,5 @@ class PurchaseItemDocumentCustomPropertyView{
     public $selected_unit_returnable_quantity = 0;
     public $warranty_serial_name = '';
     public $serial_field = 0;
+    public $serials = 0;
 }

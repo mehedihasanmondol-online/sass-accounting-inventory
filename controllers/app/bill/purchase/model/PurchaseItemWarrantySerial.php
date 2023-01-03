@@ -12,6 +12,7 @@ trait PurchaseItemWarrantySerialTrait{
     public $id = "";
     public $warranty_serial = "";
     public $document_item_row_id = "";
+    public $adjusted = "";
 }
 
 class PurchaseItemWarrantySerial
@@ -47,5 +48,6 @@ class PurchaseItemWarrantySerialDocumentView extends PurchaseItemWarrantySerial 
     {
         $this->warranty_serial = "bill_purchase_item_warranty_serials.warranty_serial";
         $this->document_item_row_id = "bill_purchase_item_warranty_serials.document_item_row_id";
+        $this->adjusted = "bill_purchase_item_warranty_serials.adjusted";
     }
 }
