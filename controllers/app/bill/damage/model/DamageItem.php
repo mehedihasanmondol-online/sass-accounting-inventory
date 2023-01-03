@@ -67,9 +67,10 @@ class DamageItemDocumentView extends DamageItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "bill_damage_out_items.id";
         $this->unit_id = "bill_damage_out_items.unit_id";
         $this->document_id = "bill_damage_out_items.document_id";
         $this->quantity = "bill_damage_out_items.quantity";
@@ -82,4 +83,10 @@ class DamageItemDocumentView extends DamageItem {
         $this->warranty_serial = "bill_damage_out_items.warranty_serial";
     }
 }
+
+class DamageItemPropertyView {
+    public $warranty_serial_name = "";
+
+}
+
 

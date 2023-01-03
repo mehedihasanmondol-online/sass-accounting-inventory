@@ -26,8 +26,7 @@ class SaleReturnItem
     }
 
     public function get_return_items($document_id){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleReturnItem\Model\SaleReturnItemDocumentView());
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_sale_return_items.branch_item_id 
@@ -52,6 +51,9 @@ class SaleReturnItem
             ":document_id" => $document_id,
         );
         $result = $this->assistant->crud->retriever("invoice_sale_return_items",$columns,$sql,$data,true);
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
 
         $document_item_row_ids = array();
         foreach ($result as $item){

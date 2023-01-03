@@ -353,10 +353,15 @@ class Damage
 
             $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
 
+            $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
+            $quantity = $item_quantities[$index];
+            if ($serials){
+                $quantity = count($serials);
+            }
 
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
-                "quantity" => $item_quantities[$index],
+                "quantity" => $quantity,
                 "flat_quantity" => 0,
                 "flat_rate" => 0,
                 "rate" => $item_rates[$index],
@@ -375,7 +380,8 @@ class Damage
                 "item_id" => $item_id,
                 "warranty_serial" => 0,
                 "warranty_switch" => $stock_item['warranty_switch'],
-                "serials" => $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? '')),
+                "warranty_serial_ids" => array(),
+                "serials" => $serials,
             ); /// line total,grand total,offer total etc added in calculation function
 
 
@@ -387,7 +393,6 @@ class Damage
 
 
         if ($setting_instance->item_warranty) {
-            $serial_wise_items = array();
             foreach ($this->items as $index => $item){
                 if ($item['warranty_switch']){
                     if (!$item['serials']){
@@ -405,22 +410,10 @@ class Damage
                     }
 
                     foreach ($serials as $warranty_serial){
-                        $serial_wise_items[] = array_merge($item,array(
-                            "quantity" =>1,
-                            "warranty_serial" => $warranty_serial['id'],
-                        ));
+                        $this->items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
                     }
                 }
-                else{
-                    $serial_wise_items[] = $item;
-                }
-
-
             }
-
-            $this->items = $serial_wise_items;
-
-
         }
         
         foreach ($this->items as $index => $item){
@@ -594,7 +587,17 @@ class Damage
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+            if ($item['warranty_serial_ids']) {
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id) {
+                    $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],1,"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
+
+                }
+            }
+            else{
+                $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
+
+            }
+
         }
 
         return $accounts_manager_instance->execute();
@@ -604,6 +607,8 @@ class Damage
 
     public function save_damage_items(){
         $damage_item_instance = new DamageItem($this->assistant->crud->connection);
+        $damage_item_instance_warranty_serial = new DamageItemWarrantySerial($this->assistant->crud->connection);
+
         $damage_item_instance->document_id = $this->document_id;
         foreach ($this->items as $item){
             $damage_item_instance->branch_item_id = $item['branch_item_id'];
@@ -620,6 +625,16 @@ class Damage
             $damage_item_instance->warranty_serial = $item['warranty_serial'];
 
             $damage_item_instance->create();
+            $damage_item_instance->id = $this->assistant->crud->last_insert_id();
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $damage_item_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                    $damage_item_instance_warranty_serial->document_item_row_id = $damage_item_instance->id;
+                    $damage_item_instance_warranty_serial->create();
+                }
+
+            }
         }
         return true;
     }
