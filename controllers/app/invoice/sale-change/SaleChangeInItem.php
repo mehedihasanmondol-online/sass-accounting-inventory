@@ -80,13 +80,16 @@ class SaleChangeInItem
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 ///// serials name generate
                 $serial_names = array();
+                $warranty_serials = array();
                 $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
                 foreach ($filter_serials as $serial_item){
                     $serial_names[] = $serial_item['warranty_serial_name'];
+                    $warranty_serials[] = $serial_item['warranty_serial'];
 
                 }
 
                 $sale_change_in_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+                $sale_change_in_item_custom_view->warranty_serial_ids = $warranty_serials;
             }
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemDocumentView(),$change_in_document_item),get_object_vars($sale_change_in_item_custom_view));
 
@@ -155,6 +158,7 @@ class SaleChangeInItem
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 ///// serials name generate
                 $serial_names = array();
+
                 $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
                 foreach ($filter_serials as $serial_item){
                     $serial_names[] = $serial_item['warranty_serial_name'];
@@ -162,6 +166,7 @@ class SaleChangeInItem
                 }
 
                 $sale_change_in_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+
             }
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemSaleDocumentView(),$change_in_document_item),get_object_vars($sale_change_in_item_custom_view));
 

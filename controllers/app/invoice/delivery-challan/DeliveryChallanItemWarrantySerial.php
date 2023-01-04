@@ -38,14 +38,14 @@ class DeliveryChallanItemWarrantySerial
         return $this->assistant->crud->retriever("invoice_delivery_challan_item_warranty_serials",$columns,$sql,$data,true);
     }
 
-    public function item_adjusted($document_item_row_id,$warranty_serial){
+    public function item_adjusted($document_item_row_id,$warranty_serial,$adjustment=1){
         return $this->assistant->crud->modifier("invoice_delivery_challan_item_warranty_serials",
             "adjusted = :adjusted 
             where document_item_row_id = :document_item_row_id 
             and warranty_serial = :warranty_serial
             "
             ,array(
-                ":adjusted" => 1,
+                ":adjusted" => $adjustment,
                 ":warranty_serial" => $warranty_serial,
                 ":document_item_row_id" => $document_item_row_id
             ));

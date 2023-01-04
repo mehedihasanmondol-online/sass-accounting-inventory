@@ -83,6 +83,7 @@ class SaleReturnItem
             $sale_return_item_custom_view = new \App\SaleReturnItem\Model\SaleReturnItemPropertyView();
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 ///// serials name generate
+                $warranty_serials = array();
                 $serial_names = array();
                 $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
                 foreach ($filter_serials as $serial_item){
@@ -92,6 +93,7 @@ class SaleReturnItem
                 }
 
                 $sale_return_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+                $sale_return_item_custom_view->warranty_serial_ids = $warranty_serials;
             }
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturnItem\Model\SaleReturnItemDocumentView(),$return_document_item),get_object_vars($sale_return_item_custom_view));

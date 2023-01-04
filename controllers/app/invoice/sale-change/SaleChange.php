@@ -1235,6 +1235,7 @@ class SaleChange
     }
 
     public function decrement_change_items($document_id){
+        $challan_item_warranty_instance =new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection);
         $sale_change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
         $sale_change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
         $challan_item_instance =new DeliveryChallanItem($this->assistant->crud->connection);
@@ -1246,6 +1247,13 @@ class SaleChange
             $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id'],$item['batch'],$item['warranty_serial']);
             $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->change_in_branch_item_ids[] = $item['branch_item_id'];
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $challan_item_warranty_instance->item_adjusted($item['id'],$warranty_serial_id,0);
+                }
+            }
+
         }
         foreach ($change_out_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);

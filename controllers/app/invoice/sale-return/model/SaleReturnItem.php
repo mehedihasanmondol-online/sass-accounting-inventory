@@ -99,6 +99,7 @@ class SaleReturnItemSaleDocumentView extends SaleReturnItemDocumentView {
 
 class SaleReturnItemPropertyView {
     public $warranty_serial_name = "";
+    public $warranty_serial_ids = "";
 
 }
 

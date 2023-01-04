@@ -986,6 +986,7 @@ class SaleReturn
     public function decrement_return_items($document_id){
         $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
         $challan_item_instance =new DeliveryChallanItem($this->assistant->crud->connection);
+        $challan_item_warranty_instance =new DeliveryChallanItemWarrantySerial($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
 
         $return_items = $return_item_instance->get_return_items($document_id);
@@ -994,6 +995,12 @@ class SaleReturn
             $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->branch_item_ids[] = $item['branch_item_id'];
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $challan_item_warranty_instance->item_adjusted($item['id'],$warranty_serial_id,0);
+                }
+            }
         }
 
     }
