@@ -119,10 +119,10 @@ class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
     public $document_time = "documents.time";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
-
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "invoice_delivery_challan_items.id";
         $this->quantity = "invoice_delivery_challan_items.quantity";
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->document_id = "invoice_delivery_challan_items.document_id";
@@ -141,7 +141,6 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $adjustable_quantity = "invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity as adjustable_quantity";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
@@ -175,9 +174,10 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $adjustable_quantity = "(invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity) - invoice_delivery_challan_items.change_in_quantity  as adjustable_quantity";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "invoice_delivery_challan_items.id";
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";
         $this->document_id = "invoice_delivery_challan_items.document_id";
         $this->quantity = "invoice_delivery_challan_items.quantity";
@@ -193,6 +193,7 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
 
 class DeliveryChallanItemChangeableCustomPropertyView {
     public $selected_unit_adjustable_quantity = 0;
+    public $warranty_serials = array();
 }
 
 

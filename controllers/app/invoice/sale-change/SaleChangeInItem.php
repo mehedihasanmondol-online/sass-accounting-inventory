@@ -49,6 +49,23 @@ class SaleChangeInItem
             ":document_id" => $document_id,
         );
         $result = $this->assistant->crud->retriever("invoice_delivery_change_in_items",$columns,$sql,$data,true);
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
+        $document_item_row_ids = array();
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
+        }
+
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new SaleChangeInItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_in_item_warranty_serials($document_item_row_ids);
+
+
+        }
+
+        $array_instance = new ArrayAction();
 
         foreach ($result as $index => $item){
             $change_in_document_item = new \App\SaleChangeInItem\Model\SaleChangeInItemDocumentView();
@@ -59,7 +76,19 @@ class SaleChangeInItem
             $change_in_document_item->rate = $this->assistant->number->amount($change_in_document_item->rate,2);
             $change_in_document_item->quantity = $this->assistant->number->amount($change_in_document_item->quantity);
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemDocumentView(),$change_in_document_item));
+            $sale_change_in_item_custom_view = new \App\SaleChangeInItem\Model\SaleChangeInItemPropertyView();
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+
+                }
+
+                $sale_change_in_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+            }
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemDocumentView(),$change_in_document_item),get_object_vars($sale_change_in_item_custom_view));
 
         }
 
@@ -96,7 +125,23 @@ class SaleChangeInItem
             ":delete" => 2,
         );
         $result = $this->assistant->crud->retriever("invoice_delivery_change_in_items",$columns,$sql,$data,true);
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
 
+        $document_item_row_ids = array();
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
+        }
+
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new SaleChangeInItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_in_item_warranty_serials($document_item_row_ids);
+
+
+        }
+
+        $array_instance = new ArrayAction();
         foreach ($result as $index => $item){
             $change_in_document_item = new \App\SaleChangeInItem\Model\SaleChangeInItemSaleDocumentView();
             foreach ($item as $key => $value){
@@ -106,8 +151,19 @@ class SaleChangeInItem
             $change_in_document_item->line_total = $this->assistant->number->amount($change_in_document_item->line_total,2);
             $change_in_document_item->rate = $this->assistant->number->amount($change_in_document_item->rate,2);
             $change_in_document_item->quantity = $this->assistant->number->amount($change_in_document_item->quantity);
+            $sale_change_in_item_custom_view = new \App\SaleChangeInItem\Model\SaleChangeInItemPropertyView();
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $serial_names[] = $serial_item['warranty_serial_name'];
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemSaleDocumentView(),$change_in_document_item));
+                }
+
+                $sale_change_in_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+            }
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChangeInItem\Model\SaleChangeInItemSaleDocumentView(),$change_in_document_item),get_object_vars($sale_change_in_item_custom_view));
 
         }
 

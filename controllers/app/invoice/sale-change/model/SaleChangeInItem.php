@@ -71,9 +71,10 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
+        $this->id = "invoice_delivery_change_in_items.id";
         $this->branch_item_id = "invoice_delivery_change_in_items.branch_item_id";
         $this->branch_item_size_id = "invoice_delivery_change_in_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_delivery_change_in_items.branch_item_inventory_type_id";
@@ -99,5 +100,9 @@ class SaleChangeInItemSaleDocumentView extends SaleChangeInItemDocumentView {
 
 class SaleChangeInItemBasicView {
     public $sale_document_id = "invoice_delivery_change_in_items.document_id";
+
+}
+class SaleChangeInItemPropertyView {
+    public $warranty_serial_name = "";
 
 }

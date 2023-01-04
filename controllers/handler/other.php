@@ -569,6 +569,7 @@ class other{
             "invoice_sale_orders","invoice_sale_order_items","invoice_sale_services","invoice_sale_service_process_status",
             "invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
             "item_batches","item_warranty_serials","invoice_delivery_challan_item_warranty_serials","invoice_sale_return_item_warranty_serials",
+            "invoice_delivery_change_in_item_warranty_serials","invoice_delivery_change_out_item_warranty_serials",
 
             "manufacture_pipeline_to_finish_goods","manufacture_pipeline_to_finish_goods_items","manufacture_pipeline_to_finish_goods_material_items","manufacture_raw_to_finish_goods","manufacture_raw_to_finish_goods_items",
             "manufacture_raw_to_finish_goods_material_items","manufacture_raw_to_pipelines","manufacture_raw_to_pipeline_items","manufacture_raw_to_pipeline_material_items",
