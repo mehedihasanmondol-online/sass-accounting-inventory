@@ -286,6 +286,7 @@ class DeliveryChallan
             $challan_item_instance->batch = $item['batch'];
             $challan_item_instance->expire_date = $item['expire_date'];
             $challan_item_instance->warranty_serial = $item['warranty_serial'];
+            $challan_item_instance->warranty_expire = $item['warranty_expire'];
 
 
             $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];

@@ -262,6 +262,7 @@ class SaleCustomization
                                 "batch" => "",
                                 "expire_date" => "",
                                 "warranty_serial" => 0,
+                                "warranty_expire" => $this->assistant->time->next_time($stock_item['warranty_day'],0,0,"Y-m-d",$this->issue_date." 00:00:00"),
                                 "warranty_serial_ids" => array(),
                             );
 

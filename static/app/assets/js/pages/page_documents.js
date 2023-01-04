@@ -2047,7 +2047,8 @@ altair_documents  = {
                         let batch = "";
                         let warranty_serial_name = "";
                         let warranty_serial = "";
-                        
+                        let warranty_expire = "";
+
 
 
                         let rate = 0;
@@ -2067,16 +2068,22 @@ altair_documents  = {
                             rate = document.rate;
                             batch = document.batch;
                             batch_name = document.batch_name;
-                            
+                            warranty_expire = document.warranty_days_remain;
+
                         }
 
                         $(this.$input).closest(".service-item").find(".returnable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='rate[]']").val(rate);
                         $(this.$input).closest(".service-item").find("[name='batch[]']").val(batch);
                         $(this.$input).closest(".service-item").find("[name='batch_name[]']").val(batch_name);
-                        $(this.$input).closest(".service-item").find("[name='warranty_serial[]']").val(warranty_serial);
-                        $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
-                        
+                        if (Models.software_setting_by_key("item_warranty",$scope.root)){
+                            $(this.$input).closest(".service-item").find("[name='warranty_serial[]']").val(warranty_serial);
+                            $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
+                            $(this.$input).closest(".service-item").find(".warranty-expire").text(warranty_expire);
+
+
+                        }
+
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-inventory-type"));
@@ -2396,6 +2403,7 @@ altair_documents  = {
                         let batch = "";
                         let warranty_serial_name = "";
                         let warranty_serial = "";
+                        let warranty_expire = "";
                         
                         
 
@@ -2421,6 +2429,7 @@ altair_documents  = {
                             batch_name = document.batch_name;
                             warranty_serial = document.warranty_serial;
                             warranty_serial_name = document.warranty_serial_name;
+                            warranty_expire = document.warranty_days_remain;
                             
                         }
 
@@ -2429,8 +2438,11 @@ altair_documents  = {
                         $(this.$input).closest(".service-item").find("[name='change_in_quantity[]']").focus();
                         $(this.$input).closest(".service-item").find("[name='change_in_batch[]']").val(batch);
                         $(this.$input).closest(".service-item").find("[name='batch_name[]']").val(batch_name);
-                        $(this.$input).closest(".service-item").find("[name='change_in_warranty_serial[]']").val(warranty_serial);
-                        $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
+                        if (Models.software_setting_by_key("item_warranty",$scope.root)) {
+                            $(this.$input).closest(".service-item").find("[name='change_in_warranty_serial[]']").val(warranty_serial);
+                            $(this.$input).closest(".service-item").find("[name='warranty_serial_name[]']").val(warranty_serial_name);
+                            $(this.$input).closest(".service-item").find(".warranty-expire").text(warranty_expire);
+                        }
                         
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-size"));

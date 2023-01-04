@@ -31,6 +31,7 @@ trait DeliveryChallanItemTrait{
     public $batch = "";
     public $expire_date = "";
     public $warranty_serial = "";
+    public $warranty_expire = "";
 
 }
 
@@ -142,6 +143,7 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
     public $adjustable_quantity = "invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity as adjustable_quantity";
     public $batch_name = "item_batches.batch as batch_name";
     public $warranty_switch = "items.warranty_switch";
+    public $warranty_day = "items.warranty_day";
     public function __construct()
     {
         $this->id = "invoice_delivery_challan_items.id";
@@ -155,12 +157,14 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
         $this->batch = "invoice_delivery_challan_items.batch";
         $this->expire_date = "invoice_delivery_challan_items.expire_date";
         $this->warranty_serial = "invoice_delivery_challan_items.warranty_serial";
+        $this->warranty_expire = "invoice_delivery_challan_items.warranty_expire";
     }
 }
 
 class DeliveryChallanItemReturnableCustomPropertyView {
     public $selected_unit_adjustable_quantity = 0;
     public $warranty_serials = array();
+    public $warranty_days_remain = "";
 }
 
 class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
@@ -175,6 +179,7 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
     public $adjustable_quantity = "(invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity) - invoice_delivery_challan_items.change_in_quantity  as adjustable_quantity";
     public $batch_name = "item_batches.batch as batch_name";
     public $warranty_switch = "items.warranty_switch";
+    public $warranty_day = "items.warranty_day";
     public function __construct()
     {
         $this->id = "invoice_delivery_challan_items.id";
@@ -188,12 +193,14 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
         $this->expire_date = "invoice_delivery_challan_items.expire_date";
         $this->batch = "invoice_delivery_challan_items.batch";
         $this->warranty_serial = "invoice_delivery_challan_items.warranty_serial";
+        $this->warranty_expire = "invoice_delivery_challan_items.warranty_expire";
     }
 }
 
 class DeliveryChallanItemChangeableCustomPropertyView {
     public $selected_unit_adjustable_quantity = 0;
     public $warranty_serials = array();
+    public $warranty_days_remain = "";
 }
 
 

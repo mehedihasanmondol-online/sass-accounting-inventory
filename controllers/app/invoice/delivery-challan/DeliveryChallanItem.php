@@ -263,8 +263,6 @@ class DeliveryChallanItem
                 $line_strings[] = " invoice_delivery_challan_items.warranty_serial = '".$exclude['warranty_serial']."' ";
                 $sql .= " and not (". join(" and ",$line_strings).") ";
             }
-
-
         }
 
         if ($document_ids){
@@ -323,6 +321,15 @@ class DeliveryChallanItem
                 $filter_serials = array_values($filter_serials);
 
                 $delivery_challan_returnable_item_custom_property_view->warranty_serials = $filter_serials;
+                $delivery_challan_returnable_item_custom_property_view->warranty_days_remain = $this->assistant->time->days_remain($item['warranty_expire']);
+
+                if ($delivery_challan_returnable_item_custom_property_view->warranty_days_remain > 0){
+                    $delivery_challan_returnable_item_custom_property_view->warranty_days_remain .= " Days left";
+                }
+                else{
+                    $delivery_challan_returnable_item_custom_property_view->warranty_days_remain = " expire";
+                }
+
                 $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($net_returnable_stock);
 
 
@@ -459,6 +466,14 @@ class DeliveryChallanItem
                 $delivery_challan_changeable_item_custom_property_view->warranty_serials = $filter_serials;
                 $delivery_challan_changeable_item->adjustable_quantity = $this->assistant->number->amount($net_returnable_stock);
 
+                $delivery_challan_changeable_item_custom_property_view->warranty_days_remain = $this->assistant->time->days_remain($item['warranty_expire']);
+
+                if ($delivery_challan_changeable_item_custom_property_view->warranty_days_remain > 0){
+                    $delivery_challan_changeable_item_custom_property_view->warranty_days_remain .= " Days left";
+                }
+                else{
+                    $delivery_challan_changeable_item_custom_property_view->warranty_days_remain = " expire";
+                }
 
 
             }

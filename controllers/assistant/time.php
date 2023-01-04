@@ -157,4 +157,14 @@ class Time
         return $dt->format('Y-m-d H:i:s');
     }
 
+    function days_remain($future_date)
+    {
+        $date1 = new DateTime(date("Y-m-d"));  //current date or any date
+        $date2 = new DateTime($future_date);   //Future date
+        $diff = $date2->diff($date1)->format("%a");  //find difference
+        return intval($diff);   //rounding days
+    }
+
+
+
 }
