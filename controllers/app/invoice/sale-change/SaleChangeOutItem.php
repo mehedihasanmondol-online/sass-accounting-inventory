@@ -59,7 +59,7 @@ class SaleChangeOutItem
 
         $items_serials = array();
         if ($setting_instance->item_warranty){
-            $items_serials = (new SaleChangeInItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_in_item_warranty_serials($document_item_row_ids);
+            $items_serials = (new SaleChangeOutItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_out_item_warranty_serials($document_item_row_ids);
 
 
         }
@@ -132,7 +132,7 @@ class SaleChangeOutItem
 
         $items_serials = array();
         if ($setting_instance->item_warranty){
-            $items_serials = (new SaleChangeInItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_in_item_warranty_serials($document_item_row_ids);
+            $items_serials = (new SaleChangeOutItemWarrantySerial($this->assistant->crud->connection))->get_multiple_invoice_delivery_change_out_item_warranty_serials($document_item_row_ids);
 
 
         }
