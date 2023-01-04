@@ -120,9 +120,7 @@
                             <th>Batch</th>
                             <th>Expire date</th>
                             {{/if}}
-                            {{#if software_info.item_warranty}}
-                            <th>Serial </th>
-                            {{/if}}
+
 
                             <th class="">Challan</th>
                             <th class="">Quantity</th>
@@ -156,9 +154,7 @@
                         <td>{{batch_name}}</td>
                         <td>{{formatted_date expire_date}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_warranty}}
-                        <td>{{warranty_serial_name}} </td>
-                        {{/if}}
+
                         <td>{{challan_member_id}}</td>
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
@@ -169,6 +165,15 @@
                         <td>{{readable_number rate 1}} </td>
                         <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
+
+                    {{#if ../software_info.item_warranty}}
+                    {{#if warranty_switch}}
+                    <tr>
+                        <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                    </tr>
+
+                    {{/if}}
+                    {{/if}}
 
                     {{/each}}
                     </tbody>
@@ -199,9 +204,7 @@
                             <th>Batch</th>
                             <th>Expire date</th>
                             {{/if}}
-                            {{#if software_info.item_warranty}}
-                            <th>Serial </th>
-                            {{/if}}
+
                             <th class="">Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
@@ -233,9 +236,7 @@
                         <td>{{batch_name}}</td>
                         <td>{{formatted_date expire_date}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_warranty}}
-                        <td>{{warranty_serial_name}} </td>
-                        {{/if}}
+
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
                             {{else}}
@@ -245,6 +246,14 @@
                         <td>{{readable_number rate 1}} </td>
                         <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
+                    {{#if ../software_info.item_warranty}}
+                    {{#if warranty_switch}}
+                    <tr>
+                        <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                    </tr>
+
+                    {{/if}}
+                    {{/if}}
 
                     {{/each}}
                     </tbody>

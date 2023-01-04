@@ -144,11 +144,6 @@
                             <th>Expire</th>
                             {{/if}}
 
-                            {{#if software_info.item_warranty}}
-                            <th>Serial </th>
-                            {{/if}}
-
-
                             <th>QTY+Bonus</th>
                         </tr>
                     </thead>
@@ -180,12 +175,6 @@
                         <td>{{batch_name}}</td>
                         <td>{{expire_date}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_warranty}}
-                        <td>{{warranty_serial_name}} </td>
-                        {{/if}}
-
-
-
 
                         <td class="uk-text-bold">{{quantity}} {{#ifCond selected_unit_bonus_quantity '!=' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
                             {{#if ../software_info.item_additional_fields.size.active}}
@@ -195,6 +184,16 @@
                         </td>
 
                     </tr>
+
+                    {{#if ../software_info.item_warranty}}
+                        {{#if warranty_switch}}
+                        <tr>
+                            <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                        </tr>
+
+                        {{/if}}
+                    {{/if}}
+
                     {{/each}}
                     </tbody>
                 </table>

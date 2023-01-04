@@ -114,9 +114,7 @@
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
-                            {{#if software_info.item_warranty}}
-                            <th>Serial </th>
-                            {{/if}}
+
                             <th class="">Return Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
@@ -149,9 +147,7 @@
                         {{#if ../software_info.item_additional_fields.code.document_view}}
                         <td>{{code}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_warranty}}
-                        <td>{{warranty_serial_name}} </td>
-                        {{/if}}
+
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
                             {{else}}
@@ -161,6 +157,15 @@
                         <td>{{readable_number rate 1}} </td>
                         <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
+
+                    {{#if ../software_info.item_warranty}}
+                    {{#if warranty_switch}}
+                    <tr>
+                        <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                    </tr>
+
+                    {{/if}}
+                    {{/if}}
 
                     {{/each}}
                     </tbody>

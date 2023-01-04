@@ -416,9 +416,6 @@
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Expire</th>
                             {{/if}}
-                            {{#if software_info.item_warranty}}
-                            <th>Serial</th>
-                            {{/if}}
                             {{/ifCond}}
 
 
@@ -496,9 +493,7 @@
                             {{#if ../software_info.item_additional_fields.batch.document_view}}
                             <td>{{formatted_date expire_date}} </td>
                             {{/if}}
-                            {{#if ../software_info.item_warranty}}
-                            <td>{{warranty_serial_name}} </td>
-                            {{/if}}
+
                             {{/ifCond}}
 
 
@@ -542,6 +537,17 @@
                                 {{readable_number grand_line_total 1}}
                             </td>
                         </tr>
+                        {{#ifCond ../document_type '==' '2'}}
+                            {{#if ../software_info.item_warranty}}
+                            {{#if warranty_switch}}
+                            <tr>
+                                <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                            </tr>
+
+                            {{/if}}
+                            {{/if}}
+                        {{/ifCond}}
+
                         {{#if ../customization}}
 
 
