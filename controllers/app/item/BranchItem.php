@@ -44,6 +44,7 @@ class BranchItem
     public $warranty_serial = 0;
     public $warranty_serial_tags = "";
     public $warranty_serials = array();
+    public $warranty_serial_ids = array();
     public $expire_date = '';
     public $warranty_day = '';
 
@@ -1097,12 +1098,12 @@ class BranchItem
 
             if ($warranty_serial_tags){
                 foreach ($warranty_serial_tags as $warranty_serial_tag){
-                    $this->warranty_serials[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item_instance->warranty_day);
+                    $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item_instance->warranty_day);
                 }
 
             }
             elseif(($this->warranty_serial) and $this->quantity == 1){
-                $this->warranty_serial = $warranty_serial_instance->get_next_warranty_serial($this->warranty_serial,$item_instance->warranty_day);
+                $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($this->warranty_serial,$item_instance->warranty_day);
             }
             elseif($this->warranty_serial and $this->quantity !== 1){
                 throw new Exception("Quantity must be 1 when serial number available ");
@@ -1116,43 +1117,32 @@ class BranchItem
     }
 
     public function save_increment_data(){
-        if ($this->warranty_serials){
-            foreach ($this->warranty_serials as $warranty_serial){
-                $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
-                $increment_instance->branch_item_id = $this->branch_item_id;
-                $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
-                $increment_instance->branch_item_size_id = $this->branch_item_size_id;
-                $increment_instance->combined_stock_id = $this->combined_stock_id;
-                $increment_instance->unit_id = $this->unit_id;
-                $increment_instance->rate = $this->rate;
-                $increment_instance->time = $this->time;
-                $increment_instance->quantity = 1;
-                $increment_instance->flat_quantity = $this->flat_quantity;
-                $increment_instance->document_id = $this->document_id;
-                $increment_instance->batch = $this->batch;
-                $increment_instance->expire_date = $this->expire_date;
-                $increment_instance->warranty_serial = $warranty_serial;
-                $increment_instance->create();
+        $branch_item_increment_instance_warranty_serial = new BranchItemIncrementWarrantySerial($this->assistant->crud->connection);
+
+        $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+        $increment_instance->branch_item_id = $this->branch_item_id;
+        $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
+        $increment_instance->branch_item_size_id = $this->branch_item_size_id;
+        $increment_instance->combined_stock_id = $this->combined_stock_id;
+        $increment_instance->unit_id = $this->unit_id;
+        $increment_instance->rate = $this->rate;
+        $increment_instance->time = $this->time;
+        $increment_instance->quantity = $this->quantity;
+        $increment_instance->flat_quantity = $this->flat_quantity;
+        $increment_instance->document_id = $this->document_id;
+        $increment_instance->batch = $this->batch;
+        $increment_instance->expire_date = $this->expire_date;
+        $increment_instance->warranty_serial = $this->warranty_serial;
+        $increment_instance->create();
+        $increment_instance->id = $this->assistant->crud->last_insert_id();
+
+        if ($this->settings->item_warranty){
+            foreach ($this->warranty_serial_ids as $warranty_serial_id){
+                $branch_item_increment_instance_warranty_serial->warranty_serial = $warranty_serial_id;
+                $branch_item_increment_instance_warranty_serial->document_item_row_id = $increment_instance->id;
+                $branch_item_increment_instance_warranty_serial->create();
             }
 
-
-        }
-        else{
-            $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
-            $increment_instance->branch_item_id = $this->branch_item_id;
-            $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
-            $increment_instance->branch_item_size_id = $this->branch_item_size_id;
-            $increment_instance->combined_stock_id = $this->combined_stock_id;
-            $increment_instance->unit_id = $this->unit_id;
-            $increment_instance->rate = $this->rate;
-            $increment_instance->time = $this->time;
-            $increment_instance->quantity = $this->quantity;
-            $increment_instance->flat_quantity = $this->flat_quantity;
-            $increment_instance->document_id = $this->document_id;
-            $increment_instance->batch = $this->batch;
-            $increment_instance->expire_date = $this->expire_date;
-            $increment_instance->warranty_serial = $this->warranty_serial;
-            $increment_instance->create();
         }
 
     }
@@ -1208,10 +1198,9 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        if ($this->warranty_serials){
-            foreach ($this->warranty_serials as $warranty_serial){
+        if ($this->warranty_serial_ids){
+            foreach ($this->warranty_serial_ids as $warranty_serial){
                 $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,1,$description,join(',',$advance_sources),'',$this->flat_rate,0,"",$this->expire_date,$this->batch,$warranty_serial);
-
             }
 
         }

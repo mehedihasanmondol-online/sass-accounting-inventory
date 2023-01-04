@@ -210,15 +210,14 @@ section.stickyHeaderBag:hover {
 }
 .message-box {
 	position: fixed;
-	right: -1110px;
+	right: -350px;
 	top: 70px;
-	width: 1110px;
+	width: 350px;
 	transition: right 0.3s;
 	z-index: 99999;
 }
 .message-box .md-card-content{
 	overflow: auto;
-	resize: both;
 }
 /*#page_content{*/
 	/*position: relative;*/
