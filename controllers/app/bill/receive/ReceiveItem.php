@@ -52,27 +52,53 @@ class ReceiveItem
         );
         $result = $this->assistant->crud->retriever("bill_receive_items",$columns,$sql,$data,true);
 
-        $item_ids = array();
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
 
+        $item_ids = array();
+        $document_item_row_ids = array();
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
         }
 
+        $items_serials = array();
+        if ($setting_instance->item_warranty){
+            $items_serials = (new ReceiveItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_receive_item_warranty_serials($document_item_row_ids);
+        }
+        $array_instance = new ArrayAction();
+
         foreach ($result as $index => $item){
-            $transfer_document_item = new \App\ReceiveItem\Model\ReceiveItemDocumentView();
+            $receive_document_item = new \App\ReceiveItem\Model\ReceiveItemDocumentView();
             foreach ($item as $key => $value){
-                $transfer_document_item->$key = $value;
+                $receive_document_item->$key = $value;
             }
-            $transfer_document_item->flat_quantity = $this->assistant->number->amount($transfer_document_item->flat_quantity);
-            $transfer_document_item->quantity = $this->assistant->number->amount($transfer_document_item->quantity);
-            $transfer_document_item->delivered_quantity = $this->assistant->number->amount($transfer_document_item->delivered_quantity);
+            $receive_document_item->flat_quantity = $this->assistant->number->amount($receive_document_item->flat_quantity);
+            $receive_document_item->quantity = $this->assistant->number->amount($receive_document_item->quantity);
+            $receive_document_item->delivered_quantity = $this->assistant->number->amount($receive_document_item->delivered_quantity);
 
-            $transfer_document_item->rate = $this->assistant->number->amount($transfer_document_item->rate,2);
-            $transfer_document_item->line_total = $this->assistant->number->amount($transfer_document_item->line_total,2);
-            $transfer_document_item->grand_line_total = $this->assistant->number->amount($transfer_document_item->grand_line_total,2);
+            $receive_document_item->rate = $this->assistant->number->amount($receive_document_item->rate,2);
+            $receive_document_item->line_total = $this->assistant->number->amount($receive_document_item->line_total,2);
+            $receive_document_item->grand_line_total = $this->assistant->number->amount($receive_document_item->grand_line_total,2);
 
+            $receive_item_custom_view = new \App\ReceiveItem\Model\ReceiveItemPropertyView();
+            if ($setting_instance->item_warranty and $item['warranty_switch']) {
+                ///// serials name generate
+                $warranty_serials = array();
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $warranty_serials[] = $serial_item['warranty_serial'];
+                    $serial_names[] = $serial_item['warranty_serial_name'];
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\ReceiveItem\Model\ReceiveItemDocumentView(),$transfer_document_item));
+                }
+
+                $receive_item_custom_view->warranty_serial_name = join(", ",$serial_names);
+                $receive_item_custom_view->serial_field = 1;
+                $receive_item_custom_view->transfer_serial_ids = $warranty_serials;
+            }
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\ReceiveItem\Model\ReceiveItemDocumentView(),$receive_document_item),get_object_vars($receive_item_custom_view));
 
         }
         return $result;

@@ -554,7 +554,7 @@ class other{
         $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities","advance_payment_adjustments","auto_payments",
             "bank_cash_increments",
             "bill_damage_outs","bill_damage_out_items","bill_damage_out_item_warranty_serials","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items",
-            "bill_transfers","bill_transfer_items","bill_receives","bill_receive_items",
+            "bill_transfers","bill_transfer_items","bill_receives","bill_receive_items","bill_receive_item_warranty_serials","bill_transfer_item_warranty_serials",
             "bill_draft_purchases","bill_draft_purchase_items","bill_purchase_item_warranty_serials","bill_purchase_return_item_warranty_serials",
             "branch_item_increments","doctor_sale_records",
             "checked_documents","cron_reports","customer_conversation","customer_conversation_bulk","customer_conversation_pairs",

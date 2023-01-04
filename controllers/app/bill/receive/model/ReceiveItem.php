@@ -76,7 +76,7 @@ class ReceiveItemDocumentView extends ReceiveItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
         $this->id = "bill_receive_items.id";
@@ -105,3 +105,9 @@ class ReceiveItemDocumentView extends ReceiveItem {
     }
 }
 
+class ReceiveItemPropertyView {
+    public $warranty_serial_name = "";
+    public $serial_field = "";
+    public $transfer_serial_ids = array();
+
+}

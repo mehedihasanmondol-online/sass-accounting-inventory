@@ -247,10 +247,19 @@
                                     <tr class="">
                                         <td class="quantity-selector-area">
                                             <div class="uk-grid" data-uk-grid-margin="">
+
+                                                {{#if serial_field}}
+                                                <div class="uk-width-medium-1-1 warranty-serials-field-area" data-uk-tooltip="" title="Serials">
+                                                    <input class="labels" type="text" name="warranty_serial[]"/>
+                                                    <input name="quantity[]" type="hidden" value="1" class="md-input">
+                                                </div>
+
+                                                {{else}}
                                                 <div class="uk-margin-top uk-width-medium-3-10">
                                                     <label>Enter receive quantity</label>
                                                     <input name="quantity[]" type="tel" value="{{quantity}}" class="md-input">
                                                 </div>
+                                                {{/if}}
                                             </div>
 
 

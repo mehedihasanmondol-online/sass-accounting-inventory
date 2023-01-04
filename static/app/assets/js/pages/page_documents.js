@@ -4026,7 +4026,6 @@ altair_documents  = {
                                     Models.selectize_height_reinitialized(instance);
                                 },
                             });
-
                             if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"){
                                 Models.tags_maker(".labels",{
                                     plugins: {
@@ -4466,6 +4465,7 @@ altair_documents  = {
 
 
                         })
+
                     }
 
 
@@ -4543,6 +4543,19 @@ altair_documents  = {
                             $(".details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view").removeClass("uk-hidden");
                         }
                     });
+
+                    if (Models.software_setting_by_key("item_warranty",$scope.root)){
+                        Models.tags_maker(".labels",{
+                            plugins: {
+                                'remove_button': {
+                                    label: ''
+                                }
+                            },
+                            placeholder:"Serials",
+
+                        });
+                    }
+
 
                     Models.init_requirement();
 

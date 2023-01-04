@@ -70,7 +70,7 @@ class TransferItemDocumentView extends TransferItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
     public $batch_name = "item_batches.batch as batch_name";
-    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
         $this->unit_id = "bill_transfer_items.unit_id";
@@ -85,6 +85,12 @@ class TransferItemDocumentView extends TransferItem {
         $this->delivered_quantity = "bill_transfer_items.delivered_quantity";
         $this->expire_date = "bill_transfer_items.expire_date";
         $this->batch = "bill_transfer_items.batch";
+        $this->branch_item_size_id = "bill_transfer_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "bill_transfer_items.branch_item_inventory_type_id";
     }
 }
 
+class TransferItemPropertyView {
+    public $warranty_serial_name = "";
+
+}
