@@ -122,5 +122,6 @@ class PurchaseReturnItemBasicView {
 }
 class PurchaseReturnItemPropertyView{
     public $warranty_serial_name = true;
+    public $warranty_serial_ids = "";
 
 }

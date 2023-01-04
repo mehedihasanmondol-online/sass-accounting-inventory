@@ -658,12 +658,18 @@ class PurchaseReturn
     public function decrement_return_items($document_id){
         $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
-
+        $purchase_item_warranty_instance =new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $return_items = $return_item_instance->get_return_items($document_id);
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
             $this->branch_item_ids[] = $item['branch_item_id'];
+
+            if ($this->settings->item_warranty){
+                foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
+                    $purchase_item_warranty_instance->item_adjusted($item['id'],$warranty_serial_id,0);
+                }
+            }
         }
 
     }

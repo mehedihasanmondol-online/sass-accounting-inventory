@@ -497,6 +497,25 @@ class DeliveryChallanItem
 
     }
 
+    public function get_challan_item($branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$document_id){
+        return $this->assistant->crud->retriever("invoice_delivery_challan_items","id",
+            "
+            where document_id = :document_id
+             and branch_item_id = :branch_item_id
+             and branch_item_size_id = :branch_item_size_id
+            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and batch = :batch 
+             ",array(
+            ":branch_item_id" => $branch_item_id,
+            ":branch_item_size_id" => $branch_item_size_id,
+            ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":batch" => $batch,
+            ":document_id" => $document_id
+        ));
+
+    }
+
+
     public function item_change_in_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id,$batch,$warranty_serial){
         return $this->assistant->crud->modifier("invoice_delivery_challan_items",
             "change_in_quantity = change_in_quantity + :flat_quantity 

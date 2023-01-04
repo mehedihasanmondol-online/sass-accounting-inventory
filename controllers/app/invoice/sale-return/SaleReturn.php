@@ -996,9 +996,13 @@ class SaleReturn
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->branch_item_ids[] = $item['branch_item_id'];
 
-            if ($this->settings->item_warranty){
+            if ($this->settings->item_warranty and $item['warranty_switch']){
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
-                    $challan_item_warranty_instance->item_adjusted($item['id'],$warranty_serial_id,0);
+                    $challan_item = $challan_item_instance->get_challan_item($item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
+                    if (!$challan_item){
+                        throw new Exception("Challan item not found of ".$item['name']);
+                    }
+                    $challan_item_warranty_instance->item_adjusted($challan_item['id'],$warranty_serial_id,0);
                 }
             }
         }

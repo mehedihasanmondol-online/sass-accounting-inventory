@@ -64,7 +64,7 @@ class PurchaseReturnItem
         }
 
         foreach ($result as $index => $item){
-            $return_document_item = new \App\PurchaseReturnItem\Model\PurchaseReturnItemPropertyView();
+            $return_document_item = new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView();
             foreach ($item as $key => $value){
                 $return_document_item->$key = $value;
             }
@@ -73,19 +73,21 @@ class PurchaseReturnItem
             $return_document_item->rate = $this->assistant->number->amount($return_document_item->rate,2);
             $return_document_item->line_total = $this->assistant->number->amount($return_document_item->line_total,2);
 
+            $return_document_item_property_view = new \App\PurchaseReturnItem\Model\PurchaseReturnItemPropertyView();
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 ///// serials name generate
                 $serial_names = array();
+                $warranty_serials = array();
                 foreach ((new ArrayAction())->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true) as $serial_item){
                     $serial_names[] = $serial_item['warranty_serial_name'];
+                    $warranty_serials[] = $serial_item['warranty_serial'];
                 }
-                $return_document_item->warranty_serial_name = join(", ",$serial_names);
-
-
+                $return_document_item_property_view->warranty_serial_name = join(", ",$serial_names);
+                $return_document_item_property_view->warranty_serial_ids = $warranty_serials;
 
             }
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturnItem\Model\PurchaseReturnItemPropertyView(),$return_document_item));
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView(),$return_document_item),get_object_vars($return_document_item_property_view));
 
         }
         return $result;
