@@ -225,5 +225,22 @@ class PurchaseItem
         ));
 
     }
+    public function get_purchase_item($branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+        return $this->assistant->crud->retriever("bill_purchase_items","id",
+            "
+            where document_id = :document_id 
+            and branch_item_id = :branch_item_id
+            and branch_item_size_id = :branch_item_size_id
+            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            "
+            ,array(
+            ":branch_item_id" => $branch_item_id,
+            ":branch_item_size_id" => $branch_item_size_id,
+            ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":document_id" => $document_id
+        ));
+
+    }
+
 
 }

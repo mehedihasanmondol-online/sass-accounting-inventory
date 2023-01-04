@@ -665,9 +665,13 @@ class PurchaseReturn
             $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
             $this->branch_item_ids[] = $item['branch_item_id'];
 
-            if ($this->settings->item_warranty){
+            if ($this->settings->item_warranty and $item['warranty_switch']){
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
-                    $purchase_item_warranty_instance->item_adjusted($item['id'],$warranty_serial_id,0);
+                    $purchase_item = $purchase_item_instance->get_purchase_item($item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of);
+                    if (!$purchase_item){
+                        throw new Exception("Purchase item not found of ".$item['name']);
+                    }
+                    $purchase_item_warranty_instance->item_adjusted($purchase_item['id'],$warranty_serial_id,0);
                 }
             }
         }
