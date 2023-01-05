@@ -1780,6 +1780,23 @@ altair_documents  = {
 
         }
     },
+    change_out_item_warranty_serial_add:function(service_item_element){
+        let warranty_serial = service_item_element.find("[name='change_out_warranty_serial[]']").val();
+        let warranty_serials_instance = Models.get_selectize_instance(service_item_element.find("[name='change_out_warranty_serials[]']"));
+
+        if (warranty_serials_instance){
+            service_item_element.find(".warranty-serials-field-area").removeClass("uk-hidden");
+            warranty_serials_instance.addOption({
+                label:warranty_serial,
+                value:warranty_serial
+            });
+            warranty_serials_instance.addItem(warranty_serial);
+            Models.selectize_height_reinitialized(warranty_serials_instance);
+            service_item_element.find("[name='change_out_warranty_serial[]']").val("").focus();
+
+        }
+    },
+
 
     manufacture_form_requirement:function($scope,$http,edit=false,dropDownOption=true){
         invoice_calculation = Models.invoice_bill_calculation($scope);

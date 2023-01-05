@@ -681,10 +681,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         // enter button submit off
                                         if (keyCode === 13 || keyCode === 9) {
-                                            if ($scope.document_sub_type === "purchase"){
+                                            if ($scope.document_sub_type === "purchase" || $scope.document_sub_type === "change" ){
                                                 if ($(e.target).attr('name') === 'warranty_serial[]' && e.type === 'keyup'){
                                                     altair_documents.item_warranty_serial_add($(e.target).closest(".service-item"));
                                                 }
+                                                else if ($(e.target).attr('name') === 'change_out_warranty_serial[]' && e.type === 'keyup'){
+                                                    altair_documents.change_out_item_warranty_serial_add($(e.target).closest(".service-item"));
+                                                }
+
                                             }
                                             e.stopImmediatePropagation();
                                             e.preventDefault();
