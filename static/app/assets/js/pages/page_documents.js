@@ -2373,7 +2373,6 @@ altair_documents  = {
                         onChange:function () {
                             Models.selectize_height_reinitialized(this);
                         },
-                        create:null,
                         plugins: {
                             'remove_button': {
                                 label: ''
