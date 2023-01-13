@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 6.9;
+    public $appVersion = 7.0;
 
 
     public $title = "digitCare ERP";
@@ -58,10 +58,7 @@ class Setting
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
     public $item_warranty = 0;
-
-
     public $file = "";
-
     function __construct($connection=null)
     {
         $this->model = new System\Setting\Model\Setting();

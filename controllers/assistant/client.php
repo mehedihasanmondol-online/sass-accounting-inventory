@@ -25,7 +25,7 @@ class Client
         if ($server_name == 'localhost' and isset($argv)){
             if (isset($argv[1])){
                 parse_str($argv[1],$params);
-                $server_name=$params['domain'];
+                $server_name=$params['domain'] ?? $server_name;
             }
 
         }

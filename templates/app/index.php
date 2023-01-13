@@ -13,7 +13,18 @@
     $protocol = $server_instance->site_protocol();
     $main_domain = $client_instance->main_domain();
 
+    if ((new AppENV())->S_MODE){
+        $balance_info = (new WebSiteHandShack())->app_balance()['data'];
+        $company_balance = $balance_info['invoice_balance'] ?? 0;
+        $expire_time = $balance_info['invoice_balance_expire'] ?? $setting_instance->assistant->time->current_time_stamp();
+        if ($expire_time <= $setting_instance->assistant->time->current_time_stamp()){
+            $company_balance = 0;
+        }
 
+        if ($company_balance <= 0){
+            header("location:/insufficient-balance.php");
+        }
+    }
 
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
