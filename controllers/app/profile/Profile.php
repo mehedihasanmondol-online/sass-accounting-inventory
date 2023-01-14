@@ -387,6 +387,26 @@ class Profile
         return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data);
 
     }
+    
+    public function is_member_id_exist(){
+        $sql = " where member_id = :member_id and active != :active ";
+
+        $sql_data = array(
+            ":member_id" => $this->member_id,
+            ":active" => 2,
+        );
+        /// editable is true member_id will be with not self user id
+        if ($this->user_id){
+            $sql .= " and user_id != :user_id";
+            $sql_data[":user_id"] = $this->user_id;
+        }
+        if (!$this->member_id){
+            return false;
+        }
+        return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data);
+
+    }
+    
 
     public function profile_by_mobile($mobile){
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
@@ -470,6 +490,12 @@ class Profile
             $customer_instance->update_properties($user_id);
             $user_info = $customer_instance->get_doctor();
         }
+        elseif($this->type == "referrer"){
+            $customer_instance = new Referrer($this->assistant->crud->connection);
+            $customer_instance->update_properties($user_id);
+            $user_info = $customer_instance->get_referrer();
+        }
+
         elseif($this->type == "sale_representative"){
             $customer_instance = new SaleRepresentative($this->assistant->crud->connection);
             $customer_instance->update_properties($user_id);

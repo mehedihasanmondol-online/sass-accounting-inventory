@@ -24,6 +24,11 @@
                     $request_instance = new Doctor();
                     $result =  $request_instance->update()->conclusion();
                 }
+                elseif ($controller_type == "referrer"){
+                    $request_instance = new Referrer();
+                    $result =  $request_instance->update()->conclusion();
+                }
+
                 elseif ($controller_type == "sale_representative"){
                     $request_instance = new SaleRepresentative();
                     $result =  $request_instance->update()->conclusion();

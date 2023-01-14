@@ -60,13 +60,13 @@
                                                 <br>
                                                 ((user.second_contact))
                                             </div>
-                                            <div class="uk-width-medium-1-2">
+                                            <div class="uk-width-medium-1-2"  ng-if="user_type !== 'referrer'">
                                                 <label><b>Designation</b></label>
                                                 <br>
                                                 ((user.designation))
                                             </div>
 
-                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='admin' && user_type !== 'system_designer' && user_type !== 'doctor' && user_type !== 'sale_representative' && user_type !== 'auditor'">
+                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='admin' && user_type !== 'system_designer' && user_type !== 'doctor' && user_type !== 'sale_representative' && user_type !== 'auditor' && user_type !== 'referrer'">
                                                 <label ><b>Department</b></label>
                                                 <br>
                                                 ((user.department))
@@ -93,7 +93,7 @@
                                             </div>
 
 
-                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='doctor'">
+                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='doctor' user_type!=='referrer' ">
                                                 <label ><b>Blood group</b></label>
                                                 <br>
                                                 ((user.blood_group))

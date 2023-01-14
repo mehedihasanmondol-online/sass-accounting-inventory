@@ -1087,6 +1087,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 248,
+                "menu_name" => "Referrer",
+                "parent_id" => 100,
+                "link" => "handlers/referrer",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
             array(

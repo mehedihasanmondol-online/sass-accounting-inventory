@@ -14,6 +14,7 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     $scope.worker_switch = 0;
     $scope.system_designer_switch = 0;
     $scope.doctor_switch = 0;
+    $scope.referrer_switch = 0;
     $scope.customize_permission = 0;
     $scope.reference_id = $routeParams.reference_id || null;
     $scope.reference_url_text = $scope.reference_id ? '/'+$scope.reference_id : '';
@@ -54,6 +55,12 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
         $scope.doctor_switch = 1;
         $scope.collection_name = "doctors";
     }
+    else if(controller_type === "referrer"){
+        $scope.all_switch_off();
+        $scope.referrer_switch = 1;
+        $scope.collection_name = "referrers";
+    }
+
     else if(controller_type === "sale_representative"){
         $scope.all_switch_off();
         $scope.sale_representative_switch = 1;
@@ -128,7 +135,6 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
             let prefix = $("#contact_list_filter li.uk-active a").text();
             let options = {
                 table_name:"controllers",
-                data:{},
                 sql:$scope.query_data.sql,
                 sql_data:$scope.query_data.sql_data,
                 data:{

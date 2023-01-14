@@ -91,6 +91,7 @@ class IdInformation
             "sale_representative" =>"032",
             "store" =>"033",
             "auditor" =>"034",
+            "referrer" =>"035",
         );
         if ($type){
             if (isset($data[$type])){
@@ -208,6 +209,7 @@ class IdInformation
             "sale_representative" =>"SR",
             "store" =>"STR",
             "auditor" =>"ADR",
+            "referrer" =>"REF",
 
         );
 

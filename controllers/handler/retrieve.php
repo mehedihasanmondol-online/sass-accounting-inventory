@@ -900,6 +900,13 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "referrers"){
+                $request_instance = new Referrer();
+                $result = $request_instance->get_referrers(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
             elseif ($table_name == "sale_representatives"){
                 $request_instance = new SaleRepresentative();
                 $result = $request_instance->get_sale_representatives(array(

@@ -66,7 +66,7 @@
                                             <input class="md-input" type="tel" name="second_contact" id="second_contact">
                                         </div>
 
-                                        <div class="uk-width-medium-1-2 parsley-row">
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type !== 'referrer'">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">
                                                 <select name="designation" >
                                                     <option value="">Select Designation</option>
@@ -119,7 +119,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='doctor'">
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='doctor' && controller_type!=='referrer'">
                                             <div class="uk-input-group blood-tag-chooser" data-uk-tooltip="" title="Blood group">
                                                 <select name="blood_group" >
                                                     <option value="">Select blood group</option>
@@ -130,7 +130,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin' && controller_type!=='doctor' && controller_type!=='sale_representative' && controller_type!=='auditor'">
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin' && controller_type!=='doctor' && controller_type!=='sale_representative' && controller_type!=='auditor' && controller_type!=='referrer'">
                                             <div class="uk-input-group department-tag-chooser">
                                                 <select name="department" >
                                                     <option value="">Select department</option>
@@ -145,7 +145,7 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address" >
                                         </div>
-                                        <div class="uk-width-medium-1-2" ng-if="controller_type!=='doctor'">
+                                        <div class="uk-width-medium-1-2" ng-if="controller_type!=='doctor' && controller_type!=='referrer'">
                                             <div class="uk-form-row login-schedule">
                                                 <input type="checkbox" data-switchery value="1">
                                                 <label class="inline-label">Office time</label>
