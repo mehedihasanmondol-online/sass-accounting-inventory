@@ -729,6 +729,18 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "doctors"){
+            $request_instance = new Doctor();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+        elseif ($table_name == "referrers"){
+            $request_instance = new Referrer();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
+
 
         elseif ($table_name == "courier_pricing_rules"){
             $request_instance = new CourierPricingRule();

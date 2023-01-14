@@ -1038,7 +1038,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $rootScope.branch_selectize_visible();
                     }
 
-                    if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'customer' || $rootScope.logged_user_type === 'sale_representative'){
+                    if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'customer' || $rootScope.logged_user_type === 'sale_representative' || $rootScope.logged_user_type === 'referrer'){
                         $rootScope.branch_selectize_hidden();
                     }
 
@@ -1325,7 +1325,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $scope.payment_check = function($rootScope,$location){
         // check company balance is available
-        console.log(Models.basic_info_by_key('company_balance',$rootScope))
         if (Number(Models.basic_info_by_key('company_balance',$rootScope)) <= 0){
             if ($scope.non_requirement_pages.indexOf(Models.page_name($location,[2])) === -1 || $scope.non_requirement_pages.indexOf(Models.page_name($location)) === -1 ){
                 $location.path("/app-activation");

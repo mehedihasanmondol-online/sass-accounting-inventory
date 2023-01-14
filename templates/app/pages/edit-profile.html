@@ -268,6 +268,46 @@
                             <hr class="md-hr">
                         </div>
 
+                        <div class="payment-method" ng-if="controller_type == 'referrer'">
+                            <h5>Payment method</h5>
+                            <div class="uk-margin-bottom" dynamic-fields-counter="((total_payment_method))" data-dynamic-fields="field_template_modal"></div>
+                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                    <div class="uk-width-1-1">
+                                        <div class="uk-input-group">
+                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-width-medium-1-1">
+                                                    <label>Account name</label>
+                                                    <input name="payment_account_names[]" class="md-input" value="{{account_name}}">
+                                                </div>
+                                                <div class="uk-width-medium-1-1">
+                                                    <label>Account number</label>
+                                                    <input name="payment_account_numbers[]" class="md-input" value="{{account_number}}">
+                                                </div>
+                                                <div class="uk-width-medium-1-1">
+                                                    <p>
+                                                        <input type="radio" name="default_payment_method[]" id="method_{{index}}" data-md-icheck />
+                                                        <label for="method_{{index}}" class="inline-label radio-label">Default</label>
+                                                        <input type="hidden" name="field_index[]" value="{{index}}">
+                                                    </p>
+                                                </div>
+
+                                            </div>
+                                            <span class="uk-input-group-addon">
+                                                {{#if delete_button}}
+                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                    {{else}}
+                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                    {{/if}}
+                                            </span>
+
+                                        </div>
+                                        <hr class="md-hr">
+                                    </div>
+                                </div>
+                            </script>
+                        </div>
 
                         <h5 class="uk-margin-top">Nid (image)</h5>
                         <div class="nid-image">

@@ -17,9 +17,8 @@ class Referrer extends Profile
     public $new_password = "";
     public $designation_id = "";
     public $blood_group_id = "";
-    
-    public $institute_names = '';
-    public $institute_ids = array();
+
+    public $payment_methods = array();
 
 
     public function __construct($connection=null)
@@ -42,6 +41,7 @@ class Referrer extends Profile
             $this->$key = $value;
         }
         $this->login_schedule = json_decode($this->login_schedule,true);
+        $this->payment_methods = (new ReferrerPaymentMethod($this->assistant->crud->connection))->get_methods($user_id);
 
         return true;
     }
@@ -134,6 +134,24 @@ class Referrer extends Profile
 
     }
 
+    public function save_payment_methods(){
+        $payment_method_instance = new ReferrerPaymentMethod($this->assistant->crud->connection);
+
+        foreach (($_REQUEST['payment_account_names'] ?? array()) as $index => $account_name){
+            $field_index = $_REQUEST['field_index'];
+            $payment_method_instance->account_name = $account_name;
+            $payment_method_instance->account_number = $_REQUEST['payment_account_numbers'][$index];
+            $payment_method_instance->user_id = $this->user_id;
+            $payment_method_instance->create();
+        }
+        return true;
+    }
+    public function clear_before_methods(){
+        $instance = new ReferrerPaymentMethod($this->assistant->crud->connection);
+        return $instance->delete_payment_methods($this->user_id);
+
+    }
+    
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -241,6 +259,9 @@ class Referrer extends Profile
                         ":user_id" => $this->user_id
                     )
                 ));
+
+                $this->clear_before_methods();
+                $this->save_payment_methods();
 
 
                 $debugger_instance->data['member_id'] = $this->member_id;
@@ -351,9 +372,6 @@ class Referrer extends Profile
         $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
-
-        $this->institute_ids = $_REQUEST['institute'] ?? $this->institute_ids;
-
         $this->password = md5($this->password);
         if ($this->user_id and !$this->new_password){
             $this->password = $default_password;

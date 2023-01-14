@@ -21,6 +21,7 @@ trait ReferrerTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
+    public $default_payment_method = "";
 }
 class Referrer{
     use ReferrerTrait;
@@ -62,6 +63,7 @@ class ReferrerView extends Referrer {
         $this->signature_switch = "referrers.signature_switch";
         $this->time = "referrers.time";
         $this->login_schedule = "referrers.login_schedule";
+        $this->default_payment_method = "referrers.default_payment_method";
 
     }
 }
@@ -80,8 +82,7 @@ class ReferrerListView extends Referrer {
 }
 
 class ReferrerPropertyView extends ReferrerView {
-    public $institute_names = true;
-    public $institute_ids = true;
+    public $payment_methods = true;
 }
 
 
