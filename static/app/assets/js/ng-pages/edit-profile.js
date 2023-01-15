@@ -160,12 +160,13 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 if ($scope.controller_type === "referrer"){
                                     let wraper = $("[data-dynamic-fields]");
                                     let template = $("#field_template_modal").html() || '';
-                                    let i = 0;
+                                    let i = 1;
                                     for (let payment_method of $scope.user.payment_methods){
                                         let output = Models.compiler(template,{
                                             index:i,
                                             id:payment_method.id,
                                             account_number:payment_method.account_number,
+                                            default_account:payment_method.id == $scope.user.default_payment_method,
                                             account_name:payment_method.account_name,
                                             delete_button:$scope.user.payment_methods.length - 1 !== i,
                                         });
@@ -175,12 +176,24 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                     wraper.attr('dynamic-fields-counter',i);
 
                                     altair_forms.dynamic_fields($(".payment-method"),null,$scope.user.payment_methods.length,function (element) {
-                                        i++;
-                                        $(element).find("[name='default_payment_method']").attr("id","method_"+i);
-                                        $(element).find(".radio-label").attr("for","method_"+i);
+                                        if (i >= $scope.user.payment_methods.length){
+                                            i++;
+                                            $(element).find("[data-md-icheck]").attr("id","method_"+i);
+                                            $(element).find(".radio-label").attr("for","method_"+i);
+                                            $(element).find("[name='default_payment_method[]']").val(0);
+                                        }
+
 
                                         altair_uikit.reinitialize_grid_margin();
                                         Models.init_requirement();
+
+                                        $(element).find("[data-md-icheck]").on('ifChecked', function(event){
+                                            wraper.find("[name='default_payment_method[]']").val(0);
+                                            $(element).find("[name='default_payment_method[]']").val(1);
+                                        });
+
+
+
                                     });
                                 }
 

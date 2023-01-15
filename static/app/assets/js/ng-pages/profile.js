@@ -28,6 +28,9 @@ app.register.controller("profile",['$scope','$http','$rootScope','service','$loc
             let date = split[0];
             $scope.user.joining_date = date;
             $scope.user_type = Models.id_type_name($scope.user.user_id,$rootScope);
+            $timeout(function () {
+                altair_uikit.reinitialize_grid_margin();
+            });
         },["'"+$routeParams.member_id+"'",true],);
     });
 }]);

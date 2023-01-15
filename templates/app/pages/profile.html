@@ -99,6 +99,21 @@
                                                 ((user.blood_group))
                                             </div>
 
+                                            <div class="uk-width-medium-1-2" ng-if="user_type=='referrer' ">
+                                                <label ><b>Payment method</b></label>
+                                                <br>
+                                                <ul class="md-list">
+                                                    <li ng-repeat="method in user.payment_methods">
+                                                        <span class="uk-text-small uk-display-block">((method.account_name))</span>
+                                                        <span class="">((method.account_number))</span>
+
+                                                        <span class="uk-badge" ng-if="method.id == user.default_payment_method">Primary</span>
+
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+
                                             <div class="uk-width-medium-1-1"></div>
                                             <div class="uk-width-medium-1-2">
                                                 <label><b>NID</b></label>

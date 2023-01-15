@@ -138,11 +138,14 @@ class Referrer extends Profile
         $payment_method_instance = new ReferrerPaymentMethod($this->assistant->crud->connection);
 
         foreach (($_REQUEST['payment_account_names'] ?? array()) as $index => $account_name){
-            $field_index = $_REQUEST['field_index'];
             $payment_method_instance->account_name = $account_name;
             $payment_method_instance->account_number = $_REQUEST['payment_account_numbers'][$index];
             $payment_method_instance->user_id = $this->user_id;
             $payment_method_instance->create();
+
+            if ($_REQUEST['default_payment_method'][$index]){
+                $this->default_payment_method = $payment_method_instance->assistant->crud->last_insert_id();
+            }
         }
         return true;
     }
@@ -251,6 +254,9 @@ class Referrer extends Profile
                 /// update profile
                 parent::update();
 
+                $this->clear_before_methods();
+                $this->save_payment_methods();
+
                 //update admin
                 $sql = "where user_id = :user_id ";
                 $this->assistant->crud->modifier("referrers",$sql,array(
@@ -260,8 +266,7 @@ class Referrer extends Profile
                     )
                 ));
 
-                $this->clear_before_methods();
-                $this->save_payment_methods();
+
 
 
                 $debugger_instance->data['member_id'] = $this->member_id;

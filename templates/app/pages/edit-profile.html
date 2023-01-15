@@ -286,10 +286,11 @@
                                                 </div>
                                                 <div class="uk-width-medium-1-1">
                                                     <p>
-                                                        <input type="radio" name="default_payment_method[]" id="method_{{index}}" data-md-icheck />
+                                                        <input name="payment_method" value="1" id="method_{{index}}" data-md-icheck {{#if default_account}} checked {{/if}} type="radio" />
                                                         <label for="method_{{index}}" class="inline-label radio-label">Default</label>
-                                                        <input type="hidden" name="field_index[]" value="{{index}}">
+
                                                     </p>
+                                                    <input type="hidden" name="default_payment_method[]" value="{{#if default_account}}1{{else}}0{{/if}}">
                                                 </div>
 
                                             </div>
