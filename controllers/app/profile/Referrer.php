@@ -367,6 +367,7 @@ class Referrer extends Profile
         }
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
         $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
         $this->email = $_REQUEST['email'] ?? $this->email;
         $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;

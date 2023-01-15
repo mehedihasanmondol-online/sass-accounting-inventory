@@ -160,7 +160,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 if ($scope.controller_type === "referrer"){
                                     let wraper = $("[data-dynamic-fields]");
                                     let template = $("#field_template_modal").html() || '';
-                                    let i = 1;
+                                    let i = 0;
                                     for (let payment_method of $scope.user.payment_methods){
                                         let output = Models.compiler(template,{
                                             index:i,
@@ -175,8 +175,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                     }
                                     wraper.attr('dynamic-fields-counter',i);
 
-                                    altair_forms.dynamic_fields($(".payment-method"),null,$scope.user.payment_methods.length,function (element) {
-                                        if (i >= $scope.user.payment_methods.length){
+                                    altair_forms.dynamic_fields($(".payment-method"),null,$scope.user.payment_methods.length,function (element,brand_new) {
+                                        if (brand_new){
                                             i++;
                                             $(element).find("[data-md-icheck]").attr("id","method_"+i);
                                             $(element).find(".radio-label").attr("for","method_"+i);

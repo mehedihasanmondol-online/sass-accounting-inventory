@@ -645,7 +645,7 @@
                     },data));
 
                 wrapper.append(theCompiledHtml);
-                on_add(wrapper.find(".form_section:last-child"));
+                on_add(wrapper.find(".form_section:last-child"),1);
 
             }
             var $dynamic_fields = parent ? $(parent).find('[data-dynamic-fields]') : $('[data-dynamic-fields]');
@@ -659,7 +659,7 @@
                 }
                 else{
                     $dynamic_fields.find(".form_section").each(function () {
-                        on_add(this);
+                        on_add(this,0);
                     })
                 }
 
