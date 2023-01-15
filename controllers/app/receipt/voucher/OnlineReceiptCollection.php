@@ -11,6 +11,7 @@ class OnlineReceiptCollection
     public $assistant;
 
     public $receiver_id = "";
+    public $referrer_user_id = "";
     public $response_url = "";
     public $amount = "";
     public $document_id = "";
@@ -25,6 +26,7 @@ class OnlineReceiptCollection
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
+            'referrer_user_id' => 'required',
             'receiver_id' => 'required',
             'response_url' => 'required',
             'amount' => 'required|positive_number|numeric',
@@ -46,6 +48,7 @@ class OnlineReceiptCollection
     public function form_data_collection(){
         $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
         $this->amount = $_REQUEST['amount'] ?? $this->amount;
+        $this->referrer_user_id = $_REQUEST['referrer_user_id'] ?? $this->referrer_user_id;
 
         $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->online_payment_branch_name);
         $this->assistant->client->set_logged_branch($default_branch['branch_id'] ?? '');
@@ -65,10 +68,40 @@ class OnlineReceiptCollection
         return $result;
     }
 
+    public function add_commission_receipt(){
+        $result = new Debugger();
+        $referrer_instance = new Referrer($this->assistant->crud->connection);
+        $referrer_instance->update_properties($this->referrer_user_id);
+        if ($referrer_instance->commission and $referrer_instance->commission_expire_date >= date("Y-m-d")){
+            $_REQUEST['reference_profile_id'] = $_REQUEST['receiver_id'];
+            $_REQUEST['receiver_id'] = $this->referrer_user_id;
+
+            $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('reference_commission'));
+            $_REQUEST['amount'] = array(($this->amount * $referrer_instance->commission ) / 100);
+
+
+            $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
+            $result = $receipt_instance->add();
+        }
+        else{
+            $result->status = 1;
+        }
+
+        return $result;
+
+
+    }
+
+
     public function add_payment(){
         $_REQUEST['document_id'] = $this->document_id;
         $_REQUEST['amount'] = $this->amount;
-        $_REQUEST['bank_reconciliation'] = 1;
+
+        /// edit balance from customer edit
+        if (!($_REQUEST['edit_balance'] ?? 0)){
+            $_REQUEST['bank_reconciliation'] = 1;
+        }
+
         return (new Payment($this->assistant->crud->connection))->add();
 
     }
@@ -93,6 +126,13 @@ class OnlineReceiptCollection
                         $payment = $this->add_payment();
                         if (!$payment->status){
                             $debugger->merge_issues_from_other($payment);
+                        }
+                        else{
+                            /// app reference commission distribution
+                            $receipt = $this->add_commission_receipt();
+                            if (!$receipt->status){
+                                $debugger->merge_issues_from_other($receipt);
+                            }
                         }
                     }
                     else{
