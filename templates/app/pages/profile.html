@@ -98,6 +98,18 @@
                                                 <br>
                                                 ((user.blood_group))
                                             </div>
+                                            <div class="uk-width-medium-1-2" ng-if="user_type=='referrer' ">
+                                                <label ><b>Commission</b></label>
+                                                <br>
+                                                ((user.commission))%
+                                            </div>
+                                            <div class="uk-width-medium-1-2" ng-if="user_type=='referrer' ">
+                                                <label ><b>Commission expire</b></label>
+                                                <br>
+                                                ((user.commission_expire_date))
+                                            </div>
+
+
 
                                             <div class="uk-width-medium-1-2" ng-if="user_type=='referrer' ">
                                                 <label ><b>Payment method</b></label>

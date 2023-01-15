@@ -43,6 +43,9 @@ class Referrer extends Profile
         $this->login_schedule = json_decode($this->login_schedule,true);
         $this->payment_methods = (new ReferrerPaymentMethod($this->assistant->crud->connection))->get_methods($user_id);
 
+        if ($this->commission_expire_date == "0000-00-00"){
+            $this->commission_expire_date = date("Y-m-d");
+        }
         return true;
     }
 
@@ -373,6 +376,8 @@ class Referrer extends Profile
         $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;
         $this->joining_date = $_REQUEST['joining_date'] ?? $this->joining_date;
         $this->address = $_REQUEST['address'] ?? $this->address;
+        $this->commission = $_REQUEST['commission'] ?? $this->commission;
+        $this->commission_expire_date = $_REQUEST['commission_expire_date'] ?? $this->commission_expire_date;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->login_schedule_switch = $_REQUEST['login_schedule_switch'] ?? $this->login_schedule_switch;
         $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;

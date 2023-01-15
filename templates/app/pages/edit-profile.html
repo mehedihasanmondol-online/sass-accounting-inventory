@@ -72,7 +72,15 @@
                                             <label for="second_contact">Second contact</label>
                                             <input class="md-input" type="tel" name="second_contact" id="second_contact" value="((user.second_contact))">
                                         </div>
-
+                                        
+                                        <div class="uk-width-medium-1-2" ng-if="controller_type == 'referrer'">
+                                            <label for="commission">Commission (%)</label>
+                                            <input class="md-input" type="tel" name="commission" id="commission" value="((user.commission))">
+                                        </div>
+                                        <div class="uk-width-medium-1-2" ng-if="controller_type == 'referrer'">
+                                            <label for="commission_expire_date">Commission expire</label>
+                                            <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="commission_expire_date" id="commission_expire_date" value="((user.commission_expire_date))">
+                                        </div>
 
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type !== 'referrer'">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">

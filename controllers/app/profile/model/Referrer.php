@@ -22,6 +22,8 @@ trait ReferrerTrait{
     public $time = "";
     public $login_schedule = "";
     public $default_payment_method = "";
+    public $commission = "";
+    public $commission_expire_date = "";
 }
 class Referrer{
     use ReferrerTrait;
@@ -64,6 +66,8 @@ class ReferrerView extends Referrer {
         $this->time = "referrers.time";
         $this->login_schedule = "referrers.login_schedule";
         $this->default_payment_method = "referrers.default_payment_method";
+        $this->commission = "referrers.commission";
+        $this->commission_expire_date = "referrers.commission_expire_date";
 
     }
 }
