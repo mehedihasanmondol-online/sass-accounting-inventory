@@ -271,6 +271,83 @@
             return $debugger->conclusion();
         }
 
+        function referrer_dashboard_data(){
+            $debugger = new Debugger();
+            $assistant = new CommonAssistant();
+            $debugger->data = array();
+
+            $before_data = $_REQUEST['before_data'] ?? '';
+            if ($before_data){
+                $before_data = json_decode($before_data,true);
+            }
+
+            $commission_finish = $_REQUEST['commission_finish'] ?? 0;
+            $debugger->add_property('commission_offset',0);
+
+            $array_instance = new ArrayAction();
+
+            if (!$commission_finish){
+                $commission_data = (new DashboardReferrerCommission($assistant->crud->connection))->get_report($_REQUEST['commission_offset'] ?? 0);
+
+                if (!$commission_data->status){
+                    $debugger->merge_issues_from_other($commission_data);
+                    return $debugger->conclusion();
+                }
+                if ($before_data){
+                    $before_sale_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Total_commission'
+                    ));
+                    if ($before_sale_data){
+                        $commission_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$commission_data->data['data'])))));
+                        $commission_data->data['total'] += $before_sale_data['total'];
+                    }
+
+                }
+
+                $debugger->data[] = $commission_data->data;
+                $debugger->add_property('commission_offset',$commission_data->offset);
+                $debugger->add_property('commission_finish',$commission_data->finish);
+            }
+
+
+            $withdrawal_finish = $_REQUEST['withdrawal_finish'] ?? 0;
+            $debugger->add_property('withdrawal_offset',0);
+
+            $array_instance = new ArrayAction();
+
+            if (!$withdrawal_finish){
+                $withdrawal_data = (new DashboardReferrerCashFlow($assistant->crud->connection))->get_report($_REQUEST['withdrawal_offset'] ?? 0);
+
+                if (!$withdrawal_data->status){
+                    $debugger->merge_issues_from_other($withdrawal_data);
+                    return $debugger->conclusion();
+                }
+                if ($before_data){
+                    $before_sale_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Withdrawal'
+                    ));
+                    if ($before_sale_data){
+                        $withdrawal_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$withdrawal_data->data['data'])))));
+                        $withdrawal_data->data['total'] += $before_sale_data['total'];
+                    }
+
+                }
+
+                $debugger->data[] = $withdrawal_data->data;
+                $debugger->add_property('withdrawal_offset',$withdrawal_data->offset);
+                $debugger->add_property('withdrawal_finish',$withdrawal_data->finish);
+            }
+
+
+
+
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
+
+
 
         function customer_vendor_info($user_id,$member_id = false){
             $request_instance = new Profile();

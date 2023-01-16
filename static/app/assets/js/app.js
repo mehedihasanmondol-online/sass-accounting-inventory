@@ -906,7 +906,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         }
         else{
             $rootScope.ecommerce_mode = 0;
-            $scope.branch_selectize_visible();
+            // $scope.branch_selectize_visible();
         }
 
         if (!$rootScope.ecommerce_mode && $scope.shopping_mode_pages.indexOf(Models.page_name($location)) !== -1) {

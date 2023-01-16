@@ -92,7 +92,9 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                     $(".sidebar_actions").addClass("uk-hidden");
                 }
 
-                if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'sale_representative'){
+                console.log($rootScope.logged_user_type);
+
+                if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'sale_representative' || $rootScope.logged_user_type === 'referrer'){
                     $rootScope.branch_selectize_hidden();
                 }
 

@@ -1680,7 +1680,18 @@ class Menu
                 "student" => 1,
                 "side_bar_view" => 1
 
-            )
+            ),
+            array(
+                "id" => 248,
+                "menu_name" => "Billing",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>bookmark_border</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "referrer" => 1,
+                "side_bar_view" => 1
+            ),
 
         );
 

@@ -80,7 +80,7 @@ class OnlineReceiptCollection
             $_REQUEST['amount'] = array(($this->amount * $referrer_instance->commission ) / 100);
 
 
-            $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
+            $receipt_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
             $result = $receipt_instance->add();
         }
         else{

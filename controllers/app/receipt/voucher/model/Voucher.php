@@ -115,3 +115,11 @@ class VoucherBasicView extends Voucher {
         $this->memo_number = "receipts.memo_number";
     }
 }
+
+class VoucherDashboardView extends Voucher {
+    public $date = "HOUR(documents.time) as date";
+    public function __construct()
+    {
+        $this->net_payable_amount = "receipts.net_payable_amount as amount";
+    }
+}

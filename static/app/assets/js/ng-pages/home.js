@@ -6,6 +6,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
     $scope.customer_home = 0;
     $scope.distributor_home = 0;
     $scope.admin_home = 0;
+    $scope.referrer_home = 0;
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
@@ -111,6 +112,93 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                     $scope.load_dashboard();
 
                 }
+                else if (Models.logged_user_type($rootScope) === 'referrer'){
+                    $scope.referrer_home = 1;
+                    $scope.dash_board_request_pending = 1;
+                    $scope.finish = 0;
+                    $scope.assign = 0;
+
+                    $scope.process_data = {};
+
+                    let peity_chart = Models.peity_charts_init();
+
+                    $scope.load_dashboard = function(other_data={},call_back=function () {}){
+                        Models.request_sender($http,"get","referrer_dashboard_data",function (response) {
+                            $scope.loading = false;
+                            $scope.dash_board_request_pending = 0;
+                            call_back(response);
+                            
+                            if (response.status){
+                                $scope.commission_offset = response.commission_offset;
+                                $scope.commission_finish = response.commission_finish;
+
+                                $scope.withdrawal_offset = response.withdrawal_offset;
+                                $scope.withdrawal_finish = response.withdrawal_finish;
+
+
+                                $scope.load_status = 1;
+
+                                response.data.forEach(function (item) {
+                                    $scope.process_data[item.name] = {
+                                        data:item.data,
+                                        total:item.total
+                                    };
+                                });
+
+                                $timeout(function () {
+
+                                    if (!$scope.assign){
+                                        let card_template = $(".info-card").html();
+                                        if (card_template !== undefined){
+                                            let template_output = Models.compiler(card_template,response.data);
+                                            $(".top-cards").html(template_output);
+                                            altair_helpers.hierarchical_show();
+                                            peity_chart.init();
+                                        }
+                                        $scope.assign = 1;
+                                    }
+                                    else{
+
+                                        for (let name in $scope.process_data){
+                                            $("#"+name).find(".peity_data").text($scope.process_data[name].data);
+                                            $("#"+name).find(".countUpMe").text($scope.process_data[name].total);
+                                        }
+
+                                        peity_chart.init();
+                                    }
+
+
+
+                                });
+                                if ($scope.commission_finish){
+                                    $scope.finish = 1;
+                                }
+                                else{
+                                    $scope.load_dashboard({
+                                        commission_offset:response.commission_offset,
+                                        commission_finish:response.commission_finish,
+                                        withdrawal_offset:response.withdrawal_offset,
+                                        withdrawal_finish:response.withdrawal_finish,
+
+                                        before_data:JSON.stringify(response.data),
+                                    });
+                                }
+
+
+                            }
+                            else{
+                                $scope.load_status = 2;
+                            }
+                        },[],{
+                            data:other_data
+                        });
+                    };
+
+
+                    $scope.load_dashboard();
+
+                }
+
                 else{
                     $scope.admin_home = 1;
                     if (!Models.logged_user_id($rootScope)){
