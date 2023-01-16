@@ -40,16 +40,25 @@
                                                 <br>
                                                 ((user.name))
                                             </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Member ID</b></label>
+                                            <div class="uk-width-medium-1-2" ng-if="user_type=='referrer' ">
+                                                <label ><b>Referral link</b></label>
                                                 <br>
-                                                ((user.member_id))
+                                                ((user.referral_link))
+                                                <a href="#" class="link-copy" data-clipboard-text="((user.referral_link))" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons">content_copy</i></a>
+
                                             </div>
                                             <div class="uk-width-medium-1-2">
                                                 <label ><b>Phone</b></label>
                                                 <br>
                                                 ((user.mobile))
                                             </div>
+                                            <div class="uk-width-medium-1-2">
+                                                <label><b>Member ID</b></label>
+                                                <br>
+                                                ((user.member_id))
+                                            </div>
+
+
                                             <div class="uk-width-medium-1-2">
                                                 <label><b>Email</b></label>
                                                 <br>
@@ -108,6 +117,8 @@
                                                 <br>
                                                 ((user.commission_expire_date))
                                             </div>
+
+
 
 
 

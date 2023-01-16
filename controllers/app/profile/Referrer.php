@@ -17,6 +17,7 @@ class Referrer extends Profile
     public $new_password = "";
     public $designation_id = "";
     public $blood_group_id = "";
+    public $referral_link = "";
 
     public $payment_methods = array();
 
@@ -46,6 +47,7 @@ class Referrer extends Profile
         if ($this->commission_expire_date == "0000-00-00"){
             $this->commission_expire_date = date("Y-m-d");
         }
+        $this->referral_link = (new WebSiteHandShack())->site_address."registration/".$this->member_id;
         return true;
     }
 

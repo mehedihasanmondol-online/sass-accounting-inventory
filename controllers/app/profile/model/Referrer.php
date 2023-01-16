@@ -87,6 +87,7 @@ class ReferrerListView extends Referrer {
 
 class ReferrerPropertyView extends ReferrerView {
     public $payment_methods = true;
+    public $referral_link = true;
 }
 
 

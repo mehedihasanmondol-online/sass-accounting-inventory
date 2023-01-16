@@ -31,6 +31,19 @@ app.register.controller("profile",['$scope','$http','$rootScope','service','$loc
             $timeout(function () {
                 altair_uikit.reinitialize_grid_margin();
             });
+
+            Models.clip_board_resource(function () {
+                let clipboard = new ClipboardJS('.link-copy');
+                clipboard.on('success', function(e) {
+                    $(e.trigger).attr("title","Link copied");
+                    UIkit.tooltip(e.trigger).show();
+                    setTimeout(function () {
+                        $(e.trigger).attr("title","Copy to clipboard");
+                        UIkit.tooltip(e.trigger).hide();
+                    },1000)
+
+                });
+            });
         },["'"+$routeParams.member_id+"'",true],);
     });
 }]);
