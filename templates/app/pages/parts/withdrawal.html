@@ -12,6 +12,14 @@
                         <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Edit</a></li>
                         {{/if}}
 
+                        {{#ifCond total_paid_amount '==' 0}}
+                            {{#ifCond active '==' 0}}
+                                {{#if cancel}}
+                                <li><a href="#" class="uk-text-success withdrawal-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
+                                {{/if}}
+                            {{/ifCond}}
+                        {{/ifCond}}
+
                         {{#if delete}}
                             <li><a href="#" class="uk-text-danger document-delete" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
@@ -19,6 +27,7 @@
                         {{#if check}}
                         <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_id}}><i class="material-icons">done_all</i> Check</a></li>
                         {{/if}}
+
                     </ul>
                 </div>
             </div>
@@ -90,6 +99,12 @@
                 <div class="payment-status-content uk-display-inline-block">
 
                 </div>
+                {{#ifCond active '==' 3}}
+                <div class="uk-display-inline-block ">
+                    <span class="uk-badge uk-margin-top">Canceled</span>
+                </div>
+                {{/ifCond}}
+
             </div>
         </div>
         <div class="uk-grid uk-margin-large-bottom">

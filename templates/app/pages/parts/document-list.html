@@ -67,6 +67,11 @@
                         <span ng-if="document.confirmation == '0'" class="uk-badge uk-badge-danger receive-status">Pending</span>
                         <span ng-if="document.confirmation == '1'" class="uk-badge uk-badge-success receive-status">Confirmed</span>
                     </div>
+                    <div class="uk-display-inline" ng-if="document.cancel_switch">
+                        <span ng-if="document.active == '3'" class="uk-badge uk-badge-warning receive-status">Canceled</span>
+
+                    </div>
+
 
 
 

@@ -14,6 +14,7 @@ class ReceiptWithdrawalExpenseOptionSwitch extends \App\Document\Model\DocumentA
     {
         $this->delete = 1;
         $this->check = 1;
+        $this->cancel = 1;
         $this->payment = 1;
     }
 }

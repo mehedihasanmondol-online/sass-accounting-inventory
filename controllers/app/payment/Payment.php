@@ -51,6 +51,7 @@ class Payment
             "payment_money_receipt" => 16,
             "collection_from_customer_money_receipt" => 29,
             "payment_to_supplier_money_receipt" => 30,
+            "withdrawal_expense_money_receipt" => 47,
         );
 
         return true;
@@ -410,6 +411,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 47){/// withdrawal expense payment
+            $information_instance = new Withdrawal($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){/// delivery change
             $information_instance = new SaleChange($this->assistant->crud->connection);
@@ -486,6 +497,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 47){/// withdrawal expense
+            $sale_instance = new Withdrawal($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
 
 
     }
@@ -554,6 +571,12 @@ class Payment
             $document_element_id = 82;
             $this->bank_balance_validation();
         }
+        elseif ($this->payment_document_info->type_option == 47){ //withdrawal expense
+            $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
+            $document_element_id = 124;
+            $this->bank_balance_validation();
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){ // delivery change
             //// description text was set by payment validation method
@@ -641,6 +664,11 @@ class Payment
             $information_instance = new SaleChange($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 47){// withdrawal expense
+            $information_instance = new Withdrawal($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
 
 
 
@@ -689,6 +717,11 @@ class Payment
             $information_instance = new SaleChange($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
+        elseif ($this->payment_document_info->type_option == 47){// withdrawal expense
+            $information_instance = new Withdrawal($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+
 
 
 
@@ -832,6 +865,17 @@ class Payment
 
                 $noticeable = 1;
             }
+            elseif ($this->payment_document_info->type_option == 47){/// withdrawal expense
+                $information_instance = new Withdrawal($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                $total_amount = $this->assistant->number->amount($information_instance->amount);
+                $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/receipt/withdrawal_expense_money_receipt/".$this->document_id;
+
+                $noticeable = 1;
+            }
+
             elseif ($this->payment_document_info->type_option == 4){/// delivery change
                 $information_instance = new SaleChange($this->assistant->crud->connection);
                 $information_instance->update_properties($this->document_id_of);
@@ -845,7 +889,6 @@ class Payment
                 }
 
             }
-
 
 
             if ($noticeable){
@@ -1057,6 +1100,11 @@ class Payment
             $sale_instance = new SaleChange($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 47){// withdrawal expense
+            $sale_instance = new Withdrawal($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
 
 
 

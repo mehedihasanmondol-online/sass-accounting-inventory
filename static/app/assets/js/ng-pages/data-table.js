@@ -1632,7 +1632,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Withdrawals";
                             $scope.collection_name = "withdrawals";
                             $scope.columnDefs = [
-
+                                {
+                                    targets:4,
+                                    render:function (data,type,row) {
+                                        let html = $(".withdrawal-status-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            active:data
+                                        });
+                                    },
+                                },
                             ];
 
                             $scope.table_columns_format = [
@@ -1652,10 +1660,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"bank_account_number",
                                     name:"Account"
                                 },
-
-
                                 {
-                                    label:"status",
+                                    label:"active",
                                     name:"Status"
                                 },
 

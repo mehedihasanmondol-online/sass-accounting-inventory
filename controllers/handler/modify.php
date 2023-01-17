@@ -465,6 +465,12 @@
             return $request_instance->update_from_request()->conclusion();
 
         }
+        function withdrawal_cancel($document_id){
+            $request_instance = new Withdrawal();
+            return $request_instance->withdrawal_cancel($document_id)->conclusion();
+
+        }
+
 
 
 

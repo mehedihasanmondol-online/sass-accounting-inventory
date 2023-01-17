@@ -51,6 +51,7 @@ class WithdrawalView extends Withdrawal {
         $this->total_paid_amount = "withdrawals.total_paid_amount";
         $this->bank_reconciliation_type = "withdrawals.bank_reconciliation_type";
         $this->bank_reconciliation = "withdrawals.bank_reconciliation";
+        $this->active = "withdrawals.active";
 
 
     }
@@ -73,6 +74,7 @@ class WithdrawalDocumentView extends WithdrawalView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
+    public $payment_status = "documents.payment_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
 
@@ -123,6 +125,7 @@ class WithdrawalBasicView extends Withdrawal {
     public function __construct()
     {
         $this->document_id = "withdrawals.document_id";
+        $this->active = "withdrawals.active";
     }
 }
 

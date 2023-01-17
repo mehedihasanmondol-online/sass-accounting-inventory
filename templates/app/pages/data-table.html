@@ -210,6 +210,14 @@
 
     </script>
 
+    <script class="withdrawal-status-action" type="dataTableData-template">
+        {{#ifCond active '==' '0'}}<span class="uk-badge uk-badge-warning">Pending</span>{{/ifCond}}
+        {{#ifCond active '==' '1'}}<span class="uk-badge uk-badge-primary">Approved</span>{{/ifCond}}
+        {{#ifCond active '==' '3'}}<span class="uk-badge">Canceled</span>{{/ifCond}}
+
+    </script>
+
+
     <script class="bulk-sms-continue" type="dataTableData">
         <button class="md-btn bulk-continue" data-id={{id}}>Continue</button>
     </script>

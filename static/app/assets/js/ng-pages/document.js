@@ -2183,6 +2183,21 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         altair_documents.open_document($http,$scope,document_id);
                                     });
 
+
+                                    /// withdrawal cancel
+                                    $("#page_content").on("click",".withdrawal-cancel",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        Models.request_sender($http,"update","withdrawal_cancel",function (response) {
+                                            if (response.status){
+                                                Models.notify("Withdrawal canceled");
+                                                altair_documents.open_document($http,$scope,document_id);
+
+                                            }
+
+                                        },["'"+document_id+"'"]);
+                                    });
+
+
                                     /// lc view
                                     $("#page_content").on("click",".document-lc-view",function () {
                                         let document_id = $(this).attr("data-id");

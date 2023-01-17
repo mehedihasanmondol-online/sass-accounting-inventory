@@ -154,6 +154,9 @@ class Withdrawal
         if (!($document_action_permissions['payment'] ?? 0)){
             $withdrawal_document_custom_property_view->payment_switch = 0;
         }
+        if ($this->active == 3){
+            $withdrawal_document_custom_property_view->payment_switch = 0;
+        }
 
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($withdrawal_document->receiver_id,$withdrawal_document->creator_id,$withdrawal_document->check_user_id,"",$withdrawal_document->branch_id);
@@ -219,11 +222,15 @@ class Withdrawal
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['payment_status_switch'] = 1;
+                $debugger->data[$index]['cancel_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
+            $debugger->data['payment_status_switch'] = 1;
+            $debugger->data['cancel_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -250,10 +257,11 @@ class Withdrawal
         $columns = $this->assistant->crud->columns_by_model(new App\Withdrawal\Model\WithdrawalPendingView());
         $sql = "left join documents on documents.document_id = withdrawals.document_id 
         left join referrer_payment_methods on referrer_payment_methods.id = withdrawals.bank_id 
-         where documents.receiver_id = :receiver_id
+         where documents.receiver_id = :receiver_id and withdrawals.active = :pending
          limit 1";
         return $this->assistant->crud->retriever("withdrawals",$columns,$sql,array(
-            ":receiver_id" => $user_id
+            ":receiver_id" => $user_id,
+            ":pending" => 0,
         ));
 
 
@@ -354,7 +362,6 @@ class Withdrawal
         try{
             $data_table->column_update("member_id","documents.member_id");
             $data_table->column_update("time","documents.time");
-            $data_table->column_update("status","withdrawals.active");
             $data_table->column_update("bank_account_name","referrer_payment_methods.account_name");
             $data_table->column_update("bank_account_number","referrer_payment_methods.account_number");
             $data_table->sql_generate();
@@ -393,7 +400,6 @@ class Withdrawal
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
-            $debugger->data['data'][$index]['status'] = $item['active'] ? "Approved" : "Pending";
             $debugger->data['data'][$index]['amount'] = $this->assistant->number->amount($item['amount']);
         }
         $debugger->status = 1;
@@ -458,7 +464,7 @@ class Withdrawal
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-//            $this->bank_balance_validation();
+            $this->bank_balance_validation();
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -599,6 +605,59 @@ class Withdrawal
         return $debugger_instance;
     }
 
+    public function paid_amount_increment($amount,$document_id){
+        return $this->assistant->crud->modifier("withdrawals","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+            ":amount" => $amount,
+            ":document_id" => $document_id
+        ));
+
+    }
+    public function assign_payment_status($document_id){
+        $this->update_properties($document_id);
+        $status = 0;
+
+        $net_payable_amount = $this->get_net_payable_amount();
+
+        if ($net_payable_amount <= 0){
+            $status = 1;
+        }
+        else if ($net_payable_amount > 0 and $this->total_paid_amount > 0){
+            $status = 2;
+        }
+
+        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
+
+        if ($status == 1){
+            $this->update_active_status($document_id,1);
+        }
+
+        return $status;
+
+    }
+
+    public function update_reconciliation_status($document_id,$status){
+        return $this->assistant->crud->modifier("withdrawals","where document_id = :document_id",array(
+            "updates" => array(
+                "bank_reconciliation" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+    public function update_active_status($document_id,$status){
+        return $this->assistant->crud->modifier("withdrawals","where document_id = :document_id",array(
+            "updates" => array(
+                "active" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+
     public function delete($document_id){
         $debugger = new Debugger();
         try{
@@ -616,21 +675,12 @@ class Withdrawal
                 }
                 else{
                     $document_instance->delete($document_id);
-                }
-
-
-                /// receive reverse accounts entry
-                $receive_document_id = $this->receive_document_id;
-                $document_instance->update_properties($this->receive_document_id);
-                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$receive_document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
-
-                if (!$delete_accounts_adjustment->status){
-                    $debugger->merge_issues_from_other($delete_accounts_adjustment);
-                }
-                else{
-                    $document_instance->delete($this->receive_document_id);
+                    $this->update_active_status($document_id,3);
                     $this->save_activity($document_id,"delete");
+
                 }
+
+
                 $debugger->add_property('document_id',$document_id);
                 $debugger->add_property('description',$document_instance->member_id);
 
@@ -651,4 +701,29 @@ class Withdrawal
 
         return $debugger;
     }
+
+    public function withdrawal_cancel($document_id){
+        $debugger = new Debugger();
+        try{
+
+            $this->assistant->crud->modifier("withdrawals","where document_id = :document_id",array(
+                "updates" => array(
+                    "active" => 3
+                ),
+                "condition_data" => array(
+                    ":document_id" => $document_id
+                )
+            ));
+
+            $debugger->status = 1;
+            $debugger->add_message("Cancel successful");
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+
 }
