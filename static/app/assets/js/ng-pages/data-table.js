@@ -1624,6 +1624,50 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
                         }
 
+                        else if (page_name === "wallet"){
+
+                            $scope.query_data = {
+                                receiver_id:Models.logged_user_id($rootScope)
+                            };
+                            $scope.page_title = "Withdrawals";
+                            $scope.collection_name = "withdrawals";
+                            $scope.columnDefs = [
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"member_id",
+                                    name:"Id"
+                                },
+                                {
+                                    label:"amount",
+                                    name:"amount"
+                                },
+                                {
+                                    label:"bank_account_name",
+                                    name:"Bank"
+                                },
+                                {
+                                    label:"bank_account_number",
+                                    name:"Account"
+                                },
+
+
+                                {
+                                    label:"status",
+                                    name:"Status"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                            ];
+                        }
+
+
                         else if (page_name === "domain-adjustment"){
                             $scope.query_data = {
                             };

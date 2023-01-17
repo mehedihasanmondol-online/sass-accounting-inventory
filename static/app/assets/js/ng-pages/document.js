@@ -239,6 +239,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },
                                         {
                                             type: "receipt",
+                                            option:"withdrawal_expense",
+                                            resource_url:'templates/app/pages/parts/withdrawal.html',
+                                        },
+
+                                        {
+                                            type: "receipt",
                                             option:"collection_money_receipt",
                                             resource_url:'templates/app/pages/parts/cash-memo.html',
                                             add_button:false,

@@ -129,6 +129,60 @@ class Referrer extends Profile
 
     }
 
+    public function referrer_document_data($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\Referrer\Model\ReferrerDocumentView());
+        $sql = "left join profiles on profiles.user_id = referrers.user_id 
+        where referrers.user_id = :user_id ";
+        return $this->assistant->crud->retriever("referrers",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
+
+    public function referrer_wallet_data($user_id = ""){
+        $wallet = array(
+            "balance" => 0,
+            "bank_reconciliation" => 0,
+            "bank_reconciliation_amount" => 0,
+            "bank_account_name" => "",
+            "bank_account_number" => "",
+            "payment_methods" => array(),
+        );
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Referrer\Model\ReferrerBalanceView());
+        $sql = "
+        left join accounts_last_updates as balance_update on balance_update.user_id = referrers.user_id and 
+        balance_update.account_id = :payable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+        balance_update.additional_service_id = '' and balance_update.connector_id = ''   
+        where referrers.user_id = :user_id ";
+        if (!$user_id){
+            $user_id = $this->assistant->client->logged_user_id();
+        }
+
+        $query_result = $this->assistant->crud->retriever("referrers",$columns,$sql,array(
+            ":user_id" => $user_id,
+            ":payable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_payable_account()
+        ));
+
+        $wallet['balance'] = $query_result['balance'] ?? 0;
+        $wallet['balance'] = $this->assistant->number->amount($wallet['balance']);
+        $wallet['payment_methods'] = (new ReferrerPaymentMethod($this->assistant->crud->connection))->get_methods($user_id);
+        $pending_withdrawal = (new Withdrawal($this->assistant->crud->connection))->pending_withdrawal($user_id);
+        $wallet['bank_reconciliation'] = $pending_withdrawal ? 1 : 0;
+        if ($pending_withdrawal){
+            $wallet['bank_account_name'] = $pending_withdrawal['bank_account_name'];
+            $wallet['bank_account_number'] = $pending_withdrawal['bank_account_number'];
+            $wallet['bank_reconciliation_amount'] = $this->assistant->number->amount($pending_withdrawal['amount']);
+        }
+
+
+        return $wallet;
+
+    }
+
+
+
     public function get_document_creator_referrer($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Referrer\Model\ReferrerDocumentCreatorView());
         $sql = "left join profiles on referrers.user_id = profiles.user_id 

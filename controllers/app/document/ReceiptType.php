@@ -19,7 +19,7 @@ class ReceiptType implements DocumentTypeMeta
         $this->add_document_option("Income from customer",29,"collection_from_customer",$document_element_and_switch ? ( new ReceiptCollectionFromCustomerOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptCollectionFromCustomerOptionSwitch())->switch_list() : array());
         $this->add_document_option("Expense to supplier",30,"payment_to_supplier",$document_element_and_switch ? ( new ReceiptPaymentToSupplierOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptPaymentToSupplierOptionSwitch())->switch_list() : array());
 
-        $this->add_document_option("Withdrawal expense",47,"withdrawal_expense",( new ReceiptWithdrawalExpense($assistant->crud->connection))->options,array());
+        $this->add_document_option("Withdrawal expense",47,"withdrawal_expense",( new ReceiptWithdrawalExpenseOption($assistant->crud->connection))->options,(new ReceiptWithdrawalExpenseOptionSwitch())->switch_list());
 
         $this->add_document_option("Contra voucher",26,"contra",( new ReceiptContraOption())->options,(new ReceiptContraOptionSwitch())->switch_list());
         $this->add_document_option("Contra receive",27,"contra-receive",( new ContraReceiveOption())->options);

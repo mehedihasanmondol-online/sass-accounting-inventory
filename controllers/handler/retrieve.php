@@ -921,6 +921,11 @@
                         $request_instance = new ReceiptContra();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "withdrawal_expense"){
+                        $request_instance = new Withdrawal();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
                     elseif ($document_type == "requisition" and $document_type_option == "stock-in"){
                         $request_instance = new StockIn();
@@ -963,6 +968,15 @@
 
 
 
+            }
+            elseif ($table_name == "withdrawals"){
+                $result = array();
+                if ($data_table_request){
+                    $request_instance = new Withdrawal();
+                    $result = $request_instance->data_table_format_list(array(
+                        "receiver_id" => $query_data['receiver_id'] ?? ''
+                    ))->data;
+                }
             }
 
             elseif ($table_name == "system_designers"){
@@ -1628,6 +1642,12 @@
                 $request_instance = new ReceiptContra();
                 $result = $request_instance->get_contra_document($document_id);
             }
+            elseif ($document_type_option == "withdrawal_expense" and $document_type == "receipt"){
+
+                $request_instance = new Withdrawal();
+                $result = $request_instance->get_withdrawal_document($document_id);
+            }
+
 
             elseif ($document_type_option == "stock-in" and $document_type == "requisition"){
 
@@ -1956,8 +1976,9 @@
             return (new PosSaleOrder())->get_print_data($document_id)->conclusion();
         }
 
-
-
+        function wallet_data(){
+            return (new Referrer())->referrer_wallet_data();
+        }
 
 
 

@@ -6,7 +6,7 @@
  * Time: 12:19 AM
  */
 
-class ReceiptWithdrawalExpense
+class ReceiptWithdrawalExpenseOption
 {
     public $assistant;
 

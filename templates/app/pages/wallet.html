@@ -1,0 +1,62 @@
+<div id="page_content_inner" class="sms-logs" ng-controller="wallet">
+    <div class="uk-grid">
+        <div class="uk-width-medium-7-10"  ng-include="'templates/app/pages/data-table.html'">
+
+        </div>
+        <div class="uk-width-medium-3-10">
+            <div class="uk-grid recharge-block uk-grid-width-medium-1-1" data-uk-grid="{gutter: 20}" data-show-delay="280" >
+                <!--- Balance info -->
+                <div>
+                    <div class="md-card md-card-hover md-card-overlay recharge-overlay">
+                        <div class="md-card-content truncate-text uk-text-center">
+                            <h2 class="uk-text-success uk-margin-top uk-margin-bottom-remove">((account.balance)) ((currency))</h2>
+                            <span class="uk-text-muted uk-text-small uk-margin-bottom">Balance</span>
+
+                             </div>
+                        <div class="md-card-overlay-content">
+                            <div class="uk-clearfix md-card-overlay-header">
+                                <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                                <h3>
+                                    Withdrawal
+                                </h3>
+                            </div>
+                            <div class="truncate-text">
+                                <form class="recharge-form" data-ng-submit="submit()" ng-if="account.bank_reconciliation == 0">
+                                    <div class="uk-grid">
+                                        <div class="uk-width-medium-1-1" data-uk-tooltip title="Bank cash">
+                                            <select class="payment-method-selectize" name="bank_id">
+                                                <option value="">Select bank/cash</option>
+                                            </select>
+                                        </div>
+                                        <div class="uk-width-medium-1-1 uk-margin-top">
+                                            <label>Recharge Amount</label>
+                                            <input class="md-input" name="amount" type="text" value="" >
+                                        </div>
+                                        <div class="uk-width-medium-1-1 uk-margin-top">
+                                            <button class="md-btn md-btn-primary" data-button-name="save" >Send request</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div ng-if="account.bank_reconciliation == 1">
+
+                                    <span class='uk-badge uk-badge-warning'>Reconciliation pending...</span>
+                                    <div >
+                                        <span class='uk-display-block'>Amount: ((account.bank_reconciliation_amount))</span>
+                                        <span class='uk-display-block'>Bank: ((account.bank_account_name))</span>
+                                        <span class='uk-display-block'>Account: ((account.bank_account_number))</span>
+                                    </div>
+
+
+
+                                </div>
+
+                            </>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

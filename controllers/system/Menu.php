@@ -671,6 +671,19 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 249,
+                "menu_name" => "Withdrawal expense",
+                "parent_id" => 157,
+                "link" => "receipt/withdrawal_expense",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 34,
                 "menu_name" => "Reconciliation",
                 "parent_id" => 157,
@@ -1683,9 +1696,9 @@ class Menu
             ),
             array(
                 "id" => 248,
-                "menu_name" => "Billing",
+                "menu_name" => "Wallet",
                 "parent_id" => 0,
-                "link" => "#",
+                "link" => "wallet",
                 "icon" => "<i class='material-icons'>bookmark_border</i>",
                 "active" => 1,
                 "menu_type" => "single",

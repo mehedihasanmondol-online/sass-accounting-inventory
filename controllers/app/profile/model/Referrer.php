@@ -97,6 +97,10 @@ class ReferrerDocumentCheckView {
     public $check_user_signature_switch = "referrers.signature_switch as check_user_signature_switch";
 
 }
+class ReferrerBalanceView {
+    public $balance = "balance_update.accural_balance as balance";
+
+}
 
 class ReferrerDocumentCreatorView {
     public $creator_user_name = "profiles.name as creator_user_name";
@@ -117,4 +121,13 @@ class ReferrerSelectView extends Referrer {
         $this->user_id = "profiles.user_id";
 
     }
+}
+
+
+class ReferrerDocumentView {
+    public $receiver_company_name = "profiles.name as receiver_company_name";
+    public $receiver_contact_person = "referrers.second_contact as receiver_contact_person";
+    public $receiver_mobile_number = "profiles.mobile as receiver_mobile_number";
+    public $receiver_address = "referrers.address as receiver_address";
+
 }

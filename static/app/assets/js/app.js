@@ -257,6 +257,8 @@ var urls = {
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?/:style?/:size?","page":"shopping"},
     customer_registration:{"url":"/login-signup/:reference?","page":"customer-login-registration"},
     order_proceed:{"url":"/order-proceed","page":"order-proceed"},
+
+    wallet:{"url":"/wallet","page":"wallet",controllers:["wallet","data-table"]},
 };
 
 

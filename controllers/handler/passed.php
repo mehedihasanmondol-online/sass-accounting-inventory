@@ -377,6 +377,12 @@
             return $request_instance->add()->conclusion();
 
         }
+        function add_referrer_withdrawal(){
+            $request_instance = new Withdrawal();
+            return $request_instance->add()->conclusion();
+
+        }
+
 
 
         function add_invoice_clone(){
