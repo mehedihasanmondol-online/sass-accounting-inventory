@@ -12,6 +12,7 @@ class ReceiptWithdrawalExpenseOptionSwitch extends \App\Document\Model\DocumentA
 
     public function __construct()
     {
+        $this->edit = 1;
         $this->delete = 1;
         $this->check = 1;
         $this->cancel = 1;

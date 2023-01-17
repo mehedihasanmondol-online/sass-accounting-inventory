@@ -390,6 +390,11 @@
                 $request_instance = new ReceiptContra();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "withdrawal_expense"){
+                $request_instance = new Withdrawal();
+                $result = $request_instance->edit()->conclusion();
+            }
+            
 
 
             return $result;

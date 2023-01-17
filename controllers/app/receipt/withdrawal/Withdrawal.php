@@ -535,7 +535,6 @@ class Withdrawal
 
     public function edit_form_data_collection(){
         $this->note = $_REQUEST['note'] ?? $this->note;
-        $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         return true;
     }
@@ -546,7 +545,6 @@ class Withdrawal
         return $this->assistant->crud->modifier("withdrawals","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
-                "memo_number" => $this->memo_number
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id

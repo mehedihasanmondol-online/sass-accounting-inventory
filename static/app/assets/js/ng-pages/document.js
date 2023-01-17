@@ -2000,7 +2000,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             /// end manufacture condition
 
                                             /// edit receipt
-                                            else if ($scope.doc_type === "receipt"  || $scope.document_sub_type === "contra"){
+                                            else if ($scope.doc_type === "receipt"  || $scope.document_sub_type === "contra" || $scope.document_sub_type === "withdrawal_expense"){
                                                 let document_info = $("#document_edit_form").data();
                                                 let other = {
                                                     form_name:$(this).closest("form"),
