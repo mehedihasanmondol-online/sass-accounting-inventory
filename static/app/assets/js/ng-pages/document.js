@@ -154,8 +154,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/cash-memo.html',
                                             add_button:false,
                                         },
-
-
                                         {
                                             type: "bill",
                                             option:"purchase",
@@ -267,6 +265,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/cash-memo.html',
                                             add_button:false,
                                         },
+                                        {
+                                            type: "receipt",
+                                            option:"withdrawal_expense_money_receipt",
+                                            resource_url:'templates/app/pages/parts/cash-memo.html',
+                                            add_button:false,
+                                        },
+
 
 
                                         {
