@@ -1587,7 +1587,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "home" || page_name === "dashboard" || page_name === "" ){
+                        else if ((page_name === "home" || page_name === "dashboard" || page_name === "" ) && Models.logged_user_type($rootScope) !== "referrer"){
 
                             $scope.query_data = {
                             };
@@ -1623,6 +1623,33 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+
+                        else if ((page_name === "home" || page_name === "dashboard" || page_name === "" ) && Models.logged_user_type($rootScope) === "referrer"){
+
+                            $scope.query_data = {
+                                "referrer_customers": true
+                            };
+                            $scope.page_title = "Business";
+                            $scope.collection_name = "customers";
+                            $scope.columnDefs = [
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                            ];
+                        }
+
+
 
                         else if (page_name === "wallet"){
 

@@ -138,6 +138,15 @@ class CustomerListDataTableView extends Customer {
     }
 }
 
+class CustomerReferrerListDataTableView extends Customer {
+    public $name = "profiles.name";
+    public function __construct()
+    {
+        $this->contact_person = "customers.contact_person";
+        $this->time = "customers.time";
+    }
+}
+
 class PatientListView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";

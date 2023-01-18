@@ -245,6 +245,33 @@ class Customer extends Profile
         return $debugger;
 
     }
+    public function data_table_format_list_referrer($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("customers");
+        try{
+            $data_table->column_update("name","profiles.name");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerReferrerListDataTableView());
+
+        $sql = " left join profiles on customers.user_id = profiles.user_id 
+         where  customers.active != :delete and $data_table->like_sql  and customers.sale_person = :sale_person
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":sale_person" => $this->assistant->client->logged_user_id(),
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
 
     public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);

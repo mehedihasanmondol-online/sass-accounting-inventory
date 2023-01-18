@@ -1089,8 +1089,15 @@
             }
             elseif ($table_name == "customers"){
                 if ($data_table_request){
+                    $referrer_customers = $query_data['referrer_customers'] ?? false;
                     $request_instance = new Customer();
-                    $result = $request_instance->data_table_format_list()->data;
+                    if ($referrer_customers){
+                        $result = $request_instance->data_table_format_list_referrer()->data;
+                    }
+                    else{
+                        $result = $request_instance->data_table_format_list()->data;
+                    }
+
                 }
 
             }
