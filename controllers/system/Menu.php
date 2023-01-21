@@ -2069,6 +2069,20 @@ class Menu
 
 
         }
+        elseif ($this->assistant->client->logged_user_type() == 'referrer'){
+            $list[] = array(
+                "id" => 250,
+                "menu_name" => "Edit profile",
+                "parent_id" => 0,
+                "link" => "edit-profile",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "referrer" => 1,
+                "side_bar_view" => 0
+            );
+
+        }
 
 
 
@@ -2183,7 +2197,6 @@ class Menu
         }
 
         if ($this->assistant->client->logged_user_type() == "auditor"){
-
             $exclude_links = ["pos","invoice/draft","invoice/requisition","bill/draft"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);

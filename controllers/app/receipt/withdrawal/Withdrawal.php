@@ -447,9 +447,9 @@ class Withdrawal
     public function bank_balance_validation(){
         $wallet = (new Referrer($this->assistant->crud->connection))->referrer_wallet_data($this->receiver_id);
         $current_balance = $wallet['balance'] ?? 0;
-//        if ($current_balance < $this->amount){
-//            throw new Exception("Insufficient balance and not more than ".$current_balance);
-//        }
+        if ($current_balance < $this->amount){
+            throw new Exception("Insufficient balance and not more than ".$current_balance);
+        }
         return true;
     }
 
