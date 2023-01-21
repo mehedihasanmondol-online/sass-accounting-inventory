@@ -1046,6 +1046,10 @@ class Payment
     public function edit_form_data_collection(){
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->edit_status = $_REQUEST['activity'] ?? $this->edit_status;
+
+        $this->payment_document_info->update_properties($this->document_id);
+        $this->receiver_id = $this->payment_document_info->receiver_id;
+
         return true;
     }
 
@@ -1202,7 +1206,21 @@ class Payment
             $status = $response['status'] ?? 0;
             if (!$status){
                 throw new Exception("Errors from invoice package set");
+            }
+            //// receipt commission distribution when recharge receipt paid
+            else{
+                $customer_instance = new Customer($this->assistant->crud->connection);
+                $customer_instance->update_config_properties($this->receiver_id);
+                $referrer_commission = new OnlineReceiptCollection($this->assistant->crud->connection);
+                $referrer_commission->amount = $this->amount;
+                $referrer_commission->referrer_user_id = $customer_instance->sale_person;
+                $_REQUEST['receiver_id'] = $referrer_commission->referrer_user_id;
+                $_REQUEST['issue_date'] = date("Y-m-d");
+                $commission_create = $referrer_commission->add_commission_receipt();
 
+                if (!$commission_create->status){
+                    throw new Exception("Recharge commission distribution failed");
+                }
             }
         }
     }

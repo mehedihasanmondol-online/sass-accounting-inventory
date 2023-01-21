@@ -77,8 +77,7 @@ class OnlineReceiptCollection
             $_REQUEST['receiver_id'] = $this->referrer_user_id;
 
             $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('reference_commission'));
-            $_REQUEST['amount'] = array(($this->amount * $referrer_instance->commission ) / 100);
-
+            $_REQUEST['amount'] = array(floor(($this->amount * $referrer_instance->commission ) / 100));
 
             $receipt_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
             $result = $receipt_instance->add();
@@ -109,7 +108,6 @@ class OnlineReceiptCollection
 
     public function add(){
         $debugger = new Debugger();
-
         try{
             $validation = $this->form_data_validator();
             if (!$validation->status){
@@ -129,10 +127,13 @@ class OnlineReceiptCollection
                         }
                         else{
                             /// app reference commission distribution
-                            $receipt = $this->add_commission_receipt();
-                            if (!$receipt->status){
-                                $debugger->merge_issues_from_other($receipt);
+                            if (($payment->payment_status ?? 0) == 1){
+                                $receipt = $this->add_commission_receipt();
+                                if (!$receipt->status){
+                                    $debugger->merge_issues_from_other($receipt);
+                                }
                             }
+
                         }
                     }
                     else{
