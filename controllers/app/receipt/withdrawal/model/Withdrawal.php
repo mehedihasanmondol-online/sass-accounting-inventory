@@ -160,6 +160,7 @@ class WithdrawalDataTableView extends Withdrawal {
         $this->document_id = "withdrawals.document_id";
         $this->note = "withdrawals.note";
         $this->amount = "withdrawals.amount";
+        $this->total_paid_amount = "withdrawals.total_paid_amount";
         $this->active = "withdrawals.active";
 
     }

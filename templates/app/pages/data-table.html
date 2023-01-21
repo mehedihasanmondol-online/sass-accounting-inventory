@@ -213,6 +213,7 @@
     <script class="withdrawal-status-action" type="dataTableData-template">
         {{#ifCond active '==' '0'}}<span class="uk-badge uk-badge-warning">Pending</span>{{/ifCond}}
         {{#ifCond active '==' '1'}}<span class="uk-badge uk-badge-primary">Approved</span>{{/ifCond}}
+        {{#ifCond active '==' '4'}}<span class="uk-badge uk-badge-success">Partial paid</span>{{/ifCond}}
         {{#ifCond active '==' '3'}}<span class="uk-badge">Canceled</span>{{/ifCond}}
 
     </script>

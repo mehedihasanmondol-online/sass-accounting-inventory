@@ -1662,6 +1662,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:4,
                                     render:function (data,type,row) {
+                                        if (row.total_paid_amount > 0 && data == 0){
+                                            data = '4';
+                                        }
+
                                         let html = $(".withdrawal-status-action").html() || '';
                                         return Handlebars.compile(html)({
                                             active:data
@@ -1691,6 +1695,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"active",
                                     name:"Status"
                                 },
+                                {
+                                    label:"total_paid_amount",
+                                    name:"Paid"
+                                },
+
 
                                 {
                                     label:"time",
