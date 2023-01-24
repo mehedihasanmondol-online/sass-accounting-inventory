@@ -977,17 +977,16 @@ class Purchase
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->form_item_data_collection();
 
-            $this->calculation();
-
-            if ($debugger_instance->issue_found()){
-                return $debugger_instance;
-            }
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $this->form_item_data_collection();
+
+                $this->calculation();
+                
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
@@ -1283,6 +1282,20 @@ class Purchase
         return $debugger_instance;
     }
 
+    public function release_warranty_serials($document_id){
+        $purchase_items = (new PurchaseItem($this->assistant->crud->connection))->get_purchase_items($document_id);
+        $document_item_row_ids = array();
+        foreach ($purchase_items as $item){
+            $document_item_row_ids[] = $item['id'];
+        }
+        $warranty_serials = (new PurchaseItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_purchase_item_warranty_serials($document_item_row_ids);
+
+        $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
+        foreach ($warranty_serials as $serial){
+            $warranty_serial_instance->delete_serial($serial['warranty_serial']);
+        }
+        return true;
+    }
     public function delete($document_id){
         $debugger = new Debugger();
         try{
@@ -1295,6 +1308,7 @@ class Purchase
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->update_properties($document_id);
 
+                $this->release_warranty_serials($document_id);
                 $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 
                 if (!$delete_accounts_adjustment->status){

@@ -390,6 +390,7 @@ class SaleChange
         $item_change_in_batches = $_REQUEST['change_in_batch'] ?? array();
         $item_change_in_warranty_serials = $_REQUEST['change_in_warranty_serial'] ?? array();
         $item_change_out_warranty_serials = $_REQUEST['change_out_warranty_serial'] ?? array();
+        $item_change_out_warranty_days = $_REQUEST['change_out_warranty_day'] ?? array();
         $warranty_serials_tags = $_REQUEST['change_out_warranty_serials'] ?? array();
 
         $item_change_out_quantities = $_REQUEST['change_out_quantity'] ?? array();
@@ -500,6 +501,7 @@ class SaleChange
                 "combined_stock_id" => '',
                 "batch" => '',
                 "warranty_serial" => $item_change_out_warranty_serials[$index] ?? "",
+                "warranty_day" => $item_change_out_warranty_days[$index] ?? 0,
                 "warranty_switch" => $change_out_filter['warranty_switch'],
                 "warranty_serial_ids" => array(),
                 "serials" => $serials,

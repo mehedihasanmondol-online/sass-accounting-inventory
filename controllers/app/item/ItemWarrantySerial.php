@@ -118,6 +118,10 @@ class ItemWarrantySerial
         return $this->assistant->crud->retriever("item_warranty_serials",$columns,$sql,$data,true);
     }
 
+    public function delete_serial($id){
+        return $this->assistant->crud->deleter("item_warranty_serials","where id = :id ",array(":id" => $id));
+    }
+
 
 
 
