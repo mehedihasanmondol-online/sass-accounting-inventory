@@ -71,6 +71,7 @@ class ImportOpeningStock
                         "item_id" => $row[$columns['item_id']],
                         "unit_id" => $row[$columns['unit_id']],
                         "warranty_serials" => $row[$columns['warranty_serials']],
+                        "warranty_day" => $row[$columns['warranty_day']],
                         "sheet_name" => $sheetName,
 
 
@@ -99,6 +100,7 @@ class ImportOpeningStock
                 $_REQUEST['item_size'] = $item['size_id'];
                 $_REQUEST['item_inventory_type'] = $item['inventory_type_id'];
                 $_REQUEST['warranty_serials'] = $item['warranty_serials'];
+                $_REQUEST['warranty_day'] = $item['warranty_day'];
                 $_REQUEST['date'] = $date;
 
                 $save_account = $branch_item_instance->stock_increment();

@@ -46,7 +46,7 @@ class BranchItem
     public $warranty_serials = array();
     public $warranty_serial_ids = array();
     public $expire_date = '';
-    public $warranty_day = '';
+    public $warranty_day = 0;
 
     public function __construct($connection = null)
     {
@@ -1040,6 +1040,7 @@ class BranchItem
         $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
         $this->expire_date = $_REQUEST['expire_date'] ?? $this->expire_date;
         $this->warranty_serial = $_REQUEST['warranty_serial'] ?? $this->warranty_serial;
+        $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
         $this->warranty_serial_tags = $_REQUEST['warranty_serials'] ?? $this->warranty_serial_tags;
 
 
@@ -1098,12 +1099,12 @@ class BranchItem
 
             if ($warranty_serial_tags){
                 foreach ($warranty_serial_tags as $warranty_serial_tag){
-                    $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item_instance->warranty_day);
+                    $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$this->warranty_day);
                 }
 
             }
             elseif(($this->warranty_serial) and $this->quantity == 1){
-                $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($this->warranty_serial,$item_instance->warranty_day);
+                $this->warranty_serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($this->warranty_serial,$this->warranty_day);
             }
             elseif($this->warranty_serial and $this->quantity !== 1){
                 throw new Exception("Quantity must be 1 when serial number available ");
@@ -1225,10 +1226,6 @@ class BranchItem
                 $debugger_instance->merge_issues_from_other($validation_result);
                 return $debugger_instance;
             }
-            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->increment_form_data_collection();
-
-
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -1238,6 +1235,8 @@ class BranchItem
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $this->increment_form_data_collection();
 
                 $this->assign();
 

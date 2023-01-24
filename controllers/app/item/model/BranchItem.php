@@ -183,6 +183,7 @@ class BranchItemExportView {
     public $purchase_price = "items.purchase_price as rate";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public $warranty_serials = "'' as warranty_serials";
+    public $warranty_day = "'' as warranty_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -201,6 +202,7 @@ class BranchItemSizeExportView {
     public $size_id = "item_sizes.id as size_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public $warranty_serials = "'' as warranty_serials";
+    public $warranty_day = "'' as warranty_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -219,6 +221,7 @@ class BranchItemInventoryTypeExportView {
     public $inventory_type_id = "item_inventory_types.id as inventory_type_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public $warranty_serials = "'' as warranty_serials";
+    public $warranty_day = "'' as warranty_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -239,6 +242,7 @@ class BranchItemSizeAndInventoryTypeExportView {
     public $inventory_type_id = "item_inventory_types.id as inventory_type_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public $warranty_serials = "'' as warranty_serials";
+    public $warranty_day = "'' as warranty_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

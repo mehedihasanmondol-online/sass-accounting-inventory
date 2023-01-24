@@ -340,6 +340,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 let branch_item_id = $(".stock-customization [name='branch_item_id']").val();
                                                 let expire_date = $(".stock-customization [name='expire_date']").val();
                                                 let warranty_serial = $(".stock-customization [name='warranty_serial']").val();
+                                                let warranty_day = $(".stock-customization [name='warranty_day']").val();
                                                 let warranty_serials = $(".stock-customization [name='warranty_serials']").val();
                                                 let unit_id = $(".unit-selectize").val();
                                                 let size_id = $(".size-selectize").val();
@@ -359,6 +360,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                         branch_item_id:branch_item_id,
                                                         expire_date:expire_date,
                                                         warranty_serial:warranty_serial,
+                                                        warranty_day:warranty_day,
                                                         warranty_serials:warranty_serials
                                                     }
                                                 };

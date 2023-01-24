@@ -34,6 +34,7 @@ class OpeningBalanceSheetMaker extends BranchItem
 
         if($this->settings->item_warranty){
             $this->headers['warranty_serials'] = "string";
+            $this->headers['warranty_day'] = "integer";
         }
 
 
