@@ -576,8 +576,15 @@
 
                                             {{#if serial_field}}
                                             <td class="label-scan-selector-area" data-uk-tooltip="" title="Serials">
-                                                <input class="labels" type="text" name="{{id}}_warranty_serial[]"/>
+                                                <input class="labels double-selectize-height" type="text" name="{{id}}_warranty_serial[]"/>
                                             </td>
+                                            <td class="label-scan-selector-area">
+                                                <div class="uk-margin-top">
+                                                    <label>Warranty day</label>
+                                                    <input name="{{id}}_warranty_day[]" type="tel" class="md-input" value="0">
+                                                </div>
+                                            </td>
+
 
                                             {{/if}}
 
@@ -2290,7 +2297,11 @@
 
                 {{#ifCond document_type_option '===' 'purchase'}}
                     {{#if software_info.item_warranty}}
-                        <div class="uk-width-medium-2-10 old-item-field">
+                        <div class="uk-width-medium-2-10 old-item-field warranty-day-field">
+                            <label>Warranty day</label>
+                            <input type="text" class="md-input" name="warranty_day[]"/>
+                        </div>
+                        <div class="uk-width-medium-1-10 old-item-field">
                             <label>Serial</label>
                             <input type="text" class="md-input" name="warranty_serial[]"/>
                         </div>
@@ -2301,9 +2312,10 @@
                                 <span class="uk-text-small uk-text-muted uk-display-block">Generate serials</span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-6-10 warranty-serials-field-area uk-hidden" data-uk-tooltip="" title="Serials">
+                        <div class="uk-width-medium-5-10 warranty-serials-field-area uk-hidden" data-uk-tooltip="" title="Serials">
                             <input class="labels" type="text" name="warranty_serials[]"/>
                         </div>
+
                     {{/if}}
 
                 {{/ifCond}}

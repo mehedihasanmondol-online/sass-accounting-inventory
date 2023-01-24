@@ -217,8 +217,10 @@ class SaleCustomization
                 $centers = $_REQUEST[$sale_item_id."_stock_out_center"] ?? array();
                 $center_quantities = $_REQUEST[$sale_item_id."_stock_out_quantity"] ?? array();
                 $warranty_serials = $_REQUEST[$sale_item_id."_warranty_serial"] ?? '';
+                $warranty_days = $_REQUEST[$sale_item_id."_warranty_day"] ?? '';
                 foreach ($centers as $index => $center_id){
                     $quantity = $center_quantities[$index] ?? 0;
+                    $warranty_day = $warranty_days[$index] ?? 0;
                     $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
 
                     if ($serials){
@@ -262,10 +264,9 @@ class SaleCustomization
                                 "batch" => "",
                                 "expire_date" => "",
                                 "warranty_serial" => 0,
-                                "warranty_expire" => $this->assistant->time->next_time($stock_item['warranty_day'],0,0,"Y-m-d",$this->issue_date." 00:00:00"),
+                                "warranty_expire" => $this->assistant->time->next_time($warranty_day,0,0,"Y-m-d",$this->issue_date." 00:00:00"),
                                 "warranty_serial_ids" => array(),
                             );
-
 
                             $stock_ids = array(
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'],

@@ -575,6 +575,7 @@ class Purchase
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
         $warranty_serials_tags = $_REQUEST['warranty_serials'] ?? array();
+        $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
         $stock_type_instance = new ItemStockType();
 
@@ -620,6 +621,7 @@ class Purchase
                 "rate" => $item_rates[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
@@ -656,11 +658,11 @@ class Purchase
 
                 if ($warranty_serial_tags){
                     foreach ($warranty_serial_tags as $warranty_serial_tag){
-                        $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$filter['warranty_day']);
+                        $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item['warranty_day']);
                     }
                 }
                 elseif(($warranty_serials[$index] ?? '') and $item['quantity'] == 1){
-                    $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$filter['warranty_day']);
+                    $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$item['warranty_day']);
                 }
                 elseif(($warranty_serials[$index] ?? '') and $item['quantity'] !== 1){
                     throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");

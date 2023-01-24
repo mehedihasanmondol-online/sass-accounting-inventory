@@ -22,6 +22,7 @@ trait DocumentDuplicateItemRemover
             $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
             $expire_dates = $_REQUEST['expire_date'] ?? array();
             $batches = $_REQUEST['batch'] ?? array();
+            $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
 
             $item = array(
@@ -33,6 +34,7 @@ trait DocumentDuplicateItemRemover
                 "item_inventory_type" => $item_inventory_types[$index] ?? '',
                 "expire_date" => $expire_dates[$index] ?? '',
                 "batch" => $batches[$index] ?? '',
+                "warranty_day" => $warranty_days[$index] ?? '',
 
             );
 
@@ -57,6 +59,7 @@ trait DocumentDuplicateItemRemover
         $_REQUEST['item_inventory_type'] = array();
         $_REQUEST['expire_date'] = array();
         $_REQUEST['batch'] = array();
+        $_REQUEST['warranty_day'] = array();
 
         foreach ($data_list as $index => $item){
             foreach ($item as $key => $value){

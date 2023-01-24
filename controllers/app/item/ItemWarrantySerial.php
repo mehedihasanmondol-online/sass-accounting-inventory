@@ -38,6 +38,7 @@ class ItemWarrantySerial
 
     }
 
+
     public function is_exist($warranty_serial){
         $sql = "
         where item_warranty_serials.warranty_serial = :warranty_serial";
@@ -48,6 +49,19 @@ class ItemWarrantySerial
         return $this->assistant->crud->retriever("item_warranty_serials",'id',$sql,$data);
 
     }
+    public function get_serial_info($warranty_serial){
+        $columns = $this->assistant->crud->columns_by_model(new App\ItemWarrantySerial\Model\ItemWarrantySerialView());
+
+        $sql = "
+        where item_warranty_serials.warranty_serial = :warranty_serial";
+        $data = array(
+            ":warranty_serial" => $warranty_serial,
+        );
+
+        return $this->assistant->crud->retriever("item_warranty_serials",$columns,$sql,$data);
+
+    }
+
 
 
 
@@ -63,6 +77,7 @@ class ItemWarrantySerial
         }
 
         $this->warranty_serial = $warranty_serial;
+        $this->warranty_day = $warranty_day;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->warranty_expire = $this->assistant->time->next_time($warranty_day,0,0,"Y-m-d",$this->time);
         $this->create();

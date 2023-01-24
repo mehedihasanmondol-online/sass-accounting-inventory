@@ -14,6 +14,7 @@ trait ItemWarrantySerialTrait
     public $warranty_serial = "";
     public $warranty_expire = "";
     public $time = "";
+    public $warranty_day = "";
 
 }
 
@@ -42,6 +43,7 @@ class ItemWarrantySerialView extends ItemWarrantySerial{
     public function __construct()
     {
         $this->warranty_expire = "item_warranty_serials.warranty_expire";
+        $this->warranty_day = "item_warranty_serials.warranty_day";
         $this->warranty_serial = "item_warranty_serials.warranty_serial";
         $this->id = "item_warranty_serials.id";
         $this->time = "item_warranty_serials.time";

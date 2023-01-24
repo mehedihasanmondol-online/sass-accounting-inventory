@@ -398,6 +398,11 @@
 
         }
 
+        function serial_info($serial){
+            return (new ItemWarrantySerial())->get_serial_info($serial);
+        }
+
+
         function get_slider($position){
             return (new Slider())->get_slider_by_position($position);
 

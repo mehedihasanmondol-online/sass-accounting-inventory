@@ -1059,8 +1059,16 @@ altair_documents  = {
                                                     setTimeout(function () {
                                                         invoice_calculation.calculation();
                                                     },500);
-
                                                 }
+
+                                                if ($scope.document_sub_type === "purchase"){
+                                                    this_service.find("[name='warranty_day[]']").val(0);
+
+                                                    if (Models.software_setting_by_key("item_warranty",$scope.root) && Number(item_info.warranty_switch)){
+                                                        this_service.find("[name='warranty_day[]']").val(item_info.warranty_day);
+                                                    }
+                                                }
+
 
                                             },200);
 
@@ -4055,6 +4063,25 @@ altair_documents  = {
                                 },
                             });
                             if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"){
+                                Models.add_serial_with_check = function(value,instance){
+                                    if (value !== ""){
+                                        Models.request_sender($http,"get","serial_info",function (response) {
+                                            if (response.id !== undefined){
+                                                instance.updateOption(value,{
+                                                    name:value,
+                                                    label:value,
+                                                    value,
+                                                    warranty_day:response.warranty_day,
+                                                })
+                                            }
+                                            else{
+                                                instance.removeItem(value);
+                                                instance.removeOption(value);
+                                                Models.notify(value+" serial not exist");
+                                            }
+                                        },["'"+value+"'"]);
+                                    }
+                                };
                                 Models.tags_maker(".labels",{
                                     plugins: {
                                         'remove_button': {
@@ -4062,6 +4089,33 @@ altair_documents  = {
                                         }
                                     },
                                     placeholder:"Serials",
+                                    create:function (input) {
+                                        if ($scope.document_sub_type === "sale"){
+                                            Models.add_serial_with_check(input,this);
+                                        }
+
+                                        return {
+                                            value: input,
+                                            label: input
+                                        };
+
+                                    },
+                                    render: {
+                                        option: function(data, escape) {
+                                            data.warranty_day = data.warranty_day || '';
+                                            return  '<div class="option">' +
+                                                '' + escape(data.label) +
+                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' day </span>' +
+                                                '</div>';
+                                        },
+                                        item: function(data, escape) {
+                                            data.warranty_day = data.warranty_day || '';
+                                            return '<div class="item">' +
+                                                '' + escape(data.label) +
+                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' day </span>' +
+                                                '</div>';
+                                        }
+                                    },
 
                                 });
                             }

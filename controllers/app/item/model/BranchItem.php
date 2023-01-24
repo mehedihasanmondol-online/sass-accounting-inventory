@@ -291,6 +291,8 @@ class BranchItemSelectizeView {
     public $promotion_end_time = "items.promotion_end_time";
     public $expire_day = "items.expire_day";
     public $url_name = "items.url_name";
+    public $warranty_day = "items.warranty_day";
+    public $warranty_switch = "items.warranty_switch";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
