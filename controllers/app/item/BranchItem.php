@@ -834,6 +834,9 @@ class BranchItem
             if ($pos){
                 $debugger->data[$index]['size_field_show'] = 1;
             }
+            if ($this->assistant->client->logged_user_type() == "sale_representative"){
+                $debugger->data[$index]['size_field_show'] = 1;
+            }
 
 
             if ($debugger->data[$index]['promotion_status']){

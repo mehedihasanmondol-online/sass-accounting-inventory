@@ -155,9 +155,9 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
 
     },["'"+before_item+"'",0,1]);
 
-    $rootScope.inventory_type_selectize_init = function(inventory_types){
+    $rootScope.inventory_type_selectize_init = function(inventory_types,branch_item_id){
         $timeout(function () {
-            Models.custom_selectize(".inventory-type-selectize",{
+            Models.custom_selectize(".inventory-type-selectize[data-branch-item-id='"+branch_item_id+"']",{
                 onInitialize:function () {
                     let instance = this;
                     inventory_types.forEach(function (item) {
@@ -179,9 +179,10 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
             });
         });
     };
-    $rootScope.size_selectize_init = function(sizes){
+    $rootScope.size_selectize_init = function(sizes,branch_item_id){
+
         $timeout(function () {
-            Models.custom_selectize(".size-selectize",{
+            Models.custom_selectize($(".size-selectize[data-branch-item-id='"+branch_item_id+"']"),{
                 plugins:[],
                 onInitialize:function () {
                     let instance = this;

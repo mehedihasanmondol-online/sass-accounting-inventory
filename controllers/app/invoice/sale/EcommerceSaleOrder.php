@@ -59,6 +59,7 @@ class EcommerceSaleOrder
         $_REQUEST['issue_date'] = date("Y-m-d");
         $_REQUEST['receiver_id'] = $this->assistant->client->logged_user_id();
 
+        $_REQUEST['auto_generate_warranty'] = true;
         return true;
     }
 

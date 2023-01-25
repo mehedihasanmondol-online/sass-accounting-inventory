@@ -221,6 +221,7 @@ class SaleCustomization
                 foreach ($centers as $index => $center_id){
                     $quantity = $center_quantities[$index] ?? 0;
                     $warranty_day = $warranty_days[$index] ?? 0;
+
                     $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
 
                     if ($serials){
@@ -231,8 +232,13 @@ class SaleCustomization
                             "branch_item_id" => $sale_item['branch_item_id']
                         ));
 
-
                         if ($stock_item){
+                            if ($setting_instance->item_warranty) {
+                                if (isset($_REQUEST['auto_generate_warranty'])) {
+                                    $warranty_day = $stock_item['warranty_day'];
+                                }
+                            }
+
                             $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
                                 "item_id" => $item_id
                             )),$stock_item['default_unit_id']);
@@ -298,30 +304,66 @@ class SaleCustomization
 
 
         if ($setting_instance->item_warranty) {
-            foreach ($this->delivery_items as $index => $item){
-                if ($item['warranty_switch']){
-                    if (!$item['serials']){
-                        throw new Exception("Serial required of ".$item['name']);
+            if (isset($_REQUEST['auto_generate_warranty'])){
+                $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->delivery_items,$this->assistant->client->logged_branch_id());
+
+                foreach ($this->delivery_items as $index => $delivery_item){
+                    $additional_stock_id = '';
+                    if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                        $additional_stock_id = $delivery_item['combined_stock_id'];
                     }
-                    if ($item['quantity'] != count($item['serials'])){
-                        throw new Exception("Serial not matched with quantity of ".$item['name']);
+                    elseif ($setting_instance->item_additional_fields['size']['active']){
+                        $additional_stock_id = $delivery_item['branch_item_size_id'];
+
+                    }
+                    elseif ($setting_instance->is_manufacture_switch_on()){
+                        $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
+
                     }
 
+                    $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                        "branch_item_id" => $delivery_item['branch_item_id'],
+                        "additional_stock_id" => $additional_stock_id,
+                    ));
 
+                    $warranty_serial_ids = array();
+                    foreach ($stock_adjustment['adjustment_items'] as $item){
+                        $warranty_serial_ids[] = $item['warranty_serial'];
+                    }
+                    $this->delivery_items[$index]['warranty_serial_ids'] = $warranty_serial_ids;
+                }
 
-                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
-                    foreach ($item['serials'] as $serial){
-                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
-                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
+            }
+            else{
+                foreach ($this->delivery_items as $index => $item){
+                    if ($item['warranty_switch']){
+                        if (!$item['serials']){
+                            throw new Exception("Serial required of ".$item['name']);
                         }
-                    }
-                    foreach ($serials as $warranty_serial){
-                        $this->delivery_items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
+                        if ($item['quantity'] != count($item['serials'])){
+                            throw new Exception("Serial not matched with quantity of ".$item['name']);
+                        }
+
+
+
+                        $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                        foreach ($item['serials'] as $serial){
+                            if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                                throw new Exception(" Serial ($serial) not found of ".$item['name']);
+                            }
+                        }
+                        foreach ($serials as $warranty_serial){
+                            $this->delivery_items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
+                        }
                     }
                 }
             }
 
+
+
+
         }
+
 
         if ($setting_instance->item_additional_fields['batch']['active']) {
             $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->delivery_items,$this->assistant->client->logged_branch_id());

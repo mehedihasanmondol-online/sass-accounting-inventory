@@ -270,12 +270,19 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             };
 
                             $scope.contact_list_init();
-                            $scope.inventory_type_selectize_init = function(){
+                            $rootScope.inventory_type_selectize_init = function(inventory_types,branch_item_id){
                                 $timeout(function () {
-                                    Models.custom_selectize(".inventory-type-selectize",{
+                                    Models.custom_selectize(".inventory-type-selectize[data-branch-item-id='"+branch_item_id+"']",{
                                         onInitialize:function () {
+                                            let instance = this;
+                                            inventory_types.forEach(function (item) {
+                                                instance.addOption({
+                                                    label:item.inventory_type,
+                                                    value:item.branch_item_inventory_type_id,
+                                                });
+                                            });
                                             let default_option = Models.filter_in_array(Models.get_list_from_selectize(this),{
-                                                label:Models.basic_info_by_key('inventory_types',$scope.root).finish_goods
+                                                label:Models.basic_info_by_key('inventory_types',$rootScope).finish_goods
                                             });
                                             if (default_option){
                                                 this.setValue(default_option.value);
@@ -287,10 +294,20 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     });
                                 });
                             };
-                            $scope.size_selectize_init = function(){
+                            $rootScope.size_selectize_init = function(sizes,branch_item_id){
+
                                 $timeout(function () {
-                                    Models.custom_selectize(".size-selectize",{
+                                    Models.custom_selectize($(".size-selectize[data-branch-item-id='"+branch_item_id+"']"),{
+                                        plugins:[],
                                         onInitialize:function () {
+                                            let instance = this;
+                                            sizes.forEach(function (item) {
+                                                instance.addOption({
+                                                    label:item.size,
+                                                    value:item.branch_item_size_id,
+                                                });
+                                            });
+
                                             this.setValue($(this.$input).attr("data-default-value"),"silent");
                                         },
                                         onChange:function (value) {
@@ -300,14 +317,15 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                             }
                                             else{
                                                 let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
-                                                let inventory_type_id = 0;
+                                                let inventory_type_id = '';
                                                 if (inventory_type_selectize){
                                                     inventory_type_id = inventory_type_selectize.getValue();
                                                 }
+
                                                 let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
-                                                let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
+                                                let index = Models.index_number($rootScope.cart,"branch_item_id",branch_item_id);
                                                 if (index !== -1){
-                                                    let item = $scope.cart[index];
+                                                    let item = $rootScope.cart[index];
                                                     $scope.$applyAsync(function () {
                                                         if (!Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value,inventory_type_id)){
                                                             instance.setValue(item.branch_item_size_id,'silent');
@@ -322,6 +340,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     });
                                 });
                             };
+
 
 
 

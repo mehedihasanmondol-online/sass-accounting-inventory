@@ -68,6 +68,7 @@ class PosOrder
         $this->reconciliation_payment = 0;
         $this->reconciliation_payment = $_REQUEST['bank_reconciliation'] ?? $this->reconciliation_payment;
 
+        $_REQUEST['auto_generate_warranty'] = true;
 
 
         return true;

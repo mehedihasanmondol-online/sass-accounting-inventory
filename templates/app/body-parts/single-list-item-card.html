@@ -41,18 +41,19 @@
             </div>
             <div class="uk-width-medium-1-3" ng-if="software_info.item_additional_fields.size.active" ng-init="size_selectize_init()">
                 <div class="uk-margin-right" data-uk-tooltip="" title="Size">
-                    <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
+                    <select data-branch-item-id="((item.branch_item_id))"  class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
                         <option value="">Size</option>
-                        <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
                     </select>
+                    <span  ng-init="size_selectize_init(item.sizes,item.branch_item_id)"></span>
                 </div>
             </div>
             <div class="uk-width-medium-1-3 uk-hidden" ng-if="manufacture_switch" ng-init="inventory_type_selectize_init()">
                 <div class="uk-margin-right" data-uk-tooltip="" title="inventory_type">
-                    <select class="inventory-type-selectize">
+                    <select data-branch-item-id="((item.branch_item_id))" class="inventory-type-selectize" data-type="finish_goods">
                         <option value="">inventory_type</option>
                         <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
                     </select>
+                    <span ng-init="inventory_type_selectize_init(item.inventory_types,item.branch_item_id)"></span>
                 </div>
             </div>
 
