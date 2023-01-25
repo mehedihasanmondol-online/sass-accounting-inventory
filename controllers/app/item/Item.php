@@ -1664,6 +1664,7 @@ class Item
             'expire_day' => 'required|numeric|positive_number',
             'warranty_day' => 'required|integer|positive_number|min:1',
         ];
+
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
             unset($rules['group_id']);

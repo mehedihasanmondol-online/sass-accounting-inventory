@@ -136,7 +136,7 @@ class SaleItemDocumentCustomPropertyView{
     public $selected_unit_adjustable_quantity = 0;
     public $selected_unit_bonus_quantity = 0;
     public $rack = true;
-    public $serial_field = true;
+    public $serial_field = 0;
 
 }
 

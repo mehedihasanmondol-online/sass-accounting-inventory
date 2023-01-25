@@ -43,6 +43,14 @@ class Page
         "bill/purchase",
     );
 
+    public $insufficient_balance_pages = array(
+        "insufficient-balance.php",
+        "login",
+        "app-activation",
+        "logout",
+    );
+
+
     function is_public_page($request_uri){
         $result = false;
         $request_page = trim($request_uri,"/");
@@ -56,6 +64,21 @@ class Page
         }
         return $result;
     }
+
+    function is_insufficient_allow($request_uri){
+        $result = false;
+        $request_page = trim($request_uri,"/");
+        $explode_page = explode("/",$request_page);
+        $root_page = $explode_page[0];
+        $sub_root_page = $explode_page[0]."/".($explode_page[1] ?? '');
+        $public_pages = $this->insufficient_balance_pages;
+        $array_action = new ArrayAction();
+        if (strlen($array_action->index_number_in_list($public_pages,$request_page)) or  strlen($array_action->index_number_in_list($public_pages,$sub_root_page)) or  strlen($array_action->index_number_in_list($public_pages,$root_page))){
+            $result = true;
+        }
+        return $result;
+    }
+
 
     function get_page_name($request_uri=""){
         $request_uri = $request_uri ? $request_uri : $_SERVER['REQUEST_URI'];

@@ -644,17 +644,17 @@ class SaleReturn
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= ' - '.$item['size'];
+//                $description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
+//                $description .= ' - '.$item['size'];
             }
 
             elseif ($this->manufacture){
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= " - ".$item['inventory_type'];
             }
 
             //item amount account entry
@@ -683,17 +683,17 @@ class SaleReturn
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= ' - '.$item['size'];
+//                $description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
+//                $description .= ' - '.$item['size'];
             }
 
             elseif ($this->manufacture){
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= " - ".$item['inventory_type'];
             }
 
             if ($item['warranty_serial_ids']) {

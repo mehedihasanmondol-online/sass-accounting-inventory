@@ -573,8 +573,7 @@ class Purchase
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
-        $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
-        $warranty_serials_tags = $_REQUEST['warranty_serials'] ?? array();
+
         $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
         $stock_type_instance = new ItemStockType();
@@ -623,6 +622,7 @@ class Purchase
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
+                "warranty_switch" => $filter['warranty_switch'],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -642,33 +642,7 @@ class Purchase
 
 
 
-            if ($this->settings->item_warranty){
-                $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
-                $warranty_serial_tags = $array_instance->remove_empty_elements(explode(",",$warranty_serials_tags[$index] ?? ''));
 
-
-                if ($warranty_serial_tags and count($warranty_serial_tags) != $item_quantities[$index]){
-                    throw new Exception("Serials and quantity must be equal of ".($index+1)." no. item");
-                }
-                elseif ((!$warranty_serial_tags and !($warranty_serials[$index] ?? '')) and $filter['warranty_switch']){
-                    throw new Exception("Serial required of ".($index+1)." no. item");
-                }
-
-                $serial_ids = array();
-
-                if ($warranty_serial_tags){
-                    foreach ($warranty_serial_tags as $warranty_serial_tag){
-                        $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item['warranty_day']);
-                    }
-                }
-                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] == 1){
-                    $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$item['warranty_day']);
-                }
-                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] !== 1){
-                    throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");
-                }
-                $item['warranty_serial_ids'] = $serial_ids;
-            }
             $this->items[] = $item;
 
 
@@ -713,6 +687,42 @@ class Purchase
             $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$filter,$stock_ids,$item['flat_quantity'],false);
             foreach ($stock_validation as $key => $value){
                 $this->items[$index][$key] = $value;
+            }
+        }
+
+    }
+
+    public function warranty_serial_generate(){
+        $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
+        $warranty_serials_tags = $_REQUEST['warranty_serials'] ?? array();
+        $array_instance = new ArrayAction();
+        foreach ($this->items as $index => $item){
+            if ($this->settings->item_warranty){
+                $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
+                $warranty_serial_tags = $array_instance->remove_empty_elements(explode(",",$warranty_serials_tags[$index] ?? ''));
+
+
+                if ($warranty_serial_tags and count($warranty_serial_tags) != $item['quantity']){
+                    throw new Exception("Serials and quantity must be equal of ".($index+1)." no. item");
+                }
+                elseif ((!$warranty_serial_tags and !($warranty_serials[$index] ?? '')) and $item['warranty_switch']){
+                    throw new Exception("Serial required of ".($index+1)." no. item");
+                }
+
+                $serial_ids = array();
+
+                if ($warranty_serial_tags){
+                    foreach ($warranty_serial_tags as $warranty_serial_tag){
+                        $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serial_tag,$item['warranty_day']);
+                    }
+                }
+                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] == 1){
+                    $serial_ids[] = $warranty_serial_instance->get_next_warranty_serial($warranty_serials[$index] ?? '',$item['warranty_day']);
+                }
+                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] !== 1){
+                    throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");
+                }
+                $this->items[$index]['warranty_serial_ids'] = $serial_ids;
             }
         }
 
@@ -830,17 +840,17 @@ class Purchase
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= ' - '.$item['size'];
+//                $description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
+//                $description .= ' - '.$item['size'];
             }
 
             elseif ($this->manufacture){
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= " - ".$item['inventory_type'];
             }
 
             // item account entry
@@ -872,17 +882,17 @@ class Purchase
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= ' - '.$item['size'];
+//                $description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
+//                $description .= ' - '.$item['size'];
             }
 
             elseif ($this->manufacture){
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
+//                $description .= " - ".$item['inventory_type'];
             }
 
             if ($item['warranty_serial_ids']){
@@ -898,6 +908,8 @@ class Purchase
                 $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
 
             }
+
+
 
         }
 
@@ -978,13 +990,15 @@ class Purchase
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+            $this->form_item_data_collection();
 
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $this->form_item_data_collection();
+                $this->warranty_serial_generate();
+
 
                 $this->calculation();
 

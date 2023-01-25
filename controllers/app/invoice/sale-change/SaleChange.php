@@ -885,16 +885,16 @@ class SaleChange
 
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_in_advance_sources[] = $item['combined_stock_id'];
-                $change_in_description .= ' - '.$item['size'];
-                $change_in_description .= " - ".$item['inventory_type'];
+//                $change_in_description .= ' - '.$item['size'];
+//                $change_in_description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_in_advance_sources[] = $item['branch_item_size_id'];
-                $change_in_description .= ' - '.$item['size'];
+//                $change_in_description .= ' - '.$item['size'];
             }
             elseif ($this->manufacture){
                 $change_in_advance_sources[] = $item['branch_item_inventory_type_id'];
-                $change_in_description .= " - ".$item['inventory_type'];
+//                $change_in_description .= " - ".$item['inventory_type'];
             }
             // change in account entry
             $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids));
@@ -913,16 +913,16 @@ class SaleChange
             $change_out_description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_out_advance_sources[] = $item['combined_stock_id'];
-                $change_out_description .= ' - '.$item['size'];
-                $change_out_description .= " - ".$item['inventory_type'];
+//                $change_out_description .= ' - '.$item['size'];
+//                $change_out_description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_out_advance_sources[] = $item['branch_item_size_id'];
-                $change_out_description .= ' - '.$item['size'];
+//                $change_out_description .= ' - '.$item['size'];
             }
             elseif ($this->manufacture){
                 $change_out_advance_sources[] = $item['branch_item_inventory_type_id'];
-                $change_out_description .= " - ".$item['inventory_type'];
+//                $change_out_description .= " - ".$item['inventory_type'];
             }
 
 
@@ -962,16 +962,16 @@ class SaleChange
 
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_in_advance_sources[] = $item['combined_stock_id'];
-                $change_in_description .= ' - '.$item['size'];
-                $change_in_description .= " - ".$item['inventory_type'];
+//                $change_in_description .= ' - '.$item['size'];
+//                $change_in_description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_in_advance_sources[] = $item['branch_item_size_id'];
-                $change_in_description .= ' - '.$item['size'];
+//                $change_in_description .= ' - '.$item['size'];
             }
             elseif ($this->manufacture){
                 $change_in_advance_sources[] = $item['branch_item_inventory_type_id'];
-                $change_in_description .= " - ".$item['inventory_type'];
+//                $change_in_description .= " - ".$item['inventory_type'];
             }
 
             if ($item['warranty_serial_ids']) {
@@ -1000,16 +1000,16 @@ class SaleChange
             $change_out_description = $item['name'];
             if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_out_advance_sources[] = $item['combined_stock_id'];
-                $change_out_description .= ' - '.$item['size'];
-                $change_out_description .= " - ".$item['inventory_type'];
+//                $change_out_description .= ' - '.$item['size'];
+//                $change_out_description .= " - ".$item['inventory_type'];
             }
             elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_out_advance_sources[] = $item['branch_item_size_id'];
-                $change_out_description .= ' - '.$item['size'];
+//                $change_out_description .= ' - '.$item['size'];
             }
             elseif ($this->manufacture){
                 $change_out_advance_sources[] = $item['branch_item_inventory_type_id'];
-                $change_out_description .= " - ".$item['inventory_type'];
+//                $change_out_description .= " - ".$item['inventory_type'];
             }
 
             if ($item['warranty_serial_ids']) {

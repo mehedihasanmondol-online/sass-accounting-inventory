@@ -147,63 +147,66 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             message:"Add more images"
                                         });
 
-                                        let editor = Models.ck_editor_init();
+                                        if ($scope.ecommerce){
+                                            let editor = Models.ck_editor_init();
 
-                                        editor.init({
-                                            element:"description",
-                                            onInit:function (instance) {
-                                                ck_instance_1 = instance;
-                                            },
-                                        });
-                                        $timeout(function () {
                                             editor.init({
-                                                element:"short_description",
-                                                word_limit:$scope.short_description_word_limit,
-                                                limit_counter:function(instance){
-                                                    let message_elem = $("[data-editor-id='"+this.element+"']");
-                                                    let value = instance.getData();
-                                                    let count_word = Models.word_count(value);
-                                                    if (count_word <= this.word_limit){
-                                                        message_elem.find(".message").removeClass("uk-text-danger");
-                                                    }
-                                                    else{
-                                                        message_elem.find(".message").addClass("uk-text-danger");
-                                                    }
-                                                    let remain = this.word_limit - count_word;
-                                                    message_elem.find(".word-remaining").text(remain);
-                                                },
+                                                element:"description",
                                                 onInit:function (instance) {
-                                                    ck_instance_short_desc = instance;
-                                                    $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
-                                                    this.limit_counter(instance);
+                                                    ck_instance_1 = instance;
                                                 },
-                                                onChange:function (instance) {
-                                                    this.limit_counter(instance);
-                                                }
                                             });
-                                        },2000);
-
-
-                                        $("#page_content").on("keyup",".item-video-field",function () {
-                                            let url = "https://www.youtube.com/embed/"+$(this).val();
-                                            $(".item-video").attr("src",url);
-                                        });
-
-                                        $("#page_content").on("click",".support-document-deleter",function () {
-                                            let target_element = $(this);
-                                            let id = $(this).attr("data-id");
-                                            Models.confirm(function () {
-                                                Models.request_sender($http,"other","support_document_deleter",function (data) {
-                                                    if (data.status){
-                                                        target_element.closest(".support-document-item").remove();
-                                                        if (!$(".support-document-item").length){
-                                                            $(".support-document-heading").after('<div class="uk-badge uk-badge-warning  uk-margin-bottom">Empty</div>');
+                                            $timeout(function () {
+                                                editor.init({
+                                                    element:"short_description",
+                                                    word_limit:$scope.short_description_word_limit,
+                                                    limit_counter:function(instance){
+                                                        let message_elem = $("[data-editor-id='"+this.element+"']");
+                                                        let value = instance.getData();
+                                                        let count_word = Models.word_count(value);
+                                                        if (count_word <= this.word_limit){
+                                                            message_elem.find(".message").removeClass("uk-text-danger");
                                                         }
+                                                        else{
+                                                            message_elem.find(".message").addClass("uk-text-danger");
+                                                        }
+                                                        let remain = this.word_limit - count_word;
+                                                        message_elem.find(".word-remaining").text(remain);
+                                                    },
+                                                    onInit:function (instance) {
+                                                        ck_instance_short_desc = instance;
+                                                        $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                                        this.limit_counter(instance);
+                                                    },
+                                                    onChange:function (instance) {
+                                                        this.limit_counter(instance);
                                                     }
-                                                },["'"+id+"'"]);
+                                                });
+                                            },2000);
+
+
+                                            $("#page_content").on("keyup",".item-video-field",function () {
+                                                let url = "https://www.youtube.com/embed/"+$(this).val();
+                                                $(".item-video").attr("src",url);
                                             });
 
-                                        });
+                                            $("#page_content").on("click",".support-document-deleter",function () {
+                                                let target_element = $(this);
+                                                let id = $(this).attr("data-id");
+                                                Models.confirm(function () {
+                                                    Models.request_sender($http,"other","support_document_deleter",function (data) {
+                                                        if (data.status){
+                                                            target_element.closest(".support-document-item").remove();
+                                                            if (!$(".support-document-item").length){
+                                                                $(".support-document-heading").after('<div class="uk-badge uk-badge-warning  uk-margin-bottom">Empty</div>');
+                                                            }
+                                                        }
+                                                    },["'"+id+"'"]);
+                                                });
+
+                                            });
+                                        }
+
 
                                         altair_forms.dynamic_fields_2(function () {
 

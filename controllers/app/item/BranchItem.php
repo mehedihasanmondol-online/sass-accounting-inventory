@@ -1043,7 +1043,7 @@ class BranchItem
         $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
         $this->expire_date = $_REQUEST['expire_date'] ?? $this->expire_date;
         $this->warranty_serial = $_REQUEST['warranty_serial'] ?? $this->warranty_serial;
-        $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
+        $this->warranty_day = $_REQUEST['increment_warranty_day'] ?? $this->warranty_day;
         $this->warranty_serial_tags = $_REQUEST['warranty_serials'] ?? $this->warranty_serial_tags;
 
 
@@ -1087,7 +1087,17 @@ class BranchItem
         }
 
 
+
+
+        
+        
+        return true;
+    }
+
+    public function warranty_serial_generate(){
         if ($this->settings->item_warranty){
+            $item_instance = new Item($this->assistant->crud->connection);
+            $item_instance->update_config_properties($this->item_id);
             $array_instance = new ArrayAction();
             $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
             $warranty_serial_tags = $array_instance->remove_empty_elements(explode(",",$this->warranty_serial_tags));
@@ -1114,10 +1124,6 @@ class BranchItem
             }
 
         }
-
-        
-        
-        return true;
     }
 
     public function save_increment_data(){
@@ -1137,6 +1143,7 @@ class BranchItem
         $increment_instance->batch = $this->batch;
         $increment_instance->expire_date = $this->expire_date;
         $increment_instance->warranty_serial = $this->warranty_serial;
+        $increment_instance->warranty_day = $this->warranty_day;
         $increment_instance->create();
         $increment_instance->id = $this->assistant->crud->last_insert_id();
 
@@ -1230,6 +1237,10 @@ class BranchItem
                 return $debugger_instance;
             }
 
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->increment_form_data_collection();
+
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -1238,9 +1249,7 @@ class BranchItem
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-
-                $this->increment_form_data_collection();
-
+                $this->warranty_serial_generate();
                 $this->assign();
 
                 /// for accounts entry

@@ -365,7 +365,7 @@
 
                                                     <div class="uk-width-medium-2-10" ng-if="basic_info.software_info.item_warranty">
                                                         <label>Warranty day</label>
-                                                        <input type="text" class="md-input" name="warranty_day" value="((item.warranty_day))"/>
+                                                        <input type="text" class="md-input" name="increment_warranty_day" value="((item.warranty_day))"/>
 
                                                     </div>
                                                     <div class="uk-width-medium-3-10" ng-if="basic_info.software_info.item_warranty">
@@ -374,7 +374,7 @@
 
                                                     </div>
 
-                                                    <div class="uk-width-medium-3-10">
+                                                    <div class="uk-width-medium-3-10" ng-if="basic_info.software_info.item_warranty">
                                                         <span class="uk-text-small uk-text-muted uk-display-block">Generate serials</span>
                                                         <input class="serial-generator" type="checkbox" data-switchery id="serial_generator_{{service_id}}"  value="1">
                                                         <label for="serial_generator_{{service_id}}" class="inline-label"></label>

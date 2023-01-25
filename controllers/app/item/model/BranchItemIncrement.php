@@ -25,6 +25,7 @@ trait BranchItemIncrementTrait{
     public $batch = "";
     public $expire_date = "";
     public $warranty_serial = ""; /// for warranty feature
+    public $warranty_day = ""; /// for warranty feature
 }
 
 class BranchItemIncrement
