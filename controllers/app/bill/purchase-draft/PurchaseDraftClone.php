@@ -85,14 +85,24 @@ class PurchaseDraftClone
     public function copy_purchase_items_table(){
         $purchase_draft_item_instance = new PurchaseDraftItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
+        $purchase_item_warranty_serial_instance = new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $Purchase_items = $purchase_item_instance->get_copy_purchase_items($this->Purchase_document_id);
         $purchase_draft_item_instance->document_id = $this->document_id;
         foreach ($Purchase_items as $item){
             foreach (get_object_vars(new \App\PurchaseDraftItem\Model\PurchaseDraftCopyItemView()) as $key => $value){
                 if ($value and ($item[$key] ?? '')){
                     $purchase_draft_item_instance->$key = $item[$key];
+
                 }
             }
+
+
+            $serials = array();
+            foreach ($purchase_item_warranty_serial_instance->get_purchase_item_warranty_serials($purchase_draft_item_instance->id) as $item_warranty_serial){
+                $serials[] = $item_warranty_serial['warranty_serial_name'];
+            }
+
+            $purchase_draft_item_instance->warranty_serial = join(",",$serials);
             $purchase_draft_item_instance->create();
         }
 
@@ -210,8 +220,11 @@ class PurchaseDraftClone
                     if (!$delete->status){
                         $debugger_instance->merge_issues_from_other($delete);
                     }
+                    else{
+                        $support_image_instance->change_support_id($this->document_id,$purchase_save->document_id);
+                    }
                 }
-                $support_image_instance->change_support_id($this->document_id,$purchase_save->document_id);
+
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

@@ -14,6 +14,7 @@ use App\PurchaseItem\Model\PurchaseItemTrait;
 class PurchaseDraftItem
 {
     use PurchaseItemTrait;
+
 }
 class PurchaseDraftItemSchema implements \ModelInterface {
     use PurchaseItemTrait;
@@ -43,6 +44,7 @@ class PurchaseDraftItemView extends PurchaseDraftItem {
 class PurchaseDraftCopyItemView extends PurchaseDraftItem {
     public function __construct()
     {
+        $this->id = "bill_draft_purchase_items.id";
         $this->branch_item_id = "bill_draft_purchase_items.branch_item_id";
         $this->branch_item_size_id = "bill_draft_purchase_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_draft_purchase_items.branch_item_inventory_type_id";
@@ -54,6 +56,7 @@ class PurchaseDraftCopyItemView extends PurchaseDraftItem {
         $this->batch = "bill_draft_purchase_items.batch";
         $this->expire_date = "bill_draft_purchase_items.expire_date";
         $this->warranty_serial = "bill_draft_purchase_items.warranty_serial";
+        $this->warranty_day = "bill_draft_purchase_items.warranty_day";
     }
 }
 

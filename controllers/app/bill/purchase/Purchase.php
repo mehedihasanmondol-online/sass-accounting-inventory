@@ -923,6 +923,7 @@ class Purchase
             $purchase_item_instance->vat_type = 'flat';
             $purchase_item_instance->expire_date = $item['expire_date'];
             $purchase_item_instance->batch = $this->batch;
+            $purchase_item_instance->warranty_day = $item['warranty_day'];
 
             $purchase_item_instance->create();
 
@@ -986,7 +987,7 @@ class Purchase
                 $this->form_item_data_collection();
 
                 $this->calculation();
-                
+
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);

@@ -1061,7 +1061,7 @@ altair_documents  = {
                                                     },500);
                                                 }
 
-                                                if ($scope.document_sub_type === "purchase"){
+                                                if ($scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" ){
                                                     this_service.find("[name='warranty_day[]']").val(0);
 
                                                     if (Models.software_setting_by_key("item_warranty",$scope.root) && Number(item_info.warranty_switch)){
@@ -1200,7 +1200,7 @@ altair_documents  = {
 
         if (Models.software_setting_by_key("item_warranty",$scope.root)){
             altair_forms.switches();
-            if ($scope.document_sub_type === 'purchase'){
+            if ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft'){
                 $(".serial-generator").on("change",function (e) {
                     e.stopImmediatePropagation();
                     let service_item = $(this).closest(".service-item");

@@ -51,3 +51,11 @@ class PurchaseItemWarrantySerialDocumentView extends PurchaseItemWarrantySerial 
         $this->adjusted = "bill_purchase_item_warranty_serials.adjusted";
     }
 }
+class PurchaseItemWarrantySerialCopyView extends PurchaseItemWarrantySerial {
+    public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
+    public function __construct()
+    {
+        $this->document_item_row_id = "bill_purchase_item_warranty_serials.document_item_row_id";
+        $this->warranty_serial = "bill_purchase_items.warranty_serial";
+    }
+}

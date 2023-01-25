@@ -118,6 +118,10 @@ class PurchaseDraftEdit
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $expire_dates = $_REQUEST['expire_date'] ?? array();
 
+        $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
+        $warranty_serials_tags = $_REQUEST['warranty_serials'] ?? array();
+        $warranty_days = $_REQUEST['warranty_day'] ?? array();
+
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -129,7 +133,7 @@ class PurchaseDraftEdit
                 throw new Exception("Branch item not found");
             }
 
-            $this->items[] = array(
+            $item = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
@@ -142,8 +146,36 @@ class PurchaseDraftEdit
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
+                "warranty_day" => $warranty_days[$index] ?? 0,
+                "warranty_serial_ids" => array(),
+                "warranty_serial" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
+
+            if ($this->settings->item_warranty){
+                $warranty_serial_instance = new ItemWarrantySerial($this->assistant->crud->connection);
+                $warranty_serial_tags = $array_instance->remove_empty_elements(explode(",",$warranty_serials_tags[$index] ?? ''));
+
+
+                if ($warranty_serial_tags and count($warranty_serial_tags) != $item_quantities[$index]){
+                    throw new Exception("Serials and quantity must be equal of ".($index+1)." no. item");
+                }
+                elseif ((!$warranty_serial_tags and !($warranty_serials[$index] ?? '')) and $filter['warranty_switch']){
+                    throw new Exception("Serial required of ".($index+1)." no. item");
+                }
+
+                if ($warranty_serial_tags){
+                    $item['warranty_serial'] = join(",",$warranty_serial_tags);
+                }
+                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] == 1){
+                    $item['warranty_serial'] = $warranty_serials[$index] ?? '';
+                }
+                elseif(($warranty_serials[$index] ?? '') and $item['quantity'] !== 1){
+                    throw new Exception("Quantity must be 1 when serial number available of ".($index+1)." no. item");
+                }
+            }
+
+            $this->items[] = $item;
 
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
@@ -309,6 +341,8 @@ class PurchaseDraftEdit
             $Purchase_draft_item_instance->vat_type = 'flat';
             $Purchase_draft_item_instance->expire_date = $item['expire_date'];
             $Purchase_draft_item_instance->batch = $this->batch;
+            $Purchase_draft_item_instance->warranty_serial = $item['warranty_serial'];
+            $Purchase_draft_item_instance->warranty_day = $item['warranty_day'];
 
             $Purchase_draft_item_instance->create();
         }

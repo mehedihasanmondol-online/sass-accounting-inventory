@@ -38,6 +38,19 @@ class PurchaseItemWarrantySerial
         return $this->assistant->crud->retriever("bill_purchase_item_warranty_serials",$columns,$sql,$data,true);
     }
 
+    public function get_purchase_item_warranty_serials($document_item_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItemWarrantySerial\Model\PurchaseItemWarrantySerialDocumentView());
+
+        $sql = "left join item_warranty_serials on  item_warranty_serials.id = bill_purchase_item_warranty_serials.warranty_serial 
+        where bill_purchase_item_warranty_serials.document_item_row_id = :document_item_row_id ";
+        $data = array(
+            ":document_item_row_id" => $document_item_row_id
+        );
+
+        return $this->assistant->crud->retriever("bill_purchase_item_warranty_serials",$columns,$sql,$data,true);
+    }
+
+
     public function item_adjusted($document_item_row_id,$warranty_serial,$adjustment = 1){
         return $this->assistant->crud->modifier("bill_purchase_item_warranty_serials",
             "adjusted = :adjusted 

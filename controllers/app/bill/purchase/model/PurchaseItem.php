@@ -28,6 +28,7 @@ trait PurchaseItemTrait{
     public $expire_date = "";
     public $batch = "";
     public $warranty_serial = "";
+    public $warranty_day = "";
 }
 
 class PurchaseItem
@@ -61,6 +62,7 @@ class PurchaseItemView extends PurchaseItem {
 class PurchaseItemCopyView extends PurchaseItem {
     public function __construct()
     {
+        $this->id = "bill_purchase_items.id";
         $this->quantity = "bill_purchase_items.quantity";
         $this->branch_item_id = "bill_purchase_items.branch_item_id";
         $this->unit_id = "bill_purchase_items.unit_id";
@@ -72,6 +74,7 @@ class PurchaseItemCopyView extends PurchaseItem {
         $this->expire_date = "bill_purchase_items.expire_date";
         $this->batch = "bill_purchase_items.batch";
         $this->warranty_serial = "bill_purchase_items.warranty_serial";
+        $this->warranty_day = "bill_purchase_items.warranty_day";
     }
 }
 class PurchaseItemDocumentView extends PurchaseItem {
