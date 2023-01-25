@@ -94,6 +94,16 @@ class DeliveryChallanItem
 
                 $delivery_challan_document_item_custom_property_view->warranty_serial_name = join(", ",$serial_names);
                 $delivery_challan_document_item_custom_property_view->serial_field = 1;
+
+                $delivery_challan_document_item_custom_property_view->warranty_days_remain = $this->assistant->time->days_remain($item['warranty_expire']);
+
+                if ($delivery_challan_document_item_custom_property_view->warranty_days_remain > 0){
+                    $delivery_challan_document_item_custom_property_view->warranty_days_remain .= " Days left";
+                }
+                else{
+                    $delivery_challan_document_item_custom_property_view->warranty_days_remain = " expire";
+                }
+
             }
 
             $delivery_challan_document_item_custom_property_view->selected_unit_bonus_quantity = $unit_instance->item_unit_quantity($delivery_challan_document_item->bonus_quantity,$delivery_challan_document_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(

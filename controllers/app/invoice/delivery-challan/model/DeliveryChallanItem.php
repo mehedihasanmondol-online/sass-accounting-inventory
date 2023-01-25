@@ -94,6 +94,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
         $this->change_out_quantity = "invoice_delivery_challan_items.change_out_quantity";
         $this->invoice_bonus_quantity_available = "invoice_delivery_challan_items.invoice_bonus_quantity_available";
         $this->expire_date = "invoice_delivery_challan_items.expire_date";
+        $this->warranty_expire = "invoice_delivery_challan_items.warranty_expire";
     }
 }
 
@@ -105,6 +106,7 @@ class DeliveryChallanDocumentItemCustomPropertyView{
     public $invoice_bonus_quantity_available = "";
     public $serial_field = "";
     public $warranty_serial_name = "";
+    public $warranty_days_remain = "";
 }
 
 class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
