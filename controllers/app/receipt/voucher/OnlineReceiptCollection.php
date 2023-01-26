@@ -75,10 +75,10 @@ class OnlineReceiptCollection
             $_REQUEST['reference_profile_id'] = $_REQUEST['receiver_id'];
             $_REQUEST['receiver_id'] = $this->referrer_user_id;
 
-            $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('reference_commission'));
+            $_REQUEST['account_id'] = array(152848);;
             $_REQUEST['amount'] = array(floor(($this->amount * $referrer_instance->commission ) / 100));
 
-            $receipt_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
+            $receipt_instance = new ReceiptExpenseOfRecharge($this->assistant->crud->connection);
             $result = $receipt_instance->add();
         }
         else{

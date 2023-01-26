@@ -862,6 +862,8 @@
                         or $document_type_option == "collection_money_receipt"
                         or $document_type_option == "payment_money_receipt"
                         or $document_type_option == "collection_from_customer_money_receipt"
+                        or $document_type_option == "collection_from_recharge_money_receipt"
+                        or $document_type_option == "payment_of_recharge_money_receipt"
                         or $document_type_option == "payment_to_supplier_money_receipt"
                         or $document_type_option == "withdrawal_expense_money_receipt"
                     ){
@@ -917,6 +919,11 @@
                         $request_instance = new ReceiptCollectionFromRecharge();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "payment_of_recharge"){
+                        $request_instance = new ReceiptExpenseOfRecharge();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
 
                     elseif ($document_type == "receipt" and $document_type_option == "payment"){
@@ -1599,6 +1606,8 @@
                 or $document_type_option == "collection_money_receipt"
                 or $document_type_option == "payment_money_receipt"
                 or $document_type_option == "collection_from_customer_money_receipt"
+                or $document_type_option == "collection_from_recharge_money_receipt"
+                or $document_type_option == "payment_of_recharge_money_receipt"
                 or $document_type_option == "payment_to_supplier_money_receipt"
                 or $document_type_option == "withdrawal_expense_money_receipt"
             ){
@@ -1649,8 +1658,11 @@
                 $request_instance = new ReceiptCollectionFromRecharge();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "payment_of_recharge" and $document_type == "receipt"){
 
-
+                $request_instance = new ReceiptExpenseOfRecharge();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
             elseif ($document_type_option == "payment" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptPayment();

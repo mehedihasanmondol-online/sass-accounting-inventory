@@ -6,7 +6,7 @@
  * Time: 8:29 PM
  */
 
-class ExpenseOfRecharge extends ReceiptCollection
+class ReceiptExpenseOfRecharge extends ReceiptCollection
 {
     public function __construct($connection = null)
     {

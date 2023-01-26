@@ -6,7 +6,7 @@
  * Time: 8:29 PM
  */
 
-class ExpenseOfRechargeItem extends ReceiptCollectionItem
+class ReceiptExpenseOfRechargeItem extends ReceiptCollectionItem
 {
 
 }

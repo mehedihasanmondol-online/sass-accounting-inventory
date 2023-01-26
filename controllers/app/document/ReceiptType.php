@@ -27,6 +27,7 @@ class ReceiptType implements DocumentTypeMeta
 //        $this->add_document_option("Expense money receipt",37,"payment_money_receipt",array(),array());
         $this->add_document_option("Income from customer money receipt",38,"collection_from_customer_money_receipt",array(),array());
         $this->add_document_option("Income from recharge money receipt",51,"collection_from_recharge_money_receipt",array(),array());
+        $this->add_document_option("Expense of recharge money receipt",52,"payment_of_recharge_money_receipt",array(),array());
 //        $this->add_document_option("Expense to supplier money receipt",39,"payment_to_supplier_money_receipt",array(),array());
         $this->add_document_option("Withdrawal expense",47,"withdrawal_expense",( new ReceiptWithdrawalExpenseOption($assistant->crud->connection))->options,(new ReceiptWithdrawalExpenseOptionSwitch())->switch_list());
 

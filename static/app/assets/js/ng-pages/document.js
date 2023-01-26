@@ -219,8 +219,15 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             type: "receipt",
                                             option:"collection_from_recharge",
                                             resource_url:'templates/app/pages/parts/receipt.html',
-                                            add_button:true,
+                                            add_button:false,
                                         },
+                                        {
+                                            type: "receipt",
+                                            option:"payment_of_recharge",
+                                            resource_url:'templates/app/pages/parts/receipt.html',
+                                            add_button:false,
+                                        },
+
 
 
                                         {
@@ -266,6 +273,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/cash-memo.html',
                                             add_button:false,
                                         },
+                                        {
+                                            type: "receipt",
+                                            option:"collection_from_recharge_money_receipt",
+                                            resource_url:'templates/app/pages/parts/cash-memo.html',
+                                            add_button:false,
+                                        },
+                                        {
+                                            type: "receipt",
+                                            option:"payment_of_recharge_money_receipt",
+                                            resource_url:'templates/app/pages/parts/cash-memo.html',
+                                            add_button:false,
+                                        },
+
+
                                         {
                                             type: "receipt",
                                             option:"payment_to_supplier_money_receipt",
