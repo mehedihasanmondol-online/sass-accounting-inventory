@@ -1,0 +1,55 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 9/14/2021
+ * Time: 8:29 PM
+ */
+
+class ReceiptCollectionFromRecharge extends ReceiptCollection
+{
+    public function __construct($connection = null)
+    {
+        parent::__construct($connection);
+        $this->document_type_option_id = 49;
+    }
+    public function form_item_data_collection(){
+        $this->account_ids = $_REQUEST['account_id'] ?? array();
+        $item_amounts = $_REQUEST['amount'] ?? array();
+        foreach ($this->account_ids as $index => $account_id){
+            $this->items[] = array(
+                "account_id" => $account_id,
+                "amount" => $item_amounts[$index],
+
+            );
+
+
+
+        }
+
+
+    }
+    public function generate_financial_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
+
+        foreach ($this->items as $item){
+            // item account entry
+            $accounts_manager_instance->add_registry(126,$this->receiver_id,'',$item['amount'],"Invoice balance recharge",'',$this->reference_profile_id,0);
+
+
+        }
+
+        return $accounts_manager_instance->execute();
+    }
+
+    public function get_receipt_document($document_id){
+        $document = parent::get_receipt_document($document_id);
+        foreach ($document['items'] as $index => $item){
+            $document['items'][$index]['account_name'] = "Invoice balance recharge";
+        }
+        return $document;
+    }
+
+}

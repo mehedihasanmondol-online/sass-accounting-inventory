@@ -344,10 +344,15 @@
                 $request_instance = new ReceiptCollection();
                 $result = $request_instance->add()->conclusion();
             }
-            if ($document_type_option == "collection_from_customer"){
+            elseif ($document_type_option == "collection_from_customer"){
                 $request_instance = new ReceiptCollectionFromCustomer();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type_option == "collection_from_recharge"){
+                $request_instance = new ReceiptCollectionFromRecharge();
+                $result = $request_instance->add()->conclusion();
+            }
+
 
             elseif ($document_type_option == "payment"){
                 $request_instance = new ReceiptPayment();

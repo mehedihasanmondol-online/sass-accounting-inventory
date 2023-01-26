@@ -48,6 +48,7 @@ class ReceiptCollectionItem
 
     }
 
+
     public function accounts_payment_description($document_id){
         $heads = array();
         foreach ($this->get_receipt_items($document_id) as $item){

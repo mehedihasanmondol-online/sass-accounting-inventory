@@ -215,6 +215,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/receipt.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "receipt",
+                                            option:"collection_from_recharge",
+                                            resource_url:'templates/app/pages/parts/receipt.html',
+                                            add_button:true,
+                                        },
+
 
                                         {
                                             type: "receipt",

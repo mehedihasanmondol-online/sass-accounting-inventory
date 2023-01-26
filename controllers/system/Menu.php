@@ -642,6 +642,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 251,
+                "menu_name" => "Income from recharge",
+                "parent_id" => 157,
+                "link" => "receipt/collection_from_recharge",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 181,
                 "menu_name" => "Income from customer money receipt",
                 "parent_id" => 157,

@@ -57,11 +57,10 @@ class OnlineReceiptCollection
 
     public function add_receipt(){
         $_REQUEST['issue_date'] = date("Y-m-d");
-
-        $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label('online_collection'));
+        $_REQUEST['account_id'] = array(152847);
         $_REQUEST['amount'] = array($this->amount);
 
-        $receipt_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
+        $receipt_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
         $result = $receipt_instance->add();
         $this->document_id = $receipt_instance->document_id;
 
