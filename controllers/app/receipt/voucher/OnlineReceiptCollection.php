@@ -26,7 +26,7 @@ class OnlineReceiptCollection
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'referrer_user_id' => 'required',
+//            'referrer_user_id' => 'required',
             'receiver_id' => 'required',
             'response_url' => 'required',
             'amount' => 'required|positive_number|numeric',
