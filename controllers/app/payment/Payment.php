@@ -1268,7 +1268,6 @@ class Payment
                         }
                     }
 
-
                     $this->assign_payment_status();
 
                 }
