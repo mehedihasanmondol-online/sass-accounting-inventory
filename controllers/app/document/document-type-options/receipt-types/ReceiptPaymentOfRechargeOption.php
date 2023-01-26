@@ -16,7 +16,7 @@ class ReceiptPaymentOfRechargeOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial") {
             $this->add_element("payment", 127, 'secondary_account');
-            $this->add_element("commission_amount", 128);
+            $this->add_element("commission amount", 128);
         }
     }
     
