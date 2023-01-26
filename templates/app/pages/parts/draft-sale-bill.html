@@ -1761,6 +1761,20 @@
                     </div>
                 </div>
                 {{/if}}
+                {{#if software_info.item_warranty}}
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-4-10">
+                            <input type="checkbox" checked data-switchery id="user_edit_warranty_switch" name="warranty_switch" value="1">
+                            <label for="user_edit_warranty_switch" class="inline-label">Warranty</label>
+                        </div>
+                        <div class="uk-width-medium-6-10">
+                            <label>Warranty day</label>
+                            <input class="md-input" type="text" name="new_item_warranty_day">
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
 
                 <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>

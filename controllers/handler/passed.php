@@ -152,6 +152,7 @@
             $_REQUEST['vat_amount'] = 0;
             $_REQUEST['vat_type'] = 'flat';
             $_REQUEST['permission_branches'] = array('all');
+
             $result = $request_instance->add()->conclusion();
             if ($result['status']){
                 $branch_item_instance = new BranchItem($request_instance->assistant->crud->connection);

@@ -979,6 +979,7 @@ altair_documents  = {
                         if (item_info.created){
                             new_created = true;
                             altair_documents.new_item_field_on(this_service);
+                            altair_uikit.reinitialize_grid_margin();
                         }
                         else{
                             Models.item_inventory_types($http,item_info,function (inventory_types) {
@@ -1164,6 +1165,8 @@ altair_documents  = {
                             category_id:this_service.find("[name='category_id']").val(),
                             group_id:this_service.find("[name='group_id']").val() || '',
                             brand:this_service.find("[name='brand']").val(),
+                            warranty_day:this_service.find("[name='new_item_warranty_day']").val() || 0,
+                            warranty_switch: this_service.find("[name='warranty_switch']").length ? (this_service.find("[name='warranty_switch']").prop("checked") ? 1 : 0) : 0,
                             vat:0,
                             vat_type:'flat'
 
