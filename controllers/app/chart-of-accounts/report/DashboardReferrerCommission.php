@@ -22,7 +22,7 @@ class DashboardReferrerCommission
         try{
             $finish = 0;
 
-            $card_data = (new ReceiptPaymentToSupplier($this->assistant->crud->connection))->dashboard_card(array(
+            $card_data = (new ReceiptExpenseOfRecharge($this->assistant->crud->connection))->dashboard_card(array(
 
             ),$this->limit,$offset);
 
