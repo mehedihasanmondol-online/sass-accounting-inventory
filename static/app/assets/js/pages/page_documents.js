@@ -4106,16 +4106,22 @@ altair_documents  = {
                                     render: {
                                         option: function(data, escape) {
                                             data.warranty_day = data.warranty_day || '';
+                                            if ($scope.document_sub_type === "sale"){
+                                                data.warranty_day += ' day';
+                                            }
                                             return  '<div class="option">' +
                                                 '' + escape(data.label) +
-                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' day </span>' +
+                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' </span>' +
                                                 '</div>';
                                         },
                                         item: function(data, escape) {
                                             data.warranty_day = data.warranty_day || '';
+                                            if ($scope.document_sub_type === "sale"){
+                                                data.warranty_day += ' day';
+                                            }
                                             return '<div class="item">' +
                                                 '' + escape(data.label) +
-                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' day </span>' +
+                                                '<span class="uk-display-block account-number">' + escape(data.warranty_day) + ' </span>' +
                                                 '</div>';
                                         }
                                     },

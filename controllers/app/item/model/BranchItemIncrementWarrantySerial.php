@@ -46,8 +46,6 @@ class BranchItemIncrementWarrantySerialDocumentView extends BranchItemIncrementW
     public $warranty_serial_name = "item_warranty_serials.warranty_serial as warranty_serial_name";
     public function __construct()
     {
-        $this->warranty_serial = "branch_item_increment_warranty_serials.warranty_serial";
         $this->document_item_row_id = "branch_item_increment_warranty_serials.document_item_row_id";
-        $this->adjusted = "branch_item_increment_warranty_serials.adjusted";
     }
 }

@@ -53,8 +53,20 @@ class BranchItemIncrement
         return $result['date'] ?? date("Y-m-d");
     }
 
+    public function get_multiple_increment_item_warranty_serials($document_item_row_ids){
+        $columns = $this->assistant->crud->columns_by_model(new \App\BranchItemIncrementWarrantySerial\Model\BranchItemIncrementWarrantySerialDocumentView());
+        $join_ids = $this->assistant->crud->sql_in_maker($document_item_row_ids);
+        $sql = "left join item_warranty_serials on  item_warranty_serials.id = branch_item_increment_warranty_serials.warranty_serial 
+        where branch_item_increment_warranty_serials.document_item_row_id in($join_ids) ";
+        $data = array(
+        );
+
+        return $this->assistant->crud->retriever("branch_item_increment_warranty_serials",$columns,$sql,$data,true);
+    }
+
     public function get_report_data($requirement=array(),$limit=0,$skip=0){
         $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
         $settings->update_required_document_property();
         $settings->update_item_additional_fields_property();
         $settings->set_manufacture_item_additional_field();
@@ -233,12 +245,14 @@ class BranchItemIncrement
         $debugger->data = $this->assistant->crud->retriever("branch_item_increments",$columns,$sql,$sql_data,true);
 
         $item_ids = array();
+        $document_item_row_ids = array();
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             $debugger->data[$index]['rate'] = $this->assistant->number->amount($item['rate']);
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
 
             $item_ids[] = $item['item_id'];
+            $document_item_row_ids[] = $item['id'];
         }
         if ($settings->item_additional_fields['parts_number']['active']) {
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
@@ -259,6 +273,22 @@ class BranchItemIncrement
 
             }
         }
+        if ($settings->item_warranty) {
+            $items_serials = (new BranchItemIncrementWarrantySerial($this->assistant->crud->connection))->get_multiple_branch_item_increment_warranty_serials($document_item_row_ids);
+            foreach ($debugger->data as $index => $item) {
+
+                $serial_names = array();
+                $filter_serials = $array_instance->query_in_array($items_serials,array("document_item_row_id" => $item['id']),true);
+                foreach ($filter_serials as $serial_item){
+                    $serial_names[] = $serial_item['warranty_serial_name'];
+
+                }
+
+                $debugger->data[$index]['warranty_serial_name'] = join(", ",$serial_names);
+
+            }
+        }
+
 
 
         $debugger->status = 1;

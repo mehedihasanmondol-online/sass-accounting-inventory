@@ -44,7 +44,6 @@ class TransferItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = bill_transfer_items.batch 
-        left join item_warranty_serials on item_warranty_serials.id = bill_transfer_items.warranty_serial 
         
         left join documents on documents.document_id = bill_transfer_items.document_id 
         where bill_transfer_items.document_id = :document_id";

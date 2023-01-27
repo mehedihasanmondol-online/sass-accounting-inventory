@@ -86,6 +86,7 @@ class ItemStockValueView extends Item {
     public $quantity = "branch_item_increments.quantity";
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
+    public $id = "branch_item_increments.id";
 
     public $batch_name = "item_batches.batch as batch_name";
     public $creator_name = "profiles.name as creator_name";
@@ -113,6 +114,7 @@ class ItemSizeStockValueView extends Item{
     public $quantity = "branch_item_increments.quantity";
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
+    public $id = "branch_item_increments.id";
 
     public $creator_name = "profiles.name as creator_name";
 
@@ -136,6 +138,7 @@ class ItemInventoryTypeStockValueView extends Item{
     public $quantity = "branch_item_increments.quantity";
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
+    public $id = "branch_item_increments.id";
 
     public $batch_name = "item_batches.batch as batch_name";
     public $creator_name = "profiles.name as creator_name";
@@ -158,6 +161,7 @@ class ItemSizeAndInventoryTypeStockValueView extends Item{
     public $quantity = "branch_item_increments.quantity";
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
+    public $id = "branch_item_increments.id";
 
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $size = "size_tag.tag as size";

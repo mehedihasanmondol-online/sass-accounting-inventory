@@ -166,6 +166,7 @@
 
                                 <th  ng-if="item_additional_fields.group.active">Group</th>
                                 <th  ng-if="item_additional_fields.batch.active">Batch</th>
+                                <th  ng-if="item_warranty">Serial</th>
                                 <th>Creator</th>
                                 <th class="">Quantity
                                     <!--<a href="stock-increment-report/stock_sort/asc"> <i class="material-icons" ng-if="stock_sort_deactivate">filter_list</i></a>-->
@@ -197,6 +198,7 @@
                                 <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
                                 <td ng-if="item_additional_fields.group.active">((row.group_name))</td>
                                 <td ng-if="item_additional_fields.batch.active">((row.batch_name))</td>
+                                <td ng-if="item_warranty">((row.warranty_serial_name))</td>
                                 <td>((row.creator_name))</td>
                                 <td>((row.quantity | readable_number))
                                     <span ng-if="!item_additional_fields.size.active">((row.unit_name))</span>

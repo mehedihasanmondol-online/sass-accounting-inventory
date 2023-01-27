@@ -42,7 +42,6 @@ class SaleChangeOutItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = invoice_delivery_change_out_items.batch 
-        left join item_warranty_serials on item_warranty_serials.id = invoice_delivery_change_out_items.warranty_serial 
         where invoice_delivery_change_out_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -109,7 +108,6 @@ class SaleChangeOutItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join item_batches on item_batches.id = invoice_delivery_change_out_items.batch 
-        left join item_warranty_serials on item_warranty_serials.id = invoice_delivery_change_out_items.warranty_serial
         
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_change_out_items.challan_id 
         left join invoice_sales on invoice_delivery_challans.document_id_of = invoice_sales.document_id  

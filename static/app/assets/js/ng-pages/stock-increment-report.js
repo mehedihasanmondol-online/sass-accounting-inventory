@@ -75,6 +75,7 @@ app.register.controller("stock_increment_report",['$scope','$http','$rootScope',
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.item_warranty = Models.software_setting_by_key("item_warranty",$rootScope);
 
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
