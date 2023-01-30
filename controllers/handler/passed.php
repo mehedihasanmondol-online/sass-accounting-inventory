@@ -545,6 +545,10 @@
         function add_brand(){
             return (new EcommercePageBrand())->add()->conclusion();
         }
+        function create_payment_url(){
+            return (new AutoTransaction())->create_payment()->conclusion();
+        }
+
 
 
 

@@ -2004,6 +2004,37 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
             },[],other,$scope);
         })
     });
+
+    $("#page_content").on("click",".bkash-payment-button",function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        let this_form = this;
+        let preview_element = $("#document_preview");
+        let document_id = preview_element.data().document_id;
+        let payment_amount = preview_element.data().payment_amount;
+        payment_amount = Number(payment_amount);
+        let input_amount = $(".payment-form [name='amount']").val();
+        input_amount = Number(input_amount);
+        if (input_amount > payment_amount){
+            Models.notify("Amount not more than "+ payment_amount);
+            return;
+        }
+        else if(input_amount <= 0){
+            Models.notify("Amount not less than 0");
+            return;
+        }
+
+        Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
+            Models.bkash_online_payment($http,{
+                amount:input_amount,
+                merchantInvoiceNumber:document_id,
+                onClosePaymentWindow:function () {
+                    altair_documents.open_document($http, $scope,document_id);
+                }
+            });
+        });
+    });
+
 };
 Models.document_payment_status = function (info={}) {
     let status = "unpaid";

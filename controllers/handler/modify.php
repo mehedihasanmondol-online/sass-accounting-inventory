@@ -476,6 +476,11 @@
 
         }
 
+        function set_token(){
+            return (new AutoTransaction())->set_token()->conclusion();
+        }
+
+
 
 
 
