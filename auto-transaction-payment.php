@@ -59,13 +59,14 @@ $close_window = 0;
             $payment_instance->update_properties($_REQUEST['paymentID']);
             if ($payment_instance->assigned){
                 if ($payment_instance->active == 0 and $_REQUEST['status'] == 'success'){
+
+                    $_REQUEST['bank_id'] = $payment_instance->bank_id;
                     $execute_payment = $payment_instance->execute_payment($_REQUEST['paymentID']);
                     if ($execute_payment->status){
                         $_REQUEST['document_id'] = $payment_instance->document_id;
                         $_REQUEST['amount'] = $payment_instance->amount;
-                        $_REQUEST['bank_id'] = $payment_instance->bank_id;
                         $_REQUEST['note'] = "From auto transaction";
-                        $_REQUEST['transaction_number'] = $execute_payment->data['trxID'];
+                        $_REQUEST['transaction_number'] = $execute_payment->data['trxID'] ?? '';
                         $payment = (new Payment($setting_instance->assistant->crud->connection))->add();
                         if ($payment->status){
                             $payment_instance->update_status($payment_instance->paymentID,1);

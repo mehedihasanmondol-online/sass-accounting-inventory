@@ -41,6 +41,6 @@ Models.auto_transaction_online_payment = function ($http,options) {
                 data:default_options
             });
         }
-    });
+    },[],{data:{bank_id:default_options.bank_id}});
 
 };

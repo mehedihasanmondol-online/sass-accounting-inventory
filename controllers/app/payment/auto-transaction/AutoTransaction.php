@@ -13,15 +13,15 @@ class AutoTransaction
 
     use \App\PaymentAutoTransaction\Model\PaymentAutoTransactionTrait;
     use ActivityActionTrait;
-
-    private $base_url = "";
-
     public $assigned = 0;
+    public $callback_url = "";
 
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\PaymentAutoTransaction\Model\PaymentAutoTransaction();
+
+        $this->callback_url = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/auto-transaction-payment.php";
 
     }
 
@@ -45,30 +45,61 @@ class AutoTransaction
         return true;
     }
 
-
-    public function set_token_session($data){
-        $_SESSION['payment_token'] = $data;
-    }
     public function get_token_session(){
         return $_SESSION['payment_token'] ?? array(
-                "token_type" => "Bearer",
-                "id_token" => "test_id_token_value",
-                "expires_in" => 3600,
-                "refresh_token" => "test_refresh_token_value",
-            );
+                "token_type" => "",
+                "id_token" => "",
+                "expires_in" => 0,
+                "refresh_token" => "",
+                );
     }
 
 
     public function set_token(){
         $debugger = new Debugger();
-        $this->set_token_session(array(
-            "token_type" => "Bearer",
-            "id_token" => "test_id_token_value",
-            "expires_in" => 3600,
-            "refresh_token" => "test_refresh_token_value",
-        ));
+        try{
+            if (!isset($_SESSION['payment_token'])){
+                $bank_id = $_REQUEST['bank_id'] ?? 0;
+                $account_head = new AccountHead($this->assistant->crud->connection);
+                $account_head->update_properties($bank_id);
+                if (!$account_head->api_configuration_type){
+                    $debugger->add_message("Api configuration required");
+                    return $debugger;
+                }
 
-        $debugger->status = 1;
+                $request_data = array(
+                    'app_key'=>$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY'],
+                    'app_secret'=>$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_SECRET']
+                );
+                $url = curl_init(rtrim($account_head->api_configuration['base_url'],'/').'/checkout/token/grant');
+                $request_data_json=json_encode($request_data);
+                $header = array(
+                    'Content-Type:application/json',
+                    'username:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_USER_NAME'],
+                    'password:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_PASSWORD']
+                );
+                curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+                curl_setopt($url,CURLOPT_CUSTOMREQUEST, "POST");
+                curl_setopt($url,CURLOPT_RETURNTRANSFER, true);
+                curl_setopt($url,CURLOPT_POSTFIELDS, $request_data_json);
+                curl_setopt($url,CURLOPT_FOLLOWLOCATION, 1);
+                curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+                $resultdata = curl_exec($url);
+                curl_close($url);
+                $obj = json_decode($resultdata,"true");
+                if (($obj['id_token'] ?? '')){
+                    $_SESSION['payment_token'] = $obj;
+                    $debugger->status = 1;
+                }
+
+            }
+            else{
+                $debugger->status = 1;
+            }
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
         return $debugger;
     }
     public function payment_create_data_validation(){
@@ -78,7 +109,6 @@ class AutoTransaction
             'amount' => 'required',
             'document_id' => 'required',
             'bank_id' => 'required',
-            'api_type' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -98,7 +128,7 @@ class AutoTransaction
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->amount = $_REQUEST['amount'] ?? $this->amount;
         $this->active = 0;
-        $this->bank_id = $_REQUEST['bank_id'] ?? $this->bank_id;;
+        $this->bank_id = $_REQUEST['bank_id'] ?? $this->bank_id;
         return true;
     }
 
@@ -113,44 +143,58 @@ class AutoTransaction
 
             $this->payment_create_form_data_collection();
 
+            $account_head = new AccountHead($this->assistant->crud->connection);
+            $account_head->update_properties($this->bank_id);
+            if (!$account_head->api_configuration_type){
+                $debugger->add_message("Api configuration required");
+                return $debugger;
+            }
 
-            $callbackURL=$this->assistant->client->main_domain();
-//            $requestbody = array(
-//                'mode' => '0011',
-//                'amount' => '10',
-//                'currency' => 'BDT',
-//                'intent' => 'sale',
-//                'payerReference' => '01770618575',
-//                'merchantInvoiceNumber' => 'commonPayment001',
-//                'callbackURL' => $callbackURL
-//            );
-//            $url = curl_init($this->base_url.'/v1.2.0-beta/tokenized/checkout/create');                     $requestbodyJson = json_encode($requestbody);
-//
-//            $header = array(
-//                'Content-Type:application/json',
-//                'Authorization:' . $this->get_token_session()['id_token'],
-//                'X-APP-Key:shared_app_key'
-//            );
-//
-//            curl_setopt($url, CURLOPT_HTTPHEADER, $header);
-//            curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
-//            curl_setopt($url, CURLOPT_RETURNTRANSFER, true);
-//            curl_setopt($url, CURLOPT_POSTFIELDS, $requestbodyJson);
-//            curl_setopt($url, CURLOPT_FOLLOWLOCATION, 1);
-//            curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-//            $resultdata = curl_exec($url);
-//            curl_close($url);
-//
 
-//            $obj = json_decode($resultdata,"true");
-//            $debugger->data = $obj['bkashURL'];
-//            $this->paymentID = $obj['paymentID'];
-//
-            $this->paymentID = (new StringAction())->generateRandomString(10);
-            $debugger->data = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/test-page.php?paymentID=".$this->paymentID;
-            $this->create();
-            $debugger->add_property("paymentID",$this->paymentID);
-            $debugger->status = 1;
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->assistant->client->logged_user_id());
+            $requestbody = array(
+                'mode' => '0011',
+                'amount' => $this->amount,
+                'currency' => 'BDT',
+                'intent' => 'sale',
+                'payerReference' => $profile_instance->mobile,
+                'merchantInvoiceNumber' => $this->document_id,
+                'callbackURL' => $this->callback_url
+            );
+
+            $url = curl_init(rtrim($account_head->api_configuration['base_url'],'/').'/checkout/create');
+            $requestbodyJson = json_encode($requestbody);
+
+            $header = array(
+                'Content-Type:application/json',
+                'Authorization:' . $this->get_token_session()['id_token'],
+                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
+            );
+
+            curl_setopt($url, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
+            curl_setopt($url, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($url, CURLOPT_POSTFIELDS, $requestbodyJson);
+            curl_setopt($url, CURLOPT_FOLLOWLOCATION, 1);
+            curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+            $resultdata = curl_exec($url);
+            curl_close($url);
+            $obj = json_decode($resultdata,"true");
+            if (($obj['bkashURL'] ?? '')){
+                $debugger->data = $obj['bkashURL'];
+                $this->paymentID = $obj['paymentID'];
+                $this->create();
+                $debugger->add_property("paymentID",$this->paymentID);
+                $debugger->status = 1;
+            }
+
+
+//            $this->paymentID = (new StringAction())->generateRandomString(10);
+//            $debugger->data = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/test-page.php?paymentID=".$this->paymentID;
+//            $this->create();
+//            $debugger->add_property("paymentID",$this->paymentID);
+//            $debugger->status = 1;
 
 
 
@@ -162,57 +206,75 @@ class AutoTransaction
 
         return $debugger;
     }
+
     public function execute_payment($paymentID){
         $debugger = new Debugger();
         try{
-            $callbackURL=$this->assistant->client->main_domain();
-//            $requestbody = array(
-//                'mode' => '0011',
-//                'amount' => '10',
-//                'currency' => 'BDT',
-//                'intent' => 'sale',
-//                'payerReference' => '01770618575',
-//                'merchantInvoiceNumber' => 'commonPayment001',
-//                'callbackURL' => $callbackURL
-//            );
-//            $url = curl_init($this->base_url.'/v1.2.0-beta/tokenized/checkout/create');                     $requestbodyJson = json_encode($requestbody);
-//
-//            $header = array(
-//                'Content-Type:application/json',
-//                'Authorization:' . $this->get_token_session()['id_token'],
-//                'X-APP-Key:shared_app_key'
-//            );
-//
-//            curl_setopt($url, CURLOPT_HTTPHEADER, $header);
-//            curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
-//            curl_setopt($url, CURLOPT_RETURNTRANSFER, true);
-//            curl_setopt($url, CURLOPT_POSTFIELDS, $requestbodyJson);
-//            curl_setopt($url, CURLOPT_FOLLOWLOCATION, 1);
-//            curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-//            $resultdata = curl_exec($url);
-//            curl_close($url);
-//
 
-//            $obj = json_decode($resultdata,"true");
-//            $debugger->data = $obj['bkashURL'];
-//            $this->paymentID = $obj['paymentID'];
-//
-            $debugger->status = 1;
-            
-            $debugger->data = array(
-                "statusCode"=> "0000",
-              "statusMessage"=> "Successful",
-              "paymentID"=> "TR0011ON1565154754797",
-              "payerReference"=> "01770618575",
-              "customerMsisdn"=> "01770618575",
-              "trxID"=> "6H7801QFYM",
-              "amount"=> "15",
-              "transactionStatus"=> "Completed",
-              "paymentExecuteTime"=> "2019-08-07T11=>15=>56=>336 GMT+0600",
-              "currency"=> "BDT",
-              "intent"=> "sale",
-              "merchantInvoiceNumber"=> "MER1231"
+            $bank_id = $_REQUEST['bank_id'] ?? 0;
+            $account_head = new AccountHead($this->assistant->crud->connection);
+            $account_head->update_properties($bank_id);
+            if (!$account_head->api_configuration_type){
+                $debugger->add_message("Api configuration required");
+                return $debugger;
+            }
+
+            $requestbody = array(
+                'paymentID' => $paymentID,
             );
+            $url = curl_init(rtrim($account_head->api_configuration['base_url'],'/').'/checkout/execute');
+            $requestbodyJson = json_encode($requestbody);
+
+            $header = array(
+                'Content-Type:application/json',
+                'Authorization:' . $this->get_token_session()['id_token'],
+                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
+            );
+
+            curl_setopt($url, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
+            curl_setopt($url, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($url, CURLOPT_POSTFIELDS, $requestbodyJson);
+            curl_setopt($url, CURLOPT_FOLLOWLOCATION, 1);
+            curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+            $resultdata = curl_exec($url);
+            curl_close($url);
+
+
+            $obj = json_decode($resultdata,"true");
+
+            if (($obj['trxID'] ?? '')){
+                $debugger->data = $obj;
+                $debugger->status = 1;
+            }
+            else{
+                $query_response = $this->query_payment($paymentID);
+                if ($query_response->status){
+                    $debugger->data = $query_response->data;
+                    $debugger->status = 1;
+                }
+            }
+
+
+
+
+//
+//            $debugger->status = 1;
+//
+//            $debugger->data = array(
+//                "statusCode"=> "0000",
+//              "statusMessage"=> "Successful",
+//              "paymentID"=> "TR0011ON1565154754797",
+//              "payerReference"=> "01770618575",
+//              "customerMsisdn"=> "01770618575",
+//              "trxID"=> "6H7801QFYM",
+//              "amount"=> "15",
+//              "transactionStatus"=> "Completed",
+//              "paymentExecuteTime"=> "2019-08-07T11=>15=>56=>336 GMT+0600",
+//              "currency"=> "BDT",
+//              "intent"=> "sale",
+//              "merchantInvoiceNumber"=> "MER1231"
+//            );
 
 
 
@@ -224,6 +286,56 @@ class AutoTransaction
 
         return $debugger;
     }
+    public function query_payment($paymentID){
+        $debugger = new Debugger();
+        try{
+
+            $bank_id = $_REQUEST['bank_id'] ?? 0;
+            $account_head = new AccountHead($this->assistant->crud->connection);
+            $account_head->update_properties($bank_id);
+            if (!$account_head->api_configuration_type){
+                $debugger->add_message("Api configuration required");
+                return $debugger;
+            }
+
+            $requestbody = array(
+                'paymentID' => $paymentID,
+            );
+            $url = curl_init(rtrim($account_head->api_configuration['base_url'],'/').'/checkout/payment/status');
+            $requestbodyJson = json_encode($requestbody);
+
+            $header = array(
+                'Content-Type:application/json',
+                'Authorization:' . $this->get_token_session()['id_token'],
+                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
+            );
+
+            curl_setopt($url, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
+            curl_setopt($url, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($url, CURLOPT_POSTFIELDS, $requestbodyJson);
+            curl_setopt($url, CURLOPT_FOLLOWLOCATION, 1);
+            curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+            $resultdata = curl_exec($url);
+            curl_close($url);
+
+
+            $obj = json_decode($resultdata,"true");
+
+            if (($obj['transactionStatus'] ?? 'Initiated') != 'Initiated' ){
+                $debugger->data = $obj;
+                $debugger->status = 1;
+            }
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception);
+        }
+
+
+
+        return $debugger;
+    }
+
 
     public function create(){
         //save PaymentAutoTransaction

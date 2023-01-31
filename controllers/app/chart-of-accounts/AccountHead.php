@@ -42,6 +42,13 @@ class AccountHead
             $this->$key = $value;
         }
 
+        if ($this->api_configuration_type){
+            $this->api_configuration = json_decode($this->api_configuration,true);
+        }
+        else{
+            $this->api_configuration = array();
+        }
+
         return true;
     }
 
