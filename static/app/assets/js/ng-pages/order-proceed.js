@@ -32,7 +32,7 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
     };
 
     $rootScope.navigator_switch = 1;
-    $rootScope.ecommerce_route = $rootScope.navigation_generator($location);;
+    $rootScope.ecommerce_route = $rootScope.navigation_generator($location);
 
     $scope.order_proceed_init = function(){
         Models.get_basic_info($http,$rootScope,function () {
@@ -162,7 +162,36 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
 
             });
 
+            $("#page_content").on("click",".bkash-payment-button",function (e) {
+                e.stopImmediatePropagation();
+                $scope.$applyAsync(function () {
+                    $rootScope.shopping_cart.auto_transaction_mode = true;
+                    $rootScope.shopping_cart.order(e,function (response) {
+                        if (response.status){
+                            Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
+                                Models.bkash_online_payment($http,{
+                                    amount:$rootScope.net_payable_amount,
+                                    merchantInvoiceNumber:response.data.document_id,
+                                    onClosePaymentWindow:function () {
+                                        $scope.$applyAsync(function () {
+                                            $rootScope.clear_cart();
+                                            $location.path("/invoice/sale/"+response.data.member_id);
+                                        });
+
+                                    }
+                                });
+                            });
+
+
+                        }
+
+                    });
+                });
+
+            });
+
             $scope.submit = function ($event) {
+                $rootScope.shopping_cart.auto_transaction_mode = false;
                 $rootScope.shopping_cart.order($event,function (response) {
                     if (response.status){
                         $location.path("/invoice/sale/"+response.data.member_id);

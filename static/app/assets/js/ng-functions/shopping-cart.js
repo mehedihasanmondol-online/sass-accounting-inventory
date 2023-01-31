@@ -1,6 +1,7 @@
 Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options = {}) {
     let default_options = {
         ecommerce_mode:false,
+        auto_transaction_mode:false,
         onInit:function () {
         },
         onCartItemsLoaded:function () {
@@ -9,6 +10,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
         onOrderButtonPress:function () {
 
         },
+
         order:function ($event,call_back=function () {}) {
             let logged_user_type = Models.logged_user_type($rootScope);
             if (!Models.logged_user_id($rootScope)){
@@ -22,6 +24,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
                 data:{
                     type_option:"sale",
                     document_type:"invoice",
+                    auto_transaction_mode:this.auto_transaction_mode,
                 }
             };
 
@@ -85,7 +88,10 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
                         $rootScope.basic_info.logged_user.name = $("[name='name']").val();
                     }
 
-                    $rootScope.clear_cart();
+                    if (!default_options.auto_transaction_mode){
+                        $rootScope.clear_cart();
+                    }
+
 
                     if (!default_options.ecommerce_mode){
                         $(".pos-payment-button").text("Payment");

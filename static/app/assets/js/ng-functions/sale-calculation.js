@@ -455,7 +455,6 @@ Models.courier_charge_calculation = function($rootScope){
     let courier_instance = Models.get_selectize_instance(".courier-selectize");
     if (courier_instance){
         let rules = $(courier_instance.$input).data("rules");
-
         if (rules !== undefined && rules.length){
 
             for (let item of $rootScope.cart){
@@ -518,6 +517,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
                     let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,null);
                     if (full_data){
                         items_for_offline.push(line_total_calculation);
+
                     }
 
                     actual_total_price += line_total_calculation.line_total;
@@ -533,6 +533,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
                     total_bonus_amount += line_total_calculation.bonus_amount;
                     item_info.bonus_amount = line_total_calculation.bonus_amount;
                     item_info.bonus_quantity = line_total_calculation.bonus_quantity;
+                    item_info.flat_quantity = line_total_calculation.flat_quantity;
 
 
                 }

@@ -169,3 +169,15 @@
 .xzoom-preview{
     z-index: 99;
 }
+
+.bkash-payment-button {
+    background: url("/static/app/assets/icons/payments/bkash.png");
+    background-size: cover;
+    height: 50px;
+    width: 80px;
+}
+
+.bkash-payment-button:hover {
+    background: url("/static/app/assets/icons/payments/bkash.png");
+    background-size: cover;
+}

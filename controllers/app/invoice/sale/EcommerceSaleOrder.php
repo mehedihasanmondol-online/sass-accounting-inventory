@@ -13,6 +13,7 @@ class EcommerceSaleOrder
     public $document_id = "";
     public $amount = "";
     public $items = array();
+    public $auto_payment_transaction = false;
 
     public function __construct($connection = null)
     {
@@ -39,6 +40,10 @@ class EcommerceSaleOrder
             "area" => "required",
             "shipping_address" => "required",
         ];
+        $this->auto_payment_transaction = $_REQUEST['auto_transaction_mode'] ?? false;
+        if ($this->auto_payment_transaction){
+            unset($rules['bank_id']);
+        }
         $rules = array_merge($rules,$update_rules);
 
         $validation = $validation_instance->validate($rules,array(
@@ -99,6 +104,7 @@ class EcommerceSaleOrder
         $debugger = new Debugger();
 
         try{
+
             $validation = $this->form_data_validator();
             if (!$validation->status){
                 $debugger->merge_issues_from_other($validation);
@@ -112,7 +118,10 @@ class EcommerceSaleOrder
                     $sale = $this->add_sale();
                     if ($sale->status){
                         $debugger->data = $sale->data;
-                        $payment = $this->add_payment();
+                        if (!$this->auto_payment_transaction){
+                            $payment = $this->add_payment();
+                        }
+
                     }
                     else{
                         $debugger->merge_issues_from_other($sale);

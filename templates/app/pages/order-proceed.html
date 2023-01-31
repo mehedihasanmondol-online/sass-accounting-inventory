@@ -21,63 +21,61 @@
                                 <textarea class="md-input" name="shipping_address" required id="shipping_address" ></textarea>
                             </div>
                             <div class="uk-width-medium-1-2">
-                                <div class="uk-grid" data-uk-grid-margin="">
-                                    <div class="uk-width-medium-1-1">
-                                        <select class="courier-selectize uk-margin-small-left " name="courier">
-                                            <option value="">Courier</option>
-                                        </select>
-                                    </div>
-                                    <div class="uk-width-medium-1-1">
-                                        <select name="area" class="location-selectize">
-                                            <option value="">Location</option>
-                                        </select>
-                                    </div>
-                                </div>
+                                <select class="courier-selectize uk-margin-small-left " name="courier">
+                                    <option value="">Courier</option>
+                                </select>
                             </div>
                             <div class="uk-width-medium-1-2">
-                                <div class="uk-grid" data-uk-grid-margin="">
-                                    <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Payment method">
-                                        <select class="payment-method-selectize" name="bank_id">
-                                            <option value="">Payment method</option>
-                                        </select>
-                                    </div>
-                                    <div class="uk-width-medium-1-1 uk-margin-top uk-hidden reconciliation-box">
-                                        <div class="bank-details uk-margin-top uk-hidden">
-                                            <div class="uk-hidden uk-grid reconciliation" data-uk-grid-margin>
-                                                <div class="uk-width-medium-1-2">
-                                                    <label>Check date</label>
-                                                    <input class="md-input" name="check_date" type="text" value="" data-uk-datepicker="{format:'YYYY-MM-DD'}">
-                                                </div>
-                                                <div class="uk-width-medium-1-2">
-                                                    <label>Check number</label>
-                                                    <input class="md-input" name="transaction_number" type="text" value="" >
-                                                </div>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Payment note</label>
-                                                    <input class="md-input" name="note" type="text" value="" >
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="mobile-bank-details uk-margin-top uk-hidden">
-                                            <div class="uk-grid reconciliation uk-hidden" data-uk-grid-margin>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Transaction number</label>
-                                                    <input class="md-input" name="transaction_number" type="text" value="" >
-                                                </div>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Payment note</label>
-                                                    <input class="md-input" name="note" type="text" value="" >
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="uk-width-10-10 uk-text-right left-padding-remove" style="padding-right:5px" ng-include="'templates/app/body-parts/cart-calculation.html?version=((AppVersion))'">
-
+                                <select name="area" class="location-selectize">
+                                    <option value="">Location</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-medium-1-2">
+                                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Payment method">
+                                    <select class="payment-method-selectize" name="bank_id">
+                                        <option value="">Payment method</option>
+                                    </select>
+                                    <div>
+                                        <button type="button"  class="md-btn bkash-payment-button"  ></button>
                                     </div>
                                 </div>
+                                <div class="uk-width-medium-1-1 uk-margin-top uk-hidden reconciliation-box">
+                                    <div class="bank-details uk-margin-top uk-hidden">
+                                        <div class="uk-hidden uk-grid reconciliation" data-uk-grid-margin>
+                                            <div class="uk-width-medium-1-2">
+                                                <label>Check date</label>
+                                                <input class="md-input" name="check_date" type="text" value="" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                                            </div>
+                                            <div class="uk-width-medium-1-2">
+                                                <label>Check number</label>
+                                                <input class="md-input" name="transaction_number" type="text" value="" >
+                                            </div>
+                                            <div class="uk-width-medium-1-1">
+                                                <label>Payment note</label>
+                                                <input class="md-input" name="note" type="text" value="" >
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mobile-bank-details uk-margin-top uk-hidden">
+                                        <div class="uk-grid reconciliation uk-hidden" data-uk-grid-margin>
+                                            <div class="uk-width-medium-1-1">
+                                                <label>Transaction number</label>
+                                                <input class="md-input" name="transaction_number" type="text" value="" >
+                                            </div>
+                                            <div class="uk-width-medium-1-1">
+                                                <label>Payment note</label>
+                                                <input class="md-input" name="note" type="text" value="" >
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
+                            <div class="uk-width-medium-1-2 uk-text-right left-padding-remove" style="padding-right:5px" ng-include="'templates/app/body-parts/cart-calculation.html?version=((AppVersion))'">
+
+                            </div>
+
+
                             <div class="uk-width-medium-1-1">
                                 <button class="md-btn md-btn-primary">Proceed</button>
                             </div>

@@ -323,6 +323,7 @@ class BranchItemPosView {
     public $promotion_start_time = "items.promotion_start_time";
     public $promotion_end_time = "items.promotion_end_time";
     public $url_name = "items.url_name";
+    public $weight_per_unit = "items.weight_per_unit";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
