@@ -170,14 +170,9 @@
     z-index: 99;
 }
 
-.bkash-payment-button {
+.bkash-payment-button,.bkash-payment-button:hover,.bkash-payment-button:active,.bkash-payment-button:focus    {
     background: url("/static/app/assets/icons/payments/bkash.png");
     background-size: cover;
     height: 50px;
     width: 80px;
-}
-
-.bkash-payment-button:hover {
-    background: url("/static/app/assets/icons/payments/bkash.png");
-    background-size: cover;
 }

@@ -3074,8 +3074,7 @@ Models.activity_template = function (data,$rootScope) {
     }
 };
 Models.compiler = function (html,data) {
-    let template_name = Handlebars.compile(html)(data);
-    return template_name;
+    return Handlebars.compile(html)(data);
 };
 
 Models.unique_array = function (a) {

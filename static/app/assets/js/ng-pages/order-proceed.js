@@ -172,13 +172,16 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                                 Models.bkash_online_payment($http,{
                                     amount:$rootScope.net_payable_amount,
                                     merchantInvoiceNumber:response.data.document_id,
-                                    onClosePaymentWindow:function () {
+                                    onSuccessPayment:function () {
                                         $scope.$applyAsync(function () {
                                             $rootScope.clear_cart();
                                             $location.path("/invoice/sale/"+response.data.member_id);
                                         });
+                                    },
+                                    onFailPayment:function () {
+                                        Models.notify("Payment failed! Retry again")
+                                    },
 
-                                    }
                                 });
                             });
 

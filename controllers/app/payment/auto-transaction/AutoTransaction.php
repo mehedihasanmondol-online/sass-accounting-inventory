@@ -147,6 +147,7 @@ class AutoTransaction
             $this->paymentID = (new StringAction())->generateRandomString(10);
             $debugger->data = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/test-page.php?paymentID=".$this->paymentID;
             $this->create();
+            $debugger->add_property("paymentID",$this->paymentID);
             $debugger->status = 1;
 
 

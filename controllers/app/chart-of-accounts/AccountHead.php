@@ -14,6 +14,16 @@ class AccountHead
     use \App\AccountHead\Model\AccountHeadTrait;
     public $auto_map = false;
 
+    public $api_configuration_models = array(
+        "bkash" => array(
+            "base_url" ,
+            "BKASH_CHECKOUT_URL_USER_NAME",
+            "BKASH_CHECKOUT_URL_PASSWORD",
+            "BKASH_CHECKOUT_URL_APP_KEY",
+            "BKASH_CHECKOUT_URL_APP_SECRET",
+        )
+    );
+
     public function __construct($connection=null)
     {
         $this->model = new App\AccountHead\Model\AccountHead();
@@ -34,6 +44,7 @@ class AccountHead
 
         return true;
     }
+
     public function get_accounts_head(){
         return $this->assistant->crud->object_vars_by_model(new App\AccountHead\Model\AccountHeadView(),$this);
     }
@@ -229,6 +240,7 @@ class AccountHead
                 "id" => $item['id']
             )));
             $result[$index]['last_transaction'] = $item['last_transaction'] ? $this->assistant->time->text_date_time("",$item['last_transaction']) : '';
+            $result[$index]['api_configuration'] = json_decode($item['api_configuration'] ?? "{}",true);
 
         }
 
@@ -490,6 +502,7 @@ class AccountHead
                 $debugger_instance->add_property("id",$this->id);
                 if (!$debugger_instance->issue_found()){
 
+                    $this->api_configuration = json_decode($this->api_configuration,true);
                     $debugger_instance->data = $this->get_accounts_head();
 
                     $debugger_instance->status = 1;
@@ -557,8 +570,15 @@ class AccountHead
         $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
         $this->bank_type = $_REQUEST['bank_type'] ?? $this->bank_type;
         $this->auto_map = $_REQUEST['auto_map'] ?? $this->auto_map;
+        $this->api_configuration_type = $_REQUEST['api_configuration_type'] ?? $this->api_configuration_type;
         $this->active = 1;
         $this->time = $this->assistant->time->current_time_stamp();
+
+        $configuration = array();
+        foreach (($this->api_configuration_models[$this->api_configuration_type] ?? array()) as $key){
+            $configuration[$key] = $_REQUEST[$key];
+        }
+        $this->api_configuration = json_encode($configuration);
 
         return true;
     }
@@ -741,6 +761,23 @@ class AccountHead
         $debugger->status = 1;
         return $debugger;
 
+    }
+
+    public function get_payment_configurations(){
+        $debugger = new Debugger();
+        try{
+            $account_head_settings = new AccountHeadSettings($this->assistant->crud->connection);
+            $account_head_settings->update_property();
+            $debugger->data = array(
+                "bkash" => $account_head_settings->bkash
+            );
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+
+        return $debugger;
     }
 
 }

@@ -263,11 +263,37 @@
                         <div class="uk-accordion accounts-head" data-uk-accordion="{showfirst: false}">
                             <h3 class="uk-accordion-title">Other</h3>
                             <div class="uk-accordion-content">
-                                <div class="uk-margin-large-bottom">
+                                <div class="uk-margin-bottom">
                                     <label>Bank type</label>
                                     <select class="bank-type-selectize" name="bank_type" data-default-value="{{bank_type}}">
                                         <option value="">Type</option>
                                     </select>
+                                </div>
+
+                                <div class="uk-margin-large-bottom">
+                                    <label>Account Configuration</label>
+                                    <div data-uk-tooltip="" title="Configuration type">
+                                        <select class="api-cofiguration-type-selectize" name="api_configuration_type" data-default-value="{{api_configuration_type}}">
+                                            <option value="">Configuration type</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="api-configuration uk-margin-top">
+                                        {{#ifCond api_configuration_type '!==' ''}}
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            {{#each api_configuration}}
+                                            <div class="uk-width-medium-1-1">
+                                                <label>{{@key}}</label>
+                                                <input type="text" class="md-input" name="{{@key}}" value="{{this}}">
+                                            </div>
+                                            {{/each}}
+                                        </div>
+
+                                        {{/ifCond}}
+                                    </div>
+
+
+
                                 </div>
 
                             </div>
@@ -307,5 +333,18 @@
             </div>
         </div>
     </form>
+</script>
+
+<script type="api-configuration-template" class="api-configuration-template">
+    <div class="uk-grid" data-uk-grid-margin="">
+        {{#each keys}}
+        <div class="uk-width-medium-1-1">
+            <label>{{this}}</label>
+            <input type="text" class="md-input" name="{{this}}" value="">
+        </div>
+
+        {{/each}}
+    </div>
+
 </script>
 

@@ -4,7 +4,15 @@ Models.bkash_online_payment = function ($http,options) {
         merchantInvoiceNumber:"",
         onClosePaymentWindow:function () {
             
-        }
+        },
+        onSuccessPayment:function () {
+
+        },
+        onFailPayment:function () {
+
+        },
+
+
     };
 
     Object.assign(default_options,options);
@@ -15,6 +23,15 @@ Models.bkash_online_payment = function ($http,options) {
                 if (response.status) {
                     let payment_window = window.open(response.data, "_blank", "width=400");
                     payment_window.addEventListener("beforeunload",function () {
+                        Models.request_sender($http,"get","get_auto_transaction",function (auto_transaction) {
+                            if (auto_transaction.data == 1){
+                                default_options.onSuccessPayment();
+                            }
+                            else{
+                                default_options.onFailPayment();
+                            }
+                        },["'"+response.paymentID+"'"]);
+
                         default_options.onClosePaymentWindow();
                     });
                 }

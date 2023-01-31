@@ -2017,6 +2017,24 @@
             return (new Referrer())->referrer_wallet_data();
         }
 
+        function get_payment_configuration_models(){
+            $debugger = new Debugger();
+            $debugger->data = (new AccountHead())->api_configuration_models;
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
+        function get_auto_transaction($paymentID){
+            $debugger = new Debugger();
+            $auto_transaction = new AutoTransaction();
+            $auto_transaction->update_properties($paymentID);
+            $debugger->data = $auto_transaction->active;
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
 
 
     }

@@ -18,6 +18,8 @@ trait AccountHeadTrait{
     public $active = "";
     public $time = "";
     public $bank_type = "";
+    public $api_configuration = "";
+    public $api_configuration_type = "";
 
 }
 
@@ -48,6 +50,8 @@ class AccountHeadView extends AccountHead {
         $this->description = "accounts_heads.description";
         $this->bank_type = "accounts_heads.bank_type";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
+        $this->api_configuration_type = "accounts_heads.api_configuration_type";
+        $this->api_configuration = "accounts_heads.api_configuration";
     }
 }
 
@@ -153,6 +157,8 @@ class AccountHeadListNormalMapView extends AccountHead {
         $this->description = "accounts_heads.description";
         $this->business_type_id = "accounts_heads.business_type_id";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
+        $this->api_configuration_type = "accounts_heads.api_configuration_type";
+        $this->api_configuration = "accounts_heads.api_configuration";
     }
 }
 
@@ -186,4 +192,9 @@ class AccountTypesView extends AccountHead {
     }
 }
 
+
+
+class AccountHeadSettingPropertyView{
+    public $bkash = true;
+}
 
