@@ -91,6 +91,9 @@ class AutoTransaction
                     $_SESSION['payment_token'] = $obj;
                     $debugger->status = 1;
                 }
+                else{
+                    $debugger->add_error($account_head->api_configuration_type." payment token create failed!");
+                }
 
             }
             else{
@@ -187,6 +190,9 @@ class AutoTransaction
                 $this->create();
                 $debugger->add_property("paymentID",$this->paymentID);
                 $debugger->status = 1;
+            }
+            else{
+                $debugger->add_error($account_head->api_configuration_type." payment create failed!");
             }
 
 
