@@ -1,7 +1,9 @@
-Models.bkash_online_payment = function ($http,options) {
+Models.auto_transaction_online_payment = function ($http,options) {
     let default_options = {
         amount:0,
-        merchantInvoiceNumber:"",
+        document_id:"",
+        api_type:"",
+        bank_id:"",
         onClosePaymentWindow:function () {
             
         },

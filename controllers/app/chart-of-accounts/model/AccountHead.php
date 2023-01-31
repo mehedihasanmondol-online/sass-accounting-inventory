@@ -99,6 +99,7 @@ class AccountHeadBankCashView extends AccountHead {
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
         $this->bank_type = "accounts_heads.bank_type";
         $this->description = "accounts_heads.description";
+        $this->api_configuration_type = "accounts_heads.api_configuration_type";
     }
 }
 
@@ -193,8 +194,4 @@ class AccountTypesView extends AccountHead {
 }
 
 
-
-class AccountHeadSettingPropertyView{
-    public $bkash = true;
-}
 

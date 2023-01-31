@@ -170,9 +170,13 @@
     z-index: 99;
 }
 
-.bkash-payment-button,.bkash-payment-button:hover,.bkash-payment-button:active,.bkash-payment-button:focus    {
-    background: url("/static/app/assets/icons/payments/bkash.png");
-    background-size: cover;
+.auto-payment-transaction-button {
     height: 50px;
     width: 80px;
 }
+
+.auto-payment-transaction-button[data-api-type='bkash'],.auto-payment-transaction-button[data-api-type='bkash']:hover,.auto-payment-transaction-button[data-api-type='bkash']:active,.auto-payment-transaction-button[data-api-type='bkash']:focus    {
+    background: url("/static/app/assets/icons/payments/bkash.png");
+    background-size: cover;
+}
+

@@ -68,6 +68,38 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     },
                     cash:false,
                     reconciliation_required:true,
+                    auto_transaction_mode:true,
+                    onClickAutoTransaction:function (api_type,bank_id,e) {
+
+                        $scope.$applyAsync(function () {
+                            $rootScope.shopping_cart.auto_transaction_mode = true;
+                            $rootScope.shopping_cart.order(e,function (response) {
+                                if (response.status){
+                                    Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
+                                        Models.auto_transaction_online_payment($http,{
+                                            amount:$rootScope.net_payable_amount,
+                                            document_id:response.data.document_id,
+                                            bank_id,
+                                            api_type,
+                                            onSuccessPayment:function () {
+                                                $scope.$applyAsync(function () {
+                                                    $rootScope.clear_cart();
+                                                    $location.path("/invoice/sale/"+response.data.member_id);
+                                                });
+                                            },
+                                            onFailPayment:function () {
+                                                Models.notify("Payment failed! Retry again")
+                                            },
+
+                                        });
+                                    });
+
+
+                                }
+
+                            });
+                        });
+                    }
                 });
 
                 Models.custom_selectize(".location-selectize",{

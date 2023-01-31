@@ -749,7 +749,11 @@ Models.payment_selectize = function($http,$rootScope,options={}){
         onChange:function () {
 
         },
+        onClickAutoTransaction:function(){
+
+        },
         cash:true,
+        auto_transaction_mode:false,
         reconciliation_required:false
 
     };
@@ -781,6 +785,28 @@ Models.payment_selectize = function($http,$rootScope,options={}){
                         bank.account_number = "";
                     }
                     instance.addOption(bank);
+                }
+
+                if (default_options.auto_transaction_mode){
+                    let api_based_banks = Models.filter_in_array(bank_cashes,{api_configuration_type:""},true,true);
+                    if (api_based_banks.length){
+                        let button_content = "<div>";
+                        api_based_banks.forEach(function (item) {
+                            button_content += "<button class='auto-payment-transaction-button md-btn' type='button' data-api-type='"+item.api_configuration_type+"' data-bank-id='"+item.id+"'>"
+                        });
+
+                        button_content += "</div>";
+
+                        $(instance.$input).parent().append(button_content);
+
+                        $("#page_content").on("click",".auto-payment-transaction-button",function (e) {
+                            e.stopImmediatePropagation();
+                            default_options.onClickAutoTransaction($(this).attr("data-api-type"),$(this).attr("data-bank-id"),e);
+
+                        });
+
+                    }
+
                 }
 
                 altair_uikit.reinitialize_grid_margin();

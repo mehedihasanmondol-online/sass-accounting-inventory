@@ -76,7 +76,9 @@ class AutoTransaction
         $validation_instance = new DataValidator();
         $rules = [
             'amount' => 'required',
-            'merchantInvoiceNumber' => 'required',
+            'document_id' => 'required',
+            'bank_id' => 'required',
+            'api_type' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -93,10 +95,10 @@ class AutoTransaction
     }
 
     public function payment_create_form_data_collection(){
-        $this->document_id = $_REQUEST['merchantInvoiceNumber'] ?? $this->document_id;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->amount = $_REQUEST['amount'] ?? $this->amount;
         $this->active = 0;
-        $this->bank_id = 105;
+        $this->bank_id = $_REQUEST['bank_id'] ?? $this->bank_id;;
         return true;
     }
 
