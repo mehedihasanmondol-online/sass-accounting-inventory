@@ -273,6 +273,9 @@ class AutoTransaction
                     $debugger->data = $query_response->data;
                     $debugger->status = 1;
                 }
+                else{
+                    $debugger->merge_issues_from_other($query_response);
+                }
             }
 
 
