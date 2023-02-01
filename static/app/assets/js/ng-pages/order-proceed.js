@@ -88,7 +88,11 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                                                 });
                                             },
                                             onFailPayment:function () {
-                                                Models.notify("Payment failed! Retry again")
+                                                Models.notify("Payment failed! Retry again by invoice");
+                                                $scope.$applyAsync(function () {
+                                                    $rootScope.clear_cart();
+                                                    $location.path("/invoice/sale/"+response.data.member_id);
+                                                });
                                             },
 
                                         });

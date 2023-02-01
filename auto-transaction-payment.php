@@ -78,6 +78,7 @@ $close_window = 0;
                         }
                     }
                     else{
+                        $payment_instance->update_status($payment_instance->paymentID,3);
                         $payment_instance->assistant->print_array($execute_payment->conclusion());
                     }
 
