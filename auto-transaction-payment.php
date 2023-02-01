@@ -50,10 +50,10 @@ $close_window = 0;
             $page_messages = array(
                     "success" => "Payment done",
                     "failure" => "Payment failed",
-                    "done" => "Payment done",
                     "invalid" => "invalid Id",
                     "already_paid" => "Already paid",
-                    "cancel" => "Payment canceled"
+                    "cancel" => "Payment canceled",
+                    "unwanted" => "Unwanted failed"
             );
             $payment_instance = new AutoTransaction($setting_instance->assistant->crud->connection);
             $payment_instance->update_properties($_REQUEST['paymentID']);
@@ -80,13 +80,16 @@ $close_window = 0;
 
                 }
                 elseif ($payment_instance->active == 0 and $_REQUEST['status'] == 'failure'){
-                    echo $page_messages['success'];
+                    echo $page_messages['failure'];
                 }
                 elseif ($payment_instance->active == 0 and $_REQUEST['status'] == 'cancel'){
                     echo $page_messages['cancel'];
                 }
                 elseif ($payment_instance->active == 1){
                     echo $page_messages['already_paid'];
+                }
+                else{
+                    echo $page_messages['unwanted'];
                 }
 
 
