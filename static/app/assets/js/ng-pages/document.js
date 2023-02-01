@@ -445,7 +445,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.public_view){
                                         $scope.document_add_permission = false;
-                                        md_list.addClass("uk-hidden");
+                                        if (!$rootScope.logged_user_type) {
+                                            md_list.addClass("uk-hidden");
+                                        }
                                         if ($rootScope.logged_user_type === "customer" || !$rootScope.logged_user_type){
                                             $rootScope.public_document_view = 1;
                                             $rootScope.shortcut_important_list_switch = 1;

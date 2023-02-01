@@ -21,32 +21,19 @@ Models.auto_transaction_online_payment = function ($http,options) {
             Models.request_sender($http,"post","create_payment_url",function (response) {
                 if (response.status) {
                     window.open(response.data, "_blank", "width=400");
-
-                    let before_interval = Models.filter_in_array(Models.intervals,{key:"payment_check_interval"});
-                    if (before_interval){
-                        clearInterval(before_interval.id);
-                    }
-
-                    let payment_check_interval = setInterval(function () {
+                    setTimeout(function () {
                         Models.request_sender($http,"get","get_auto_transaction",function (auto_transaction) {
                             if (auto_transaction.data == 1){
-                                clearInterval(payment_check_interval);
                                 default_options.onSuccessPayment();
                             }
                             else if (auto_transaction.data == 0){
-
+                                default_options.onFailPayment();
                             }
                             else{
-                                clearInterval(payment_check_interval);
                                 default_options.onFailPayment();
                             }
                         },["'"+response.paymentID+"'"]);
-                    },2000);
-
-                    Models.intervals.push({
-                        key:"payment_check_interval",
-                        id:payment_check_interval
-                    });
+                    },1000);
 
                 }
             },[],{

@@ -173,6 +173,7 @@ class SaleDocumentCustomPropertyView{
     public $payment_switch = 0;
     public $review_customization = 0;
     public $dbid = 0;
+    public $public_payment_switch = 0;
     public $payment_button_text = 'Collection';
 }
 

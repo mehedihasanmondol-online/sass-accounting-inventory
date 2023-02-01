@@ -276,6 +276,8 @@ class Sale
             }
 
 
+
+
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
@@ -337,6 +339,10 @@ class Sale
 
         if (!($document_action_permissions['payment'] ?? 0)){
             $sale_document_custom_property_view->payment_switch = 0;
+        }
+
+        if ($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()){
+            $sale_document_custom_property_view->public_payment_switch = $sale_document_custom_property_view->payment_amount > 0 ? 1 : 0;
         }
 
         $result = array();

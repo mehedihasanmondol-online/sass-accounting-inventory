@@ -3645,12 +3645,16 @@ altair_documents  = {
 
 
         if ($scope.public_view && document_id){
-            let before_public_view_item = $(".md-list li.public-view");
-            if (before_public_view_item.length){
-                before_public_view_item.remove();
+            if (!$(".md-list li a[data-document-id='"+document_id+"']").length){
+                let before_public_view_item = $(".md-list li.public-view");
+                if (before_public_view_item.length){
+                    before_public_view_item.remove();
+                }
+
+                let new_list_item = "<li><a href='#' class='md-list-content' data-document-id='"+document_id+"'>View document</a> </li>";
+                $(".md-list").append(new_list_item);
             }
-            let new_list_item = "<li><a href='#' class='md-list-content' data-document-id='"+document_id+"'>View document</a> </li>";
-            $(".md-list").append(new_list_item);
+
         }
         let show_document = function(element) {
             let $this = element;
@@ -3718,7 +3722,45 @@ altair_documents  = {
 
 
                 $window.resize();
-                Models.payment_form("",$http,$scope);
+
+
+
+                if ((data.public_payment_switch || 0)){
+                    Models.payment_selectize($http,$scope.root,{
+                        cash:false,
+                        auto_transaction_mode:true,
+                        only_auto_transaction:true,
+                        onClickAutoTransaction:function (api_type,bank_id,e) {
+                            $scope.$applyAsync(function () {
+                                Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
+                                    Models.auto_transaction_online_payment($http,{
+                                        amount:data.payment_amount,
+                                        document_id:data.document_id,
+                                        bank_id,
+                                        api_type,
+                                        onSuccessPayment:function () {
+                                            altair_documents.open_document($http,$scope,data.document_id);
+
+                                            let color_class = Models.payment_status_class(1);
+                                            let status_name = Models.get_payment_status($scope.root,1);
+                                            let status_element = $("[data-document-id="+data.document_id+"]").find(".payment-status");
+                                            Models.remove_badge_class(status_element);
+                                            status_element.addClass(color_class).text(status_name);
+                                        },
+                                        onFailPayment:function () {
+
+                                        },
+
+                                    });
+                                });
+                            });
+                        }
+                    });
+                }
+                else{
+                    Models.payment_form("",$http,$scope);
+                }
+
                 
                 if (Number(data.document_type_option) === 29 || Number(data.document_type_option) === 30){
                     $(".adjustment-payment-adjustment").click(function () {
