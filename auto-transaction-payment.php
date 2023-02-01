@@ -77,6 +77,9 @@ $close_window = 0;
                             $payment_instance->assistant->print_array($payment->conclusion());
                         }
                     }
+                    else{
+                        $payment_instance->assistant->print_array($execute_payment->conclusion());
+                    }
 
                 }
                 elseif ($payment_instance->active == 0 and $_REQUEST['status'] == 'failure'){
