@@ -284,7 +284,7 @@ class Setting
     }
 
     function update_dbid_property(){
-        $this->store_locator = array(
+        $this->dbid = array(
             "active" => 0,
             "id" => '',
         );
