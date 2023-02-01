@@ -70,6 +70,7 @@ $close_window = 0;
                         $_REQUEST['note'] = "From auto transaction";
                         $_REQUEST['transaction_number'] = $execute_payment->data['trxID'] ?? '';
                         $payment = (new Payment($setting_instance->assistant->crud->connection))->add();
+                        $setting_instance->assistant->print_array($payment->data);
                         if ($payment->status){
                             $payment_instance->update_status($payment_instance->paymentID,1);
                             echo $page_messages['success'];
