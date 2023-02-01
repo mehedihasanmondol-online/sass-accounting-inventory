@@ -200,6 +200,7 @@ class AutoTransaction
             if (($obj['bkashURL'] ?? '')){
                 $debugger->data = $obj['bkashURL'];
                 $this->paymentID = $obj['paymentID'];
+                $this->assistant->crud->connection = (new Connection())->connection;
                 $this->create();
                 $debugger->add_property("paymentID",$this->paymentID);
                 $debugger->status = 1;
