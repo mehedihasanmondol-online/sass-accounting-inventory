@@ -342,7 +342,7 @@ class AutoTransaction
 
             $obj = json_decode($resultdata,"true");
 
-            if (($obj['transactionStatus'] ?? 'Initiated') != 'Initiated' ){
+            if (($obj['transactionStatus'] ?? 'Initiated') == 'Completed' ){
                 $debugger->data = $obj;
                 $debugger->status = 1;
             }
