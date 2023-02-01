@@ -8,7 +8,7 @@ $assistant = new CommonAssistant();
 
 
 $bank_id = $_REQUEST['bank_id'] ?? 0;
-$account_head = new AccountHead($this->assistant->crud->connection);
+$account_head = new AccountHead($assistant->crud->connection);
 $account_head->update_properties($bank_id);
 
 $request_data = array(
