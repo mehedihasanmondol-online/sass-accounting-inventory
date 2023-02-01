@@ -63,6 +63,7 @@ $close_window = 0;
 
                     $_REQUEST['bank_id'] = $payment_instance->bank_id;
                     $execute_payment = $payment_instance->execute_payment($_REQUEST['paymentID']);
+                    $setting_instance->assistant->print_array($execute_payment->data);
                     if ($execute_payment->status){
                         $_REQUEST['document_id'] = $payment_instance->document_id;
                         $_REQUEST['amount'] = $payment_instance->amount;
