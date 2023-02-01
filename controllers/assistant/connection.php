@@ -9,8 +9,8 @@
 class Connection extends db
 {
     protected $host_of_db;
-    protected $name_of_db;
-    protected $name_of_db_user;
+    public $name_of_db;
+    public $name_of_db_user;
     protected $password_of_user;
     protected $db_engine = "mysql";
     public $connection;

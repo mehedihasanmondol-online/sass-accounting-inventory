@@ -18,7 +18,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     }
 }
 $close_window = 0;
-
+$setting_instance->assistant->print_array((new Connection())->name_of_db);
 ?>
 
 <!doctype html>
