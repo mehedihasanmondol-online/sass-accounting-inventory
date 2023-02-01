@@ -196,6 +196,7 @@ class AutoTransaction
             else{
                 $debugger->add_error($account_head->api_configuration_type." payment create failed!");
                 $debugger->add_property("Curl response",$resultdata);
+                $debugger->add_property("token_id",$this->get_token_session()['id_token']);
             }
 
 
