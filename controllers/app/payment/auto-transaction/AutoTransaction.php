@@ -174,7 +174,7 @@ class AutoTransaction
             $header = array(
                 'Content-Type:application/json',
                 'Authorization:' . $this->get_token_session()['id_token'],
-                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
+//                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
             );
 
             curl_setopt($url, CURLOPT_HTTPHEADER, $header);
