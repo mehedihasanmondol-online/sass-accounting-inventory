@@ -329,7 +329,7 @@ class Payment
     public function document_data_collection(){
         $this->payment_document_info->update_properties($this->document_id_of);
         $this->receiver_id = $this->payment_document_info->receiver_id;
-
+        $this->assistant->print_array($this->document_id_of);
         if ($this->payment_document_info->active == 2){
             throw new Exception("Document deleted");
         }
