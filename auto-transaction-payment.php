@@ -18,7 +18,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     }
 }
 $close_window = 0;
-$setting_instance->assistant->print_array((new Connection())->name_of_db);
+
 ?>
 
 <!doctype html>
@@ -57,6 +57,7 @@ $setting_instance->assistant->print_array((new Connection())->name_of_db);
             );
             $payment_instance = new AutoTransaction($setting_instance->assistant->crud->connection);
             $payment_instance->update_properties($_REQUEST['paymentID']);
+            $setting_instance->assistant->print_array($payment_instance->paymentID);
             if ($payment_instance->assigned){
                 if ($payment_instance->active == 0 and $_REQUEST['status'] == 'success'){
 
