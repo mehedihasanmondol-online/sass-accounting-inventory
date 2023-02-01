@@ -174,7 +174,7 @@ class AutoTransaction
             $header = array(
                 'Content-Type:application/json',
                 'Authorization:' . $this->get_token_session()['id_token'],
-//                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
+                'X-APP-Key:'.$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY ']
             );
 
             curl_setopt($url, CURLOPT_HTTPHEADER, $header);
@@ -196,7 +196,7 @@ class AutoTransaction
             else{
                 $debugger->add_error($account_head->api_configuration_type." payment create failed!");
                 $debugger->add_property("Curl response",$resultdata);
-                $debugger->add_property("token_id",$this->get_token_session()['id_token']);
+                $debugger->add_property("curl header",$header);
             }
 
 
