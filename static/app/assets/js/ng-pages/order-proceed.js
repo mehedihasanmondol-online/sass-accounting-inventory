@@ -117,12 +117,17 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
 
                                 }
 
-                                $rootScope.calculate();
+                                $scope.$applyAsync(function () {
+                                    $rootScope.calculate();
+                                });
+
                             });
                         }
                         else{
                             $(instance.$input).data("rules",[]);
-                            $rootScope.calculate();
+                            $scope.$applyAsync(function () {
+                                $rootScope.calculate();
+                            });
 
                         }
                     }
