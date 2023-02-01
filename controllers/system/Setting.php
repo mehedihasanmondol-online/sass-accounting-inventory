@@ -133,6 +133,16 @@ class Setting
             }
 
         }
+        //dbid
+        $task_index = (new ArrayAction())->index_number_in_array($find,"type","dbid");
+        if (strlen($task_index)){
+            if ($find[$task_index]['time'] < '2023-02-01 00:00:01'){
+                unset($find[$task_index]);
+                $find = array_values($find);
+            }
+
+        }
+
 
 
 
