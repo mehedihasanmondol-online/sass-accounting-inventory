@@ -199,37 +199,6 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
 
             });
 
-            $("#page_content").on("click",".bkash-payment-button",function (e) {
-                e.stopImmediatePropagation();
-                $scope.$applyAsync(function () {
-                    $rootScope.shopping_cart.auto_transaction_mode = true;
-                    $rootScope.shopping_cart.order(e,function (response) {
-                        if (response.status){
-                            Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
-                                Models.bkash_online_payment($http,{
-                                    amount:$rootScope.net_payable_amount,
-                                    merchantInvoiceNumber:response.data.document_id,
-                                    onSuccessPayment:function () {
-                                        $scope.$applyAsync(function () {
-                                            $rootScope.clear_cart();
-                                            $location.path("/invoice/sale/"+response.data.member_id);
-                                        });
-                                    },
-                                    onFailPayment:function () {
-                                        Models.notify("Payment failed! Retry again")
-                                    },
-
-                                });
-                            });
-
-
-                        }
-
-                    });
-                });
-
-            });
-
             $scope.submit = function ($event) {
                 $rootScope.shopping_cart.auto_transaction_mode = false;
                 $rootScope.shopping_cart.order($event,function (response) {
@@ -241,6 +210,7 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
             };
         });
     }
+
 
 
 

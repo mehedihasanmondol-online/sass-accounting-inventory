@@ -4,9 +4,6 @@ Models.auto_transaction_online_payment = function ($http,options) {
         document_id:"",
         api_type:"",
         bank_id:"",
-        onClosePaymentWindow:function () {
-            
-        },
         onSuccessPayment:function () {
 
         },
@@ -23,19 +20,28 @@ Models.auto_transaction_online_payment = function ($http,options) {
         if (response.status){
             Models.request_sender($http,"post","create_payment_url",function (response) {
                 if (response.status) {
-                    let payment_window = window.open(response.data, "_blank", "width=400");
-                    payment_window.addEventListener("beforeunload",function () {
+                    window.open(response.data, "_blank", "width=400");
+                    let payment_check_interval = setInterval(function () {
                         Models.request_sender($http,"get","get_auto_transaction",function (auto_transaction) {
                             if (auto_transaction.data == 1){
+                                clearInterval(payment_check_interval);
                                 default_options.onSuccessPayment();
                             }
+                            else if (auto_transaction.data == 0){
+
+                            }
                             else{
+                                clearInterval(payment_check_interval);
                                 default_options.onFailPayment();
                             }
                         },["'"+response.paymentID+"'"]);
+                    },2000);
 
-                        default_options.onClosePaymentWindow();
+                    Models.intervals.push({
+                        key:"payment_check_interval",
+                        id:payment_check_interval
                     });
+
                 }
             },[],{
                 data:default_options

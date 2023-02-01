@@ -102,6 +102,16 @@ class AutoTransaction
                 $debugger->status = 1;
             }
 
+//
+
+//            $_SESSION['payment_token'] = array(
+//                "token_type" => "",
+//                "id_token" => "",
+//                "expires_in" => 0,
+//                "refresh_token" => "",
+//            );
+//            $debugger->status = 1;
+
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
         }
@@ -163,7 +173,8 @@ class AutoTransaction
                 'amount' => $this->amount,
                 'currency' => 'BDT',
                 'intent' => 'sale',
-                'payerReference' => $profile_instance->mobile,
+                'payerReference' => '01770618575',
+//                'payerReference' => $profile_instance->mobile,
                 'merchantInvoiceNumber' => $this->document_id,
                 'callbackURL' => $this->callback_url
             );
