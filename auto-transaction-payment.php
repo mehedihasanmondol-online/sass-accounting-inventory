@@ -58,6 +58,8 @@ $close_window = 0;
             $payment_instance = new AutoTransaction($setting_instance->assistant->crud->connection);
             $payment_instance->update_properties($_REQUEST['paymentID']);
             if ($payment_instance->assigned){
+                echo "payment assigned";
+                return;
                 if ($payment_instance->active == 0 and $_REQUEST['status'] == 'success'){
 
                     $_REQUEST['bank_id'] = $payment_instance->bank_id;
