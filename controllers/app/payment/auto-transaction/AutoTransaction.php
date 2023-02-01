@@ -90,9 +90,11 @@ class AutoTransaction
                 if (($obj['id_token'] ?? '')){
                     $_SESSION['payment_token'] = $obj;
                     $debugger->status = 1;
+                    $debugger->add_property("session_token",$obj);
                 }
                 else{
                     $debugger->add_error($account_head->api_configuration_type." payment token create failed!");
+                    $debugger->add_property("Curl response",$resultdata);
                 }
 
             }
@@ -193,6 +195,7 @@ class AutoTransaction
             }
             else{
                 $debugger->add_error($account_head->api_configuration_type." payment create failed!");
+                $debugger->add_property("Curl response",$resultdata);
             }
 
 
@@ -331,6 +334,10 @@ class AutoTransaction
             if (($obj['transactionStatus'] ?? 'Initiated') != 'Initiated' ){
                 $debugger->data = $obj;
                 $debugger->status = 1;
+            }
+            else{
+                $debugger->add_error($account_head->api_configuration_type." payment query failed!");
+                $debugger->add_error($resultdata);
             }
 
         }catch (Exception $exception){
