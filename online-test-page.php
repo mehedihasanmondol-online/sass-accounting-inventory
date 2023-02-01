@@ -11,6 +11,7 @@ $bank_id = $_REQUEST['bank_id'] ?? 0;
 $account_head = new AccountHead($assistant->crud->connection);
 $account_head->update_properties($bank_id);
 
+$assistant->print_array($bank_id);
 $assistant->print_array($account_head->api_configuration);
 //$request_data = array(
 //    'app_key'=>$account_head->api_configuration['BKASH_CHECKOUT_URL_APP_KEY'],
