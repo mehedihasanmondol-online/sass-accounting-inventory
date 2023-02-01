@@ -109,11 +109,13 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                             });
                         },[],other);
                     };
+
                     $scope.export_as_excel = function(){
                         let other = {
                             form_name:".report-form"
                         };
-                        Models.request_sender($http,"get","stock_report",function (response) {
+
+                        Models.request_sender($http,"get","item_barcode_report",function (response) {
                             if (response.status){
                                 Models.file_downloader($http,response,function () {
 

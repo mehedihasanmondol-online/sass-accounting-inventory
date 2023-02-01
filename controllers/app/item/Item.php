@@ -378,6 +378,7 @@ class Item
         $group = $requirement['group'] ?? '';
         $brand = $requirement['brand'] ?? '';
         $active_status = $requirement['active_status'] ?? 1;
+        $barcode_zip = $requirement['barcode_zip'] ?? 0;
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -444,7 +445,7 @@ class Item
         foreach ($debugger->data as $index => $item){
 
             $debugger->data[$index]['barcode_blob'] = "";
-            if ($item['barcode']){
+            if ($item['barcode'] and !$barcode_zip){
                 $debugger->data[$index]['barcode_blob'] = $barcode_generator->barcode_generator($item['barcode']);
 
             }

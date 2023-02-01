@@ -128,25 +128,15 @@ class ItemBarcodeReport
             ))->data;
 
             if ($export){
-                $excel_rows = array();
                 if ($debugger->data){
-                    $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
-                    $excel_rows[] = array("simple_row" => "Barcode report");
-                    foreach ($report_info_array as $line){
-                        $excel_rows[] = array("simple_row" => $line);
+                    $barcodes = array();
+                    foreach ($debugger->data as $item){
+                        $barcodes[] = $item['barcode'];
                     }
-                    $excel_rows[] = $debugger->data;
 
-                    try{
-                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,"barcode report");
-                        if ($result->status){
-                            $debugger = $result;
-
-                        }
-
-                    }catch (Exception $exception){
-                        $debugger->add_error($exception->getMessage());
-                    }
+                    $generate_barcode = (new EncryptAction())->barcode_zip($barcodes,"barcodes");
+                    $debugger->add_property('file_name','All barcode of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
+                    $debugger->add_property('file_path',$generate_barcode);
                 }
                 else{
                     $debugger->add_message("Data not found");
