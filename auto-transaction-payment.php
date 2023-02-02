@@ -94,9 +94,11 @@ $close_window = 0;
 
                 }
                 elseif ($payment_instance->active == 0 and $_REQUEST['status'] == 'failure'){
+                    $payment_instance->update_status($payment_instance->paymentID,3);
                     echo $page_messages['failure'];
                 }
                 elseif ($payment_instance->active == 0 and $_REQUEST['status'] == 'cancel'){
+                    $payment_instance->update_status($payment_instance->paymentID,3);
                     echo $page_messages['cancel'];
                 }
                 elseif ($payment_instance->active == 1){
