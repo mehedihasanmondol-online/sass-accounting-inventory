@@ -46,7 +46,7 @@ Models.auto_transaction_online_payment = function ($http,options) {
                                 }
                             }
 
-                        },["'"+response.paymentID+"'"]);
+                        },["'"+response.paymentID+"'"],{},null,false);
 
                     },2000);
 

@@ -195,3 +195,11 @@ class CustomerDocumentView extends Customer {
     public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
 
 }
+
+class CustomerDocumentCreatorView {
+    public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
+    public $creator_user_signature = "'' as creator_user_signature";
+    public $creator_user_signature_switch = "0 as creator_user_signature_switch";
+
+}

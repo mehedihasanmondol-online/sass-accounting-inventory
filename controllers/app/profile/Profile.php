@@ -562,6 +562,11 @@ class Profile
             $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
             $user_info = $system_designer_instance->get_document_creator_system_designer($user_id);
         }
+        elseif($type_name == "customer"){
+            $system_designer_instance = new Customer($this->assistant->crud->connection);
+            $user_info = $system_designer_instance->get_document_creator_customer($user_id);
+        }
+
 
         return $user_info;
     }
