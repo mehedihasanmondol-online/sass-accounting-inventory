@@ -1966,3 +1966,16 @@ footer li a {
 	background: url("/static/app/assets/icons/payments/bkash.png");
 	background-size: cover;
 }
+
+.link-copy span {
+    font-size: 24px;
+    line-height: 32px !important;
+    height: 32px !important;
+    color: #727272;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-transition: background 280ms ease-out,color 280ms ease-out;
+    transition: background 280ms ease-out,color 280ms ease-out;
+    width: 32px !important;
+    text-align: center;
+}

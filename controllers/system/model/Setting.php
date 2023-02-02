@@ -92,6 +92,10 @@ class PosPrintSettingPropertyView{
 class SMSExpirationMinutePropertyView{
     public $sms_expiration_minute = true;
 }
+class PaymentTransactionLogoPropertyView{
+    public $payment_transaction_logo = true;
+}
+
 class StoreLocatorScanRangeSettingPropertyView{
     public $store_locator_scan_range = true;
 }

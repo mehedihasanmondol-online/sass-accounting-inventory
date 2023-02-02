@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 8.6;
+    public $appVersion = 8.7;
 
 
     public $title = "digitCare ERP";
@@ -59,6 +59,7 @@ class Setting
     public $app_balance_view = 1;
     public $item_warranty = 0;
     public $file = "";
+    public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)
     {
         $this->model = new System\Setting\Model\Setting();
@@ -170,6 +171,12 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+    function update_payment_transaction_logo_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PaymentTransactionLogoPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
     function update_item_additional_fields_property(){
         $this->item_additional_fields = array(
             "model_number" => array(
@@ -401,6 +408,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DBIDSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PaymentTransactionLogoPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }
@@ -527,25 +535,24 @@ class Setting
                     $this->value = $before_file;
                 }
                 $this->file = $this->value;
-//                if ($this->type == "software_logo"){
-//
-//                    $server_file = 0;
-//
-//                    if (
-//                        strlen(strpos($this->file, "http://"))
-//                        or
-//                        strlen(strpos($this->file, "https://"))
-//                    ){
-//                        $server_file = 1;
-//                    }
-//                    else{
-//                        $server_file = 1;
-//                    }
-//
-//                    copy($server_file ? $this->file : PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
-//                }
 
             }
+            elseif ($this->type == "software_payment_transaction_logo" ) {
+                $file_instance = new FileAction();
+                $before_file = $_REQUEST['before_file'] ?? '';
+                //upload  image
+                $upload__image = $file_instance->image_uploader("image",$this->type,"",false);
+                if ($upload__image->status){
+                    $upload_data = $upload__image->data;
+                    $this->value = $upload_data['file_path'];
+                }
+                else{
+                    $this->value = $before_file;
+                }
+                $this->file = $this->value;
+
+            }
+
             elseif ($this->type == "software_pos_print_view") {
                 $file_instance = new FileAction();
                 $before_file = $_REQUEST['before_file'] ?? '';
