@@ -264,20 +264,23 @@ class AutoTransaction
 
             $obj = json_decode($resultdata,"true");
 
-            if (($obj['trxID'] ?? '')){
+            if (($obj['statusCode'] ?? '1111') == '0000'){
                 $debugger->data = $obj;
                 $debugger->status = 1;
             }
             else{
-                $query_response = $this->query_payment($paymentID);
-                if ($query_response->status){
-                    $debugger->data = $query_response->data;
-                    $debugger->status = 1;
-                }
-                else{
-                    $debugger->merge_issues_from_other($query_response);
-                }
+                $debugger->add_error($resultdata);
             }
+//            else{
+//                $query_response = $this->query_payment($paymentID);
+//                if ($query_response->status){
+//                    $debugger->data = $query_response->data;
+//                    $debugger->status = 1;
+//                }
+//                else{
+//                    $debugger->merge_issues_from_other($query_response);
+//                }
+//            }
 
 
 
