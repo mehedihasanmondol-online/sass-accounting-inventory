@@ -3734,7 +3734,7 @@ altair_documents  = {
                             $scope.$applyAsync(function () {
                                 Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
                                     Models.auto_transaction_online_payment($http,{
-                                        amount:data.payment_amount,
+                                        amount:$document_preview.data().payment_amount,
                                         document_id:data.document_id,
                                         bank_id,
                                         api_type,
