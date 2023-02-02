@@ -90,7 +90,7 @@ class AutoTransaction
                 if (($obj['id_token'] ?? '')){
                     $_SESSION['payment_token'] = $obj;
                     $debugger->status = 1;
-                    $debugger->add_property("session_token",$obj);
+//                    $debugger->add_property("session_token",$obj);
                 }
                 else{
                     $debugger->add_error($account_head->api_configuration_type." payment token create failed!");
@@ -173,8 +173,8 @@ class AutoTransaction
                 'amount' => $this->amount,
                 'currency' => 'BDT',
                 'intent' => 'sale',
-                'payerReference' => '01770618575',
-//                'payerReference' => $profile_instance->mobile,
+//                'payerReference' => '01770618575',
+                'payerReference' => $profile_instance->mobile ? $this->assistant->number->accurate_local_mobile_number($profile_instance->mobile) : "",
                 'merchantInvoiceNumber' => $this->document_id,
                 'callbackURL' => $this->callback_url
             );
@@ -270,6 +270,10 @@ class AutoTransaction
             }
             else{
                 $debugger->add_error($resultdata);
+                if (isset($obj['statusMessage'])){
+                    $debugger->add_property("statusMessage",$obj['statusMessage']);
+                }
+
             }
 //            else{
 //                $query_response = $this->query_payment($paymentID);

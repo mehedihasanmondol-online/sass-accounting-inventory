@@ -163,4 +163,8 @@ class NumberAction
     function accurate_mobile_number($mobile){
         return "880".substr($mobile,-10);
     }
+    function accurate_local_mobile_number($mobile){
+        return "0".substr($mobile,-10);
+    }
+    
 }
