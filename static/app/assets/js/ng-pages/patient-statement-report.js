@@ -94,6 +94,16 @@ app.register.controller("patient_statement_report",['$scope','$http','$rootScope
                                         $(".column-selector-parent [type='checkbox']").on("ifChanged",function () {
                                             column_arrange(true);
                                         });
+                                        if ($(".status-selectize").val() == 3){
+                                            $(".column-selector-parent li:nth-of-type(2) [type='checkbox']").iCheck('check');
+                                            $(".column-selector-parent li:nth-of-type(1) [type='checkbox']").iCheck('uncheck');
+                                        }
+                                        else{
+                                            $(".column-selector-parent li:nth-of-type(1) [type='checkbox']").iCheck('check');
+                                            $(".column-selector-parent li:nth-of-type(2) [type='checkbox']").iCheck('uncheck');
+                                        }
+
+
                                     }
 
                                     if (!loaded){
@@ -124,6 +134,56 @@ app.register.controller("patient_statement_report",['$scope','$http','$rootScope
                     };
 
                     $timeout(function () {
+
+                        Models.request_sender($http,"get","patient_dates",function (response) {
+                            if (response.status) {
+                                $scope.date_range_start_date = response.data.start_date;
+                                $scope.date_range_end_date = response.data.end_date;
+                            }
+
+                            Models.date_shortcut_of_report(function () {
+                                Models.custom_selectize(".status-selectize",{
+                                    options:[
+                                        {
+                                            label:"Alive",
+                                            value:1,
+                                        },
+                                        {
+                                            label:"Inactive",
+                                            value:0,
+                                        },
+                                        {
+                                            label:"Died",
+                                            value:3,
+                                        },
+
+                                    ],
+                                    onInitialize:function () {
+
+
+                                    },
+                                    onChange:function (value) {
+
+                                        if (value == 3){
+                                            $(".column-selector-parent li:nth-of-type(2) [type='checkbox']").iCheck('check');
+                                            $(".column-selector-parent li:nth-of-type(1) [type='checkbox']").iCheck('uncheck');
+                                        }
+                                        else{
+                                            $(".column-selector-parent li:nth-of-type(1) [type='checkbox']").iCheck('check');
+                                            $(".column-selector-parent li:nth-of-type(2) [type='checkbox']").iCheck('uncheck');
+                                        }
+                                    }
+                                });
+
+                                $scope.update_report();
+
+                            },{
+                                start_date:response.data.start_date,
+                                end_date:response.data.end_date,
+                                default_value:'Today'
+                            });
+                        });
+
                         Models.controller_finder($http,$rootScope,{
                             element:".doctor-selectize",
                             controller_type:'doctor',
@@ -139,28 +199,7 @@ app.register.controller("patient_statement_report",['$scope','$http','$rootScope
 
                         },options);
 
-                        Models.custom_selectize(".status-selectize",{
-                            options:[
-                                {
-                                    label:"Alive",
-                                    value:1,
-                                },
-                                {
-                                    label:"Inactive",
-                                    value:0,
-                                },
-                                {
-                                    label:"Died",
-                                    value:3,
-                                },
 
-                            ],
-                            onInitialize:function () {
-
-                            },
-                        });
-
-                        $scope.update_report();
 
 
                         Models.init_requirement();

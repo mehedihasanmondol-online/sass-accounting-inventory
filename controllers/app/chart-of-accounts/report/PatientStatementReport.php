@@ -157,17 +157,33 @@ class PatientStatementReport
             }
 
 
-            if ($this->start_date){
-                $sql .= " and DATE(customers.time)>=:start_date ";
-                $sql_data[':start_date'] = $this->start_date;
+            if ($this->active == 3){
+                if ($this->start_date){
+                    $sql .= " and customers.death_date>=:start_date ";
+                    $sql_data[':start_date'] = $this->start_date;
 
+                }
+
+                if ($this->end_date){
+                    $sql .= " and customers.death_date<=:end_date ";
+                    $sql_data[':end_date'] = $this->end_date;
+
+                }
+            }
+            else{
+                if ($this->start_date){
+                    $sql .= " and DATE(customers.time)>=:start_date ";
+                    $sql_data[':start_date'] = $this->start_date;
+
+                }
+
+                if ($this->end_date){
+                    $sql .= " and DATE(customers.time)<=:end_date ";
+                    $sql_data[':end_date'] = $this->end_date;
+
+                }
             }
 
-            if ($this->end_date){
-                $sql .= " and DATE(customers.time)<=:end_date ";
-                $sql_data[':end_date'] = $this->end_date;
-
-            }
 
 
             $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
@@ -175,6 +191,7 @@ class PatientStatementReport
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+
                 if (!$debugger->data[$index]['age']){
                     $debugger->data[$index]['age'] = "0 Year";
                 }
@@ -182,6 +199,7 @@ class PatientStatementReport
                 if ($item['death_date'] != '0000-00-00'){
                     $debugger->data[$index]['status'] = 3;
                 }
+                $debugger->data[$index]['death_date'] = $item['death_date'] != '0000-00-00' ?  $this->assistant->time->text_date_time(TIME_FORMAT,$item['death_date']." 01:01:01") : "";
             }
             if ($export){
                 $excel_rows = array();

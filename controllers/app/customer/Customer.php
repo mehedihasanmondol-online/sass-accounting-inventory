@@ -109,13 +109,13 @@ class Customer extends Profile
     public function get_customer(){
         return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerPropertyView(),$this);
     }
-    public function get_first_entry_date(){
-        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' limit 1");
+    public function get_first_entry_date($patient=true){
+        $result = $this->assistant->crud->retriever("customers","date(time) as date",($patient ? "where patient = '1'" : "")." limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
 
-    public function get_last_entry_date(){
-        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' order by time desc limit 1");
+    public function get_last_entry_date($patient=true){
+        $result = $this->assistant->crud->retriever("customers","date(time) as date",($patient ? "where patient = '1'" : "")." order by time desc limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
     public function update_config_properties($user_id){
