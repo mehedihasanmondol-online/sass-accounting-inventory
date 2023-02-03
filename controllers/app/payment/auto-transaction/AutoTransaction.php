@@ -55,7 +55,7 @@ class AutoTransaction
     }
 
 
-    public function set_token(){
+    public function set_token($expire_check=true){
         $debugger = new Debugger();
         try{
             if (!isset($_SESSION['payment_token'])){
@@ -88,6 +88,7 @@ class AutoTransaction
                 curl_close($url);
                 $obj = json_decode($resultdata,"true");
                 if (($obj['id_token'] ?? '')){
+                    $obj['expire_time'] = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",null,$obj['expires_in']);
                     $_SESSION['payment_token'] = $obj;
                     $debugger->status = 1;
 //                    $debugger->add_property("session_token",$obj);
@@ -99,6 +100,20 @@ class AutoTransaction
 
             }
             else{
+                if ($expire_check){
+                    /// check then token time expire will after 10 minute
+                    $expire_time = $this->assistant->time->next_time(0,0,-10,"Y-m-d H:i:s",$_SESSION['payment_token']['expire_time']);
+                    if ($this->assistant->time->current_time_stamp() >= $expire_time){
+                        unset($_SESSION['payment_token']);
+                        $new_token = $this->set_token(false);
+                        if (!$new_token->status){
+                            $debugger->merge_issues_from_other($new_token);
+                            return $debugger;
+                        }
+
+                    }
+                }
+
                 $debugger->status = 1;
             }
 
