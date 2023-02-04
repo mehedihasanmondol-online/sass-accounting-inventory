@@ -81,9 +81,10 @@ class WebSiteHandShack
                 $raw_response = curl_exec($curl);
                 $response = json_decode($raw_response,true);
                 $status = $response['status'] ?? 0;
-
+                print_r($raw_response);
                 if ($status){
                     $config = $response['data'];
+                    print_r($config);
                 }
 
             }
