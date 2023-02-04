@@ -145,6 +145,30 @@ class WebSiteHandShack
         return $debugger->conclusion();
 
     }
+    public function invoice_balance_notification_off(){
+        $debugger = new Debugger();
+        try{
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/customer/CustomerInvoiceBalanceNotificationUpdate.php?domain='.(new Client())->main_domain());
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+
+            if ($status){
+                return $response;
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger->conclusion();
+
+    }
+
     public function get_page_videos(){
         $debugger = new Debugger();
         try{

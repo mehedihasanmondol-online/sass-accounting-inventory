@@ -1076,6 +1076,11 @@ class other{
         return (new WebSiteHandShack())->app_balance();
 
     }
+    public function invoice_balance_notification_off(){
+        return (new WebSiteHandShack())->invoice_balance_notification_off();
+
+    }
+
 
     public function get_page_videos(){
         return (new WebSiteHandShack())->get_page_videos();

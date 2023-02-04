@@ -47,6 +47,7 @@ class AppRenderRequirement
     public $inventory_types = array();
     public $stock_types = array();
     public $default_branch_names = array();
+    public $invoice_balance_expired_soon = 0;
 
     public function __construct($connection=null)
     {
@@ -79,13 +80,34 @@ class AppRenderRequirement
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
 
+
         if ((new AppENV())->S_MODE){
+
             $balance_info = (new WebSiteHandShack())->app_balance()['data'];
             $this->company_balance = $balance_info['invoice_balance'] ?? 0;
             $expire_time = $balance_info['invoice_balance_expire'] ?? $this->assistant->time->current_time_stamp();
             if ($expire_time <= $this->assistant->time->current_time_stamp()){
                 $this->company_balance = 0;
             }
+
+
+            if ($balance_info['invoice_balance_notified'] != date("Y-m-d") and $this->company_balance > 0){
+                if ($this->assistant->time->next_time(-2,0,0,"Y-m-d H:i:s",$expire_time) <= $this->assistant->time->current_time_stamp()){
+                    $this->invoice_balance_expired_soon = 2; //1 is not skipable
+                }
+                else if ($this->assistant->time->next_time(-4,0,0,"Y-m-d H:i:s",$expire_time) <= $this->assistant->time->current_time_stamp()){
+                    $this->invoice_balance_expired_soon = 1;//1 is skipable
+                }
+                else if ($this->company_balance < 20){
+                    $this->invoice_balance_expired_soon = 2;//1 is not skipable
+                }
+                else if ($this->company_balance < 40){
+                    $this->invoice_balance_expired_soon = 1;//1 is skipable
+                }
+
+            }
+
+
         }
         else{
             $this->company_balance = 1;

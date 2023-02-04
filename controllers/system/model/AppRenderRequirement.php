@@ -55,4 +55,5 @@ class AppRenderRequirementPropertyView{
     public $inventory_types = true;
     public $stock_types = true;
     public $default_branch_names = true;
+    public $invoice_balance_expired_soon = true;
 }

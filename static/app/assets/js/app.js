@@ -316,7 +316,7 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
 app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.currency = "৳";
    $rootScope.AppVersion = AppVersion;
-    $rootScope.cart_switch = 0;
+   $rootScope.cart_switch = 0;
    $rootScope.site_logo = "static/app/assets/img/default/logo.png?version="+AppVersion;
    $rootScope.rows = [];
    $rootScope.require = function(){
@@ -1264,6 +1264,15 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     // get unread notifications
                     $rootScope.notification_informer($http);
 
+                    $scope.invoice_notice_off = function ($event) {
+                        $event.preventDefault();
+
+                        Models.request_sender($http,"other","invoice_balance_notification_off",function (response) {
+                            if (response.status){
+                                $rootScope.basic_info.invoice_balance_expired_soon = 0;
+                            }
+                        })
+                    }
 
 
                 });
