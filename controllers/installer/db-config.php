@@ -85,7 +85,7 @@
 
     class local_latest_db_for_schema_update{
 	    public $db_host = "localhost";
-	    public $db_name = "accounting_inventory_schema_updater";
+	    public $db_name = "digitcare_accounting_inventory_schema_updater";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
