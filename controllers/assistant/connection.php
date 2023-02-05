@@ -35,27 +35,32 @@ class Connection extends db
         }
 
         if (!$connection){
-            try {
-                $pdo = new PDO("mysql:host=$this->host_of_db;dbname=$this->name_of_db", $this->name_of_db_user, $this->password_of_user);
-                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                $this->connection = $pdo;
+            $this->update_connection($this->host_of_db,$this->name_of_db,$this->name_of_db_user,$this->password_of_user);
 
-            } catch (PDOException $e) {
-                die("Database connection failed");
-            }
         }
 
 
 
     }
     function db_info(){
-        $info = array(
+        return array(
             "db_host" => $this->host_of_db,
             "db_name" => $this->name_of_db,
             "db_user_name" => $this->name_of_db_user,
             "db_password" => $this->password_of_user
 
         );
-        return $info;
+    }
+
+    function update_connection($host,$db_name,$db_user,$db_password){
+        try {
+            $pdo = new PDO("mysql:host=$host;dbname=$db_name", $db_user, $db_password);
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->connection = $pdo;
+
+        } catch (PDOException $e) {
+            die("Database connection failed");
+        }
+        return true;
     }
 }

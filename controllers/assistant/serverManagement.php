@@ -346,8 +346,8 @@ class ServerManagement
         return true;
     }
 
-    function clear_database(){
-        $connection = new Connection();
+    function clear_database($ConnectionClassObject=null){
+        $connection = $ConnectionClassObject ? $ConnectionClassObject : new Connection();
 
         /// clear if before tables found
         $db_schema = (new common())->get_db_tables_schema($connection->connection);

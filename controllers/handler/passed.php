@@ -229,6 +229,11 @@
             return (new ImportAccountsRequirement())->import()->conclusion();
 
         }
+        function import_new_db_schema(){
+            return (new ImportNewDBSchema())->import()->conclusion();
+
+        }
+
 
 
         function import_customers(){

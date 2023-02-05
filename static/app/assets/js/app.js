@@ -27,6 +27,7 @@ var urls = {
     import_vendors:{"url":"/import-vendors","page":"import-vendors"},
     import_bank_cash:{"url":"/import-bank-cash","page":"import-bank-cash"},
     import_chart_of_accounts:{"url":"/import-chart-of-accounts","page":"import-chart-of-accounts"},
+    import_new_db_schema:{"url":"/import-new-db-schema","page":"import-new-db-schema"},
     pwa_configuration:{"url":"/pwa-configuration","page":"pwa-configuration"},
     add_controller:{"url":"/add-controller/:controller_type/:reference_id?","page":"add-controller"},
     profile:{"url":"/profile/:member_id","page":"profile"},
