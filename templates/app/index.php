@@ -99,6 +99,8 @@
         $compress = 0;
     }
 
+$service_worker = 0;
+
 
 
 ?>

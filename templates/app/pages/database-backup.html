@@ -1,0 +1,30 @@
+<div id="page_content_inner" ng-controller="database_backup">
+    <h4>Database backup</h4>
+    <div class="md-card">
+        <div class="md-card-content">
+            <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                <div class="uk-margin-bottom">
+                    <span class="uk-alert uk-display-inline-block" ng-if="balance.invoice_balance < 0">You have ((balance.pending_invoice)) Ecommerce sale. </span>
+
+                </div>
+                <span class="uk-display-block">Your current invoice balance</span>
+                <span class="uk-display-block" style="font-size: 40px;">((balance.invoice_balance))</span>
+                <span >Which is valid till. </span>
+                <span class="uk-text-success">((balance.invoice_balance_expire_text))</span>
+
+                <div class="uk-margin-top">
+                    <button data-ng-click="database_backup_on_drive()" class="md-btn md-btn-flat-primary"><i class="material-icons">backup</i> Backup</button>
+                </div>
+
+            </div>
+            <div class="uk-margin-large-top uk-text-right uk-text-muted uk-text-small">
+                Create a backup
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+

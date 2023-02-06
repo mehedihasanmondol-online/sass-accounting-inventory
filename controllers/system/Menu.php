@@ -163,6 +163,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
             array(
                 "id" => 253,
                 "menu_name" => "Import new db schema",
@@ -292,6 +293,21 @@ class Menu
             "system_designer" => 1,
             "side_bar_view" => 1
         );
+        $list[] = array(
+            "id" => 254,
+            "menu_name" => "Database backup",
+            "parent_id" => 190,
+            "link" => "database-backup",
+            "icon" => "",
+            "active" => 1,
+            "menu_type" => "single",
+            "admin" => 1,
+            "promoter" => 0,
+            "worker" => 0,
+            "system_designer" => 1,
+            "side_bar_view" => 1
+        );
+
 
         // settings wise menu
         $setting_instance->update_property();

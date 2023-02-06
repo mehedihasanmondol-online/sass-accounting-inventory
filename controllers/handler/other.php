@@ -1092,6 +1092,11 @@ class other{
         return (new WebSiteHandShack())->domain_payment_address($mobile);
 
     }
+    public function database_backup_on_drive(){
+        return (new GoogleDriveBackup())->upload()->conclusion();
+
+    }
+
 
 
 }

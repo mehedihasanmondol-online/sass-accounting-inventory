@@ -24,7 +24,17 @@
         "mauretto78/array-query": "^1.19",
         "m1/env": "^2.2",
         "minishlink/web-push": "^6.0",
-        "google/cloud-storage": "^1.27"
+        "google/cloud-storage": "^1.27",
+        "google/apiclient": "^2.12",
+        "dfridrich/php-mime-type": "^2.0"
+    },
+    "scripts": {
+        "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+    },
+    "extra": {
+        "google/apiclient-services": [
+            "Drive"
+        ]
     },
     "autoload": {
         "classmap": [
