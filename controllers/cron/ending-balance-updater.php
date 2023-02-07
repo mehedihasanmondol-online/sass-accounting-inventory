@@ -5,7 +5,7 @@ set_time_limit(0);
 require_once(dirname(__FILE__) . '/../../define.php');
 require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 
-$assistant = new CommonAssistant();
+$assistant = new CommonAssistant($setting_instance->assistant->crud->connection);
 $limit = 500;
 
 $last_sl = 0;

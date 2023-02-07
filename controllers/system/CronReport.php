@@ -28,7 +28,7 @@ class CronReport
             array(
                 "name" => 'Overdue reminder',
                 "label" => 'invoice_overdue_reminder',
-                "icon" => "<i class='material-icons'>account_balance</i>",
+                "icon" => "<i class='material-icons'>add_alert</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
                     "day" => "*",
@@ -38,17 +38,30 @@ class CronReport
 
             ),
             array(
-                "name" => 'Cron test',
-                "label" => 'test',
-                "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/test.php domain='.$this->assistant->client->main_domain(),
+                "name" => 'Database backup',
+                "label" => 'database_backup',
+                "icon" => "<i class='material-icons'>backup</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/database-backup.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
                     "day" => "*",
-                    "hour" => "*",
-                    "minute" => "*/5"
+                    "hour" => 3,
+                    "minute" => 1
                 )
 
             ),
+//
+//            array(
+//                "name" => 'Cron test',
+//                "label" => 'test',
+//                "icon" => "<i class='material-icons'>account_balance</i>",
+//                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/test.php domain='.$this->assistant->client->main_domain(),
+//                "time" => array(
+//                    "day" => "*",
+//                    "hour" => "*",
+//                    "minute" => "*/5"
+//                )
+//
+//            ),
 
 
         );

@@ -1,14 +1,17 @@
 // add database_backup
 app.register.controller("database_backup",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.activation_process = 'start';
-    $scope.balance_checking = 1;
-    $scope.payment_address = '';
-
+    $scope.permitted = 0;
+    $scope.athorization_url = "";
+    $scope.checking = 1;
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","get_cloud_autorization",function (response) {
+            $scope.checking = 0;
             if (!response.data.authorization){
-                window.location = response.data.authorization_url;
+                $scope.athorization_url = response.data.authorization_url;
                 return;
+            }
+            else{
+                $scope.permitted = 1;
             }
         },["'"+$location.path()+"'","'database_backup'","'"+Models.main_domain($rootScope)+"'"]);
 
@@ -18,6 +21,10 @@ app.register.controller("database_backup",['$scope','$http','$rootScope','servic
                 Models.add_action(data,$location);
             });
         };
+        $scope.permission = function () {
+            window.location = $scope.athorization_url ;
+        };
+
 
     });
 
