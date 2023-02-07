@@ -27,15 +27,17 @@ class CloudAuthorization
 
         );
         $this->authorization_url = (new Server())->site_protocol().'://'.$this->assistant->client->main_domain()."/redirects/cloud-authorization.php";
-        $this->secret_file = PROJECT_ROOT.'controllers/system/google-cloud/client_secret_783588442457-c3cegjj6t5m83mp9ku2vrflc35gs50e9.apps.googleusercontent.com.json';
+
     }
 
-    function get_client(){
+    function get_client($category="database_backup"){
         $client = new Google\Client();
+        if ($category == "database_backup"){
+            $this->secret_file = PROJECT_ROOT.'controllers/system/google-cloud/client_secret_783588442457-c3cegjj6t5m83mp9ku2vrflc35gs50e9.apps.googleusercontent.com.json';
+            $client->addScope(Google\Service\Drive::DRIVE);
+        }
+
         $client->setAuthConfig($this->secret_file);
-        $client->addScope(Google\Service\Drive::DRIVE);
-
-
         $client->setRedirectUri($this->authorization_url);
         $client->setAccessType('offline');        // offline access
         $client->setIncludeGrantedScopes(true);   // incremental auth
@@ -49,7 +51,7 @@ class CloudAuthorization
             "user" => $user,
         );
 
-        $client = $this->get_client();
+        $client = $this->get_client($category);
         $OTPToken = new OTPToken($this->assistant->crud->connection);
         $OTPToken->update_properties($category,$user);
         if ($OTPToken->assigned){
@@ -99,6 +101,7 @@ class CloudAuthorization
 
         }
 
+        return true;
 
     }
 
