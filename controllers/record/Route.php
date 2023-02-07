@@ -109,16 +109,11 @@ class Route
             $data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
         }
 
-        $sql .= " order by routed_history.time desc ";
-
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("routed_history",$columns,$sql,$data,true);
-        foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
-        }
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);
@@ -126,17 +121,4 @@ class Route
         return $debugger;
 
     }
-
-    public function total_user(){
-        $sql = "
-        where routed_history.user_id not like :system_user group by user_id ";
-        $data = array(
-            ":system_user" => (new IdInformation())->id_type('system_designer')."%"
-        );
-
-        return $this->assistant->crud->data_counter("routed_history",$sql,$data);
-
-
-    }
-
 }

@@ -5,12 +5,12 @@ app.register.controller("database_backup",['$scope','$http','$rootScope','servic
     $scope.payment_address = '';
 
     Models.get_basic_info($http,$rootScope,function () {
-        Models.request_sender($http,"get","set_cloud_autorization",function (response) {
+        Models.request_sender($http,"get","get_cloud_autorization",function (response) {
             if (!response.data.authorization){
                 window.location = response.data.authorization_url;
                 return;
             }
-        },["'"+$location.path()+"'"]);
+        },["'"+$location.path()+"'","'database_backup'","'"+Models.main_domain($rootScope)+"'"]);
 
 
         $scope.database_backup_on_drive = function () {

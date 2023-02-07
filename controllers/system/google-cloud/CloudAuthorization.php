@@ -33,7 +33,7 @@ class CloudAuthorization
     function get_client(){
         $client = new Google\Client();
         $client->setAuthConfig($this->secret_file);
-        $client->addScope(Google\Service\Drive::DRIVE_FILE);
+        $client->addScope(Google\Service\Drive::DRIVE);
 
 
         $client->setRedirectUri($this->authorization_url);
@@ -42,11 +42,42 @@ class CloudAuthorization
         return $client;
     }
 
-    function authorization(){
+    function authorization($category,$user,$check_mode=false){
+
+        $_SESSION['authorization_requirement'] = array(
+            "category" => $category,
+            "user" => $user,
+        );
 
         $client = $this->get_client();
-        if (isset($_SESSION['access_token']) && $_SESSION['access_token']) {
+        $OTPToken = new OTPToken($this->assistant->crud->connection);
+        $OTPToken->update_properties($category,$user);
+        if ($OTPToken->assigned){
+            $client->setAccessToken(json_decode($OTPToken->token, true));
+            if ($client->isAccessTokenExpired()) {
+                // Refresh the token if possible, else fetch a new one.
+                if ($client->getRefreshToken()) {
+                    $token = $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
+                    $_SESSION['access_token'] = $token;
+                    $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
+                    $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
+                    unset($_SESSION['authorization_requirement']);
 
+                }
+            }
+            else{
+                $_SESSION['access_token'] = json_decode($OTPToken->token, true);
+                unset($_SESSION['authorization_requirement']);
+            }
+        }
+
+        if ($check_mode){
+            return true;
+        }
+
+        if (isset($_SESSION['access_token']) && $_SESSION['access_token']) {
+            $redirect_uri = $_SESSION['url_after_authorization'] ?? $this->urls_after_authorization['default'];
+            header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
         }
         else{
             if (! isset($_GET['code'])) {
@@ -57,6 +88,9 @@ class CloudAuthorization
             } else {
                 $token = $client->fetchAccessTokenWithAuthCode($_GET['code']);
                 $_SESSION['access_token'] = $token;
+                $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
+                $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
+                unset($_SESSION['authorization_requirement']);
 
                 $redirect_uri = $_SESSION['url_after_authorization'] ?? $this->urls_after_authorization['default'];
                 header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
@@ -68,11 +102,22 @@ class CloudAuthorization
 
     }
 
-    public function get_authorization($url_after_authorization=""){
+    public function save_token_in_storage($category,$user,$token,$expire){
+        $OTPToken = new OTPToken($this->assistant->crud->connection);
+        $OTPToken->update_properties($category,$user);
+        $OTPToken->token = $token;
+        $OTPToken->expire = $expire;
+        $OTPToken->active = 1;
+        $OTPToken->time = $this->assistant->time->current_time_stamp();
+        return $OTPToken->assign();
+    }
+
+    public function get_authorization($url_after_authorization,$category,$user){
         $debugger = new Debugger();
+        $this->authorization($category,$user,true);
         $debugger->data = array(
             "authorization" => isset($_SESSION['access_token']) ? 1 : 0,
-            "authorization_url" => (new CloudAuthorization($this->assistant->crud->connection))->authorization_url,
+            "authorization_url" => (new CloudAuthorization($this->assistant->crud->connection))->authorization_url."?category=$category&user=$user",
         );
 
         $_SESSION['url_after_authorization'] = $url_after_authorization;
