@@ -59,6 +59,12 @@
 
         }
     }
+    class latest_db_for_schema_update{
+        public $db_host = "localhost";
+        public $db_name = "admin_inventory_accounting_schema_updater";
+        public $db_user_name = "admin_adm_ac_scm";
+        public $db_password = "BwxP5A5nnx";
+    }
 
     class online_test_db{
 	    public $db_host = "localhost";
@@ -71,17 +77,12 @@
     class local_db{
 	    public $db_host = "localhost";
 	    public $db_name = "accounting_inventory";
-//	    public $db_name = "nts_online";
+//	    public $db_name = "trydigitcare";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
 
-    class latest_db_for_schema_update{
-	    public $db_host = "localhost";
-	    public $db_name = "admin_inventory_accounting_schema_updater";
-	    public $db_user_name = "admin_adm_ac_scm";
-	    public $db_password = "BwxP5A5nnx";
-    }
+
 
     class local_latest_db_for_schema_update{
 	    public $db_host = "localhost";

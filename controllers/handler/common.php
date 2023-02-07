@@ -272,6 +272,38 @@ class common extends Connection
                         // if any change into old and latest table schema
                         elseif($latest_table_schema != $old_table_schema){
 
+                            /// drop index if dropable before new column add
+                            if ($latest_table_schema['indexes'] and ( $latest_table_schema['indexes'] != $old_table_schema['indexes'])){
+
+                                $index_data_obj = array();
+
+                                foreach ($old_table_schema['indexes'] as $index_data){
+                                    $index_table_name = $index_data['Table'];
+                                    $index_key = $index_data['Key_name'];
+                                    if ($index_key != "PRIMARY"){
+                                        $index_line = "\t DROP INDEX $index_key";
+                                        $index_data_obj[$index_table_name][] = $index_line;
+                                    }
+
+                                }
+                                foreach ($index_data_obj as $table_name => $lines){
+                                    if ($lines){
+                                        $update_query .= "--\n";
+                                        $update_query .= "-- Drop Indexes for  ($table_name) \n";
+                                        $update_query .= "--\n";
+                                        $update_query .= "ALTER TABLE $table_name \n";
+                                        $update_query .= join(",\n",array_unique($lines));
+                                    }
+
+                                }
+                                if ($index_data_obj){
+                                    $update_query .= ";\n";
+                                }
+
+
+                            }
+                            /// end of drop index
+
                             $update_params = array();
                             $auto_increment = "";
 
@@ -358,19 +390,11 @@ class common extends Connection
                             // make index query
 
 
+                            /// this place only add index not drop allow here
                             if ($latest_table_schema['indexes'] and ( $latest_table_schema['indexes'] != $old_table_schema['indexes'])){
 
                                 $index_data_obj = array();
 
-                                foreach ($old_table_schema['indexes'] as $index_data){
-                                    $index_table_name = $index_data['Table'];
-                                    $index_key = $index_data['Key_name'];
-                                    if ($index_key != "PRIMARY"){
-                                        $index_line = "\t DROP INDEX $index_key";
-                                        $index_data_obj[$index_table_name][] = $index_line;
-                                    }
-
-                                }
                                 $group_of_indexes = array();
                                 foreach ($latest_table_schema['indexes'] as $index_data){
 
@@ -411,7 +435,7 @@ class common extends Connection
                                 foreach ($index_data_obj as $table_name => $lines){
                                     if ($lines){
                                         $update_query .= "--\n";
-                                        $update_query .= "-- Indexes for  ($table_name) \n";
+                                        $update_query .= "-- Add Indexes for  ($table_name) \n";
                                         $update_query .= "--\n";
                                         $update_query .= "ALTER TABLE $table_name \n";
                                         $update_query .= join(",\n",array_unique($lines));
@@ -434,7 +458,7 @@ class common extends Connection
                         try{
                             $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
                             $update_status = $old_connection->exec("START TRANSACTION; ".$update_query." COMMIT;");
-                            
+
                         }catch (Exception $exception){
                             $return_object['errors'][] = $exception->getMessage();
                         }

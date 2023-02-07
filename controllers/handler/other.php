@@ -652,7 +652,6 @@ class other{
         );
         $common = $this->common;
         if (true){
-            $common->connection = $common->main_domain_connection;
             $main_db_info = array();
             try{
                 $main_db_info = $common->db_info();
@@ -682,7 +681,6 @@ class other{
                     "db_password" => $schema_update_db_info->db_password,
                 ),
             );
-
 
 
             try {
