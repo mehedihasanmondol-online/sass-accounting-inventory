@@ -2035,7 +2035,7 @@
             return $debugger->conclusion();
         }
 
-        function get_cloud_autorization($url_after_authorization,$category,$user){
+        function get_cloud_authorization($url_after_authorization,$category,$user){
             return (new CloudAuthorization())->get_authorization($url_after_authorization,$category,$user)->conclusion();
         }
 

@@ -4,7 +4,7 @@ app.register.controller("database_backup",['$scope','$http','$rootScope','servic
     $scope.athorization_url = "";
     $scope.checking = 1;
     Models.get_basic_info($http,$rootScope,function () {
-        Models.request_sender($http,"get","get_cloud_autorization",function (response) {
+        Models.request_sender($http,"get","get_cloud_authorization",function (response) {
             $scope.checking = 0;
             if (!response.data.authorization){
                 $scope.athorization_url = response.data.authorization_url;

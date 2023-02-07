@@ -72,6 +72,9 @@ class CloudAuthorization
                 unset($_SESSION['authorization_requirement']);
             }
         }
+        else{
+            unset($_SESSION['access_token']);
+        }
 
         if ($check_mode){
             return true;
