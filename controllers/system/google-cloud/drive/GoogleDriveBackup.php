@@ -13,6 +13,7 @@ class GoogleDriveBackup
     public $folder_name = "digitCare";
     public function __construct()
     {
+        $this->file_name = (new Client())->main_domain().".sql";
 
     }
 
