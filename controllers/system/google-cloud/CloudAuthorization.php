@@ -86,7 +86,7 @@ class CloudAuthorization
         }
         else{
             if ($category == "database_backup"){
-                $redirect_uri = str_replace("http","https",(new WebSiteHandShack())->site_address)."redirects/cloud-authorization.php?category=app_database_backup&user=$user";
+                $redirect_uri = ((new Server())->is_online_host() ? (new WebSiteHandShack())->site_address : str_replace("http","https",(new WebSiteHandShack())->site_address))."redirects/cloud-authorization.php?category=app_database_backup&user=$user";
                 header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
 
             }
