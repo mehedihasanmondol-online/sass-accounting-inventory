@@ -85,22 +85,32 @@ class CloudAuthorization
             header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
         }
         else{
-            if (! isset($_GET['code'])) {
-                $client->setPrompt('consent');
-                $auth_url = $client->createAuthUrl();
-                header('Location: ' . filter_var($auth_url, FILTER_SANITIZE_URL));
-
-            } else {
-                $token = $client->fetchAccessTokenWithAuthCode($_GET['code']);
-                $_SESSION['access_token'] = $token;
-                $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
-                $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
-                unset($_SESSION['authorization_requirement']);
-
-                $redirect_uri = $_SESSION['url_after_authorization'] ?? $this->urls_after_authorization['default'];
+            if ($category == "database_backup"){
+                $redirect_uri = str_replace("http","https",(new WebSiteHandShack())->site_address)."redirects/cloud-authorization.php?category=app_database_backup&user=$user";
                 header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
 
             }
+            else{
+                if (! isset($_GET['code'])) {
+                    $client->setPrompt('consent');
+                    $auth_url = $client->createAuthUrl();
+                    header('Location: ' . filter_var($auth_url, FILTER_SANITIZE_URL));
+
+                } else {
+                    $token = $client->fetchAccessTokenWithAuthCode($_GET['code']);
+                    $_SESSION['access_token'] = $token;
+                    $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
+                    $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
+                    unset($_SESSION['authorization_requirement']);
+
+                    $redirect_uri = $_SESSION['url_after_authorization'] ?? $this->urls_after_authorization['default'];
+                    header('Location: ' . filter_var($redirect_uri, FILTER_SANITIZE_URL));
+
+                }
+
+            }
+
+
 
         }
 
