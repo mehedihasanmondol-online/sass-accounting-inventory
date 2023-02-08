@@ -180,6 +180,8 @@ class GoogleDriveBackup
                     $this->upload_file($client,$service,$backup['file_url'],$this->findFolder($service,$this->folder_name));
                 }
 
+                unlink($backup['file_url']);
+
 
 //                $debugger->data = $file->id;
                 $debugger->status = 1;
