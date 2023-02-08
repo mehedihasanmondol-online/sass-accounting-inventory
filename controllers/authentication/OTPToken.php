@@ -76,6 +76,12 @@ class OTPToken
         }
         return $result;
     }
+    public function delete($id){
+        return $this->assistant->crud->deleter("otp_tokens","where id = :id",array(
+            ":id" => $id
+        ));
+
+    }
 
 
 }

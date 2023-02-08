@@ -2,6 +2,9 @@
     <h4>Database backup</h4>
     <div class="md-card">
         <div class="md-card-content">
+            <button ng-if="permitted && !checking && logged_user_type=='system_designer'" class="transparent-button uk-float-right" data-ng-click="token_reset()">
+                <i class="material-icons md-icon "  data-uk-tooltip="">settings_backup_restore</i>
+            </button>
             <div class="uk-margin-large uk-margin-large-top uk-text-center">
                 We are providing a data backup for your safety ensure, Which is placed at your google drive account.
                 <div class="uk-margin-top">

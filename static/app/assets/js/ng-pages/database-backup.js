@@ -21,6 +21,12 @@ app.register.controller("database_backup",['$scope','$http','$rootScope','servic
                 Models.add_action(data,$location);
             });
         };
+        $scope.token_reset = function () {
+            Models.request_sender($http,'other','token_reset',function (data,status) {
+                Models.add_action(data,$location);
+                $route.reload();
+            },["'database_backup'","'"+Models.main_domain($rootScope)+"'"]);
+        };
         $scope.permission = function () {
             window.location = $scope.athorization_url ;
         };

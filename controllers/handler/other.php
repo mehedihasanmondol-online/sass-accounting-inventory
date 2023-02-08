@@ -1094,6 +1094,22 @@ class other{
         return (new GoogleDriveBackup())->upload()->conclusion();
 
     }
+    public function token_reset($category,$user){
+        $debugger = new Debugger();
+        try{
+            $OTPToken = new OTPToken();
+            $OTPToken->update_properties($category,$user);
+            $OTPToken->delete($OTPToken->id);
+            unset($_SESSION['access_token']);
+            $debugger->status = 1;
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger->conclusion();
+
+    }
 
 
 
