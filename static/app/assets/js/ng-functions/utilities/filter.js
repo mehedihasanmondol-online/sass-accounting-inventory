@@ -188,7 +188,7 @@ app.filter('object_exist', function() {
                 return result;
             }
             else{
-                return item;
+                return 0;
             }
         }
         else{

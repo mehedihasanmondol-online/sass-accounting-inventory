@@ -111,26 +111,29 @@
                                 </div>
                                 <hr class="md-hr uk-grid-divider" ng-if="basic_info.software_info.item_additional_fields.size.active">
 
-                                <!--Add to cart-->
-                                <!--add more-->
-                                <div class="md-card-list-item-date uk-margin-bottom ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
-                                    <button href="#" class="transparent-button">
-                                        <i class="material-icons item-minus md-icon" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">remove</i>
-                                    </button>
-                                    <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
-                                    <button class="transparent-button cart-item-add" data-item-id="((item.branch_item_id))">
-                                        <i class="material-icons item-plus md-icon" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">add</i>
-                                    </button>
-                                </div>
-                                <!--add to cart-->
-                                <div class="new-cart-button-area md-card-list-item-date  ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" >
-                                    <button class="md-btn md-btn-success" data-uk-tooltip="" title="Add to cart" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" ><i class="material-icons md-24">add_shopping_cart</i> Add to cart </button>
-                                </div>
-                                <div class="((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
-                                    <button class="md-btn md-btn-primary uk-margin-bottom" data-ng-click="bag_open()">Checkout</button>
-                                    <button class="md-btn md-btn-flat-primary uk-margin-bottom" style="margin-left: 0" data-ng-click="previous_page()">Continue shoping</button>
+                                <div class="add-to-cart-button-area">
+                                    <!--Add to cart-->
+                                    <!--add more-->
+                                    <div class="md-card-list-item-date uk-margin-bottom ((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
+                                        <button href="#" class="transparent-button">
+                                            <i class="material-icons item-minus md-icon" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">remove</i>
+                                        </button>
+                                        <span class="item-quantity">((item.branch_item_id | line_quantity : cart: 'branch_item_id'))</span>
+                                        <button class="transparent-button cart-item-add" data-item-id="((item.branch_item_id))">
+                                            <i class="material-icons item-plus md-icon" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">add</i>
+                                        </button>
+                                    </div>
+                                    <!--add to cart-->
+                                    <div class="new-cart-button-area md-card-list-item-date  ((item.branch_item_id | object_exist : cart :'branch_item_id' : 'uk-hidden' : ''))" >
+                                        <button class="md-btn md-btn-success" data-uk-tooltip="" title="Add to cart" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)" ><i class="material-icons md-24">add_shopping_cart</i> Add to cart </button>
+                                    </div>
+                                    <div class="((item.branch_item_id | object_exist : cart :'branch_item_id' : '' : 'uk-hidden'))">
+                                        <button class="md-btn md-btn-primary uk-margin-bottom" data-ng-click="bag_open()">Checkout</button>
+                                        <button class="md-btn md-btn-flat-primary uk-margin-bottom" style="margin-left: 0" data-ng-click="previous_page()">Continue shoping</button>
 
+                                    </div>
                                 </div>
+
                             </div>
 
 

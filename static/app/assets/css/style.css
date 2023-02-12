@@ -1979,3 +1979,7 @@ footer li a {
     width: 32px !important;
     text-align: center;
 }
+
+.add-to-cart-button-area {
+	min-height: 100px;
+}
