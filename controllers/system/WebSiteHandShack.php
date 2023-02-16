@@ -27,7 +27,7 @@ class WebSiteHandShack
     public function __construct()
     {
         if ((new Server())->is_localhost()){
-            $this->site_address = "http://localhost/";
+            $this->site_address = "http://accounting-inventory-website.com/";
             $this->app_site_address = "http://accounting-inventory.com/";
         }
 
