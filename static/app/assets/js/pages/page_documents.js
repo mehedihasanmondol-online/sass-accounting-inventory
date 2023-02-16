@@ -4013,31 +4013,33 @@ altair_documents  = {
                                             if (current_stock > 0){
                                                 possible = true;
                                             }
-                                        }
 
+                                            if (possible){
+                                                let logged_branch = Models.logged_branch($scope.root);
+                                                if (logged_branch){
+                                                    instance.addOption({
+                                                        branch_id:logged_branch.branch_id,
+                                                        value:logged_branch.branch_id,
+                                                        name:logged_branch.name,
+                                                        label:logged_branch.name,
+                                                        address:logged_branch.address,
+                                                        stock:current_stock,
+                                                        item_info
+                                                    });
+                                                    instance.addItem(logged_branch.branch_id);
 
+                                                }
 
+                                                customization_checker();
 
-                                        if (possible){
-                                            let logged_branch = Models.logged_branch($scope.root);
-                                            if (logged_branch){
-                                                instance.addOption({
-                                                    branch_id:logged_branch.branch_id,
-                                                    value:logged_branch.branch_id,
-                                                    name:logged_branch.name,
-                                                    label:logged_branch.name,
-                                                    address:logged_branch.address,
-                                                    stock:current_stock,
-                                                    item_info
-                                                });
-                                                instance.addItem(logged_branch.branch_id);
 
                                             }
-
-                                            customization_checker();
-
-
                                         }
+
+
+
+
+
                                     });
                                     customization_checker();
 
