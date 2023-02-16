@@ -3730,6 +3730,7 @@ altair_documents  = {
                         cash:false,
                         auto_transaction_mode:true,
                         only_auto_transaction:true,
+                        branch_id:data.branch_id || null,
                         onClickAutoTransaction:function (api_type,bank_id,e) {
                             $scope.$applyAsync(function () {
                                 Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
@@ -4006,11 +4007,14 @@ altair_documents  = {
                                     Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
                                         let possible = false;
 
-                                        let current_stock = Models.stock_checker($rootScope,item_info,stock_ids,item_additional_fields,Models.basic_info_by_key('stock_types',$scope.root));
+                                        if (item_info){
+                                            let current_stock = Models.stock_checker($rootScope,item_info,stock_ids,item_additional_fields,Models.basic_info_by_key('stock_types',$scope.root));
 
-                                        if (current_stock > 0){
-                                            possible = true;
+                                            if (current_stock > 0){
+                                                possible = true;
+                                            }
                                         }
+
 
 
 

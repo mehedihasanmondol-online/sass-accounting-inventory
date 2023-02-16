@@ -753,6 +753,7 @@ Models.payment_selectize = function($http,$rootScope,options={}){
 
         },
         cash:true,
+        branch_id:null,
         auto_transaction_mode:false,
         only_auto_transaction:false,
         reconciliation_required:false
@@ -795,7 +796,7 @@ Models.payment_selectize = function($http,$rootScope,options={}){
 
             }
 
-        })
+        },default_options.branch_id,true);
     }
     else{
         Models.custom_selectize(".payment-method-selectize",{
