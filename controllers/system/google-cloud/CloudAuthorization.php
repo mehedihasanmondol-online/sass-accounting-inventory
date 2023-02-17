@@ -55,22 +55,28 @@ class CloudAuthorization
         $OTPToken = new OTPToken($this->assistant->crud->connection);
         $OTPToken->update_properties($category,$user);
         if ($OTPToken->assigned){
-            $client->setAccessToken(json_decode($OTPToken->token, true));
-            if ($client->isAccessTokenExpired()) {
-                // Refresh the token if possible, else fetch a new one.
-                if ($client->getRefreshToken()) {
-                    $token = $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
-                    $_SESSION['access_token'] = $token;
-                    $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
-                    $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
-                    unset($_SESSION['authorization_requirement']);
+            try{
+                $client->setAccessToken(json_decode($OTPToken->token, true));
+                if ($client->isAccessTokenExpired()) {
+                    // Refresh the token if possible, else fetch a new one.
+                    if ($client->getRefreshToken()) {
+                        $token = $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
+                        $_SESSION['access_token'] = $token;
+                        $expire_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",date('Y-m-d H:i:s', $_SESSION['access_token']['created']),$_SESSION['access_token']['expires_in']);
+                        $this->save_token_in_storage($_SESSION['authorization_requirement']['category'],$_SESSION['authorization_requirement']['user'],json_encode($token),$expire_time);
+                        unset($_SESSION['authorization_requirement']);
 
+                    }
                 }
+                else{
+                    $_SESSION['access_token'] = json_decode($OTPToken->token, true);
+                    unset($_SESSION['authorization_requirement']);
+                }
+            }catch (Exception $exception){
+
             }
-            else{
-                $_SESSION['access_token'] = json_decode($OTPToken->token, true);
-                unset($_SESSION['authorization_requirement']);
-            }
+
+
         }
         else{
             unset($_SESSION['access_token']);
@@ -130,7 +136,12 @@ class CloudAuthorization
 
     public function get_authorization($url_after_authorization,$category,$user){
         $debugger = new Debugger();
-        $this->authorization($category,$user,true);
+        try{
+            $this->authorization($category,$user,true);
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
         $debugger->data = array(
             "authorization" => isset($_SESSION['access_token']) ? 1 : 0,
             "authorization_url" => (new CloudAuthorization($this->assistant->crud->connection))->authorization_url."?category=$category&user=$user",
