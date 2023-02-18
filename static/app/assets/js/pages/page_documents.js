@@ -241,6 +241,14 @@ altair_documents  = {
             tag:$rootScope.basic_info.profile_tag_types.assign_by,
         });
     },
+    qrcode_scanner_visible:function(){
+        $(".document-qr-scanner").removeClass("uk-hidden");
+    },
+    qrcode_scanner_hidden:function(){
+        $(".document-qr-scanner").addClass("uk-hidden");
+        console.log('fff')
+    },
+
     add_new: function($http,$scope) {
         /// add new off when distribution requisition mode 1
         if ($scope.requisition_mode){
@@ -448,6 +456,7 @@ altair_documents  = {
                 $document_form.show();
                 $document_preview.html('');
                 $document_edit_form.html('');
+                altair_documents.qrcode_scanner_visible();
                 setTimeout(function() {
                     // reinitialize uikit margin
                     altair_uikit.reinitialize_grid_margin();
@@ -1071,7 +1080,7 @@ altair_documents  = {
                                                 }
 
 
-                                            },200);
+                                            },100);
 
                                         });
                                     });
@@ -1338,7 +1347,7 @@ altair_documents  = {
             if (selectize){
                 selectize.focus();
             }
-        },500);
+        },0);
 
     },
     focus_last_service_field: function(){
@@ -1347,7 +1356,7 @@ altair_documents  = {
             if (selectize){
                 selectize.focus();
             }
-        },500);
+        },0);
 
     },
 
@@ -3142,7 +3151,7 @@ altair_documents  = {
             $document_edit_form.show();
             $document_preview.html('');
             $document_form.html('');
-
+            altair_documents.qrcode_scanner_visible();
 
             setTimeout(function() {
                 // reinitialize uikit margin
@@ -3643,7 +3652,6 @@ altair_documents  = {
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
 
 
-
         if ($scope.public_view && document_id){
             if (!$(".md-list li a[data-document-id='"+document_id+"']").length){
                 let before_public_view_item = $(".md-list li.public-view");
@@ -3657,6 +3665,7 @@ altair_documents  = {
 
         }
         let show_document = function(element) {
+            altair_documents.qrcode_scanner_hidden();
             let $this = element;
             let invoice_id =$this.attr('data-document-id');
             let extra_data = {};

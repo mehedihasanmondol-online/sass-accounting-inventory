@@ -889,6 +889,55 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         document_save_process = 0;
 
                                         $timeout(function () {
+                                            if (Models.software_setting_by_key('item_additional_fields',$scope.root).qrcode.active){
+                                                Models.qrcode_scanner($scope,{
+                                                    onScan:function (content) {
+                                                        Models.request_sender($http,"get","get_pos_scan_item",function (scan_response) {
+                                                            if (scan_response.status){
+                                                                let exist = 0;
+                                                                let blank_item = null;
+                                                                $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
+                                                                    if ($(this).val() === scan_response.data.branch_item_id){
+                                                                        exist++;
+                                                                    }
+
+                                                                    if ($(this).val() === ""){
+                                                                        blank_item = $(this);
+                                                                    }
+                                                                });
+
+                                                                if (!exist){
+                                                                    $rootScope["branch_item"].items.push(scan_response.data);
+                                                                    if (!blank_item){
+                                                                        $("#document_form_append_service_btn").click();
+                                                                    }
+
+                                                                    $timeout(function () {
+                                                                        let last_service_item = $("#form_document_services").find(".service-item:nth-last-of-type(1)");
+                                                                        let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
+                                                                        if(blank_item){
+                                                                            item_selectize = Models.get_selectize_instance(blank_item);
+                                                                            item_selectize.addOption(Object.assign(scan_response.data,{
+                                                                                label:scan_response.data.name,
+                                                                                value:scan_response.data.branch_item_id
+                                                                            }));
+                                                                        }
+                                                                        if (item_selectize){
+                                                                            item_selectize.setValue(scan_response.data.branch_item_id);
+                                                                        }
+                                                                    },0);
+                                                                }
+
+
+
+
+                                                            }
+                                                        },["'"+content+"'"]);
+                                                    }
+                                                })
+                                            }
+
+
                                             let labels = [];
                                             $(".search-label-helper").addClass("uk-hidden");
 

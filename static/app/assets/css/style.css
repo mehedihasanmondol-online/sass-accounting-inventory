@@ -1983,3 +1983,14 @@ footer li a {
 .add-to-cart-button-area {
 	min-height: 100px;
 }
+
+.document-qr-scanner .uk-button-dropdown {
+	right: 140px;
+	z-index: 2;
+	position: absolute;
+	top: 10px;
+}
+.document-qr-scanner {
+	position: absolute;
+	width: 100%;
+}

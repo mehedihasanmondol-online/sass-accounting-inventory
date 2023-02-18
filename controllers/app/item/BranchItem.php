@@ -549,6 +549,7 @@ class BranchItem
         }
         
         $branch_item_ids = $array_instance->remove_empty_elements($branch_item_ids);
+        $item_ids = $array_instance->remove_empty_elements($item_ids);
 
         $join_sql = "";
         $size_join_sql = "
