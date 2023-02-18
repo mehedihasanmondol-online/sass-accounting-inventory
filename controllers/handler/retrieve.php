@@ -719,6 +719,24 @@
 
             return $debugger->conclusion();
         }
+        function get_pos_scan_clone_item($keyword){
+            $debugger = new Debugger();
+            $item_instance = new Item();
+            $item_info = $item_instance->get_item_by_barcode($keyword);
+            if ($item_info){
+                $branch_items = (new Item())->estimate_items(array(
+                    "item_ids" => $item_info['item_id'],
+                    "clone_view" => true,
+                ),1);
+                $debugger->data = $branch_items->data[0] ?? array();
+                if ($debugger->data){
+                    $debugger->status = 1;
+                }
+            }
+
+            return $debugger->conclusion();
+        }
+
 
         function ecommerce_other_settings_data(){
             return (new EcommerceOtherSetting())->page_data()->conclusion();
@@ -1467,6 +1485,7 @@
                 "search_keyword" => $keyword,
                 "item_ids" => $_REQUEST['item_ids'] ?? '',
                 "inventory_type" => $_REQUEST['inventory_type'] ?? '',
+                "clone_view" => $_REQUEST['clone_view'] ?? '',
             ),100,$skip)->conclusion();
 
         }

@@ -215,6 +215,11 @@
                                     <label>Barcode</label>
                                     <input class="md-input" type="text" name="barcode" value="((item.barcode))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row"  ng-if="item_additional_fields.qrcode.active">
+                                    <label>Qrcode</label>
+                                    <input class="md-input" type="text" name="qrcode" value="((item.qrcode))">
+                                </div>
+                                
 
                                 <div class="uk-width-large-1-1 parsley-row"  ng-if="item_additional_fields.code.active">
                                     <label>Item code</label>

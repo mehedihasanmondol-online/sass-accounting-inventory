@@ -28,6 +28,7 @@ class Item
     public $promotion_end_date = "";
     public $promotion_end_hour = "";
     public $barcode_blob = "";
+    public $qrcode_blob = "";
     public $rack_id = "";
     public $rack = "";
     public $rack_ids = array();
@@ -239,10 +240,11 @@ class Item
     public function get_item_by_barcode($code){
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSimpleView());
         $sql = "
-        where items.code = :code or items.barcode = :barcode";
+        where items.code = :code or items.barcode = :barcode or items.qrcode = :qrcode";
         $data = array(
             ":code" => $code,
             ":barcode" => $code,
+            ":qrcode" => $code,
         );
 
         return $this->assistant->crud->retriever("items",$columns,$sql,$data);
@@ -363,6 +365,7 @@ class Item
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
         $this->barcode_blob = $this->barcode ? (new EncryptAction())->barcode_generator($this->barcode) : '';
+        $this->qrcode_blob = $this->qrcode ? (new EncryptAction())->qrcode_generator($this->qrcode) : '';
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }
@@ -671,6 +674,7 @@ class Item
         $item_ids = $requirement['item_ids'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
         $inventory_type = $requirement['inventory_type'] ?? '';
+        $clone_view = $requirement['clone_view'] ?? '';
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -726,6 +730,10 @@ class Item
         $sql .= " group by items.item_id limit $skip,$limit ";
 
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSelectizeView());
+        if ($clone_view){
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSelectizeCloneView());
+
+        }
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
 
@@ -755,6 +763,15 @@ class Item
             }
         }
 
+        if ($clone_view) {
+            foreach ($debugger->data as $index => $item) {
+                $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($item['selling_price']);
+                $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($item['purchase_price']);
+
+            }
+        }
+
+
         $items_sizes = array();
         if ($this->item_additional_fields['size']['active']) {
             $size_instance = new ItemSize($this->assistant->crud->connection);
@@ -782,6 +799,8 @@ class Item
                 ), true);
             }
         }
+
+
 
 
         $debugger->status = 1;
@@ -1655,6 +1674,7 @@ class Item
             'group_id' => 'required',
             'code' => 'required',
             'barcode' => 'required',
+            'qrcode' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
             'delivery_time' => 'required',
@@ -1697,6 +1717,10 @@ class Item
         if (!$this->item_additional_fields['barcode']['required']) {
             unset($rules['barcode']);
         }
+        if (!$this->item_additional_fields['qrcode']['required']) {
+            unset($rules['qrcode']);
+        }
+
         if (!$this->item_additional_fields['delivery_time']['required']) {
             unset($rules['delivery_time']);
         }
@@ -1848,6 +1872,7 @@ class Item
         $this->video = $_REQUEST['video'] ?? $this->video;
         $this->delivery_time = $_REQUEST['delivery_time'] ?? $this->delivery_time;
         $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
+        $this->qrcode = $_REQUEST['qrcode'] ?? $this->qrcode;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){
@@ -1856,6 +1881,15 @@ class Item
             elseif (!$this->barcode and !$this->code){
                 $this->barcode = $this->generate_barcode();
             }
+
+            if (!$this->qrcode and $this->code){
+                $this->qrcode = $this->code;
+            }
+            elseif (!$this->qrcode and !$this->code){
+                $this->qrcode = $this->generate_barcode();
+            }
+
+
 
         }
 

@@ -535,6 +535,7 @@ class BranchItem
         $search_keyword = $ecommerce_keyword ? $ecommerce_keyword : $search_keyword;
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
+        $item_ids = $requirement['item_ids'] ?? '';
         $stock_required = $requirement['stock_required'] ?? 0;
         $inventory_type = $requirement['inventory_type'] ?? 0;
 
@@ -543,6 +544,10 @@ class BranchItem
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
+        if (gettype($item_ids) != 'array'){
+            $item_ids = explode(",",$item_ids);
+        }
+        
         $branch_item_ids = $array_instance->remove_empty_elements($branch_item_ids);
 
         $join_sql = "";
@@ -674,6 +679,11 @@ class BranchItem
             $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
             $sql .= " and branch_items.branch_item_id in($join_branch_item_ids) ";
         }
+        if ($item_ids){
+            $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+            $sql .= " and branch_items.item_id in($join_item_ids) ";
+        }
+        
 
 
 

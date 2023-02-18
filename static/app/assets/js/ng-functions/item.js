@@ -442,11 +442,13 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
 
     }
 
+
     let default_options = {
         key_name:null,
         parent_ids:[],
         element:".item-finder,.item-selectize",
         set_first:false,
+        clone_view:false,
         initial_load:true,
         shortcut_tooltip:true,
         inventory_type:null,
@@ -490,6 +492,10 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         if (default_options.inventory_type){
             other.data.inventory_type = default_options.inventory_type;
         }
+        if (default_options.clone_view){
+            other.data.clone_view = default_options.clone_view;
+        }
+
 
 
 
@@ -637,3 +643,73 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
     return default_options;
 };
 
+
+Models.qrcode_scanner = function ($scope,options={}) {
+    let default_options = {
+        onScan:function () {
+
+        }
+    };
+
+    Object.assign(default_options,options);
+    $scope.camera_message = "Camera loading..";
+    $scope.cameras = [];
+    $scope.active_camera = "";
+    let current_scanner = null;
+
+    $scope.camera_switch = function(camera_id){
+        if (current_scanner){
+            current_scanner.stop();
+            if ($scope.cameras[camera_id] !== undefined){
+                current_scanner.start($scope.cameras[camera_id]);
+                $scope.active_camera = camera_id;
+                $scope.camera_list_setup();
+            }
+
+        }
+    };
+    $scope.camera_list_setup = function(){
+        $(".camera-list a").removeClass("active");
+        $(".camera-list a").eq($scope.active_camera).addClass("active");
+    };
+
+
+    Models.script_load("static/app/assets/js/plugins/instascan-master/src/instascan.min.js",function () {
+        $scope.camera_message = "Scanner loading..";
+
+        let scanner = new Instascan.Scanner({ video: document.getElementById('preview'),refractoryPeriod: 300,mirror: false });
+        current_scanner = scanner;
+        Models.scanners.push(scanner);
+        scanner.addListener('scan', function (content) {
+            default_options.onScan(content);
+
+        });
+        Instascan.Camera.getCameras().then(function (cameras) {
+            let selected_camera = 0;
+            if (cameras.length > 1){
+                selected_camera = 1;
+            }
+            $scope.$applyAsync(function () {
+                $scope.cameras = cameras;
+            });
+            if (cameras.length > 0) {
+                scanner.start(cameras[selected_camera]);
+                $scope.$applyAsync(function () {
+                    $scope.camera_message = "";
+                    $scope.active_camera = selected_camera;
+                    $scope.camera_list_setup();
+                })
+            } else {
+                $scope.$applyAsync(function () {
+                    $scope.camera_message = 'No cameras found.';
+                });
+                console.log('No cameras found.');
+            }
+        }).catch(function (e) {
+            $scope.$applyAsync(function () {
+                $scope.camera_message = e;
+            });
+            console.error(e);
+        });
+    });
+};

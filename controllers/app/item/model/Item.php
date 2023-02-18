@@ -55,6 +55,7 @@ trait ItemTrait
     public $delivery_time = "";
     public $warranty_day = "";
     public $warranty_switch = "";
+    public $qrcode = "";
 
 }
 
@@ -121,6 +122,7 @@ class ItemView {
         $this->delivery_time = "items.delivery_time";
         $this->warranty_day = "items.warranty_day";
         $this->warranty_switch = "items.warranty_switch";
+        $this->qrcode = "items.qrcode";
 
     }
 }
@@ -137,8 +139,22 @@ class ItemSelectizeView extends Item{
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
         $this->style = "items.style";
+        $this->qrcode = "items.qrcode";
+        $this->barcode = "items.barcode";
     }
 }
+class ItemSelectizeCloneView extends ItemSelectizeView{
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->delivery_time = "items.delivery_time";
+        $this->selling_price = "items.selling_price";
+        $this->purchase_price = "items.purchase_price";
+        $this->category_id = "items.category_id";
+    }
+}
+
 class ItemBasicView extends Item{
     public $unit_name = "default_unit_info.unit_name";
     public function __construct()
@@ -363,6 +379,7 @@ class ItemPropertyView extends ItemView {
     public $inventory_type_ids = true;
     public $inventory_types = true;
     public $barcode_blob = true;
+    public $qrcode_blob = true;
     public $images = true;
 
 }

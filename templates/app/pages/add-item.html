@@ -4,7 +4,36 @@
                 <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
                     <div class="uk-width-large-1-11">
                         <div class="md-card user_content">
-                            <h4 class="heading_c uk-margin-bottom ">Add new item</h4>
+                            <h4 class="heading_c uk-margin-bottom ">Add new item
+                                <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                    <button class="md-btn" type="button"><i class="material-icons">vertical_align_bottom</i></button>
+                                    <div class="uk-dropdown" style="min-width: 400px !important;">
+                                        <div class="uk-input-group" data-uk-tooltip="" title="Item">
+                                            <div>
+                                                <select class="item-finder">
+                                                    <option value="">Clone item</option>
+                                                </select>
+
+                                                <div class="uk-position-relative qr-code-scanner uk-display-inline-block">
+                                                    <video id="preview" class=" "></video>
+                                                    <span>((camera_message))</span>
+                                                </div>
+                                                <div class="uk-display-inline-block uk-padding-left uk-padding-right camera-list uk-margin-top">
+                                                    <a class="uk-display-block" href="#" data-ng-click="camera_switch( (($index)) )" data-camera-id="(($index))" ng-repeat="camera in cameras">
+                                                        <span ng-if="camera.name">((camera.name))</span>
+                                                        <span ng-if="!camera.name">Camera (($index + 1))</span>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+
+                                            <span class="uk-input-group-addon">
+                                                <i class="material-icons md-icon item-scan-button" data-uk-tooltip="" title="Scan">scanner</i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h4>
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-large-1-2 parsley-row">
                                     <div class="uk-grid "  data-uk-grid-margin>

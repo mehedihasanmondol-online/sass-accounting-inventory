@@ -215,6 +215,13 @@
                                         <img class="barcode-img" ng-src="data:image/png;base64,((item.barcode_blob))" alt="((item.name)) barcode">
                                         <span class="uk-display-block">((item.barcode))</span>
                                     </div>
+                                    <div class="uk-margin-top" ng-if="item.qrcode !== '' && item_additional_fields.qrcode.active">
+                                        <hr class="md-hr uk-grid-divider">
+                                        <h3 class="heading_a uk-margin-bottom">Qrcode</h3>
+                                        <img class="barcode-img" ng-src="((item.qrcode_blob))" alt="((item.name)) qrcode">
+                                        <span class="uk-display-block">((item.qrcode))</span>
+                                    </div>
+                                    
 
 
                                 </div>

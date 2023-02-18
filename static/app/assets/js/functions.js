@@ -9,7 +9,7 @@ Models.offline_connection = null;
 
 
 Models.intervals = [];
-
+Models.scanners = [];
 
 var ResouceInitializer = {
     script_load: function (url,call_back=function () {}) {

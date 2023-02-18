@@ -256,6 +256,14 @@ class Setting
                 "selectize_view" => 0,
                 "document_view" => 0,
             ),
+            "qrcode" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+                "selectize_view" => 0,
+                "document_view" => 0,
+            ),
+
             "stock_alert" => array(
                 "active" => 0,
                 "required" => 0,

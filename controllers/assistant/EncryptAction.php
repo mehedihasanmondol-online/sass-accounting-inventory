@@ -6,6 +6,11 @@
  * Time: 2:51 PM
  */
 
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\LabelAlignment;
+use Endroid\QrCode\QrCode;
+
+
 class EncryptAction
 {
     public $encrypt_string = "digitCare";
@@ -127,6 +132,42 @@ class EncryptAction
 
     }
 
+    function qrcode_generator($code){
+        // Create a basic QR code
+        $qrCode = new QrCode($code);
+        $qrCode->setSize(300);
+        $qrCode->setMargin(10);
+
+// Set advanced options
+        $qrCode->setWriterByName('png');
+        $qrCode->setEncoding('UTF-8');
+        $qrCode->setErrorCorrectionLevel(ErrorCorrectionLevel::HIGH());
+        $qrCode->setForegroundColor(['r' => 0, 'g' => 0, 'b' => 0, 'a' => 0]);
+        $qrCode->setBackgroundColor(['r' => 255, 'g' => 255, 'b' => 255, 'a' => 0]);
+        $qrCode->setLabel($code, 16, PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf', LabelAlignment::CENTER());
+//        $qrCode->setLogoPath(PROJECT_ROOT.$ZipFileName);
+        $qrCode->setLogoSize(150, 200);
+        $qrCode->setValidateResult(false);
+
+// Round block sizes to improve readability and make the blocks sharper in pixel based outputs (like png).
+// There are three approaches:
+        $qrCode->setRoundBlockSize(true, QrCode::ROUND_BLOCK_SIZE_MODE_MARGIN); // The size of the qr code is shrinked, if necessary, but the size of the final image remains unchanged due to additional margin being added (default)
+        $qrCode->setRoundBlockSize(true, QrCode::ROUND_BLOCK_SIZE_MODE_ENLARGE); // The size of the qr code and the final image is enlarged, if necessary
+        $qrCode->setRoundBlockSize(true, QrCode::ROUND_BLOCK_SIZE_MODE_SHRINK); // The size of the qr code and the final image is shrinked, if necessary
+
+// Set additional writer options (SvgWriter example)
+        $qrCode->setWriterOptions(['exclude_xml_declaration' => true]);
+
+// Directly output the QR code
+//        header('Content-Type: '.$qrCode->getContentType());
+//        echo $qrCode->writeString();
+
+// Save it to a file
+//        $qrCode->writeFile(PROJECT_ROOT.$ZipFileName);
+
+// Generate a data URI to include image data inline (i.e. inside an <img> tag)
+        return $dataUri = $qrCode->writeDataUri();
+    }
 
 
 }
