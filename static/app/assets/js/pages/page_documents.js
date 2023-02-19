@@ -1395,6 +1395,7 @@ altair_documents  = {
 
 
     invoice_bill_form_requirement:function($scope,$http,edit=false){
+
         invoice_calculation = Models.invoice_bill_calculation($scope);
         let software_info = Models.software_info($scope.root);
         let stock_recognition = 0;
@@ -1511,7 +1512,7 @@ altair_documents  = {
 
         let item_value_set = false;
         // append services to invoice form
-        let append_service = function() {
+        let append_service = function(extra_data={}) {
             let $invoice_services = $document_form.find('#form_document_services');
             if (edit){
                 $invoice_services = $document_edit_form.find('#form_document_services');
@@ -1526,6 +1527,7 @@ altair_documents  = {
                 document_type_option:$scope.document_sub_type,
                 document_type:$scope.doc_type
             };
+            Object.assign(context,extra_data);
 
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1778,8 +1780,11 @@ altair_documents  = {
             }
         });
 
-
-
+        Object.assign($document_form,{
+            append_item:function (extra_data) {
+                append_service(extra_data);
+            }
+        });
 
 
     },

@@ -43,6 +43,20 @@ class ItemSet
 
     }
 
+    public function get_item_set_by_qrcode($qrcode){
+        $columns = $this->assistant->crud->columns_by_model(new App\ItemSet\Model\ItemSetView());
+        $sql = "
+        where item_sets.qrcode = :qrcode and item_sets.active = :active";
+        $data = array(
+            ":qrcode" => $qrcode,
+            ":active" => 1,
+        );
+
+        return $this->assistant->crud->retriever("item_sets",$columns,$sql,$data);
+
+    }
+
+
 
 
     public function get_item_set(){

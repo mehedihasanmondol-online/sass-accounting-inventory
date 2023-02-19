@@ -1995,11 +1995,7 @@ footer li a {
 	width: 100%;
 }
 
-.qr-code-scanner {
-	width: 300px;
-	border: 1px dashed;
-	min-width: 300px;
-}
+
 .camera-list a {
 	padding: 5px;
 	background: #e3e3fc;
@@ -2008,12 +2004,4 @@ footer li a {
 .camera-list a.active {
 	background: #ccae38;
 	color: white;
-}
-.qr-code-scanner #preview + span {
-	position: absolute;
-	top: 50px;
-	left: 0;
-	display: block;
-	width: 100%;
-	text-align: center;
 }

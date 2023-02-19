@@ -719,6 +719,55 @@
 
             return $debugger->conclusion();
         }
+
+        function get_scan_item_set($keyword){
+            $debugger = new Debugger();
+            $item_instance = new ItemSet();
+            $item_info = $item_instance->get_item_set_by_qrcode($keyword);
+            if ($item_info){
+                $array_instance = new ArrayAction();
+                $units = (new ItemSetUnit($item_instance->assistant->crud->connection))->get_item_set_units_list($item_info['id']);
+                $branch_item_ids = array();
+                foreach ($units as $unit){
+                    $branch_item_ids[] = $unit['branch_item_id'];
+                }
+
+                $branch_items = (new BranchItem())->estimate_branch_items(array(
+                    "branch_item_ids" => $branch_item_ids
+                ),count($branch_item_ids));
+
+                foreach ($branch_items->data as $index => $item){
+                    $filter = $array_instance->filter_in_array($units,array("branch_item_id" => $item['branch_item_id']),false,false,true);
+                    if ($filter){
+                        $branch_items->data[$index]['quantity'] = $filter['quantity'];
+                    }
+                }
+                $debugger->data = array_merge($item_info,array(
+                    "items" => $branch_items->data
+                ));
+                if ($debugger->data){
+                    $debugger->status = 1;
+                }
+            }
+
+            return $debugger->conclusion();
+        }
+
+//        function get_scan_item_set($keyword){
+//            $debugger = new Debugger();
+//            $item_instance = new ItemSet();
+//            $item_info = $item_instance->get_item_set_by_qrcode($keyword);
+//            if ($item_info){
+//                $item_instance->update_properties($item_info['id']);
+//                $debugger->data = $item_instance->get_item_set();
+//                if ($debugger->data){
+//                    $debugger->status = 1;
+//                }
+//            }
+//
+//            return $debugger->conclusion();
+//        }
+
         function get_pos_scan_clone_item($keyword){
             $debugger = new Debugger();
             $item_instance = new Item();

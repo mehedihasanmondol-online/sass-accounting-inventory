@@ -2265,7 +2265,7 @@
                     {{else}}
 
                     <div data-uk-tooltip="" title="Item">
-                        <select type="text" class="document-service-name branch-item-finder uk-margin-bottom" name="branch_item_id[]" >
+                        <select type="text" class="document-service-name branch-item-finder uk-margin-bottom" name="branch_item_id[]" {{#if default_value}} data-default-value="{{branch_item_id}}" {{/if}} >
                             <option value="">Item</option>
                         </select>
                     </div>
@@ -2275,7 +2275,7 @@
 
                 <div class="uk-width-medium-1-10 old-item-field">
                     <label>Quantity</label>
-                    <input type="tel" class="md-input" name="quantity[]" />
+                    <input type="tel" class="md-input" name="quantity[]" {{#if default_value}}  value="{{quantity}}" {{/if}}/>
                 </div>
                 <div class="uk-width-medium-2-10 old-item-field">
                     <label>Rate</label>
