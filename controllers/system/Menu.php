@@ -1054,6 +1054,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 255,
+                "menu_name" => "Item set",
+                "parent_id" => 100,
+                "link" => "item-sets",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 1,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
             array(

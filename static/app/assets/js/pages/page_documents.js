@@ -246,7 +246,6 @@ altair_documents  = {
     },
     qrcode_scanner_hidden:function(){
         $(".document-qr-scanner").addClass("uk-hidden");
-        console.log('fff')
     },
 
     add_new: function($http,$scope) {

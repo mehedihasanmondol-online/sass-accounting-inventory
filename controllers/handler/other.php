@@ -808,6 +808,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "item_sets"){
+            $request_instance = new ItemSet();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
 

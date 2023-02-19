@@ -6,7 +6,22 @@
                 <div class="md-card user_content">
                     <h4 class="heading_c uk-margin-bottom ">
                         Edit item
-                        <!--<button type="button" data-ng-click="submit(true)" class="md-btn md-btn-flat-primary md-btn-small uk-float-right" data-button-name="save_and_next" >Save and next</button>-->
+                        <div ng-if="item_additional_fields.qrcode.active" class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                            <button class="md-btn" type="button"><i class="material-icons">scanner</i></button>
+                            <div class="uk-dropdown" style="min-width: 400px !important;">
+                                <label>Qrcode scanner</label>
+                                <div class="uk-position-relative qr-code-scanner uk-display-inline-block">
+                                    <video id="preview" class=" "></video>
+                                    <span>((camera_message))</span>
+                                </div>
+                                <div class="uk-display-inline-block uk-padding-left uk-padding-right camera-list uk-margin-top">
+                                    <a class="uk-display-block" href="#" data-ng-click="camera_switch( (($index)) )" data-camera-id="(($index))" ng-repeat="camera in cameras">
+                                        <span ng-if="camera.name">((camera.name))</span>
+                                        <span ng-if="!camera.name">Camera (($index + 1))</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </h4>
                     <div class="uk-grid" data-uk-grid-margin>
                         <div class="uk-width-large-1-2 parsley-row">

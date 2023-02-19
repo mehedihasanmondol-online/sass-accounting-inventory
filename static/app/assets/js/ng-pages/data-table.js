@@ -86,6 +86,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add new service",
                 label:"services"
             },
+
+            {
+                link:"add-item-set",
+                name:"Add new item set",
+                label:"item-sets"
+            },
+
+
             {
                 link:"add-courier-pricing-rule",
                 name:"Add courier pricing rule",
@@ -992,6 +1000,73 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "item-sets"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Item sets";
+                            $scope.collection_name = "item_sets";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+
+                                        let html = $(".item-set-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                // {
+                                //     targets:2,
+                                //     render:function (data) {
+                                //        return data.process_status
+                                //     },
+                                //     orderable:false
+                                // },
+                                // {
+                                //     targets:3,
+                                //     render:function (data) {
+                                //         let html = $(".active-status-action").html() || '';
+                                //         return Handlebars.compile(html)({
+                                //             active:data
+                                //         });
+                                //     },
+                                // },
+                                // {
+                                //     targets:0,
+                                //     render:function (data,m,row_data) {
+                                //         return "<a href='service/"+row_data.id+"'>"+data+"</a>"
+                                //     },
+                                //     orderable:false
+                                // },
+
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:'active',
+                                    name:"Active"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
 
                         else if (page_name === "manufacture-templates"){
 

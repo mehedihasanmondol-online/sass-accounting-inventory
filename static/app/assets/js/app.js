@@ -70,6 +70,7 @@ var urls = {
     dynamic_page_manager:{"url":"/dynamic-page-manager","page":"data-table"},
     video_manager:{"url":"/video-manager","page":"data-table"},
     services:{"url":"/services","page":"data-table"},
+    item_sets:{"url":"/item-sets","page":"data-table"},
     sms_logs:{"url":"/sms-logs","page":"sms-logs"},
     batch_maker:{"url":"/batch-maker","page":"data-table"},
     forgot_password:{"url":"/forgot-password","page":"forgot-password"},
@@ -261,6 +262,9 @@ var urls = {
     order_proceed:{"url":"/order-proceed","page":"order-proceed"},
 
     wallet:{"url":"/wallet","page":"wallet",controllers:["wallet","data-table"]},
+    add_item_set:{"url":"/add-item-set","page":"add-item-set"},
+    item_set:{"url":"/item-set/:id","page":"item-set"},
+    edit_item_set:{"url":"/edit-item-set/:id","page":"edit-item-set"},
 };
 
 

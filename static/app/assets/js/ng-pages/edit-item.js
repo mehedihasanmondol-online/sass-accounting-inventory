@@ -331,6 +331,14 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                         }
 
+                                        if ($scope.item_additional_fields.qrcode.active){
+                                            Models.qrcode_scanner($scope,{
+                                                onScan:function (content) {
+                                                    $("input[name='qrcode']").val(content);
+                                                    Models.init_requirement();
+                                                }
+                                            })
+                                        }
 
 
                                         $(".update-stock-button").click(function () {

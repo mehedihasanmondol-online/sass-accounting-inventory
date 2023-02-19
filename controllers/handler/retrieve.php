@@ -1262,6 +1262,15 @@
 
 
             }
+            elseif ($table_name == "item_sets"){
+                if ($data_table_request){
+                    $request_instance = new ItemSet();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
 
 
 
@@ -2057,6 +2066,16 @@
         function get_cloud_authorization($url_after_authorization,$category,$user){
             return (new CloudAuthorization())->get_authorization($url_after_authorization,$category,$user)->conclusion();
         }
+        function new_item_set_name(){
+            return (new ItemSet())->new_set_name()->conclusion();
+        }
+        function item_set_info($id){
+            $instance = new ItemSet();
+            $instance->update_properties($id);
+            return $instance->get_item_set();
+        }
+
+
 
 
 

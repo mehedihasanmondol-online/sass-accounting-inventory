@@ -479,6 +479,10 @@
         function set_token(){
             return (new AutoTransaction())->set_token()->conclusion();
         }
+        function edit_item_set(){
+            return (new ItemSet())->update()->conclusion();
+        }
+
 
 
 

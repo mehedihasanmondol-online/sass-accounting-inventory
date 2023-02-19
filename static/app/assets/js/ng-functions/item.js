@@ -660,17 +660,17 @@ Models.qrcode_scanner = function ($scope,options={}) {
     $scope.camera_switch = function(camera_id){
         if (current_scanner){
             current_scanner.stop();
-            if ($scope.cameras[camera_id] !== undefined){
-                current_scanner.start($scope.cameras[camera_id]);
-                $scope.active_camera = camera_id;
-                $scope.camera_list_setup();
-            }
-
         }
+        if ($scope.cameras[camera_id] !== undefined){
+            current_scanner.start($scope.cameras[camera_id]);
+            $scope.active_camera = camera_id;
+            $scope.camera_list_setup();
+        }
+
     };
     $scope.camera_list_setup = function(){
         $(".camera-list a").removeClass("active");
-        $(".camera-list a").eq($scope.active_camera).addClass("active");
+        $(".camera-list a[data-camera-id='"+$scope.active_camera+"']").addClass("active");
     };
 
 
@@ -686,25 +686,25 @@ Models.qrcode_scanner = function ($scope,options={}) {
         });
         Instascan.Camera.getCameras().then(function (cameras) {
             let selected_camera = 0;
-            if (cameras.length > 1){
-                selected_camera = 1;
-            }
             $scope.$applyAsync(function () {
                 $scope.cameras = cameras;
-            });
-            if (cameras.length > 0) {
-                scanner.start(cameras[selected_camera]);
-                $scope.$applyAsync(function () {
+                if (cameras.length > 0) {
+                    scanner.start(cameras[selected_camera]);
                     $scope.camera_message = "";
                     $scope.active_camera = selected_camera;
-                    $scope.camera_list_setup();
-                })
-            } else {
-                $scope.$applyAsync(function () {
+                    setTimeout(function () {
+                        $scope.$applyAsync(function () {
+                            $scope.camera_list_setup();
+                        });
+
+                    });
+
+                } else {
                     $scope.camera_message = 'No cameras found.';
-                });
-                console.log('No cameras found.');
-            }
+                    console.log('No cameras found.');
+                }
+            });
+
         }).catch(function (e) {
             $scope.$applyAsync(function () {
                 $scope.camera_message = e;

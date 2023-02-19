@@ -237,15 +237,19 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                 });
 
 
-                                Models.qrcode_scanner($scope,{
-                                    onScan:function (content) {
-                                        Models.request_sender($http,"get","get_pos_scan_clone_item",function (scan_response) {
-                                            if (scan_response.status){
-                                                $scope.fields_update(scan_response.data);
-                                            }
-                                        },["'"+content+"'"]);
-                                    }
-                                })
+                                if ($scope.item_additional_fields.qrcode.active){
+                                    Models.qrcode_scanner($scope,{
+                                        onScan:function (content) {
+                                            $("input[name='qrcode']").val(content);
+                                            Models.request_sender($http,"get","get_pos_scan_clone_item",function (scan_response) {
+                                                if (scan_response.status){
+                                                    $scope.fields_update(scan_response.data);
+                                                }
+                                            },["'"+content+"'"]);
+                                        }
+                                    })
+                                }
+
 
 
                                 // Models.item_vat_adjustment($http,$rootScope);

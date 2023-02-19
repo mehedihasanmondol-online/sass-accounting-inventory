@@ -554,6 +554,11 @@
             return (new AutoTransaction())->create_payment()->conclusion();
         }
 
+        function add_item_set(){
+            return (new ItemSet())->add()->conclusion();
+        }
+
+
 
 
 

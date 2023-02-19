@@ -1,0 +1,106 @@
+
+        <div id="page_content_inner" data-ng-controller="edit_item_set">
+            <form method="post" class="edit-item-set" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Edit item set
+                                <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                    <button class="md-btn" type="button"><i class="material-icons">scanner</i></button>
+                                    <div class="uk-dropdown" style="min-width: 400px !important;">
+                                        <label>Qrcode scanner</label>
+                                        <div class="uk-position-relative qr-code-scanner uk-display-inline-block">
+                                            <video id="preview" class=" "></video>
+                                            <span>((camera_message))</span>
+                                        </div>
+                                        <div class="uk-display-inline-block uk-padding-left uk-padding-right camera-list uk-margin-top">
+                                            <a class="uk-display-block" href="#" data-ng-click="camera_switch( (($index)) )" data-camera-id="(($index))" ng-repeat="camera in cameras">
+                                                <span ng-if="camera.name">((camera.name))</span>
+                                                <span ng-if="!camera.name">Camera (($index + 1))</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-large-1-2 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Item set name</label>
+                                            <input class="md-input item-name-field" type="text" name="name" required  value="((item_set.name))">
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row items">
+                                            <div class="uk-margin-bottom" dynamic-fields-counter="((total_units))" data-dynamic-fields="field_template_modal"></div>
+                                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                                    <div class="uk-width-1-1">
+                                                        <div class="uk-input-group">
+                                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                                <div class="uk-width-medium-6-10" data-uk-tooltip="" title="Item">
+                                                                    <select class="branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                                                                        <option value="">Item</option>
+                                                                    </select>
+                                                                </div>
+
+                                                                <div class="uk-width-medium-2-10">
+                                                                    <label>Quantity</label>
+                                                                    <input name="quantity[]" class="md-input" value="{{quantity}}" >
+                                                                </div>
+                                                                <!--<div class="uk-width-medium-2-10">-->
+                                                                    <!--<label>Rate</label>-->
+                                                                    <!--<input name="rate[]" class="md-input" value="0">-->
+                                                                <!--</div>-->
+
+                                                            </div>
+                                                            <span class="uk-input-group-addon">
+                                                                {{#if delete_button}}
+                                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                    {{else}}
+                                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                    {{/if}}
+                                                            </span>
+
+                                                        </div>
+                                                        <hr class="md-hr">
+                                                    </div>
+                                                </div>
+                                            </script>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-large-1-2 uk-margin-top">
+
+                                    <div class="uk-grid"  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+
+                                            <div class="uk-form-row">
+                                                <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                <label for="user_edit_active" class="inline-label">Active</label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                    <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
