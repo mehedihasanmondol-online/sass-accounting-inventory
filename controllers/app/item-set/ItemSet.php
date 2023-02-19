@@ -15,6 +15,7 @@ class ItemSet
 
     public $set_units = array();
     public $qrcode_blob = "";
+    public $set_name_prefix = "IS-";
     public function __construct($connection = null)
     {
         $this->model = new App\ItemSet\Model\ItemSet();
@@ -224,7 +225,7 @@ class ItemSet
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->qrcode = $this->name;
+            $this->qrcode = $this->set_name_prefix.$this->name;
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
