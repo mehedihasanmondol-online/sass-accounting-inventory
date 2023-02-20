@@ -391,6 +391,7 @@ return array(
     'App\\ItemReview\\Model\\ItemReviewTrait' => $baseDir . '/../app/item/model/ItemReview.php',
     'App\\ItemReview\\Model\\ItemReviewView' => $baseDir . '/../app/item/model/ItemReview.php',
     'App\\ItemSetUnit\\Model\\ItemSetUnit' => $baseDir . '/../app/item-set/model/ItemSetUnit.php',
+    'App\\ItemSetUnit\\Model\\ItemSetUnitPropertyView' => $baseDir . '/../app/item-set/model/ItemSetUnit.php',
     'App\\ItemSetUnit\\Model\\ItemSetUnitSchema' => $baseDir . '/../app/item-set/model/ItemSetUnit.php',
     'App\\ItemSetUnit\\Model\\ItemSetUnitTrait' => $baseDir . '/../app/item-set/model/ItemSetUnit.php',
     'App\\ItemSetUnit\\Model\\ItemSetUnitView' => $baseDir . '/../app/item-set/model/ItemSetUnit.php',

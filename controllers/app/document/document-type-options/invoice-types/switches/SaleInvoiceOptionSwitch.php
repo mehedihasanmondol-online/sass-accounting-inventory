@@ -19,6 +19,7 @@ class SaleInvoiceOptionSwitch extends \App\Document\Model\DocumentActionSwitch
         $this->check = 1;
         $this->clone = 1;
         $this->payment = 1;
+        $this->sticker_print = 1;
     }
 
 }

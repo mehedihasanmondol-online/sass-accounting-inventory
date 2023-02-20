@@ -22,6 +22,7 @@ altair_documents  = {
         /// edit document
         altair_documents.edit($http,$scope);
         altair_documents.cancel($http,$scope);
+        altair_documents.sticker_print($http,$scope);
 
         if ($scope.requisition_mode){
             altair_documents.add_requisition($http,$scope);
@@ -3578,6 +3579,80 @@ altair_documents  = {
 
                 $("[data-button-name='save_and_new']").addClass("uk-hidden");
             },{remove_bonus_item:true},"undelivered");
+
+
+
+        });
+
+
+    },
+    sticker_print: function($http,$scope) {
+        $rootScope = $scope.root;
+        let invoice_calculation = null;
+        let insert_form = function(document_data) {
+            // console.log(document_data);
+            let $document_form_template = $('#document_sticker_form_template'),
+                card_height = $document_card.height(),
+                content_height = $document_card.find('.md-card-content').innerHeight(),
+                document_form_template_content = $document_form_template.html();
+            let context = document_data;
+
+
+            document_form_template_content = Handlebars.compile(document_form_template_content)(context);
+            // set height for card-single
+            $document_card.height(card_height);
+
+            $document_edit_form
+                .hide()
+                // add form to card
+                .html(document_form_template_content)
+                // set height for card content
+                .find('.md-card-content').innerHeight(content_height);
+
+            // invoice due-date radio boxes
+            altair_md.checkbox_radio();
+            $document_edit_form.data(document_data);
+
+
+        };
+
+        // show invoice form on animation complete
+        let show_form = function(call_back=function () {}) {
+            $document_card.css({
+                'height': ''
+            });
+            $document_edit_form.show();
+            $document_preview.html('');
+            $document_form.html('');
+
+
+            setTimeout(function() {
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+                call_back();
+            },560); //2 x animation duration
+
+
+        };
+
+        // show invoice form on fab click event for sticker print
+        $("#page_content").on('click',".document-sticker-print", function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            let document_id = $(this).attr('data-id');
+            Models.request_sender($http,"get","get_sale_stickers",function (sticker_response) {
+                let document_data = {
+                    software_info:Models.software_info($scope.root),
+                    data:sticker_response.data
+                };
+
+                altair_md.card_show_hide($document_card, insert_form, function () {
+                    show_form(function () {
+                        Models.init_requirement();
+
+                    });
+                }, document_data);
+            },["'"+document_id+"'"]);
 
 
 

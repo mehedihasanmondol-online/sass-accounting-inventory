@@ -92,6 +92,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'I' => 
         array (
+            'Intervention\\Image\\' => 19,
             'Ifsnop\\' => 7,
         ),
         'G' => 
@@ -294,6 +295,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/web-token/jwt-core',
         ),
+        'Intervention\\Image\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
+        ),
         'Ifsnop\\' => 
         array (
             0 => __DIR__ . '/..' . '/ifsnop/mysqldump-php/src/Ifsnop',
@@ -397,6 +402,13 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Rah\\Danpu\\' => 
             array (
                 0 => __DIR__ . '/..' . '/rah/danpu/src',
+            ),
+        ),
+        'N' => 
+        array (
+            'NMC' => 
+            array (
+                0 => __DIR__ . '/..' . '/nmcteam/image-with-text/src',
             ),
         ),
         'M' => 
@@ -794,6 +806,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\ItemReview\\Model\\ItemReviewTrait' => __DIR__ . '/../..' . '/../app/item/model/ItemReview.php',
         'App\\ItemReview\\Model\\ItemReviewView' => __DIR__ . '/../..' . '/../app/item/model/ItemReview.php',
         'App\\ItemSetUnit\\Model\\ItemSetUnit' => __DIR__ . '/../..' . '/../app/item-set/model/ItemSetUnit.php',
+        'App\\ItemSetUnit\\Model\\ItemSetUnitPropertyView' => __DIR__ . '/../..' . '/../app/item-set/model/ItemSetUnit.php',
         'App\\ItemSetUnit\\Model\\ItemSetUnitSchema' => __DIR__ . '/../..' . '/../app/item-set/model/ItemSetUnit.php',
         'App\\ItemSetUnit\\Model\\ItemSetUnitTrait' => __DIR__ . '/../..' . '/../app/item-set/model/ItemSetUnit.php',
         'App\\ItemSetUnit\\Model\\ItemSetUnitView' => __DIR__ . '/../..' . '/../app/item-set/model/ItemSetUnit.php',

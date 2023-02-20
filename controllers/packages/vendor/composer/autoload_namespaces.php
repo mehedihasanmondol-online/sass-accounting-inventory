@@ -8,5 +8,6 @@ $baseDir = dirname($vendorDir);
 return array(
     'Upload' => array($vendorDir . '/codeguy/upload/src'),
     'Rah\\Danpu\\' => array($vendorDir . '/rah/danpu/src'),
+    'NMC' => array($vendorDir . '/nmcteam/image-with-text/src'),
     'Mustache' => array($vendorDir . '/mustache/mustache/src'),
 );

@@ -224,6 +224,7 @@ class Sale
 
 
         $this->settings->update_dbid_property();
+        $this->settings->update_sale_sticker_print_property();
 
         $sale_document_custom_property_view = new \App\Sale\Model\SaleDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
@@ -281,6 +282,9 @@ class Sale
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
+            if (!$this->settings->sale_sticker_print){
+                $document_action_permissions['sticker_print'] = 0;
+            }
 
             foreach ($document_action_permissions as $action => $value){
                 $document_action_instance->$action = $value;
@@ -298,6 +302,9 @@ class Sale
             if (!$sale_document_custom_property_view->stock_customization){
                 $document_action_instance->cancel = 0;
             }
+
+
+
 
             if (!($document_action_permissions['payment'] ?? 0)){
                 $sale_document_custom_property_view->payment_switch = 0;
@@ -345,6 +352,7 @@ class Sale
             $sale_document_custom_property_view->public_payment_switch = $sale_document_custom_property_view->payment_amount > 0 ? 1 : 0;
         }
 
+
         $result = array();
         if ($only_calculation_fields){
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
@@ -367,6 +375,7 @@ class Sale
             if ($sale_document->courier_id){
                 $maintainer_info = array_merge($maintainer_info,$this->courier_info($sale_document->document_id));
             }
+
 
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
@@ -752,6 +761,31 @@ class Sale
         $report_data = $report_instance->make_peity_visitor_data($this->today_sales());
         return (new DashboardCardMeta("Sale",$report_data->data,$report_data->total))->get_meta();
 
+    }
+
+    public function get_sale_stickers($document_id){
+        $debugger = new Debugger();
+        try{
+            $document_instance = new Document($this->assistant->crud->connection);
+            $document_instance->update_properties($document_id);
+            $sale_items = (new SaleItem($this->assistant->crud->connection))->get_sale_items($document_id);
+            $encrypt_instance = new EncryptAction();
+            $images = array();
+            foreach ($sale_items as $item){
+                $images[] = $encrypt_instance->sale_item_sticker_print($this->settings->company_name,$item['model_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$document_instance->member_id);
+            }
+
+            $debugger->data = array(
+                "images" => $images,
+                "member_id" => $document_instance->member_id
+            );
+            $debugger->status = 1;
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
     }
 
     public function document_change_view_data($document_id){

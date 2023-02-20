@@ -58,6 +58,7 @@ class Setting
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
     public $item_warranty = 0;
+    public $sale_sticker_print = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)
@@ -354,6 +355,11 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DoctorAndPatientSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
+    function update_sale_sticker_print_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
 
     function update_engagement_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this);
@@ -417,7 +423,8 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AppBalanceSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DBIDSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PaymentTransactionLogoPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this)
         );
     }
 

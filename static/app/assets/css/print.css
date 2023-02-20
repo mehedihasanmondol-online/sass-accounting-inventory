@@ -125,4 +125,13 @@
         margin-top: 0px !important;
     }
 
+    .pagebreak {
+        clear: both;
+        page-break-inside:avoid;
+        page-break-after:always
+    }
+    .sale-item-sticker{
+        width:100%;
+    }
+
 }

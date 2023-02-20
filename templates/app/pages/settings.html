@@ -1212,6 +1212,37 @@
                 </div>
             </div>
         </div>
+        <!--- user sale item sticker print-->
+        <div ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Sale item sticker print
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Sale item sticker print
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="sale_sticker_print">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.sale_sticker_print" checked data-switchery id="sale_sticker_print_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.sale_sticker_print" data-switchery id="sale_sticker_print_active" name="active" value="1">
+                                        <label for="sale_sticker_print_active" class="inline-label">Active</label>
+                                    </div>
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         
         
         

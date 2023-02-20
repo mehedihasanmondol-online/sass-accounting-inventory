@@ -1490,7 +1490,7 @@ span.fancytree-title .uk-dropdown p {
 	.uk-table td, .uk-table th {
 		border-bottom-width: 3px;
 	}
-	
+
 	.uk-table-striped tbody tr:nth-of-type(odd) td {
 		background: rgba(0, 0, 0, 0.085) !important;
 	}
@@ -2004,4 +2004,8 @@ footer li a {
 .camera-list a.active {
 	background: #ccae38;
 	color: white;
+}
+
+.sticker-print-content {
+	background: #f1e9e9;
 }

@@ -132,10 +132,10 @@ class EncryptAction
 
     }
 
-    function qrcode_generator($code){
+    function qrcode_generator($code,$base_64_encoded=true,$size=300,$label_font_size=16){
         // Create a basic QR code
         $qrCode = new QrCode($code);
-        $qrCode->setSize(300);
+        $qrCode->setSize($size);
         $qrCode->setMargin(10);
 
 // Set advanced options
@@ -144,7 +144,7 @@ class EncryptAction
         $qrCode->setErrorCorrectionLevel(ErrorCorrectionLevel::HIGH());
         $qrCode->setForegroundColor(['r' => 0, 'g' => 0, 'b' => 0, 'a' => 0]);
         $qrCode->setBackgroundColor(['r' => 255, 'g' => 255, 'b' => 255, 'a' => 0]);
-        $qrCode->setLabel($code, 16, PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf', LabelAlignment::CENTER());
+        $qrCode->setLabel($code, $label_font_size, PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf', LabelAlignment::CENTER());
 //        $qrCode->setLogoPath(PROJECT_ROOT.$ZipFileName);
         $qrCode->setLogoSize(150, 200);
         $qrCode->setValidateResult(false);
@@ -166,8 +166,183 @@ class EncryptAction
 //        $qrCode->writeFile(PROJECT_ROOT.$ZipFileName);
 
 // Generate a data URI to include image data inline (i.e. inside an <img> tag)
-        return $dataUri = $qrCode->writeDataUri();
+        if ($base_64_encoded){
+            return $dataUri = $qrCode->writeDataUri();
+        }
+        else{
+            return $dataUri = $qrCode->writeString();
+        }
+
     }
 
+    function sale_item_sticker_print($title,$item_code,$item_name,$rate,$quantity,$line_total,$qrcode){
+
+//        $company_name = "71sweing - digitCare";
+//        $parts_number = "I62584125";
+//        $item_name = "FIXED KNIFE T/N GARMENTS S07527001 / XL";
+//        $line_total = "20000000";
+//        $rate = "10000";
+//        $quantity = "20";
+
+        $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
+        $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
+        $folder = (new FileAction())->folder_maker($directory);
+        $destination_file_url = $folder.$item_code.".jpg";
+        $destination_file = PROJECT_ROOT.$folder.$item_code.".jpg";
+        $source_file = PROJECT_ROOT.$folder."source.jpg";
+
+        $image = imagecreate(440, 230);
+        $background_color = imagecolorallocate($image, 255, 255, 255);
+
+        imagepng($image, $source_file);
+// Free up memory
+        imagedestroy($image);
+
+
+// Create image
+        $image = new \NMC\ImageWithText\Image($source_file);
+
+/// Company name
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($title,1,50);
+        $text1->align = 'center';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 20;
+        $text1->size = 14;
+        $text1->startX = 10;
+        $text1->startY = 5;
+        $image->addText($text1);
+
+/// Part number
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($item_code,1,40);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 20;
+        $text1->size = 14;
+        $text1->startX = 10;
+        $text1->startY = 30;
+        $image->addText($text1);
+
+/// name
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($item_name,2,35);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 20;
+        $text1->size = 14;
+        $text1->startX = 10;
+        $text1->startY = 50;
+        $image->addText($text1);
+
+
+// Add another styled text to image for quantity column
+        $text2 = new \NMC\ImageWithText\Text('Quantity', 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 110;
+        $image->addText($text2);
+
+// Add another styled text to image for price column
+        $text2 = new \NMC\ImageWithText\Text('Price', 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 150;
+        $text2->startY = 110;
+        $image->addText($text2);
+
+// Add another styled text to image for total price column
+        $text2 = new \NMC\ImageWithText\Text('Total', 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 300;
+        $text2->startY = 110;
+        $image->addText($text2);
+
+// Add another styled text to image for horizontal line
+        $text2 = new \NMC\ImageWithText\Text('........................................................................................................', 1, 200);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 120;
+        $image->addText($text2);
+
+// Add another styled text to image quantity
+        $text2 = new \NMC\ImageWithText\Text($quantity, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 140;
+        $image->addText($text2);
+
+// Add another styled text to image price
+        $text2 = new \NMC\ImageWithText\Text($rate, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 150;
+        $text2->startY = 140;
+        $image->addText($text2);
+
+// Add another styled text to image price
+        $text2 = new \NMC\ImageWithText\Text($line_total, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 300;
+        $text2->startY = 140;
+        $image->addText($text2);
+
+
+// Render image
+        $image->render($destination_file);
+
+        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,80,10);
+        $logoImg = imagecreatefromstring($barcode_base_64_blob);
+        $sourceImg = imagecreatefromjpeg($destination_file);
+
+        $logoWidth = imagesx($logoImg);
+        $logoHeight = imagesy($logoImg);
+
+// Set the position of the logo relative to the top-left corner
+
+        $logoX = 355;
+        $logoY = 10;
+
+// Merge the original image and the logo image
+        imagecopy($sourceImg, $logoImg, $logoX, $logoY, 0, 0, $logoWidth, $logoHeight);
+
+        imagejpeg($sourceImg, $destination_file, 100);
+
+// Free up memory
+        imagedestroy($sourceImg);
+        imagedestroy($logoImg);
+
+        return $destination_file_url;
+
+    }
 
 }

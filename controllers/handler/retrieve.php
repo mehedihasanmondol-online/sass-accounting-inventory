@@ -64,6 +64,7 @@
             $setting_instance->update_app_balance_view_property();
             $setting_instance->update_dbid_property();
             $setting_instance->update_payment_transaction_logo_property();
+            $setting_instance->update_sale_sticker_print_property();
             return $setting_instance->get_all_setting();
         }
 
@@ -720,6 +721,8 @@
             return $debugger->conclusion();
         }
 
+
+
         function get_scan_item_set($keyword){
             $debugger = new Debugger();
             $item_instance = new ItemSet();
@@ -753,20 +756,7 @@
             return $debugger->conclusion();
         }
 
-//        function get_scan_item_set($keyword){
-//            $debugger = new Debugger();
-//            $item_instance = new ItemSet();
-//            $item_info = $item_instance->get_item_set_by_qrcode($keyword);
-//            if ($item_info){
-//                $item_instance->update_properties($item_info['id']);
-//                $debugger->data = $item_instance->get_item_set();
-//                if ($debugger->data){
-//                    $debugger->status = 1;
-//                }
-//            }
-//
-//            return $debugger->conclusion();
-//        }
+
 
         function get_pos_scan_clone_item($keyword){
             $debugger = new Debugger();
@@ -2123,6 +2113,10 @@
             $instance->update_properties($id);
             return $instance->get_item_set();
         }
+        function get_sale_stickers($document_id){
+            return (new Sale())->get_sale_stickers($document_id)->conclusion();
+        }
+
 
 
 

@@ -130,6 +130,9 @@ class DoctorAndPatientSettingPropertyView{
 class PosPrintViewSettingPropertyView{
     public $pos_print_view = true;
 }
+class SaleStickerPrintSettingPropertyView{
+    public $sale_sticker_print = true;
+}
 
 class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_message_templates = true;

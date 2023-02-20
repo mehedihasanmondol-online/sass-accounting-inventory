@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "de625b6da73b512b4982ce5ff405303b",
+    "content-hash": "3180381592728035b9682c8d301b59e2",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1273,6 +1273,90 @@
             "time": "2020-04-03T14:40:40+00:00"
         },
         {
+            "name": "intervention/image",
+            "version": "2.7.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Intervention/image.git",
+                "reference": "04be355f8d6734c826045d02a1079ad658322dad"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Intervention/image/zipball/04be355f8d6734c826045d02a1079ad658322dad",
+                "reference": "04be355f8d6734c826045d02a1079ad658322dad",
+                "shasum": ""
+            },
+            "require": {
+                "ext-fileinfo": "*",
+                "guzzlehttp/psr7": "~1.1 || ^2.0",
+                "php": ">=5.4.0"
+            },
+            "require-dev": {
+                "mockery/mockery": "~0.9.2",
+                "phpunit/phpunit": "^4.8 || ^5.7 || ^7.5.15"
+            },
+            "suggest": {
+                "ext-gd": "to use GD library based image processing.",
+                "ext-imagick": "to use Imagick based image processing.",
+                "intervention/imagecache": "Caching extension for the Intervention Image library"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.4-dev"
+                },
+                "laravel": {
+                    "providers": [
+                        "Intervention\\Image\\ImageServiceProvider"
+                    ],
+                    "aliases": {
+                        "Image": "Intervention\\Image\\Facades\\Image"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Intervention\\Image\\": "src/Intervention/Image"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Oliver Vogel",
+                    "email": "oliver@intervention.io",
+                    "homepage": "https://intervention.io/"
+                }
+            ],
+            "description": "Image handling and manipulation library with support for Laravel integration",
+            "homepage": "http://image.intervention.io/",
+            "keywords": [
+                "gd",
+                "image",
+                "imagick",
+                "laravel",
+                "thumbnail",
+                "watermark"
+            ],
+            "support": {
+                "issues": "https://github.com/Intervention/image/issues",
+                "source": "https://github.com/Intervention/image/tree/2.7.2"
+            },
+            "funding": [
+                {
+                    "url": "https://paypal.me/interventionio",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/Intervention",
+                    "type": "github"
+                }
+            ],
+            "time": "2022-05-21T17:30:32+00:00"
+        },
+        {
             "name": "khanamiryan/qrcode-detector-decoder",
             "version": "1.0.6",
             "source": {
@@ -2053,6 +2137,57 @@
                 "source": "https://github.com/nimmneun/onesheet/tree/push"
             },
             "time": "2022-11-09T18:43:50+00:00"
+        },
+        {
+            "name": "nmcteam/image-with-text",
+            "version": "2.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/nmcteam/image-with-text.git",
+                "reference": "8bd52c7843d6c08a57a4b3e6c51c406f477580ff"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/nmcteam/image-with-text/zipball/8bd52c7843d6c08a57a4b3e6c51c406f477580ff",
+                "reference": "8bd52c7843d6c08a57a4b3e6c51c406f477580ff",
+                "shasum": ""
+            },
+            "require": {
+                "intervention/image": "^2.4",
+                "php": ">=5.3.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-0": {
+                    "NMC": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Josh Lockhart",
+                    "email": "josh@newmediacampaigns.com",
+                    "homepage": "http://www.newmediacampaigns.com/about/team/josh-lockhart"
+                }
+            ],
+            "description": "Create images with embedded text and advanced typography",
+            "homepage": "http://github.com/nmcteam/image-with-text",
+            "keywords": [
+                "gd",
+                "image",
+                "text",
+                "typeset",
+                "typography",
+                "write"
+            ],
+            "support": {
+                "issues": "https://github.com/nmcteam/image-with-text/issues",
+                "source": "https://github.com/nmcteam/image-with-text/tree/2.2.0"
+            },
+            "time": "2017-10-26T16:59:09+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
