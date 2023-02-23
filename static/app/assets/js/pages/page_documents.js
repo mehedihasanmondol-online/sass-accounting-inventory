@@ -1394,6 +1394,19 @@ altair_documents  = {
         $(service_service).find(".old-service-field").addClass("uk-hidden");
     },
 
+    add_item_set:function(service_item_element,set_data){
+        service_item_element = $(service_item_element);
+        if (!service_item_element.find(".item-set-container").length) {
+            service_item_element.prepend(Models.compiler($("#document_item_set_template").html() || '', set_data));
+        }
+        service_item_element.attr("data-set-id",set_data.id);
+        service_item_element.find(".item-set-container").data("set_information",set_data);
+
+        Models.init_requirement();
+        altair_uikit.reinitialize_grid_margin();
+
+
+    },
 
     invoice_bill_form_requirement:function($scope,$http,edit=false){
 

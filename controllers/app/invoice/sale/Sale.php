@@ -276,9 +276,6 @@ class Sale
                 $sale_document_custom_property_view->support_image_available = 1;
             }
 
-
-
-
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
@@ -350,6 +347,26 @@ class Sale
 
         if ($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()){
             $sale_document_custom_property_view->public_payment_switch = $sale_document_custom_property_view->payment_amount > 0 ? 1 : 0;
+        }
+
+        //// if item set feature on
+        $item_set_ids = array();
+        foreach ($sale_document_custom_property_view->items as $item){
+            $item_set_ids[] = $item['set_id'];
+        }
+
+        if ($item_set_ids){
+            $items_sets = (new ItemSet($this->assistant->crud->connection))->get_multiple_item_item_sets($item_set_ids);
+
+            foreach ($items_sets as $item_set){
+                $filter_items = $array_instance->filter_in_array($sale_document_custom_property_view->items,array("set_id"=>$item_set['id']),true,false,true);
+                foreach ($filter_items as $index => $filter_item){
+                    $sale_document_custom_property_view->items[$index]['set_view'] = 1;
+                    $sale_document_custom_property_view->items[$index]['set_name'] = $item_set['name'];
+                    break;
+                }
+
+            }
         }
 
 
@@ -969,6 +986,7 @@ class Sale
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
+        $set_ids = $_REQUEST['set_id'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -1014,6 +1032,7 @@ class Sale
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "set_id" => $set_ids[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -1447,6 +1466,14 @@ class Sale
             $sale_item_instance->vat = $item['vat'];
             $sale_item_instance->vat_type = $item['vat_type'];
             $sale_item_instance->flat_vat = $item['flat_vat'];
+            $sale_item_instance->set_id = $item['set_id'];
+
+            if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
+                $sale_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
+            }
+
+
+
 
             $sale_item_instance->create();
         }

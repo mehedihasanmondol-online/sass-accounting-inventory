@@ -455,8 +455,52 @@
                         </thead>
                         <tbody>
                         {{#each items}}
+                            {{#if set_view}}
+                            <tr class="uk-table-middle">
+                                <td>
+
+                                </td>
+                                <td>{{set_name}}</td>
+                                {{#if ../software_info.item_additional_fields.size.document_view}}
+                                <td></td>
+                                {{/if}}
+                                {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
+                                <td></td>
+                                {{/if}}
+
+
+
+                                {{#if ../software_info.item_additional_fields.brand.document_view}}
+                                <td></td>
+                                {{/if}}
+
+                                {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                <td></td>
+                                {{/if}}
+
+                                {{#if ../software_info.item_additional_fields.code.document_view}}
+                                <td></td>
+                                {{/if}}
+
+                                {{#ifCond document_type '==' '2'}}
+                                {{#if ../software_info.item_additional_fields.batch.document_view}}
+                                <td></td>
+                                {{/if}}
+                                {{/ifCond}}
+
+                                
+                                <td class=""></td>
+
+                                <td>
+                                    {{set_quantity}} Set
+                                </td>
+                                <td class=""></td>
+
+                            {{/if}}
                         <tr class="uk-table-middle item-row">
-                            <td>{{calc @index '+' 1}}. </td>
+                            <td>
+                                {{calc @index '+' 1}}.
+                            </td>
                             <td>
                                 <span class="uk-text-bold">{{name}}</span>
                                 {{#if ../software_info.item_additional_fields.rack.document_view}}
@@ -2234,13 +2278,14 @@
 <!-----------------------------------------New service---------------------------------------------------------->
 <script id="document_form_template_services" type="document-template">
     {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
-    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{service_id}}">
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{service_id}}" data-set-id="{{set_id}}">
         <div class="uk-width-medium-1-10 uk-text-center">
             <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
             <p class="uk-text-large">{{service_id}}.</p>
         </div>
         <div class="uk-width-medium-9-10">
             <input type="hidden" name="dom_serial[]" value="{{service_id}}">
+            <input type="hidden" name="set_id[]" value="{{set_id}}">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-4-10" >
 
@@ -2757,6 +2802,24 @@
             {{/each}}
         </div>
 
+    </div>
+
+</script>
+
+<script id="document_item_set_template" type="document-template">
+    <div class="uk-width-medium-1-1 item-set-container" data-set-id="{{id}}">
+        <div class="uk-grid" data-uk-grid-margin>
+            <div class="uk-width-medium-1-10"></div>
+            <div class="uk-width-medium-6-10">
+                {{name}}
+            </div>
+            <div class="uk-width-medium-2-10">
+                <label>Set quantity</label>
+                <input class="md-input item-set-quantity" name="item_set_quantity[{{id}}]" value="1">
+            </div>
+
+        </div>
+        <hr class="md-hr uk-grid-divider">
     </div>
 
 </script>

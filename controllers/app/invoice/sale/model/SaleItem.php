@@ -35,6 +35,8 @@ trait SaleItemTrait{
     public $bonus_amount = "";
     public $bonus_id = "";
     public $delivered_bonus_quantity = "";
+    public $set_id = "";
+    public $set_quantity = "";
 }
 
 class SaleItem
@@ -70,6 +72,8 @@ class SaleItemCopyView extends SaleItem {
         $this->rate = "invoice_sale_items.rate";
         $this->flat_vat = "invoice_sale_items.flat_vat";
         $this->vat_type = "invoice_sale_items.vat_type";
+        $this->set_id = "invoice_sale_items.set_id";
+        $this->set_quantity = "invoice_sale_items.set_quantity";
     }
 }
 
@@ -124,6 +128,8 @@ class SaleItemDocumentView extends SaleItem {
         $this->canceled_quantity = "invoice_sale_items.canceled_quantity";
         $this->delivered_quantity = "invoice_sale_items.delivered_quantity";
         $this->delivered_bonus_quantity = "invoice_sale_items.delivered_bonus_quantity";
+        $this->set_id = "invoice_sale_items.set_id";
+        $this->set_quantity = "invoice_sale_items.set_quantity";
     }
 }
 
