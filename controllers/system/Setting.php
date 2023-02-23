@@ -60,6 +60,7 @@ class Setting
     public $item_warranty = 0;
     public $sale_sticker_print = 0;
     public $item_set = 0;
+    public $invoice_faster_mode = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)

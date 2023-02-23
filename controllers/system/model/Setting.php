@@ -73,6 +73,7 @@ class SettingPropertyView{
     public $footer_mark = true;
     public $item_warranty = true;
     public $item_set = true;
+    public $invoice_faster_mode = true;
 }
 
 class BranchSettingPropertyView{

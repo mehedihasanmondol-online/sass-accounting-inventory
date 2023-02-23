@@ -33,6 +33,7 @@ class TableDataDecoder
             "item_warranty",
             "sale_sticker_print",
             "item_set",
+            "invoice_faster_mode",
         );
         $this->json_params = array(
             "footer_mark",
