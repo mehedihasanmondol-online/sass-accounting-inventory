@@ -32,8 +32,6 @@ class Item
     public $rack_id = "";
     public $rack = "";
     public $rack_ids = array();
-    public $part_number = "";
-    public $part_number_ids = array();
     public $size = "";
     public $size_ids = array();
     public $sizes = array();
@@ -111,21 +109,6 @@ class Item
             $this->rack = join(",",$rack_names);
         }
 
-        if ($this->item_additional_fields['parts_number']) {
-
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_part_numbers($this->item_id);
-            $part_names = array();
-            foreach ($part_numbers as $part) {
-                $this->part_number_ids[] = $part['part_number_id'];
-                $part_names[] = $part['part_number'];
-            }
-
-            if (!$part_names) {
-//            $part_names[] = "Uncategorized";
-
-            }
-            $this->part_number = join(",", $part_names);
-        }
 
         if ($this->item_additional_fields['size']['active']) {
 
@@ -454,25 +437,7 @@ class Item
             }
             $item_ids[] = $item['item_id'];
         }
-        if ($this->item_additional_fields['parts_number']) {
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-            foreach ($debugger->data as $index => $item) {
 
-                $part_number_names = array();
-                $filter = $array_instance->query_in_array($part_numbers, array(
-                    "item_id" => $item['item_id']
-                ), true);
-                foreach ($filter as $part_number) {
-                    $part_number_names[] = $part_number['part_number'];
-                }
-                if (!$part_number_names) {
-                    $part_number_names[] = "";
-                }
-                $part_number = join(", ", $part_number_names);
-                $debugger->data[$index]['parts_number'] = $part_number;
-
-            }
-        }
 
 
         $debugger->status = 1;
@@ -504,9 +469,7 @@ class Item
             if ($this->item_additional_fields['rack']['active'] and $data_table->is_column_exist('rack')){
                 $data_table->column_update("rack","rack_tag.tag");
             }
-            if ($this->item_additional_fields['parts_number']['active'] and $data_table->is_column_exist('parts_number')) {
-                $data_table->column_update("parts_number", "part_number_tag.tag");
-            }
+
             
             if ($this->item_additional_fields['size']['active'] and $data_table->is_column_exist('size')) {
                 $data_table->column_update("size", "size_tag.tag");
@@ -530,10 +493,7 @@ class Item
             left join item_racks on item_racks.item_id = items.item_id 
             left join tags as rack_tag on rack_tag.id = item_racks.rack_id 
             ";
-        $join .= "
-            left join item_part_numbers on item_part_numbers.item_id = items.item_id 
-            left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
-            ";
+
         $join .= "
             left join item_sizes on item_sizes.item_id = items.item_id 
             left join tags as size_tag on size_tag.id = item_sizes.size_id 
@@ -567,20 +527,17 @@ class Item
 
         }
         $racks = array();
-        $part_numbers = array();
         $sizes = array();
         if ($this->item_additional_fields['rack']['active']){
             $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
         }
-        if ($this->item_additional_fields['parts_number']['active']){
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-        }
+
         if ($this->item_additional_fields['size']['active']){
             $sizes = (new ItemSize($this->assistant->crud->connection))->get_multiple_item_sizes($item_ids,1);
         }
 
 
-        if ($this->item_additional_fields['rack']['active'] or $this->item_additional_fields['size']['active'] or $this->item_additional_fields['parts_number']['active'] ){
+        if ($this->item_additional_fields['rack']['active'] or $this->item_additional_fields['size']['active'] ){
 
 
             foreach ($debugger->data['data'] as $index => $item){
@@ -600,20 +557,6 @@ class Item
                     $debugger->data['data'][$index]['rack'] = $rack;
                 }
 
-                if ($this->item_additional_fields['parts_number']['active']) {
-                    $part_number_names = array();
-                    $filter = $array_instance->query_in_array($part_numbers, array(
-                        "item_id" => $item['item_id']
-                    ), true);
-                    foreach ($filter as $part_number) {
-                        $part_number_names[] = $part_number['part_number'];
-                    }
-                    if (!$part_number_names) {
-                        $part_number_names[] = "";
-                    }
-                    $part_number = join(", ", $part_number_names);
-                    $debugger->data['data'][$index]['parts_number'] = $part_number;
-                }
                 
                 if ($this->item_additional_fields['size']['active']) {
                     $size_names = array();
@@ -684,9 +627,6 @@ class Item
         $sql = " 
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         
-        left join item_part_numbers on item_part_numbers.item_id = items.item_id 
-        left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
-        
         left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
        
@@ -701,7 +641,7 @@ class Item
         brand_tag.tag like :brand_keyword or 
         group_tag.tag like :group_keyword or 
         category_tag.tag like :category_keyword or
-        part_number_tag.tag like :part_keyword 
+        items.parts_number like :part_keyword 
         ) 
         ";
 
@@ -743,25 +683,6 @@ class Item
 
         }
 
-        if ($this->item_additional_fields['parts_number']) {
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($search_item_ids);
-            foreach ($debugger->data as $index => $item) {
-
-                $part_number_names = array();
-                $filter = $array_instance->query_in_array($part_numbers, array(
-                    "item_id" => $item['item_id']
-                ), true);
-                foreach ($filter as $part_number) {
-                    $part_number_names[] = $part_number['part_number'];
-                }
-                if (!$part_number_names) {
-                    $part_number_names[] = "";
-                }
-                $part_number = join(", ", $part_number_names);
-                $debugger->data[$index]['parts_number'] = $part_number;
-
-            }
-        }
 
         if ($clone_view) {
             foreach ($debugger->data as $index => $item) {
@@ -1089,25 +1010,7 @@ class Item
 
             $item_ids[] = $item['item_id'];
         }
-        if ($this->item_additional_fields['parts_number']['active']) {
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-            foreach ($debugger->data as $index => $item) {
 
-                $part_number_names = array();
-                $filter = $array_instance->query_in_array($part_numbers, array(
-                    "item_id" => $item['item_id']
-                ), true);
-                foreach ($filter as $part_number) {
-                    $part_number_names[] = $part_number['part_number'];
-                }
-                if (!$part_number_names) {
-                    $part_number_names[] = "";
-                }
-                $part_number = join(", ", $part_number_names);
-                $debugger->data[$index]['parts_number'] = $part_number;
-
-            }
-        }
 
 
         $debugger->status = 1;
@@ -1191,11 +1094,6 @@ class Item
                 if ($this->item_additional_fields['rack']['active']) {
                     //save rack
                     $this->save_rack();
-                }
-
-                if ($this->item_additional_fields['parts_number']) {
-                    //save part number
-                    $this->save_part_number();
                 }
 
                 if ($this->settings->ecommerce){
@@ -1316,12 +1214,6 @@ class Item
                     $this->save_rack();
                 }
 
-                if ($this->item_additional_fields['parts_number']) {
-                    //delete before part number
-                    (new PartNumber($this->assistant->crud->connection))->delete_part_numbers($this->item_id);
-                    //save part
-                    $this->save_part_number();
-                }
 
                 if ($this->settings->ecommerce){
                     // save more image preview
@@ -1413,18 +1305,7 @@ class Item
 
         return true;
     }
-    public function save_part_number(){
-        $part_number_instance =  new PartNumber($this->assistant->crud->connection);
-        //save part_number
-        foreach ($this->part_number_ids as $part_number_id){
-            $part_number_instance->part_number_id = $part_number_id;
-            $part_number_instance->item_id = $this->item_id;
-            $part_number_instance->create();
-        }
 
-        return true;
-    }
-    
     public function save_stock_alert(){
         $stock_alert_instance =  new StockAlert($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
@@ -1849,7 +1730,7 @@ class Item
         $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
         $this->country_of_origin = $_REQUEST['country_of_origin'] ?? $this->country_of_origin;
         $this->rack_ids = $_REQUEST['rack_id'] ?? $this->rack_ids;
-        $this->part_number_ids = $_REQUEST['part_number_id'] ?? $this->part_number_ids;
+        $this->parts_number = $_REQUEST['parts_number'] ?? $this->parts_number;
         $this->size_ids = $_REQUEST['sizes'] ?? $this->size_ids;
         $this->inventory_type_ids = $_REQUEST['inventory_types'] ?? $this->inventory_type_ids;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;

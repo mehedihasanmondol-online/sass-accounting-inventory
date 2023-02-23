@@ -68,7 +68,7 @@ class ImportItem
                     "purchase_price" => $row[$columns['purchase_price']],
                     "vat" => $row[$columns['vat']],
                     "racks" => $row[$columns['racks']],
-                    "part_numbers" => $row[$columns['part_numbers']],
+                    "part_number" => $row[$columns['part_number']],
                     "group" => $row[$columns['group']],
                     "brand" => $row[$columns['brand']],
                     "category" => $row[$columns['category']],
@@ -126,6 +126,7 @@ class ImportItem
                 $_REQUEST['description'] = $item['description'];
                 $_REQUEST['expire_day'] = $item['expire_day'];
                 $_REQUEST['weight_per_unit'] = $item['weight_per_unit'];
+                $_REQUEST['parts_number'] = $item['part_number'];
 
 
                 /// group tag id
@@ -160,12 +161,6 @@ class ImportItem
                     $_REQUEST['inventory_types'][] = $tag_instance->id;
                 }
 
-                /// item_part_number tag
-                foreach ($array_instance->remove_empty_elements(explode(",",$item['part_numbers'])) as $tag_text){
-                    $tag_instance->update_properties_by_tag($tag_text,"item_part_number");
-                    $tag_instance->assign();
-                    $_REQUEST['part_number_id'][] = $tag_instance->id;
-                }
 
                 /// rack tag
                 foreach ($array_instance->remove_empty_elements(explode(",",$item['racks'])) as $tag_text){

@@ -56,6 +56,7 @@ trait ItemTrait
     public $warranty_day = "";
     public $warranty_switch = "";
     public $qrcode = "";
+    public $parts_number = "";
 
 }
 
@@ -123,6 +124,7 @@ class ItemView {
         $this->warranty_day = "items.warranty_day";
         $this->warranty_switch = "items.warranty_switch";
         $this->qrcode = "items.qrcode";
+        $this->parts_number = "items.parts_number";
 
     }
 }
@@ -141,6 +143,7 @@ class ItemSelectizeView extends Item{
         $this->style = "items.style";
         $this->qrcode = "items.qrcode";
         $this->barcode = "items.barcode";
+        $this->parts_number = "items.parts_number";
     }
 }
 class ItemSelectizeCloneView extends ItemSelectizeView{
@@ -218,6 +221,7 @@ class ItemBarcodeView extends Item{
         $this->model_number = "items.model_number";
         $this->style = "items.style";
         $this->barcode = "items.barcode";
+        $this->parts_number = "items.parts_number";
     }
 }
 
@@ -238,6 +242,7 @@ class ItemSizeStockValueView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->parts_number = "items.parts_number";
         $this->style = "items.style";
     }
 }
@@ -256,6 +261,7 @@ class ItemInventoryTypeStockValueView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->parts_number = "items.parts_number";
         $this->style = "items.style";
     }
 }
@@ -279,6 +285,7 @@ class ItemSizeAndInventoryTypeStockValueView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->parts_number = "items.parts_number";
         $this->style = "items.style";
     }
 }
@@ -298,6 +305,7 @@ class ItemDataTableView {
         $this->code = "items.code";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->parts_number = "items.parts_number";
         $this->style = "items.style";
 
     }
@@ -317,6 +325,7 @@ class ItemDataTableEnrolmentView {
         $this->name = "items.name";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->parts_number = "items.parts_number";
         $this->style = "items.style";
         $this->code = "items.code";
 
@@ -369,8 +378,6 @@ class ItemPropertyView extends ItemView {
     public $promotion_end_hour = true;
     public $rack = true;
     public $rack_ids = true;
-    public $part_number = true;
-    public $part_number_ids = true;
     public $size = true;
     public $size_ids = true;
     public $sizes = true;
