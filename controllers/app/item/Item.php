@@ -386,6 +386,7 @@ class Item
             left join item_set_units on item_set_units.item_id =  items.item_id 
             left join item_sets on item_sets.id = item_set_units.item_set_id 
             ";
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBarcodeSetView());
         }
         $sql = " 
         
@@ -453,7 +454,7 @@ class Item
         $item_ids = array();
         $code_generator = new EncryptAction();
         foreach ($debugger->data as $index => $item){
-
+            $debugger->data[$index]['rack'] = "";
             if ($this->settings->item_additional_fields['barcode']['active']){
                 $debugger->data[$index]['barcode_blob'] = "";
                 if ($item['barcode'] and !$barcode_zip){
@@ -471,6 +472,31 @@ class Item
             
             
             $item_ids[] = $item['item_id'];
+        }
+
+
+        $racks = array();
+        if ($this->item_additional_fields['rack']['active']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        }
+
+        if ($this->item_additional_fields['rack']['active']){
+            foreach ($debugger->data as $index => $item){
+                if ($this->item_additional_fields['rack']['active']) {
+                    $rack_names = array();
+                    $filter = $array_instance->query_in_array($racks, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $rack) {
+                        $rack_names[] = $rack['rack_name'];
+                    }
+                    if (!$rack_names) {
+                        $rack_names[] = "Uncategorized";
+                    }
+                    $rack = join(", ", $rack_names);
+                    $debugger->data[$index]['rack'] = $rack;
+                }
+            }
         }
 
 

@@ -55,7 +55,7 @@ class StringAction
     }
 
     function clear_unwanted_character($string){
-        $string = strtolower(preg_replace("/([-]+|[.]+|[ ]+|[&]+|[,]+|[']+|[\"]+|[\n]+)/","-",trim($string)));
+        $string = strtolower(preg_replace("/([-]+|[.]+|[:]+|[ ]+|[&]+|[,]+|[']+|[\/]+|[\\]+|[\"]+|[\n]+)/","-",trim($string)));
         return preg_replace("/([-]+)/","-",$string);
 
     }

@@ -225,6 +225,10 @@ class ItemBarcodeView extends Item{
         $this->parts_number = "items.parts_number";
     }
 }
+class ItemBarcodeSetView extends ItemBarcodeView{
+    public $set_name = "item_sets.name as set_name";
+}
+
 
 class ItemSizeStockValueView extends Item{
     public $unit_name = "default_unit_info.unit_name";

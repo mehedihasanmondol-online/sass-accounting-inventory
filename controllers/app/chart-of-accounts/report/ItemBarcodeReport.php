@@ -141,13 +141,8 @@ class ItemBarcodeReport
 
             if ($export){
                 if ($debugger->data){
-                    $barcodes = array();
-                    foreach ($debugger->data as $item){
-                        $barcodes[] = $item['barcode'];
-                    }
-
-                    $generate_barcode = (new EncryptAction())->barcode_zip($barcodes,"barcodes");
-                    $debugger->add_property('file_name','All barcode of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
+                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,"barcodes-".$this->range_from."to".$this->range_to,500,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode);
+                    $debugger->add_property('file_name',"barcodes-".$this->range_from."to".$this->range_to. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
                     $debugger->add_property('file_path',$generate_barcode);
                 }
                 else{

@@ -82,8 +82,23 @@ class EncryptAction
 
     }
 
-    function barcode_zip($codes,$folder_name,$folder_file_limit=500){
+    function get_jpg_blob($file_path){
+        $canvas = imagecreatefromjpeg($file_path);
+        ob_start();
+        imagepng($canvas);
+        $barcode_blob = ob_get_clean();
+        imagedestroy($canvas);
+        return $barcode_blob;
+    }
+
+    function barcode_zip($codes,$folder_name,$folder_file_limit=500,$qrcode=false,$item_set=false){
+
         $file_url = "";
+        $array_instance = new ArrayAction();
+//        if (file_exists(PROJECT_ROOT.$ZipFileName)){
+//            unlink(PROJECT_ROOT.$ZipFileName);
+//        }
+
         $zip = new ZipArchive();
         $directory = "uploads/export/barcode/".(new WebSiteHandShack())->customer_id."/".$folder_name;
         $ZipFileName = (new FileAction())->folder_maker($directory).$folder_name.".zip";
@@ -91,6 +106,48 @@ class EncryptAction
         {
             throw new Exception("Cannot Open for writing");
         }
+
+        if ($item_set){
+            $set_names = array();
+            foreach ($codes as $item){
+                $set_names[] = $item['set_name'];
+            }
+
+            foreach ($array_instance->remove_empty_elements(array_unique($set_names)) as $set_name){
+                $original_set_name = $set_name;
+                $set_name = (new StringAction())->clear_unwanted_character($set_name);
+                $zip->addEmptyDir($set_name);
+                if ($qrcode){
+                    $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($set_name,$set_name));
+                    $zip->addFromString( $set_name."/".$set_name.".jpg",  $qrcode_sticker);
+
+                }
+                else{
+                    $zip->addFromString( $set_name."/".$set_name.".png",  $this->barcode_generator($set_name,false));
+
+                }
+
+                $set_items = $array_instance->filter_in_array($codes,array("set_name" => $original_set_name),true,false,true);
+
+                foreach ($set_items as $index => $set_item){
+                    if ($qrcode){
+                        $set_item['qrcode'] = (new StringAction())->clear_unwanted_character($set_item['qrcode']);
+                        $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($set_item['qrcode'],$set_item['name'],$set_item['parts_number'],$set_item['rack'],$set_item['model_number']));
+                        $zip->addFromString( $set_name."/".$set_item['qrcode'].".jpg",  $qrcode_sticker);
+
+
+                    }
+                    else{
+                        $zip->addFromString( $set_name."/".$set_item['barcode'].".png",  $this->barcode_generator($set_item['barcode'],false));
+
+                    }
+                    unset($codes[$index]);
+                }
+            }
+            $codes = array_values($codes);
+        }
+
+
 
         $total_code = count($codes);
         $folders = array("1to".$total_code);
@@ -106,7 +163,17 @@ class EncryptAction
             $folder_explode = explode("to",$folder);
             $zip->addEmptyDir($folder);
             for ($i=$folder_explode[0];$i<=$folder_explode[1];$i++){
-                $zip->addFromString( $folder."/".$codes[$i-1].".png",  $this->barcode_generator($codes[$i-1],false));
+                $item = $codes[$i-1];
+                if ($qrcode){
+                    $item['qrcode'] = (new StringAction())->clear_unwanted_character($item['qrcode']);
+                    $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($item['qrcode'],$item['name'],$item['parts_number'],$item['rack'],$item['model_number']));
+                    $zip->addFromString( $folder."/".$item['qrcode'].".jpg",  $qrcode_sticker);
+
+
+                }else{
+                    $zip->addFromString( $folder."/".$item['barcode'].".png",  $this->barcode_generator($item['barcode'],false));
+
+                }
                 if ($i >=$total_code){
                     break;
                 }
@@ -116,19 +183,8 @@ class EncryptAction
 
 
         $zip->close();
+        return $ZipFileName;
 
-        $settings_instance = new Setting();
-        if ($settings_instance->external_storage){
-            $cloud_storage_bucket = new CloudStorageBucket();
-            $file_url = $cloud_storage_bucket->upload_file(PROJECT_ROOT.$ZipFileName,$ZipFileName);
-            if (file_exists(PROJECT_ROOT.$ZipFileName)){
-                unlink(PROJECT_ROOT.$ZipFileName);
-            }
-        }
-        else{
-            $file_url = (new Server())->site_protocol()."://".(new Client())->main_domain()."/".$ZipFileName;
-        }
-        return $file_url;
 
     }
 
@@ -344,5 +400,136 @@ class EncryptAction
         return $destination_file_url;
 
     }
+
+    function item_sticker_print($item_code,$item_name,$parts_number="",$rack="",$model=""){
+
+        $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
+        $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id;
+        $folder = (new FileAction())->folder_maker($directory);
+        $destination_file_url = $folder.$item_code.".jpg";
+        $destination_file = PROJECT_ROOT.$folder.$item_code.".jpg";
+        $source_file = PROJECT_ROOT.$folder."source.jpg";
+
+        $image = imagecreate(440, 230);
+        $background_color = imagecolorallocate($image, 255, 255, 255);
+
+        imagepng($image, $source_file);
+// Free up memory
+        imagedestroy($image);
+
+
+// Create image
+        $image = new \NMC\ImageWithText\Image($source_file);
+
+/// Part number
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($parts_number,1,40);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 20;
+        $text1->size = 14;
+        $text1->startX = 10;
+        $text1->startY = 30;
+        $image->addText($text1);
+
+/// name
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($item_name,2,35);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 20;
+        $text1->size = 14;
+        $text1->startX = 10;
+        $text1->startY = 50;
+        $image->addText($text1);
+
+
+// Add another styled text to image for quantity column
+        $text2 = new \NMC\ImageWithText\Text('Rack', 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 110;
+        $image->addText($text2);
+
+// Add another styled text to image for price column
+        $text2 = new \NMC\ImageWithText\Text('Model', 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 150;
+        $text2->startY = 110;
+        $image->addText($text2);
+
+// Add another styled text to image for horizontal line
+        $text2 = new \NMC\ImageWithText\Text('..................................................................', 1, 200);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 120;
+        $image->addText($text2);
+
+// Add another styled text to image quantity
+        $text2 = new \NMC\ImageWithText\Text($rack, 2, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 10;
+        $text2->startY = 140;
+        $image->addText($text2);
+
+// Add another styled text to image price
+        $text2 = new \NMC\ImageWithText\Text($model, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 14;
+        $text2->startX = 150;
+        $text2->startY = 140;
+        $image->addText($text2);
+
+
+
+// Render image
+        $image->render($destination_file);
+
+        $barcode_base_64_blob = $this->qrcode_generator($item_code,false,150,10);
+        $logoImg = imagecreatefromstring($barcode_base_64_blob);
+        $sourceImg = imagecreatefromjpeg($destination_file);
+
+        $logoWidth = imagesx($logoImg);
+        $logoHeight = imagesy($logoImg);
+
+// Set the position of the logo relative to the top-left corner
+
+        $logoX = 270;
+        $logoY = 10;
+
+// Merge the original image and the logo image
+        imagecopy($sourceImg, $logoImg, $logoX, $logoY, 0, 0, $logoWidth, $logoHeight);
+
+        imagejpeg($sourceImg, $destination_file, 100);
+
+// Free up memory
+        imagedestroy($sourceImg);
+        imagedestroy($logoImg);
+
+        return $destination_file_url;
+
+    }
+
 
 }
