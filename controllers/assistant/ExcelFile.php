@@ -22,6 +22,13 @@ class ExcelFile
         $device_id = $this->assistant->client->logged_user_device();
         $string_instance = new StringAction();
         $file_instance = new FileAction();
+
+        $file_folder = "uploads/export/report/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
+
+        if (file_exists(PROJECT_ROOT.$file_folder)){
+            (new FileAction())->deleteDirectory(PROJECT_ROOT.$file_folder);
+        }
+
         try{
             if ($data){
                 $onesheet = new \OneSheet\ExcelWriter();
@@ -57,8 +64,7 @@ class ExcelFile
                 }
 
                 $file_name = $type." ".$logged_user_row_id." ".$device_id."_excel_data_".date('d-m-Y H-i A').".xlsx";
-                $folder = "uploads/export/".date("d/m/Y");
-                $folder_maker = $file_instance->folder_maker($folder);
+                $folder_maker = $file_instance->folder_maker($file_folder);
                 if ($folder_maker){
                     $full_file_path = $folder_maker.$file_name;
                     $debugger->add_property('file_name',$file_name);
