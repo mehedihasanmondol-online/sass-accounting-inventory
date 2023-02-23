@@ -3,13 +3,14 @@
     <div class="uk-width-medium-10-10 uk-container-center document reset-print">
         <div class="uk-grid uk-grid-collapse" data-uk-grid-margin>
             <div class="uk-width-large-7-10 uk-position-relative">
-                <div class="document-qr-scanner uk-hidden">
-                    <div class="uk-button-dropdown " data-uk-dropdown="{mode:'click',pos:'right-top'}">
+                <div class="document-qr-scanner uk-hidden" ng-if="item_additional_fields.qrcode.active">
+                    <div class="uk-button-dropdown "  data-uk-dropdown="{mode:'click',pos:'right-top'}">
                         <i class="material-icons md-icon">scanner</i>
-                        <div class="uk-dropdown" style="min-width: 200px !important;">
-                            <div class="uk-position-relative qr-code-scanner uk-display-inline-block">
+                        <div class="uk-dropdown"  style="min-width: 300px !important;">
+                            <div class="uk-position-relative qr-code-scanner">
                                 <video id="preview" class=" "></video>
                                 <span>((camera_message))</span>
+                                <div class="scan"></div>
                             </div>
                             <div class="uk-display-inline-block uk-padding-left uk-padding-right camera-list uk-margin-top">
                                 <a class="uk-display-block" href="#" data-ng-click="camera_switch( (($index)) )" data-camera-id="(($index))" ng-repeat="camera in cameras">

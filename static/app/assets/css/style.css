@@ -2009,3 +2009,63 @@ footer li a {
 .sticker-print-content {
 	background: #f1e9e9;
 }
+
+.qr-code-scanner {
+	width: 250px;
+	height: 250px;
+}
+.qr-code-scanner #preview {
+	height: 100%;
+}
+
+.scan {
+	text-align: center;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	margin: auto;
+	border: solid #050d157d 50px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
+.scan::before {
+	content: "";
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 2px dashed white;
+}
+.scan::after {
+	content: '';
+	background: rgb(123, 213, 209);
+	width: 90%;
+	height: 1px;
+	display: block;
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	bottom: 0;
+	margin: auto;
+	opacity: 7;
+	z-index: 2;
+	animation: 2s infinite ease-in-out roll;
+}
+.scan img {
+	height: 30px;
+	width: 98%;
+}
+
+@keyframes roll {
+	0% {
+		transform: translateY(-50px);
+	}
+	50% {
+		transform: translateY(50px);
+	}
+	100% {
+		transform: translateY(-50px);
+	}
+}
