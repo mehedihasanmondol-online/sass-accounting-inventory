@@ -4,7 +4,7 @@ app.register.controller("edit_item_set",['$scope','$http','$rootScope','service'
     $scope.name = "";
     Models.get_basic_info($http,$rootScope,function () {
         Models.multiple_script_loader([
-            "static/app/assets/js/ng-functions/document.js",
+            "static/app/assets/js/ng-functions/item.js",
         ],function () {
             Models.item_resource(function () {
                 Models.handlebars_resource(function () {
@@ -23,7 +23,7 @@ app.register.controller("edit_item_set",['$scope','$http','$rootScope','service'
                                     let output = Models.compiler(template,{
                                         index:i,
                                         id:set_unit.id,
-                                        branch_item_id:set_unit.branch_item_id,
+                                        item_id:set_unit.item_id,
                                         quantity:set_unit.quantity,
                                         rate:set_unit.rate,
                                         delete_button:$scope.item_set.set_units.length - 1 !== i,
@@ -35,8 +35,12 @@ app.register.controller("edit_item_set",['$scope','$http','$rootScope','service'
 
                                 altair_forms.dynamic_fields($(".items"),null,$scope.item_set.set_units.length,function (element,brand_new) {
 
-                                    Models.branch_item_finder($http,$rootScope,{
-                                        key_name:"branch_item",
+                                    if (brand_new){
+                                       $(element).find(".item-finder").removeAttr("data-default-value");
+                                       $(element).find("input[name='quantity[]']").val(1);
+                                    }
+                                    Models.item_finder($http,$rootScope,{
+                                        key_name:"only_item",
                                         dropDownAnimation:true,
                                     });
 
@@ -51,8 +55,8 @@ app.register.controller("edit_item_set",['$scope','$http','$rootScope','service'
                                             if (scan_response.status){
                                                 let exist = 0;
                                                 let blank_item = null;
-                                                $(".items").find(".form_section select[name='branch_item_id[]']").each(function () {
-                                                    if ($(this).val() === scan_response.data.branch_item_id){
+                                                $(".items").find(".form_section select[name='item_id[]']").each(function () {
+                                                    if ($(this).val() === scan_response.data.item_id){
                                                         exist++;
                                                     }
 
@@ -62,23 +66,23 @@ app.register.controller("edit_item_set",['$scope','$http','$rootScope','service'
                                                 });
 
                                                 if (!exist){
-                                                    $rootScope["branch_item"].items.push(scan_response.data);
+                                                    $rootScope["only_item"].items.push(scan_response.data);
                                                     if (!blank_item){
                                                         $(".btnSectionClone").click();
                                                     }
 
                                                     $timeout(function () {
                                                         let last_service_item = $("#items").find(".form_section:nth-last-of-type(1)");
-                                                        let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
+                                                        let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='item_id[]']"));
                                                         if(blank_item){
                                                             item_selectize = Models.get_selectize_instance(blank_item);
                                                             item_selectize.addOption(Object.assign(scan_response.data,{
                                                                 label:scan_response.data.name,
-                                                                value:scan_response.data.branch_item_id
+                                                                value:scan_response.data.item_id
                                                             }));
                                                         }
                                                         if (item_selectize){
-                                                            item_selectize.setValue(scan_response.data.branch_item_id);
+                                                            item_selectize.setValue(scan_response.data.item_id);
                                                         }
                                                     },0);
                                                 }

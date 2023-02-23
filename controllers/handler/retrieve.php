@@ -730,17 +730,17 @@
             if ($item_info){
                 $array_instance = new ArrayAction();
                 $units = (new ItemSetUnit($item_instance->assistant->crud->connection))->get_item_set_units_list($item_info['id']);
-                $branch_item_ids = array();
+                $item_ids = array();
                 foreach ($units as $unit){
-                    $branch_item_ids[] = $unit['branch_item_id'];
+                    $item_ids[] = $unit['item_id'];
                 }
 
                 $branch_items = (new BranchItem())->estimate_branch_items(array(
-                    "branch_item_ids" => $branch_item_ids
-                ),count($branch_item_ids));
+                    "item_ids" => $item_ids
+                ),count($item_ids));
 
                 foreach ($branch_items->data as $index => $item){
-                    $filter = $array_instance->filter_in_array($units,array("branch_item_id" => $item['branch_item_id']),false,false,true);
+                    $filter = $array_instance->filter_in_array($units,array("item_id" => $item['item_id']),false,false,true);
                     if ($filter){
                         $branch_items->data[$index]['quantity'] = $filter['quantity'];
                     }
@@ -1537,6 +1537,16 @@
             ),100,$skip)->conclusion();
 
         }
+        function estimate_item_sets($keyword,$skip){
+
+            $request_instance = new ItemSet();
+            return $request_instance->estimate_item_sets(array(
+                "search_keyword" => $keyword,
+                "item_ids" => $_REQUEST['item_ids'] ?? '',
+            ),100,$skip)->conclusion();
+
+        }
+
 
         function item_keywords($keyword,$skip=0){
             $request_instance = new Item();

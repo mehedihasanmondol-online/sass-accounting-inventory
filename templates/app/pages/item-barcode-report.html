@@ -24,6 +24,9 @@
 
                             </select>
                         </div>
+
+
+
                         <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                                 <select name="size">
@@ -83,6 +86,31 @@
                             <select class="active_status" name="active_status">
                                 <option value="">Active</option>
                             </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <select type="text" class="item-set-mode" name="item_set_mode" >
+                                <option value="1">With set</option>
+                                <option value="0">Without set</option>
+
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <select type="text" class="item-set-finder" name="item_set_id" >
+                                <option value="">Item set</option>
+
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <div class="uk-grid" data-uk-grid-margin="">
+                                <div class="uk-width-medium-1-2">
+                                    <label>Range From</label>
+                                    <input type="text" class="md-input" name="range_from"/>
+                                </div>
+                                <div class="uk-width-medium-1-2">
+                                    <label>Range To</label>
+                                    <input type="text" class="md-input" name="range_to"/>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="uk-width-medium-1-1 uk-text-right">

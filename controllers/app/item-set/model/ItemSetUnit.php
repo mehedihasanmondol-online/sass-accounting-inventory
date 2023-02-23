@@ -12,7 +12,7 @@ trait ItemSetUnitTrait
 {
     public $id = "";
     public $item_set_id = "";
-    public $branch_item_id = "";
+    public $item_id = "";
     public $quantity = "";
     public $rate = "";
 
@@ -43,7 +43,7 @@ class ItemSetUnitView {
     public function __construct()
     {
         $this->item_set_id = "item_set_units.item_set_id";
-        $this->branch_item_id = "item_set_units.branch_item_id";
+        $this->item_id = "item_set_units.item_id";
         $this->quantity = "item_set_units.quantity";
         $this->rate = "item_set_units.rate";
 
@@ -56,7 +56,7 @@ class ItemSetUnitPropertyView {
     public function __construct()
     {
         $this->item_set_id = "item_set_units.item_set_id";
-        $this->branch_item_id = "item_set_units.branch_item_id";
+        $this->item_id = "item_set_units.item_id";
         $this->quantity = "item_set_units.quantity";
         $this->rate = "item_set_units.rate";
 

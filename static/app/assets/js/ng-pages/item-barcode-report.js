@@ -199,6 +199,11 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                     Models.item_finder($http,$rootScope,{
                         key_name:"only_item",
                     });
+                    Models.item_set_finder($http,$rootScope,{
+                        key_name:"item_set",
+                    });
+                    Models.custom_selectize(".item-set-mode");
+
 
 
 

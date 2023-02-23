@@ -21,6 +21,10 @@ class ItemBarcodeReport
     public $active_status = 1;
     public $stock_sort_order = "";
     public $rate_sort_order = "";
+    public $item_set_mode = "";
+    public $item_set_id = "";
+    public $range_from = "";
+    public $range_to = "";
 
     public function __construct($connection = null)
     {
@@ -61,6 +65,10 @@ class ItemBarcodeReport
         $this->active_status = $_REQUEST['active_status'] ?? $this->active_status;
         $this->stock_sort_order = $_REQUEST['stock_sort_order'] ?? $this->stock_sort_order;
         $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
+        $this->item_set_mode = $_REQUEST['item_set_mode'] ?? $this->item_set_mode;
+        $this->item_set_id = $_REQUEST['item_set_id'] ?? $this->item_set_id;
+        $this->range_from = $_REQUEST['range_from'] ?? $this->range_from;
+        $this->range_to = $_REQUEST['range_to'] ?? $this->range_to;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -125,6 +133,10 @@ class ItemBarcodeReport
                 "inventory_type" => $this->inventory_type,
                 "active_status" => $this->active_status,
                 "stock_sort_order" => $this->stock_sort_order,
+                "item_set_mode" => $this->item_set_mode,
+                "item_set_id" => $this->item_set_id,
+                "range_from" => $this->range_from,
+                "range_to" => $this->range_to,
             ))->data;
 
             if ($export){

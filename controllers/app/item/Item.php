@@ -365,20 +365,27 @@ class Item
         $brand = $requirement['brand'] ?? '';
         $active_status = $requirement['active_status'] ?? 1;
         $barcode_zip = $requirement['barcode_zip'] ?? 0;
+        $item_set_mode = $requirement['item_set_mode'] ?? 0;
+        $item_set_id = $requirement['item_set_id'] ?? 0;
+        $range_from = $requirement['range_from'] ?? 0;
+        $range_to = $requirement['range_to'] ?? 0;
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
 
         $item_ids = $array_instance->remove_empty_elements($item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBarcodeView());
-
+        $join_sql = "";
+//        if ($item_set_mode){
+//            $join_sql .= "left join item_set_units on item_set_units.branch_item_id = ";
+//        }
         $sql = " 
         
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.category_id 
-        
+        $join_sql
         
         
          where items.id > :initial

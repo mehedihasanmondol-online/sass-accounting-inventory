@@ -203,24 +203,6 @@ class ItemSet
         $columns = $this->assistant->crud->columns_by_model(new App\ItemSet\Model\ItemSetView());
         $debugger->data = $this->assistant->crud->retriever("item_sets",$columns,$sql,$sql_data,true);
 
-
-        $search_itemSet_ids = array();
-        foreach ($debugger->data as $itemSet) {
-            $search_itemSet_ids[] = $itemSet['id'];
-
-        }
-
-        $process_status_list = (new ItemSetUnit($this->assistant->crud->connection))->get_multiple_itemSet_process_status($search_itemSet_ids);
-
-        foreach ($debugger->data as $index => $itemSet){
-            $debugger->data[$index]['cost'] = $this->assistant->number->amount($itemSet['cost'],2);
-            $debugger->data[$index]['process_status'] = $filter = $array_instance->query_in_array($process_status_list, array(
-                "itemSet_id" => $itemSet['id']
-            ), true);
-
-
-        }
-
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $itemSet_ids ? 0 : 1);
@@ -337,8 +319,8 @@ class ItemSet
         $item_set_unit_instance =  new ItemSetUnit($this->assistant->crud->connection);
         //save process_status
         $item_set_unit_instance->item_set_id = $this->id;
-        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $branch_item_id){
-            $item_set_unit_instance->branch_item_id = $branch_item_id;
+        foreach (($_REQUEST['item_id'] ?? array()) as $index => $item_id){
+            $item_set_unit_instance->item_id = $item_id;
             $item_set_unit_instance->quantity = $_REQUEST['quantity'][$index];
             $item_set_unit_instance->create();
         }
@@ -351,8 +333,8 @@ class ItemSet
         $validation_instance = new DataValidator();
         $rules = [
             'name' => 'required',
-            'branch_item_id' => 'array|required',
-            "branch_item_id.*" => "required",
+            'item_id' => 'array|required',
+            "item_id.*" => "required",
 //            "rate" => "array",
 //            "rate.*" => "required|numeric|min:1|positive_number",
             "quantity" => "array",

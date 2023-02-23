@@ -22,9 +22,9 @@ class ItemSetUnit
 
     public function get_item_set_units_list($item_set_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ItemSetUnit\Model\ItemSetUnitPropertyView());
-        $sql = "left join branch_items on branch_items.branch_item_id = item_set_units.branch_item_id
-        left join items on items.item_id = branch_items.item_id 
-        where item_set_units.item_set_id = :item_set_id and branch_items.active = :active ";
+        $sql = "
+        left join items on items.item_id = item_set_units.item_id 
+        where item_set_units.item_set_id = :item_set_id and items.active = :active ";
         $data = array(
             ":active" => 1,
             ":item_set_id" => $item_set_id,
@@ -40,9 +40,8 @@ class ItemSetUnit
         }
         $join_ids = $this->assistant->crud->sql_in_maker($item_set_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\ItemSetUnit\Model\ItemSetUnitPropertyView());
-        $sql = "left join branch_items on branch_items.branch_item_id = item_set_units.branch_item_id
-        left join items on items.item_id = branch_items.item_id 
-        where item_set_units.item_set_id in($join_ids) and branch_items.active = :active ";
+        $sql = "eft join items on items.item_id = item_set_units.item_id 
+        where item_set_units.item_set_id in($join_ids) and items.active = :active ";
         $data = array(
             ":active" => 1,
         );
