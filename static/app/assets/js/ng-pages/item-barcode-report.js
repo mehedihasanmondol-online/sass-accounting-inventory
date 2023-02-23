@@ -209,12 +209,6 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
 
 
 
-
-
-
-
-
-
                     Models.report_content_copier();
 
 

@@ -95,12 +95,12 @@ class EncryptAction
 
         $file_url = "";
         $array_instance = new ArrayAction();
-//        if (file_exists(PROJECT_ROOT.$ZipFileName)){
-//            unlink(PROJECT_ROOT.$ZipFileName);
-//        }
+        if (file_exists(PROJECT_ROOT."uploads/export/barcode/zip/".(new WebSiteHandShack())->customer_id)){
+            (new FileAction())->deleteDirectory(PROJECT_ROOT."uploads/export/barcode/zip/".(new WebSiteHandShack())->customer_id);
+        }
 
         $zip = new ZipArchive();
-        $directory = "uploads/export/barcode/".(new WebSiteHandShack())->customer_id."/".$folder_name;
+        $directory = "uploads/export/barcode/zip/".(new WebSiteHandShack())->customer_id."/".$folder_name;
         $ZipFileName = (new FileAction())->folder_maker($directory).$folder_name.".zip";
         if ($zip->open(PROJECT_ROOT.$ZipFileName, ZIPARCHIVE::CREATE | ZIPARCHIVE::OVERWRITE) !== true)
         {
@@ -239,6 +239,10 @@ class EncryptAction
 //        $line_total = "20000000";
 //        $rate = "10000";
 //        $quantity = "20";
+
+        if (file_exists(PROJECT_ROOT."uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id())){
+            (new FileAction())->deleteDirectory(PROJECT_ROOT."uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id());
+        }
 
         $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
         $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
@@ -403,8 +407,12 @@ class EncryptAction
 
     function item_sticker_print($item_code,$item_name,$parts_number="",$rack="",$model=""){
 
+        if (file_exists(PROJECT_ROOT."uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id())){
+            (new FileAction())->deleteDirectory(PROJECT_ROOT."uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id());
+        }
+
         $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
-        $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id;
+        $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
         $folder = (new FileAction())->folder_maker($directory);
         $destination_file_url = $folder.$item_code.".jpg";
         $destination_file = PROJECT_ROOT.$folder.$item_code.".jpg";
