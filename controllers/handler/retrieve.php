@@ -2108,6 +2108,10 @@
         function new_item_set_name(){
             return (new ItemSet())->new_set_name()->conclusion();
         }
+        function new_qrcode(){
+            return (new Item())->new_qrcode()->conclusion();
+        }
+
         function item_set_info($id){
             $instance = new ItemSet();
             $instance->update_properties($id);

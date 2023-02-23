@@ -210,6 +210,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     $("[name='delivery_time']").val(option.delivery_time);
                                     $("[name='selling_price']").val(option.selling_price);
                                     $("[name='purchase_price']").val(option.purchase_price);
+                                    $("[name='parts_number']").val(option.parts_number);
 
                                     if (".category-chooser select".length){
                                         Models.get_selectize_instance(".category-chooser select").setValue(option.category_id);
@@ -217,30 +218,40 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     Models.init_requirement();
                                 };
 
-                                Models.item_finder($http,$rootScope,{
-                                    key_name:"only_item",
-                                    clone_view:true,
-                                    onInitialize:function(){
 
-                                    },
-                                    onChange:function (value,instance) {
-                                        let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
-                                            value
-                                        });
-
-                                        if (option){
-                                            $scope.$applyAsync(function () {
-                                                $scope.fields_update(option);
-                                            });
-                                        }
-                                    }
-                                });
 
 
                                 if ($scope.item_additional_fields.qrcode.active){
+                                    Models.item_finder($http,$rootScope,{
+                                        key_name:"only_item",
+                                        clone_view:true,
+                                        onInitialize:function(){
+
+                                        },
+                                        onChange:function (value,instance) {
+                                            let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
+                                                value
+                                            });
+
+                                            if (option){
+                                                $scope.$applyAsync(function () {
+                                                    $scope.fields_update(option);
+                                                });
+                                            }
+                                        }
+                                    });
+
+                                    Models.request_sender($http,"get","new_qrcode",function (response) {
+                                        if (response.status) {
+                                            $scope.qrcode = response.data;
+                                            Models.init_requirement();
+
+                                        }
+                                    });
+
                                     Models.qrcode_scanner($scope,{
                                         onScan:function (content) {
-                                            $("input[name='qrcode']").val(content);
+                                            // $("input[name='qrcode']").val(content);
                                             Models.request_sender($http,"get","get_pos_scan_clone_item",function (scan_response) {
                                                 if (scan_response.status){
                                                     $scope.fields_update(scan_response.data);

@@ -2447,17 +2447,17 @@
 
                 {{#if software_info.item_additional_fields.parts_number.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
-                        <select name="part_number_id[]" multiple>
-                            <option value="">Parts No</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
+                    <label>Part number</label>
+                    <input class="md-input" type="text" name="parts_number" value="">
                 </div>
                 {{/if}}
+                {{#if software_info.item_additional_fields.qrcode.active}}
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <label>Qrcode</label>
+                    <input class="md-input" type="text" name="qrcode" value="">
+                </div>
+                {{/if}}
+
 
                 {{#if software_info.item_additional_fields.model_number.active}}
                 <div class="uk-width-large-3-10 new-item-field parsley-row">

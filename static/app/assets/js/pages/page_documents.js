@@ -987,7 +987,7 @@ altair_documents  = {
 
                         if (item_info.created){
                             new_created = true;
-                            altair_documents.new_item_field_on(this_service);
+                            altair_documents.new_item_field_on(this_service,$scope,$http);
                             altair_uikit.reinitialize_grid_margin();
                         }
                         else{
@@ -1377,9 +1377,18 @@ altair_documents  = {
 
 
     },
-    new_item_field_on:function(service_item){
+    new_item_field_on:function(service_item,$scope,$http){
         $(service_item).find(".new-item-field").removeClass("uk-hidden");
         $(service_item).find(".old-item-field").addClass("uk-hidden");
+        if (Models.software_setting_by_key('item_additional_fields',$scope.root).qrcode.active){
+            Models.request_sender($http,"get","new_qrcode",function (response) {
+                if (response.status) {
+                    $(service_item).find(".new-item-field").find("input[name='qrcode']").val(response.data);
+                    Models.init_requirement();
+
+                }
+            });
+        }
     },
     new_service_field_off:function(service_service){
         $(service_service).find(".new-service-field").addClass("uk-hidden");

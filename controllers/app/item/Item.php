@@ -607,6 +607,26 @@ class Item
         return $debugger;
     }
 
+    public function new_qrcode(){
+        $debugger = new Debugger();
+        try{
+            $name = "QR";
+            $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+            $last_update_instance->update_properties('item_qrcode',$name);
+            $next_amount = intval($last_update_instance->value) + 1;
+            $last_update_instance->value = $next_amount;
+            $last_update_instance->assign();
+            $debugger->data = $name.$next_amount;
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger;
+
+
+
+
+    }
 
     public function estimate_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
