@@ -350,24 +350,27 @@ class Sale
         }
 
         //// if item set feature on
-        $item_set_ids = array();
-        foreach ($sale_document_custom_property_view->items as $item){
-            $item_set_ids[] = $item['set_id'];
-        }
+        if ($this->settings->item_set){
+            $item_set_ids = array();
+            foreach ($sale_document_custom_property_view->items as $item){
+                $item_set_ids[] = $item['set_id'];
+            }
 
-        if ($item_set_ids){
-            $items_sets = (new ItemSet($this->assistant->crud->connection))->get_multiple_item_item_sets($item_set_ids);
+            if ($item_set_ids){
+                $items_sets = (new ItemSet($this->assistant->crud->connection))->get_multiple_item_item_sets($item_set_ids);
 
-            foreach ($items_sets as $item_set){
-                $filter_items = $array_instance->filter_in_array($sale_document_custom_property_view->items,array("set_id"=>$item_set['id']),true,false,true);
-                foreach ($filter_items as $index => $filter_item){
-                    $sale_document_custom_property_view->items[$index]['set_view'] = 1;
-                    $sale_document_custom_property_view->items[$index]['set_name'] = $item_set['name'];
-                    break;
+                foreach ($items_sets as $item_set){
+                    $filter_items = $array_instance->filter_in_array($sale_document_custom_property_view->items,array("set_id"=>$item_set['id']),true,false,true);
+                    foreach ($filter_items as $index => $filter_item){
+                        $sale_document_custom_property_view->items[$index]['set_view'] = 1;
+                        $sale_document_custom_property_view->items[$index]['set_name'] = $item_set['name'];
+                        break;
+                    }
+
                 }
-
             }
         }
+
 
 
         $result = array();

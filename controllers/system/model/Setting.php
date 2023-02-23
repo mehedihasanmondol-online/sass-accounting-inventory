@@ -72,6 +72,7 @@ class SettingPropertyView{
     public $ecommerce = true;
     public $footer_mark = true;
     public $item_warranty = true;
+    public $item_set = true;
 }
 
 class BranchSettingPropertyView{

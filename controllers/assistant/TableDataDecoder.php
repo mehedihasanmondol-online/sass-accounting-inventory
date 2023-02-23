@@ -32,6 +32,7 @@ class TableDataDecoder
             "ecommerce_assurance_switch",
             "item_warranty",
             "sale_sticker_print",
+            "item_set",
         );
         $this->json_params = array(
             "footer_mark",

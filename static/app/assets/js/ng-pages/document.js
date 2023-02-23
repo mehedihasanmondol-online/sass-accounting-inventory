@@ -892,69 +892,77 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (Models.software_setting_by_key('item_additional_fields',$scope.root).qrcode.active){
                                                 Models.qrcode_scanner($scope,{
                                                     onScan:function (content) {
-                                                        content = "IS-Set13";
-                                                        if (content.split("IS-").length > 1){
-                                                            Models.request_sender($http,"get","get_scan_item_set",function (scan_response) {
+                                                        if (!$(".document-qr-scanner:visible").length){
+                                                            return;
+                                                        }
+                                                        if (Models.software_setting_by_key('item_set',$scope.root)) {
+                                                            content = "IS-Set13";
+                                                            if (content.split("IS-").length > 1){
+                                                                Models.request_sender($http,"get","get_scan_item_set",function (scan_response) {
 
-                                                                if (scan_response.status){
-                                                                    $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
-                                                                        $(this).removeAttr('data-filled');
-                                                                    });
-
-                                                                    scan_response.data.items.forEach(function (item,index) {
-                                                                        let exist = 0;
-                                                                        let blank_item = null;
+                                                                    if (scan_response.status){
                                                                         $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
-                                                                            if ($(this).val() === item.branch_item_id){
-                                                                                exist++;
-                                                                            }
+                                                                            $(this).removeAttr('data-filled');
+                                                                        });
 
-                                                                            if ($(this).val() === ""){
-                                                                                if ($(this).attr("data-filled") === undefined){
-                                                                                    blank_item = $(this);
-                                                                                    blank_item.attr('data-filled',"qrscan");
-                                                                                    if (index === 0){
-                                                                                        altair_documents.add_item_set($(this).closest(".service-item"),scan_response.data);
+                                                                        scan_response.data.items.forEach(function (item,index) {
+                                                                            let exist = 0;
+                                                                            let blank_item = null;
+                                                                            $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
+                                                                                if ($(this).val() === item.branch_item_id){
+                                                                                    exist++;
+                                                                                }
+
+                                                                                if ($(this).val() === ""){
+                                                                                    if ($(this).attr("data-filled") === undefined){
+                                                                                        blank_item = $(this);
+                                                                                        blank_item.attr('data-filled',"qrscan");
+                                                                                        if (index === 0){
+                                                                                            altair_documents.add_item_set($(this).closest(".service-item"),scan_response.data);
+                                                                                        }
+
                                                                                     }
 
                                                                                 }
+                                                                            });
 
+                                                                            if (!exist){
+                                                                                $rootScope["branch_item"].items.push(item);
+                                                                                if (!blank_item){
+                                                                                    $document_form.append_item({set_id:scan_response.data.id});
+                                                                                }
+
+                                                                                let last_service_item = $("#form_document_services").find(".service-item:nth-last-of-type(1)");
+                                                                                let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
+                                                                                if(blank_item){
+                                                                                    item_selectize = Models.get_selectize_instance(blank_item);
+                                                                                    item_selectize.addOption(Object.assign(item,{
+                                                                                        label:item.name,
+                                                                                        value:item.branch_item_id
+                                                                                    }));
+                                                                                }
+                                                                                if (item_selectize){
+                                                                                    item_selectize.setValue(item.branch_item_id);
+                                                                                    $(item_selectize.$input).closest(".service-item").find("[name='quantity[]']").val(item.quantity);
+                                                                                }
+
+                                                                                if (index === 0){
+                                                                                    altair_documents.add_item_set(last_service_item,scan_response.data);
+                                                                                }
                                                                             }
                                                                         });
 
-                                                                        if (!exist){
-                                                                            $rootScope["branch_item"].items.push(item);
-                                                                            if (!blank_item){
-                                                                                $document_form.append_item({set_id:scan_response.data.id});
-                                                                            }
-
-                                                                            let last_service_item = $("#form_document_services").find(".service-item:nth-last-of-type(1)");
-                                                                            let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
-                                                                            if(blank_item){
-                                                                                item_selectize = Models.get_selectize_instance(blank_item);
-                                                                                item_selectize.addOption(Object.assign(item,{
-                                                                                    label:item.name,
-                                                                                    value:item.branch_item_id
-                                                                                }));
-                                                                            }
-                                                                            if (item_selectize){
-                                                                                item_selectize.setValue(item.branch_item_id);
-                                                                                $(item_selectize.$input).closest(".service-item").find("[name='quantity[]']").val(item.quantity);
-                                                                            }
-
-                                                                            if (index === 0){
-                                                                                altair_documents.add_item_set(last_service_item,scan_response.data);
-                                                                            }
-                                                                        }
-                                                                    });
 
 
 
 
+                                                                    }
+                                                                },["'"+content+"'"]);
+                                                                return;
+                                                            }
 
-                                                                }
-                                                            },["'"+content+"'"]);
                                                         }
+
                                                         Models.request_sender($http,"get","get_pos_scan_item",function (scan_response) {
                                                             if (scan_response.status){
                                                                 let exist = 0;
@@ -997,6 +1005,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     }
                                                 })
                                             }
+
 
 
                                             let labels = [];
@@ -2491,23 +2500,25 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     });
 
-                                    /// document item-set-quantity
-                                    $("#page_content").on("keyup",".item-set-quantity",function () {
-                                        let quantity = $(this).val() || 1;
-                                        let set_id = $(this).closest(".item-set-container").attr("data-set-id");
-                                        let set_data = $(this).closest(".item-set-container").data("set_information");
-                                        $(".service-item[data-set-id='"+set_id+"']").each(function () {
-                                            let service_item = $(this);
-                                            let item_info = Models.filter_in_array(set_data.items,{branch_item_id:service_item.find("select.document-service-name").val()});
-                                            if (item_info){
-                                                service_item.find("input[name='quantity[]']").val(item_info.quantity * quantity);
+                                    if (Models.software_setting_by_key('item_set',$scope.root)) {
+                                        /// document item-set-quantity
+                                        $("#page_content").on("keyup", ".item-set-quantity", function () {
+                                            let quantity = $(this).val() || 1;
+                                            let set_id = $(this).closest(".item-set-container").attr("data-set-id");
+                                            let set_data = $(this).closest(".item-set-container").data("set_information");
+                                            $(".service-item[data-set-id='" + set_id + "']").each(function () {
+                                                let service_item = $(this);
+                                                let item_info = Models.filter_in_array(set_data.items, {branch_item_id: service_item.find("select.document-service-name").val()});
+                                                if (item_info) {
+                                                    service_item.find("input[name='quantity[]']").val(item_info.quantity * quantity);
 
-                                            }
+                                                }
+
+                                            });
+                                            Models.init_requirement();
 
                                         });
-                                        Models.init_requirement();
-
-                                    });
+                                    }
 
 
                                     $("#page_content").on("click",".user-save",function (e) {
