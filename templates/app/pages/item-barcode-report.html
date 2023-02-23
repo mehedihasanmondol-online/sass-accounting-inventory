@@ -27,7 +27,7 @@
 
 
 
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size.active">
                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                                 <select name="size">
                                     <option value="">Size</option>
@@ -49,7 +49,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row"  ng-if="item_additional_fields.group.active">
                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group name">
                                 <select name="group">
                                     <option value="">Group</option>
@@ -60,7 +60,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row"  ng-if="item_additional_fields.category.active">
                             <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category name">
                                 <select name="category">
                                     <option value="">Category</option>
@@ -71,7 +71,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row"  ng-if="item_additional_fields.brand.active">
                             <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                                 <select name="brand">
                                     <option value="">Brand</option>
@@ -87,14 +87,14 @@
                                 <option value="">Active</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="item_set_switch">
                             <select type="text" class="item-set-mode" name="item_set_mode" >
                                 <option value="1">With set</option>
                                 <option value="0">Without set</option>
 
                             </select>
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="item_set_switch">
                             <select type="text" class="item-set-finder" name="item_set_id" >
                                 <option value="">Item set</option>
 
@@ -104,11 +104,11 @@
                             <div class="uk-grid" data-uk-grid-margin="">
                                 <div class="uk-width-medium-1-2">
                                     <label>Range From</label>
-                                    <input type="text" class="md-input" name="range_from"/>
+                                    <input type="text" class="md-input" name="range_from" value="1"/>
                                 </div>
                                 <div class="uk-width-medium-1-2">
                                     <label>Range To</label>
-                                    <input type="text" class="md-input" name="range_to"/>
+                                    <input type="text" class="md-input" name="range_to" value="100"/>
                                 </div>
                             </div>
                         </div>
@@ -152,38 +152,40 @@
                             <thead>
                             <tr>
                                 <th>Item name</th>
-                                <th>Barcode</th>
+                                <th ng-if="item_additional_fields.barcode.active">Barcode</th>
+                                <th ng-if="item_additional_fields.qrcode.active">Qrcode</th>
 
-                                <th class="" ng-if="item_additional_fields.size">Size</th>
-                                <th class="" ng-if="manufacture_switch">Inventory type</th>
-                                <th class="">Brand</th>
-                                <th ng-if="item_additional_fields.model_number">Model</th>
-                                <th ng-if="item_additional_fields.style">Style</th>
-                                <th ng-if="item_additional_fields.parts_number">Parts No.</th>
-                                <th>Category</th>
+                                <th ng-if="item_additional_fields.size.active">Size</th>
+                                <th ng-if="manufacture_switch">Inventory type</th>
+                                <th ng-if="item_additional_fields.brand.active">Brand</th>
+                                <th ng-if="item_additional_fields.model_number.active">Model</th>
+                                <th ng-if="item_additional_fields.style.active">Style</th>
+                                <th ng-if="item_additional_fields.parts_number.active">Parts No.</th>
+                                <th ng-if="item_additional_fields.category.active">Category</th>
 
-                                <th class="">Group</th>
-
-
+                                <th ng-if="item_additional_fields.group.active">Group</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
-                                <td class="">
+                                <td ng-if="item_additional_fields.barcode.active">
                                     <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
-
+                                </td>
+                                <td ng-if="item_additional_fields.qrcode.active">
+                                    <img class="barcode-img" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
                                 </td>
 
-                                <td ng-if="item_additional_fields.size">((row.size))</td>
-                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
-                                <td>((row.brand_name))</td>
-                                <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
-                                <td ng-if="item_additional_fields.style">((row.style))</td>
-                                <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
-                                <td>((row.category_name))</td>
 
-                                <td>((row.group_name))</td>
+                                <td ng-if="item_additional_fields.size.active">((row.size))</td>
+                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
+                                <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
+                                <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.style.active">((row.style))</td>
+                                <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
+                                <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
+
+                                <td ng-if="item_additional_fields.group.active">((row.group_name))</td>
 
                             </tr>
                             </tbody>

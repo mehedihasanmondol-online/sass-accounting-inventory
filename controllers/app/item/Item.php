@@ -374,11 +374,19 @@ class Item
         }
 
         $item_ids = $array_instance->remove_empty_elements($item_ids);
+
+        if ($range_from or $range_to){
+            $skip = $range_from - 1;
+            $limit = $range_to - $skip;
+        }
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBarcodeView());
         $join_sql = "";
-//        if ($item_set_mode){
-//            $join_sql .= "left join item_set_units on item_set_units.branch_item_id = ";
-//        }
+        if ($item_set_mode){
+            $join_sql .= "
+            left join item_set_units on item_set_units.item_id =  items.item_id 
+            left join item_sets on item_sets.id = item_set_units.item_set_id 
+            ";
+        }
         $sql = " 
         
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
@@ -427,6 +435,15 @@ class Item
             $sql_data[':active'] = $active_status;
         }
 
+        if ($item_set_mode){
+            if ($item_set_id){
+                $sql .= " and item_set_units.item_set_id = :item_set_id";
+                $sql_data[':item_set_id'] = $item_set_id;
+            }
+
+            $sql .= " group by items.item_id ";
+        }
+
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
@@ -434,14 +451,25 @@ class Item
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
         $item_ids = array();
-        $barcode_generator = new EncryptAction();
+        $code_generator = new EncryptAction();
         foreach ($debugger->data as $index => $item){
 
-            $debugger->data[$index]['barcode_blob'] = "";
-            if ($item['barcode'] and !$barcode_zip){
-                $debugger->data[$index]['barcode_blob'] = $barcode_generator->barcode_generator($item['barcode']);
+            if ($this->settings->item_additional_fields['barcode']['active']){
+                $debugger->data[$index]['barcode_blob'] = "";
+                if ($item['barcode'] and !$barcode_zip){
+                    $debugger->data[$index]['barcode_blob'] = $code_generator->barcode_generator($item['barcode']);
 
+                }
             }
+            elseif ($this->settings->item_additional_fields['qrcode']['active']){
+                $debugger->data[$index]['qrcode_blob'] = "";
+                if ($item['qrcode'] and !$barcode_zip){
+                    $debugger->data[$index]['qrcode_blob'] = $code_generator->qrcode_generator($item['qrcode']);
+
+                }
+            }
+            
+            
             $item_ids[] = $item['item_id'];
         }
 

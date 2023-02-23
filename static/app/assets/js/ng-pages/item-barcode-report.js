@@ -14,6 +14,7 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.item_set_switch = Models.software_setting_by_key("item_set",$rootScope);
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
@@ -125,58 +126,59 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
 
                     };
 
-                    Models.custom_selectize(".active_status",{
-                        options:[
-                            {
-                                label:"Active",
-                                value:"1"
-                            },
-                            {
-                                label:"All",
-                                value:"2"
-                            },
-                            {
-                                label:"Inactive",
-                                value:"0"
-                            },
 
-
-                        ],
-                        onInitialize:function () {
-                            this.setValue(1);
-
-                            $scope.update_report();
-                        }
-                    });
-
-
-                    let options = {
-                        type:"item_brand",
-                        editable:false,
-                        class_name:".brand-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
-                    options = {
-                        type:"item_group",
-                        editable:false,
-                        class_name:".group-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
-
-                    options = {
-                        type:"item_category",
-                        editable:false,
-                        class_name:".category-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
 
                     $timeout(function () {
+                        Models.custom_selectize(".active_status",{
+                            options:[
+                                {
+                                    label:"Active",
+                                    value:"1"
+                                },
+                                {
+                                    label:"All",
+                                    value:"2"
+                                },
+                                {
+                                    label:"Inactive",
+                                    value:"0"
+                                },
+
+
+                            ],
+                            onInitialize:function () {
+                                this.setValue(1);
+
+                                $scope.update_report();
+                            }
+                        });
+
+
+                        let options = {
+                            type:"item_brand",
+                            editable:false,
+                            class_name:".brand-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+                        options = {
+                            type:"item_group",
+                            editable:false,
+                            class_name:".group-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"item_category",
+                            editable:false,
+                            class_name:".category-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
                         options = {
                             type:"item_size",
                             class_name:".size-chooser"
@@ -191,18 +193,22 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                         Models.tag_chooser($http,$scope,function (element) {
 
                         },options);
+
+                        Models.item_finder($http,$rootScope,{
+                            key_name:"only_item",
+                        });
+                        Models.item_set_finder($http,$rootScope,{
+                            key_name:"item_set",
+                        });
+                        Models.custom_selectize(".item-set-mode");
+
                         altair_uikit.reinitialize_grid_margin();
+                        Models.init_requirement();
                     });
 
 
 
-                    Models.item_finder($http,$rootScope,{
-                        key_name:"only_item",
-                    });
-                    Models.item_set_finder($http,$rootScope,{
-                        key_name:"item_set",
-                    });
-                    Models.custom_selectize(".item-set-mode");
+
 
 
 
@@ -212,7 +218,7 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                     Models.report_content_copier();
 
 
-                    Models.init_requirement();
+
 
                 });
             });
