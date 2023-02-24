@@ -456,11 +456,11 @@
                         <tbody>
                         {{#each items}}
                             {{#if set_view}}
-                            <tr class="uk-table-middle">
+                            <tr class="set-name-row">
                                 <td>
 
                                 </td>
-                                <td>{{set_name}}</td>
+                                <td class="uk-text-bold">{{set_name}}</td>
                                 {{#if ../software_info.item_additional_fields.size.document_view}}
                                 <td></td>
                                 {{/if}}
@@ -502,25 +502,36 @@
                                 {{calc @index '+' 1}}.
                             </td>
                             <td>
-                                {{#if ../software_info.item_additional_fields.parts_number.active}}
-                                <span class="uk-display-block">{{parts_number}}</span>
-                                {{/if}}
-                                <span class="uk-text-bold">{{name}}</span>
-                                {{#if ../software_info.item_additional_fields.rack.document_view}}
-                                <span class="uk-display-block hidden-print">
-                                     Rack: {{rack}}
-                                </span>
-                                {{/if}}
+                                {{#ifCond set_id '!==' "0"}}
+                                <span class="sale-item-set-space uk-display-inline-block" style="width:10px"></span>
+                                {{/ifCond}}
 
-                                {{#ifCond ../document_type '==' 1}}
+                                <div class="uk-display-inline-block">
+                                    {{#if ../software_info.item_additional_fields.parts_number.active}}
+                                    <span class="uk-display-block">{{parts_number}}</span>
+                                    {{/if}}
+
+                                    <span class="uk-text-bold">{{name}}</span>
+                                    {{#if ../software_info.item_additional_fields.rack.document_view}}
+
+                                    <span class="uk-display-block hidden-print">
+                                         Rack: {{rack}}
+                                    </span>
+                                    {{/if}}
+
+                                    {{#ifCond ../document_type '==' 1}}
                                     {{#if ../software_info.item_additional_fields.delivery_time.document_view}}
-                                        {{#ifCond delivery_time '>' 0}}
-                                        <span class="uk-display-block hidden-print">
+                                    {{#ifCond delivery_time '>' 0}}
+
+                                    <span class="uk-display-block hidden-print">
                                             Delivered in {{delivery_time}} days
                                         </span>
-                                        {{/ifCond}}
+                                    {{/ifCond}}
                                     {{/if}}
-                                {{/ifCond}}
+                                    {{/ifCond}}
+                                </div>
+
+
 
                             </td>
 
