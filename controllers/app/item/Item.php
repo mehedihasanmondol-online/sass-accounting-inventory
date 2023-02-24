@@ -1147,6 +1147,12 @@ class Item
                     $debugger_instance->add_message("Model number exist");
                 }
             }
+            if ($this->item_additional_fields['qrcode']['unique']) {
+                if ($this->is_qrcode_exist()) {
+                    $debugger_instance->add_message("Qrcode exist");
+                }
+            }
+
             $image_upload = $this->save_image();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -1271,6 +1277,11 @@ class Item
             if ($this->item_additional_fields['style']['unique']) {
                 if ($this->is_style_exist()) {
                     $debugger_instance->add_message("Style exist");
+                }
+            }
+            if ($this->item_additional_fields['qrcode']['unique']) {
+                if ($this->is_qrcode_exist()) {
+                    $debugger_instance->add_message("Qrcode exist");
                 }
             }
 
@@ -1732,6 +1743,26 @@ class Item
         return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
 
     }
+    public function is_qrcode_exist(){
+        if (!$this->code){
+            return false;
+        }
+        $sql = " where qrcode = :code and active != :active ";
+
+        $sql_data = array(
+            ":code" => $this->code,
+            ":active" => 2,
+        );
+
+        /// editable is true code will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+
     public function is_style_exist(){
         if (!$this->style){
             return false;
