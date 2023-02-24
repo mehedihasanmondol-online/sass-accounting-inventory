@@ -96,7 +96,9 @@ class SaleItemDocumentView extends SaleItem {
     public $name = "items.name";
     public $model_number = "items.model_number";
     public $delivery_time = "items.delivery_time";
+    public $parts_number = "items.parts_number";
     public $code = "items.code";
+    public $qrcode = "items.qrcode";
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";

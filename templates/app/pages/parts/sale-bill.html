@@ -502,6 +502,9 @@
                                 {{calc @index '+' 1}}.
                             </td>
                             <td>
+                                {{#if ../software_info.item_additional_fields.parts_number.active}}
+                                <span class="uk-display-block">{{parts_number}}</span>
+                                {{/if}}
                                 <span class="uk-text-bold">{{name}}</span>
                                 {{#if ../software_info.item_additional_fields.rack.document_view}}
                                 <span class="uk-display-block hidden-print">

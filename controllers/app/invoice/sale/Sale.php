@@ -791,8 +791,15 @@ class Sale
             $sale_items = (new SaleItem($this->assistant->crud->connection))->get_sale_items($document_id);
             $encrypt_instance = new EncryptAction();
             $images = array();
+
+            $file_folder = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
+
+            if (file_exists(PROJECT_ROOT.$file_folder)){
+                (new FileAction())->deleteDirectory(PROJECT_ROOT.$file_folder);
+            }
+
             foreach ($sale_items as $item){
-                $images[] = $encrypt_instance->sale_item_sticker_print($this->settings->company_name,$item['model_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$document_instance->member_id);
+                $images[] = $encrypt_instance->sale_item_sticker_file($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder);
             }
 
             $debugger->data = array(

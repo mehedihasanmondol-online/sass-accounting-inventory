@@ -226,7 +226,7 @@ class ItemBarcodeView extends Item{
     }
 }
 class ItemBarcodeSetView extends ItemBarcodeView{
-    public $set_name = "item_sets.name as set_name";
+    public $set_name = "case when item_sets.id is null then 'Unset' else item_sets.name end as set_name";
 }
 
 
