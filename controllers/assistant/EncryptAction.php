@@ -91,7 +91,7 @@ class EncryptAction
         return $barcode_blob;
     }
 
-    function barcode_zip($codes,$folder_name,$folder_file_limit=500,$qrcode=false,$item_set=false){
+    function barcode_zip($codes,$folder_name,$folder_file_limit=500,$qrcode=false,$item_set=false,$folder_start_number=1){
 
         $file_url = "";
         $array_instance = new ArrayAction();
@@ -106,6 +106,9 @@ class EncryptAction
         {
             throw new Exception("Cannot Open for writing");
         }
+
+        $total_code = count($codes);
+        $folders = array($folder_name);
 
         if ($item_set){
             $set_names = array();
@@ -149,21 +152,22 @@ class EncryptAction
 
 
 
-        $total_code = count($codes);
-        $folders = array("1to".$total_code);
+
         if ($total_code > $folder_file_limit){
             $folders = array();
             $number_of_folder = ceil($total_code / $folder_file_limit);
-            for ($i=1;$i<=$number_of_folder;$i++){
+            for ($i=$folder_start_number;$i<=$number_of_folder;$i++){
                 $folders[] = (($i * $folder_file_limit)  - $folder_file_limit + 1)."to".($i * $folder_file_limit);
             }
         }
+
+       
 
         foreach ($folders as $folder){
             $folder_explode = explode("to",$folder);
             $zip->addEmptyDir($folder);
             for ($i=$folder_explode[0];$i<=$folder_explode[1];$i++){
-                $item = $codes[$i-1];
+                $item = $codes[$i-$folder_start_number-1];
                 if ($qrcode){
                     $item['qrcode'] = (new StringAction())->clear_unwanted_character($item['qrcode']);
                     $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($item['qrcode'],$item['name'],$item['parts_number'],$item['rack'],$item['model_number']));

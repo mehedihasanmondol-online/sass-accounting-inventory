@@ -15,6 +15,9 @@ app.register.controller("item_barcode_report",['$scope','$http','$rootScope','se
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                     $scope.item_set_switch = Models.software_setting_by_key("item_set",$rootScope);
+                    if ($scope.item_additional_fields.qrcode.active){
+                        $scope.page_title = "Qrcode report";
+                    }
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {

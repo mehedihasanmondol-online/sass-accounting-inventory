@@ -5,7 +5,8 @@
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav uk-nav-dropdown">
                     <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
-                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Export barcode</a></li>
+                    <li ng-if="item_additional_fields.barcode.active"><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Export barcode</a></li>
+                    <li ng-if="item_additional_fields.qrcode.active"><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Export qrcode</a></li>
                     <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
                 </ul>
             </div>

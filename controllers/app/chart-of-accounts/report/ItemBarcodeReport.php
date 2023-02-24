@@ -141,7 +141,7 @@ class ItemBarcodeReport
 
             if ($export){
                 if ($debugger->data){
-                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,"barcodes-".$this->range_from."to".$this->range_to,500,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode);
+                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,"barcodes-".$this->range_from."to".$this->range_to,2,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
                     $debugger->add_property('file_name',"barcodes-".$this->range_from."to".$this->range_to. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
                     $debugger->add_property('file_path',$generate_barcode);
                 }
