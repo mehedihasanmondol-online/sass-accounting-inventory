@@ -98,13 +98,7 @@ class ItemBarcodeReport
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
 
-
-            $tag_ids = array($this->group,$this->brand,$this->category,$this->inventory_type,$this->size);
-            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
-            foreach ($tags as $tag_info){
-                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
-                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
-            }
+            $folder_name = "barcodes-".$this->range_from."to".$this->range_to;
 
             $item_instance = new Item($this->assistant->crud->connection);
             if ($this->item_id){
@@ -112,7 +106,18 @@ class ItemBarcodeReport
 
                 $report_info .= "<p>Item: ".$item_instance->name;
                 $report_info_array[] = "Item: ".$item_instance->name;
+                $folder_name .= " ".$item_instance->name;
             }
+
+            $tag_ids = array($this->group,$this->brand,$this->category,$this->inventory_type,$this->size);
+            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
+            foreach ($tags as $tag_info){
+                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $folder_name .= " ".$tag_info['tag'];
+            }
+
+
             $debugger->add_property('report_info',$report_info);
 
             $footer_text = "";
@@ -141,8 +146,10 @@ class ItemBarcodeReport
 
             if ($export){
                 if ($debugger->data){
-                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,"barcodes-".$this->range_from."to".$this->range_to,2,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
-                    $debugger->add_property('file_name',"barcodes-".$this->range_from."to".$this->range_to. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
+
+
+                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,$folder_name,2,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
+                    $debugger->add_property('file_name',"barcodes-".$folder_name. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
                     $debugger->add_property('file_path',$generate_barcode);
                 }
                 else{
