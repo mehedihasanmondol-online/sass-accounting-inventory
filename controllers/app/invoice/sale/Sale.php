@@ -797,9 +797,10 @@ class Sale
             if (file_exists(PROJECT_ROOT.$file_folder)){
                 (new FileAction())->deleteDirectory(PROJECT_ROOT.$file_folder);
             }
+            $time = $this->assistant->time->current_time_stamp();
 
             foreach ($sale_items as $item){
-                $images[] = $encrypt_instance->sale_item_sticker_file($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder);
+                $images[] = $encrypt_instance->sale_item_sticker_file($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder)."?time=".$time;
             }
 
             $debugger->data = array(
