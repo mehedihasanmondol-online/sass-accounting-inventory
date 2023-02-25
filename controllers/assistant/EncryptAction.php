@@ -120,7 +120,7 @@ class EncryptAction
                 $original_set_name = $set_name;
                 $set_name = (new StringAction())->clear_unwanted_character($set_name);
                 $zip->addEmptyDir($set_name);
-                if ($set_name != 'unset'){
+                if ($set_name != 'unassigned_set'){
                     if ($qrcode){
                         $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($set_name,$set_name));
                         $zip->addFromString( $set_name."/".$set_name.".jpg",  $qrcode_sticker);

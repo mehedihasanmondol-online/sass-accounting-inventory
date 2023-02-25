@@ -94,11 +94,11 @@ class ItemBarcodeReport
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_property();
+            $setting_instance->update_item_additional_fields_property();
             $company_name = $setting_instance->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
-
-            $folder_name = "barcodes-".$this->range_from."to".$this->range_to;
+            $folder_name = ($setting_instance->item_additional_fields['barcode']['active'] ? "barcode" : "qrcode"). "s-".$this->range_from."to".$this->range_to;
 
             $item_instance = new Item($this->assistant->crud->connection);
             if ($this->item_id){
