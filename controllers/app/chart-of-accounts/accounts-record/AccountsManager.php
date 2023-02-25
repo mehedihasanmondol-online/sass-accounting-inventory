@@ -367,6 +367,7 @@ class AccountsManager
                 $id_information_instance = new IdInformation();
 
 
+
                 foreach ($items as $dc_item){
                     if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
                         if ($dc_item['expire_date'] < $current_date){
@@ -404,11 +405,16 @@ class AccountsManager
                             }
                         }
                     }
+
+
                     if ($dc_item['stock'] >= $item['expected_amount']){
+                        $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = 0;
+
                         $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
                             "id" => $dc_item['id'],
                             "amount" => $item['expected_amount'],
                         );
+
 
 
                         $this->document_base_stock_update_instance->total_adjusted++;
@@ -430,7 +436,6 @@ class AccountsManager
                         }
 
 
-
                     }
                     else{
                         $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
@@ -448,7 +453,7 @@ class AccountsManager
                         $have_pending = 1;
 
                         //below line for which item pending for stock match
-                        $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+//                        $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
 
                         $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
                             "branch_item_id" => $item['branch_item_id'],
@@ -529,6 +534,7 @@ class AccountsManager
             $branch_items_ids = array();
             foreach ($this->document_base_stock_update_instance->adjustable_items as $item){
                 $branch_items_ids[] = $item['branch_item_id'];
+
             }
 
             $branch_item_sizes = array();
@@ -604,6 +610,7 @@ class AccountsManager
                 );
 
 
+
                 $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$adjustable_item['expected_amount'],false);
                 $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name'];
                 if ($this->settings->item_additional_fields['batch']['active']) {
@@ -633,6 +640,7 @@ class AccountsManager
                 $debugger->add_message($message);
 
             }
+
 
 
         }
