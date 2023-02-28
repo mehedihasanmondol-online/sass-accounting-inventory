@@ -392,7 +392,7 @@ class EncryptAction
 // Render image
         $image->render($destination_file);
 
-        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,135,10,true);
+        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,135,12);
         $logoImg = imagecreatefromstring($barcode_base_64_blob);
         $sourceImg = imagecreatefromjpeg($destination_file);
 
@@ -528,7 +528,7 @@ class EncryptAction
 // Render image
         $image->render($destination_file);
 
-        $barcode_base_64_blob = $this->qrcode_generator($item_code,false,150,10,true);
+        $barcode_base_64_blob = $this->qrcode_generator($item_code,false,150,12);
         $logoImg = imagecreatefromstring($barcode_base_64_blob);
         $sourceImg = imagecreatefromjpeg($destination_file);
 
