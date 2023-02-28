@@ -116,6 +116,7 @@ class ItemBarcodeReport
                 $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
                 $folder_name .= " ".$tag_info['tag'];
             }
+            $folder_name = (new StringAction())->clear_unwanted_character($folder_name);
 
 
             $debugger->add_property('report_info',$report_info);
@@ -146,7 +147,8 @@ class ItemBarcodeReport
 
             if ($export){
                 if ($debugger->data){
-                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,$folder_name,2,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
+
+                    $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,$folder_name,500,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
                     $debugger->add_property('file_name',$folder_name. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
                     $debugger->add_property('file_path',$generate_barcode);
                 }

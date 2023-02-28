@@ -153,13 +153,6 @@ class EncryptAction
         }
 
 
-
-
-
-
-
-//        (new ExecutionPrintAssistant())->print_array($folders);
-
         if (!$item_set){
             if ($total_code > $folder_file_limit){
                 $folders = array();
