@@ -1409,7 +1409,8 @@ altair_documents  = {
             service_item_element.prepend(Models.compiler($("#document_item_set_template").html() || '', set_data));
         }
         service_item_element.attr("data-set-id",set_data.id);
-        service_item_element.find(".item-set-container").data("set_information",set_data);
+        service_item_element.attr("data-set-id",set_data.id);
+        service_item_element.find("input[name='set_id[]']").val(set_data.id);
 
         Models.init_requirement();
         altair_uikit.reinitialize_grid_margin();

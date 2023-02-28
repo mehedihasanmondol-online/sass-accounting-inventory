@@ -896,7 +896,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             return;
                                                         }
                                                         if (Models.software_setting_by_key('item_set',$scope.root)) {
-                                                            // content = "IS-Set23";
+                                                            content = "IS-Set23";
                                                             if (content.split("IS-").length > 1){
                                                                 Models.request_sender($http,"get","get_scan_item_set",function (scan_response) {
 
