@@ -155,6 +155,10 @@ class ItemSelectizeCloneView extends ItemSelectizeView{
         $this->selling_price = "items.selling_price";
         $this->purchase_price = "items.purchase_price";
         $this->category_id = "items.category_id";
+        $this->brand_id = "items.brand_id";
+        $this->group_id = "items.group_id";
+        $this->expire_day = "items.expire_day";
+        $this->country_of_origin = "items.country_of_origin";
     }
 }
 

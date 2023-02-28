@@ -671,13 +671,15 @@ class Item
     public function new_qrcode(){
         $debugger = new Debugger();
         try{
-            $name = "QR";
+            $name = "71";
             $last_update_instance = new LastUpdate($this->assistant->crud->connection);
             $last_update_instance->update_properties('item_qrcode',$name);
             $next_amount = intval($last_update_instance->value) + 1;
+            $serial = str_pad($next_amount,10,0,STR_PAD_LEFT); //10 digit
+
             $last_update_instance->value = $next_amount;
             $last_update_instance->assign();
-            $debugger->data = $name.$next_amount;
+            $debugger->data = $name.$serial;
             $debugger->status = 1;
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
@@ -764,16 +766,10 @@ class Item
 
         }
 
-
-        if ($clone_view) {
-            foreach ($debugger->data as $index => $item) {
-                $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($item['selling_price']);
-                $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($item['purchase_price']);
-
-            }
+        $racks = array();
+        if ($this->item_additional_fields['rack']['active']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($search_item_ids);
         }
-
-
         $items_sizes = array();
         if ($this->item_additional_fields['size']['active']) {
             $size_instance = new ItemSize($this->assistant->crud->connection);
@@ -785,6 +781,16 @@ class Item
             $inventory_type_instance = new ItemInventoryType($this->assistant->crud->connection);
             $items_inventory_types = $inventory_type_instance->get_multiple_item_inventory_types($search_item_ids);
         }
+
+
+        if ($clone_view) {
+            foreach ($debugger->data as $index => $item) {
+                $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($item['selling_price']);
+                $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($item['purchase_price']);
+
+            }
+        }
+
 
         if ($this->item_additional_fields['size']['active']) {
             foreach ($search_item_ids as $index => $item_id) {
@@ -798,6 +804,16 @@ class Item
             foreach ($search_item_ids as $index => $item_id) {
                 $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types, array(
                     "item_id" => $item_id
+                ), true);
+            }
+        }
+
+
+
+        if ($this->item_additional_fields['rack']['active']){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['racks'] = $array_instance->query_in_array($racks, array(
+                    "item_id" => $item['item_id']
                 ), true);
             }
         }

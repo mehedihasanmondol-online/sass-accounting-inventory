@@ -211,10 +211,41 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     $("[name='selling_price']").val(option.selling_price);
                                     $("[name='purchase_price']").val(option.purchase_price);
                                     $("[name='parts_number']").val(option.parts_number);
+                                    $("[name='style']").val(option.style);
+                                    $("[name='expire_day']").val(option.expire_day);
+                                    $("[name='barcode']").val(option.barcode);
+                                    $("[name='code']").val(option.item_code);
+                                    $("[name='country_of_origin']").val(option.country_of_origin);
 
-                                    if (".category-chooser select".length){
+                                    if ($(".category-chooser select").length){
                                         Models.get_selectize_instance(".category-chooser select").setValue(option.category_id);
                                     }
+
+                                    if ($(".group-chooser select").length){
+                                        Models.get_selectize_instance(".group-chooser select").setValue(option.group_id);
+                                    }
+                                    if ($(".brand-chooser select").length){
+                                        Models.get_selectize_instance(".brand-chooser select").setValue(option.brand_id);
+                                    }
+
+                                    if ($(".size-chooser select").length){
+                                        option.sizes.forEach(function (size_item) {
+                                            Models.get_selectize_instance(".size-chooser select").addItem(size_item.size_id);
+                                        });
+
+                                    }
+                                    if ($(".rack-chooser select").length){
+                                        option.racks.forEach(function (rack_item) {
+                                            Models.get_selectize_instance(".rack-chooser select").addItem(rack_item.rack_id);
+                                        });
+
+                                    }
+
+
+
+
+
+
                                     Models.init_requirement();
                                 };
 
