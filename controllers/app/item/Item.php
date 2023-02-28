@@ -675,7 +675,7 @@ class Item
             $last_update_instance = new LastUpdate($this->assistant->crud->connection);
             $last_update_instance->update_properties('item_qrcode',$name);
             $next_amount = intval($last_update_instance->value) + 1;
-            $serial = str_pad($next_amount,10,0,STR_PAD_LEFT); //10 digit
+            $serial = str_pad($next_amount,7,0,STR_PAD_LEFT); //10 digit
 
             $last_update_instance->value = $next_amount;
             $last_update_instance->assign();
