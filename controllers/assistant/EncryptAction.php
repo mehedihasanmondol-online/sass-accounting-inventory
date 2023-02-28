@@ -199,7 +199,7 @@ class EncryptAction
 
     }
 
-    function qrcode_generator($code,$base_64_encoded=true,$size=300,$label_font_size=16){
+    function qrcode_generator($code,$base_64_encoded=true,$size=300,$label_font_size=16,$label_off=false){
         // Create a basic QR code
         $qrCode = new QrCode($code);
         $qrCode->setSize($size);
@@ -211,7 +211,10 @@ class EncryptAction
         $qrCode->setErrorCorrectionLevel(ErrorCorrectionLevel::HIGH());
         $qrCode->setForegroundColor(['r' => 0, 'g' => 0, 'b' => 0, 'a' => 0]);
         $qrCode->setBackgroundColor(['r' => 255, 'g' => 255, 'b' => 255, 'a' => 0]);
-        $qrCode->setLabel($code, $label_font_size, PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf', LabelAlignment::CENTER());
+        if (!$label_off){
+            $qrCode->setLabel($code, $label_font_size, PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf', LabelAlignment::CENTER());
+
+        }
 //        $qrCode->setLogoPath(PROJECT_ROOT.$ZipFileName);
         $qrCode->setLogoSize(150, 200);
         $qrCode->setValidateResult(false);
@@ -273,12 +276,12 @@ class EncryptAction
 
 /// Company name
 // Add styled text to image
-        $text1 = new \NMC\ImageWithText\Text($title,1,50);
+        $text1 = new \NMC\ImageWithText\Text($title,1,40);
         $text1->align = 'center';
         $text1->color = '000000';
         $text1->font = $font_file;
         $text1->lineHeight = 20;
-        $text1->size = 14;
+        $text1->size = 18;
         $text1->startX = 10;
         $text1->startY = 5;
         $image->addText($text1);
@@ -290,21 +293,21 @@ class EncryptAction
         $text1->color = '000000';
         $text1->font = $font_file;
         $text1->lineHeight = 20;
-        $text1->size = 14;
+        $text1->size = 18;
         $text1->startX = 10;
         $text1->startY = 30;
         $image->addText($text1);
 
 /// name
 // Add styled text to image
-        $text1 = new \NMC\ImageWithText\Text($item_name,2,35);
+        $text1 = new \NMC\ImageWithText\Text($item_name,2,25);
         $text1->align = 'left';
         $text1->color = '000000';
         $text1->font = $font_file;
         $text1->lineHeight = 20;
-        $text1->size = 14;
+        $text1->size = 18;
         $text1->startX = 10;
-        $text1->startY = 50;
+        $text1->startY = 55;
         $image->addText($text1);
 
 
@@ -314,7 +317,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 10;
         $text2->startY = 110;
         $image->addText($text2);
@@ -325,7 +328,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 100;
         $text2->startY = 110;
         $image->addText($text2);
@@ -336,7 +339,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 180;
         $text2->startY = 110;
         $image->addText($text2);
@@ -347,7 +350,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 10;
         $text2->startY = 120;
         $image->addText($text2);
@@ -358,7 +361,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 10;
         $text2->startY = 140;
         $image->addText($text2);
@@ -369,7 +372,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 100;
         $text2->startY = 140;
         $image->addText($text2);
@@ -380,7 +383,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 180;
         $text2->startY = 140;
         $image->addText($text2);
@@ -389,7 +392,7 @@ class EncryptAction
 // Render image
         $image->render($destination_file);
 
-        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,135,10);
+        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,135,10,true);
         $logoImg = imagecreatefromstring($barcode_base_64_blob);
         $sourceImg = imagecreatefromjpeg($destination_file);
 
@@ -399,7 +402,7 @@ class EncryptAction
 // Set the position of the logo relative to the top-left corner
 
         $logoX = 295;
-        $logoY = 10;
+        $logoY = 28;
 
 // Merge the original image and the logo image
         imagecopy($sourceImg, $logoImg, $logoX, $logoY, 0, 0, $logoWidth, $logoHeight);
@@ -423,8 +426,10 @@ class EncryptAction
         $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
         $directory = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
         $folder = (new FileAction())->folder_maker($directory);
-        $destination_file_url = $folder.$item_code.".jpg";
-        $destination_file = PROJECT_ROOT.$folder.$item_code.".jpg";
+
+        $destination_file_url = $folder.(new StringAction())->clear_unwanted_character($item_code).".jpg";
+        $destination_file = PROJECT_ROOT.$folder.(new StringAction())->clear_unwanted_character($item_code).".jpg";
+
         $source_file = PROJECT_ROOT.$folder."source.jpg";
 
         $image = imagecreate(440, 230);
@@ -445,19 +450,19 @@ class EncryptAction
         $text1->color = '000000';
         $text1->font = $font_file;
         $text1->lineHeight = 20;
-        $text1->size = 14;
+        $text1->size = 18;
         $text1->startX = 10;
-        $text1->startY = 30;
+        $text1->startY = 25;
         $image->addText($text1);
 
 /// name
 // Add styled text to image
-        $text1 = new \NMC\ImageWithText\Text($item_name,2,35);
+        $text1 = new \NMC\ImageWithText\Text($item_name,2,25);
         $text1->align = 'left';
         $text1->color = '000000';
         $text1->font = $font_file;
         $text1->lineHeight = 20;
-        $text1->size = 14;
+        $text1->size = 18;
         $text1->startX = 10;
         $text1->startY = 50;
         $image->addText($text1);
@@ -469,7 +474,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 10;
         $text2->startY = 110;
         $image->addText($text2);
@@ -480,7 +485,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 150;
         $text2->startY = 110;
         $image->addText($text2);
@@ -502,7 +507,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 10;
         $text2->startY = 140;
         $image->addText($text2);
@@ -513,7 +518,7 @@ class EncryptAction
         $text2->color = '000000';
         $text2->font = $font_file;
         $text2->lineHeight = 20;
-        $text2->size = 14;
+        $text2->size = 18;
         $text2->startX = 150;
         $text2->startY = 140;
         $image->addText($text2);
@@ -523,7 +528,7 @@ class EncryptAction
 // Render image
         $image->render($destination_file);
 
-        $barcode_base_64_blob = $this->qrcode_generator($item_code,false,150,10);
+        $barcode_base_64_blob = $this->qrcode_generator($item_code,false,150,10,true);
         $logoImg = imagecreatefromstring($barcode_base_64_blob);
         $sourceImg = imagecreatefromjpeg($destination_file);
 
@@ -532,7 +537,7 @@ class EncryptAction
 
 // Set the position of the logo relative to the top-left corner
 
-        $logoX = 270;
+        $logoX = 280;
         $logoY = 10;
 
 // Merge the original image and the logo image
