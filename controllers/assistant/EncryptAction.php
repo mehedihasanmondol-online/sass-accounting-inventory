@@ -113,7 +113,7 @@ class EncryptAction
         if ($item_set){
             $set_names = array();
             foreach ($codes as $item){
-                $set_names[] = $item['set_name'];
+                $set_names[] = $item['set_qrcode'];
             }
 
             foreach ($array_instance->remove_empty_elements(array_unique($set_names)) as $set_name){
@@ -122,22 +122,21 @@ class EncryptAction
                 $zip->addEmptyDir($set_name);
                 if ($set_name != 'unassigned_set'){
                     if ($qrcode){
-                        $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($set_name,$set_name));
+                        $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($original_set_name,$original_set_name));
                         $zip->addFromString( $set_name."/".$set_name.".jpg",  $qrcode_sticker);
 
                     }
                     else{
-                        $zip->addFromString( $set_name."/".$set_name.".png",  $this->barcode_generator($set_name,false));
+                        $zip->addFromString( $set_name."/".$set_name.".png",  $this->barcode_generator($original_set_name,false));
 
                     }
                 }
 
 
-                $set_items = $array_instance->filter_in_array($codes,array("set_name" => $original_set_name),true,false,true);
+                $set_items = $array_instance->filter_in_array($codes,array("set_qrcode" => $original_set_name),true,false,true);
 
                 foreach ($set_items as $index => $set_item){
                     if ($qrcode){
-                        $set_item['qrcode'] = (new StringAction())->clear_unwanted_character($set_item['qrcode']);
                         $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($set_item['qrcode'],$set_item['name'],$set_item['parts_number'],$set_item['rack'],$set_item['model_number']));
                         $zip->addFromString( $set_name."/".$set_item['qrcode'].".jpg",  $qrcode_sticker);
 
@@ -175,13 +174,12 @@ class EncryptAction
                 for ($i=$folder_explode[0];$i<=$folder_explode[1];$i++){
                     $item = $codes[$i-1+$folder_start_number-1];
                     if ($qrcode){
-                        $item['qrcode'] = (new StringAction())->clear_unwanted_character($item['qrcode']);
                         $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($item['qrcode'],$item['name'],$item['parts_number'],$item['rack'],$item['model_number']));
-                        $zip->addFromString( $folder."/".$item['qrcode'].".jpg",  $qrcode_sticker);
+                        $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".jpg",  $qrcode_sticker);
 
 
                     }else{
-                        $zip->addFromString( $folder."/".$item['barcode'].".png",  $this->barcode_generator($item['barcode'],false));
+                        $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".png",  $this->barcode_generator($item['barcode'],false));
 
                     }
                     if ($i >=$total_code){

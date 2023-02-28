@@ -231,6 +231,7 @@ class ItemBarcodeView extends Item{
 }
 class ItemBarcodeSetView extends ItemBarcodeView{
     public $set_name = "case when item_sets.id is null then 'unassigned_set' else item_sets.name end as set_name";
+    public $set_qrcode = "case when item_sets.id is null then '' else item_sets.qrcode end as set_qrcode";
 }
 
 
