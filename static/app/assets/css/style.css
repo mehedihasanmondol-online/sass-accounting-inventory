@@ -2050,13 +2050,13 @@ footer li a {
 .item-sticker .content {
 	width: 60%;
 	float: left;
+	padding-left: 3px;
+	box-sizing: border-box;
 }
-
 .item-sticker .qrcode {
 	width: 40%;
 	float: left;
 }
 .qrcode img {
 	padding: 5px;
-	margin-top: 5px;
 }

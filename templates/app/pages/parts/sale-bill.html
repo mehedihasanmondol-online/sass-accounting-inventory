@@ -2822,9 +2822,10 @@
 
     {{#each data.images}}
     <div class="item-sticker uk-display-inline-block">
+        <span class="uk-display-block uk-text-center">{{title}}</span>
         <div class="content" >
-            <span class="uk-display-block uk-text-center">71sewing | digitCare</span>
-            <span>QKZ DM10 Zinc Alloy HiFi</span>
+            <span class="uk-display-block">{{parts_number}}</span>
+            <span>{{name}}</span>
 
             <table>
                 <tr>
@@ -2833,15 +2834,15 @@
                     <th>Total</th>
                 </tr>
                 <tr>
-                    <td>1000</td>
-                    <td>101000</td>
-                    <td>100000</td>
+                    <td>{{quantity}}</td>
+                    <td>{{price}}</td>
+                    <td>{{line_total}}</td>
                 </tr>
 
             </table>
         </div>
         <div class="qrcode">
-            <img src="{{this}}">
+            <img src="{{blob}}">
         </div>
         <div style="clear: both;display: block;width:100%"></div>
     </div>

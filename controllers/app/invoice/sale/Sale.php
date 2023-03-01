@@ -800,7 +800,15 @@ class Sale
             $time = $this->assistant->time->current_time_stamp();
 
             foreach ($sale_items as $item){
-                $images[] = $encrypt_instance->qrcode_generator($item['qrcode'],true,300,10,true,0);
+                $images[] = array(
+                    "blob" => $encrypt_instance->qrcode_generator($item['qrcode'],true,300,10,true,0),
+                    "name" => $item['name'],
+                    "quantity" => $item['quantity']." ".$item['unit_name'],
+                    "price" => $item['rate'],
+                    "line_total" => $item['line_total'],
+                    "parts_number" => $item['parts_number'],
+                    "title" => $this->settings->company_name,
+                );
 //                break;
             }
 
