@@ -435,6 +435,178 @@ class EncryptAction
         $destination_file = PROJECT_ROOT.$folder.(new StringAction())->clear_unwanted_character($qrcode).".jpg";
         $source_file = PROJECT_ROOT.$folder."source.jpg";
 
+        $image = imagecreate(600, 300);
+        $background_color = imagecolorallocate($image, 255, 255, 255);
+
+        imagepng($image, $source_file);
+// Free up memory
+        imagedestroy($image);
+
+
+// Create image
+        $image = new \NMC\ImageWithText\Image($source_file);
+
+/// Company name
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($title,1,45);
+        $text1->align = 'center';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 25;
+        $text1->size = 25;
+        $text1->startX = 10;
+        $text1->startY = 5;
+        $image->addText($text1);
+
+/// Part number
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($item_code,1,40);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 25;
+        $text1->size = 25;
+        $text1->startX = 10;
+        $text1->startY = 35;
+        $image->addText($text1);
+
+/// name
+// Add styled text to image
+        $text1 = new \NMC\ImageWithText\Text($item_name,2,25);
+        $text1->align = 'left';
+        $text1->color = '000000';
+        $text1->font = $font_file;
+        $text1->lineHeight = 25;
+        $text1->size = 25;
+        $text1->startX = 10;
+        $text1->startY = 60;
+        $image->addText($text1);
+
+
+// Add another styled text to image for quantity column
+        $text2 = new \NMC\ImageWithText\Text('Quantity', 1, 10);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 25;
+        $text2->size = 25;
+        $text2->startX = 10;
+        $text2->startY = 130;
+        $image->addText($text2);
+
+// Add another styled text to image for price column
+        $text2 = new \NMC\ImageWithText\Text('Price', 1, 10);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 25;
+        $text2->size = 25;
+        $text2->startX = 130;
+        $text2->startY = 130;
+        $image->addText($text2);
+
+// Add another styled text to image for total price column
+        $text2 = new \NMC\ImageWithText\Text('Total', 1, 10);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 25;
+        $text2->size = 25;
+        $text2->startX = 240;
+        $text2->startY = 130;
+        $image->addText($text2);
+
+// Add another styled text to image for horizontal line
+        $text2 = new \NMC\ImageWithText\Text('..................................................', 1, 200);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 25;
+        $text2->size = 25;
+        $text2->startX = 10;
+        $text2->startY = 150;
+        $image->addText($text2);
+
+// Add another styled text to image quantity
+        $text2 = new \NMC\ImageWithText\Text($quantity, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 25;
+        $text2->startX = 10;
+        $text2->startY = 190;
+        $image->addText($text2);
+
+// Add another styled text to image price
+        $text2 = new \NMC\ImageWithText\Text($rate, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 25;
+        $text2->startX = 130;
+        $text2->startY = 190;
+        $image->addText($text2);
+
+// Add another styled text to image price
+        $text2 = new \NMC\ImageWithText\Text($line_total, 1, 15);
+        $text2->align = 'left';
+        $text2->color = '000000';
+        $text2->font = $font_file;
+        $text2->lineHeight = 20;
+        $text2->size = 25;
+        $text2->startX = 240;
+        $text2->startY = 190;
+        $image->addText($text2);
+
+
+// Render image
+        $image->render($destination_file);
+
+        $barcode_base_64_blob = $this->qrcode_generator($qrcode,false,180,12);
+        $logoImg = imagecreatefromstring($barcode_base_64_blob);
+        $sourceImg = imagecreatefromjpeg($destination_file);
+
+        $logoWidth = imagesx($logoImg);
+        $logoHeight = imagesy($logoImg);
+
+// Set the position of the logo relative to the top-left corner
+
+        $logoX = 400;
+        $logoY = 40;
+
+// Merge the original image and the logo image
+        imagecopy($sourceImg, $logoImg, $logoX, $logoY, 0, 0, $logoWidth, $logoHeight);
+
+        imagejpeg($sourceImg, $destination_file, 100);
+
+// Free up memory
+        imagedestroy($sourceImg);
+        imagedestroy($logoImg);
+
+        return $destination_file_url;
+
+    }
+
+    function sale_item_sticker_file_3($title,$item_code,$item_name,$rate,$quantity,$line_total,$qrcode,$destination_directory=""){
+
+//        $company_name = "71sweing - digitCare";
+//        $parts_number = "I62584125";
+//        $item_name = "FIXED KNIFE T/N GARMENTS S07527001 / XL";
+//        $line_total = "20000000";
+//        $rate = "10000";
+//        $quantity = "20";
+
+
+
+        $font_file = PROJECT_ROOT.'static/app/assets/css/fonts/Roboto-Regular.ttf';
+        $directory = $destination_directory ? $destination_directory : "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
+        $folder = (new FileAction())->folder_maker($directory);
+        $destination_file_url = $folder.(new StringAction())->clear_unwanted_character($qrcode).".jpg";
+        $destination_file = PROJECT_ROOT.$folder.(new StringAction())->clear_unwanted_character($qrcode).".jpg";
+        $source_file = PROJECT_ROOT.$folder."source.jpg";
+
         $image = imagecreate(144, 79);
         $background_color = imagecolorallocate($image, 255, 255, 255);
 
@@ -588,6 +760,7 @@ class EncryptAction
         return $destination_file_url;
 
     }
+
 
     function item_sticker_print($item_code,$item_name,$parts_number="",$rack="",$model=""){
 
