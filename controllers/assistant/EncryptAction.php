@@ -91,6 +91,16 @@ class EncryptAction
         return $barcode_blob;
     }
 
+    function jpg_dip_setter($file_path){
+
+        $imageGet = file_get_contents(PROJECT_ROOT.$file_path);
+        if($imageGet){
+            $imageConverted = substr_replace($imageGet, pack("cnn", 1, 300, 300), 13, 5);
+            file_put_contents(PROJECT_ROOT.$file_path, $imageConverted);
+        }
+        return $file_path;
+    }
+
     function barcode_zip($codes,$folder_name,$folder_file_limit=500,$qrcode=false,$item_set=false,$folder_start_number=1){
 
         $file_url = "";

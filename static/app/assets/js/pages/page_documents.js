@@ -1403,14 +1403,122 @@ altair_documents  = {
         $(service_service).find(".old-service-field").addClass("uk-hidden");
     },
 
+    add_item_set_by_scan:function(content,$http,$rootScope){
+        Models.request_sender($http,"get","get_scan_item_set",function (scan_response) {
+
+            if (scan_response.status){
+                $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
+                    $(this).removeAttr('data-filled');
+                });
+
+                scan_response.data.items.forEach(function (item,index) {
+                    let exist = 0;
+                    let blank_item = null;
+                    $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
+                        if ($(this).val() === item.branch_item_id){
+                            exist++;
+                        }
+
+                        if ($(this).val() === ""){
+                            if ($(this).attr("data-filled") === undefined){
+                                blank_item = $(this);
+                                blank_item.attr('data-filled',"qrscan");
+                                if (index === 0){
+                                    altair_documents.add_item_set($(this).closest(".service-item"),scan_response.data);
+                                }
+
+                            }
+
+                        }
+                    });
+
+                    if (!exist){
+                        $rootScope["branch_item"].items.push(item);
+                        if (!blank_item){
+                            $document_form.append_item({set_id:scan_response.data.id});
+                        }
+
+                        let last_service_item = $("#form_document_services").find(".service-item:nth-last-of-type(1)");
+                        let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
+                        if(blank_item){
+                            item_selectize = Models.get_selectize_instance(blank_item);
+                            item_selectize.addOption(Object.assign(item,{
+                                label:item.name,
+                                value:item.branch_item_id
+                            }));
+                        }
+                        if (item_selectize){
+                            item_selectize.setValue(item.branch_item_id);
+                            $(item_selectize.$input).closest(".service-item").find("[name='quantity[]']").val(item.quantity);
+                        }
+
+                        if (index === 0){
+                            altair_documents.add_item_set(last_service_item,scan_response.data);
+                        }
+                    }
+                });
+
+
+
+
+
+            }
+        },["'"+content+"'"]);
+
+    },
+    add_item_by_scan: function(content,$http,$rootScope){
+        Models.request_sender($http,"get","get_pos_scan_item",function (scan_response) {
+            if (scan_response.status){
+                let exist = 0;
+                let blank_item = null;
+                $("#form_document_services").find(".service-item select[name='branch_item_id[]']").each(function () {
+                    if ($(this).val() === scan_response.data.branch_item_id){
+                        exist++;
+                    }
+
+                    if ($(this).val() === ""){
+                        blank_item = $(this);
+                    }
+                });
+
+                if (!exist){
+                    $rootScope["branch_item"].items.push(scan_response.data);
+                    if (!blank_item){
+                        $document_form.append_item({});
+                    }
+
+                    let last_service_item = $("#form_document_services").find(".service-item:nth-last-of-type(1)");
+                    let item_selectize = Models.get_selectize_instance(last_service_item.find("select[name='branch_item_id[]']"));
+                    if(blank_item){
+                        item_selectize = Models.get_selectize_instance(blank_item);
+                        item_selectize.addOption(Object.assign(scan_response.data,{
+                            label:scan_response.data.name,
+                            value:scan_response.data.branch_item_id
+                        }));
+                    }
+                    if (item_selectize){
+                        item_selectize.setValue(scan_response.data.branch_item_id);
+                    }
+                }
+
+
+
+
+            }
+        },["'"+content+"'"]);
+
+    },
+
     add_item_set:function(service_item_element,set_data){
         service_item_element = $(service_item_element);
         if (!service_item_element.find(".item-set-container").length) {
             service_item_element.prepend(Models.compiler($("#document_item_set_template").html() || '', set_data));
         }
         service_item_element.attr("data-set-id",set_data.id);
-        service_item_element.attr("data-set-id",set_data.id);
+        service_item_element.find(".item-set-container").data("set_information",set_data);
         service_item_element.find("input[name='set_id[]']").val(set_data.id);
+
+        // Models.custom_selectize(".item-set-selectize");
 
         Models.init_requirement();
         altair_uikit.reinitialize_grid_margin();
@@ -1452,6 +1560,21 @@ altair_documents  = {
             controller_type:'admin',
             tag:$scope.root.basic_info.profile_tag_types.sale_reference,
         });
+        if (software_info.item_set) {
+            Models.item_set_finder($http, $rootScope, {
+                element: ".append-item-set-selectize",
+                key_name:"item_set",
+                onChange:function (value,instance) {
+                    console.log(value);
+                    let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{value});
+                    if (option){
+                        altair_documents.add_item_set_by_scan(option.qrcode,$http,$scope.root);
+                    }
+
+                }
+            });
+        }
+
 
         if (software_info.doctor_and_patient){
 
