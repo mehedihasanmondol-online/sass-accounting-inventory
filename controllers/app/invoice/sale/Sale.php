@@ -805,7 +805,7 @@ class Sale
                     "name" => $item['name'],
                     "quantity" => $item['quantity']." ".$item['unit_name'],
                     "price" => $item['rate'],
-                    "line_total" => $item['line_total'],
+                    "line_total" => $item['grand_line_total'],
                     "parts_number" => $item['parts_number'],
                     "title" => $this->settings->company_name,
                 );
