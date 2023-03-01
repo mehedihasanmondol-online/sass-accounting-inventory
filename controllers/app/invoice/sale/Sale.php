@@ -800,7 +800,7 @@ class Sale
             $time = $this->assistant->time->current_time_stamp();
 
             foreach ($sale_items as $item){
-                $images[] = $encrypt_instance->jpg_dip_setter($encrypt_instance->sale_item_sticker_file_2($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder))."?time=".$time;
+                $images[] = $encrypt_instance->sale_item_sticker_file_3($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder)."?time=".$time;
 //                break;
             }
 
