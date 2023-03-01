@@ -2819,6 +2819,8 @@
             Sticker print {{data.member_id}}
         </h3>
     </div>
+
+    {{#each data.images}}
     <div class="item-sticker uk-display-inline-block">
         <div class="content" >
             <span class="uk-display-block uk-text-center">71sewing | digitCare</span>
@@ -2838,9 +2840,19 @@
 
             </table>
         </div>
-        <div class="qrcode">QRcode</div>
+        <div class="qrcode">
+            <img src="{{this}}">
+        </div>
         <div style="clear: both;display: block;width:100%"></div>
     </div>
+
+    {{#if @last}}
+    {{else}}
+    <div class="pagebreak"></div>
+    {{/if}}
+
+    {{/each}}
+
     <!--<div class="pagebreak"></div>-->
     <!--<div class="visible-print">-->
         <!--{{#each data.images}}-->

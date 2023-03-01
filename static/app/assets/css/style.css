@@ -2042,7 +2042,7 @@ footer li a {
 .item-sticker {
 	width: 1.5in;
 	height: 0.7in;
-	font-size: 8px;
+	font-size: 7px;
 	background: white;
 }
 
@@ -2055,4 +2055,8 @@ footer li a {
 .item-sticker .qrcode {
 	width: 40%;
 	float: left;
+}
+.qrcode img {
+	padding: 5px;
+	margin-top: 5px;
 }

@@ -800,7 +800,7 @@ class Sale
             $time = $this->assistant->time->current_time_stamp();
 
             foreach ($sale_items as $item){
-                $images[] = $encrypt_instance->sale_item_sticker_file_4($this->settings->company_name,$item['parts_number'],$item['name'],$item['rate'],$item['quantity'],$item['line_total'],$item['qrcode'],$file_folder)."?time=".$time;
+                $images[] = $encrypt_instance->qrcode_generator($item['qrcode'],true,300,10,true,0);
 //                break;
             }
 
