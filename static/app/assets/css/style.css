@@ -2038,3 +2038,21 @@ footer li a {
 .document .document-qr-scanner .uk-dropdown {
 	left: -146px !important;
 }
+
+.item-sticker {
+	width: 1.5in;
+	height: 0.7in;
+	font-size: 8px;
+	background: white;
+}
+
+
+.item-sticker .content {
+	width: 60%;
+	float: left;
+}
+
+.item-sticker .qrcode {
+	width: 40%;
+	float: left;
+}
