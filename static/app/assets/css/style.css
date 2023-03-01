@@ -1471,40 +1471,6 @@ span.fancytree-title .uk-dropdown p {
 }
 
 
-@media print {
-	/*.global-page-footer {*/
-	/*	visibility: visible;*/
-	/*}*/
-	a[href]:after {
-		content: none !important;
-	}
-	a{
-		text-decoration: none;
-	}
-	.print-margin-remove{
-		margin:0px !important;
-	}
-	.print-padding-remove{
-		padding:0px !important;
-	}
-	.uk-table td, .uk-table th {
-		border-bottom-width: 3px;
-	}
-
-	.uk-table-striped tbody tr:nth-of-type(odd) td {
-		background: rgba(0, 0, 0, 0.085) !important;
-	}
-
-	/*#document_preview .invoice_content{*/
-		/*height:auto !important;*/
-	/*}*/
-
-	footer {page-break-after: avoid;}
-
-
-
-}
-
 .document-fixed-total-amount.document-heading {
     position: absolute;
     top: 0;

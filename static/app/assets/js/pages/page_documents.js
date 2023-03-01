@@ -3795,6 +3795,7 @@ altair_documents  = {
                 altair_md.card_show_hide($document_card, insert_form, function () {
                     show_form(function () {
                         Models.init_requirement();
+                        window.print();
 
                     });
                 }, document_data);

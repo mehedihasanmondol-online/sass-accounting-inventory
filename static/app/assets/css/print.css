@@ -1,4 +1,26 @@
 @media print{
+    a[href]:after {
+        content: none !important;
+    }
+    a{
+        text-decoration: none;
+    }
+    .print-margin-remove{
+        margin:0px !important;
+    }
+    .print-padding-remove{
+        padding:0px !important;
+    }
+    .uk-table td, .uk-table th {
+        border-bottom-width: 3px;
+    }
+
+    .uk-table-striped tbody tr:nth-of-type(odd) td {
+        background: rgba(0, 0, 0, 0.085) !important;
+    }
+
+
+
   body.print-layout *,body.print-layout{
    visibility: hidden;
    margin:0px;
@@ -133,5 +155,23 @@
     .sale-item-sticker{
         width:100%;
     }
+
+    html, body, footer {
+        page-break-after: avoid;
+        page-break-before: avoid;
+    }
+
+    body {
+        padding: 0px !important;
+    }
+    .header_double_height #page_content{
+        padding: 0px;
+    }
+    .header_double_height:after{
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+
 
 }
