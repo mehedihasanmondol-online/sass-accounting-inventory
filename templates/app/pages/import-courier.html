@@ -10,14 +10,37 @@
                                 <option value="">API</option>
                             </select>
                         </div>
+
+
                         <div class="parsley-row uk-width-medium-1-1">
                             <label>Token</label>
                             <textarea class="md-input" type="text" name="token" required></textarea>
                         </div>
                         <div class="parsley-row uk-width-medium-1-1">
                             <label>Default charge</label>
-                            <input class="md-input" type="text" name="charge" required/>
+                            <input class="md-input" type="tel" name="charge" required/>
                         </div>
+                        <div class="parsley-row uk-width-medium-1-1">
+                            <label>Pickup store name</label>
+                            <input class="md-input" type="text" name="pickup_store_name" required/>
+                        </div>
+                        <div class="parsley-row uk-width-medium-1-2">
+                            <label>Pickup store phone</label>
+                            <input class="md-input" type="tel" name="pickup_store_phone" required/>
+                        </div>
+                        <div class="parsley-row uk-width-medium-1-1">
+                            <label>Pickup store address</label>
+                            <textarea class="md-input" type="text" name="pickup_store_address" required></textarea>
+                        </div>
+                        <div class="parsley-row uk-width-medium-1-2" data-uk-tooltip="" title="Pickup area">
+                            <select class="courier-api-area-selectize" name="pickup_area_id">
+                                <option value="">Area</option>
+                            </select>
+                        </div>
+
+
+
+
 
 
                     </div>

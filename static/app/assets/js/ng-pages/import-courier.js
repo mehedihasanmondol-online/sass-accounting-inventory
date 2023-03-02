@@ -4,21 +4,28 @@ app.register.controller("import_courier",['$scope','$http','$rootScope','service
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","courier_api_requirement",function (response) {
             $timeout(function () {
-                let options = [];
-                response.data.forEach(function (item,index) {
-                    if (index){
-                        options.push({label:item,value:index})
-                    }
-
-                });
-
-
                 Models.custom_selectize(".courier-api-selectize",{
-                    options,
                     onInitialize:function () {
+                        let instance = this;
+                        response.data.apis.forEach(function (item,index) {
+                            if (index){
+                                instance.addOption({label:item,value:index})
+                            }
+
+                        });
                         this.setValue(1);
                     }
                 });
+                Models.custom_selectize(".courier-api-area-selectize",{
+                    onInitialize:function () {
+                        let instance = this;
+                        response.data.areas.forEach(function (item) {
+                            instance.addOption({label:item.name,value:item.id})
+
+                        });
+                    }
+                });
+
                 Models.init_requirement();
             });
         });

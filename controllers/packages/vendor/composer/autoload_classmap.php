@@ -960,6 +960,8 @@ return array(
     'Courier' => $baseDir . '/../app/ecommerce/courier/Courier.php',
     'CourierArea' => $baseDir . '/../app/ecommerce/courier/CourierArea.php',
     'CourierAutoTransaction' => $baseDir . '/../app/ecommerce/courier-auto-transaction/CourierAutoTransaction.php',
+    'CourierParcelMeta' => $baseDir . '/../interface/invoice/challan/CourierParcelMeta.php',
+    'CourierPickupStoreMeta' => $baseDir . '/../interface/invoice/challan/CourierPickupStoreMeta.php',
     'CourierPricingRule' => $baseDir . '/../app/ecommerce/courier-pricing-rule/PricingRule.php',
     'CourierPricingRuleItem' => $baseDir . '/../app/ecommerce/courier-pricing-rule/PricingRuleItem.php',
     'CronReport' => $baseDir . '/../system/CronReport.php',

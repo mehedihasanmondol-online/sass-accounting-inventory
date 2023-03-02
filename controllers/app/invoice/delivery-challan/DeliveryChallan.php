@@ -35,6 +35,11 @@ class DeliveryChallan
     public $delivery_status = "";
     public $settings;
 
+
+    public $shipping_address = "";
+    public $area = "";
+    public $merchant_invoice_id = "";
+
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
         $this->model = new App\DeliveryChallan\Model\DeliveryChallan();
@@ -359,6 +364,51 @@ class DeliveryChallan
         foreach ($this->items as $item){
             $this->total_amount += $item['rate'] * $item['quantity'];
         }
+
+    }
+
+    public function create_courier_auto_transaction(){
+        $courier_instance = new Courier($this->assistant->crud->connection);
+        $courier_instance->update_properties($this->courier_id);
+        $array_instance = new ArrayAction();
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        $sale_instance->courier_id = $this->courier_id;
+        $sale_instance->courier_area = $this->area;
+        $sale_instance->items = $this->items;
+        $shipping_calculation = $sale_instance->shipping_calculation(true);
+        $sale_instance->update_properties($this->document_id_of);
+        $customer_profile = new Profile($this->assistant->crud->connection);
+        $customer_profile->update_properties($this->sale_document_info->receiver_id);
+
+        $parcel_meta = new CourierParcelMeta();
+        $parcel_meta->value = $this->total_amount;
+        $parcel_meta->customer_name = $customer_profile->name;
+        $parcel_meta->customer_phone = $customer_profile->mobile;
+        $parcel_meta->customer_address = $this->shipping_address;
+        $parcel_meta->merchant_invoice_id = $this->merchant_invoice_id;
+        $parcel_meta->cash_collection_amount = $sale_instance->get_net_payable_amount();
+        $parcel_meta->parcel_weight = $shipping_calculation['total_weight'];
+        $parcel_meta->delivery_area_id = intval($shipping_calculation['area_api_id']);
+        $parcel_meta->delivery_area = $shipping_calculation['area_name'];
+        $parcel_meta->pickup_store_id = intval($courier_instance->api_store_id);
+
+
+        $category_ids = array();
+        foreach ((new Item($this->assistant->crud->connection))->items_basic_data($this->item_ids) as $item){
+            $category_ids[] = $item['category_id'];
+        }
+
+        $categories = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($category_ids);
+
+        foreach ($this->items as $index => $item){
+            $category = $array_instance->query_in_array($categories,array("id" => $category_ids[$index]))['tag'] ?? 'Uncategorized';
+            $parcel_meta->add_parcel_item($item['name'],$category,$item['rate'] * $item['quantity']);
+        }
+
+        $redex = new RedExCourier($this->assistant->crud->connection);
+        $redex->access_token = $courier_instance->token;
+        return $redex->create_parcel($parcel_meta->get_meta());
+
     }
 
     public function form_data_validation(){
@@ -383,6 +433,9 @@ class DeliveryChallan
 
     public function form_data_collection(){
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+        $this->courier_id = $_REQUEST['courier'] ?? $this->courier_id;
+        $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
+        $this->area = $_REQUEST['area'] ?? $this->area;
 
         return true;
     }
@@ -555,6 +608,14 @@ class DeliveryChallan
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+                if ($this->courier_id){
+                    if ($tracking_id = $this->create_courier_auto_transaction()){
+                        $this->update_challan($this->document_id,array(
+                            "tracking_id" => $tracking_id
+                        ));
+                    }
+
+                }
 
                 $this->save_activity($this->document_id,"add");
 
@@ -695,5 +756,14 @@ class DeliveryChallan
             }
         }
 
+    }
+
+    public function update_challan($document_id,$updates){
+        return $this->assistant->crud->modifier("invoice_delivery_challans","where document_id = :document_id",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
     }
 }

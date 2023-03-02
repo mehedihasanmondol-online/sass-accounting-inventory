@@ -257,6 +257,7 @@ class SaleCustomization
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? '',
                                 "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? '',
                                 "rate" => $sale_item['rate'],
+                                "weight_per_unit" => $stock_item['weight_per_unit'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
                                 "warranty_switch" => $stock_item['warranty_switch'],
                                 "name" => $sale_item['name'],

@@ -168,6 +168,7 @@ class ItemBasicView extends Item{
     {
         $this->item_id = "items.item_id";
         $this->name = "items.name";
+        $this->category_id = "items.category_id";
     }
 }
 

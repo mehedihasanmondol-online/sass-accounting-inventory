@@ -1264,8 +1264,12 @@ class Sale
         return $line_total_data;
     }
 
-    public function shipping_calculation(){
+    public function shipping_calculation($return_details=false){
         $total_transport_cost = 0;
+        $total_weight = 0;
+        $area_row_id = 0;
+        $area_name = "";
+        $area_api_id = 0;
         if ($this->courier_id){
             $array_instance = new ArrayAction();
 
@@ -1279,13 +1283,18 @@ class Sale
                     "area_id" => $this->courier_area
                 ));
 
+
                 if ($rule_area){
+                    $area_row_id = $rule_area['id'];
+                    $area_name = $rule_area['area_name'];
+                    $area_api_id = $rule_area['api_id'];
                     $pricing_rule_instance = new CourierPricingRule($this->assistant->crud->connection);
                     $pricing_rule_instance->update_properties($rule_area['rule_id']);
                     if ($pricing_rule_instance->assign){
                         foreach ($this->items as $item_info){
                             $quantity = $item_info['flat_quantity'];
                             $courier_unit = $item_info['weight_per_unit'] * $quantity;
+                            $total_weight += $courier_unit;
                             $rule_found = false;
 
                             foreach($pricing_rule_instance->rule_items as $rule_item){
@@ -1311,6 +1320,16 @@ class Sale
                 }
             }
 
+        }
+
+        if ($return_details){
+            return array(
+                "total_weight" => $total_weight,
+                "area_row_id" => $area_row_id,
+                "area_name" => $area_name,
+                "area_api_id" => $area_api_id,
+                "total_transport_cost" => $total_transport_cost
+            );
         }
         return $total_transport_cost;
 

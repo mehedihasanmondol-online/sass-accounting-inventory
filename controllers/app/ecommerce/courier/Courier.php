@@ -324,6 +324,7 @@ class Courier
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
         $this->token = $_REQUEST['token'] ?? $this->token;
+        $this->api_store_id = $_REQUEST['api_store_id'] ?? $this->api_store_id;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

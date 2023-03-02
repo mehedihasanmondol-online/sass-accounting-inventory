@@ -17,6 +17,10 @@ class CourierAutoTransaction
     public $api_id = 0;
     public $charge = 0;
     public $token = "";
+    public $pickup_store_name = "";
+    public $pickup_store_phone = "";
+    public $pickup_area_id = "";
+    public $pickup_store_address = "";
 
     public $APIs = array();
     public function __construct($connection=null)
@@ -86,11 +90,20 @@ class CourierAutoTransaction
             }
         }
 
+        $store_meta = new CourierPickupStoreMeta();
+        $store_meta->area_id = intval($this->pickup_area_id);
+        $store_meta->name = $this->pickup_store_name;
+        $store_meta->phone = $this->pickup_store_phone;
+        $store_meta->address = $this->pickup_store_address;
 
+
+
+        $pickup_store_id = (new RedExCourier($this->assistant->crud->connection))->create_pickup_store($store_meta->get_meta());
 
         if (!$debugger->issue_found()){
             $_REQUEST['name'] = $this->APIs[$this->api_id];
             $_REQUEST['active'] = 1;
+            $_REQUEST['api_store_id'] = $pickup_store_id;
 
             $add_courier = $courier_instance->add();
 
@@ -161,6 +174,10 @@ class CourierAutoTransaction
         $areas = [
             'token'                  => 'required',
             'api_id'                  => 'required',
+            'pickup_store_name'                  => 'required',
+            'pickup_store_phone'                  => 'required',
+            'pickup_store_address'                  => 'required',
+            'pickup_area_id'                  => 'required',
             'charge'                  => 'numeric|positive_number',
         ];
         $areas = array_merge($areas,$update_areas);
@@ -185,6 +202,10 @@ class CourierAutoTransaction
         $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
         $this->token = $_REQUEST['token'] ?? $this->token;
         $this->charge = $_REQUEST['charge'] ?? $this->charge;
+        $this->pickup_area_id = $_REQUEST['pickup_area_id'] ?? $this->pickup_area_id;
+        $this->pickup_store_name = $_REQUEST['pickup_store_name'] ?? $this->pickup_store_name;
+        $this->pickup_store_phone = $_REQUEST['pickup_store_phone'] ?? $this->pickup_store_phone;
+        $this->pickup_store_address = $_REQUEST['pickup_store_address'] ?? $this->pickup_store_address;
 
         return true;
     }

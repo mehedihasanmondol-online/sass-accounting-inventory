@@ -17,6 +17,8 @@ trait DeliveryChallanTrait{
     public $change_balance = "";
     public $issue_date = "";
     public $total_amount = "";
+    public $courier_id = "";
+    public $tracking_id = "";
 
 }
 

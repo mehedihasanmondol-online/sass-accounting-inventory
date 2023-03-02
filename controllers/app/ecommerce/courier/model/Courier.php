@@ -17,6 +17,7 @@ trait CourierTrait{
     public $default_courier = "";
     public $api_id = "";
     public $token = "";
+    public $api_store_id = "";
 }
 
 class Courier{
@@ -48,6 +49,7 @@ class CourierView extends Courier {
        $this->default_courier = "couriers.default_courier";
        $this->token = "couriers.token";
        $this->api_id = "couriers.api_id";
+       $this->api_store_id = "couriers.api_store_id";
 
     }
 }

@@ -59,6 +59,7 @@ class CourierAreaListView extends CourierArea {
         $this->area_id = "courier_areas.area_id";
         $this->time = "courier_areas.time";
         $this->active = "courier_areas.active";
+        $this->api_id = "courier_areas.api_id";
 
     }
 }

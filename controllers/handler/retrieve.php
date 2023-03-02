@@ -2132,7 +2132,10 @@
         }
         function courier_api_requirement(){
             $response = new Debugger();
-            $response->data = (new CourierAutoTransaction())->APIs;
+            $response->data = array(
+                "apis" => (new CourierAutoTransaction())->APIs,
+                "areas" => (new RedExCourier())->get_areas(),
+            );
             $response->status = 1;
             return $response->conclusion();
         }

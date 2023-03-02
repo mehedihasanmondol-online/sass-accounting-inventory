@@ -124,6 +124,7 @@ class BranchItemStockView {
     public $expire_day = "items.expire_day";
     public $min = "item_stock_alerts.min";
     public $max = "item_stock_alerts.max";
+    public $weight_per_unit = "items.weight_per_unit";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

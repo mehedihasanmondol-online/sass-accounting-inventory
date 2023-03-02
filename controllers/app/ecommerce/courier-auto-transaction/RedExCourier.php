@@ -16,17 +16,21 @@ class RedExCourier
     public $assigned = 0;
     public $callback_url = "";
     public $base_url = "https://sandbox.redx.com.bd/v1.0.0-beta/";
+    public $access_token = "";
 
 
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
-    }
-    public function get_access_token(){
-        return "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzcwNjg0ODAsImlzcyI6IkpCSUFiSzBUZWMyaUluQkV3SEJTM3RydUZnU3d3NTVDIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.D-K2Hg-ulaoe8yhyZe2uA0DuShOpzQVFNOCGBc5_9zM";
+        $this->access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzcwNjg0ODAsImlzcyI6IkpCSUFiSzBUZWMyaUluQkV3SEJTM3RydUZnU3d3NTVDIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.D-K2Hg-ulaoe8yhyZe2uA0DuShOpzQVFNOCGBc5_9zM";
 
     }
+    public function get_access_token(){
+        return $this->access_token;
+
+    }
+
 
     public function get_areas(){
         $areas = array();
@@ -86,6 +90,7 @@ class RedExCourier
         $url = curl_init(rtrim($this->base_url,'/').'/pickup/store');
         $header = array(
             'API-ACCESS-TOKEN: Bearer '.$this->get_access_token(),
+            'Content-Type: application/json'
         );
 
         $request_data_json=json_encode($data);
@@ -98,8 +103,8 @@ class RedExCourier
         $resultdata = curl_exec($url);
         curl_close($url);
         $obj = json_decode($resultdata,"true");
-        if (isset($obj['tracking_id'])){
-            $pickup_store_id = $obj['tracking_id'];
+        if (isset($obj['id'])){
+            $pickup_store_id = $obj['id'];
         }
         else{
             throw new Exception("Some error from server when create pickup store ".$resultdata);

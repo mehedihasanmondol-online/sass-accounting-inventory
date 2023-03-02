@@ -1375,6 +1375,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Courier' => __DIR__ . '/../..' . '/../app/ecommerce/courier/Courier.php',
         'CourierArea' => __DIR__ . '/../..' . '/../app/ecommerce/courier/CourierArea.php',
         'CourierAutoTransaction' => __DIR__ . '/../..' . '/../app/ecommerce/courier-auto-transaction/CourierAutoTransaction.php',
+        'CourierParcelMeta' => __DIR__ . '/../..' . '/../interface/invoice/challan/CourierParcelMeta.php',
+        'CourierPickupStoreMeta' => __DIR__ . '/../..' . '/../interface/invoice/challan/CourierPickupStoreMeta.php',
         'CourierPricingRule' => __DIR__ . '/../..' . '/../app/ecommerce/courier-pricing-rule/PricingRule.php',
         'CourierPricingRuleItem' => __DIR__ . '/../..' . '/../app/ecommerce/courier-pricing-rule/PricingRuleItem.php',
         'CronReport' => __DIR__ . '/../..' . '/../system/CronReport.php',

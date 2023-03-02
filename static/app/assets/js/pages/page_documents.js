@@ -4084,17 +4084,12 @@ altair_documents  = {
 
                                             }
 
-                                            $scope.$applyAsync(function () {
-                                                $rootScope.calculate();
-                                            });
+
 
                                         });
                                     }
                                     else{
                                         $(instance.$input).data("rules",[]);
-                                        $scope.$applyAsync(function () {
-                                            $rootScope.calculate();
-                                        });
 
                                     }
                                 }
