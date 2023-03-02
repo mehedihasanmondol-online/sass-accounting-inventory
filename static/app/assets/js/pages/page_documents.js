@@ -4068,6 +4068,102 @@ altair_documents  = {
                             }
                         }
 
+                        if ($scope.document_sub_type === "sale"){
+                            Models.custom_selectize(".location-selectize",{
+                                onChange:function (value) {
+                                    let instance = Models.get_selectize_instance(".courier-selectize");
+                                    if (value !== ""){
+                                        let option = Models.filter_in_array(Models.get_list_from_selectize(this),{value:value});
+                                        Models.get_courier_pricing_rules($http,$rootScope,function (rules) {
+                                            let rule_info = Models.filter_in_array(rules,{id:option.rule_id});
+                                            if (rule_info){
+                                                $(instance.$input).data("rules",rule_info.rule_items);
+                                            }
+                                            else{
+                                                $(instance.$input).data("rules",[]);
+
+                                            }
+
+                                            $scope.$applyAsync(function () {
+                                                $rootScope.calculate();
+                                            });
+
+                                        });
+                                    }
+                                    else{
+                                        $(instance.$input).data("rules",[]);
+                                        $scope.$applyAsync(function () {
+                                            $rootScope.calculate();
+                                        });
+
+                                    }
+                                }
+                            });
+
+                            Models.custom_selectize(".courier-selectize",{
+                                onInitialize: function () {
+                                    let selectize = this;
+                                    Models.get_couriers($http,$rootScope,function (data) {
+
+                                        let default_found = false;
+                                        let default_courier = 0;
+                                        for (let item of data){
+                                            item.label = item.name;
+                                            item.value = item.id;
+                                            selectize.addOption(item);
+                                            if (Number(item.default_courier)){
+                                                default_found = true;
+                                                default_courier = item.id;
+                                            }
+                                        }
+
+                                        if (!default_found && data.length){
+                                            default_courier = data[0].id;
+                                        }
+
+                                        if (Number(Models.logged_user($rootScope).last_courier)){
+                                            default_courier = Models.logged_user($rootScope).last_courier;
+                                        }
+
+                                        selectize.setValue(default_courier);
+
+
+                                    });
+                                },
+                                onChange:function (value) {
+                                    let instance = this;
+                                    let location_selectize = Models.get_selectize_instance(".location-selectize");
+
+                                    location_selectize.clearOptions();
+                                    location_selectize.clearOptions();
+
+                                    if (value !== "" && location_selectize){
+                                        localStorage.setItem('default_courier',value);
+                                        let couriers = Models.get_list_from_selectize(this);
+                                        let current_courier = Models.filter_in_array(couriers,{id:value});
+                                        if (current_courier) {
+                                            let current_courier_areas = current_courier.areas;
+                                            for (let area of current_courier.areas){
+                                                area.label = area.area_name;
+                                                area.value = area.area_id;
+                                                location_selectize.addOption(area);
+                                            }
+                                            if (Number(Models.logged_user($rootScope).last_courier_area)){
+                                                location_selectize.setValue(Models.logged_user($rootScope).last_courier_area);
+                                            }
+
+                                        }
+                                    }
+
+
+                                },
+
+                            });
+
+                            $("[name='shipping_address']").val(Models.logged_user($scope.root).last_shipping_address);
+                            altair_uikit.reinitialize_grid_margin();
+                        }
+
                         altair_documents.prepare_required_branch_items($http,$scope.root,branch_items_ids,function () {
                             let logged_branch_id = Models.logged_branch_id($scope.root);
 

@@ -167,6 +167,7 @@ class Courier
         foreach ($this->areas as $item){
             $pricing_area_item_instance->rule_id = $item['rule'];
             $pricing_area_item_instance->area_id = $item['area'];
+            $pricing_area_item_instance->api_id = $item['api_id'];
             $pricing_area_item_instance->courier_id = $this->id;
             $pricing_area_item_instance->time = $this->assistant->time->current_time_stamp();
             $pricing_area_item_instance->active = 1;
@@ -321,6 +322,8 @@ class Courier
         $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
+        $this->token = $_REQUEST['token'] ?? $this->token;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;
@@ -332,6 +335,7 @@ class Courier
             $this->areas[] = array(
                 "area" => $area,
                 "rule" => $_REQUEST['rule'][$index],
+                "api_id" => $this->api_id,
             );
         }
 

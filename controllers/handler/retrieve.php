@@ -2130,6 +2130,13 @@
         function get_sale_stickers($document_id){
             return (new Sale())->get_sale_stickers($document_id)->conclusion();
         }
+        function courier_api_requirement(){
+            $response = new Debugger();
+            $response->data = (new CourierAutoTransaction())->APIs;
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
 
 
 

@@ -557,6 +557,10 @@
         function add_item_set(){
             return (new ItemSet())->add()->conclusion();
         }
+        function import_courier(){
+            return (new CourierAutoTransaction())->import()->conclusion();
+        }
+
 
 
 

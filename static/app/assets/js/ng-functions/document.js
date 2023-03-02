@@ -791,6 +791,36 @@ Models.item_set_finder = function ($http,$rootScope,options = {}) {
     return default_options;
 };
 
+Models.get_couriers = function ($http,$rootScope,call_back) {
+    if ($rootScope.couriers !== undefined){
+        call_back($rootScope.couriers);
+    }
+    else{
+        Models.request_sender($http,"get","couriers",function (data) {
+            if (data.status){
+                call_back(data.data);
+                $rootScope.couriers = data.data;
+            }
+
+        });
+    }
+};
+
+Models.get_courier_pricing_rules = function ($http,$rootScope,call_back) {
+    if ($rootScope.courier_pricing_rules !== undefined){
+        call_back($rootScope.courier_pricing_rules);
+    }
+    else{
+        Models.request_sender($http,"get","courier_pricing_rules",function (data) {
+            if (data.status){
+                call_back(data.data);
+                $rootScope.courier_pricing_rules = data.data;
+            }
+
+        });
+    }
+};
+
 Models.item_units = function($http,item_info,call_back){
     if (item_info.units !== undefined){
         call_back(item_info.units);

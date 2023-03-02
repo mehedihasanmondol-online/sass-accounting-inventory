@@ -1,0 +1,115 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/27/2021
+ * Time: 11:23 AM
+ */
+
+class RedExCourier
+{
+    private $model;
+    public $assistant;
+
+    use \App\CourierAutoTransaction\Model\CourierAutoTransactionTrait;
+    use ActivityActionTrait;
+    public $assigned = 0;
+    public $callback_url = "";
+    public $base_url = "https://sandbox.redx.com.bd/v1.0.0-beta/";
+
+
+    public function __construct($connection=null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+        $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
+    }
+    public function get_access_token(){
+        return "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzcwNjg0ODAsImlzcyI6IkpCSUFiSzBUZWMyaUluQkV3SEJTM3RydUZnU3d3NTVDIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.D-K2Hg-ulaoe8yhyZe2uA0DuShOpzQVFNOCGBc5_9zM";
+
+    }
+
+    public function get_areas(){
+        $areas = array();
+
+        $url = curl_init(rtrim($this->base_url,'/').'/areas');
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
+        );
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($url, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($url, CURLOPT_SSL_VERIFYHOST, false);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['areas'])){
+            $areas = $obj['areas'];
+        }
+        else{
+            throw new Exception("Some error from server ".$resultdata);
+        }
+
+        return $areas;
+    }
+
+    public function create_parcel($data){
+        $tracking_id = "";
+
+        $url = curl_init(rtrim($this->base_url,'/').'/parcel');
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token(),
+            'Content-Type: application/json '
+        );
+
+        $request_data_json=json_encode($data);
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url,CURLOPT_CUSTOMREQUEST, "POST");
+        curl_setopt($url,CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($url,CURLOPT_POSTFIELDS, $request_data_json);
+        curl_setopt($url,CURLOPT_FOLLOWLOCATION, 1);
+        curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['tracking_id'])){
+            $tracking_id = $obj['tracking_id'];
+        }
+        else{
+            throw new Exception("Some error from server when create parcel ".$resultdata);
+        }
+
+        return $tracking_id;
+    }
+    public function create_pickup_store($data){
+        $pickup_store_id = "";
+
+        $url = curl_init(rtrim($this->base_url,'/').'/pickup/store');
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token(),
+        );
+
+        $request_data_json=json_encode($data);
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url,CURLOPT_CUSTOMREQUEST, "POST");
+        curl_setopt($url,CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($url,CURLOPT_POSTFIELDS, $request_data_json);
+        curl_setopt($url,CURLOPT_FOLLOWLOCATION, 1);
+        curl_setopt($url, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['tracking_id'])){
+            $pickup_store_id = $obj['tracking_id'];
+        }
+        else{
+            throw new Exception("Some error from server when create pickup store ".$resultdata);
+        }
+
+        return $pickup_store_id;
+    }
+
+
+
+
+
+}

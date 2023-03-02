@@ -218,6 +218,7 @@ var urls = {
     courier_pricing_rule:{"url":"/courier-pricing-rule/:id","page":"courier-pricing-rule"},
 
 
+    import_courier:{"url":"/import-courier","page":"import-courier"},
     add_courier:{"url":"/add-courier","page":"add-courier"},
     edit_courier:{"url":"/edit-courier/:id","page":"edit-courier"},
     courier:{"url":"/courier/:id","page":"courier"},

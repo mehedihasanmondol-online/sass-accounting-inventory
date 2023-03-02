@@ -373,6 +373,8 @@
                             </p>
                         </div>
 
+
+
                     </div>
 
                 </div>
@@ -798,6 +800,25 @@
                         </tbody>
                     </table>
                     {{#if stock_customization}}
+                        {{#ifCond document_type '==' '1'}}
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-1-1">
+                                <label for="shipping_address">Shipping address</label>
+                                <textarea class="md-input" name="shipping_address" required id="shipping_address" ></textarea>
+                            </div>
+                            <div class="uk-width-medium-1-2">
+                                <select class="courier-selectize uk-margin-small-left " name="courier">
+                                    <option value="">Courier</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-medium-1-2">
+                                <select name="area" class="location-selectize">
+                                    <option value="">Location</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-medium-1-1"><hr class="md-hr uk-margin-bottom"/> </div>
+                        </div>
+                        {{/ifCond}}
                     <div class="uk-width-medium-1-1 uk-text-right stock-save-button uk-margin-top all-save-buttons uk-hidden ">
                         <button class="md-btn md-btn-primary md-btn-small save-all-button">Generate</button>
                         <button class="md-btn md-btn-flat md-btn-small clear-button">clear</button>

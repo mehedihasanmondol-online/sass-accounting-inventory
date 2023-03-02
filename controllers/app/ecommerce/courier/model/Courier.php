@@ -15,6 +15,8 @@ trait CourierTrait{
     public $time = "";
     public $active = "";
     public $default_courier = "";
+    public $api_id = "";
+    public $token = "";
 }
 
 class Courier{
@@ -44,6 +46,8 @@ class CourierView extends Courier {
        $this->time = "couriers.time";
        $this->active = "couriers.active";
        $this->default_courier = "couriers.default_courier";
+       $this->token = "couriers.token";
+       $this->api_id = "couriers.api_id";
 
     }
 }

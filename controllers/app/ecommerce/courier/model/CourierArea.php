@@ -15,6 +15,7 @@ trait CourierAreaTrait{
     public $rule_id = "";
     public $time = "";
     public $active = "";
+    public $api_id = "";
 }
 
 class CourierArea{
@@ -43,6 +44,7 @@ class CourierAreaView extends CourierArea {
        $this->area_id = "courier_areas.area_id";
        $this->time = "courier_areas.time";
        $this->active = "courier_areas.active";
+       $this->api_id = "courier_areas.api_id";
 
     }
 }

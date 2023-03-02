@@ -1,0 +1,36 @@
+<div id="page_content_inner" ng-controller="import_courier">
+    <h4>Import courier</h4>
+    <form class="import-courier" id="form" data-ng-submit="submit()">
+        <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+            <div class="uk-width-medium-7-10">
+                <div class="md-card user_content">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="parsley-row uk-width-medium-1-1" data-uk-tooltip="" title="API">
+                            <select class="courier-api-selectize" name="api_id">
+                                <option value="">API</option>
+                            </select>
+                        </div>
+                        <div class="parsley-row uk-width-medium-1-1">
+                            <label>Token</label>
+                            <textarea class="md-input" type="text" name="token" required></textarea>
+                        </div>
+                        <div class="parsley-row uk-width-medium-1-1">
+                            <label>Default charge</label>
+                            <input class="md-input" type="text" name="charge" required/>
+                        </div>
+
+
+                    </div>
+                    <div class="uk-grid uk-hidden-small" data-uk-grid-margin>
+                        <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
+                            <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                            <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
