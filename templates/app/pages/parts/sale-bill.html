@@ -800,8 +800,9 @@
                         </tbody>
                     </table>
                     {{#if stock_customization}}
+                        {{#if software_info.delivery_api}}
                         {{#ifCond document_type '==' '1'}}
-                        <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-grid all-save-buttons stock-save-button uk-hidden" data-uk-grid-margin="">
                             <div class="uk-width-medium-1-1">
                                 <label for="shipping_address">Shipping address</label>
                                 <textarea class="md-input" name="shipping_address" required id="shipping_address" ></textarea>
@@ -819,6 +820,7 @@
                             <div class="uk-width-medium-1-1"><hr class="md-hr uk-margin-bottom"/> </div>
                         </div>
                         {{/ifCond}}
+                        {{/if}}
                     <div class="uk-width-medium-1-1 uk-text-right stock-save-button uk-margin-top all-save-buttons uk-hidden ">
                         <button class="md-btn md-btn-primary md-btn-small save-all-button">Generate</button>
                         <button class="md-btn md-btn-flat md-btn-small clear-button">clear</button>

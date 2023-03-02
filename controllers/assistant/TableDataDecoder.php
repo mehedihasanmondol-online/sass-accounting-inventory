@@ -34,6 +34,7 @@ class TableDataDecoder
             "sale_sticker_print",
             "item_set",
             "invoice_faster_mode",
+            "delivery_api",
         );
         $this->json_params = array(
             "footer_mark",
