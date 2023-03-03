@@ -78,6 +78,12 @@ class LastUpdate
         return $this->assistant->crud->object_vars_by_model(new System\LastUpdate\Model\LastUpdateView(),$this);
     }
 
+    public function get_value($type,$type_option="",$user_id="",$device=""){
+        $this->update_properties($type,$type_option,$user_id,$device);
+        return $this->value;
+
+    }
+
     public function add(){
         return $this->assistant->crud->creator("last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }

@@ -4112,12 +4112,8 @@ altair_documents  = {
                                             }
                                         }
 
-                                        if (!default_found && data.length){
-                                            default_courier = data[0].id;
-                                        }
-
-                                        if (Number(Models.logged_user($rootScope).last_courier)){
-                                            default_courier = Models.logged_user($rootScope).last_courier;
+                                        if ($document_preview.data().courier_last_challan){
+                                            default_courier = $document_preview.data().courier_last_challan.courier;
                                         }
 
                                         selectize.setValue(default_courier);
@@ -4133,7 +4129,6 @@ altair_documents  = {
                                     location_selectize.clearOptions();
 
                                     if (value !== "" && location_selectize){
-                                        localStorage.setItem('default_courier',value);
                                         let couriers = Models.get_list_from_selectize(this);
                                         let current_courier = Models.filter_in_array(couriers,{id:value});
                                         if (current_courier) {
@@ -4143,8 +4138,9 @@ altair_documents  = {
                                                 area.value = area.area_id;
                                                 location_selectize.addOption(area);
                                             }
-                                            if (Number(Models.logged_user($rootScope).last_courier_area)){
-                                                location_selectize.setValue(Models.logged_user($rootScope).last_courier_area);
+
+                                            if ($document_preview.data().courier_last_challan){
+                                                location_selectize.setValue($document_preview.data().courier_last_challan.area);
                                             }
 
                                         }
@@ -4155,7 +4151,9 @@ altair_documents  = {
 
                             });
 
-                            $("[name='shipping_address']").val(Models.logged_user($scope.root).last_shipping_address);
+                            if ($document_preview.data().courier_last_challan) {
+                                $("[name='shipping_address']").val($document_preview.data().courier_last_challan.shipping_address);
+                            }
                             altair_uikit.reinitialize_grid_margin();
                         }
 

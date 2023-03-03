@@ -396,6 +396,12 @@ class Sale
                 $maintainer_info = array_merge($maintainer_info,$this->courier_info($sale_document->document_id));
             }
 
+            if ($this->settings->delivery_api){
+                $maintainer_info = array_merge($maintainer_info,array(
+                    "courier_last_challan" => json_decode((new LastUpdate($this->assistant->crud->connection))->get_value("customer_last_courier",$sale_document->receiver_id),true)
+                ));
+            }
+
 
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),

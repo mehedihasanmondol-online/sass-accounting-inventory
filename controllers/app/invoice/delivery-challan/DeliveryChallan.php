@@ -35,9 +35,6 @@ class DeliveryChallan
     public $delivery_status = "";
     public $settings;
 
-
-    public $shipping_address = "";
-    public $area = "";
     public $merchant_invoice_id = "";
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
@@ -370,10 +367,13 @@ class DeliveryChallan
     public function create_courier_auto_transaction(){
         $courier_instance = new Courier($this->assistant->crud->connection);
         $courier_instance->update_properties($this->courier_id);
+        if (!$courier_instance->api_id){
+            throw new Exception("This courier not attached with any api");
+        }
         $array_instance = new ArrayAction();
         $sale_instance = new Sale($this->assistant->crud->connection);
         $sale_instance->courier_id = $this->courier_id;
-        $sale_instance->courier_area = $this->area;
+        $sale_instance->courier_area = $this->courier_area;
         $sale_instance->items = $this->items;
         $shipping_calculation = $sale_instance->shipping_calculation(true);
         $sale_instance->update_properties($this->document_id_of);
@@ -418,6 +418,14 @@ class DeliveryChallan
             'issue_date' => 'date',
         ];
 
+        if (isset($_REQUEST['courier'])){
+            $rules = array_merge($rules,array(
+                "courier" => "required",
+                "area" => "required",
+                "shipping_address" => "required",
+            ));
+        }
+
         $validation = $validation_instance->validate($rules,array(
 
         ));
@@ -435,7 +443,7 @@ class DeliveryChallan
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->courier_id = $_REQUEST['courier'] ?? $this->courier_id;
         $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
-        $this->area = $_REQUEST['area'] ?? $this->area;
+        $this->courier_area = $_REQUEST['area'] ?? $this->courier_area;
 
         return true;
     }
@@ -641,7 +649,17 @@ class DeliveryChallan
         try{
             if ($debugger_instance->status){
                 $this->send_text_message_and_notification();
+                $last_update = new LastUpdate($this->assistant->crud->connection);
+                $last_update->update_properties("customer_last_courier",$this->sale_document_info->receiver_id);
+                $last_update->value = json_encode(array(
+                    "courier" => $this->courier_id,
+                    "area" => $this->courier_area,
+                    "shipping_address" => $this->shipping_address,
+                ));
+                $last_update->assign();
+
             }
+
 
         }catch (Exception $exception){
 

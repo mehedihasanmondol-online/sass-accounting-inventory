@@ -19,6 +19,8 @@ trait DeliveryChallanTrait{
     public $total_amount = "";
     public $courier_id = "";
     public $tracking_id = "";
+    public $courier_area = "";
+    public $shipping_address = "";
 
 }
 
@@ -50,6 +52,7 @@ class DeliveryChallanView extends DeliveryChallan {
         $this->change_out_total = "invoice_delivery_challans.change_out_total";
         $this->change_balance = "invoice_delivery_challans.change_balance";
         $this->issue_date = "invoice_delivery_challans.issue_date";
+        $this->shipping_address = "invoice_delivery_challans.shipping_address";
     }
 }
 
@@ -68,7 +71,6 @@ class DeliveryChallanDocumentView extends DeliveryChallanView {
     public $check_user_id = "checked_documents.user_id as check_user_id";
 
     public $branch_id = "documents.branch_id";
-    public $shipping_address = "invoice_sales.shipping_address";
 
     public function __construct()
     {
