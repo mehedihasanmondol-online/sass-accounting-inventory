@@ -1,0 +1,94 @@
+<div id="page_content_inner" ng-controller="logged_device_report">
+    <h3 class="uk-margin-bottom"> ((page_title))
+        <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="API">
+                            <select class="courier-api-selectize" name="api_id">
+                                <option value="">API</option>
+                            </select>
+                        </div>
+
+
+                        <div class="uk-width-medium-2-10">
+                        </div>
+
+                        <div class="uk-width-medium-2-10 uk-text-right">
+                            <button class="md-btn md-btn-primary">Search</button>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch">
+                <div class="details report-view-table">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-2">
+                            <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                            <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Challan</th>
+                                <th>Time</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th>Action</th>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="row in rows">
+                                <td>((row.invoice_member_id))</td>
+                                <td>((row.member_id))</td>
+                                <td>((row.time))</td>
+                                <td>((row.customer_name))</td>
+                                <td>((row.status))</td>
+                                <td>
+                                    <input type="checkbox" checked data-number="{{invoice_document_id}}" id="{{invoice_document_id}}" data-md-icheck />
+                                    <label for="{{invoice_document_id}}" class="inline-label"></label>
+                                </td>
+
+                            </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+            <div ng-if="!report_switch">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>

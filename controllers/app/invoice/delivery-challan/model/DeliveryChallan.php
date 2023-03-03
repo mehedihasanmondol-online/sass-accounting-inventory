@@ -22,6 +22,7 @@ trait DeliveryChallanTrait{
     public $courier_area = "";
     public $shipping_address = "";
     public $expense_document_id = "";
+    public $courier_api_confirmation = "";
 
 }
 
@@ -54,6 +55,7 @@ class DeliveryChallanView extends DeliveryChallan {
         $this->change_balance = "invoice_delivery_challans.change_balance";
         $this->issue_date = "invoice_delivery_challans.issue_date";
         $this->shipping_address = "invoice_delivery_challans.shipping_address";
+        $this->courier_api_confirmation = "invoice_delivery_challans.courier_api_confirmation";
     }
 }
 
@@ -91,6 +93,19 @@ class DeliveryChallanBasicView extends DeliveryChallan {
     public function __construct()
     {
         $this->document_id = "invoice_delivery_challans.document_id";
+    }
+}
+
+class DeliveryChallanReconciliationView extends DeliveryChallan {
+    public $member_id = "documents.member_id as member_id";
+    public $invoice_member_id = "invoice_document.member_id as invoice_member_id";
+    public $time = "documents.time";
+    public $customer_name = "profiles.name as customer_name";
+    public function __construct()
+    {
+        $this->document_id = "invoice_delivery_challans.document_id";
+        $this->document_id_of = "invoice_delivery_challans.document_id_of as invoice_document_id";
+        $this->tracking_id = "invoice_delivery_challans.tracking_id";
     }
 }
 

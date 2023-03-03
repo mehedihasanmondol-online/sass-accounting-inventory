@@ -56,6 +56,7 @@ class DeliveryChallan
 
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
+        $this->merchant_invoice_id = $this->sale_document_info->member_id;
 
 
     }
@@ -741,6 +742,23 @@ class DeliveryChallan
         }
         return $this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data,true);
     }
+
+    public function get_challan_reconciliation_records($courier_api_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanReconciliationView());
+        $sql = "left join couriers on couriers.id = invoice_delivery_challans.courier_id 
+         left join documents on documents.document_id = invoice_delivery_challans.document_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_delivery_challans.document_id_of 
+        left join profiles on profiles.user_id = documents.receiver_id 
+        where invoice_delivery_challans.courier_api_confirmation = :pending and couriers.api_id = :api_id and invoice_delivery_challans.tracking_id != :tracking_id";
+        $data = array(
+            ":pending" => 0,
+            ":tracking_id" => "",
+            ":api_id" => $courier_api_id,
+        );
+        return $this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data,true);
+    }
+
 
     public function delete($document_id){
         $debugger = new Debugger();

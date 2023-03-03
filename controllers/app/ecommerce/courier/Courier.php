@@ -49,6 +49,32 @@ class Courier
         return true;
 
     }
+    
+    public function update_properties_by_api_id($api_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Courier\Model\CourierView());
+        $sql = "
+        where couriers.api_id = :api_id and couriers.active = :active";
+        $data = array(
+            ":api_id" => $api_id,
+            ":active" => 1,
+        );
+
+        $result = $this->assistant->crud->retriever("couriers",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if (!$result){
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+        else{
+            $this->assign = true;
+        }
+
+        return true;
+
+    }
+    
 
     public function get_courier(){
         return $this->assistant->crud->object_vars_by_model(new App\Courier\Model\CourierPropertyView(),$this);

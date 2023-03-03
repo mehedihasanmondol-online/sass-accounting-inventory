@@ -2139,12 +2139,9 @@
             $response->status = 1;
             return $response->conclusion();
         }
-
-
-
-
-
-
+        function courier_reconciliations(){
+            return (new CourierReconciliation())->get_report()->conclusion();
+        }
 
 
     }
