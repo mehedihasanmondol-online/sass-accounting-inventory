@@ -2248,6 +2248,14 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->delivery_api){
+            $index = $array_instance->index_number_in_array($list,"link","courier-reconciliation");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
+
 
         if (!$setting_instance->required_documents['receipt']['withdrawal_expense']){
             $index = $array_instance->index_number_in_array($list,"link","handlers/referrer");

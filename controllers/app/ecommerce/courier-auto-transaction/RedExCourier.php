@@ -72,7 +72,7 @@ class RedExCourier
         $obj = json_decode($resultdata,"true");
         if (isset($obj['parcel'])){
             $parcel = $obj['parcel'];
-            $parcel['status'] = 'delivered';
+            $parcel['status'] = $parcel['status'] ?? 'delivered';
         }
         else{
             throw new Exception("Some error from server ".$resultdata);
