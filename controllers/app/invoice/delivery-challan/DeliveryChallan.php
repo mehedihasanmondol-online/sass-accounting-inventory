@@ -37,6 +37,7 @@ class DeliveryChallan
 
     public $merchant_invoice_id = "";
     public $courier_access_token = "";
+    public $assigned = 0;
 
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
@@ -73,6 +74,13 @@ class DeliveryChallan
             $this->$key = $value;
         }
 
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
         return true;
 
     }
@@ -743,14 +751,17 @@ class DeliveryChallan
         return $this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data,true);
     }
 
-    public function get_challan_reconciliation_records($courier_api_id){
+    public function get_challan_reconciliation_records($courier_api_id,$limit=100){
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanReconciliationView());
         $sql = "left join couriers on couriers.id = invoice_delivery_challans.courier_id 
          left join documents on documents.document_id = invoice_delivery_challans.document_id 
         left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
         left join documents as invoice_document on invoice_document.document_id = invoice_delivery_challans.document_id_of 
         left join profiles on profiles.user_id = documents.receiver_id 
-        where invoice_delivery_challans.courier_api_confirmation = :pending and couriers.api_id = :api_id and invoice_delivery_challans.tracking_id != :tracking_id";
+        where invoice_delivery_challans.courier_api_confirmation = :pending and couriers.api_id = :api_id 
+        and invoice_delivery_challans.tracking_id != :tracking_id
+        limit $limit
+        ";
         $data = array(
             ":pending" => 0,
             ":tracking_id" => "",

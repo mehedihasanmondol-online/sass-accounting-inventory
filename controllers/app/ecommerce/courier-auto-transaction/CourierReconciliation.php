@@ -14,12 +14,14 @@ class CourierReconciliation
     public $start_date = "";
     public $end_date = "";
     public $api_id = "";
+    public $challan_document_ids = array();
 
     public function __construct($connection = null)
     {
 
         $this->model = new App\Item\Model\Item();
         $this->assistant = new CommonAssistant($connection);
+        ini_set('max_execution_time', 300);
     }
 
     public function form_data_validation($update_rules=array()){
@@ -87,9 +89,13 @@ class CourierReconciliation
 
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
-                $this->assistant->print_array($redex->get_parcel_details($item['tracking_id']));
-//                $debugger->data[$index]['status'] = $redex->get_parcel_details($item['tracking_id'])['status'];
+                $debugger->data[$index]['status'] = $redex->get_parcel_details($item['tracking_id'])['status'];
+                if ($debugger->data[$index]['status'] !== 'delivered'){
+                    unset($debugger->data[$index]);
+                }
             }
+            $debugger->data = array_values($debugger->data);
+            $debugger->add_property("api_id",$this->api_id);
             $debugger->add_property('report_info',$report_info);
 
             if (!$debugger->issue_found()){
@@ -99,6 +105,98 @@ class CourierReconciliation
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
         }
+
+
+        return $debugger;
+    }
+
+    public function save_reconciliation(){
+        $debugger = new Debugger();
+
+        try{
+            $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
+            $this->challan_document_ids = $_REQUEST['challan_document_ids'] ?? $this->challan_document_ids;
+            if (!$this->api_id){
+                $debugger->add_message("Api id missing");
+            }
+            if (!$this->challan_document_ids){
+                $debugger->add_message("At least 1 document required");
+            }
+
+            $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
+            $sale_invoice = new Sale($this->assistant->crud->connection);
+            $receipt = new ReceiptPayment($this->assistant->crud->connection);
+            $redex_wallet_account = (new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_wallet");
+            if (!$debugger->issue_found()){
+                foreach ($this->challan_document_ids as $document_id){
+
+                    new MysqlTransaction(function ($transaction) use($challan_instance,$sale_invoice,$receipt,$redex_wallet_account,$document_id,&$debugger){
+                        $this->assistant->crud->connection = $transaction->connection;
+                        $challan_instance->update_properties($document_id);
+                        if ($challan_instance->assigned and !$challan_instance->courier_api_confirmation){
+
+
+                            $_REQUEST['note'] = "Paid by courier reconciliation";
+                            $_REQUEST['bank_id'] = $redex_wallet_account;
+                            $_REQUEST['document_id'] = $challan_instance->document_id_of;
+
+                            $sale_invoice->update_properties($challan_instance->document_id_of);
+                            if ($sale_invoice->get_net_payable_amount() > 0){
+                                $_REQUEST['amount'] = $sale_invoice->get_net_payable_amount();
+                                $payment = (new Payment($this->assistant->crud->connection))->add();
+                                if (!$payment->status){
+                                    $debugger->merge_issues_from_other($payment);
+                                }
+                            }
+
+                            if (!$debugger->issue_found()){
+                                $receipt->update_properties($challan_instance->expense_document_id);
+                                if ($receipt->assigned){
+                                    $_REQUEST['amount'] = $receipt->get_net_payable_amount();
+                                    $_REQUEST['document_id'] = $challan_instance->expense_document_id;
+                                    if ($receipt->get_net_payable_amount() > 0){
+                                        $payment = (new Payment($this->assistant->crud->connection))->add();
+                                        if (!$payment->status){
+                                            $debugger->merge_issues_from_other($payment);
+                                        }
+                                    }
+                                }
+                                else{
+                                    $debugger->add_error("Courier expense receipt document not found");
+                                }
+                            }
+
+
+                            if(!$debugger->issue_found()){
+                                $challan_instance->update_challan($challan_instance->document_id,array(
+                                    "courier_api_confirmation" => 1
+                                ));
+
+                                $transaction->status = 1;
+                            }
+
+                        }
+
+                    },function ($transaction) use(&$debugger){
+                        $debugger->add_error($transaction->error);
+                    });
+
+                    if ($debugger->issue_found()){
+                        break;
+                    }
+
+
+                }
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+
 
 
         return $debugger;

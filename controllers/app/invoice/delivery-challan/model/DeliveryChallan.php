@@ -56,6 +56,7 @@ class DeliveryChallanView extends DeliveryChallan {
         $this->issue_date = "invoice_delivery_challans.issue_date";
         $this->shipping_address = "invoice_delivery_challans.shipping_address";
         $this->courier_api_confirmation = "invoice_delivery_challans.courier_api_confirmation";
+        $this->expense_document_id = "invoice_delivery_challans.expense_document_id";
     }
 }
 

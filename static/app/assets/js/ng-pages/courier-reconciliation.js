@@ -19,6 +19,7 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                     };
                     Models.request_sender($http,"get","courier_reconciliations",function (response) {
                         $scope.report_switch = 1;
+                        $scope.api_id = response.api_id;
                         $scope.rows = response.data;
                         $timeout(function () {
 
@@ -49,6 +50,18 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                         Models.init_requirement();
                     });
                 });
+
+                $scope.save_reconciliation = function(){
+                    let other = {
+                        form_name:".save-reconciliation"
+                    };
+                    Models.request_sender($http,"post","save_courier_reconciliation",function (response) {
+                        if (response.status){
+                            Models.notify("Changed has been saved");
+                            $scope.update_report();
+                        }
+                    },[],other);
+                };
 
             });
         });

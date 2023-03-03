@@ -560,6 +560,10 @@
         function import_courier(){
             return (new CourierAutoTransaction())->import()->conclusion();
         }
+        function save_courier_reconciliation(){
+            return (new CourierReconciliation())->save_reconciliation()->conclusion();
+        }
+
 
 
 

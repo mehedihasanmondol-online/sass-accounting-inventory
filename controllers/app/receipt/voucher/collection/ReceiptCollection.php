@@ -25,6 +25,7 @@ class ReceiptCollection
     
     public $receiver_id = "";
     public $edit_Voucher_info;
+    public $assigned = 0;
 
     public function __construct($connection = null)
     {
@@ -44,6 +45,12 @@ class ReceiptCollection
         $result = $this->assistant->crud->retriever("receipts",$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
         }
 
         return true;
