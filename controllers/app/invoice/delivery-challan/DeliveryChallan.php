@@ -36,6 +36,8 @@ class DeliveryChallan
     public $settings;
 
     public $merchant_invoice_id = "";
+    public $courier_access_token = "";
+
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
@@ -382,50 +384,80 @@ class DeliveryChallan
 
     }
 
+    public function create_courier_expense(){
+        $debugger = new Debugger();
+        $redex = new RedExCourier($this->assistant->crud->connection);
+        $redex->access_token = $this->courier_access_token;
+
+        $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_courier_charge"));
+        $_REQUEST['amount'] = array($redex->get_parcel_details($this->tracking_id)['charge']);
+        $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
+        $receipt = $receipt_instance->add();
+        if (!$receipt->status){
+            $debugger->merge_issues_from_other($receipt);
+        }
+        else{
+            $debugger->status = 1;
+        }
+        $this->update_challan($this->document_id,array(
+            "expense_document_id" => $receipt_instance->document_id
+        ));
+
+
+
+        return $debugger;
+    }
+
+
     public function create_courier_auto_transaction(){
         $courier_instance = new Courier($this->assistant->crud->connection);
         $courier_instance->update_properties($this->courier_id);
-        if (!$courier_instance->api_id){
-//            throw new Exception("This courier not attached with any api");
+        if ($courier_instance->api_id){
+            $array_instance = new ArrayAction();
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->courier_id = $this->courier_id;
+            $sale_instance->courier_area = $this->courier_area;
+            $sale_instance->items = $this->items;
+            $shipping_calculation = $sale_instance->shipping_calculation(true);
+            $sale_instance->update_properties($this->document_id_of);
+            $customer_profile = new Profile($this->assistant->crud->connection);
+            $customer_profile->update_properties($this->sale_document_info->receiver_id);
+
+            $parcel_meta = new CourierParcelMeta();
+            $parcel_meta->value = $this->total_amount;
+            $parcel_meta->customer_name = $customer_profile->name;
+            $parcel_meta->customer_phone = $customer_profile->mobile;
+            $parcel_meta->customer_address = $this->shipping_address;
+            $parcel_meta->merchant_invoice_id = $this->merchant_invoice_id;
+            $parcel_meta->cash_collection_amount = $sale_instance->get_net_payable_amount();
+            $parcel_meta->parcel_weight = $shipping_calculation['total_weight'];
+            $parcel_meta->delivery_area_id = intval($shipping_calculation['area_api_id']);
+            $parcel_meta->delivery_area = $shipping_calculation['area_name'];
+            $parcel_meta->pickup_store_id = intval($courier_instance->api_store_id);
+
+
+            $category_ids = array();
+            foreach ((new Item($this->assistant->crud->connection))->items_basic_data($this->item_ids) as $item){
+                $category_ids[] = $item['category_id'];
+            }
+
+            $categories = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($category_ids);
+
+            foreach ($this->items as $index => $item){
+                $category = $array_instance->query_in_array($categories,array("id" => $category_ids[$index]))['tag'] ?? 'Uncategorized';
+                $parcel_meta->add_parcel_item($item['name'],$category,$item['rate'] * $item['quantity']);
+            }
+
+            $redex = new RedExCourier($this->assistant->crud->connection);
+            $redex->access_token = $courier_instance->token;
+            $this->courier_access_token = $courier_instance->token;
+            return $redex->create_parcel($parcel_meta->get_meta());
         }
-        $array_instance = new ArrayAction();
-        $sale_instance = new Sale($this->assistant->crud->connection);
-        $sale_instance->courier_id = $this->courier_id;
-        $sale_instance->courier_area = $this->courier_area;
-        $sale_instance->items = $this->items;
-        $shipping_calculation = $sale_instance->shipping_calculation(true);
-        $sale_instance->update_properties($this->document_id_of);
-        $customer_profile = new Profile($this->assistant->crud->connection);
-        $customer_profile->update_properties($this->sale_document_info->receiver_id);
-
-        $parcel_meta = new CourierParcelMeta();
-        $parcel_meta->value = $this->total_amount;
-        $parcel_meta->customer_name = $customer_profile->name;
-        $parcel_meta->customer_phone = $customer_profile->mobile;
-        $parcel_meta->customer_address = $this->shipping_address;
-        $parcel_meta->merchant_invoice_id = $this->merchant_invoice_id;
-        $parcel_meta->cash_collection_amount = $sale_instance->get_net_payable_amount();
-        $parcel_meta->parcel_weight = $shipping_calculation['total_weight'];
-        $parcel_meta->delivery_area_id = intval($shipping_calculation['area_api_id']);
-        $parcel_meta->delivery_area = $shipping_calculation['area_name'];
-        $parcel_meta->pickup_store_id = intval($courier_instance->api_store_id);
-
-
-        $category_ids = array();
-        foreach ((new Item($this->assistant->crud->connection))->items_basic_data($this->item_ids) as $item){
-            $category_ids[] = $item['category_id'];
+        else{
+            return "";
         }
 
-        $categories = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($category_ids);
-
-        foreach ($this->items as $index => $item){
-            $category = $array_instance->query_in_array($categories,array("id" => $category_ids[$index]))['tag'] ?? 'Uncategorized';
-            $parcel_meta->add_parcel_item($item['name'],$category,$item['rate'] * $item['quantity']);
-        }
-
-        $redex = new RedExCourier($this->assistant->crud->connection);
-        $redex->access_token = $courier_instance->token;
-        return $redex->create_parcel($parcel_meta->get_meta());
 
     }
 
@@ -639,6 +671,14 @@ class DeliveryChallan
                         $this->update_challan($this->document_id,array(
                             "tracking_id" => $tracking_id
                         ));
+                        $this->tracking_id = $tracking_id;
+
+                        if ($tracking_id){
+                            $expense = $this->create_courier_expense();
+                            if (!$expense->status){
+                                $debugger_instance->merge_issues_from_other($expense);
+                            }
+                        }
                     }
 
                 }

@@ -56,6 +56,31 @@ class RedExCourier
         return $areas;
     }
 
+    public function get_parcel_details($tracking_id){
+        $parcel = array();
+
+        $url = curl_init(rtrim($this->base_url,'/').'/parcel/info/'.$tracking_id);
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
+        );
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($url, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($url, CURLOPT_SSL_VERIFYHOST, false);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['parcel'])){
+            $parcel = $obj['parcel'];
+        }
+        else{
+            throw new Exception("Some error from server ".$resultdata);
+        }
+
+        return $parcel;
+    }
+
+
     public function create_parcel($data){
         $tracking_id = "";
 

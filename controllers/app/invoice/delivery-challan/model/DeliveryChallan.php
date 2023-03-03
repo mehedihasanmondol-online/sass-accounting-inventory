@@ -21,6 +21,7 @@ trait DeliveryChallanTrait{
     public $tracking_id = "";
     public $courier_area = "";
     public $shipping_address = "";
+    public $expense_document_id = "";
 
 }
 
