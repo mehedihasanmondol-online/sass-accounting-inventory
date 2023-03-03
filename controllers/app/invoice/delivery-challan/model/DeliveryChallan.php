@@ -109,3 +109,8 @@ class DeliveryChallanCustomPropertyView{
     public $customization = 0;
     public $date_format_issue_date = "";
 }
+
+class DeliveryChallanCourierView {
+    public $courier_name = "couriers.name as courier_name";
+    public $courier_area = "tags.tag as courier_area";
+}

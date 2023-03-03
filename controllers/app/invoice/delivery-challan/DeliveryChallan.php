@@ -148,7 +148,7 @@ class DeliveryChallan
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id,$challan_document->branch_id);
 
         if ($challan_document->shipping_address){
-            $maintainer_info = array_merge($maintainer_info,(new Sale($this->assistant->crud->connection))->courier_info($challan_document->document_id_of));
+            $maintainer_info = array_merge($maintainer_info,$this->courier_info($challan_document->document_id));
         }
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
@@ -164,6 +164,24 @@ class DeliveryChallan
             $document_action_permissions);
 
 
+    }
+
+    public function courier_info($document_id){
+        $result = array(
+            "courier_name" => "",
+            "courier_area" => "",
+        );
+
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanCourierView());
+        return array_merge($result,$this->assistant->crud->retriever("invoice_delivery_challans",$columns,
+            "left join couriers on couriers.id = invoice_delivery_challans.courier_id 
+            left join tags on tags.id = invoice_delivery_challans.courier_area
+            where document_id = :document_id
+            "
+            ,array(
+                ":document_id" => $document_id
+            ))
+        );
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
@@ -368,7 +386,7 @@ class DeliveryChallan
         $courier_instance = new Courier($this->assistant->crud->connection);
         $courier_instance->update_properties($this->courier_id);
         if (!$courier_instance->api_id){
-            throw new Exception("This courier not attached with any api");
+//            throw new Exception("This courier not attached with any api");
         }
         $array_instance = new ArrayAction();
         $sale_instance = new Sale($this->assistant->crud->connection);
