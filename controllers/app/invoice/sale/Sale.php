@@ -1296,7 +1296,6 @@ class Sale
                     "area_id" => $this->courier_area
                 ));
 
-
                 if ($rule_area){
                     $area_row_id = $rule_area['id'];
                     $area_name = $rule_area['area_name'];
@@ -1306,7 +1305,7 @@ class Sale
                     if ($pricing_rule_instance->assign){
                         foreach ($this->items as $item_info){
                             $quantity = $item_info['flat_quantity'];
-                            $courier_unit = $item_info['weight_per_unit'] * $quantity;
+                            $courier_unit = round($item_info['weight_per_unit'] * $quantity,2);
                             $total_weight += $courier_unit;
                             $rule_found = false;
 

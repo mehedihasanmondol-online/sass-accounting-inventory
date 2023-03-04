@@ -455,7 +455,7 @@ class DeliveryChallan
             $parcel_meta->customer_address = $this->shipping_address;
             $parcel_meta->merchant_invoice_id = $this->merchant_invoice_id;
             $parcel_meta->cash_collection_amount = $sale_instance->get_net_payable_amount();
-            $parcel_meta->parcel_weight = $shipping_calculation['total_weight'];
+            $parcel_meta->parcel_weight = $shipping_calculation['total_weight'] * 1000;
             $parcel_meta->delivery_area_id = intval($shipping_calculation['area_api_id']);
             $parcel_meta->delivery_area = $shipping_calculation['area_name'];
             $parcel_meta->pickup_store_id = intval($courier_instance->api_store_id);
