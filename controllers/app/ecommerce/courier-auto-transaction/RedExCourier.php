@@ -16,6 +16,7 @@ class RedExCourier
     public $assigned = 0;
     public $callback_url = "";
     public $base_url = "https://sandbox.redx.com.bd/v1.0.0-beta/";
+
     public $access_token = "";
 
 
@@ -30,6 +31,11 @@ class RedExCourier
         return $this->access_token;
 
     }
+    public function get_tracking_url($tracking_id){
+        return "https://redx.com.bd/track-global-parcel/?trackingId=$tracking_id";
+
+    }
+
 
 
     public function get_areas(){

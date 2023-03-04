@@ -181,10 +181,13 @@ class DeliveryChallan
         $result = array(
             "courier_name" => "",
             "courier_area" => "",
+            "tracking_url" => null,
+            "courier_api_id" => 0,
+            "tracking_id" => "",
         );
 
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanCourierView());
-        return array_merge($result,$this->assistant->crud->retriever("invoice_delivery_challans",$columns,
+        $result = array_merge($result,$this->assistant->crud->retriever("invoice_delivery_challans",$columns,
             "left join couriers on couriers.id = invoice_delivery_challans.courier_id 
             left join tags on tags.id = invoice_delivery_challans.courier_area
             where document_id = :document_id
@@ -193,6 +196,14 @@ class DeliveryChallan
                 ":document_id" => $document_id
             ))
         );
+
+        if ($result['courier_api_id'] == 1 and $result['tracking_id']){
+            $result['tracking_url'] = (new RedExCourier($this->assistant->crud->connection))->get_tracking_url($result['tracking_id']);
+        }
+
+
+
+        return $result;
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){

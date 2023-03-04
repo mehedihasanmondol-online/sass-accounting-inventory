@@ -59,13 +59,16 @@
 
                 </div>
             </div>
-            <div class="uk-width-small-1-5 uk-padding-remove">
-                <h3 class="document-type-heading uk-text-center uk-margin-remove">
+            <div class="uk-width-small-1-5 uk-padding-remove uk-text-center">
+                <h3 class="document-type-heading  uk-margin-remove">
                     <span class="">
                         {{document_type_option_name}}
                     </span>
 
                 </h3>
+                {{#if tracking_url}}
+                <a href="{{tracking_url}}" class="md-btn md-btn-flat-primary uk-margin-medium-top" target="_blank">Track parcel</a>
+                {{/if}}
             </div>
             <div class="uk-width-small-2-5">
                 <div class="uk-hidden visible-print">

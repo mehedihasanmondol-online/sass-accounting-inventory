@@ -127,7 +127,12 @@ class DeliveryChallanCustomPropertyView{
     public $date_format_issue_date = "";
 }
 
-class DeliveryChallanCourierView {
+class DeliveryChallanCourierView  extends DeliveryChallan {
     public $courier_name = "couriers.name as courier_name";
-    public $courier_area = "tags.tag as courier_area";
+    public $courier_area_name = "tags.tag as courier_area";
+    public $courier_api_id = "couriers.api_id as courier_api_id";
+    public function __construct()
+    {
+        $this->tracking_id = "invoice_delivery_challans.tracking_id";
+    }
 }
