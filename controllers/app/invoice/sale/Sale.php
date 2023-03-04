@@ -1089,7 +1089,9 @@ class Sale
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
 
         foreach ($this->items as $index => $item){
-
+            $filter = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $item['branch_item_id']
+            ));
             $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
                 $array_instance->query_in_array($this->item_units,array(
                     "item_id" => $item['item_id']
@@ -1118,8 +1120,6 @@ class Sale
                 $this->items[$index][$key] = $value;
             }
         }
-
-
 
     }
     public function form_service_data_collection(){
