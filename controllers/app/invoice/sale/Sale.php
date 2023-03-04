@@ -279,9 +279,15 @@ class Sale
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
-            if (!$this->settings->sale_sticker_print){
+            if (!$this->settings->sale_sticker_print ){
                 $document_action_permissions['sticker_print'] = 0;
             }
+            else if (!$this->assistant->client->logged_user_id() ){
+                $document_action_permissions['sticker_print'] = 0;
+            }
+
+
+
 
             foreach ($document_action_permissions as $action => $value){
                 $document_action_instance->$action = $value;
@@ -318,6 +324,7 @@ class Sale
                     $sale_document_custom_property_view->review_customization = 1;
 
                 }
+                $document_action_permissions['sticker_print'] = 0;
             }
 
 
