@@ -89,7 +89,12 @@ class CourierReconciliation
 
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
-                $debugger->data[$index]['status'] = $redex->get_parcel_details($item['tracking_id'])['status'];
+                $parcel_details = $redex->get_parcel_details($item['tracking_id']);
+                $debugger->data[$index]['status'] = $parcel_details['status'];
+                $debugger->data[$index]['charge'] = $parcel_details['charge'];
+                $debugger->data[$index]['delivery_area'] = $parcel_details['delivery_area'];
+                $debugger->data[$index]['cash_collection_amount'] = $parcel_details['cash_collection_amount'];
+                $debugger->data[$index]['parcel_weight'] = $parcel_details['parcel_weight'];
                 if ($debugger->data[$index]['status'] !== 'delivered'){
                     unset($debugger->data[$index]);
                 }
