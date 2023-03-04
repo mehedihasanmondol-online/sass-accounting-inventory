@@ -36,6 +36,7 @@ class DeliveryChallan
     public $settings;
 
     public $merchant_invoice_id = "";
+    public $member_id = "";
     public $courier_access_token = "";
     public $assigned = 0;
 
@@ -409,7 +410,10 @@ class DeliveryChallan
         $redex = new RedExCourier($this->assistant->crud->connection);
         $redex->access_token = $this->courier_access_token;
 
+        $note = "RedEx courier charge against ";
+        $note .= "<a href='invoice/challan/".$this->document_id."'>".$this->member_id."</a> By auto generate";
         $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['note'] = $note;
         $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_courier_charge"));
         $_REQUEST['amount'] = array($redex->get_parcel_details($this->tracking_id)['charge']);
         $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
@@ -673,6 +677,7 @@ class DeliveryChallan
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->sale_document_info->receiver_id);
                 $this->document_id = $document_info->document_id;
+                $this->member_id = $document_info->member_id;
 
                 /// save challan information
                 $this->create();

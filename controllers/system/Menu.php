@@ -1224,34 +1224,7 @@ class Menu
             ),
 
 
-            array(
-                "id" => 240,
-                "menu_name" => "Courier pricing rule",
-                "parent_id" => 239,
-                "link" => "courier-pricing-rules",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-            array(
-                "id" => 241,
-                "menu_name" => "Courier",
-                "parent_id" => 239,
-                "link" => "couriers",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
             array(
                 "id" => 242,
                 "menu_name" => "Product section",
@@ -1646,6 +1619,34 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+//            array(
+//                "id" => 240,
+//                "menu_name" => "Courier pricing rule",
+//                "parent_id" => 190,
+//                "link" => "courier-pricing-rules",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
+            array(
+                "id" => 241,
+                "menu_name" => "Courier",
+                "parent_id" => 190,
+                "link" => "couriers",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
@@ -2225,7 +2226,7 @@ class Menu
 
         }
         if (!$setting_instance->ecommerce){
-            $exclude_links = ["courier-pricing-rules","couriers","product-sections","sliders","dynamic-page-manager","footer-sections","ecommerce-other-settings"];
+            $exclude_links = ["product-sections","sliders","dynamic-page-manager","footer-sections","ecommerce-other-settings"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){
@@ -2234,6 +2235,18 @@ class Menu
             }
 
         }
+
+        if (!$setting_instance->ecommerce and !$setting_instance->delivery_api){
+            $exclude_links = ["courier-pricing-rules","couriers"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
+            }
+
+        }
+
 
 
         if (!$setting_instance->doctor_and_patient){
