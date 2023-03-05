@@ -103,6 +103,9 @@ class AccountsManager
         /** collection,payment, income,expense map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
 
+        $additional_service_id = join(",",(new ArrayAction())->remove_empty_elements(explode(",",$additional_service_id)));
+        $connector_id = join(",",(new ArrayAction())->remove_empty_elements(explode(",",$connector_id)));
+
         if ($amount){
             if ($this->settings->item_additional_fields['batch']['active'] and $this->business_type_id == $this->settings->stock_business_type_id){
                 if (!$batch or !$expire_date){
@@ -903,12 +906,14 @@ class AccountsManager
                 ),true,false,true) as $index => $map_item){
 
                     $subjective_amount = 0;
-                    if($this->assistant->number->is_divisional($item['purchase_price'],$item['expected_amount'])){
-                        $subjective_amount = $item['purchase_price'] / $item['expected_amount'];
+                    if($this->assistant->number->is_divisional($item['purchase_price'],$item['adjustment_quantity'])){
+                        $subjective_amount = $item['purchase_price'] / $item['adjustment_quantity'];
                     }
                     $this->registries[$index]['subjective_amount'] = $subjective_amount;
 
                 }
+
+
 
             }
             $response = $accounts_manager_instance->execute();
