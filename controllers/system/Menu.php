@@ -674,7 +674,7 @@ class Menu
             ),
             array(
                 "id" => 258,
-                "menu_name" => "Discount adjustment",
+                "menu_name" => "Settlement Discount",
                 "parent_id" => 157,
                 "link" => "receipt/customer_balance_adjustment",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
