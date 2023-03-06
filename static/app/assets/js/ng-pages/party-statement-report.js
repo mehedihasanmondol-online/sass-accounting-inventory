@@ -1,5 +1,5 @@
 //sales taxes report
-app.register.controller("customer_statement_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+app.register.controller("party_statement_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
 
     $scope.loading = true;
     $scope.load_status = 0;
