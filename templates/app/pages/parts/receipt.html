@@ -50,6 +50,18 @@
 
                 </div>
                 {{/ifCond}}
+                {{#ifCond document_type_option '===' '53'}}
+                <div class="uk-margin-medium-bottom">
+                    <address>
+                        <p><strong>{{receiver_company_name}}</strong></p>
+                        <p>{{receiver_contact_person}}</p>
+                        <p>{{receiver_address}}</p>
+                        <p class="uk-text-bold">{{receiver_mobile_number}}</p>
+                    </address>
+
+                </div>
+                {{/ifCond}}
+
                 {{#ifCond document_type_option '===' '30'}}
                 <div class="uk-margin-medium-bottom">
                     <address>
@@ -124,10 +136,12 @@
                 <div class="check-status-content uk-display-inline-block">
 
                 </div>
+                {{#ifCond document_type_option '!==' '53'}}
                 <!--Payment status here-->
                 <div class="payment-status-content uk-display-inline-block">
 
                 </div>
+                {{/ifCond}}
             </div>
         </div>
         <div class="uk-grid uk-margin-large-bottom">
@@ -166,21 +180,25 @@
                     <span class="uk-display-block uk-text-bold amount-as-words">Amount in words: {{amount_as_words}}</span>
                 </p>
 
-                {{#if payment_switch}}
-                <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
-                <div class="payment-form uk-hidden"></div>
-                {{/if}}
 
-                <div class="uk-margin-top">
-                {{#if remain_adjustment_amount}}
-                <button class="md-btn md-btn-flat-primary md-btn-mini hidden-print adjustment-payment-adjustment">
-                    {{#ifCond document_type_option '==' 29}} Invoice{{/ifCond}}
-                    {{#ifCond document_type_option '==' 30}} Purchase{{/ifCond}}
 
-                    adjustment ({{remain_adjustment_amount}} {{currency}})</button>
+                {{#ifCond document_type_option '!==' '53'}}
 
-                {{/if}}
-                </div>
+                    {{#if payment_switch}}
+                    <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
+                    <div class="payment-form uk-hidden"></div>
+                    {{/if}}
+                    <div class="uk-margin-top">
+                    {{#if remain_adjustment_amount}}
+                    <button class="md-btn md-btn-flat-primary md-btn-mini hidden-print adjustment-payment-adjustment">
+                        {{#ifCond document_type_option '==' 29}} Invoice{{/ifCond}}
+                        {{#ifCond document_type_option '==' 30}} Purchase{{/ifCond}}
+
+                        adjustment ({{remain_adjustment_amount}} {{currency}})</button>
+
+                    {{/if}}
+                    </div>
+                {{/ifCond}}
 
 
                 {{#if support_image_available}}
@@ -244,6 +262,10 @@
                                 {{#ifCond document_type_option '===' '15'}}
                                 Customer's
                                 {{/ifCond}}
+                                {{#ifCond document_type_option '===' '53'}}
+                                Customer's
+                                {{/ifCond}}
+
 
                                 {{#ifCond document_type_option '===' '16'}}
                                 Supplier's
@@ -337,9 +359,9 @@
 
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon">To:</span>
-                            <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
+                            <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
                                 <select class="user-selector double-selectize-height" name="receiver_id">
-                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}</option>
+                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}</option>
                                 </select>
                             </div>
                         </div>

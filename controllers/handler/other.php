@@ -940,6 +940,11 @@ class other{
             $request_instance = new ReceiptCollectionFromCustomer();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "customer_balance_adjustment" and $document_type == "receipt"){
+            $request_instance = new ReceiptCustomerBalanceAdjustment();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
         elseif ($document_sub_type == "contra" and $document_type == "receipt"){
             $request_instance = new ReceiptContra();

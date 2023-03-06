@@ -154,7 +154,7 @@ var urls = {
     transactions_report:{"url":"/transactions-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"transactions-report"},
     sales_taxes_report:{"url":"/sales-tax-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"sales-tax-report","controllers":['sales-tax-report','transactions-report']},
     customer_statement_report:{"url":"/customer-statement-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"customer-statement-report","controllers":['customer-statement-report','transactions-report']},
-    party_statement_report:{"url":"/party-statement-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"transactions-report-party-statement","controllers":['transactions-report-party-statement','transactions-report']},
+    party_statement_report:{"url":"/party-statement-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"party-statement-report","controllers":['party-statement-report','transactions-report']},
     supplier_statement_report:{"url":"/supplier-statement-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"supplier-statement-report","controllers":['supplier-statement-report','transactions-report']},
     stock_transactions_report:{"url":"/stock-transactions-report/:transactions_type?/:user_id?/:start_date?/:end_date?/:account_id?/:branch_id?","page":"stock-transactions-report"},
     income_by_customer_report:{"url":"/income-by-customer-report","page":"income-by-customer-report"},

@@ -973,6 +973,11 @@
                         $request_instance = new ReceiptCollectionFromCustomer();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "customer_balance_adjustment"){
+                        $request_instance = new ReceiptCustomerBalanceAdjustment();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "receipt" and $document_type_option == "collection_from_recharge"){
                         $request_instance = new ReceiptCollectionFromRecharge();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -1731,6 +1736,12 @@
                 $request_instance = new ReceiptCollectionFromCustomer();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "customer_balance_adjustment" and $document_type == "receipt"){
+
+                $request_instance = new ReceiptCustomerBalanceAdjustment();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+
             elseif ($document_type_option == "collection_from_recharge" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptCollectionFromRecharge();

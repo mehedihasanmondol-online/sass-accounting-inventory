@@ -673,6 +673,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 258,
+                "menu_name" => "Discount adjustment",
+                "parent_id" => 157,
+                "link" => "receipt/customer_balance_adjustment",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 251,
                 "menu_name" => "Income from recharge",
                 "parent_id" => 157,
@@ -1448,6 +1463,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 257,
+                "menu_name" => "Party report",
+                "parent_id" => 105,
+                "link" => "party-statement-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
             array(
                 "id" => 188,
                 "menu_name" => "Supplier statement",

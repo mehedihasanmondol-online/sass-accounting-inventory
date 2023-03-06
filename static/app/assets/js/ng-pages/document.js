@@ -217,6 +217,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },
                                         {
                                             type: "receipt",
+                                            option:"customer_balance_adjustment",
+                                            resource_url:'templates/app/pages/parts/receipt.html',
+                                            add_button:true,
+                                        },
+
+                                        {
+                                            type: "receipt",
                                             option:"collection_from_recharge",
                                             resource_url:'templates/app/pages/parts/receipt.html',
                                             add_button:false,
@@ -889,7 +896,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         document_save_process = 0;
 
                                         $timeout(function () {
-                                            if (Models.software_setting_by_key('item_additional_fields',$scope.root).qrcode.active){
+                                            if (Models.software_setting_by_key('item_additional_fields',$scope.root).qrcode.active && ($scope.doc_type === 'invoice' || $scope.doc_type === 'bill')){
                                                 Models.qrcode_scanner($scope,{
                                                     onScan:function (content) {
                                                         if (!$(".document-qr-scanner:visible").length){

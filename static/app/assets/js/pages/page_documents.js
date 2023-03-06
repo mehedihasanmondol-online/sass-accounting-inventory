@@ -307,7 +307,7 @@ altair_documents  = {
 
                         });
                     }
-                    else if ($scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "collection_from_recharge" || $scope.document_sub_type === "payment_to_supplier" ){
+                    else if ($scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "customer_balance_adjustment" || $scope.document_sub_type === "collection_from_recharge" || $scope.document_sub_type === "payment_to_supplier" ){
                         Object.assign(context,{
                             user_switch:1
 
@@ -432,7 +432,7 @@ altair_documents  = {
 
                 }
 
-                else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "payment_to_supplier" || $scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "collection_from_recharge"){
+                else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "payment_to_supplier" || $scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "customer_balance_adjustment" || $scope.document_sub_type === "collection_from_recharge"){
                     //
                     altair_documents.append_receipt_service($http,$scope);
                     altair_documents.user_selectize($http,$scope);

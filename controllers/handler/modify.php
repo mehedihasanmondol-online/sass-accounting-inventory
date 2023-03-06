@@ -384,6 +384,11 @@
                 $request_instance = new ReceiptCollectionFromCustomer();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "customer_balance_adjustment"){
+                $request_instance = new ReceiptCustomerBalanceAdjustment();
+                $result = $request_instance->edit()->conclusion();
+            }
+
 
 
             elseif ($document_type_option == "contra"){
