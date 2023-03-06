@@ -25,6 +25,7 @@ trait AccountsLastUpdateTrait{
     public $total_accural_balance_debit = "";
     public $total_cash_equivalent_balance_debit = "";
     public $total_cash_balance_debit = "";
+    public $subjective_amount = "";
 
 }
 
@@ -67,6 +68,7 @@ class AccountsLastUpdateView extends AccountsLastUpdate {
         $this->total_cash_equivalent_balance_debit = "accounts_last_updates.total_cash_equivalent_balance_debit";
         $this->total_cash_balance_credit = "accounts_last_updates.total_cash_balance_credit";
         $this->total_cash_balance_debit = "accounts_last_updates.total_cash_balance_debit";
+        $this->subjective_amount = "accounts_last_updates.subjective_amount";
 
     }
 }
@@ -87,6 +89,7 @@ class AccountsLastUpdateListView extends AccountsLastUpdate {
         $this->total_cash_equivalent_balance_debit = "accounts_last_updates.total_cash_equivalent_balance_debit";
         $this->total_cash_balance_credit = "accounts_last_updates.total_cash_balance_credit";
         $this->total_cash_balance_debit = "accounts_last_updates.total_cash_balance_debit";
+        $this->subjective_amount = "accounts_last_updates.subjective_amount";
     }
 }
 

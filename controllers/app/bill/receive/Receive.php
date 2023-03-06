@@ -502,7 +502,7 @@ class Receive
                     $description .= " - ".$item['inventory_type'];
                 }
 
-                $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_line_total']),"Transfer damage item ".$description,join(',',$advance_sources));
+                $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_line_total']),"Transfer damage item ".$description,join(',',$advance_sources),"",$item['damage_flat_quantity']);
 
             }
 
@@ -532,7 +532,7 @@ class Receive
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources),"",$item['flat_quantity']);
 
         }
 

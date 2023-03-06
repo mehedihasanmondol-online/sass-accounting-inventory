@@ -640,7 +640,7 @@ class RawToFinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
 //                $description .= " - ".$item['inventory_type'];
             }
-            $accounts_manager_instance->add_registry($new_goods_document_element_id,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry($new_goods_document_element_id,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources),"",$item['flat_quantity']);
 
         }
 

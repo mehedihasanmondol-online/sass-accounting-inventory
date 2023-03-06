@@ -1,0 +1,261 @@
+<div id="page_content_inner" ng-controller="transactions_report">
+    <h3 class="uk-margin-bottom hidden-print"> Party report
+        <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="uk-hidden visible-print" ng-if="basic_info.logged_branch.banner_switch == 1">
+        <img src="((basic_info.logged_branch.banner))"/>
+    </div>
+
+    <div class="md-card">
+        <div class="md-card-content">
+            <div class="customize-section hidden-print uk-margin-large-bottom">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                                <option value="">Branch</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10 uk-hidden" data-uk-tooltip="" title="Accounts type" ng-if="accounts_type">
+
+                            <select class="accounts-type-selectize double-selectize-height" name="accounts_id">
+                                <option value="">Accounts type</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-2-10 uk-hidden" data-uk-tooltip="" title="Report type"  ng-if="transaction_method">
+                            <select class="report-type-selectize double-selectize-height" name="transaction_method">
+                                <option value="">Report type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="User">
+                            <select class="end-user-finder double-selectize-height" name="user_id">
+                                <option value="">User</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Item name">
+                            <select type="text" class="item-selectize double-selectize-height" name="item_id" >
+                                <option value="">Item</option>
+
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size && item">
+                            <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
+                                <select name="size" class="double-selectize-height">
+                                    <option value="">Size</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch && item">
+                            <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
+                                <select name="inventory_type" class="double-selectize-height">
+                                    <option value="">Inventory type</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                                <select name="group_id">
+                                    <option value="">Group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                <select name="category_id">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                            <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                                <select name="brand">
+                                    <option value="">Brand</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
+                            <select class="reference-selectize " name="reference">
+                                <option value="">Reference</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-1"></div>
+
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+                            <select class="date-shortcut-selectize">
+                                <option value="">Shortcut</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="From">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>To</label>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-4-10 uk-text-right">
+                            <button class="md-btn md-btn-primary">Update report</button>
+                        </div>
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <!--            <div class="" ng-if="report_switch">-->
+            <div class="">
+                <div class="uk-grid uk-grid-small" data-uk-grid-margin="">
+                    <div class="uk-width-medium-7-10 report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                    </div>
+                    <div class="uk-width-medium-3-10">
+                        <h3 class="uk-margin-bottom uk-hidden visible-print"> Party report</h3>
+                    </div>
+                </div>
+                <div class="details report-view-table uk-overflow-container transaction-report">
+                    <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Unit price</th>
+                                <th>Total price</th>
+                                <th>Received</th>
+                                <th class="uk-text-right">Balance
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+
+
+                        </tbody>
+
+                    </table>
+                </div>
+                <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+            </div>
+            <div ng-if="!report_switch">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script type="report-template" class="report-template">
+
+
+    {{#if this.items.length}}
+    {{#each this.items}}
+
+    <tr class="report-heading-row report-sub-heading-row">
+        <td colspan="2">
+            <span class="uk-display-block uk-text-bold">Starting balance</span>
+        </td>
+        <td>{{readable_number subjective_starting_balance 0}}</td>
+        <td></td>
+        <td>{{readable_number starting_debit 0}} {{../currency}}</td>
+        <td>{{readable_number starting_credit 0}} {{../currency}}</td>
+        <td>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number starting_balance 0}} {{../currency}}</span>
+        </td>
+    </tr>
+    {{#each rows}}
+    <tr class="entry">
+        <td>{{time}}</td>
+        <td>
+            {{description}}
+        </td>
+        <td>
+            {{#ifCond subjective_amount '!==' 0}}
+            {{readable_number subjective_amount 0}}
+            {{/ifCond}}
+        </td>
+        <td>
+            {{#ifCond unit_amount '!==' 0}}
+            {{readable_number unit_amount 0}} {{../../currency}}
+            {{/ifCond}}
+        </td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{readable_number amount 0}} {{../../currency}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{readable_number amount 0}} {{../../currency}} {{/ifCond}}</td>
+        <td class="uk-text-right line-amount"> {{readable_number line_balance 0}} {{../../currency}}</td>
+
+
+    </tr>
+    {{/each}}
+
+    <tr class="report-heading-row report-sub-heading-row">
+        <td colspan="2">
+            <span class="uk-display-block uk-text-bold">Totals</span>
+        </td>
+        <td class="uk-text-bold">{{readable_number subjective_ending_balance 0}}</td>
+        <td></td>
+        <!--<td class="debit">{{readable_number total_debit 0}} {{../currency}}</td>-->
+        <!--<td class="credit">{{readable_number total_credit 0}} {{../currency}}</td>-->
+        <td class="uk-text-bold">{{readable_number ending_debit 0}} {{../currency}}</td>
+        <td class="uk-text-bold">{{readable_number ending_credit 0}} {{../currency}}</td>
+        <td>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number ending_balance 0}} {{../currency}}</span>
+        </td>
+    </tr>
+
+    {{/each}}
+
+    {{else}}
+
+    <tr class="report-heading-row">
+        <td colspan="5" class="uk-text-center md-24">
+            Data not found.
+        </td>
+
+    </tr>
+    {{/if}}
+
+</script>
+
+

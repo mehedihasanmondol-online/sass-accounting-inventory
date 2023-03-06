@@ -118,6 +118,7 @@ class AccountsReportView extends Accounts {
         $this->amount = "accounts.amount";
         $this->time = "accounts.time";
         $this->transaction_type = "accounts.transaction_type";
+        $this->subjective_amount = "accounts.subjective_amount";
     }
 }
 

@@ -897,7 +897,7 @@ class SaleChange
 //                $change_in_description .= " - ".$item['inventory_type'];
             }
             // change in account entry
-            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids));
+            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids),$item['flat_quantity']);
             // change in inventory entry
             $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids));
 
@@ -930,7 +930,7 @@ class SaleChange
 
 
             // change out account entry
-            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids));
+            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids),$item['flat_quantity']);
 
             // change out inventory entry
             $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids));

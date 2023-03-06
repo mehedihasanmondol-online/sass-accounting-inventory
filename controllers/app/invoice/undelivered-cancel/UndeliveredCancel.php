@@ -440,7 +440,7 @@ class UndeliveredCancel
             }
 
             // item amount account entry
-            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Undelivered cancel Sale item ".$description,join(',',$advance_sources),join(",",$connector_ids));
+            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Undelivered cancel Sale item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_quantity']);
         }
 
         return $accounts_manager_instance->execute();

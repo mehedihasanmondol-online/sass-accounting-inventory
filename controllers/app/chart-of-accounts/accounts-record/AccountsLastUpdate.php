@@ -130,7 +130,7 @@ class AccountsLastUpdate
         ));
     }
 
-    public function increase_values($accural_balance,$cash_equivalent_balance,$cash_balance,$total_accural_balance_credit,$total_cash_equivalent_balance_credit,$total_cash_balance_credit,$total_accural_balance_debit,$total_cash_equivalent_balance_debit,$total_cash_balance_debit){
+    public function increase_values($accural_balance,$cash_equivalent_balance,$cash_balance,$total_accural_balance_credit,$total_cash_equivalent_balance_credit,$total_cash_balance_credit,$total_accural_balance_debit,$total_cash_equivalent_balance_debit,$total_cash_balance_debit,$total_subjective_amount){
 
         $columns = array(
             "accural_balance" => $accural_balance,
@@ -141,7 +141,8 @@ class AccountsLastUpdate
             "total_cash_balance_credit" => $total_cash_balance_credit,
             "total_accural_balance_debit" => $total_accural_balance_debit,
             "total_cash_equivalent_balance_debit" => $total_cash_equivalent_balance_debit,
-            "total_cash_balance_debit" => $total_cash_balance_debit
+            "total_cash_balance_debit" => $total_cash_balance_debit,
+            "subjective_amount" => $total_subjective_amount
         );
 
         $sql_data = array(

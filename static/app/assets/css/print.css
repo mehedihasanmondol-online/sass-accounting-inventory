@@ -172,5 +172,9 @@
         visibility: hidden !important;
     }
 
+    #page_content_inner{
+        padding: 0 !important;
+    }
+
 
 }

@@ -772,7 +772,7 @@ class Transfer
 //                $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer item ".$description,join(',',$advance_sources),"",$item['flat_quantity']);
 
         }
 

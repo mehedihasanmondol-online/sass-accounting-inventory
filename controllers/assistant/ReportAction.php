@@ -8,14 +8,15 @@
 
 class ReportAction
 {
-    public function amount_collector($items){
+    public function amount_collector($items,$amount_field="amount"){
         $amount = 0;
         foreach ($items as $item){
-            $amount += $item['amount'];
+            $amount += $item[$amount_field];
         }
 
         return $amount;
     }
+
 
     function make_peity_visitor_data($rows_data){
         $debugger = new Debugger();

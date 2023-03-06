@@ -20,6 +20,8 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
         $scope.item = 1;
         $scope.report_tag = "sale";
     }
+
+
     $scope.page_title = Models.readable_text(Models.page_name($location));
 
     Models.handlebars_resource(function () {
@@ -49,6 +51,11 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                             Object.assign(required_data,default_data);
                             other.data = required_data;
+
+                            if ($scope.page_name === 'party-statement-report'){
+                                other.data.party_statement_report = 1;
+                            }
+
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response);
                                 $scope.request_pending = 0;
@@ -100,6 +107,9 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                     report_tag:$scope.report_tag
                                 }
                             };
+                            if ($scope.page_name === 'party-statement-report'){
+                                other.data.party_statement_report = 1;
+                            }
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response)
                                 if (response.status){

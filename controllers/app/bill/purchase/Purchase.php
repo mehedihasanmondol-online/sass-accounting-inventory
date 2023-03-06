@@ -854,7 +854,7 @@ class Purchase
             }
 
             // item account entry
-            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
+            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_quantity']);
 
             //inventory value
             $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));

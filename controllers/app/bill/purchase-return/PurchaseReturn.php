@@ -452,7 +452,7 @@ class PurchaseReturn
             }
 
 
-            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
+            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_quantity']);
             //inventory value
             $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
         }

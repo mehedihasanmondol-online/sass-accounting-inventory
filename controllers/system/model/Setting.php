@@ -75,6 +75,7 @@ class SettingPropertyView{
     public $item_set = true;
     public $invoice_faster_mode = true;
     public $delivery_api = true;
+    public $party_statement_report = true;
 }
 
 class BranchSettingPropertyView{

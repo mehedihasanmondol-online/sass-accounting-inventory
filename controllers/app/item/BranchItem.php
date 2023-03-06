@@ -1193,7 +1193,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(58,'',$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources),'');
+        $accounts_manager_instance->add_registry(58,'',$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources),'',$this->flat_quantity);
 
         return $accounts_manager_instance->execute();
     }

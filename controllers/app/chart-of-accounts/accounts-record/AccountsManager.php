@@ -800,7 +800,7 @@ class AccountsManager
                 ///only branch item not branch item size
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item' and $document_element_id){
                     // purchase account entry
-                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['branch_item_id'],$item['purchase_price'],"Cost of goods sold price => ".$item['description'],join(",",$item['additional_service_ids']),join(",",$item['connector_ids']));
+                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['branch_item_id'],$item['purchase_price'],"Cost of goods sold price => ".$item['description'],join(",",$item['additional_service_ids']),join(",",$item['connector_ids']),$item['adjustment_quantity']);
 
                     //// if delivery challan
                     if ($this->document_type_option_id == 3){
@@ -1063,6 +1063,7 @@ class AccountsManager
 
                                         $total_debit = 0;
                                         $total_credit = 0;
+                                        $total_subjective_amount = 0;
                                         $balance = 0;
 
                                         if (
@@ -1073,9 +1074,11 @@ class AccountsManager
                                                 if ($entry['transaction_type'] == "debit") {
                                                     $total_debit += $entry['amount'];
                                                     $balance += $entry['amount'];
+                                                    $total_subjective_amount += $entry['subjective_amount'];
                                                 } else {
                                                     $total_credit += $entry['amount'];
                                                     $balance -= $entry['amount'];
+                                                    $total_subjective_amount -= $entry['subjective_amount'];
                                                 }
 
                                             }
@@ -1084,9 +1087,11 @@ class AccountsManager
                                                 if ($entry['transaction_type'] == "credit") {
                                                     $total_credit += $entry['amount'];
                                                     $balance += $entry['amount'];
+                                                    $total_subjective_amount += $entry['subjective_amount'];
                                                 } else {
                                                     $total_debit += $entry['amount'];
                                                     $balance -= $entry['amount'];
+                                                    $total_subjective_amount -= $entry['subjective_amount'];
                                                 }
 
                                             }
@@ -1110,15 +1115,16 @@ class AccountsManager
                                         $balance = $this->assistant->number->amount($balance, 2);
                                         $total_credit = $this->assistant->number->amount($total_credit, 2);
                                         $total_debit = $this->assistant->number->amount($total_debit, 2);
+                                        $total_subjective_amount = $this->assistant->number->amount($total_subjective_amount, 2);
 
                                         if ($transaction_method == "accural") {
-                                            $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance), 0, 0, $this->assistant->number->amount($total_credit), 0, 0, $this->assistant->number->amount($total_debit), 0, 0);
+                                            $accounts_last_update_instance->increase_values($balance, 0, 0, $total_credit, 0, 0, $total_debit, 0, 0,$total_subjective_amount);
                                         } elseif ($transaction_method == "cash_equivalent") {
-                                            $accounts_last_update_instance->increase_values(0, $this->assistant->number->amount($balance), 0, 0, $this->assistant->number->amount($total_credit), 0, 0, $this->assistant->number->amount($total_debit), 0);
+                                            $accounts_last_update_instance->increase_values(0, $balance, 0, 0, $total_credit, 0, 0, $total_debit, 0,0);
 //
                                         } elseif ($transaction_method == "cash") {
                                             /// cash equivalent will be updated positively
-                                            $accounts_last_update_instance->increase_values(0, 0, $this->assistant->number->amount($balance), 0, 0, $this->assistant->number->amount($total_credit), 0, 0, $this->assistant->number->amount($total_debit));
+                                            $accounts_last_update_instance->increase_values(0, 0, $balance, 0, 0, $total_credit, 0, 0, $total_debit,0);
 //
                                         }
 
@@ -1176,6 +1182,7 @@ class AccountsManager
                                     $ending_balance_instance->cash_equivalent_balance = $accounts_last_update_instance->cash_equivalent_balance;
                                     $ending_balance_instance->total_cash_equivalent_balance_credit = $accounts_last_update_instance->total_cash_equivalent_balance_credit;
                                     $ending_balance_instance->total_cash_equivalent_balance_debit = $accounts_last_update_instance->total_cash_equivalent_balance_debit;
+                                    $ending_balance_instance->subjective_amount = $accounts_last_update_instance->subjective_amount;
 
                                     $ending_balance_instance->assign();
 

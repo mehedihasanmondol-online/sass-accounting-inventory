@@ -556,7 +556,7 @@ class Damage
 
 
 
-            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Damage item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Damage item ".$description,join(',',$advance_sources),"",$item['flat_quantity']);
 
         }
 

@@ -26,6 +26,7 @@ trait AccountsEndingBalanceTrait{
     public $total_accural_balance_debit = "";
     public $total_cash_equivalent_balance_debit = "";
     public $total_cash_balance_debit = "";
+    public $subjective_amount = "";
 
 
 }
@@ -70,6 +71,7 @@ class AccountsEndingBalanceView extends AccountsEndingBalance {
         $this->total_cash_equivalent_balance_debit = "accounts_ending_balances.total_cash_equivalent_balance_debit";
         $this->total_cash_balance_credit = "accounts_ending_balances.total_cash_balance_credit";
         $this->total_cash_balance_debit = "accounts_ending_balances.total_cash_balance_debit";
+        $this->subjective_amount = "accounts_ending_balances.subjective_amount";
 
     }
 }
@@ -84,6 +86,7 @@ class AccountsEndingBalanceAccuralReportView extends AccountsEndingBalance {
         $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
+        $this->subjective_amount = "accounts_ending_balances.subjective_amount";
 
         $this->time = "accounts_ending_balances.time";
         
@@ -99,8 +102,10 @@ class AccountsEndingBalanceCashReportView extends AccountsEndingBalance {
         $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
+        $this->subjective_amount = "accounts_ending_balances.subjective_amount";
 
         $this->time = "accounts_ending_balances.time";
+
         
     }
 }
@@ -115,6 +120,7 @@ class AccountsEndingBalanceCashEquivalentReportView extends AccountsEndingBalanc
         $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
+        $this->subjective_amount = "accounts_ending_balances.subjective_amount";
 
         $this->time = "accounts_ending_balances.time";
         

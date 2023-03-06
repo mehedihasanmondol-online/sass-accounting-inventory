@@ -31,6 +31,7 @@ class TransactionReport
 
     public $settings;
     public $limit = 200;
+    public $party_statement_report = 0;
 
 
     public function __construct($connection = null)
@@ -197,6 +198,11 @@ class TransactionReport
             $this->account_ids = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label($this->report_tag));
         }
 
+        if (isset($_REQUEST['party_statement_report'])){
+            $this->limit = 0;
+            $this->party_statement_report = 1;
+        }
+
 
 
         return true;
@@ -256,6 +262,14 @@ class TransactionReport
                         "offset" => 0,
                         "ending_balance" => 0,
                         "starting_balance" => 0,
+                        "subjective_ending_balance" => 0,
+                        "subjective_starting_balance" => 0,
+                        "starting_debit" => 0,
+                        "ending_debit" => 0,
+                        "starting_credit" => 0,
+                        "ending_credit" => 0,
+
+
                         "total_debit" => 0,
                         "total_credit" => 0,
                         "account_change" => 0,
@@ -265,6 +279,7 @@ class TransactionReport
 
 
             $loop_finish = 0;
+
 
             while (!$arranged_data){
                 $current_loop_accounts = array();
@@ -300,19 +315,36 @@ class TransactionReport
                         ),true);
 
                         $ending_balance = $report_action_instance->amount_collector($ending_balance_data);
+                        $subjective_ending_balance = $report_action_instance->amount_collector($ending_balance_data,"subjective_amount");
+
+                        $ending_debit = $report_action_instance->amount_collector($ending_balance_data,"total_debit");
+                        $ending_credit = $report_action_instance->amount_collector($ending_balance_data,"total_credit");
 
                         if (!$ending_balance_data){
                             $ending_balance = $process_data[$account['id']]['ending_balance'];
+                            $subjective_ending_balance = $process_data[$account['id']]['subjective_ending_balance'];
+                            $ending_debit = $process_data[$account['id']]['ending_debit'];
+                            $ending_credit = $process_data[$account['id']]['ending_credit'];
                         }
 
 
                         $ending_balance = $this->assistant->number->amount($ending_balance);
+                        $subjective_ending_balance = $this->assistant->number->amount($subjective_ending_balance);
+                        $ending_debit = $this->assistant->number->amount($ending_debit);
+                        $ending_credit = $this->assistant->number->amount($ending_credit);
+
                         $starting_balance = $ending_balance;
+                        $subjective_starting_balance = $subjective_ending_balance;
+                        $starting_debit = $ending_debit;
+                        $starting_credit = $ending_credit;
+                        $subjective_change = 0;
 
                         $account_change = 0;
-
                         $total_debit = 0;
                         $total_credit = 0;
+
+
+
 
 
 
@@ -329,6 +361,7 @@ class TransactionReport
                         array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                         array_multisort(array_column($filter_data, 'id'), SORT_ASC, $filter_data);
                         foreach ($filter_data as $index => $item){
+                            $line_subjective_amount = 0;
                             $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
                             $document_type = $array_instance->filter_in_array($document_types,array('id' => $item['document_type']),false);
                             $filter_data[$index]['document_type'] = $document_type['label'] ?? '';
@@ -337,6 +370,7 @@ class TransactionReport
                             $filter_data[$index]['document_type_option'] = $document_type_option['label'] ?? '';
 
                             $item['amount'] = $this->assistant->number->amount($item['amount']);
+                            $item['subjective_amount'] = $this->assistant->number->amount($item['subjective_amount']);
 
                             if (
                                 strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
@@ -346,11 +380,19 @@ class TransactionReport
                                     $ending_balance += $item['amount'];
                                     $total_debit += $item['amount'];
                                     $account_change += $item['amount'];
+                                    $subjective_change += $item['subjective_amount'];
+                                    $line_subjective_amount += $item['subjective_amount'];
+                                    $subjective_ending_balance += $item['subjective_amount'];
+                                    $ending_debit += $item['amount'];
                                 }
                                 else{
                                     $ending_balance -= $item['amount'];
                                     $account_change -= $item['amount'];
                                     $total_credit += $item['amount'];
+                                    $subjective_change -= $item['subjective_amount'];
+                                    $line_subjective_amount -= $item['subjective_amount'];
+                                    $subjective_ending_balance -= $item['subjective_amount'];
+                                    $ending_credit += $item['amount'];
                                 }
                             }
                             else{
@@ -358,11 +400,19 @@ class TransactionReport
                                     $ending_balance += $item['amount'];
                                     $account_change += $item['amount'];
                                     $total_credit += $item['amount'];
+                                    $subjective_change += $item['subjective_amount'];
+                                    $line_subjective_amount += $item['subjective_amount'];
+                                    $subjective_ending_balance += $item['subjective_amount'];
+                                    $ending_credit += $item['amount'];
                                 }
                                 else{
                                     $ending_balance -= $item['amount'];
                                     $account_change -= $item['amount'];
                                     $total_debit += $item['amount'];
+                                    $subjective_change -= $item['subjective_amount'];
+                                    $line_subjective_amount -= $item['subjective_amount'];
+                                    $subjective_ending_balance -= $item['subjective_amount'];
+                                    $ending_debit += $item['amount'];
                                 }
                             }
 
@@ -370,6 +420,9 @@ class TransactionReport
                             $filter_data[$index]['line_balance'] = $this->assistant->number->amount($ending_balance);
 
                             $filter_data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+                            $filter_data[$index]['subjective_amount'] = $this->assistant->number->amount($line_subjective_amount);
+//                            $this->assistant->print_array($item);
+                            $filter_data[$index]['unit_amount'] = $item['subjective_amount'] ? $item['amount'] / $item['subjective_amount'] : 0;
 
 
                         }
@@ -382,14 +435,30 @@ class TransactionReport
                                 "total_debit" => $this->assistant->number->amount($total_debit),
                                 "total_credit" => $this->assistant->number->amount($total_credit),
                                 "ending_balance" => $this->assistant->number->amount($ending_balance),
-                                "starting_balance" => $starting_balance,
                                 "account_change" => $this->assistant->number->amount($account_change),
+                                "starting_balance" => $starting_balance,
+                                "subjective_ending_balance" => $this->assistant->number->amount($subjective_ending_balance),
+                                "subjective_starting_balance" => $subjective_starting_balance,
+
+                                "ending_debit" => $this->assistant->number->amount($ending_debit),
+                                "starting_debit" => $starting_debit,
+                                "ending_credit" => $this->assistant->number->amount($ending_credit),
+                                "starting_credit" => $starting_credit,
+
+
+                                "subjective_change" => $this->assistant->number->amount($subjective_change),
                                 "rows" => $filter_data,
                             );
                         }
+
                         $process_data[$account['id']] = array(
                             "starting_balance" => $starting_balance,
                             "ending_balance" => $ending_balance,
+                            "subjective_starting_balance" => $subjective_starting_balance,
+                            "subjective_ending_balance" => $subjective_ending_balance,
+                            "ending_debit" => $ending_debit,
+                            "ending_credit" => $ending_credit,
+
                             "total_debit" => $total_debit,
                             "total_credit" => $total_credit,
                             "account_change" => $account_change,
@@ -407,6 +476,9 @@ class TransactionReport
 
             }
 
+            if (!$this->limit){
+                $loop_finish = 1;
+            }
 
             $debugger->add_property('finished_account_index',$finished_account_index);
             $debugger->add_property('finish',$loop_finish);
@@ -432,8 +504,10 @@ class TransactionReport
                 $report_info_array[] = "Branch: All";
             }
 
-            $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
-            $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+            if (!$this->party_statement_report) {
+                $report_info .= "<p>Report type: " . $string_instance->readable_text($this->transaction_method);
+                $report_info_array[] = "Report type: " . $string_instance->readable_text($this->transaction_method);
+            }
 
             $profile_instance = new Profile($this->assistant->crud->connection);
             if ($this->user_ids){
@@ -443,13 +517,16 @@ class TransactionReport
                 $report_info_array[] = "Contact: ".$profile_instance->name;
             }
 
-            if (count($this->account_ids) == 1){
-                $account_head_instance = new AccountHead($this->assistant->crud->connection);
-                $account_head_instance->update_properties($this->account_ids[0]);
-                $report_info .= "<p>Accounts: ".$account_head_instance->name;
-                $report_info_array[] = "Accounts: ".$account_head_instance->name;
-                
+            if (!$this->party_statement_report){
+                if (count($this->account_ids) == 1){
+                    $account_head_instance = new AccountHead($this->assistant->crud->connection);
+                    $account_head_instance->update_properties($this->account_ids[0]);
+                    $report_info .= "<p>Accounts: ".$account_head_instance->name;
+                    $report_info_array[] = "Accounts: ".$account_head_instance->name;
+
+                }
             }
+
 
             $item_instance = new Item($this->assistant->crud->connection);
             if ($this->item_id){
@@ -492,61 +569,123 @@ class TransactionReport
                 $excel_rows = array();
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
-                    $report_title = "Transaction";
 
-                    $excel_rows[] = array("simple_row" => $report_title." report");
-                    $excel_rows[] = array("general_row" => array(
-                        "Date range",$debugger->date_range_string
-                    ));
-                    foreach ($arranged_data as $item){
-                        $excel_rows[] = array("simple_row" => '');
+                    if ($this->party_statement_report){
+                        $report_title = "Party report";
 
-                        $excel_rows[] = array("simple_row" => $item['account_name']);
-                        $excel_rows[] = array("simple_row" => $item['path']);
-                        $excel_rows[] = array(
-                            "general_row" => array(
-                                "Starting balance" , $item['starting_balance']
-                            )
-                        );
-                        $rows = array();
-                        foreach ($item['rows'] as $entry){
-                            $debit = "";
-                            $credit = "";
-                            if ($entry['transaction_type'] == "debit"){
-                                $debit = $entry['amount'];
+                        $excel_rows[] = array("simple_row" => $report_title." report");
+                        $excel_rows[] = array("general_row" => array(
+                            "Date range",$debugger->date_range_string
+                        ));
+                        foreach ($arranged_data as $item){
+                            $excel_rows[] = array("simple_row" => '');
+
+//                            $excel_rows[] = array("simple_row" => $item['account_name']);
+//                            $excel_rows[] = array("simple_row" => $item['path']);
+                            $excel_rows[] = array(
+                                "general_row" => array(
+                                    "Starting balance" , "",
+                                    $item['subjective_starting_balance'],
+                                    "" , $item['starting_debit'],$item['starting_credit'],$item['starting_balance']
+
+                                )
+                            );
+                            $rows = array();
+                            foreach ($item['rows'] as $entry){
+                                $debit = "";
+                                $credit = "";
+                                if ($entry['transaction_type'] == "debit"){
+                                    $debit = $entry['amount'];
+                                }
+                                else{
+                                    $credit = $entry['amount'];
+                                }
+
+                                $update_entry = array(
+                                    "date" => $entry['time'],
+                                    "description" => $entry['description'],
+                                    "quantity" => $entry['subjective_amount'],
+                                    "unit_price" => $entry['unit_amount'],
+                                    "total_price" => $debit,
+                                    "received" => $credit,
+                                    "line_balance" => $entry['line_balance'],
+                                );
+
+                                $rows[] = $update_entry;
+
                             }
-                            else{
-                                $credit = $entry['amount'];
-                            }
-
-                            $update_entry = array(
-                                "date" => $entry['time'],
-                                "description" => $entry['description'],
-                                "document_id" => $entry['document_member_id'],
-                                "in" => $debit,
-                                "out" => $credit,
-                                "line_balance" => $entry['line_balance'],
+                            $excel_rows[] = $rows;
+                            $excel_rows[] = array("simple_row" => '');
+                            $excel_rows[] = array(
+                                "general_row" => array(
+                                    "Totals","" , $item['subjective_ending_balance'],"" , $item['ending_debit'],$item['ending_credit'],$item['ending_balance']
+                                )
                             );
 
-                            $rows[] = $update_entry;
+                            $excel_rows[] = array("simple_row" => '');
 
                         }
-                        $excel_rows[] = $rows;
-                        $excel_rows[] = array("simple_row" => '');
-                        $excel_rows[] = array(
-                            "general_row" => array(
-                                "Totals and Ending Balance" , $item['ending_balance']
-                            )
-                        );
-                        $excel_rows[] = array(
-                            "general_row" => array(
-                                "Difference between starting and ending balances" , $item['account_change']
-                            )
-                        );
-                        $excel_rows[] = array("simple_row" => '');
+                        $excel_rows[] = array("simple_row" => "Report generate on ".$this->assistant->time->current_time_stamp());
 
                     }
-                    $excel_rows[] = array("simple_row" => "Report generate on ".$this->assistant->time->current_time_stamp());
+                    else{
+                        $report_title = "Transaction";
+
+                        $excel_rows[] = array("simple_row" => $report_title." report");
+                        $excel_rows[] = array("general_row" => array(
+                            "Date range",$debugger->date_range_string
+                        ));
+                        foreach ($arranged_data as $item){
+                            $excel_rows[] = array("simple_row" => '');
+
+                            $excel_rows[] = array("simple_row" => $item['account_name']);
+                            $excel_rows[] = array("simple_row" => $item['path']);
+                            $excel_rows[] = array(
+                                "general_row" => array(
+                                    "Starting balance" , $item['starting_balance']
+                                )
+                            );
+                            $rows = array();
+                            foreach ($item['rows'] as $entry){
+                                $debit = "";
+                                $credit = "";
+                                if ($entry['transaction_type'] == "debit"){
+                                    $debit = $entry['amount'];
+                                }
+                                else{
+                                    $credit = $entry['amount'];
+                                }
+
+                                $update_entry = array(
+                                    "date" => $entry['time'],
+                                    "description" => $entry['description'],
+//                                "document_id" => $entry['document_member_id'],
+                                    "debit" => $debit,
+                                    "credit" => $credit,
+                                    "line_balance" => $entry['line_balance'],
+                                );
+
+                                $rows[] = $update_entry;
+
+                            }
+                            $excel_rows[] = $rows;
+                            $excel_rows[] = array("simple_row" => '');
+                            $excel_rows[] = array(
+                                "general_row" => array(
+                                    "Totals and Ending Balance" , $item['ending_balance']
+                                )
+                            );
+                            $excel_rows[] = array(
+                                "general_row" => array(
+                                    "Difference between starting and ending balances" , $item['account_change']
+                                )
+                            );
+                            $excel_rows[] = array("simple_row" => '');
+
+                        }
+                        $excel_rows[] = array("simple_row" => "Report generate on ".$this->assistant->time->current_time_stamp());
+
+                    }
 
 
                     try{

@@ -1431,7 +1431,7 @@ class Sale
                 $item['branch_item_id'],
                 $item['line_total'],
                 "Sale item ".$description,join(',',$advance_sources),
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),$item['flat_quantity'] + $item['bonus_quantity']
             );
             // bonus item
             $accounts_manager_instance->add_registry(
@@ -1440,7 +1440,7 @@ class Sale
                 $item['branch_item_id'],
                 $item['bonus_amount'],
                 "Sale bonus item ".$description,join(',',$advance_sources),
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),$item['bonus_quantity']
             );
 
             // vat

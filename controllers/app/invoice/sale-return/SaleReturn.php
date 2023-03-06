@@ -658,7 +658,7 @@ class SaleReturn
             }
 
             //item amount account entry
-            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids));
+            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['flat_quantity']);
             //item inventory value account entry
             $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids));
 
