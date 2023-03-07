@@ -1465,7 +1465,7 @@ class Menu
             ),
             array(
                 "id" => 257,
-                "menu_name" => "Party report",
+                "menu_name" => "Party statement",
                 "parent_id" => 105,
                 "link" => "party-statement-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
