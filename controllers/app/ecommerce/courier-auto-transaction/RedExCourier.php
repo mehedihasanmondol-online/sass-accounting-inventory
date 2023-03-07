@@ -15,7 +15,7 @@ class RedExCourier
     use ActivityActionTrait;
     public $assigned = 0;
     public $callback_url = "";
-    public $base_url = "https://sandbox.redx.com.bd/v1.0.0-beta/";
+    public $base_url = "https://openapi.redx.com.bd/v1.0.0-beta/";
 
     public $access_token = "";
 
@@ -24,7 +24,7 @@ class RedExCourier
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
-        $this->access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzcwNjg0ODAsImlzcyI6IkpCSUFiSzBUZWMyaUluQkV3SEJTM3RydUZnU3d3NTVDIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.D-K2Hg-ulaoe8yhyZe2uA0DuShOpzQVFNOCGBc5_9zM";
+        $this->access_token = "";
 
     }
     public function get_access_token(){
