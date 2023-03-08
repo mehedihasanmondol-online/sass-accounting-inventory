@@ -44,14 +44,14 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Item name">
+                        <div class="uk-width-medium-1-4 uk-hidden" data-uk-tooltip="" title="Item name">
                             <select type="text" class="item-selectize double-selectize-height" name="item_id" >
                                 <option value="">Item</option>
 
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size && item">
+                        <div class="uk-width-medium-1-4 parsley-row uk-hidden" ng-if="item_additional_fields.size && item">
                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                                 <select name="size" class="double-selectize-height">
                                     <option value="">Size</option>
@@ -62,7 +62,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch && item">
+                        <div class="uk-width-medium-1-4 parsley-row uk-hidden" ng-if="manufacture_switch && item">
                             <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
                                 <select name="inventory_type" class="double-selectize-height">
                                     <option value="">Inventory type</option>
@@ -73,7 +73,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                        <div class="uk-width-medium-1-4 parsley-row uk-hidden" ng-if="item">
                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                                 <select name="group_id">
                                     <option value="">Group</option>
@@ -84,7 +84,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                        <div class="uk-width-medium-1-4 parsley-row uk-hidden" ng-if="item">
                             <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
                                 <select name="category_id">
                                     <option value="">Category</option>
@@ -95,7 +95,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item">
+                        <div class="uk-width-medium-1-4 parsley-row uk-hidden" ng-if="item">
                             <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                                 <select name="brand">
                                     <option value="">Brand</option>
@@ -106,7 +106,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
+                        <div class="uk-width-medium-1-4 uk-margin-bottom uk-hidden" data-uk-tooltip="" title="Sales reference">
                             <select class="reference-selectize " name="reference">
                                 <option value="">Reference</option>
                             </select>
