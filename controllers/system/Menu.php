@@ -957,7 +957,7 @@ class Menu
                 "id" => 239,
                 "menu_name" => "Ecommerce",
                 "parent_id" => 0,
-                "link" => "#",
+                "link" => "ecommerce",
                 "icon" => "<i class='material-icons'>business</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
@@ -2256,7 +2256,7 @@ class Menu
 
         }
         if (!$setting_instance->ecommerce){
-            $exclude_links = ["product-sections","sliders","dynamic-page-manager","footer-sections","ecommerce-other-settings"];
+            $exclude_links = ["product-sections","sliders","dynamic-page-manager","footer-sections","ecommerce-other-settings","ecommerce"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){
