@@ -2297,6 +2297,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->party_statement_report){
+            $index = $array_instance->index_number_in_array($list,"link","party-statement-report");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
 
 
