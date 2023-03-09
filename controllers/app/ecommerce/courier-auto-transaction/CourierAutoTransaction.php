@@ -134,6 +134,7 @@ class CourierAutoTransaction
     }
 
     public function import(){
+        ini_set('memory_limit', '-1');
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
