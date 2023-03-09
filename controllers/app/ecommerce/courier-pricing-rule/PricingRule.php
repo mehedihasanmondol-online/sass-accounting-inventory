@@ -199,7 +199,7 @@ class CourierPricingRule
             $name_exist = $this->is_name_exist();
             if ($name_exist){
 
-                $debugger_instance->add_message("Name already used");
+                $debugger_instance->add_message("Name already used from rule ".$this->name);
             }
 
             if ($debugger_instance->issue_found()){
