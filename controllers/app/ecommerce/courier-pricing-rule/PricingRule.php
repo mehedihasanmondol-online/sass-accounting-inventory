@@ -93,13 +93,9 @@ class CourierPricingRule
             $rule_ids[] = $item['id'];
         }
 
-        $rule_items = (new CourierPricingRuleItem($this->assistant->crud->connection))->get_multiple_pricing_rule_items($rule_ids);
-
-        $array_instance = new ArrayAction();
+        $pricing_rule_item_instance = new CourierPricingRuleItem($this->assistant->crud->connection);
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['rule_items'] = $array_instance->query_in_array($rule_items,array(
-                "rule_id" => $item['id']
-            ),true);
+            $debugger->data[$index]['rule_items'] = ($pricing_rule_item_instance)->get_pricing_rule_items($item['id']);
         }
 
         $debugger->status = 1;

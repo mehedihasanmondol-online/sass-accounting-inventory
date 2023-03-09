@@ -57,6 +57,8 @@ class CourierAutoTransaction
 
         $api_areas = (new RedExCourier($this->assistant->crud->connection))->get_areas();
 
+        $_REQUEST['area'] = array();
+        $_REQUEST['rule'] = array();
 
         foreach ($api_areas as $area){
 
@@ -88,9 +90,6 @@ class CourierAutoTransaction
                 $area_tag_id = $tag_instance->id;
             }
 
-
-            $_REQUEST['area'] = array();
-            $_REQUEST['rule'] = array();
             $_REQUEST['area'][] = $area_tag_id;
             $_REQUEST['rule'][] = $price_rule_instance->id;
 
