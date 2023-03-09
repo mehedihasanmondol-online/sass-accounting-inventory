@@ -148,8 +148,10 @@ class CourierPricingRule
             $sql .= " and id != :id";
             $sql_data[":id"] = $this->id;
         }
-        return $this->assistant->crud->retriever("courier_pricing_rules","id",$sql,$sql_data);
+        $result = $this->assistant->crud->retriever("courier_pricing_rules","id",$sql,$sql_data);
 
+        $this->id = $result['id'] ?? '';
+        return $result;
     }
 
     public function save_activity($action){

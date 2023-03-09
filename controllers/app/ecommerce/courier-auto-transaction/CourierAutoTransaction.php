@@ -59,35 +59,41 @@ class CourierAutoTransaction
 
 
         foreach ($api_areas as $area){
+
             $_REQUEST['unit'] = array();
             $_REQUEST['rate'] = array();
             $_REQUEST['name'] = $this->APIs[$this->api_id]." ".$area['name'];
             $_REQUEST['unit'][] = 100000;
             $_REQUEST['rate'][] = $this->charge;
 
-            $add_rule = $price_rule_instance->add();
+            $price_rule_instance->name = $_REQUEST['name'];
 
-            if (!$add_rule->status){
-                $debugger->merge_issues_from_other($add_rule);
+            if (!$price_rule_instance->is_name_exist()){
+                $add_rule = $price_rule_instance->add();
+
+                if (!$add_rule->status){
+                    $debugger->merge_issues_from_other($add_rule);
+                }
+            }
+
+
+            $area_tag_id = 0;
+            $tag_instance->update_properties_by_tag($area['name'],"courier_area");
+            if ($tag_instance->assigned){
+                $area_tag_id = $tag_instance->id;
             }
             else{
-                $area_tag_id = 0;
-                $tag_instance->update_properties_by_tag($area['name'],"courier_area");
-                if ($tag_instance->assigned){
-                    $area_tag_id = $tag_instance->id;
-                }
-                else{
-                    $tag_instance->assign();
-                    $area_tag_id = $tag_instance->id;
-                }
-
-
-                $_REQUEST['area'] = array();
-                $_REQUEST['rule'] = array();
-                $_REQUEST['area'][] = $area_tag_id;
-                $_REQUEST['rule'][] = $price_rule_instance->id;
-
+                $tag_instance->assign();
+                $area_tag_id = $tag_instance->id;
             }
+
+
+            $_REQUEST['area'] = array();
+            $_REQUEST['rule'] = array();
+            $_REQUEST['area'][] = $area_tag_id;
+            $_REQUEST['rule'][] = $price_rule_instance->id;
+
+
         }
 
         $pickup_store_id = 0;
