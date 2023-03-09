@@ -123,7 +123,7 @@ class Document
         if ((new IdInformation())->id_type_name($receiver_id) == "vendor"){
             $customer_instance = new Vendor($this->assistant->crud->connection);
             $customer_instance->update_properties($receiver_id);
-            if ($customer_instance->balance <= 0){
+            if ($customer_instance->balance >= 0){
                 $description .= "Balance: ".$customer_instance->balance;
             }
             else{
