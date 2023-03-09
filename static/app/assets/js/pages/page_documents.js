@@ -183,16 +183,19 @@ altair_documents  = {
                             Models.request_sender($http,"get","get_user_documents",function (response) {
                                 // console.log(response);
                                 if (response.data !== undefined){
+                                    $(".number-of-suggest").text(response.data.length);
+                                    $(".suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
+                                    let suggest_elem = $(".suggest-before-documents");
+                                    suggest_elem.removeClass("uk-hidden");
+                                    suggest_elem.find(".uk-button-dropdown").addClass("disabled");
                                     if (response.data.length){
-                                        $(".number-of-suggest").text(response.data.length);
-                                        $(".suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
-                                        let suggest_elem = $(".suggest-before-documents");
-                                        suggest_elem.removeClass("uk-hidden");
+                                        suggest_elem.find(".uk-button-dropdown").removeClass("disabled");
                                         let list_template = $(".suggest-document-items-template").html();
                                         if (list_template !== undefined){
                                             list_template = Models.compiler(list_template,response.data);
                                             suggest_elem.find("ul").html(list_template);
                                         }
+
                                     }
                                     else{
                                         $(".add-new-vendor-button").removeClass("uk-hidden");
