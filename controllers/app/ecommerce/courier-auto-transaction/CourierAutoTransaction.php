@@ -90,15 +90,22 @@ class CourierAutoTransaction
             }
         }
 
-        $store_meta = new CourierPickupStoreMeta();
-        $store_meta->area_id = intval($this->pickup_area_id);
-        $store_meta->name = $this->pickup_store_name;
-        $store_meta->phone = $this->pickup_store_phone;
-        $store_meta->address = $this->pickup_store_address;
+        $pickup_store_id = 0;
+        $get_pickup_stores = (new RedExCourier($this->assistant->crud->connection))->get_pickup_stores();
+        $filter_store = (new ArrayAction())->filter_in_array($get_pickup_stores,array(),false,false,false,true);
+        if ($filter_store){
+            $pickup_store_id = $filter_store['id'];
+        }
+        else{
+            $store_meta = new CourierPickupStoreMeta();
+            $store_meta->area_id = intval($this->pickup_area_id);
+            $store_meta->name = $this->pickup_store_name;
+            $store_meta->phone = $this->pickup_store_phone;
+            $store_meta->address = $this->pickup_store_address;
 
+            $pickup_store_id = (new RedExCourier($this->assistant->crud->connection))->create_pickup_store($store_meta->get_meta());
 
-
-        $pickup_store_id = (new RedExCourier($this->assistant->crud->connection))->create_pickup_store($store_meta->get_meta());
+        }
 
         if (!$debugger->issue_found()){
             $_REQUEST['name'] = $this->APIs[$this->api_id];

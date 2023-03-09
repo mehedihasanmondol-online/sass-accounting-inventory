@@ -62,6 +62,31 @@ class RedExCourier
         return $areas;
     }
 
+    public function get_pickup_stores(){
+        $pickup_stores = array();
+
+        $url = curl_init(rtrim($this->base_url,'/').'/pickup/stores');
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
+        );
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($url, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($url, CURLOPT_SSL_VERIFYHOST, false);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['pickup_stores'])){
+            $pickup_stores = $obj['pickup_stores'];
+        }
+        else{
+            throw new Exception("Some error from server when get pickup stores ".$resultdata);
+        }
+
+        return $pickup_stores;
+    }
+
+
     public function get_parcel_details($tracking_id){
         $parcel = array();
 
