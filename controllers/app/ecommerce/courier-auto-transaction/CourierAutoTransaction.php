@@ -66,6 +66,7 @@ class CourierAutoTransaction
             $_REQUEST['unit'][] = 100000;
             $_REQUEST['rate'][] = $this->charge;
 
+            $price_rule_instance->id = "";
             $price_rule_instance->name = $_REQUEST['name'];
 
             if (!$price_rule_instance->is_name_exist()){
