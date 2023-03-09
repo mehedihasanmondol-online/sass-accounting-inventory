@@ -223,6 +223,7 @@ var urls = {
     import_courier:{"url":"/import-courier","page":"import-courier"},
     add_courier:{"url":"/add-courier","page":"add-courier"},
     edit_courier:{"url":"/edit-courier/:id","page":"edit-courier"},
+    edit_courier_area:{"url":"/edit-courier-area/:id","page":"edit-courier-area"},
     courier:{"url":"/courier/:id","page":"courier"},
     couriers:{"url":"/couriers","page":"data-table"},
 

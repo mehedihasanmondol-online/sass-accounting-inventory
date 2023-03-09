@@ -29,7 +29,7 @@ class CourierAutoTransaction
         $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
 
         $this->APIs = array(
-            "Courier","RedEx"
+            "Courier","RedX"
         );//// 0 index for Courier selection option
     }
 

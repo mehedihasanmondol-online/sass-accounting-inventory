@@ -11,12 +11,41 @@ class CourierArea
     public $model;
     public $assistant;
 
+
     use \App\CourierArea\Model\CourierAreaTrait;
+
+    public $assigned;
+
     public function __construct($connection = null)
     {
 
         $this->model = new App\CourierArea\Model\CourierArea();
         $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\CourierArea\Model\CourierAreaView());
+        $sql = "
+        where courier_areas.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("courier_areas",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if (!$result){
+            $this->assigned = false;
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+        else{
+            $this->assigned = true;
+        }
+
+        return true;
 
     }
 
@@ -33,6 +62,129 @@ class CourierArea
 
         return $result;
     }
+
+    public function get_courier_area($area_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\CourierArea\Model\CourierAreaDetailView());
+        $sql = "left join tags as area_tag on area_tag.id = courier_areas.area_id 
+        left join courier_pricing_rules on courier_pricing_rules.id = courier_areas.rule_id 
+        where courier_areas.id = :id and courier_areas.active != :delete";
+        $data = array(
+            ":id" => $area_id,
+            ":delete" => 2,
+        );
+        return $this->assistant->crud->retriever("courier_areas",$columns,$sql,$data);
+
+    }
+    public function is_area_exist(){
+        $sql = " where area_id = :area_id and rule_id = :rule_id and courier_id = :courier_id and active != :active ";
+
+        $sql_data = array(
+            ":area_id" => $this->area_id,
+            ":rule_id" => $this->rule_id,
+            ":courier_id" => $this->courier_id,
+            ":active" => 2,
+        );
+
+        /// editable is true name will be with not self user id
+        if ($this->id){
+            $sql .= " and id != :id";
+            $sql_data[":id"] = $this->id;
+        }
+        return $this->assistant->crud->retriever("courier_areas","id",$sql,$sql_data);
+
+    }
+
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['id'] ?? $this->id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $name_exist = $this->is_area_exist();
+            if ($name_exist){
+                $debugger_instance->add_message("Area already exist");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                //update courier area
+                $sql = "where id = :id ";
+                $this->assistant->crud->modifier("courier_areas",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "condition_data" => array(
+                        ":id" => $this->id
+                    )
+                ));
+                $debugger_instance->data['id'] = $this->id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+
+
+    public function form_data_validation($update_areas=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $areas = [
+            'area_id' => 'required',
+            'rule_id' => 'required',
+            'courier_id' => 'required',
+        ];
+        $areas = array_merge($areas,$update_areas);
+
+        $validation = $validation_instance->validate($areas,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->active = 0;
+        $this->area_id = $_REQUEST['area_id'] ?? $this->area_id;
+        $this->rule_id = $_REQUEST['rule_id'] ?? $this->rule_id;
+        $this->courier_id = $_REQUEST['courier_id'] ?? $this->courier_id;
+
+        return true;
+    }
+
 
     public function delete_areas($courier_id){
         return $this->assistant->crud->modifier("courier_areas","where courier_id = :courier_id",array(

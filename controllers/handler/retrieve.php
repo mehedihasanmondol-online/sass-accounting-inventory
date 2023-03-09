@@ -393,6 +393,11 @@
             return $request_instance->get_courier();
 
         }
+        function courier_area_info($id){
+            return (new CourierArea())->get_courier_area($id);
+
+        }
+
         function slider_info($slider_id){
             $request_instance = new Slider();
             $request_instance->update_properties($slider_id);

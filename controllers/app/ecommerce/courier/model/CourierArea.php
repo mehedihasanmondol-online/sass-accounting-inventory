@@ -64,3 +64,19 @@ class CourierAreaListView extends CourierArea {
     }
 }
 
+class CourierAreaDetailView extends CourierArea {
+    public $area_name = "area_tag.tag as area_name";
+    public $rule_name = "courier_pricing_rules.name as rule_name";
+    public function __construct()
+    {
+        $this->id = "courier_areas.id";
+        $this->rule_id = "courier_areas.rule_id";
+        $this->area_id = "courier_areas.area_id";
+        $this->time = "courier_areas.time";
+        $this->active = "courier_areas.active";
+        $this->api_id = "courier_areas.api_id";
+        $this->courier_id = "courier_areas.courier_id";
+
+    }
+}
+

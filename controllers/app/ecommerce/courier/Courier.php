@@ -269,7 +269,7 @@ class Courier
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->form_item_data_collection();
+//            $this->form_item_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
             $name_exist = $this->is_name_exist();
@@ -292,8 +292,8 @@ class Courier
                         ":id" => $this->id
                     )
                 ));
-                (new CourierArea($this->assistant->crud->connection))->delete_areas($this->id);
-                $this->save_items();
+//                (new CourierArea($this->assistant->crud->connection))->delete_areas($this->id);
+//                $this->save_items();
 
                 //save activity
                 $this->save_activity("edit");
