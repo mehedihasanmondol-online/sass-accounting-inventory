@@ -118,14 +118,29 @@ class Document
         }
 
         $description = "";
-        $customer_instance = new Customer($this->assistant->crud->connection);
-        $customer_instance->update_properties($receiver_id);
-        if ($customer_instance->balance >= 0){
-            $description .= "Balance: ".$customer_instance->balance;
+
+
+        if ((new IdInformation())->id_type_name($receiver_id) == "vendor"){
+            $customer_instance = new Vendor($this->assistant->crud->connection);
+            $customer_instance->update_properties($receiver_id);
+            if ($customer_instance->balance <= 0){
+                $description .= "Balance: ".$customer_instance->balance;
+            }
+            else{
+                $description .= "Due: ".abs($customer_instance->balance);
+            }
         }
         else{
-            $description .= "Due: ".abs($customer_instance->balance);
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_properties($receiver_id);
+            if ($customer_instance->balance >= 0){
+                $description .= "Balance: ".$customer_instance->balance;
+            }
+            else{
+                $description .= "Due: ".abs($customer_instance->balance);
+            }
         }
+
 
         $debugger->add_property('description',$description);
         $debugger->status = 1;
