@@ -59,6 +59,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response);
                                 $scope.request_pending = 0;
+                                $scope.user = response.user;
                                 if (response.status){
                                     $scope.finished_account_index = response.finished_account_index;
                                     $scope.finish = response.finish;

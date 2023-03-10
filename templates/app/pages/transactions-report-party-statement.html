@@ -177,21 +177,23 @@
 
                     </table>
                 </div>
-                <div class="uk-grid signature-line" data-uk-grid-margin="">
-                    <div class="uk-width-medium-3-10 uk-margin-medium-top signature-box">
-                        <div class="signature">
-                            <div class='signature-text uk-text-center' >
-                                <span class="uk-display-block"></span>
-                            </div>
-                            <p class="uk-text-center uk-text-small">Signature</p>
-                        </div>
-                    </div>
-                    <div class="uk-width-medium-7-10 uk-margin-top ">
-                        <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+
+                <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+
+                <div class="uk-grid uk-grid-divider uk-hidden visible-print" data-uk-grid-margin="">
+                    <div class="uk-width-medium-3-10 uk-margin-large-top ">
+                        <div class="">Signature</div>
+                        <div class="">On behalf of ((basic_info.software_info.company_name))</div>
 
                     </div>
+                    <div class="uk-width-medium-3-10 uk-margin-large-top ">
+                        <div class="">Signature</div>
+                        <div class="">On behalf of ((user))</div>
 
+                    </div>
                 </div>
+
+
             </div>
             <div ng-if="!report_switch">
                 <h3 class="uk-text-center">Loading...</h3>

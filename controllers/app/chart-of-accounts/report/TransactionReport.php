@@ -510,12 +510,16 @@ class TransactionReport
             }
 
             $profile_instance = new Profile($this->assistant->crud->connection);
+            $user_name = "";
             if ($this->user_ids){
                 $profile_instance->update_properties($this->user_ids[0]);
 
                 $report_info .= "<p>".($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
                 $report_info_array[] = ($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
+                $user_name = $profile_instance->name;
             }
+
+            $debugger->add_property("user",$user_name);
 
             if (!$this->party_statement_report){
                 if (count($this->account_ids) == 1){
