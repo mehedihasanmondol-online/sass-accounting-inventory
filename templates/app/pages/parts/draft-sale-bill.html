@@ -596,6 +596,21 @@
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
 
                         {{#ifCond document_type '==' 'invoice'}}
+
+                        {{#ifCond software_info.item_set '==' 1}}
+                        <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'top-right'}">
+                            <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_item_set_btn" data-uk-tooltip="" title="Add item set"><i class="material-icons md-24">playlist_add</i></a>
+                            <div class="uk-dropdown">
+                                <label>Item sets</label>
+                                <select class="append-item-set-selectize">
+                                    <option value="">Item set</option>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        {{/ifCond}}
+
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
@@ -902,12 +917,32 @@
                 <div class="uk-width-1-1">
                     <div id="form_document_services">
                         {{#each items}}
+                        {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
                         <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
+
+                            {{#if set_view}}
+                            <div class="uk-width-medium-1-1 item-set-container" data-set-id="{{set_id}}">
+                                <div class="uk-grid" data-uk-grid-margin>
+                                    <div class="uk-width-medium-1-10"></div>
+                                    <div class="uk-width-medium-6-10">
+                                        {{set_name}}
+                                    </div>
+                                    <div class="uk-width-medium-2-10">
+                                        <label>Set quantity</label>
+                                        <input class="md-input item-set-quantity" name="item_set_quantity[{{set_id}}]" value="{{set_quantity}}">
+                                    </div>
+
+                                </div>
+                                <hr class="md-hr uk-grid-divider">
+                            </div>
+                            {{/if}}
+
                             <div class="uk-width-medium-1-10 uk-text-center">
                                 <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
                                 <p class="uk-text-large">{{calc @index '+' 1}}.</p>
                             </div>
                             <div class="uk-width-medium-9-10">
+                                <input type="hidden" name="set_id[]" value="{{set_id}}">
                                 <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                                     <div class="uk-width-medium-3-10" >
                                         {{#if ../manufacture_switch}}
@@ -993,6 +1028,14 @@
                                         <label>Total</label>
                                         <input type="text" class="md-input" name="total[]" readonly/>
                                     </div>
+
+                                    {{#ifCond ../document_type '==' '1'}}
+                                    {{#if ../software_info.item_additional_fields.parts_number.active}}
+                                    <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Parts number">
+                                        <input type="text" class="parts-number-tags" name="part_number[]" value="{{parts_number}}" placeholder="Parts number">
+                                    </div>
+                                    {{/if}}
+                                    {{/ifCond}}
 
 
 
@@ -1101,6 +1144,21 @@
 
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
                         {{#ifCond document_type '==' '1'}}
+
+                        {{#ifCond software_info.item_set '==' 1}}
+                        <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'top-right'}">
+                            <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_item_set_btn" data-uk-tooltip="" title="Add item set"><i class="material-icons md-24">playlist_add</i></a>
+                            <div class="uk-dropdown">
+                                <label>Item sets</label>
+                                <select class="append-item-set-selectize">
+                                    <option value="">Item set</option>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        {{/ifCond}}
+
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
@@ -1513,6 +1571,7 @@
             <p class="uk-text-large">{{service_id}}.</p>
         </div>
         <div class="uk-width-medium-9-10">
+            <input type="hidden" name="set_id[]" value="{{set_id}}">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-4-10" >
 
@@ -1587,6 +1646,14 @@
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
+
+                {{#ifCond document_type '===' 'invoice'}}
+                {{#if software_info.item_additional_fields.parts_number.active}}
+                <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Parts number">
+                    <input type="text" class="parts-number-tags" name="part_number[]" placeholder="Parts number">
+                </div>
+                {{/if}}
+                {{/ifCond}}
 
                 {{#ifCond document_type '===' 'bill'}}
                     {{#if software_info.item_warranty}}
@@ -1833,6 +1900,25 @@
             </div>
         </div>
     </div>
+</script>
+
+
+<script id="document_item_set_template" type="document-template">
+    <div class="uk-width-medium-1-1 item-set-container" data-set-id="{{id}}">
+        <div class="uk-grid" data-uk-grid-margin>
+            <div class="uk-width-medium-1-10"></div>
+            <div class="uk-width-medium-6-10">
+                {{name}}
+            </div>
+            <div class="uk-width-medium-2-10">
+                <label>Set quantity</label>
+                <input class="md-input item-set-quantity" name="item_set_quantity[{{id}}]" value="1">
+            </div>
+
+        </div>
+        <hr class="md-hr uk-grid-divider">
+    </div>
+
 </script>
 
 

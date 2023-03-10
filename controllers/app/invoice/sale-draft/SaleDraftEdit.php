@@ -166,6 +166,8 @@ class SaleDraftEdit
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $set_ids = $_REQUEST['set_id'] ?? array();
+        $parts_numbers = $_REQUEST['part_number'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -185,6 +187,8 @@ class SaleDraftEdit
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "set_id" => $set_ids[$index] ?? 0,
+                "parts_number" => $parts_numbers[$index] ?? '',
                 "combined_stock_id" => '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
@@ -472,6 +476,12 @@ class SaleDraftEdit
             $sale_draft_item_instance->unit_id = $item['unit_id'];
             $sale_draft_item_instance->document_id = $this->document_id;
             $sale_draft_item_instance->vat_type = 'flat';
+
+            $sale_draft_item_instance->set_id = $item['set_id'];
+            $sale_draft_item_instance->parts_number = $item['parts_number'];
+            if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
+                $sale_draft_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
+            }
 
             $sale_draft_item_instance->create();
         }

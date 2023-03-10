@@ -24,6 +24,7 @@ trait DocumentDuplicateItemRemover
             $batches = $_REQUEST['batch'] ?? array();
             $warranty_days = $_REQUEST['warranty_day'] ?? array();
             $set_ids = $_REQUEST['set_id'] ?? array();
+            $parts_numbers = $_REQUEST['part_number'] ?? array();
 
 
             $item = array(
@@ -37,6 +38,7 @@ trait DocumentDuplicateItemRemover
                 "batch" => $batches[$index] ?? '',
                 "warranty_day" => $warranty_days[$index] ?? '',
                 "set_id" => $set_ids[$index] ?? '',
+                "part_number" => $parts_numbers[$index] ?? '',
 
             );
 
@@ -63,6 +65,7 @@ trait DocumentDuplicateItemRemover
         $_REQUEST['batch'] = array();
         $_REQUEST['warranty_day'] = array();
         $_REQUEST['set_id'] = array();
+        $_REQUEST['part_number'] = array();
 
         foreach ($data_list as $index => $item){
             foreach ($item as $key => $value){

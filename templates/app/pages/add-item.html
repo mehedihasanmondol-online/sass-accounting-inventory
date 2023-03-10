@@ -171,9 +171,8 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.parts_number.active">
-                                            <label>Part number</label>
-                                            <input class="md-input" type="text" name="parts_number">
+                                        <div class="uk-width-large-1-1 parsley-row" data-uk-tooltip="" title="Part number" ng-if="item_additional_fields.parts_number.active">
+                                            <input class="parts-number-tags" type="text" name="parts_number" placeholder="Part number">
                                         </div>
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.group.active">
                                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">

@@ -51,6 +51,9 @@ class SaleDraftCopyItemView extends SaleDraftItem {
         $this->rate = "invoice_draft_sale_items.rate";
         $this->vat_type = "invoice_draft_sale_items.vat_type";
         $this->flat_vat = "invoice_draft_sale_items.flat_vat";
+        $this->parts_number = "invoice_draft_sale_items.parts_number";
+        $this->set_quantity = "invoice_draft_sale_items.set_quantity";
+        $this->set_id = "invoice_draft_sale_items.set_id";
     }
 }
 

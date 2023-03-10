@@ -935,6 +935,10 @@ altair_documents  = {
 
         });
 
+        Models.tags_maker("#form_document_services .parts-number-tags",{
+
+
+        });
         Models.custom_selectize("#form_document_services .document-service-size",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
@@ -981,6 +985,7 @@ altair_documents  = {
                 let item_info = Models.custom_filter(list,"branch_item_id",value);
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                let this_part_number_selecter = Models.get_selectize_instance(this_service.find(".parts-number-tags"));
                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
                 let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".document-service-inventory-type"));
                 let new_created = false;
@@ -1059,6 +1064,22 @@ altair_documents  = {
                                             }
 
                                         }
+
+                                        if (this_part_number_selecter){
+                                            item_info.parts_number.split(",").forEach(function (item) {
+                                                if (item!==""){
+                                                    this_part_number_selecter.addOption({
+                                                        name:item,
+                                                        label:item,
+                                                        value:item
+                                                    });
+                                                    this_part_number_selecter.addItem(item);
+                                                }
+
+                                            })
+
+                                        }
+
 
 
 
@@ -1568,7 +1589,6 @@ altair_documents  = {
                 element: ".append-item-set-selectize",
                 key_name:"item_set",
                 onChange:function (value,instance) {
-                    console.log(value);
                     let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{value});
                     if (option){
                         altair_documents.add_item_set_by_scan(option.qrcode,$http,$scope.root);

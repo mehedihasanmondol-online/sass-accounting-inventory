@@ -1094,6 +1094,11 @@ Models.tags_maker = function(element,options = {}){
             persist: true,
             valueField: 'value',
             labelField: 'label',
+            plugins:{
+                'remove_button': {
+                    label: ''
+                }
+            },
             searchField: ['label','value','mobile'],
             create: function(input) {
                 return {

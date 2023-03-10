@@ -648,15 +648,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                         },options);
 
-                                        options = {
-                                            type:"item_part_number",
-                                            class_name:".part-number-chooser",
-                                            default_value: $scope.item.part_number_ids,
-                                            multiple:true
-                                        };
-                                        Models.tag_chooser($http,$scope,function (element) {
+                                        Models.tags_maker(".parts-number-tags",{});
 
-                                        },options);
+
 
 
 

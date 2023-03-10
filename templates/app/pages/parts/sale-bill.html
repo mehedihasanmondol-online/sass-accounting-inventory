@@ -2388,6 +2388,8 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
+
+
                 {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
@@ -2406,6 +2408,15 @@
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
+
+                {{#ifCond document_type_option '===' 'sale'}}
+                    {{#if software_info.item_additional_fields.parts_number.active}}
+                    <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Parts number">
+                        <input type="text" class="parts-number-tags" name="part_number[]" placeholder="Parts number">
+                    </div>
+                    {{/if}}
+                {{/ifCond}}
+
 
                 {{#ifCond document_type_option '===' 'purchase'}}
                     {{#if software_info.item_warranty}}

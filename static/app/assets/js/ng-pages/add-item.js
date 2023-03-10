@@ -169,22 +169,14 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                 },options);
 
                                 options = {
-                                    type:"item_part_number",
-                                    class_name:".part-number-chooser",
-                                    multiple:true
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-
-
-                                options = {
                                     type:"item_category",
                                     class_name:".category-chooser",
                                 };
                                 Models.tag_chooser($http,$scope,function (element) {
 
                                 },options);
+
+                                Models.tags_maker(".parts-number-tags",{});
 
 
                                 $(".notification-switch").on('ifChecked', function(event){

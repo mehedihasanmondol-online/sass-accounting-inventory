@@ -203,6 +203,27 @@ class SaleDraft extends Sale
         }
         $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
+        //// if item set feature on
+        if ($this->settings->item_set){
+            $item_set_ids = array();
+            foreach ($draft_document_custom_property_view->items as $item){
+                $item_set_ids[] = $item['set_id'];
+            }
+
+            if ($item_set_ids){
+                $items_sets = (new ItemSet($this->assistant->crud->connection))->get_multiple_item_item_sets($item_set_ids);
+
+                foreach ($items_sets as $item_set){
+                    $filter_items = $array_instance->filter_in_array($draft_document_custom_property_view->items,array("set_id"=>$item_set['id']),true,false,true);
+                    foreach ($filter_items as $index => $filter_item){
+                        $draft_document_custom_property_view->items[$index]['set_view'] = 1;
+                        $draft_document_custom_property_view->items[$index]['set_name'] = $item_set['name'];
+                        break;
+                    }
+
+                }
+            }
+        }
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleDraft\Model\SaleDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions);
 
@@ -230,6 +251,12 @@ class SaleDraft extends Sale
             $draft_item_instance->vat_type = 'flat';
             $draft_item_instance->vat = $item['vat'];
             $draft_item_instance->flat_vat = $item['flat_vat'];
+            $draft_item_instance->set_id = $item['set_id'];
+            $draft_item_instance->parts_number = $item['parts_number'];
+
+            if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
+                $draft_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
+            }
 
             $draft_item_instance->create();
         }

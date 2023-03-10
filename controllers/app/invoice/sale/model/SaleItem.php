@@ -37,6 +37,7 @@ trait SaleItemTrait{
     public $delivered_bonus_quantity = "";
     public $set_id = "";
     public $set_quantity = "";
+    public $parts_number = "";
 }
 
 class SaleItem
@@ -74,6 +75,7 @@ class SaleItemCopyView extends SaleItem {
         $this->vat_type = "invoice_sale_items.vat_type";
         $this->set_id = "invoice_sale_items.set_id";
         $this->set_quantity = "invoice_sale_items.set_quantity";
+        $this->parts_number = "invoice_sale_items.parts_number";
     }
 }
 
@@ -96,7 +98,6 @@ class SaleItemDocumentView extends SaleItem {
     public $name = "items.name";
     public $model_number = "items.model_number";
     public $delivery_time = "items.delivery_time";
-    public $parts_number = "items.parts_number";
     public $code = "items.code";
     public $qrcode = "items.qrcode";
     public $bangla_item_name = "items.bangla_item_name";
@@ -132,6 +133,7 @@ class SaleItemDocumentView extends SaleItem {
         $this->delivered_bonus_quantity = "invoice_sale_items.delivered_bonus_quantity";
         $this->set_id = "invoice_sale_items.set_id";
         $this->set_quantity = "invoice_sale_items.set_quantity";
+        $this->parts_number = "invoice_sale_items.parts_number";
     }
 }
 
