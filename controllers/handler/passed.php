@@ -71,6 +71,11 @@
         function add_courier(){
             return (new Courier())->add()->conclusion();
         }
+
+        function add_courier_areas(){
+            return (new CourierArea())->add()->conclusion();
+        }
+
         function add_product_section(){
             return (new ProductSection())->add()->conclusion();
         }

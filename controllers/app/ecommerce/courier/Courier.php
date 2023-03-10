@@ -287,7 +287,7 @@ class Courier
                 //update courier
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("couriers",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time','api_id','token','api_store_id')),
                     "condition_data" => array(
                         ":id" => $this->id
                     )

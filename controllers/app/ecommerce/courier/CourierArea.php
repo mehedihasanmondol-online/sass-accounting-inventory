@@ -15,6 +15,7 @@ class CourierArea
     use \App\CourierArea\Model\CourierAreaTrait;
 
     public $assigned;
+    public $areas = array();
 
     public function __construct($connection = null)
     {
@@ -76,11 +77,10 @@ class CourierArea
 
     }
     public function is_area_exist(){
-        $sql = " where area_id = :area_id and rule_id = :rule_id and courier_id = :courier_id and active != :active ";
+        $sql = " where area_id = :area_id  and courier_id = :courier_id and active != :active ";
 
         $sql_data = array(
             ":area_id" => $this->area_id,
-            ":rule_id" => $this->rule_id,
             ":courier_id" => $this->courier_id,
             ":active" => 2,
         );
@@ -93,12 +93,115 @@ class CourierArea
         return $this->assistant->crud->retriever("courier_areas","id",$sql,$sql_data);
 
     }
+    public function save_items(){
+        $pricing_area_item_instance = new CourierArea($this->assistant->crud->connection);
+        foreach ($this->areas as $index => $item){
+            $pricing_area_item_instance->rule_id = $item['rule'];
+            $pricing_area_item_instance->area_id = $item['area'];
+            $pricing_area_item_instance->api_id = $item['api_id'];
+            $pricing_area_item_instance->courier_id = $this->courier_id;
+            if ($pricing_area_item_instance->is_area_exist()){
+                throw new Exception("Area exist ".($index + 1)." no. line");
+            }
+
+            $pricing_area_item_instance->time = $this->assistant->time->current_time_stamp();
+            $pricing_area_item_instance->active = 1;
+            $pricing_area_item_instance->create();
+        }
+        return true;
+    }
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+            $this->form_item_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->save_items();
+                //save activity
+                $debugger_instance->data['id'] = $this->id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_validation($update_areas=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $areas = [
+            'area' => 'array',
+            'area.*' => 'required',
+            'rule' => 'array',
+            'rule.*' => 'required',
+        ];
+        $areas = array_merge($areas,$update_areas);
+
+        $validation = $validation_instance->validate($areas,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->active = 0;
+        $this->courier_id = $_REQUEST['courier_id'] ?? $this->courier_id;
+        $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
+
+        return true;
+    }
+
+    public function form_item_data_collection(){
+        $this->areas = array();
+        foreach ($_REQUEST['area'] as $index => $area){
+            $this->areas[] = array(
+                "area" => $area,
+                "rule" => $_REQUEST['rule'][$index],
+                "api_id" => $this->api_id,
+            );
+        }
+
+        return true;
+    }
+
 
     public function update(){
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->form_data_validation();
+            $validation_result = $this->edit_form_data_validation();
             if (!$validation_result->status){
                 $debugger_instance->merge_issues_from_other($validation_result);
                 return $debugger_instance;
@@ -109,7 +212,7 @@ class CourierArea
             $this->update_properties($_REQUEST['id'] ?? $this->id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->form_data_collection();
+            $this->edit_form_data_collection();
 
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
             $name_exist = $this->is_area_exist();
@@ -127,7 +230,7 @@ class CourierArea
                 //update courier area
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("courier_areas",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time','api_id')),
                     "condition_data" => array(
                         ":id" => $this->id
                     )
@@ -152,7 +255,7 @@ class CourierArea
 
 
 
-    public function form_data_validation($update_areas=array()){
+    public function edit_form_data_validation($update_areas=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $areas = [
@@ -175,7 +278,7 @@ class CourierArea
         return $debugger_instance;
     }
 
-    public function form_data_collection(){
+    public function edit_form_data_collection(){
 
         $this->active = 0;
         $this->area_id = $_REQUEST['area_id'] ?? $this->area_id;
@@ -201,6 +304,29 @@ class CourierArea
     public function create(){
         $save = $this->assistant->crud->creator("courier_areas",$this->assistant->crud->prepare_insert_data($this->model,$this));
         return $save;
+    }
+
+    public function delete($id){
+        $debugger = new Debugger();
+        try{
+            $this->assistant->crud->modifier("courier_areas","where id = :id",array(
+                "updates" => array(
+                    "active" => 2
+                ),
+                "condition_data" => array(
+                    ":id" => $id
+                )
+            ));
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
     }
 
 }

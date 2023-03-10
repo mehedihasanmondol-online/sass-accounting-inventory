@@ -224,6 +224,7 @@ var urls = {
     add_courier:{"url":"/add-courier","page":"add-courier"},
     edit_courier:{"url":"/edit-courier/:id","page":"edit-courier"},
     edit_courier_area:{"url":"/edit-courier-area/:id","page":"edit-courier-area"},
+    add_courier_area:{"url":"/add-courier-areas/:id","page":"add-courier-areas"},
     courier:{"url":"/courier/:id","page":"courier"},
     couriers:{"url":"/couriers","page":"data-table"},
 

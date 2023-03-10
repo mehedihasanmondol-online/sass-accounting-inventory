@@ -19,13 +19,18 @@
 
                                                 <li>
                                                     <div class="md-list-content">
-                                                        <span class="md-list-heading">Rules</span>
+                                                        <span class="md-list-heading">Rules
+                                                            <a data-uk-tooltip="" title="Add more areas" href="add-courier-areas/((courier.id))" class="uk-float-right uk-display-inline-block"><i class="material-icons md-icon">add</i> </a>
+                                                        </span>
+
+
                                                         <ul class="md-list">
                                                             <li ng-repeat="area in courier.areas">((area.area_name)) =>
                                                                 <a href="courier-pricing-rule/((area.rule_id))">
                                                                 ((area.rule_name))
                                                                 </a>
                                                                 <a href="edit-courier-area/((area.id))"><i class="material-icons md-icon">create</i> </a>
+                                                                <i class="material-icons md-icon" data-ng-click="delete_area(area.id)">delete</i>
                                                             </li>
                                                         </ul>
                                                     </div>

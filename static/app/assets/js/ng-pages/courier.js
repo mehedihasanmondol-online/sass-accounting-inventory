@@ -3,7 +3,19 @@ app.register.controller("courier",['$scope','$http','$rootScope','service','$loc
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","courier_info",function (data) {
             $scope.courier = data;
+
             // console.log(data);
         },["'"+$routeParams.id+"'",1]);
+
+        $scope.delete_area = function (id) {
+            Models.deleter($http,$rootScope,"courier_areas",id,function (data) {
+                if (data.status){
+                    Models.notify("Delete done");
+                    $route.reload();
+                }
+            })
+
+        };
+
     })
 }]);
