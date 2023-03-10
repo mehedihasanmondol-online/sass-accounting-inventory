@@ -39,8 +39,8 @@
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="User">
-                            <select class="end-user-finder double-selectize-height" name="user_id">
-                                <option value="">User</option>
+                            <select class="user-selector double-selectize-height" name="user_id">
+                                <option value="">Customer</option>
                             </select>
                         </div>
 
@@ -177,7 +177,21 @@
 
                     </table>
                 </div>
-                <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                <div class="uk-grid signature-line" data-uk-grid-margin="">
+                    <div class="uk-width-medium-3-10 uk-margin-medium-top signature-box">
+                        <div class="signature">
+                            <div class='signature-text uk-text-center' >
+                                <span class="uk-display-block"></span>
+                            </div>
+                            <p class="uk-text-center uk-text-small">Signature</p>
+                        </div>
+                    </div>
+                    <div class="uk-width-medium-7-10 uk-margin-top ">
+                        <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+
+                    </div>
+
+                </div>
             </div>
             <div ng-if="!report_switch">
                 <h3 class="uk-text-center">Loading...</h3>

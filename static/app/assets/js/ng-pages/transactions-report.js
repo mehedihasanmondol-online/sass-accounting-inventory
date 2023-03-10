@@ -183,6 +183,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             });
 
 
+
                             Models.controller_finder($http,$rootScope,{
                                 element:".reference-selectize",
                                 key_name:"reference",
@@ -231,6 +232,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                             },options);
 
+
                             Models.end_user_finder($http,$rootScope,{
                                 onInitialize:function (instance) {
                                     instance.addOption({
@@ -249,6 +251,27 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                     }
                                 }
                             });
+
+                            Models.customer_vendor_finder($http,$rootScope,{
+                                key_name:'customer',
+                                user_type:'customer',
+                                element:".user-selector",onInitialize:function (instance) {
+                                    instance.addOption({
+                                        label:"All",
+                                        value:"all",
+                                        name:"All",
+                                        address:"",
+                                        user_type:"",
+                                        mobile:""
+
+                                    });
+
+                                    instance.setValue('all');
+                                    if (user_id !== undefined){
+                                        instance.setValue(user_id);
+                                    }
+                                }
+                            },$scope);
 
                             Models.branch_finder($http,$rootScope,{
                                 element:".report-branch-selectize",

@@ -513,8 +513,8 @@ class TransactionReport
             if ($this->user_ids){
                 $profile_instance->update_properties($this->user_ids[0]);
 
-                $report_info .= "<p>Contact: ".$profile_instance->name;
-                $report_info_array[] = "Contact: ".$profile_instance->name;
+                $report_info .= "<p>".($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
+                $report_info_array[] = ($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
             }
 
             if (!$this->party_statement_report){
