@@ -215,10 +215,10 @@
         </td>
         <td>{{readable_number subjective_starting_balance 0}}</td>
         <td></td>
-        <td>{{readable_number starting_debit 0}} {{../currency}}</td>
-        <td>{{readable_number starting_credit 0}} {{../currency}}</td>
+        <td>{{readable_number starting_debit 0}}{{../currency}}</td>
+        <td>{{readable_number starting_credit 0}}{{../currency}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number starting_balance 0}} {{../currency}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number starting_balance 0}}{{../currency}}</span>
         </td>
     </tr>
     {{#each rows}}
@@ -234,12 +234,12 @@
         </td>
         <td>
             {{#ifCond unit_amount '!==' 0}}
-            {{readable_number unit_amount 0}} {{../../currency}}
+            {{readable_number unit_amount 0}}{{../../currency}}
             {{/ifCond}}
         </td>
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{readable_number amount 0}} {{../../currency}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{readable_number amount 0}} {{../../currency}} {{/ifCond}}</td>
-        <td class="uk-text-right line-amount"> {{readable_number line_balance 0}} {{../../currency}}</td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{readable_number amount 0}}{{../../currency}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{readable_number amount 0}}{{../../currency}} {{/ifCond}}</td>
+        <td class="uk-text-right line-amount"> {{readable_number line_balance 0}}{{../../currency}}</td>
 
 
     </tr>
@@ -253,10 +253,10 @@
         <td></td>
         <!--<td class="debit">{{readable_number total_debit 0}} {{../currency}}</td>-->
         <!--<td class="credit">{{readable_number total_credit 0}} {{../currency}}</td>-->
-        <td class="uk-text-bold">{{readable_number ending_debit 0}} {{../currency}}</td>
-        <td class="uk-text-bold">{{readable_number ending_credit 0}} {{../currency}}</td>
+        <td class="uk-text-bold">{{readable_number ending_debit 0}}{{../currency}}</td>
+        <td class="uk-text-bold">{{readable_number ending_credit 0}}{{../currency}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number ending_balance 0}} {{../currency}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number ending_balance 0}}{{../currency}}</span>
         </td>
     </tr>
 
