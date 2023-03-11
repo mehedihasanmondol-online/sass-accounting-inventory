@@ -266,9 +266,9 @@
                                         </span>
 
                                     </td>
-                                    <td class="uk-text-right">((row.cogs | readable_number)) ((currency))</td>
-                                    <td class="uk-text-right">((row.gross_profit | readable_number)) ((currency))</td>
-                                    <td class="uk-text-right">((row.line_total | readable_number)) ((currency))</td>
+                                    <td class="uk-text-right">((row.cogs | readable_number))((currency))</td>
+                                    <td class="uk-text-right">((row.gross_profit | readable_number))((currency))</td>
+                                    <td class="uk-text-right">((row.line_total | readable_number))((currency))</td>
                                 </tr>
 
 
@@ -319,9 +319,9 @@
             {{/if}}
         </td>
 
-        <td class="uk-text-right">{{readable_number cogs 1}} {{currency}}</td>
-        <td class="uk-text-right">{{readable_number gross_profit 1}} {{currency}}</td>
-        <td class="uk-text-right">{{readable_number line_total 1}} {{currency}}</td>
+        <td class="uk-text-right">{{readable_number cogs 1}}{{currency}}</td>
+        <td class="uk-text-right">{{readable_number gross_profit 1}}{{currency}}</td>
+        <td class="uk-text-right">{{readable_number line_total 1}}{{currency}}</td>
     </tr>
     {{/each}}
 </script>

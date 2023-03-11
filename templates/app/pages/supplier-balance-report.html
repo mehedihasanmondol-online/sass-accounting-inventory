@@ -74,7 +74,7 @@
                     <div class="uk-text-center md-bg-grey-100 uk-margin-top calculation-summery">
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Business due</span>
-                            <span class="uk-display-block md-24">((equation.total_due | readable_number)) ((currency))</span>
+                            <span class="uk-display-block md-24">((equation.total_due | readable_number))((currency))</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"> </span>
@@ -82,7 +82,7 @@
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Business advance</span>
-                            <span class="uk-display-block md-24">((equation.total_advance | readable_number)) ((currency))</span>
+                            <span class="uk-display-block md-24">((equation.total_advance | readable_number))((currency))</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"></span>
@@ -90,7 +90,7 @@
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Net to be paid out</span>
-                            <span class="uk-display-block md-24">((equation.net_balance | readable_number)) ((currency))</span>
+                            <span class="uk-display-block md-24">((equation.net_balance | readable_number))((currency))</span>
                         </div>
 
 
@@ -114,13 +114,13 @@
                                 <td>((row.name))</td>
                                 <td>((row.contact_person))</td>
                                 <td>((row.mobile))</td>
-                                <td class="uk-text-right">((row.balance | readable_number)) ((currency))</td>
+                                <td class="uk-text-right">((row.balance | readable_number))((currency))</td>
                             </tr>
                             <tr class="footer-row total-row">
                                 <td class="uk-text-bold">Total</td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold uk-text-right">((equation.net_balance | readable_number)) ((currency))</td>
+                                <td class="uk-text-bold uk-text-right">((equation.net_balance | readable_number))((currency))</td>
 
 
                             </tr>
@@ -161,7 +161,7 @@
         <td>{{name}}</td>
         <td>{{contact_person}}</td>
         <td>{{mobile}}</td>
-        <td class="uk-text-right">{{readable_number balance 0}} {{currency}}</td>
+        <td class="uk-text-right">{{readable_number balance 0}}{{currency}}</td>
     </tr>
     {{/each}}
 </script>
