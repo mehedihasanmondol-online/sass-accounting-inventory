@@ -19,12 +19,22 @@ app.register.controller("import_courier",['$scope','$http','$rootScope','service
                 Models.custom_selectize(".courier-api-area-selectize",{
                     onInitialize:function () {
                         let instance = this;
-                        response.data.areas.forEach(function (item) {
-                            instance.addOption({label:item.name,value:item.id})
 
-                        });
                     }
                 });
+
+                $scope.set_areas = function(){
+                    Models.get_selectize_instance(".courier-api-area-selectize").clearOptions();
+                    Models.request_sender($http,"get","courier_api_areas",function (response) {
+                        response.data.forEach(function (item) {
+                            Models.get_selectize_instance(".courier-api-area-selectize").addOption({label:item.name,value:item.id})
+
+                        });
+                    },["'"+$("[name='token']").val()+"'"]);
+
+                };
+
+
 
                 Models.init_requirement();
             });

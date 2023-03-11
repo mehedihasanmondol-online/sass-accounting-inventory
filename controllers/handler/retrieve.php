@@ -2150,11 +2150,31 @@
             $response = new Debugger();
             $response->data = array(
                 "apis" => (new CourierAutoTransaction())->APIs,
-                "areas" => (new RedExCourier())->get_areas(),
             );
             $response->status = 1;
             return $response->conclusion();
         }
+
+        function courier_api_areas($token){
+            $response = new Debugger();
+            $redex_courier = new RedExCourier();
+            $redex_courier->access_token = $token;
+            try{
+                if ($token){
+                    $response->data = $redex_courier->get_areas();
+                }
+                else{
+                    $response->add_message("Enter token first");
+                }
+
+            }catch (Exception $exception){
+                $response->add_error($exception->getMessage());
+            }
+
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
         function courier_reconciliations(){
             return (new CourierReconciliation())->get_report()->conclusion();
         }

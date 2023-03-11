@@ -24,7 +24,7 @@ class RedExCourier
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
-        $this->access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzgwODY1ODQsImlzcyI6Ilp5SW05bGZvT0hrQ1U2V0hncHdlOUZpakRUN1FzQXpnIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.BpQpwpinAsPS_WuW4F-H9QCkcrNAvVsvRSKx1teiDbY";
+//        $this->access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzgwODY1ODQsImlzcyI6Ilp5SW05bGZvT0hrQ1U2V0hncHdlOUZpakRUN1FzQXpnIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.BpQpwpinAsPS_WuW4F-H9QCkcrNAvVsvRSKx1teiDbY";
 
     }
     public function get_access_token(){
