@@ -53,10 +53,10 @@ class Courier
     public function update_properties_by_api_id($api_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Courier\Model\CourierView());
         $sql = "
-        where couriers.api_id = :api_id and couriers.active = :active";
+        where couriers.api_id = :api_id and couriers.active != :active";
         $data = array(
             ":api_id" => $api_id,
-            ":active" => 1,
+            ":active" => 2,
         );
 
         $result = $this->assistant->crud->retriever("couriers",$columns,$sql,$data);
