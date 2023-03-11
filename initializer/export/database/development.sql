@@ -3,7 +3,7 @@
 -- Host: localhost	Database: accounting_inventory
 -- ------------------------------------------------------
 -- Server version 	5.5.5-10.1.33-MariaDB
--- Date: Sat, 11 Mar 2023 14:38:44 +0600
+-- Date: Sat, 11 Mar 2023 14:42:50 +0600
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -6821,4 +6821,4 @@ COMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on: Sat, 11 Mar 2023 14:38:46 +0600
+-- Dump completed on: Sat, 11 Mar 2023 14:42:54 +0600
