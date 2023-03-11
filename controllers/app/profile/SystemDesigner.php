@@ -195,10 +195,15 @@ class SystemDesigner extends Profile
                 /// update profile
                 parent::update();
 
+                $exclude_columns = array('time');
+                if ($this->user_id == $this->assistant->client->logged_user_id()){
+                    $exclude_columns = array("time","login_expire_day","login_expire_switch","login_expire_date");
+                }
+
                 //update admin
                 $sql = "where user_id = :user_id ";
                 $this->assistant->crud->modifier("system_designers",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,$exclude_columns),
                     "condition_data" => array(
                         ":user_id" => $this->user_id
                     )
@@ -374,9 +379,15 @@ class SystemDesigner extends Profile
         $this->address = $_REQUEST['address'] ?? $this->address;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->login_schedule_switch = $_REQUEST['login_schedule_switch'] ?? $this->login_schedule_switch;
+        $this->login_expire_switch = $_REQUEST['login_expire_switch'] ?? $this->login_expire_switch;
         $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
+        $this->login_expire_day = $_REQUEST['login_expire_day'] ?? $this->login_expire_day;
+
+        if ($this->login_expire_switch){
+            $this->login_expire_date = $this->assistant->time->next_time($this->login_expire_day,0,0,"Y-m-d");
+        }
 
 
         /// password encripted by md5

@@ -48,7 +48,7 @@
                                             <label for="user_name">Name</label>
                                             <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
                                         </div>
-                                        <div class="uk-width-medium-1-2">
+                                        <div class="uk-width-medium-1-2 uk-hidden">
                                             <label for="member_id">Member id</label>
                                             <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
                                         </div>
@@ -173,6 +173,22 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="uk-width-medium-1-2" ng-if="basic_info.logged_user_id !== user.user_id && controller_type==='system_designer'">
+                                            <div class="uk-form-row login-expire">
+                                                <div class="uk-form-row login-expire">
+                                                    <input ng-if="user.login_expire_switch == '1'" type="checkbox" checked data-switchery value="1" name="login_expire_switch">
+                                                    <input ng-if="user.login_expire_switch !== '1'" type="checkbox" data-switchery value="1" name="login_expire_switch">
+                                                    <label class="inline-label">Login expire</label>
+
+                                                    <div class="login-expire-container uk-hidden uk-margin-top">
+                                                        <label for="login_expire_day">Expire after day</label>
+                                                        <input class="md-input" type="tel" id="login_expire_day" name="login_expire_day" value="((user.login_expire_day))"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                     </div>
                                     <div class="uk-grid uk-hidden-small" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">

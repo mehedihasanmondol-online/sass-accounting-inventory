@@ -157,6 +157,23 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                                 });
 
+                                if (Number($scope.user.login_expire_switch)){
+                                    $(".login-expire-container").removeClass("uk-hidden");
+                                }
+
+                                $(".login-expire [data-switchery]").change(function () {
+                                    let status = $(this).prop("checked");
+                                    if (status){
+
+                                        $(".login-expire-container").removeClass("uk-hidden");
+                                    }
+                                    else{
+                                        $(".login-expire-container").addClass("uk-hidden");
+                                    }
+
+                                });
+
+
                                 if ($scope.controller_type === "referrer"){
                                     let wraper = $("[data-dynamic-fields]");
                                     let template = $("#field_template_modal").html() || '';

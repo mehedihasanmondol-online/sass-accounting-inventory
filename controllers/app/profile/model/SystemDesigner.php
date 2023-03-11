@@ -25,6 +25,9 @@ trait SystemDesignerTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
+    public $login_expire_day = "";
+    public $login_expire_switch = "";
+    public $login_expire_date = "";
 }
 class SystemDesigner{
     use SystemDesignerTrait;
@@ -73,6 +76,9 @@ class SystemDesignerView extends SystemDesigner {
         $this->signature_switch = "system_designers.signature_switch";
         $this->time = "system_designers.time";
         $this->login_schedule = "system_designers.login_schedule";
+        $this->login_expire_day = "system_designers.login_expire_day";
+        $this->login_expire_switch = "system_designers.login_expire_switch";
+        $this->login_expire_date = "system_designers.login_expire_date";
 
     }
 }

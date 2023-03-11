@@ -56,6 +56,7 @@ class Login
 
                         $user_info = $profile_instance->user_info($user_id);
                         $find['login_schedule_switch'] = $user_info['login_schedule_switch'] ?? 0;
+                        $find['login_expire_switch'] = $user_info['login_expire_switch'] ?? 0;
 
                         /// check login schedule
                         if ($find['login_schedule_switch']){
@@ -126,6 +127,15 @@ class Login
                                 return $debugger_instance;
                             }
                         }
+
+                        /// check login expire switch is on
+                        if ($find['login_expire_switch']){
+                            if (date("Y-m-d") > $user_info['login_expire_date']){
+                                $debugger_instance->add_message("Sorry, Your login session has been expired!");
+                                return $debugger_instance;
+                            }
+                        }
+
 
 
                         $_SESSION['logged_user_id'] = $user_id;

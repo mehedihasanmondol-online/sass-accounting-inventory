@@ -205,6 +205,17 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                 }
 
                             });
+                            $(".login-expire [data-switchery]").change(function () {
+                                let status = $(this).prop("checked");
+                                if (status){
+
+                                    $(".login-expire-container").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $(".login-expire-container").addClass("uk-hidden");
+                                }
+
+                            });
 
 
                         });
