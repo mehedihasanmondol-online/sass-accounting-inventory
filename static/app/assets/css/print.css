@@ -176,5 +176,9 @@
         padding: 0 !important;
     }
 
+    .uk-table{
+        white-space: initial !important;
+    }
+
 
 }
