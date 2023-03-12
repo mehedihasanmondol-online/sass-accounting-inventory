@@ -88,6 +88,8 @@
                                     <td>
                                         <input type="checkbox" checked value="((row.document_id))" data-md-icheck name="challan_document_ids[]" />
                                         <label for="((row.document_id))" class="inline-label"></label>
+
+                                        <input type="hidden" name="charge[((row.document_id))]" value="((row.charge))">
                                     </td>
 
                                 </tr>

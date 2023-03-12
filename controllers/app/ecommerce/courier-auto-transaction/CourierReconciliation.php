@@ -100,7 +100,8 @@ class CourierReconciliation
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
                 $parcel_details = $redex->get_parcel_details($item['tracking_id']);
                 $debugger->data[$index]['status'] = $parcel_details['status'];
-                $debugger->data[$index]['charge'] = $parcel_details['charge'];
+//                $debugger->data[$index]['charge'] = $parcel_details['charge'];
+                $debugger->data[$index]['charge'] = 80;
                 $debugger->data[$index]['delivery_area'] = $parcel_details['delivery_area'];
                 $debugger->data[$index]['cash_collection_amount'] = $parcel_details['cash_collection_amount'];
                 $debugger->data[$index]['parcel_weight'] = $parcel_details['parcel_weight'];
@@ -161,9 +162,14 @@ class CourierReconciliation
 
                     new MysqlTransaction(function ($transaction) use($challan_instance,$sale_invoice,$receipt,$redex_wallet_account,$document_id,&$debugger){
                         $this->assistant->crud->connection = $transaction->connection;
+                        $challan_instance->assistant->crud->connection = $transaction->connection;
+                        $sale_invoice->assistant->crud->connection = $transaction->connection;
+                        $receipt->assistant->crud->connection = $transaction->connection;
+
                         $challan_instance->update_properties($document_id);
                         if ($challan_instance->assigned and !$challan_instance->courier_api_confirmation){
 
+                            $courier_charge = $_REQUEST['charge'][$document_id];
                             $_REQUEST['note'] = "Paid by".$this->api_name." courier reconciliation";
                             $_REQUEST['bank_id'] = $redex_wallet_account;
                             // save invoice paid when reconciliation type is delivered
@@ -183,7 +189,7 @@ class CourierReconciliation
                                 $challan_instance->sale_document_info->update_properties($challan_instance->document_id_of);
                                 $challan_items = (new DeliveryChallanItem($this->assistant->crud->connection))->get_delivery_challan_items($document_id);
 
-                                
+
                                 $_REQUEST['rate'] = array();
                                 $_REQUEST['branch_item_id'] = array();
                                 $_REQUEST['challan_id'] = array();
@@ -228,16 +234,47 @@ class CourierReconciliation
                                     }
                                 }
                                 else{
+
                                     $receipt->update_properties($challan_instance->expense_document_id);
                                     if ($receipt->assigned){
-                                        $_REQUEST['amount'] = $receipt->get_net_payable_amount();
-                                        $_REQUEST['document_id'] = $challan_instance->expense_document_id;
-                                        if ($receipt->get_net_payable_amount() > 0){
-                                            $payment = (new Payment($this->assistant->crud->connection))->add();
-                                            if (!$payment->status){
-                                                $debugger->merge_issues_from_other($payment);
+
+                                        /// when delivery charge is change by courier authority then delete initial created expense and create new expense
+                                        if ($this->assistant->number->amount($receipt->net_payable_amount) != $courier_charge){
+                                            $receipt->delete($challan_instance->expense_document_id);
+
+                                            $courier_instance = new Courier($this->assistant->crud->connection);
+                                            $courier_instance->update_properties_by_api_id($this->api_id);
+                                            $challan_document_instance = new Document($this->assistant->crud->connection);
+                                            $challan_document_instance->update_properties($document_id);
+                                            $challan_instance->member_id = $challan_document_instance->member_id;
+                                            $challan_instance->courier_access_token = $courier_instance->token;
+
+                                            $create_expense = $challan_instance->create_courier_expense($courier_charge);
+                                            if (!$create_expense->status){
+                                                $debugger->merge_issues_from_other($create_expense);
+
+                                            }
+                                            else{
+                                                $receipt->update_properties($create_expense->data);
+                                                $challan_instance->expense_document_id = $create_expense->data;
+                                            }
+
+
+
+
+                                        }
+
+                                        if (!$debugger->issue_found()) {
+                                            $_REQUEST['amount'] = $receipt->get_net_payable_amount();
+                                            $_REQUEST['document_id'] = $challan_instance->expense_document_id;
+                                            if ($receipt->get_net_payable_amount() > 0) {
+                                                $payment = (new Payment($this->assistant->crud->connection))->add();
+                                                if (!$payment->status) {
+                                                    $debugger->merge_issues_from_other($payment);
+                                                }
                                             }
                                         }
+
                                     }
                                     else{
                                         $debugger->add_error("Courier expense receipt document not found");
@@ -258,6 +295,7 @@ class CourierReconciliation
 
                         }
 
+                        return true;
                     },function ($transaction) use(&$debugger){
                         $debugger->add_error($transaction->error);
                     });

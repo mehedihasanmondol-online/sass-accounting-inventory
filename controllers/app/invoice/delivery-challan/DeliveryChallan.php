@@ -405,23 +405,28 @@ class DeliveryChallan
 
     }
 
-    public function create_courier_expense(){
+    public function create_courier_expense($charge=0){
         $debugger = new Debugger();
         $redex = new RedExCourier($this->assistant->crud->connection,$this->courier_access_token);
+
+        $charge = $charge ? $charge : $redex->get_parcel_details($this->tracking_id)['charge'];
 
         $note = "RedEx courier charge against ";
         $note .= "<a href='invoice/challan/".$this->document_id."'>".$this->member_id."</a> By auto generate";
         $_REQUEST['issue_date'] = date("Y-m-d");
         $_REQUEST['note'] = $note;
         $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_courier_charge"));
-        $_REQUEST['amount'] = array($redex->get_parcel_details($this->tracking_id)['charge']);
+
+        $_REQUEST['amount'] =  array($charge);
         $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
         $receipt = $receipt_instance->add();
+
         if (!$receipt->status){
             $debugger->merge_issues_from_other($receipt);
         }
         else{
             $debugger->status = 1;
+            $debugger->data = $receipt_instance->document_id;
         }
         $this->update_challan($this->document_id,array(
             "expense_document_id" => $receipt_instance->document_id
@@ -772,10 +777,11 @@ class DeliveryChallan
         left join documents as invoice_document on invoice_document.document_id = invoice_delivery_challans.document_id_of 
         left join profiles on profiles.user_id = documents.receiver_id 
         where invoice_delivery_challans.courier_api_confirmation = :pending and couriers.api_id = :api_id 
-        and invoice_delivery_challans.tracking_id != :tracking_id
+        and invoice_delivery_challans.tracking_id != :tracking_id and documents.active != :delete
         limit $limit
         ";
         $data = array(
+            ":delete" => 2,
             ":pending" => 0,
             ":tracking_id" => "",
             ":api_id" => $courier_api_id,
