@@ -199,7 +199,7 @@ class DeliveryChallan
         );
 
         if ($result['courier_api_id'] == 1 and $result['tracking_id']){
-            $result['tracking_url'] = (new RedExCourier($this->assistant->crud->connection))->get_tracking_url($result['tracking_id']);
+            $result['tracking_url'] = (new RedExCourier($this->assistant->crud->connection,$result['courier_token']))->get_tracking_url($result['tracking_id']);
         }
 
 
@@ -407,8 +407,7 @@ class DeliveryChallan
 
     public function create_courier_expense(){
         $debugger = new Debugger();
-        $redex = new RedExCourier($this->assistant->crud->connection);
-        $redex->access_token = $this->courier_access_token;
+        $redex = new RedExCourier($this->assistant->crud->connection,$this->courier_access_token);
 
         $note = "RedEx courier charge against ";
         $note .= "<a href='invoice/challan/".$this->document_id."'>".$this->member_id."</a> By auto generate";
@@ -473,10 +472,8 @@ class DeliveryChallan
                 $parcel_meta->add_parcel_item($item['name'],$category,$item['rate'] * $item['quantity']);
             }
 
-            $redex = new RedExCourier($this->assistant->crud->connection);
-            $redex->access_token = $courier_instance->token;
             $this->courier_access_token = $courier_instance->token;
-            return $redex->create_parcel($parcel_meta->get_meta());
+            return (new RedExCourier($this->assistant->crud->connection,$courier_instance->token))->create_parcel($parcel_meta->get_meta());
         }
         else{
             return "";

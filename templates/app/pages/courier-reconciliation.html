@@ -30,10 +30,19 @@
                 <form class="save-reconciliation" data-ng-submit="save_reconciliation()">
                     <input type="hidden" name="api_id" value="((api_id))"/>
                     <div class="details report-view-table">
-                        <div class="uk-grid" data-uk-grid-margin="">
-                            <div class="uk-width-medium-1-2">
-                                <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+                        <div class="uk-grid uk-margin-large-bottom" data-uk-grid-margin="">
 
+                            <!--<div class="uk-width-medium-1-2">-->
+                                <!--<div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">-->
+
+                                <!--</div>-->
+                            <!--</div>-->
+                            <div class="uk-width-medium-1-2 uk-container-center uk-text-center ">
+                                <div class="md-btn-group type" data-uk-button-radio="{target:'.md-btn'}">
+                                    <a href="courier-reconciliation/delivered" class="md-btn md-btn-wave waves-effect waves-button ((status | if : 'uk-active' : 'delivered' : ''))" data-type="delivered" style="min-width: auto;">Delivered</a>
+                                    <a href="courier-reconciliation/partial-delivered" class="md-btn md-btn-wave waves-effect waves-button ((status | if : 'uk-active' : 'partial-delivered' : ''))" data-type="partial-delivered" style="min-width:auto">Partial delivered</a>
+                                    <a href="courier-reconciliation/returned" class="md-btn md-btn-wave waves-effect waves-button ((status | if : 'uk-active' : 'returned' : ''))" data-type="returned" style="min-width:auto">Returned</a>
+                                    <a href="courier-reconciliation/rejected" class="md-btn md-btn-wave waves-effect waves-button ((status | if : 'uk-active' : 'rejected' : ''))" data-type="rejected" style="min-width:auto">Rejected</a>
                                 </div>
                             </div>
 
@@ -104,7 +113,7 @@
                 <h3 class="uk-text-center">Loading...</h3>
             </div>
             <div ng-if="report_switch && !rows.length">
-                <h3 class="uk-text-center">No new courier API delivered</h3>
+                <h3 class="uk-text-center">No new courier API ((status))</h3>
             </div>
 
 

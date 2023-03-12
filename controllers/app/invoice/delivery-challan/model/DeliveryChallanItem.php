@@ -85,6 +85,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
         $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
         $this->quantity = "invoice_delivery_challan_items.quantity";
+        $this->rate = "invoice_delivery_challan_items.rate";
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->document_id = "invoice_delivery_challan_items.document_id";
         $this->flat_quantity = "invoice_delivery_challan_items.flat_quantity";

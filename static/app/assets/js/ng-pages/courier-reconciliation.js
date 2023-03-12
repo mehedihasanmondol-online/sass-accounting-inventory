@@ -6,6 +6,7 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
     let visible_columns = [];
 
     let loaded = 0;
+    $scope.status = $routeParams.status || 'delivered';
 
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
@@ -15,7 +16,10 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                     $scope.total = 0;
                     $scope.total_data = {};
                     let other = {
-                        form_name:".report-form"
+                        form_name:".report-form",
+                        data:{
+                            type: $scope.status
+                        }
                     };
                     Models.request_sender($http,"get","courier_reconciliations",function (response) {
                         $scope.report_switch = 1;
@@ -53,7 +57,10 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
 
                 $scope.save_reconciliation = function(){
                     let other = {
-                        form_name:".save-reconciliation"
+                        form_name:".save-reconciliation",
+                        data:{
+                            type: $scope.status
+                        }
                     };
                     Models.request_sender($http,"post","save_courier_reconciliation",function (response) {
                         if (response.status){

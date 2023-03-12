@@ -55,7 +55,8 @@ class CourierAutoTransaction
         $tag_instance = new Tag($this->assistant->crud->connection);
         $courier_instance = new Courier($this->assistant->crud->connection);
 
-        $api_areas = (new RedExCourier($this->assistant->crud->connection))->get_areas();
+        $redex_instance = new RedExCourier($this->assistant->crud->connection,$this->token);
+        $api_areas = $redex_instance->get_areas();
 
         $_REQUEST['area'] = array();
         $_REQUEST['rule'] = array();
@@ -97,7 +98,7 @@ class CourierAutoTransaction
         }
 
         $pickup_store_id = 0;
-        $get_pickup_stores = (new RedExCourier($this->assistant->crud->connection))->get_pickup_stores();
+        $get_pickup_stores = $redex_instance->get_pickup_stores();
         $filter_store = (new ArrayAction())->filter_in_array($get_pickup_stores,array(),false,false,false,true);
         if ($filter_store){
             $pickup_store_id = $filter_store['id'];
@@ -109,7 +110,7 @@ class CourierAutoTransaction
             $store_meta->phone = $this->pickup_store_phone;
             $store_meta->address = $this->pickup_store_address;
 
-            $pickup_store_id = (new RedExCourier($this->assistant->crud->connection))->create_pickup_store($store_meta->get_meta());
+            $pickup_store_id = $redex_instance->create_pickup_store($store_meta->get_meta());
 
         }
 

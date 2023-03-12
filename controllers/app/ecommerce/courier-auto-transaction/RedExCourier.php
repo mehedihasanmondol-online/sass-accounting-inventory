@@ -20,12 +20,17 @@ class RedExCourier
     public $access_token = "";
 
 
-    public function __construct($connection=null)
+    public function __construct($connection=null,$access_token)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\CourierAutoTransaction\Model\CourierAutoTransaction();
 //        $this->access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNjk5MjEiLCJpYXQiOjE2NzgwODY1ODQsImlzcyI6Ilp5SW05bGZvT0hrQ1U2V0hncHdlOUZpakRUN1FzQXpnIiwic2hvcF9pZCI6MTY5OTIxLCJ1c2VyX2lkIjoyNDQ4MzJ9.BpQpwpinAsPS_WuW4F-H9QCkcrNAvVsvRSKx1teiDbY";
 
+        if ((new Server())->is_localhost()){
+            $this->base_url = "https://sandbox.redx.com.bd/v1.0.0-beta/";
+        }
+
+        $this->access_token = $access_token;
     }
     public function get_access_token(){
         return $this->access_token;
@@ -56,7 +61,7 @@ class RedExCourier
             $areas = $obj['areas'];
         }
         else{
-            throw new Exception("Some error from server ".$resultdata);
+            throw new Exception("Some error from server when get areas ".$resultdata);
         }
 
         return $areas;
@@ -103,10 +108,10 @@ class RedExCourier
         $obj = json_decode($resultdata,"true");
         if (isset($obj['parcel'])){
             $parcel = $obj['parcel'];
-            $parcel['status'] = $parcel['status'] ?? 'delivered';
+            $parcel['status'] = $parcel['status'] ?? 'shopup-returned';
         }
         else{
-            throw new Exception("Some error from server ".$resultdata);
+            throw new Exception("Some error from server when get parcel details ".$resultdata);
         }
 
         return $parcel;
