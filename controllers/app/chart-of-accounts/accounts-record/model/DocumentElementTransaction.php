@@ -83,6 +83,7 @@ class DocumentElementTransactionDocumentView extends DocumentElementTransaction 
         $this->document_id = "document_element_transactions.document_id";
         $this->time = "document_element_transactions.time";
         $this->document_type_option_id = "document_element_transactions.document_type_option_id";
+        $this->description = "document_element_transactions.description";
 
     }
 }

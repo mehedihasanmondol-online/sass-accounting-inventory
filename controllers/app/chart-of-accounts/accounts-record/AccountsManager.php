@@ -45,6 +45,7 @@ class AccountsManager
     public $item_stock_type_instance;
 
 
+    public $stock_summery = array();
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$element_transaction_record=true,$time=null,$cogs_generate=true)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -327,8 +328,12 @@ class AccountsManager
         $array_instance = new ArrayAction();
         $expire_errors = array();
         $this->document_base_stock_update_instance->sync_stocks();
+//        $this->document_base_stock_update_instance->sync_stocks_without_limit();
+//        $this->assistant->print_line("------------------------------------------------cogs data prepare-----------------------------------------------");
+//        $this->assistant->print_array($this->document_base_stock_update_instance->sync_data);
         if ($this->document_base_stock_update_instance->sync_data){
-            foreach ($array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
+            foreach ($array_instance->filter_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">",true) as $index => $item){
+//                $this->assistant->print_array($item);
                 //below line for which item pending for stock match
 
                 $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
@@ -336,6 +341,7 @@ class AccountsManager
                     "additional_stock_id" => $item['additional_stock_id'],
                     "batch" => $item['batch'],
                     "warranty_serial" => $item['warranty_serial'],
+                    "sync_data_index" => $index,
                 ),true,false,true);
                 if ($pending_index){
                     foreach ($pending_index as $p_index => $pending){
@@ -349,16 +355,60 @@ class AccountsManager
                         "additional_stock_id" => $item['additional_stock_id'],
                         "batch" => $item['batch'],
                         "warranty_serial" => $item['warranty_serial'],
+                        "sync_data_index" => $index,
                     );
                 }
 
 
-                $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
+
+
+                $document_base_stock_items = $array_instance->filter_in_array($this->document_base_stock_update_instance->stocks,array(
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $item['additional_stock_id'],
                     "batch" => $item['batch'],
                     "warranty_serial" => $item['warranty_serial'],
-                ),true);
+                ),true,false,true);
+
+//                $document_base_stock_items_without_limit = $array_instance->filter_in_array($this->document_base_stock_update_instance->without_limit_stocks,array(
+//                    "branch_item_id" => $item['branch_item_id'],
+//                    "additional_stock_id" => $item['additional_stock_id'],
+//                    "batch" => $item['batch'],
+//                    "warranty_serial" => $item['warranty_serial'],
+//                ),true,false,true);
+
+
+//                $stock_amounts = array();
+//                $net_total_stock = 0;
+//
+//                foreach ($document_base_stock_items as $istem){
+//                    $stock_amounts[] = $istem['stock'];
+//                    $net_total_stock += $istem['stock'];
+//                }
+//
+//
+//
+//                $stock_amounts_without_limit = array();
+//                $net_total_stock_without_limit = 0;
+//
+//                foreach ($document_base_stock_items_without_limit as $istem_without_limit){
+//                    $stock_amounts_without_limit[] = $istem_without_limit['stock'];
+//                    $net_total_stock_without_limit += $istem_without_limit['stock'];
+//                }
+//
+//
+//
+//                $this->assistant->print_array(array(
+//                    "expected_quantity" => $item['expected_amount'],
+//                    "branch_item_id" => $item['branch_item_id'],
+//                    "description" => $item['description'],
+//                    "dbs_stock" => $stock_amounts,
+//                    "net_total_stock" => $net_total_stock,
+//
+//                    "dbs_stock_without_limit" => $stock_amounts_without_limit,
+//                    "net_total_stock_without_limit" => $net_total_stock_without_limit,
+//
+//                ));
+
 
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
 
@@ -371,109 +421,122 @@ class AccountsManager
 
 
 
-                foreach ($items as $dc_item){
-                    if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
-                        if ($dc_item['expire_date'] < $current_date){
-                            $batch_instance = new ItemBatch($this->assistant->crud->connection);
-                            $batch_instance->update_properties($dc_item['batch']);
-                            $error_message = "";
-                            $branch_item_instance->update_properties_by_branch_item_id($dc_item['branch_item_id']);
-                            if ($branch_item_instance->assigned){
-                                $error_message .= $branch_item_instance->item_name;
-                                if ($dc_item['additional_stock_id']){
-                                    $additional_id_type = $id_information_instance->id_type_name($dc_item['additional_stock_id']);
-                                    if ($additional_id_type == "combined_stock"){
-                                        $additional_information = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
-                                        $error_message .= ' - '.$additional_information['size'];
-                                        $error_message .= " - ".$additional_information['inventory_type'];
+
+                foreach ($document_base_stock_items as $dbsi => $document_base_stock_item){
+
+
+                    if ($document_base_stock_item['stock'] > 0){
+                        if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
+                            if ($document_base_stock_item['expire_date'] < $current_date){
+                                $batch_instance = new ItemBatch($this->assistant->crud->connection);
+                                $batch_instance->update_properties($document_base_stock_item['batch']);
+                                $error_message = "";
+                                $branch_item_instance->update_properties_by_branch_item_id($document_base_stock_item['branch_item_id']);
+                                if ($branch_item_instance->assigned){
+                                    $error_message .= $branch_item_instance->item_name;
+                                    if ($document_base_stock_item['additional_stock_id']){
+                                        $additional_id_type = $id_information_instance->id_type_name($document_base_stock_item['additional_stock_id']);
+                                        if ($additional_id_type == "combined_stock"){
+                                            $additional_information = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_information($document_base_stock_item['additional_stock_id']);
+                                            $error_message .= ' - '.$additional_information['size'];
+                                            $error_message .= " - ".$additional_information['inventory_type'];
+                                        }
+                                        elseif ($additional_id_type == "branch_item_size"){
+                                            $additional_information = (new BranchItemSize($this->assistant->crud->connection))->get_information($document_base_stock_item['additional_stock_id']);
+                                            $error_message .= ' - '.$additional_information['size'];
+                                        }
+                                        elseif ($additional_id_type == "branch_item_inventory_type"){
+                                            $additional_information = (new BranchItemInventoryType($this->assistant->crud->connection))->get_information($document_base_stock_item['additional_stock_id']);
+                                            $error_message .= ' - '.$additional_information['inventory_type'];
+                                        }
                                     }
-                                    elseif ($additional_id_type == "branch_item_size"){
-                                        $additional_information = (new BranchItemSize($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
-                                        $error_message .= ' - '.$additional_information['size'];
+                                    $error_message .= " expire at ". $this->assistant->time->text_date_time("Y-m-d ",$document_base_stock_item['expire_date']);
+
+                                    if ($this->settings->item_additional_fields['batch']['active']) {
+                                        $error_message .= ' batch: '.$batch_instance->batch;
                                     }
-                                    elseif ($additional_id_type == "branch_item_inventory_type"){
-                                        $additional_information = (new BranchItemInventoryType($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
-                                        $error_message .= ' - '.$additional_information['inventory_type'];
-                                    }
+
                                 }
-                                $error_message .= " expire at ". $this->assistant->time->text_date_time("Y-m-d ",$dc_item['expire_date']);
-
-                                if ($this->settings->item_additional_fields['batch']['active']) {
-                                    $error_message .= ' batch: '.$batch_instance->batch;
+                                if ($error_message){
+                                    $expire_errors[] = $error_message;
                                 }
-
-                            }
-                            if ($error_message){
-                                $expire_errors[] = $error_message;
                             }
                         }
-                    }
 
 
-                    if ($dc_item['stock'] >= $item['expected_amount']){
-                        $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = 0;
+                        if ($document_base_stock_item['stock'] >= $item['expected_amount']){
+                            $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = 0;
 
-                        $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
-                            "id" => $dc_item['id'],
-                            "amount" => $item['expected_amount'],
-                        );
+                            $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                "id" => $document_base_stock_item['id'],
+                                "amount" => $item['expected_amount'],
+                            );
 
 
 
-                        $this->document_base_stock_update_instance->total_adjusted++;
-                        $purchase_price += $dc_item['rate'] * $item['expected_amount'];
+                            $this->document_base_stock_update_instance->total_adjusted++;
+                            $purchase_price += $document_base_stock_item['rate'] * $item['expected_amount'];
 
-                        $item['expected_amount'] = 0;
+                            $this->document_base_stock_update_instance->stocks[$dbsi]['stock'] = $document_base_stock_item['stock'] - $item['expected_amount'];
+                            $item['expected_amount'] = 0;
 
-                        $have_pending = 0;
+                            $have_pending = 0;
 
-                        //below line for clear item pending for stock match
-                        $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
-                            "branch_item_id" => $item['branch_item_id'],
-                            "additional_stock_id" => $item['additional_stock_id'],
-                            "batch" => $item['batch'],
-                            "warranty_serial" => $item['warranty_serial'],
-                        ),true,false,true);
-                        foreach ($pending_index as $p_index => $pending){
-                            unset($this->document_base_stock_update_instance->adjustable_items[$p_index]);
+                            //below line for clear item pending for stock match
+                            $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                                "branch_item_id" => $item['branch_item_id'],
+                                "additional_stock_id" => $item['additional_stock_id'],
+                                "batch" => $item['batch'],
+                                "warranty_serial" => $item['warranty_serial'],
+                                "sync_data_index" => $index,
+                            ),true,false,true);
+                            foreach ($pending_index as $p_index => $pending){
+                                unset($this->document_base_stock_update_instance->adjustable_items[$p_index]);
+                            }
+
+
+
+
+                        }
+                        else{
+
+
+                            $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+
+                            $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                "id" => $document_base_stock_item['id'],
+                                "amount" => $document_base_stock_item['stock']
+                            );
+
+                            $purchase_price += $document_base_stock_item['rate'] * $document_base_stock_item['stock'];
+
+                            $item['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+
+                            $this->document_base_stock_update_instance->stocks[$dbsi]['stock'] = 0;
+                            unset($this->document_base_stock_update_instance->stocks[$dbsi]);
+
+                            $have_pending = 1;
+
+
+                            $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                                "branch_item_id" => $item['branch_item_id'],
+                                "additional_stock_id" => $item['additional_stock_id'],
+                                "batch" => $item['batch'],
+                                "warranty_serial" => $item['warranty_serial'],
+                                "sync_data_index" => $index,
+                            ),true,false,true);
+                            foreach ($pending_index as $p_index => $pending){
+                                $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                            }
+
+
                         }
 
-
-                    }
-                    else{
-                        $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
-
-                        $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
-                            "id" => $dc_item['id'],
-                            "amount" => $dc_item['stock']
-                        );
-
-                        $purchase_price += $dc_item['rate'] * $dc_item['stock'];
-
-                        $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
-
-
-                        $have_pending = 1;
-
-                        //below line for which item pending for stock match
-//                        $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
-
-                        $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
-                            "branch_item_id" => $item['branch_item_id'],
-                            "additional_stock_id" => $item['additional_stock_id'],
-                            "batch" => $item['batch'],
-                            "warranty_serial" => $item['warranty_serial'],
-                        ),true,false,true);
-                        foreach ($pending_index as $p_index => $pending){
-                            $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                        if (!$have_pending){
+                            break;
                         }
-
-
                     }
 
-                    if (!$have_pending){
-                        break;
-                    }
                 }
 
                 $this->document_base_stock_update_instance->sync_data[$index]['purchase_price'] = $purchase_price;
@@ -485,6 +548,8 @@ class AccountsManager
         if ($expire_errors){
             throw new Exception("Some expired stock found! <br> ".join("<br>",$expire_errors));
         }
+
+
         
 
     }
@@ -496,6 +561,7 @@ class AccountsManager
         if ($total_item){
             while (true){
                 $this->cogs_data_prepare();
+                $this->document_base_stock_update_instance->update();
 
                 $this->document_base_stock_update_instance->loop++;
 
@@ -508,7 +574,7 @@ class AccountsManager
 
             }
 
-            $this->document_base_stock_update_instance->update();
+
         }
     }
 
@@ -615,7 +681,7 @@ class AccountsManager
 
 
                 $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$adjustable_item['expected_amount'],false);
-                $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name'];
+                $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name']. "have ".$stock_item['stock'];
                 if ($this->settings->item_additional_fields['batch']['active']) {
                     $batch_info = $array_instance->query_in_array($item_batches,array(
                         "id" => $adjustable_item['batch']
@@ -1204,12 +1270,16 @@ class AccountsManager
     public function execute(){
         $debugger = new Debugger();
         $this->prepare_accounts_data();
+//        if ($this->business_type_id == $this->settings->stock_business_type_id) {
+//            $this->assistant->print_line("------------------------------------------------accounts data preparing-----------------------------------------------");
+//        }
         new MysqlTransaction(function ($transaction) use(&$debugger){
 
             $this->insert_accounts();
             if ($this->business_type_id == $this->settings->stock_business_type_id){
                 $this->cogs_document_base_stock_adjustment();
             }
+
 
 
             $this->change_accounts_last_updates();
@@ -1239,6 +1309,36 @@ class AccountsManager
                         $debugger->merge_issues_from_other($notification_alert);
                     }
                 }
+
+                //// below code will be deleted
+//                $account_last_update = new AccountsLastUpdate($this->assistant->crud->connection);
+//                $document_base_stock = new DocumentBaseStock($this->assistant->crud->connection);
+//
+//                $stock_account = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
+//
+//
+//                foreach ($this->registries as $registry){
+//                    $account_last_update->update_properties($stock_account,$this->branch_id,"",$registry['service_id'],"","");
+//                    $net_stock = $document_base_stock->get_net_stock($registry['service_id'],$this->branch_id);
+//                    $this->assistant->print_array(array_merge($registry,array(
+//                        "accurale_balace" => $account_last_update->accural_balance,
+//                        "stock" => $net_stock,
+//                        "stock_account" => $stock_account,
+//                    )));
+//                    if ($net_stock != $account_last_update->accural_balance){
+//
+//                        throw new Exception("Dose not matched");
+//                    }
+//                }
+
+//                if (!$debugger->issue_found()){
+//
+//
+//
+//                throw new Exception("test failed");
+//
+//                }
+
             }
 
 
@@ -1256,6 +1356,8 @@ class AccountsManager
 
 
         },function ($transaction) use(&$debugger){
+//            $this->assistant->print_line("accounts execution transaction error ".$transaction->error);
+
             $debugger->add_error($transaction->error);
             $debugger->status = 0;
         },$this->assistant->crud->connection);

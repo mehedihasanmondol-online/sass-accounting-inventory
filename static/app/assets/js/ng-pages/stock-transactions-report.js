@@ -54,6 +54,9 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                         $(".report-view-table tbody").append(output);
                                     }
                                 }
+                                else {
+                                    $scope.finish = 1;
+                                }
 
                                 if (render) {
                                     $scope.report_switch = 1;
@@ -206,7 +209,8 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                             });
 
                             Models.scroll_finish(".stock-transaction-report",function () {
-                                if (!$scope.request_pending && !$scope.finish && !$scope.process_data){
+                                console.log('finish')
+                                if (!$scope.request_pending && !$scope.finish && $scope.process_data !== undefined){
                                     $scope.update_report(function () {},{
                                         finished_account_index:$scope.finished_account_index,
                                         new_request:0,

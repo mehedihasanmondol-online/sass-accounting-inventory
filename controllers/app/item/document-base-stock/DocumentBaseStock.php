@@ -69,6 +69,19 @@ class DocumentBaseStock
 
     }
 
+    public function get_net_stock($branch_item_id,$branch_id){
+        $sql = "where branch_item_id = :branch_item_id and branch_id = :branch_id and stock > :empty group by branch_item_id ";
+        $data = array(
+            ":branch_item_id" => $branch_item_id,
+            ":branch_id" => $branch_id,
+            ":empty" => 0,
+        );
+
+        $stock = $this->assistant->crud->retriever($this->table_name,"sum(stock) as total_stock",$sql,$data);
+        return $stock['total_stock'] ?? 0;
+    }
+
+
     public function get_document_base_stocks($document_id){
         $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
         $sql = " where document_id = :document_id  and stock > :empty ";
