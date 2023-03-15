@@ -1,0 +1,1 @@
+php customer-configuration-test.php domain=domain.digitcare.click other_key=other_value

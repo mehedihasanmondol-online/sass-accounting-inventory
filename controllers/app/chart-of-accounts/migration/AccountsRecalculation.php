@@ -110,11 +110,10 @@ class AccountsRecalculation
 
         $start_from_new = 0;
         global $argv;
-        if (isset($argv[1])){
-            parse_str($argv[1],$params);
+        if (isset($argv[2])){
+            parse_str($argv[2],$params);
             $start_from_new = $params['start_from_new'] ?? $start_from_new;
         }
-
 
         if (file_exists($this->last_date_record_file) and $this->based_on_record_file){
             if ($start_from_new){
