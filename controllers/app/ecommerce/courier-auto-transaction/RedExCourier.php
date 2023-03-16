@@ -92,6 +92,8 @@ class RedExCourier
     }
 
 
+
+
     public function get_parcel_details($tracking_id){
         $parcel = array();
 
@@ -109,6 +111,12 @@ class RedExCourier
         if (isset($obj['parcel'])){
             $parcel = $obj['parcel'];
             $parcel['status'] = $parcel['status'] ?? 'shopup-returned';
+
+            if ($parcel['status'] == 'shopup-returned' and $this->is_partial_return($tracking_id)){
+                $parcel['status'] = 'partial-returned';
+            }
+
+
         }
         else{
             throw new Exception("Some error from server when get parcel details ".$resultdata);
@@ -116,6 +124,36 @@ class RedExCourier
 
         return $parcel;
     }
+
+    public function is_partial_return($tracking_id){
+        $result = false;
+
+        $url = curl_init('https://api.redx.com.bd/v1/logistics/global-tracking/'.$tracking_id);
+        $header = array(
+        );
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($url, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($url, CURLOPT_SSL_VERIFYHOST, false);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['tracking'])){
+            if ((new ArrayAction())->query_in_array($obj['tracking'],array(
+                "status" => "agent-returning",
+                "groupedStatus" => "returning",
+                "action" => "agent-partial-returning",
+            ))){
+                $result = true;
+            }
+        }
+        else{
+            throw new Exception("Some error from server when get parcel tracking ".$resultdata);
+        }
+
+        return $result;
+    }
+
 
 
     public function create_parcel($data){

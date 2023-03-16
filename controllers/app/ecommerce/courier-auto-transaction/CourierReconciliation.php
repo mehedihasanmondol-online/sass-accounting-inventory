@@ -19,9 +19,10 @@ class CourierReconciliation
     public $api_name = "";
     public $api_status = array(
         "delivered" => "delivered",
-        "partial-delivered" => "partial-delivered",
+        "partial-returned" => "partial-returned",
         "returned" => "shopup-returned",
         "rejected" => "rejected",
+        "pending" => "pickup-pending",
     );
 
     public function __construct($connection = null)
@@ -100,8 +101,8 @@ class CourierReconciliation
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
                 $parcel_details = $redex->get_parcel_details($item['tracking_id']);
                 $debugger->data[$index]['status'] = $parcel_details['status'];
-//                $debugger->data[$index]['charge'] = $parcel_details['charge'];
-                $debugger->data[$index]['charge'] = 80;
+                $debugger->data[$index]['charge'] = $parcel_details['charge'];
+//                $debugger->data[$index]['charge'] = 80;
                 $debugger->data[$index]['delivery_area'] = $parcel_details['delivery_area'];
                 $debugger->data[$index]['cash_collection_amount'] = $parcel_details['cash_collection_amount'];
                 $debugger->data[$index]['parcel_weight'] = $parcel_details['parcel_weight'];
@@ -111,10 +112,10 @@ class CourierReconciliation
                 elseif($this->api_status[$this->type] != $debugger->data[$index]['status']){
                     unset($debugger->data[$index]);
                 }
-                else if ($this->type == "partial-delivered"){
-                    $debugger->data[$index]['items'] = $challan_item_instance->get_delivery_challan_items($item['document_id']);
-
-                }
+//                else if ($this->type == "partial-delivered"){
+//                    $debugger->data[$index]['items'] = $challan_item_instance->get_delivery_challan_items($item['document_id']);
+//
+//                }
             }
             $debugger->data = array_values($debugger->data);
             $debugger->add_property("api_id",$this->api_id);
@@ -125,6 +126,7 @@ class CourierReconciliation
             }
 
         }catch (Exception $exception){
+            $debugger->data = array();
             $debugger->add_error($exception->getMessage());
         }
 
@@ -185,56 +187,23 @@ class CourierReconciliation
                                     }
                                 }
                             }
-                            elseif($this->type == "returned"){
-                                $challan_instance->sale_document_info->update_properties($challan_instance->document_id_of);
-                                $challan_items = (new DeliveryChallanItem($this->assistant->crud->connection))->get_delivery_challan_items($document_id);
-
-
-                                $_REQUEST['rate'] = array();
-                                $_REQUEST['branch_item_id'] = array();
-                                $_REQUEST['challan_id'] = array();
-                                $_REQUEST['quantity'] = array();
-                                $_REQUEST['item_unit'] = array();
-
-                                $_REQUEST['note'] = "Return by ".$this->api_name." courier  reconciliation";
-                                $_REQUEST['receiver_id'] = $challan_instance->sale_document_info->receiver_id;
-                                $_REQUEST['issue_date'] = date("Y-m-d");
-                                $_REQUEST['policy_reduce'] = 0;
-
-
-                                foreach ($challan_items as $challan_item){
-                                    $_REQUEST['rate'][] = $challan_item['rate'];
-                                    $_REQUEST['branch_item_id'][] = $challan_item['branch_item_id'];
-                                    $_REQUEST['challan_id'][] = $document_id;
-                                    $_REQUEST['quantity'][] = $challan_item['quantity'];
-                                    $_REQUEST['item_unit'][] = $challan_item['unit_id'];
-
+                            elseif($this->type == "returned" or $this->type == "rejected" or $this->type == "pending"){
+                                $challan_delete = $challan_instance->delete($document_id);
+                                if (!$challan_delete->status){
+                                    $debugger->merge_issues_from_other($challan_delete);
                                 }
-
-                                $sale_return = (new SaleReturn($this->assistant->crud->connection))->add();
-                                if (!$sale_return->status){
-                                    $debugger->merge_issues_from_other($sale_return);
-                                }
-
                             }
 
                             /// receipt payment by courier bank account  for this challan charge
                             if (!$debugger->issue_found()){
                                 /// delete challan when rejected because this challan and courier charge expense not need any more
-                                if ($this->type == "rejected"){
-                                    $delete = $challan_instance->delete($challan_instance->document_id);
+                                if ($this->type == "rejected" or $this->type == "pending"){
+                                    $delete = $receipt->delete($challan_instance->expense_document_id);
                                     if (!$delete->status){
                                         $debugger->merge_issues_from_other($delete);
                                     }
-                                    else{
-                                        $delete = $receipt->delete($challan_instance->expense_document_id);
-                                        if (!$delete->status){
-                                            $debugger->merge_issues_from_other($delete);
-                                        }
-                                    }
                                 }
                                 else{
-
                                     $receipt->update_properties($challan_instance->expense_document_id);
                                     if ($receipt->assigned){
 
