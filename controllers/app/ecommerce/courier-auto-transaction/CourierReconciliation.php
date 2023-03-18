@@ -134,6 +134,88 @@ class CourierReconciliation
         return $debugger;
     }
 
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("invoice_delivery_challans");
+        $courier_api_id = $requirement['courier_api_id'] ?? 0;
+        $type = $requirement['type'] ?? '';
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger->merge_issues_from_other($validation_result);
+                return $debugger;
+            }
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            $data_table->column_update("invoice_member_id","invoice_document.member_id");
+            $data_table->column_update("member_id","documents.member_id");
+            $data_table->column_update("doc_time","documents.time");
+            $data_table->column_update("delivery_area","courier_area_tag.tag");
+            $data_table->column_update("customer_name","profiles.name");
+            $data_table->column_update("mobile","profiles.mobile");
+
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanReconciliationView());
+
+        $sql = " left join couriers on couriers.id = invoice_delivery_challans.courier_id 
+         left join documents on documents.document_id = invoice_delivery_challans.document_id 
+         left join tags as courier_area_tag on courier_area_tag.id = invoice_delivery_challans.courier_area 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_delivery_challans.document_id_of 
+        left join profiles on profiles.user_id = documents.receiver_id 
+        where invoice_delivery_challans.courier_api_confirmation = :pending and couriers.api_id = :api_id 
+        and invoice_delivery_challans.tracking_id != :tracking_id and 
+         documents.active != :delete and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":pending" => 0,
+            ":tracking_id" => "",
+            ":api_id" => $courier_api_id,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+
+        $courier = new Courier($this->assistant->crud->connection);
+        $courier->update_properties_by_api_id($courier_api_id);
+
+        $redex = new RedExCourier($this->assistant->crud->connection,$courier->token);
+
+        $array_instance = new ArrayAction();
+
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['doc_time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['doc_time']);
+            $parcel_details = $redex->get_parcel_details($item['tracking_id']);
+            $debugger->data['data'][$index]['status'] = $parcel_details['status'];
+            $debugger->data['data'][$index]['charge'] = $parcel_details['charge'];
+//                $debugger->data[$index]['charge'] = 80;
+            $debugger->data['data'][$index]['delivery_area'] = $parcel_details['delivery_area'];
+            $debugger->data['data'][$index]['cash_collection_amount'] = $parcel_details['cash_collection_amount'];
+            $debugger->data['data'][$index]['parcel_weight'] = $parcel_details['parcel_weight'];
+            if (!strlen($array_instance->index_number_in_list(array_values($this->api_status),$debugger->data['data'][$index]['status']))){
+                unset($debugger->data['data'][$index]);
+            }
+            elseif($this->api_status[$type] != $debugger->data['data'][$index]['status']){
+                unset($debugger->data['data'][$index]);
+            }
+        }
+        $debugger->data['data'] = array_values($debugger->data['data']);
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
     public function save_reconciliation(){
         $debugger = new Debugger();
 

@@ -1164,6 +1164,19 @@
             }
 
 
+            elseif ($table_name == "courier_reconciliation"){
+                if ($data_table_request){
+                    $request_instance = new CourierReconciliation();
+                    $result = $request_instance->data_table_format_list(
+                        array(
+                            "courier_api_id" => $query_data['api_id'] ?? '',
+                            "type" => $query_data['type'] ?? '',
+                        )
+                    )->data;
+                }
+
+
+            }
             elseif ($table_name == "vendors"){
                 if ($data_table_request){
                     $request_instance = new Vendor();
@@ -1172,6 +1185,7 @@
 
 
             }
+
             elseif ($table_name == "customers"){
                 if ($data_table_request){
                     $referrer_customers = $query_data['referrer_customers'] ?? false;
@@ -2157,8 +2171,7 @@
 
         function courier_api_areas($token){
             $response = new Debugger();
-            $redex_courier = new RedExCourier();
-            $redex_courier->access_token = $token;
+            $redex_courier = new RedExCourier($token);
             try{
                 if ($token){
                     $response->data = $redex_courier->get_areas();

@@ -11,26 +11,6 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
-                $scope.update_report = function(){
-                    $scope.report_switch = 0;
-                    $scope.total = 0;
-                    $scope.total_data = {};
-                    let other = {
-                        form_name:".report-form",
-                        data:{
-                            type: $scope.status
-                        }
-                    };
-                    Models.request_sender($http,"get","courier_reconciliations",function (response) {
-                        $scope.report_switch = 1;
-                        $scope.api_id = response.api_id;
-                        $scope.rows = response.data;
-                        $timeout(function () {
-
-                            Models.init_requirement();
-                        });
-                    },[],other);
-                };
 
                 Models.request_sender($http,"get","courier_api_requirement",function (response) {
                     $timeout(function () {
@@ -45,10 +25,15 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                                 });
                                 this.setValue(1);
 
+                                $scope.$applyAsync(function () {
+                                    $scope.report_switch = 1;
+                                });
 
                             },
-                            onChange:function () {
-                                $scope.update_report();
+                            onChange:function (value) {
+                                $scope.$applyAsync(function () {
+                                    $scope.api_id = value;
+                                })
                             }
                         });
                         Models.init_requirement();
@@ -65,9 +50,13 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                     Models.request_sender($http,"post","save_courier_reconciliation",function (response) {
                         if (response.status){
                             Models.notify("Changed has been saved");
-                            $scope.update_report();
+                            $( '#dt_tableHeeshab' ).dataTable().api().draw(false);
                         }
                     },[],other);
+                };
+
+                $scope.update_report = function(){
+                    $( '#dt_tableHeeshab' ).dataTable().api().draw(false);
                 };
 
             });

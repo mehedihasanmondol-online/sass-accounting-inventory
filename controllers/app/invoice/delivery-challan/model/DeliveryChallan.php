@@ -100,8 +100,9 @@ class DeliveryChallanBasicView extends DeliveryChallan {
 class DeliveryChallanReconciliationView extends DeliveryChallan {
     public $member_id = "documents.member_id as member_id";
     public $invoice_member_id = "invoice_document.member_id as invoice_member_id";
-    public $time = "documents.time";
+    public $doc_time = "documents.time as doc_time";
     public $customer_name = "profiles.name as customer_name";
+    public $mobile = "profiles.mobile";
     public function __construct()
     {
         $this->document_id = "invoice_delivery_challans.document_id";

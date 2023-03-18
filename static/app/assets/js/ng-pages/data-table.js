@@ -1113,6 +1113,124 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "courier-reconciliation"){
+
+                            $scope.query_data = {
+                                api_id:Models.get_selectize_instance(".courier-api-selectize").getValue(),
+                                type:$routeParams.status || 'delivered'
+                            };
+                            $scope.page_title = "";
+                            $scope.collection_name = "courier_reconciliation";
+                            $scope.columnDefs = [
+                                // {
+                                //     targets:-1,
+                                //     render:function (data) {
+                                //         // let html = $(".manufacture-template-action").html();
+                                //         // return Handlebars.compile(html)(data);
+                                //     },
+                                //     orderable:false
+                                // },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return '<a href="invoice/sale/'+row_data.invoice_document_id+'" target="_blank">'+data+' <i class="material-icons">call_made</i></a>'
+                                    },
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data,m,row_data) {
+                                        return '<a href="invoice/sale/'+row_data.document_id+'" target="_blank">'+data+' <i class="material-icons">call_made</i></a>'
+                                    },
+                                },
+                                {
+                                    targets:2,
+                                    render:function (data,m,row_data) {
+                                        return row_data.parcel_weight;
+                                    },
+                                },
+                                {
+                                    targets:3,
+                                    render:function (data,m,row_data) {
+                                        return row_data.charge;
+                                    },
+                                },
+                                {
+                                    targets:5,
+                                    render:function (data,m,row_data) {
+                                        return row_data.cash_collection_amount;
+                                    },
+                                },
+                                {
+                                    targets:10,
+                                    render:function (data,m,row_data) {
+                                        return '<input type="checkbox" checked value="'+row_data.document_id+'" data-md-icheck name="challan_document_ids[]" />' +
+                                            '<input type="hidden" name="charge['+row_data.document_id+']" value="'+row_data.charge+'">'
+
+                                    },
+                                },
+
+
+
+
+
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"invoice_member_id",
+                                    name:"Invoice"
+                                },
+                                {
+                                    label:"member_id",
+                                    name:"Challan"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Parcel weight"
+                                },
+                                {
+                                    label:null,
+                                    name:"Charge"
+                                },
+                                {
+                                    label:"delivery_area",
+                                    name:"Delivery area"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Collection amount"
+                                },
+                                {
+                                    label:"customer_name",
+                                    name:"Customer"
+                                },
+                                {
+                                    label:"mobile",
+                                    name:"Mobile"
+                                },
+
+                                {
+                                    label:"doc_time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:"tracking_id",
+                                    name:"Tracking id"
+                                },
+
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+
+                            ];
+                        }
+
 
                         else if (page_name === "companies"){
 
@@ -2358,6 +2476,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         });
 
                                     }
+                                    if (page_name === "courier-reconciliation"){
+                                        Models.init_requirement();
+
+                                    }
+
 
                                 });
 

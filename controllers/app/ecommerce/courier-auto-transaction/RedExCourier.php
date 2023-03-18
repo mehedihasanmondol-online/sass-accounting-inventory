@@ -110,7 +110,7 @@ class RedExCourier
         $obj = json_decode($resultdata,"true");
         if (isset($obj['parcel'])){
             $parcel = $obj['parcel'];
-            $parcel['status'] = $parcel['status'] ?? 'shopup-returned';
+            $parcel['status'] = $parcel['status'] ?? 'delivered';
 
             if ($parcel['status'] == 'shopup-returned' and $this->is_partial_return($tracking_id)){
                 $parcel['status'] = 'partial-returned';
