@@ -1139,7 +1139,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:1,
                                     render:function (data,m,row_data) {
-                                        return '<a href="invoice/sale/'+row_data.document_id+'" target="_blank">'+data+' <i class="material-icons">call_made</i></a>'
+                                        return '<a href="invoice/challan/'+row_data.document_id+'" target="_blank">'+data+' <i class="material-icons">call_made</i></a>'
                                     },
                                 },
                                 {
