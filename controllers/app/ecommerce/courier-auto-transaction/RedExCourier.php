@@ -113,9 +113,9 @@ class RedExCourier
             $parcel['status'] = $parcel['status'] ?? 'delivered';
 
             if ($parcel['status'] == 'returned'){
-                if ($this->is_partial_return($tracking_id)){
-                    $parcel['status'] = 'partial-returned';
-                }
+//                if ($this->is_partial_return($tracking_id)){
+//                    $parcel['status'] = 'partial-returned';
+//                }
 
             }
 
