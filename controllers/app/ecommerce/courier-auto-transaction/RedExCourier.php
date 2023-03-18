@@ -156,6 +156,31 @@ class RedExCourier
         return $result;
     }
 
+    public function parcel_last_status($tracking_id){
+        $result = 'Not found';
+
+        $url = curl_init(rtrim($this->base_url,'/').'/parcel/track/'.$tracking_id);
+        $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
+        );
+        curl_setopt($url,CURLOPT_HTTPHEADER, $header);
+        curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($url, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($url, CURLOPT_SSL_VERIFYHOST, false);
+        $resultdata = curl_exec($url);
+        curl_close($url);
+        $obj = json_decode($resultdata,"true");
+        if (isset($obj['tracking'])){
+            $result = $obj['tracking'][count($obj['tracking']) - 1]['message_bn'];
+        }
+        else{
+            throw new Exception("Some error from server when get parcel tracking ".$resultdata);
+        }
+
+        return $result;
+    }
+
+
 
 
     public function create_parcel($data){

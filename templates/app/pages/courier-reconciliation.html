@@ -13,18 +13,19 @@
                             </select>
                         </div>
 
-
                         <div class="uk-width-medium-2-10">
-                        </div>
-
-                        <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Search</button>
+                        </div>
+                        <div class="uk-width-medium-5-10 uk-text-center ">
+                            <span class="uk-display-block uk-margin-bottom">RedX Wallet balance</span>
+                            <span class="uk-display-block md-24">((wallet_balance | readable_number))((currency))</span>
                         </div>
 
                     </div>
                 </form>
             </div>
             <div class="uk-grid uk-margin-medium-top" data-uk-grid-margin="">
+
                 <div class="uk-width-medium-1-2 uk-container-center uk-text-center ">
                     <div class="md-btn-group type" data-uk-button-radio="{target:'.md-btn'}">
                         <a href="courier-reconciliation/delivered" class="md-btn md-btn-wave waves-effect waves-button ((status | if : 'uk-active' : 'delivered' : ''))" data-type="delivered" style="min-width: auto;">Delivered</a>

@@ -2162,8 +2162,11 @@
         }
         function courier_api_requirement(){
             $response = new Debugger();
+            $assistant = new CommonAssistant();
+            $bank_info = (new AccountHead($assistant->crud->connection))->bank_type_head((new AccountsMask($assistant->crud->connection))->get_mask_id_by_label("redex_wallet"));
             $response->data = array(
                 "apis" => (new CourierAutoTransaction())->APIs,
+                "redex_wallet_balance" => $bank_info['balance'],
             );
             $response->status = 1;
             return $response->conclusion();

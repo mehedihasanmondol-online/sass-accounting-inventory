@@ -160,7 +160,7 @@ class DeliveryChallan
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id,$challan_document->branch_id);
 
         if ($challan_document->shipping_address){
-            $maintainer_info = array_merge($maintainer_info,$this->courier_info($challan_document->document_id));
+            $maintainer_info = array_merge($maintainer_info,$this->courier_info($challan_document->document_id,true));
         }
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
@@ -178,13 +178,14 @@ class DeliveryChallan
 
     }
 
-    public function courier_info($document_id){
+    public function courier_info($document_id,$last_status=false){
         $result = array(
             "courier_name" => "",
             "courier_area" => "",
             "tracking_url" => null,
             "courier_api_id" => 0,
             "tracking_id" => "",
+            "last_api_status" => "",
         );
 
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanCourierView());
@@ -200,12 +201,19 @@ class DeliveryChallan
 
         if ($result['courier_api_id'] == 1 and $result['tracking_id']){
             $result['tracking_url'] = (new RedExCourier($this->assistant->crud->connection,$result['courier_token']))->get_tracking_url($result['tracking_id']);
+
+            if ($last_status){
+                $result['last_api_status'] = (new RedExCourier($this->assistant->crud->connection,$result['courier_token']))->parcel_last_status($result['tracking_id']);
+            }
         }
+
+
 
 
 
         return $result;
     }
+
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

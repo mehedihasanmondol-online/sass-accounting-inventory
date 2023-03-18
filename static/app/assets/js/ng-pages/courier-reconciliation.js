@@ -13,6 +13,7 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
             Models.get_basic_info($http,$rootScope,function () {
 
                 Models.request_sender($http,"get","courier_api_requirement",function (response) {
+                    $scope.wallet_balance = response.redex_wallet_balance;
                     $timeout(function () {
                         Models.custom_selectize(".courier-api-selectize",{
                             onInitialize:function () {

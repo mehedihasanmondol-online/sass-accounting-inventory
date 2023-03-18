@@ -118,6 +118,16 @@
                                 </p>
                             {{/ifCond}}
 
+                            {{#each api_courier_details}}
+                                <p>{{shipping_address}}</p>
+                                <p class="uk-margin-top">
+                                    Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
+                                </p>
+                                {{last_api_status}}
+                            {{/each}}
+
+
+
                         {{/ifCond}}
 
                         {{#ifCond document_type '==' '2'}}
