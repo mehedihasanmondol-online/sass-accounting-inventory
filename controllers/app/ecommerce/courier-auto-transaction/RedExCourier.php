@@ -113,9 +113,9 @@ class RedExCourier
             $parcel['status'] = $parcel['status'] ?? 'delivered';
 
             if ($parcel['status'] == 'returned'){
-//                if ($this->is_partial_return($tracking_id)){
-//                    $parcel['status'] = 'partial-returned';
-//                }
+                if ($this->is_partial_return($tracking_id)){
+                    $parcel['status'] = 'partial-returned';
+                }
 
             }
 
@@ -131,7 +131,7 @@ class RedExCourier
     public function is_partial_return($tracking_id){
         $result = false;
 
-        $url = curl_init('https://api.redx.com.bd/v1/logistics/global-tracking/'.$tracking_id);
+        $url = curl_init(rtrim($this->base_url,'/').'/parcel/track/'.$tracking_id);
         $header = array(
             'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
         );
@@ -144,9 +144,7 @@ class RedExCourier
         $obj = json_decode($resultdata,"true");
         if (isset($obj['tracking'])){
             if ((new ArrayAction())->query_in_array($obj['tracking'],array(
-                "status" => "agent-returning",
-                "groupedStatus" => "returning",
-                "action" => "agent-partial-returning",
+                "message_en" => "Partial Parcel is being returned"
             ))){
                 $result = true;
             }
