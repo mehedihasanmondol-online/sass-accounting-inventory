@@ -112,8 +112,11 @@ class RedExCourier
             $parcel = $obj['parcel'];
             $parcel['status'] = $parcel['status'] ?? 'delivered';
 
-            if ($parcel['status'] == 'returned' and $this->is_partial_return($tracking_id)){
-                $parcel['status'] = 'partial-returned';
+            if ($parcel['status'] == 'returned'){
+                if ($this->is_partial_return($tracking_id)){
+                    $parcel['status'] = 'partial-returned';
+                }
+
             }
 
 
@@ -130,6 +133,7 @@ class RedExCourier
 
         $url = curl_init('https://api.redx.com.bd/v1/logistics/global-tracking/'.$tracking_id);
         $header = array(
+            'API-ACCESS-TOKEN: Bearer '.$this->get_access_token()
         );
         curl_setopt($url,CURLOPT_HTTPHEADER, $header);
         curl_setopt($url, CURLOPT_RETURNTRANSFER,true);
