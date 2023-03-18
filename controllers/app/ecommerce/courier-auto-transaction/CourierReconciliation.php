@@ -20,7 +20,7 @@ class CourierReconciliation
     public $api_status = array(
         "delivered" => "delivered",
         "partial-returned" => "partial-returned",
-        "returned" => "shopup-returned",
+        "returned" => "returned",
         "rejected" => "rejected",
         "pending" => "pickup-pending",
     );
