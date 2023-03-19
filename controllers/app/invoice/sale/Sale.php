@@ -408,7 +408,7 @@ class Sale
                     "courier_last_challan" => json_decode((new LastUpdate($this->assistant->crud->connection))->get_value("customer_last_courier",$sale_document->receiver_id),true)
                 ));
 
-//                $maintainer_info['courier_last_challan']['shipping_address'] = $maintainer_info['courier_last_challan']['shipping_address'] ? ['courier_last_challan']['shipping_address'] : $maintainer_info['receiver_address'];
+                $maintainer_info['courier_last_challan']['shipping_address'] = $maintainer_info['courier_last_challan']['shipping_address'] ?? $maintainer_info['receiver_address'];
 
                 $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
                 $get_challans = $challan_instance->get_challan_basic_records($document_id,false);

@@ -4136,7 +4136,7 @@ altair_documents  = {
                                             }
                                         }
 
-                                        if ($document_preview.data().courier_last_challan){
+                                        if ($document_preview.data().courier_last_challan.courier !== undefined){
                                             default_courier = $document_preview.data().courier_last_challan.courier;
                                         }
 
