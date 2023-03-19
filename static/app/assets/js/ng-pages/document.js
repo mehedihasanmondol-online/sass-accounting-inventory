@@ -2267,7 +2267,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         let document_id = $(this).attr("data-id");
                                         Models.request_sender($http,"get","api_courier_last_status",function (response) {
                                             if (response.status){
-                                                button.parent().append("<div>"+response.data+"</div>");
+                                                button.parent().append("<div class='hidden-print'>"+response.data+"</div>");
                                                 button.remove();
                                             }
 

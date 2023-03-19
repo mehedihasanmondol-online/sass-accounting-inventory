@@ -55,7 +55,7 @@
                     <p class="uk-margin-top uk-margin-bottom-remove">
                         Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
                         {{#if software_info.delivery_realtime_tracking}}
-                        <i data-uk-tooltip="" title="Courier last status" class="material-icons md-icon courier-last-status-button" data-id="{{document_id}}">pin_drop</i>
+                        <i data-uk-tooltip="" title="Courier last status" class="material-icons md-icon courier-last-status-button hidden-print" data-id="{{document_id}}">pin_drop</i>
 
                         {{/if}}
                     </p>
@@ -73,7 +73,7 @@
 
                 </h3>
                 {{#if tracking_url}}
-                <a href="{{tracking_url}}" class="md-btn md-btn-flat-primary uk-margin-medium-top" target="_blank">Track parcel</a>
+                <a href="{{tracking_url}}" class="md-btn md-btn-flat-primary uk-margin-medium-top hidden-print" target="_blank">Track parcel</a>
                 {{/if}}
             </div>
             <div class="uk-width-small-2-5">
