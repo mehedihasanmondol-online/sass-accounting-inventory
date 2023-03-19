@@ -961,7 +961,7 @@ class EncryptAction
 
 /// Part number
 // Add styled text to image
-        $text1 = new \NMC\ImageWithText\Text($parts_number,1,40);
+        $text1 = new \NMC\ImageWithText\Text($parts_number,1,50);
         $text1->align = 'left';
         $text1->color = '000000';
         $text1->font = $font_file;
@@ -1018,7 +1018,7 @@ class EncryptAction
         $image->addText($text2);
 
 // Add another styled text to image quantity
-        $text2 = new \NMC\ImageWithText\Text($rack, 2, 15);
+        $text2 = new \NMC\ImageWithText\Text($rack, 3, 15);
         $text2->align = 'left';
         $text2->color = '000000';
         $text2->font = $font_file;
@@ -1029,7 +1029,7 @@ class EncryptAction
         $image->addText($text2);
 
 // Add another styled text to image price
-        $text2 = new \NMC\ImageWithText\Text($model, 1, 15);
+        $text2 = new \NMC\ImageWithText\Text($model, 3, 15);
         $text2->align = 'left';
         $text2->color = '000000';
         $text2->font = $font_file;
