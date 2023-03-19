@@ -2160,6 +2160,13 @@
         function get_sale_stickers($document_id){
             return (new Sale())->get_sale_stickers($document_id)->conclusion();
         }
+        function api_courier_last_status($document_id){
+            $response = new Debugger();
+            $response->data = (new DeliveryChallan())->courier_info($document_id,true)['last_api_status'];
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
         function courier_api_requirement(){
             $response = new Debugger();
             $assistant = new CommonAssistant();
@@ -2171,6 +2178,7 @@
             $response->status = 1;
             return $response->conclusion();
         }
+
 
         function courier_api_areas($token){
             $response = new Debugger();

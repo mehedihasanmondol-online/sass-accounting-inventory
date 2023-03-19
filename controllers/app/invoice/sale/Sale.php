@@ -417,7 +417,7 @@ class Sale
 
                 foreach ($get_challans as $challan){
                     if ($challan['expense_document_id']){
-                        $api_courier_details[] = $challan_instance->courier_info($challan['document_id'],$this->settings->delivery_realtime_tracking ? true : false);
+                        $api_courier_details[] = $challan_instance->courier_info($challan['document_id']);
                     }
                 }
 

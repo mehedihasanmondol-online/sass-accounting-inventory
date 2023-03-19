@@ -2261,6 +2261,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },["'"+document_id+"'"]);
                                     });
 
+                                    /// get courier api last status
+                                    $("#page_content").on("click",".courier-last-status-button",function () {
+                                        let button = $(this);
+                                        let document_id = $(this).attr("data-id");
+                                        Models.request_sender($http,"get","api_courier_last_status",function (response) {
+                                            if (response.status){
+                                                button.parent().append("<div>"+response.data+"</div>");
+                                                button.remove();
+                                            }
+
+                                        },["'"+document_id+"'"]);
+                                    });
+
+
 
                                     /// lc view
                                     $("#page_content").on("click",".document-lc-view",function () {

@@ -136,5 +136,6 @@ class DeliveryChallanCourierView  extends DeliveryChallan {
     public function __construct()
     {
         $this->tracking_id = "invoice_delivery_challans.tracking_id";
+        $this->document_id = "invoice_delivery_challans.document_id";
     }
 }
