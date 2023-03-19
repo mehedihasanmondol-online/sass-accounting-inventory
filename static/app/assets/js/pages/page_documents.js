@@ -3692,6 +3692,7 @@ altair_documents  = {
             e.stopImmediatePropagation();
             let document_id = $(this).attr('data-id');
             Models.get_document($http,$scope,document_id,function (document_data) {
+                console.log(document_data.items);
                 document_data.software_info = Models.software_info($scope.root);
                 /// line total customize
                 let j = 0;

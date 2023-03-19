@@ -419,11 +419,11 @@ class DeliveryChallan
 
         $charge = $charge ? $charge : $redex->get_parcel_details($this->tracking_id)['charge'];
 
-        $note = "RedEx courier charge against ";
+        $note = "RedX courier charge against ";
         $note .= "<a href='invoice/challan/".$this->document_id."'>".$this->member_id."</a> By auto generate";
         $_REQUEST['issue_date'] = date("Y-m-d");
         $_REQUEST['note'] = $note;
-        $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_courier_charge"));
+        $_REQUEST['account_id'] = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedX_courier_charge"));
 
         $_REQUEST['amount'] =  array($charge);
         $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);

@@ -125,8 +125,8 @@ class AccountsMask
                 (new AccountsMaskMeta("purchase"))->get_meta(),
                 (new AccountsMaskMeta("inventory"))->get_meta(),
                 (new AccountsMaskMeta("sales_tax"))->get_meta(),
-                (new AccountsMaskMeta("RedEx_courier_charge"))->get_meta(),
-                (new AccountsMaskMeta("RedEx_wallet"))->get_meta(),
+                (new AccountsMaskMeta("RedX_courier_charge"))->get_meta(),
+                (new AccountsMaskMeta("RedX_wallet"))->get_meta(),
             );
         }
 

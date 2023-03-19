@@ -239,7 +239,7 @@ class CourierReconciliation
             $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
             $sale_invoice = new Sale($this->assistant->crud->connection);
             $receipt = new ReceiptPayment($this->assistant->crud->connection);
-            $redex_wallet_account = (new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedEx_wallet");
+            $redex_wallet_account = (new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label("RedX_wallet");
 
             if (!$debugger->issue_found()){
                 foreach ($this->challan_document_ids as $document_id){
@@ -273,6 +273,34 @@ class CourierReconciliation
                                 $challan_delete = $challan_instance->delete($document_id);
                                 if (!$challan_delete->status){
                                     $debugger->merge_issues_from_other($challan_delete);
+                                }
+                                else{
+                                    $challan_instance->sale_document_info->update_properties($challan_instance->document_id_of);
+                                    $sale_items = (new SaleUndelivered($this->assistant->crud->connection))->get_undelivered_sale_items($challan_instance->document_id_of);
+
+
+                                    $_REQUEST['id'] = array();
+                                    $_REQUEST['note'] = "Cancel by ".$this->api_name." courier  reconciliation";
+                                    $_REQUEST['receiver_id'] = $challan_instance->sale_document_info->receiver_id;
+                                    $_REQUEST['issue_date'] = date("Y-m-d");
+                                    $_REQUEST['document_id'] = $challan_instance->document_id_of;
+
+
+                                    foreach ($sale_items as $sale_item){
+                                        if ($sale_item['line_action']){
+                                            $_REQUEST['id'][] = $sale_item['id'];
+                                            $_REQUEST[$sale_item['id'].'_branch_item_id'] = $sale_item['branch_item_id'];
+                                            $_REQUEST[$sale_item['id'].'_quantity'] = $sale_item['selected_unit_undelivered_quantity'];
+                                            $_REQUEST[$sale_item['id'].'_remarks'] = $_REQUEST['note'];
+                                            $_REQUEST['undelivered_select_'.$sale_item['id']][] = $sale_item['branch_item_id'];
+                                        }
+                                    }
+
+                                    $sale_cancel = (new UndeliveredCancel($this->assistant->crud->connection))->add();
+                                    if (!$sale_cancel->status){
+                                        $debugger->merge_issues_from_other($sale_cancel);
+                                    }
+
                                 }
                             }
 
