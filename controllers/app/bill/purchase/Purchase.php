@@ -611,13 +611,22 @@ class Purchase
                 throw new Exception("Branch item not found");
             }
 
+            $rate = $item_rates[$index];
+            if ($this->lc){
+                if (!$this->exchange_rate){
+                    throw new Exception("Please enter exchange rate");
+                }
+                else{
+                    $rate = $rate * $this->exchange_rate;
+                }
+            }
 
 
 
             $item = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
-                "rate" => $item_rates[$index],
+                "rate" => $rate,
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "warranty_day" => $warranty_days[$index] ?? 0,

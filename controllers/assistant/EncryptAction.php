@@ -973,7 +973,7 @@ class EncryptAction
 
 /// name
 // Add styled text to image
-        $text1 = new \NMC\ImageWithText\Text($item_name,2,25);
+        $text1 = new \NMC\ImageWithText\Text($item_name,3,23);
         $text1->align = 'left';
         $text1->color = '000000';
         $text1->font = $font_file;
@@ -992,7 +992,7 @@ class EncryptAction
         $text2->lineHeight = 20;
         $text2->size = 18;
         $text2->startX = 10;
-        $text2->startY = 110;
+        $text2->startY = 125;
         $image->addText($text2);
 
 // Add another styled text to image for price column
@@ -1003,7 +1003,7 @@ class EncryptAction
         $text2->lineHeight = 20;
         $text2->size = 18;
         $text2->startX = 150;
-        $text2->startY = 110;
+        $text2->startY = 125;
         $image->addText($text2);
 
 // Add another styled text to image for horizontal line
@@ -1014,7 +1014,7 @@ class EncryptAction
         $text2->lineHeight = 20;
         $text2->size = 14;
         $text2->startX = 10;
-        $text2->startY = 120;
+        $text2->startY = 135;
         $image->addText($text2);
 
 // Add another styled text to image quantity
@@ -1025,7 +1025,7 @@ class EncryptAction
         $text2->lineHeight = 20;
         $text2->size = 18;
         $text2->startX = 10;
-        $text2->startY = 140;
+        $text2->startY = 155;
         $image->addText($text2);
 
 // Add another styled text to image price
@@ -1036,7 +1036,7 @@ class EncryptAction
         $text2->lineHeight = 20;
         $text2->size = 18;
         $text2->startX = 150;
-        $text2->startY = 140;
+        $text2->startY = 155;
         $image->addText($text2);
 
 

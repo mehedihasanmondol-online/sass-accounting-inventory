@@ -520,7 +520,10 @@
 
                                 <div class="uk-display-inline-block">
                                     {{#if ../software_info.item_additional_fields.parts_number.active}}
-                                    <span class="uk-display-block">{{parts_number}}</span>
+                                    <span class="uk-display-block">
+                                        {{#if ../software_info.item_additional_fields.qrcode.active}} {{qrcode}} {{/if}}
+                                        {{parts_number}}
+                                    </span>
                                     {{/if}}
 
                                     <span class="uk-text-bold">{{name}}</span>
@@ -1188,7 +1191,7 @@
                                     <td class="uk-text-right uk-text-bold">{{calc net_payable_amount '/' exchange_rate}} {{exchange_currency}} </td>
                                 </tr>
                             </table>
-                            <span>Exchange rate 1 {{currency}} : {{exchange_rate}} {{exchange_currency}} </span>
+                            <span>Exchange rate 1 {{exchange_currency}}  : {{exchange_rate}} {{currency}} </span>
                             {{/if}}
                         {{/if}}
 
