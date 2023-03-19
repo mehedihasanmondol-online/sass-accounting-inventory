@@ -1163,7 +1163,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:10,
                                     render:function (data,m,row_data) {
-                                        return '<input type="checkbox" checked value="'+row_data.document_id+'" data-md-icheck name="challan_document_ids[]" />' +
+                                        let checked = 'checked';
+                                        if (($routeParams.status || 'delivered') == "pending"){
+                                            checked = "";
+                                        }
+                                        return '<input type="checkbox" '+checked+'  value="'+row_data.document_id+'" data-md-icheck name="challan_document_ids[]" />' +
+                                            '' + (!checked ? '<label class="inline-label">If deleted</label>' : '') +
                                             '<input type="hidden" name="charge['+row_data.document_id+']" value="'+row_data.charge+'">'
 
                                     },

@@ -411,19 +411,21 @@ class Sale
 //                $maintainer_info['courier_last_challan']['shipping_address'] = $maintainer_info['courier_last_challan']['shipping_address'] ? ['courier_last_challan']['shipping_address'] : $maintainer_info['receiver_address'];
 
                 $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
-                $get_challans = $challan_instance->get_challan_basic_records($document_id);
+                $get_challans = $challan_instance->get_challan_basic_records($document_id,false);
 
                 $api_courier_details = array();
 
                 foreach ($get_challans as $challan){
                     if ($challan['expense_document_id']){
-                        $api_courier_details[] = $challan_instance->courier_info($challan['document_id'],true);
+                        $api_courier_details[] = $challan_instance->courier_info($challan['document_id'],$this->settings->delivery_realtime_tracking ? true : false);
                     }
                 }
 
                 $maintainer_info = array_merge($maintainer_info,array(
                     "api_courier_details" => $api_courier_details
                 ));
+
+
             }
 
 

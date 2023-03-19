@@ -62,6 +62,7 @@ class Setting
     public $item_set = 0;
     public $invoice_faster_mode = 0;
     public $delivery_api = 0;
+    public $delivery_realtime_tracking = 0;
     public $party_statement_report = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";

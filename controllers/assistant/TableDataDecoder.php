@@ -35,6 +35,7 @@ class TableDataDecoder
             "item_set",
             "invoice_faster_mode",
             "delivery_api",
+            "delivery_realtime_tracking",
             "party_statement_report",
         );
         $this->json_params = array(
