@@ -450,6 +450,16 @@
                     </div>
                     {{/ifCond}}
 
+                    {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                    <div class="uk-input-group uk-margin-top">
+                        <span class="uk-input-group-addon"><i class="material-icons">add_alert</i></span>
+                        <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
+                        <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
+
+                    </div>
+                    {{/ifCond}}
+
+
                 </div>
             </div>
             <hr class="md-hr">

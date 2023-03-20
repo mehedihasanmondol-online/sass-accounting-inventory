@@ -4795,6 +4795,10 @@ altair_documents  = {
                                 if ($("[name='expire_date_validation']").prop("checked")){
                                     other.data.expire_date_validation = 1;
                                 }
+                                if ($("[name='stock_alert_validation']").prop("checked")){
+                                    other.data.stock_alert_validation = 1;
+                                }
+
 
 
                                 if (item_id){

@@ -1297,13 +1297,15 @@ class AccountsManager
                 if (!$check->status){
                     $debugger->merge_issues_from_other($check);
                 }
+
                 if ($this->anti_cogs_registries){
                     $reverse_cogs = $this->reverse_cogs();
                     if (!$reverse_cogs->status){
                         $debugger->merge_issues_from_other($reverse_cogs);
                     }
                 }
-                if ($this->settings->item_additional_fields['stock_alert']['active']){
+
+                if ($this->settings->item_additional_fields['stock_alert']['active']  and isset($_REQUEST['stock_alert_validation'])){
                     $notification_alert = $this->stock_notification_alert();
                     if (!$notification_alert->status){
                         $debugger->merge_issues_from_other($notification_alert);

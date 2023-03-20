@@ -374,10 +374,20 @@
                         </div>
                         <div class="uk-width-medium-4-10 ">
                             {{#ifCond document_type '==' '1'}}
-                                {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
-                                <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
-                                <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
-                                {{/ifCond}}
+                                <div class="uk-display-inline-block">
+                                    {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
+                                    <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                                    <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                                    {{/ifCond}}
+                                </div>
+                                <div class="uk-display-inline-block">
+                                    {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                                    <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
+                                    <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
+                                    {{/ifCond}}
+                                </div>
+
+
                             {{/ifCond}}
 
                         </div>
@@ -1906,7 +1916,7 @@
 
             </div>
             <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
-                <div class="uk-width-medium-8-10">
+                <div class="uk-width-medium-7-10">
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon">
                             {{#ifCond document_type '==' 'invoice'}}
@@ -2018,19 +2028,33 @@
 
                 </div>
 
-                <div class="uk-width-medium-2-10 suggest-before-documents uk-hidden">
-                    <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
-                        <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
-                            <span class="number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
-                            <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
-                                <ul class="uk-nav uk-nav-dropdown">
+                <div class="uk-width-medium-3-10">
+                    <div class="suggest-before-documents uk-hidden">
+                        <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
+                            <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <span class="number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
+                                <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
+                                    <ul class="uk-nav uk-nav-dropdown">
 
-                                </ul>
+                                    </ul>
+                                </div>
+
                             </div>
-
                         </div>
+                        <div class="suggestion-description uk-margin-top"></div>
                     </div>
-                    <div class="suggestion-description uk-margin-top"></div>
+
+                    {{#ifCond document_type '==' 'bill'}}
+                    {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                    <div class="uk-input-group uk-margin-top">
+                        <span class="uk-input-group-addon"><i class="material-icons">add_alert</i></span>
+                        <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
+                        <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
+
+                    </div>
+                    {{/ifCond}}
+                    {{/ifCond}}
+
                 </div>
 
             </div>
