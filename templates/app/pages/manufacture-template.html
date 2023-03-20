@@ -47,6 +47,8 @@
 
                                                     </div>
                                                 </li>
+
+
                                                 <li>
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Raw materials</span>
@@ -59,6 +61,32 @@
                                                                     <th>Quantity</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.raw_materials">
+                                                                    <td>((item.item_name))</td>
+                                                                    <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
+                                                                    <td>((item.unit))</td>
+                                                                    <td>((item.quantity))</td>
+                                                                </tr>
+
+                                                            </table>
+
+
+                                                        </div>
+
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Pipelines</span>
+                                                        <div>
+                                                            <table class="uk-table">
+                                                                <tr>
+                                                                    <th>Item</th>
+                                                                    <th ng-if="software_info.item_additional_fields.size.active">Size</th>
+                                                                    <th>Unit</th>
+                                                                    <th>Quantity</th>
+                                                                </tr>
+                                                                <tr ng-repeat="item in template.pipeline_items">
                                                                     <td>((item.item_name))</td>
                                                                     <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
