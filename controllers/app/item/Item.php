@@ -997,7 +997,7 @@ class Item
         }
 
         $sql = " left join branch_items on branch_items.item_id = items.item_id
-        
+        left join item_stock_alerts on item_stock_alerts.branch_item_id = branch_items.branch_item_id 
         $join_sql
         
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
@@ -1104,6 +1104,19 @@ class Item
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
             $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+            $debugger->data[$index]['stock_alert_show'] = 0;
+            if ($branch_id){
+                if ($item['stock_alert_min'] and $item['total_stock'] < $item['stock_alert_min']){
+                    $debugger->data[$index]['stock_alert_show'] = "Short";
+                }
+                elseif ($item['stock_alert_max'] and $item['total_stock'] > $item['stock_alert_max']){
+                    $debugger->data[$index]['stock_alert_show'] = "Excess";
+                }
+            }
+            else{
+                $debugger->data[$index]['stock_alert_show'] = "N/A";
+            }
+
 
             $item_ids[] = $item['item_id'];
         }

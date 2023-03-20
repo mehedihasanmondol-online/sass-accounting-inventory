@@ -142,6 +142,7 @@
                                 <th class="" ng-if="manufacture_switch">Inventory type</th>
                                 <th ng-if="item_additional_fields.brand.active">Brand</th>
                                 <th ng-if="item_additional_fields.model_number.active">Model</th>
+                                <th ng-if="item_additional_fields.stock_alert.active">Alert</th>
                                 <th ng-if="item_additional_fields.style.active">Style</th>
                                 <th ng-if="item_additional_fields.parts_number.active">Parts No.</th>
                                 <th ng-if="item_additional_fields.category.active">Category</th>
@@ -171,6 +172,9 @@
                                 <td ng-if="manufacture_switch">((row.inventory_type))</td>
                                 <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.stock_alert.active">
+                                    <span class="uk-badge uk-badge-warning" ng-if="row.stock_alert_show">((row.stock_alert_show))</span>
+                                </td>
                                 <td ng-if="item_additional_fields.style.active">((row.style))</td>
                                 <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
                                 <td ng-if="item_additional_fields.category.active">((row.category_name))</td>

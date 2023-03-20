@@ -190,27 +190,7 @@ class ItemSearchKeyword extends Item{
     }
 }
 
-class ItemStockValueView extends Item{
-    public $unit_name = "default_unit_info.unit_name";
-    public $brand = "brand_tag.tag as brand_name";
-    public $group_name = "group_tag.tag as group_name";
-    public $category_name = "category_tag.tag as category_name";
 
-    public $total_assigned = "count(branch_items.id) as total_assigned";
-
-    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
-    public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
-
-
-    public function __construct()
-    {
-        $this->item_id = "items.item_id";
-        $this->name = "items.name";
-        $this->code = "items.code as item_code";
-        $this->model_number = "items.model_number";
-        $this->style = "items.style";
-    }
-}
 
 class ItemBarcodeView extends Item{
     public $unit_name = "default_unit_info.unit_name";
@@ -235,17 +215,17 @@ class ItemBarcodeSetView extends ItemBarcodeView{
     public $set_qrcode = "case when item_sets.id is null then '' else item_sets.qrcode end as set_qrcode";
 }
 
-
-class ItemSizeStockValueView extends Item{
+class ItemStockValueCommonField extends Item{
     public $unit_name = "default_unit_info.unit_name";
     public $brand = "brand_tag.tag as brand_name";
     public $group_name = "group_tag.tag as group_name";
     public $category_name = "category_tag.tag as category_name";
-    public $total_assigned = "count(branch_items.id) as total_assigned";
-    public $size = "size_tag.tag as size";
 
+    public $total_assigned = "count(branch_items.id) as total_assigned";
     public $total_stock = "sum(stock_update.accural_balance) as total_stock";
     public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
+    public $stock_alert_min = "item_stock_alerts.min as stock_alert_min";
+    public $stock_alert_max = "item_stock_alerts.max as stock_alert_max";
 
     public function __construct()
     {
@@ -256,48 +236,42 @@ class ItemSizeStockValueView extends Item{
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
     }
+
+}
+class ItemStockValueView extends ItemStockValueCommonField{
+
 }
 
-class ItemInventoryTypeStockValueView extends Item{
-    public $unit_name = "default_unit_info.unit_name";
-    public $brand = "brand_tag.tag as brand_name";
-    public $group_name = "group_tag.tag as group_name";
-    public $category_name = "category_tag.tag as category_name";
-    public $total_assigned = "count(branch_items.id) as total_assigned";
-    public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
-    public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";public function __construct()
+class ItemSizeStockValueView extends ItemStockValueCommonField{
+
+    public $size = "size_tag.tag as size";
+
+    public function __construct()
     {
-        $this->item_id = "items.item_id";
-        $this->name = "items.name";
-        $this->code = "items.code as item_code";
-        $this->model_number = "items.model_number";
-        $this->parts_number = "items.parts_number";
-        $this->style = "items.style";
+        parent::__construct();
     }
 }
 
-class ItemSizeAndInventoryTypeStockValueView extends Item{
-    public $unit_name = "default_unit_info.unit_name";
-    public $brand = "brand_tag.tag as brand_name";
-    public $group_name = "group_tag.tag as group_name";
-    public $category_name = "category_tag.tag as category_name";
+class ItemInventoryTypeStockValueView extends ItemStockValueCommonField{
 
-    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
-    public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
 
-    public $total_assigned = "count(branch_items.id) as total_assigned";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+
+    public function __construct()
+    {
+        parent::__construct();
+    }
+}
+
+class ItemSizeAndInventoryTypeStockValueView extends ItemStockValueCommonField{
+
+
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $size = "size_tag.tag as size";
     
     public function __construct()
     {
-        $this->item_id = "items.item_id";
-        $this->name = "items.name";
-        $this->code = "items.code as item_code";
-        $this->model_number = "items.model_number";
-        $this->parts_number = "items.parts_number";
-        $this->style = "items.style";
+        parent::__construct();
     }
 }
 
