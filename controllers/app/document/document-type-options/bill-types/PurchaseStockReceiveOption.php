@@ -13,6 +13,7 @@ class PurchaseStockReceiveOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("inventory value",134);
         }
         else{
             $this->add_element("stock item",133);

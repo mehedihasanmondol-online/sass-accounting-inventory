@@ -442,12 +442,14 @@ class Purchase
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['payment_status_switch'] = 1;
                 $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['delivery_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
             $debugger->data['payment_status_switch'] = 1;
+            $debugger->data['delivery_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
         }
 
         $debugger->status = 1;
@@ -872,8 +874,11 @@ class Purchase
             // item account entry
             $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_quantity']);
 
-            //inventory value
-            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
+            if (!$this->settings->purchase_stock_reconciliation){
+                //inventory value
+                $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
+
+            }
             // vat
             $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['branch_item_id'],$item['vat'],"Purchase item vat ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
         }
@@ -998,6 +1003,55 @@ class Purchase
         return $last_update_instance->assign();
     }
 
+    public function update_deliverable_status($document_id,$status){
+        return $this->assistant->crud->modifier("bill_purchases","where document_id = :document_id",array(
+            "updates" => array(
+                "deliverable" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+    public function assign_delivered_status($document_id){
+        $sale_item_instance = new PurchaseItem($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_purchase_items($document_id);
+
+        $total_item = 0;
+        $total_delivered = 0;
+        $total_canceled = 0;
+
+        foreach ($sale_items as $item){
+            $total_item += $item['flat_quantity'];
+            $total_delivered += $item['delivered_quantity'];
+            $total_canceled += $item['canceled_quantity'];
+        }
+
+        $status = 0;
+
+        if ($total_delivered == 0){
+            $status = 0;
+        }
+        elseif ($total_delivered + $total_canceled == $total_item){
+            $status = 1;
+        }
+        elseif ($total_item > $total_delivered){
+            $status = 2;
+        }
+
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_delivery_status($document_id,$status);
+
+
+        if ($total_canceled == $total_item or $status == 1){
+            $this->update_deliverable_status($document_id,0);
+        }
+        return $status;
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -1055,11 +1109,14 @@ class Purchase
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
-                /// save stock accounts entries
-                $generate_accounts = $this->generate_stock_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                if (!$this->settings->purchase_stock_reconciliation){
+                    /// save stock accounts entries
+                    $generate_accounts = $this->generate_stock_accounts();
+                    if (!$generate_accounts->status){
+                        $debugger_instance->merge_issues_from_other($generate_accounts);
+                    }
                 }
+
 
 
                 $this->save_activity($this->document_id,"add");

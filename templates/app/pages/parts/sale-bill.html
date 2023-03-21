@@ -299,11 +299,9 @@
                     {{#ifCond delivery_status '==' 2}}
                     <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
-
-
-
                 </p>
                 {{/if}}
+
                 {{#if change_in_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info change-status uk-margin-top">Changed</span>
@@ -318,6 +316,32 @@
 
 
                 {{/ifCond}}
+
+                {{#ifCond document_type '==' '2'}}
+                    {{#if software_info.purchase_stock_reconciliation}}
+                        {{#if items.length}}
+                            <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
+                                {{#ifCond delivery_status '==' 0}}
+                                <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
+                                {{/ifCond}}
+                                {{#ifCond delivery_status '==' 1}}
+                                <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
+                                {{/ifCond}}
+
+                                {{#ifCond delivery_status '==' 2}}
+                                <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
+                                {{/ifCond}}
+                            </p>
+                        {{/if}}
+                        {{#if cancel_items.length }}
+                        <p class="uk-text-center uk-display-inline-block">
+                            <span class="uk-badge uk-badge-info undelivered-cancel-status uk-margin-top">Canceled</span>
+                        </p>
+                        {{/if}}
+                    {{/if}}
+
+                {{/ifCond}}
+
                 {{#if return_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info return-status uk-margin-top">Returned</span>

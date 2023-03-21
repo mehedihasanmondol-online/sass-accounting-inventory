@@ -95,6 +95,7 @@ class PurchaseDocumentView extends PurchaseView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $payment_status = "documents.payment_status";
+    public $delivery_status = "documents.delivery_status";
     public $check_status = "documents.check_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
@@ -150,6 +151,7 @@ class PurchaseBasicView extends Purchase {
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";
+    public $delivery_status = "documents.delivery_status";
     public $type_option = "documents.type_option";
     public function __construct()
     {

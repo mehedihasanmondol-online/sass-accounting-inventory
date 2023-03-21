@@ -171,7 +171,7 @@ class PurchaseStockReceive
                         "branch_item_id" => $purchase_item['branch_item_id'],
                     );
 
-                    $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity);
+                    $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity,false);
                     foreach ($stock_validation as $key => $value){
                         $arranged_data[$key] = $value;
                     }
@@ -278,8 +278,10 @@ class PurchaseStockReceive
                 $delivered = $receive_instance->add();
                 if ($delivered->status){
                     $debugger_instance->add_property("document_id",$this->document_id);
+                    $debugger_instance->add_property("delivery_status",$delivered->delivery_status);
                     if (!$debugger_instance->issue_found()){
                         $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
 
 
                         $debugger_instance->status = 1;

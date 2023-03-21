@@ -454,18 +454,9 @@ class PurchaseReceive
 //                $description .= " - ".$item['inventory_type'];
             }
 
-
-            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_quantity']);
             //inventory value
-            $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
+            $accounts_manager_instance->add_registry(134,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
         }
-
-        /// policy reduce account entry
-        $accounts_manager_instance->add_registry(32,$this->receiver_id,'',$this->total_policy_reduce,"Purchase Return policy reduce ",'',join(",",$connector_ids));
-
-        // round amount
-        $accounts_manager_instance->add_registry(34,$this->receiver_id,'',$this->round_amount,"Purchase Return round amount ",'',join(",",$connector_ids));
-
         return $accounts_manager_instance->execute();
     }
 
@@ -496,12 +487,12 @@ class PurchaseReceive
 
             if ($item['warranty_serial_ids']) {
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id) {
-                    $accounts_manager_instance->add_registry(133,$this->receiver_id,$item['branch_item_id'],1,"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$warranty_serial_id);
+                    $accounts_manager_instance->add_registry(133,$this->receiver_id,$item['branch_item_id'],1,"Purchase receive item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$warranty_serial_id);
 
                 }
             }
             else{
-                $accounts_manager_instance->add_registry(133,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+                $accounts_manager_instance->add_registry(133,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase receive item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
 
             }
 
@@ -535,6 +526,10 @@ class PurchaseReceive
                 $this->save_receive_items();
 
                 /// save accounts entries
+                $generate_accounts = $this->generate_financial_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
                 $generate_accounts = $this->generate_stock_accounts();
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
@@ -546,6 +541,11 @@ class PurchaseReceive
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
                 $this->save_activity($this->document_id,"add");
+
+                $sale_instance = new Purchase($this->assistant->crud->connection);
+                $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->document_id_of));
+
+
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
