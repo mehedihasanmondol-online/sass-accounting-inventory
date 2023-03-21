@@ -361,7 +361,7 @@
                             <span class="uk-input-group-addon">To:</span>
                             <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
                                 <select class="user-selector double-selectize-height" name="receiver_id">
-                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}</option>
+                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}} {{#ifCond document_type_option '===' 'collection_from_supplier'}} Supplier {{/ifCond}}</option>
                                 </select>
                             </div>
                         </div>

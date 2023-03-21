@@ -249,6 +249,29 @@ class AdvancePaymentAdjustment
 
                     }
                 }
+                elseif ($document_instance->type_option == 54){ /// payment to customer
+                    $account_manager = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$settings->business_type_id,$document_instance->branch_id,$document_instance->type_option);
+                    $account_manager->add_registry(130,$document_instance->receiver_id,'',$adjustment_amount,"Invoice collection return");
+                    $adjustment_account = $account_manager->execute();
+                    if (!$adjustment_account->status){
+                        $debugger_instance->merge_issues_from_other($adjustment_account);
+                    }
+                    else{
+                        $adjustment_amount = 0;
+                    }
+                }
+                elseif ($document_instance->type_option == 55){ /// payment to customer
+                    $account_manager = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$settings->business_type_id,$document_instance->branch_id,$document_instance->type_option);
+                    $account_manager->add_registry(132,$document_instance->receiver_id,'',$adjustment_amount,"Bill payment return");
+                    $adjustment_account = $account_manager->execute();
+                    if (!$adjustment_account->status){
+                        $debugger_instance->merge_issues_from_other($adjustment_account);
+                    }
+                    else{
+                        $adjustment_amount = 0;
+                    }
+                }
+
 
                 if (!$debugger_instance->issue_found()){
                     (new AdvancePaymentAdjustment($this->assistant->crud->connection))->update_remain($payment_document_id,$adjustment_amount,1);

@@ -1,0 +1,43 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/21/2021
+ * Time: 12:16 AM
+ */
+
+class ReceiptPaymentToCustomerOption
+{
+    public $assistant;
+    use DocumentElementMetaTrait;
+
+    public $document_type_id = 5;
+    public $document_type_option_id = 54;
+
+    public function __construct($connection=null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial") {
+            $this->add_element("payment", 129, 'secondary_account');
+            $this->add_element("Sale adjustment", 130);
+            $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts", "payment_to_customer");
+
+
+            $account_ids = array();
+            foreach ($mask_list as $item) {
+                if ($item['accounts_ids'] and $item['mask'] == 'payment_to_customer') {
+                    $account_ids = array_merge($account_ids, explode(",", $item['accounts_ids']));
+                }
+
+            }
+
+            $accounts = (new SecondaryAccount($this->assistant->crud->connection))->get_simple_secondary_accounts_by_ids($account_ids);
+            foreach ($accounts as $account) {
+                $this->add_element($account['name'], $this->document_type_id . $this->document_type_option_id . $account['id'], "secondary_account");
+            }
+        }
+    }
+    
+}

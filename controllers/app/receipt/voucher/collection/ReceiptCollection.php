@@ -139,7 +139,7 @@ class ReceiptCollection
             if ($receipt_document_custom_property_view->payment_amount <= 0){
                 $receipt_document_custom_property_view->payment_switch = 0;
             }
-            if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30){
+            if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30 or $this->document_type_option_id == 54){
                 $receipt_document_custom_property_view->payment_button_text = "Payment";
             }
             if ($this->document_type_option_id == 29){

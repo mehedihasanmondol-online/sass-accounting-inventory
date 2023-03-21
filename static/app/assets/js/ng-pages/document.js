@@ -217,6 +217,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },
                                         {
                                             type: "receipt",
+                                            option:"payment_to_customer",
+                                            resource_url:'templates/app/pages/parts/receipt.html',
+                                            add_button:true,
+                                        },
+
+                                        {
+                                            type: "receipt",
                                             option:"customer_balance_adjustment",
                                             resource_url:'templates/app/pages/parts/receipt.html',
                                             add_button:true,
@@ -249,6 +256,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/receipt.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "receipt",
+                                            option:"collection_from_supplier",
+                                            resource_url:'templates/app/pages/parts/receipt.html',
+                                            add_button:true,
+                                        },
+
 
                                         {
                                             type: "receipt",

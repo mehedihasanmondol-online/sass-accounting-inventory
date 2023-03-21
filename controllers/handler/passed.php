@@ -359,6 +359,11 @@
                 $request_instance = new ReceiptCollectionFromCustomer();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type_option == "payment_to_customer"){
+                $request_instance = new ReceiptPaymentToCustomer();
+                $result = $request_instance->add()->conclusion();
+            }
+
             elseif ($document_type_option == "customer_balance_adjustment"){
                 $request_instance = new ReceiptCustomerBalanceAdjustment();
                 $result = $request_instance->add()->conclusion();
@@ -378,6 +383,11 @@
                 $request_instance = new ReceiptPaymentToSupplier();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type_option == "collection_from_supplier"){
+                $request_instance = new ReceiptCollectionFromSupplier();
+                $result = $request_instance->add()->conclusion();
+            }
+
 
             elseif ($document_type_option == "contra"){
                 $request_instance = new ReceiptContra();

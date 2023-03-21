@@ -37,6 +37,10 @@ class ReceiptType implements DocumentTypeMeta
         $this->add_document_option("Income from recharge",49,"collection_from_recharge",( new ReceiptCollectionFromRechargeOption())->options,(new ReceiptCollectionFromRechargeOptionSwitch())->switch_list());
         $this->add_document_option("Expense of recharge",50,"payment_of_recharge",( new ReceiptPaymentOfRechargeOption())->options,(new ReceiptPaymentOfRechargeOptionSwitch())->switch_list());
 
+        $this->add_document_option("Payment to customer",54,"payment_to_customer",$document_element_and_switch ? ( new ReceiptPaymentToCustomerOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptCollectionFromCustomerOptionSwitch())->switch_list() : array());
+        $this->add_document_option("Collection from supplier",55,"collection_from_supplier",$document_element_and_switch ? ( new ReceiptCollectionFromSupplierOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptPaymentToSupplierOptionSwitch())->switch_list() : array());
+        $this->add_document_option("Payment to customer money receipt",56,"payment_to_customer_money_receipt",array(),array());
+
 
     }
 

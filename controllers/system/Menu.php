@@ -656,6 +656,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 260,
+                "menu_name" => "Collection from supplier",
+                "parent_id" => 157,
+                "link" => "receipt/collection_from_supplier",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
             array(
@@ -672,6 +687,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 259,
+                "menu_name" => "Payment to customer",
+                "parent_id" => 157,
+                "link" => "receipt/payment_to_customer",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
             array(
                 "id" => 258,
                 "menu_name" => "Settlement Discount",

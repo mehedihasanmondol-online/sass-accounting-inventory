@@ -30,6 +30,7 @@ class Payment
     public $payment_document_info;
     public $money_receipt_reference = array();
     public $online_image_url = "";
+    public $extra_accounts_registry = array();
 
     public function __construct($connection=null)
     {
@@ -54,6 +55,7 @@ class Payment
             "payment_to_supplier_money_receipt" => 30,
             "payment_of_recharge_money_receipt" => 50,
             "withdrawal_expense_money_receipt" => 47,
+            "payment_to_customer_money_receipt" => 54,
         );
 
         return true;
@@ -394,6 +396,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 54){/// receipt payment to customer
+            $information_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
         elseif ($this->payment_document_info->type_option == 49){/// receipt collection from recharge
             $information_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
             $information_instance->update_properties($this->document_id_of);
@@ -412,9 +424,6 @@ class Payment
             }
 
         }
-
-
-
         elseif ($this->payment_document_info->type_option == 16){/// receipt payment
             $information_instance = new ReceiptPayment($this->assistant->crud->connection);
             $information_instance->update_properties($this->document_id_of);
@@ -433,6 +442,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 55){/// receipt collection from supplier
+            $information_instance = new ReceiptCollectionFromSupplier($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
         elseif ($this->payment_document_info->type_option == 47){/// withdrawal expense payment
             $information_instance = new Withdrawal($this->assistant->crud->connection);
             $information_instance->update_properties($this->document_id_of);
@@ -502,6 +521,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 54){/// receipt payment to customer
+            $sale_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
         elseif ($this->payment_document_info->type_option == 49){/// receipt collection from recharge
             $sale_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
@@ -525,6 +550,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 55){/// receipt collection from supplier
+            $sale_instance = new ReceiptCollectionFromSupplier($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){/// delivery change
             $sale_instance = new SaleChange($this->assistant->crud->connection);
@@ -559,6 +590,15 @@ class Payment
         return true;
     }
 
+    public function add_accounts_registry($description,$element_id,$user_id,$amount){
+        $this->extra_accounts_registry[] = array(
+            "description" => $description,
+            "document_element_id" => $element_id,
+            "user_id" => $user_id,
+            "amount" => $amount,
+        );
+    }
+
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
@@ -590,10 +630,16 @@ class Payment
             $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of);
             $document_element_id = 55;
         }
-        elseif ($this->payment_document_info->type_option == 29){ // receipt collection from cutstomer
+        elseif ($this->payment_document_info->type_option == 29){ // receipt collection from customer
             $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 81;
         }
+        elseif ($this->payment_document_info->type_option == 54){ // receipt payment to customer
+            $this->description_text = "Payment"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
+            $document_element_id = 129;
+            $this->bank_balance_validation();
+        }
+
         elseif ($this->payment_document_info->type_option == 49){ // receipt collection from recharge
             $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 125;
@@ -615,6 +661,11 @@ class Payment
             $document_element_id = 82;
             $this->bank_balance_validation();
         }
+        elseif ($this->payment_document_info->type_option == 55){ // receipt collection from supplier
+            $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
+            $document_element_id = 131;
+        }
+
         elseif ($this->payment_document_info->type_option == 47){ //withdrawal expense
             $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 124;
@@ -637,9 +688,10 @@ class Payment
 
         }
 
-
         $accounts_manager_instance->add_registry($document_element_id,$this->payment_document_info->receiver_id,'',$this->amount,$this->description_text,'','',0,$account_id,$account_head_instance->bank_type);
-
+        foreach ($this->extra_accounts_registry as $item){
+            $accounts_manager_instance->add_registry($item['document_element_id'],$item['user_id'],'',$item['amount'],$item['description']);
+        }
         return $accounts_manager_instance->execute();
     }
     public function save_image(){
@@ -694,6 +746,11 @@ class Payment
             $information_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 54){// receipt payment to customer
+            $information_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
         elseif ($this->payment_document_info->type_option == 49){// receipt collection from recharge
             $information_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
@@ -713,6 +770,11 @@ class Payment
             $information_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 55){// receipt collection from supplier
+            $information_instance = new ReceiptCollectionFromSupplier($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){// delivery change
             $information_instance = new SaleChange($this->assistant->crud->connection);
@@ -757,6 +819,11 @@ class Payment
             $information_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
+        elseif ($this->payment_document_info->type_option == 54){// receipt payment to customer
+            $information_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+
         elseif ($this->payment_document_info->type_option == 49){// receipt collection from recharge
             $information_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
@@ -776,6 +843,11 @@ class Payment
             $information_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
+        elseif ($this->payment_document_info->type_option == 55){// receipt collection from supplier
+            $information_instance = new ReceiptCollectionFromSupplier($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){// sale change
             $information_instance = new SaleChange($this->assistant->crud->connection);
@@ -929,6 +1001,17 @@ class Payment
 
                 $noticeable = 1;
             }
+            elseif ($this->payment_document_info->type_option == 54){/// receipt payment to customer
+                $information_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                $total_amount = $this->assistant->number->amount($information_instance->net_payable_amount);
+                $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/receipt/payment_to_customer_money_receipt/".$this->document_id;
+
+                $noticeable = 1;
+            }
+
             elseif ($this->payment_document_info->type_option == 49){/// receipt collection from recharge
                 $information_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
                 $information_instance->update_properties($this->document_id_of);
@@ -1056,7 +1139,7 @@ class Payment
                     $this->payment_status = $debugger_instance->payment_status;
                 }
 
-                if ($this->payment_document_info->type_option == 29 || $this->payment_document_info->type_option == 30){
+                if ($this->payment_document_info->type_option == 29 || $this->payment_document_info->type_option == 30 || $this->payment_document_info->type_option == 54 || $this->payment_document_info->type_option == 55){
                     $this->advance_payment_adjustment_save();
                     if ($this->advance_payment_adjustment){
                         $auto_payment = (new AdvancePaymentAdjustment($this->assistant->crud->connection))->sale_bill_payment_by_balance($this->document_id);
@@ -1175,6 +1258,11 @@ class Payment
             $sale_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 54){// receipt payment to customer
+            $sale_instance = new ReceiptPaymentToCustomer($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
         elseif ($this->payment_document_info->type_option == 49){// receipt collection from recharge
             $sale_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
@@ -1194,6 +1282,11 @@ class Payment
             $sale_instance = new ReceiptPaymentToSupplier($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 55){// receipt collection from supplier
+            $sale_instance = new ReceiptCollectionFromSupplier($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
 
         elseif ($this->payment_document_info->type_option == 4){// delivery change
             $sale_instance = new SaleChange($this->assistant->crud->connection);
