@@ -1292,9 +1292,7 @@ class Purchase
                 "ind_number" => $this->ind_number,
                 "ind_date" => $this->ind_date,
                 "lc_number" => $this->lc_number,
-                "lc_date" => $this->lc_date,
-                "exchange_rate" => $this->exchange_rate,
-                "exchange_currency" => $this->exchange_currency,
+                "lc_date" => $this->lc_date
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id
