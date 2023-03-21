@@ -237,6 +237,10 @@ class Purchase
                 }
             }
 
+            if ($array_instance->query_in_array($purchase_document_custom_property_view->items,array("adjustable_quantity" => 0),false,">")){
+                $purchase_document_custom_property_view->cancel_adjustment = 1;
+            }
+
 
             if ($purchase_document_custom_property_view->return_adjustment || $purchase_document_custom_property_view->stock_receive_adjustment){
                 $purchase_document_custom_property_view->customization = 1;
@@ -467,8 +471,9 @@ class Purchase
         if ($this->assistant->client->logged_user_id()) {
             $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
             $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
+            $change_view->cancel_items = (new PurchaseUndeliveredCancelItem())->get_purchase_cancel_items($document_id);
 
-            if ($change_view->return_items) {
+            if ($change_view->return_items or $change_view->cancel_items) {
                 $change_view->all_change_available = 1;
             }
         }
@@ -829,6 +834,7 @@ class Purchase
         $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
         $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
         $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+        $this->deliverable = 1;
 
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;

@@ -2293,11 +2293,11 @@ Models.cancel_calculation = function ($scope,items=[],full_data=false) {
                 if (item_info && check_status){
                     let next_change_row = service_item.next(".change-row");
                     let rate = item_info.rate;
-                    let quantity = next_change_row.find("[name='quantity[]']").val();
+                    let quantity = next_change_row.find(".cancel-quantity").val();
 
                     let line_total = rate * quantity;
                     actual_total_price += line_total;
-                    next_change_row.find("[name='total']").val(line_total);
+                    next_change_row.find(".cancel-line-total").val(line_total);
                 }
             });
         }
@@ -2345,7 +2345,7 @@ Models.cancel_calculation = function ($scope,items=[],full_data=false) {
         }
     });
 
-    $("#page_content").on("keyup paste","[name='quantity[]']",function () {
+    $("#page_content").on("keyup paste",".cancel-quantity",function () {
 
         if (document_info.items !== undefined) {
             let items = document_info.items;

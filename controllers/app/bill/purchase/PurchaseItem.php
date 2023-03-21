@@ -115,9 +115,13 @@ class PurchaseItem
 
 
             $purchase_document_item_custom_view = new \App\PurchaseItem\Model\PurchaseItemDocumentCustomPropertyView();
-            $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->delivered_quantity - $purchase_document_item->return_quantity + $purchase_document_item->canceled_quantity);
-            $purchase_document_item_custom_view->receivable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - $purchase_document_item->delivered_quantity + $purchase_document_item->canceled_quantity);
+            $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->delivered_quantity - $purchase_document_item->return_quantity);
+            $purchase_document_item_custom_view->receivable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - ($purchase_document_item->delivered_quantity + $purchase_document_item->canceled_quantity));
 
+            $purchase_document_item_custom_view->adjustable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - ( $purchase_document_item->delivered_quantity + $purchase_document_item->canceled_quantity ));
+            if ($purchase_document_item_custom_view->adjustable_quantity <= 0 ){
+                $purchase_document_item_custom_view->adjustable_quantity = 0;
+            }
 
 
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
@@ -252,6 +256,23 @@ class PurchaseItem
             ":warranty_serial" => $warranty_serial,
             ":document_id" => $document_id
         ));
+
+    }
+
+    public function item_canceled_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+        return $this->assistant->crud->modifier("bill_purchase_items",
+            "canceled_quantity = canceled_quantity + :flat_quantity 
+            where document_id = :document_id 
+            and branch_item_id = :branch_item_id 
+            and branch_item_size_id = :branch_item_size_id 
+            and branch_item_inventory_type_id = :branch_item_inventory_type_id 
+            ",array(
+                ":flat_quantity" => $flat_quantity,
+                ":branch_item_id" => $branch_item_id,
+                ":branch_item_size_id" => $branch_item_size_id,
+                ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+                ":document_id" => $document_id
+            ));
 
     }
     

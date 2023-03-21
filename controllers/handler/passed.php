@@ -458,7 +458,14 @@
 
 
         function add_undelivered_cancel(){
-            $request_instance = new UndeliveredCancel();
+            $document_type_option = $_REQUEST['type_option'];
+            if ($document_type_option == "sale"){
+                $request_instance = new UndeliveredCancel();
+            }
+            elseif ($document_type_option == "purchase"){
+                $request_instance = new PurchaseUndeliveredCancel();
+
+            }
             return $request_instance->add()->conclusion();
         }
 

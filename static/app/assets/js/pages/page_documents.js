@@ -3692,7 +3692,7 @@ altair_documents  = {
             e.stopImmediatePropagation();
             let document_id = $(this).attr('data-id');
             Models.get_document($http,$scope,document_id,function (document_data) {
-                console.log(document_data.items);
+                console.log(document_data);
                 document_data.software_info = Models.software_info($scope.root);
                 /// line total customize
                 let j = 0;
@@ -3706,7 +3706,7 @@ altair_documents  = {
                     show_form(function () {
 
 
-                        if ($scope.document_sub_type === 'sale'){
+                        if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'purchase'){
                             let calculator = Models.cancel_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {
                                 let total_status = 0;
@@ -3737,6 +3737,7 @@ altair_documents  = {
 
                             calculator.calculation();
                         }
+
 
                         Models.init_requirement();
                         Models.multiple_image_uploader().init();

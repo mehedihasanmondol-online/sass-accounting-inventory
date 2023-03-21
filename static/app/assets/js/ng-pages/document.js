@@ -178,6 +178,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/bill-receive.html',
                                             add_button:false,
                                         },
+                                        {
+                                            type: "bill",
+                                            option:"cancel",
+                                            resource_url:'templates/app/pages/parts/bill-undelivered-cancel.html',
+                                            add_button:false,
+                                        },
 
                                         {
                                             type: "bill",
@@ -1575,7 +1581,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         let button_name = $(this).attr("data-button-name");
 
                                         if ($scope.document_sub_type){
-                                            if($scope.document_sub_type === "sale" && button_name === 'undelivered_cancel'){
+                                            if(($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase") && button_name === 'undelivered_cancel'){
                                                 let edit_data = $('#document_edit_form').data();
                                                 let other = {
                                                     form_name:$(this).closest("form"),

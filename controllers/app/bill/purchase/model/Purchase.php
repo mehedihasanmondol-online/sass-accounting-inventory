@@ -39,6 +39,7 @@ trait PurchaseTrait{
     public $exchange_rate = "";
     public $exchange_currency = "";
     public $batch = "";
+    public $deliverable = "";
 }
 
 class Purchase
@@ -131,6 +132,7 @@ class PurchaseDocumentCustomPropertyView{
     public $support_image_available = 0;
     public $return_adjustment = 0;
     public $stock_receive_adjustment = 0;
+    public $cancel_adjustment = 0;
     public $lc_available = 0;
     public $lc_view = 0;
     public $ind_raw_date = 0;
@@ -158,6 +160,39 @@ class PurchaseBasicView extends Purchase {
         $this->document_id = "bill_purchases.document_id";
         $this->memo_number = "bill_purchases.memo_number";
     }
+}
+
+class UndeliveredPurchaseDocumentView extends Purchase {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $document_type = "documents.type as document_type";
+    public $document_type_option = "documents.type_option document_type_option";
+
+    public $creator_id = "documents.creator_id";
+    public $receiver_id = "documents.receiver_id";
+    public $branch_id = "documents.branch_id";
+    public $check_user_id = "";
+
+    public function __construct()
+    {
+        $this->document_id = "bill_purchases.document_id";
+        $this->memo_number = "bill_purchases.memo_number";
+    }
+
+}
+
+class UndeliveredPurchaseDocumentCustomPropertyView{
+    public $document_type_option_name = "";
+    public $print_date = "";
+    public $document_time = "";
+    public $different_date = "";
+    public $issue_date = "";
+    public $coordinator_names = "";
+    public $coordinator_ids = "";
+    public $items = array();
+    public $amount_as_words = "";
+    public $date_format_issue_date = "";
+    public $purchase_member_id = "";
 }
 
 class PurchaseDashboardView extends Purchase {

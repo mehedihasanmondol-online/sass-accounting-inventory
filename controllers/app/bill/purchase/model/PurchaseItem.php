@@ -120,6 +120,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
 class PurchaseItemDocumentCustomPropertyView{
     public $returnable_quantity = 0;
     public $receivable_quantity = 0;
+    public $adjustable_quantity = 0;
     public $line_action = 0;
     public $selected_unit_returnable_quantity = 0;
     public $selected_unit_receivable_quantity = 0;

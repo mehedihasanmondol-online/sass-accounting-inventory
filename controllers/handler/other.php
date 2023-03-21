@@ -556,6 +556,7 @@ class other{
             "bill_damage_outs","bill_damage_out_items","bill_damage_out_item_warranty_serials","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items",
             "bill_transfers","bill_transfer_items","bill_receives","bill_receive_items","bill_receive_item_warranty_serials","bill_transfer_item_warranty_serials",
             "bill_draft_purchases","bill_draft_purchase_items","bill_purchase_item_warranty_serials","bill_purchase_return_item_warranty_serials",
+            "bill_purchase_receives","bill_purchase_receive_items","bill_purchase_receive_item_warranty_serials","bill_undelivered_cancel_items","bill_undelivered_cancel_records",
             "branch_item_increments","doctor_sale_records","branch_item_increment_warranty_serials",
             "checked_documents","cron_reports","customer_conversation","customer_conversation_bulk","customer_conversation_pairs",
 

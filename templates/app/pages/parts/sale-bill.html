@@ -68,6 +68,9 @@
                         {{/if}}
                         {{/if}}
 
+                        {{#if cancel_adjustment}}
+                        <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
+                        {{/if}}
 
 
                         {{#if lc}}
@@ -1805,7 +1808,7 @@
                                 {{/if}}
 
                                 <!--undelivered cancel items-->
-                                {{#ifCond document_type '==' '1'}}
+
                                 <div class="undelivered-cancel-items-table uk-hidden">
                                     <table class="uk-table">
                                         <thead>
@@ -1837,7 +1840,13 @@
                                         {{#each cancel_items}}
                                         <tr>
                                             <td>{{time}}</td>
+                                            {{#ifCond ../document_type '==' '1'}}
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/cancel/{{document_id}}">{{member_id}}</a></td>
+                                            {{/ifCond}}
+                                            {{#ifCond ../document_type '==' '2'}}
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/cancel/{{document_id}}">{{member_id}}</a></td>
+                                            {{/ifCond}}
+
                                             <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
@@ -1864,10 +1873,12 @@
                                         </tr>
                                         {{/each}}
 
+
+
                                         </tbody>
                                     </table>
                                 </div>
-                                {{/ifCond}}
+
 
                                 <!--sale service process status items-->
                                 {{#ifCond document_type '==' '1'}}
@@ -2910,7 +2921,7 @@
                                             <td class="">
                                                 <div class="uk-margin-top">
                                                     <label>Enter quantity</label>
-                                                    <input name="{{id}}_quantity" type="tel" class="md-input">
+                                                    <input name="{{id}}_quantity" type="tel" class="md-input cancel-quantity">
                                                 </div>
                                             </td>
                                             <td>
@@ -2922,7 +2933,7 @@
                                             <td>
                                                 <div class="uk-margin-top">
                                                     <label>Total</label>
-                                                    <input name="{{id}}_total" readonly type="text" class="md-input" >
+                                                    <input name="{{id}}_total" readonly type="text" class="md-input cancel-line-total" >
                                                 </div>
                                             </td>
                                         </tr>
@@ -2984,6 +2995,7 @@
     </div>
     {{/if}}
 </script>
+
 <!---------------------------------------------------------Generate item sticker------------------------------------------------>
 <script id="document_sticker_form_template" type="document-template">
     <div class="md-card-toolbar hidden-print">

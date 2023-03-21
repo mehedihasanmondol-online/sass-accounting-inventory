@@ -872,6 +872,7 @@
                             "receiver_id" => $query_data['receiver_id'] ?? ''
                         ),$limit,$skip)->conclusion();
                     }
+
                     elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
                         $request_instance = new SaleUndelivered();
                         $result = $request_instance->get_list(array(
@@ -966,6 +967,15 @@
                             "receiver_id" => $query_data['receiver_id'] ?? '',
                         ),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "bill" and $document_type_option == "cancel"){
+                        $request_instance = new PurchaseUndeliveredCancel();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? ''
+                        ),$limit,$skip)->conclusion();
+                    }
+
 
                     elseif ($document_type == "bill" and $document_type_option == "transfer"){
                         $request_instance = new Transfer();
@@ -1697,6 +1707,11 @@
                 $request_instance = new SaleUndelivered();
                 $result = $request_instance->get_undelivered_sale_document($document_id);
             }
+            elseif ($document_type_option == "undelivered" and $document_type == "bill"){
+                $request_instance = new PurchaseUndelivered();
+                $result = $request_instance->get_undelivered_purchase_document($document_id);
+            }
+
             elseif ($document_type_option == "draft" and $document_type == "invoice" and isset($_REQUEST['requisition_mode'])){
                 $request_instance = new SaleRequisition();
                 $result = $request_instance->get_draft_document($document_id);
@@ -1753,6 +1768,10 @@
 
                 $request_instance = new PurchaseReceive();
                 $result = $request_instance->get_receive_document($document_id);
+            }
+            elseif ($document_type_option == "cancel" and $document_type == "bill"){
+                $request_instance = new PurchaseUndeliveredCancel();
+                $result = $request_instance->get_cancel_document($document_id);
             }
 
             elseif ($document_type_option == "transfer" and $document_type == "bill"){
