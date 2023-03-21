@@ -231,7 +231,14 @@ class Purchase
                 $purchase_document_custom_property_view->return_adjustment = 1;
             }
 
-            if ($purchase_document_custom_property_view->return_adjustment){
+            if ($this->settings->purchase_stock_reconciliation){
+                if ($array_instance->query_in_array($purchase_document_custom_property_view->items,array("receivable_quantity" => 0),false,">")){
+                    $purchase_document_custom_property_view->stock_receive_adjustment = 1;
+                }
+            }
+
+
+            if ($purchase_document_custom_property_view->return_adjustment || $purchase_document_custom_property_view->stock_receive_adjustment){
                 $purchase_document_custom_property_view->customization = 1;
             }
 
@@ -945,6 +952,9 @@ class Purchase
             $purchase_item_instance->expire_date = $item['expire_date'];
             $purchase_item_instance->batch = $this->batch;
             $purchase_item_instance->warranty_day = $item['warranty_day'];
+            if (!$this->settings->purchase_stock_reconciliation){
+                $purchase_item_instance->delivered_quantity = $purchase_item_instance->flat_quantity;
+            }
 
             $purchase_item_instance->create();
 
@@ -1374,6 +1384,13 @@ class Purchase
         if ($get_return_records){
             throw new Exception("Not allow for return available");
         }
+
+        $get_return_records = $purchase_instance->get_receive_basic_records($document_id);
+
+        if ($get_return_records){
+            throw new Exception("Not allow for stock receive available");
+        }
+
 
     }
 

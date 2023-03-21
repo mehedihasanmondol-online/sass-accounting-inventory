@@ -174,6 +174,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },
                                         {
                                             type: "bill",
+                                            option:"stock_receive",
+                                            resource_url:'templates/app/pages/parts/bill-receive.html',
+                                            add_button:false,
+                                        },
+
+                                        {
+                                            type: "bill",
                                             option:"transfer",
                                             resource_url:'templates/app/pages/parts/transfer-bill.html',
                                             add_button:true,
@@ -1942,6 +1949,33 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                             }
                                             /// end cash sales condition
+                                            /// edit purchase stock receive
+                                            else if ($scope.document_sub_type === "stock_receive"){
+                                                let document_info = $("#document_edit_form").data();
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:document_info.document_id,
+                                                    }
+                                                };
+
+                                                $scope.rootScope = $rootScope;
+                                                Models.request_sender($http,"update","edit_bill_stock_receive",function (data) {
+                                                    if (data.status){
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http,$scope,document_info.document_id);
+                                                        });
+
+                                                    }
+                                                    // console.log(data);
+
+                                                },[],other,$scope);
+
+                                            }
+                                            /// end cash sales condition
+
 
                                             /// edit delivery change
                                             else if ($scope.document_sub_type === "change"){

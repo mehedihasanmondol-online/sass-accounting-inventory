@@ -349,11 +349,19 @@
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="review">Review</button>
 
                     {{#ifCond document_type '==' '2'}}
+                        {{#if stock_receive_adjustment}}
+                            {{#if software_info.purchase_stock_reconciliation}}
+                            <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
+                            {{/if}}
+                        {{/if}}
                         {{#if return_adjustment}}
                             {{#if return}}
                             <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="return">Return</button>
                             {{/if}}
                         {{/if}}
+
+
+
                     {{/ifCond}}
 
                 </div>
@@ -743,6 +751,48 @@
                                             {{/if}}
                                         {{/if}}
 
+                                        {{#if ../stock_receive_adjustment}}
+                                            {{#if line_action}}
+                                            <tr class="receive-row receive-adjust-view">
+                                                <td class="quantity-selector-area">
+                                                    {{#if serial_field}}
+                                                    <div class="uk-margin-top uk-position-relative warranty-serials-area">
+                                                        <label class="uk-text-small uk-text-muted uk-margin-top uk-display-block">Enter serial (Max: {{selected_unit_receiveable_quantity}})</label>
+
+                                                        <input class="labels" type="text" name="{{id}}_warranty_serial"/>
+
+                                                    </div>
+                                                    <div class="uk-margin-top uk-hidden">
+                                                        <label>Enter quantity (Max: {{selected_unit_receivable_quantity}})</label>
+                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input" value="0">
+                                                    </div>
+                                                    {{else}}
+                                                    <div class="uk-margin-top">
+                                                        <label>Enter quantity (Max: {{selected_unit_receivable_quantity}})</label>
+                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input">
+                                                    </div>
+                                                    {{/if}}
+
+                                                </td>
+                                                <td>
+                                                    <div class="uk-margin-top">
+                                                        <label>Enter remarks</label>
+                                                        <input name="{{id}}_remarks" type="text" class="md-input">
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            {{else}}
+                                            {{#ifCond delivered_quantity '>' 0}}
+                                            <tr class="receive-adjust-view receive-adjusted-row">
+                                                <td colspan="3" class="uk-text-center"><span class="">Received:</span> {{receive}}</td>
+                                            </tr>
+                                            {{/ifCond}}
+
+                                            {{/if}}
+                                        {{/if}}
+
+
                                         <tr>
                                             <td colspan="6">
 
@@ -796,6 +846,17 @@
                             </td>
                             {{/if}}
 
+                            {{#if adjustable_quantity}}
+                            <td class="uk-text-center stock-adjust-view">
+                                <p class="uk-margin-top-30">
+                                    <input type="checkbox" name="{{id}}_stock_out_select" id="item_{{id}}" data-md-icheck />
+                                    <label for="item_{{id}}" class="inline-label"></label>
+                                </p>
+
+                            </td>
+                            {{/if}}
+
+
                             {{#if ../review_customization}}
                                 {{#if review_action}}
                                     <td class="uk-text-center review-action-view">
@@ -822,6 +883,18 @@
                                 </td>
                                 {{/if}}
                             {{/if}}
+                            {{#if ../stock_receive_adjustment}}
+                                {{#if line_action}}
+                                <td class="uk-text-center receive-adjust-view">
+                                    <p>
+                                        <input class="receive-checkbox" type="checkbox" name="{{id}}_receive_select" id="item_{{id}}" data-md-icheck />
+                                        <label for="item_{{id}}" class="inline-label"></label>
+                                    </p>
+
+                                </td>
+                                {{/if}}
+                            {{/if}}
+
 
                         </tr>
                         {{/if}}
@@ -883,6 +956,15 @@
                     </div>
 
                     {{/if}}
+
+                    {{#if stock_receive_adjustment}}
+                    <div class="uk-width-medium-1-1 receive-save-button uk-text-right uk-margin-top all-save-buttons uk-hidden ">
+                        <button class="md-btn md-btn-primary md-btn-small save-all-button">Save</button>
+                        <button class="md-btn md-btn-flat md-btn-small clear-button">clear</button>
+                    </div>
+
+                    {{/if}}
+
 
                 </form>
 

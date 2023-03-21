@@ -1580,7 +1580,7 @@ span.fancytree-title .uk-dropdown p {
 .uk-margin-top-30{
 	margin-top: 30px;
 }
-.return-adjust-view p {
+.return-adjust-view p,.receive-adjust-view p {
 	margin-top: 35px;
 }
 .modal-with-delete-reason {

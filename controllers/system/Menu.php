@@ -596,6 +596,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 259,
+                "menu_name" => "Purchase receive",
+                "parent_id" => 42,
+                "link" => "bill/stock_receive",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
 

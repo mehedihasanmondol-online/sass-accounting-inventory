@@ -469,6 +469,12 @@
             return $request_instance->edit()->conclusion();
 
         }
+        function edit_bill_stock_receive(){
+            $request_instance = new PurchaseReceive();
+            return $request_instance->edit()->conclusion();
+
+        }
+
 
         function edit_undelivered_cancel(){
             $request_instance = new UndeliveredCancel();

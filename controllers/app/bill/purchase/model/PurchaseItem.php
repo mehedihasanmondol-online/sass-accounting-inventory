@@ -29,6 +29,8 @@ trait PurchaseItemTrait{
     public $batch = "";
     public $warranty_serial = "";
     public $warranty_day = "";
+    public $delivered_quantity = "";
+    public $canceled_quantity = "";
 }
 
 class PurchaseItem
@@ -110,13 +112,17 @@ class PurchaseItemDocumentView extends PurchaseItem {
         $this->expire_date = "bill_purchase_items.expire_date";
         $this->batch = "bill_purchase_items.batch";
         $this->warranty_serial = "bill_purchase_items.warranty_serial";
+        $this->delivered_quantity = "bill_purchase_items.delivered_quantity";
+        $this->canceled_quantity = "bill_purchase_items.canceled_quantity";
     }
 }
 
 class PurchaseItemDocumentCustomPropertyView{
     public $returnable_quantity = 0;
+    public $receivable_quantity = 0;
     public $line_action = 0;
     public $selected_unit_returnable_quantity = 0;
+    public $selected_unit_receivable_quantity = 0;
     public $warranty_serial_name = '';
     public $serial_field = 0;
     public $serials = 0;

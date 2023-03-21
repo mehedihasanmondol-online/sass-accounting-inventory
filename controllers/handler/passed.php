@@ -449,6 +449,12 @@
             return $request_instance->purchase_customization()->conclusion();
 
         }
+        function bill_stock_receive(){
+            $request_instance = new PurchaseStockReceive();
+            return $request_instance->purchase_customization()->conclusion();
+
+        }
+
 
 
         function add_undelivered_cancel(){

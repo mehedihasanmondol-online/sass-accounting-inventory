@@ -102,6 +102,8 @@ class PurchaseItem
                 $purchase_document_item->$key = $value;
             }
             $purchase_document_item->return_quantity = $this->assistant->number->amount($purchase_document_item->return_quantity);
+            $purchase_document_item->delivered_quantity = $this->assistant->number->amount($purchase_document_item->delivered_quantity);
+            $purchase_document_item->canceled_quantity = $this->assistant->number->amount($purchase_document_item->canceled_quantity);
             $purchase_document_item->flat_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity);
             $purchase_document_item->quantity = $this->assistant->number->amount($purchase_document_item->quantity);
 
@@ -113,7 +115,8 @@ class PurchaseItem
 
 
             $purchase_document_item_custom_view = new \App\PurchaseItem\Model\PurchaseItemDocumentCustomPropertyView();
-            $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - $purchase_document_item->return_quantity);
+            $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($purchase_document_item->delivered_quantity - $purchase_document_item->return_quantity + $purchase_document_item->canceled_quantity);
+            $purchase_document_item_custom_view->receivable_quantity = $this->assistant->number->amount($purchase_document_item->flat_quantity - $purchase_document_item->delivered_quantity + $purchase_document_item->canceled_quantity);
 
 
 
@@ -185,7 +188,7 @@ class PurchaseItem
 
 
 
-            if ($purchase_document_item_custom_view->returnable_quantity){
+            if ($purchase_document_item_custom_view->returnable_quantity or $purchase_document_item_custom_view->receivable_quantity){
                 $purchase_document_item_custom_view->line_action = 1;
             }
 
@@ -195,6 +198,13 @@ class PurchaseItem
                 "item_id" => $purchase_document_item->item_id
             ),true
             ),$purchase_document_item->default_unit_id);
+
+            $purchase_document_item_custom_view->selected_unit_receivable_quantity = $unit_instance->item_unit_quantity($purchase_document_item_custom_view->receivable_quantity,$purchase_document_item->default_unit_id,$purchase_document_item->unit_id,$array_instance->query_in_array(
+                $items_units,array(
+                "item_id" => $purchase_document_item->item_id
+            ),true
+            ),$purchase_document_item->default_unit_id);
+
 
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchaseItem\Model\purchaseItemDocumentView(),$purchase_document_item),get_object_vars($purchase_document_item_custom_view));
@@ -224,6 +234,27 @@ class PurchaseItem
         ));
 
     }
+    
+    public function item_receive_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id,$warranty_serial){
+        return $this->assistant->crud->modifier("bill_purchase_items",
+            "delivered_quantity = delivered_quantity + :flat_quantity 
+            where document_id = :document_id 
+            and branch_item_id = :branch_item_id
+            and branch_item_size_id = :branch_item_size_id
+            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and warranty_serial = :warranty_serial
+            "
+            ,array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":branch_item_size_id" => $branch_item_size_id,
+            ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":warranty_serial" => $warranty_serial,
+            ":document_id" => $document_id
+        ));
+
+    }
+    
     public function get_purchase_item($branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
         return $this->assistant->crud->retriever("bill_purchase_items","id",
             "

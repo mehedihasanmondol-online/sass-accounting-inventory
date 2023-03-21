@@ -174,6 +174,23 @@ class PurchaseReturn
         }
         return $this->assistant->crud->retriever("bill_purchase_returns",$columns,$sql,$data,true);
     }
+    
+    
+    public function get_receive_basic_records($purchase_document_id,$without_delete=true){
+        $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReceive\Model\PurchaseReceiveDeleteView());
+        $sql = " left join documents on documents.document_id = bill_purchase_receives.document_id 
+        where bill_purchase_receives.document_id_of = :purchase_document_id ";
+        $data = array(
+            ":purchase_document_id" => $purchase_document_id,
+        );
+
+        if ($without_delete){
+            $sql .= " and documents.active != :delete ";
+            $data[':delete'] = 2;
+        }
+        return $this->assistant->crud->retriever("bill_purchase_receives",$columns,$sql,$data,true);
+    }
+    
 
     public function get_activities($document_id){
         $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
@@ -308,6 +325,9 @@ class PurchaseReturn
         $this->policy_reduce = $_REQUEST['policy_reduce'] ?? $this->policy_reduce;
         $this->policy_reduce = empty($this->policy_reduce) ? 0 : $this->policy_reduce;
         $this->receiver_id = $this->purchase_document_info->receiver_id;
+        if (!$this->issue_date){
+            $this->issue_date = date("Y-m-d");
+        }
         return true;
     }
 

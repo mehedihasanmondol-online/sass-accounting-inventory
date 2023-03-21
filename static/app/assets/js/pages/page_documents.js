@@ -4529,7 +4529,7 @@ altair_documents  = {
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
-                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view,.review-form").addClass("uk-hidden");
+                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.receive-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view,.review-form").addClass("uk-hidden");
                                 }
                                 function common_show() {
                                     $(".details-view").removeClass("uk-hidden");
@@ -4612,9 +4612,30 @@ altair_documents  = {
                                     $(".return-adjusted-row").each(function () {
                                         $(this).closest(".details-view-line").prev(".item-row").removeClass("uk-hidden");
                                     });
+                                    $(".receive-save-button").addClass("uk-hidden");
 
 
                                 }
+                                else if(type === 'receive'){
+                                    form_common_show();
+                                    disabled_save_button();
+                                    $(".receive-adjust-view").removeClass("uk-hidden");
+                                    $(".receive-row").each(function () {
+                                        $(this).closest(".details-view-line").removeClass("uk-hidden");
+                                        $(this).closest(".details-view-line").prev(".item-row").removeClass("uk-hidden");
+                                    });
+
+                                    $(".stock-adjusted-row").each(function () {
+                                        $(this).closest(".details-view-line").removeClass("uk-hidden");
+                                    });
+                                    $(".receive-adjusted-row").each(function () {
+                                        $(this).closest(".details-view-line").prev(".item-row").removeClass("uk-hidden");
+                                    });
+                                    $(".return-save-button").addClass("uk-hidden");
+
+
+                                }
+
                                 else if(type === 'details'){
                                     common_show();
                                 }
@@ -4672,6 +4693,13 @@ altair_documents  = {
                                         $(this).closest(".details-view-line").find(".return-checkbox[type='checkbox']").iCheck('check');
                                     });
                                 }
+                                else if (active_tab === "receive"){
+
+                                    $(".receive-row").each(function () {
+                                        $(this).closest(".details-view-line").find(".receive-checkbox[type='checkbox']").iCheck('check');
+                                    });
+                                }
+
                                 else if (active_tab === "review"){
 
                                     $(".review-action-view").each(function () {
@@ -4687,7 +4715,7 @@ altair_documents  = {
                             });
 
                             function save_button_visibility(active_tab){
-                                $(".stock-save-button,.return-save-button,.review-save-button").addClass("disabled");
+                                $(".stock-save-button,.return-save-button,.receive-save-button,.review-save-button").addClass("disabled");
 
                                 if (active_tab === "stock"){
                                     let total_checked = 0;
@@ -4726,6 +4754,19 @@ altair_documents  = {
                                         $(".return-save-button").removeClass("disabled");
                                     }
                                 }
+                                else if (active_tab === "receive"){
+                                    let total_checked = 0;
+                                    $(".receive-adjust-view").each(function () {
+                                        let status = $(this).find("[type='checkbox']").prop("checked");
+                                        if (status){
+                                            total_checked++;
+                                        }
+                                    });
+                                    if (total_checked){
+                                        $(".receive-save-button").removeClass("disabled");
+                                    }
+                                }
+
                                 else if (active_tab === "review"){
                                     let total_checked = 0;
                                     $(".review-action-view").each(function () {
@@ -4812,9 +4853,13 @@ altair_documents  = {
 
                                 Models.small_loading(target_elem);
                                 let function_name = "invoice_customization";
-                                if ($scope.doc_type === 'bill'){
+                                if ($scope.doc_type === 'bill' && $(".report-view-type .uk-active").attr("data-type") == 'return'){
                                     function_name = "bill_customization";
                                 }
+                                else if ($scope.doc_type === 'bill' && $(".report-view-type .uk-active").attr("data-type") == 'receive'){
+                                    function_name = "bill_stock_receive";
+                                }
+
                                 Models.request_sender($http,"post",function_name,function (response) {
                                     // console.log(response);
                                     if (response.status){

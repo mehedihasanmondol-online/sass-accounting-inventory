@@ -958,6 +958,15 @@
                             "receiver_id" => $query_data['receiver_id'] ?? '',
                         ),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "bill" and $document_type_option == "stock_receive"){
+                        $request_instance = new PurchaseReceive();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? '',
+                        ),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "bill" and $document_type_option == "transfer"){
                         $request_instance = new Transfer();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -1740,6 +1749,12 @@
                 $request_instance = new PurchaseReturn();
                 $result = $request_instance->get_return_document($document_id);
             }
+            elseif ($document_type_option == "stock_receive" and $document_type == "bill"){
+
+                $request_instance = new PurchaseReceive();
+                $result = $request_instance->get_receive_document($document_id);
+            }
+
             elseif ($document_type_option == "transfer" and $document_type == "bill"){
 
                 $request_instance = new Transfer();
