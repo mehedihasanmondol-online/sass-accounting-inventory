@@ -477,7 +477,14 @@
 
 
         function edit_undelivered_cancel(){
-            $request_instance = new UndeliveredCancel();
+            $document_type = $_REQUEST['document_type'];
+            if ($document_type == "invoice"){
+                $request_instance = new UndeliveredCancel();
+            }
+            else{
+                $request_instance = new PurchaseUndeliveredCancel();
+            }
+
             return $request_instance->edit()->conclusion();
 
         }

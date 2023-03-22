@@ -72,6 +72,8 @@ class SaleUndeliveredCancelItemDocumentView extends SaleUndeliveredCancelItem {
     {
         $this->document_id = "invoice_undelivered_cancel_items.document_id";
         $this->branch_item_id = "invoice_undelivered_cancel_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_undelivered_cancel_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_undelivered_cancel_items.branch_item_inventory_type_id";
         $this->quantity = "invoice_undelivered_cancel_items.quantity";
         $this->unit_id = "invoice_undelivered_cancel_items.unit_id";
         $this->flat_quantity = "invoice_undelivered_cancel_items.flat_quantity";

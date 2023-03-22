@@ -16,7 +16,7 @@ class PurchaseUndeliveredCancel
     use ActivityActionTrait;
 
     public $document_type_option_id = 58;
-    public $document_type_id = 1;
+    public $document_type_id = 2;
     public $document_id = '';
     public $purchase_document_id = '';
     public $purchase_document_member_id = '';
@@ -643,7 +643,7 @@ class PurchaseUndeliveredCancel
         return $debugger;
     }
     public function decrement_cancel_items($document_id){
-        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+        $cancel_item_instance = new PurchaseUndeliveredCancelItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
 
         $cancel_items = $cancel_item_instance->get_cancel_items($document_id);

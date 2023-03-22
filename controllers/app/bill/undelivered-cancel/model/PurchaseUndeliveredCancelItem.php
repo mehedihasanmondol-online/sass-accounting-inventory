@@ -72,6 +72,8 @@ class PurchaseUndeliveredCancelItemDocumentView extends PurchaseUndeliveredCance
     {
         $this->document_id = "bill_undelivered_cancel_items.document_id";
         $this->branch_item_id = "bill_undelivered_cancel_items.branch_item_id";
+        $this->branch_item_inventory_type_id = "bill_undelivered_cancel_items.branch_item_inventory_type_id";
+        $this->branch_item_size_id = "bill_undelivered_cancel_items.branch_item_size_id";
         $this->quantity = "bill_undelivered_cancel_items.quantity";
         $this->unit_id = "bill_undelivered_cancel_items.unit_id";
         $this->flat_quantity = "bill_undelivered_cancel_items.flat_quantity";

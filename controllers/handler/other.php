@@ -926,6 +926,10 @@ class other{
             $request_instance = new PurchaseReceive();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "cancel" and $document_type == "bill"){
+            $request_instance = new PurchaseUndeliveredCancel();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
 
 
         elseif ($document_sub_type == "transfer" and $document_type == "bill"){
