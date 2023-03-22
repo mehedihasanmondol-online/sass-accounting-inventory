@@ -17,6 +17,7 @@ class StockReport
     public $group = '';
     public $category = '';
     public $inventory_type = '';
+    public $alert_type = '';
     public $size = '';
     public $active_status = 1;
     public $stock_sort_order = "";
@@ -58,6 +59,7 @@ class StockReport
         $this->category = $_REQUEST['category'] ?? $this->category;
         $this->size = $_REQUEST['size'] ?? $this->size;
         $this->inventory_type = $_REQUEST['inventory_type'] ?? $this->inventory_type;
+        $this->alert_type = $_REQUEST['alert_type'] ?? $this->alert_type;
         $this->active_status = $_REQUEST['active_status'] ?? $this->active_status;
         $this->stock_sort_order = $_REQUEST['stock_sort_order'] ?? $this->stock_sort_order;
         $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
@@ -134,6 +136,7 @@ class StockReport
                 "inventory_type" => $this->inventory_type,
                 "active_status" => $this->active_status,
                 "stock_sort_order" => $this->stock_sort_order,
+                "alert_type" => $this->alert_type,
             ))->data;
             $total_stock_value = 0;
 

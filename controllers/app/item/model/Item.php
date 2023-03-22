@@ -222,7 +222,7 @@ class ItemStockValueCommonField extends Item{
     public $category_name = "category_tag.tag as category_name";
 
     public $total_assigned = "count(branch_items.id) as total_assigned";
-    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
+    public $total_stock = " case when sum(stock_update.accural_balance) is null then 0 else  sum(stock_update.accural_balance) end as total_stock";
     public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
     public $stock_alert_min = "item_stock_alerts.min as stock_alert_min";
     public $stock_alert_max = "item_stock_alerts.max as stock_alert_max";

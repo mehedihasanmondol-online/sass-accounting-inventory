@@ -217,6 +217,27 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                 this.setValue(1)
                             }
                         });
+                        Models.custom_selectize(".alert-type",{
+                            options:[
+                                {
+                                    label:"Short",
+                                    value:"short"
+                                },
+                                {
+                                    label:"Excess",
+                                    value:"excess"
+                                },
+
+                                {
+                                    label:"All",
+                                    value:""
+                                },
+                            ],
+                            onInitialize:function () {
+                                this.setValue('')
+                            }
+                        });
+
                         Models.branch_finder($http,$rootScope,{
                             element:".report-branch-selectize",
                             onInitialize:function (instance) {

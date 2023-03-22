@@ -883,6 +883,7 @@ class Item
         $inventory_type = $requirement['inventory_type'] ?? '';
         $active_status = $requirement['active_status'] ?? 1;
         $stock_sort_order = $requirement['stock_sort_order'] ?? "";
+        $alert_type = $requirement['alert_type'] ?? "";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -1078,21 +1079,29 @@ class Item
 
 
         if ($this->manufacture and $this->item_additional_fields['size']['active']) {
-            $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0";
+            $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0 ";
         }
         else{
             if ($this->item_additional_fields['size']['active']) {
-                $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0";
+                $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0 ";
             }
             elseif ($this->manufacture) {
-                $sql .= "  group by items.item_id,item_inventory_types.id having total_assigned > 0";
+                $sql .= "  group by items.item_id,item_inventory_types.id having total_assigned > 0 ";
             }
 
             else{
-                $sql .= "  group by items.item_id having total_assigned > 0";
+                $sql .= "  group by items.item_id having total_assigned > 0 ";
             }
         }
 
+        if ($alert_type == 'short' ){
+            $sql .= " and total_stock < stock_alert_min ";
+
+        }
+        elseif ($alert_type == 'excess' ){
+            $sql .= " and total_stock > stock_alert_max ";
+
+        }
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

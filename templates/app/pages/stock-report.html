@@ -89,6 +89,13 @@
                                 <option value="">Active</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-1-4 parsley-row" data-uk-tooltip="" title="Alert type" ng-if="item_additional_fields.stock_alert.active">
+                            <select class="alert-type" name="alert_type" >
+                                <option value="">All</option>
+                                <option value="short">Short</option>
+                            </select>
+                        </div>
+
 
                         <div class="uk-width-medium-1-1 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
@@ -173,7 +180,8 @@
                                 <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
                                 <td ng-if="item_additional_fields.stock_alert.active">
-                                    <span class="uk-badge uk-badge-warning" ng-if="row.stock_alert_show">((row.stock_alert_show))</span>
+                                    <span class="uk-badge uk-badge-warning" ng-if="row.stock_alert_show && row.stock_alert_show !== 'N/A'">((row.stock_alert_show))</span>
+                                    <span class="" ng-if="row.stock_alert_show && row.stock_alert_show == 'N/A'">((row.stock_alert_show))</span>
                                 </td>
                                 <td ng-if="item_additional_fields.style.active">((row.style))</td>
                                 <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
