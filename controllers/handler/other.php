@@ -529,6 +529,7 @@ class other{
         return (new AppActivation())->confirm_activation_key()->conclusion();
     }
     function accounts_recalculation(){
+        $_REQUEST['start_from_new'] = 1;
         return (new AccountsRecalculation())->execute()->conclusion();
     }
 

@@ -114,6 +114,9 @@ class AccountsRecalculation
             parse_str($argv[2],$params);
             $start_from_new = $params['start_from_new'] ?? $start_from_new;
         }
+        elseif (isset($_REQUEST['start_from_new'])){
+            $start_from_new = 1;
+        }
 
         if (file_exists($this->last_date_record_file) and $this->based_on_record_file){
             if ($start_from_new){
@@ -126,8 +129,6 @@ class AccountsRecalculation
         }
 //
         $end_date = $document_element_transaction_instance->get_last_entry_date();
-//        $end_date = $this->assistant->time->next_time(100,0,0,"Y-m-d",$start_date." 00:00:00");
-        $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
 
         if ($end_date < $start_date){
             $debugger->add_message('All date execution finished');
