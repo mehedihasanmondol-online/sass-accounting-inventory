@@ -446,14 +446,14 @@ class Purchase
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['payment_status_switch'] = 1;
                 $debugger->data[$index]['document_check_switch'] = 1;
-                $debugger->data[$index]['delivery_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
+                $debugger->data[$index]['receive_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
             $debugger->data['payment_status_switch'] = 1;
-            $debugger->data['delivery_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
+            $debugger->data['receive_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
         }
 
         $debugger->status = 1;

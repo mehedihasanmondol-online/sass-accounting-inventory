@@ -325,14 +325,14 @@
                         {{#if items.length}}
                             <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
                                 {{#ifCond delivery_status '==' 0}}
-                                <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
+                                <span class="uk-badge uk-badge-danger uk-margin-top">Unreceived</span>
                                 {{/ifCond}}
                                 {{#ifCond delivery_status '==' 1}}
-                                <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
+                                <span class="uk-badge uk-badge-success uk-margin-top">Received</span>
                                 {{/ifCond}}
 
                                 {{#ifCond delivery_status '==' 2}}
-                                <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
+                                <span class="uk-badge uk-badge-warning uk-margin-top">Partial received</span>
                                 {{/ifCond}}
                             </p>
                         {{/if}}

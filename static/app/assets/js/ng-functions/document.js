@@ -2201,6 +2201,12 @@ Models.get_delivery_status = function($rootScope,status_code){
     list = list.delivery || [];
     return list[status_code] || '';
 };
+Models.get_delivery_receive_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    list = list.delivery_receive || [];
+    return list[status_code] || '';
+};
+
 Models.get_receive_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
     list = list.receive || [];

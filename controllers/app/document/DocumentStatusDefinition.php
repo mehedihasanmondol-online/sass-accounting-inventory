@@ -14,6 +14,11 @@ class DocumentStatusDefinition
     public $delivery_status = array(
         "Undelivered","Delivered","Partial delivered","Canceled"
     );
+
+    public $delivery_receive_status = array(
+        "Unreceived","Received","Partial received","Canceled"
+    );
+
     public $requisition_status = array(
         "Pending","Done","Canceled"
     );
@@ -28,7 +33,8 @@ class DocumentStatusDefinition
             "payment" => $this->payment_status,
             "requisition" => $this->requisition_status,
             "delivery" => $this->delivery_status,
-            "receive" => $this->receive_status
+            "receive" => $this->receive_status,
+            "delivery_receive" => $this->delivery_receive_status
         );
     }
 

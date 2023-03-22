@@ -659,10 +659,12 @@ class PurchaseReceive
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_item_warranty_instance =new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $return_items = $return_item_instance->get_receive_items($document_id);
+        $purchase_document_ids = array();
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $purchase_item_instance->item_receive_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
             $this->branch_item_ids[] = $item['branch_item_id'];
+            $purchase_document_ids[] = $item['purchase_document_id'];
 
             if ($this->settings->item_warranty and $item['warranty_switch']){
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id){
@@ -672,6 +674,15 @@ class PurchaseReceive
                     }
                     $purchase_item_warranty_instance->item_adjusted($purchase_item['id'],$warranty_serial_id,0);
                 }
+            }
+
+        }
+
+        $purchase_document_ids = array_unique($purchase_document_ids);
+        if ($purchase_document_ids){
+            $purchase_instance = new Purchase($this->assistant->crud->connection);
+            foreach ($purchase_document_ids as $purchase_document_id){
+                $purchase_instance->assign_delivered_status($purchase_document_id);
             }
         }
 
@@ -715,6 +726,7 @@ class PurchaseReceive
                     $document_instance->delete($document_id);
 
                     $this->decrement_receive_items($document_id);
+
 
                     $this->save_activity($document_id,"delete");
                 }

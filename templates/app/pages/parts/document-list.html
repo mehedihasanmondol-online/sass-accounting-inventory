@@ -55,6 +55,13 @@
                         <span ng-if="document.delivery_status == '2'" class="uk-badge uk-badge-warning delivery-status">Partial delivered</span>
                         <span ng-if="document.delivery_status == '3'" class="uk-badge uk-badge-info delivery-status">Canceled</span>
                     </div>
+                    <div class="uk-display-inline" ng-if="document.receive_status_switch">
+                        <span ng-if="document.delivery_status == '0'" class="uk-badge uk-badge-danger delivery-status">Unreceived</span>
+                        <span ng-if="document.delivery_status == '1'" class="uk-badge uk-badge-success delivery-status">Received</span>
+                        <span ng-if="document.delivery_status == '2'" class="uk-badge uk-badge-warning delivery-status">Partial received</span>
+                        <span ng-if="document.delivery_status == '3'" class="uk-badge uk-badge-info delivery-status">Canceled</span>
+                    </div>
+
 
                     <div class="uk-display-inline" ng-if="document.transfer_delivery_status_switch">
                         <span ng-if="document.delivery_status == '0'" class="uk-badge uk-badge-danger delivery-status">Undelivered</span>

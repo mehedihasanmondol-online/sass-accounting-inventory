@@ -68,6 +68,7 @@ class PurchaseReceiveItemDocumentView extends PurchaseReceiveItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $warranty_switch = "items.warranty_switch";
+    public $purchase_document_id = "bill_purchase_receives.document_id_of as purchase_document_id";
     public function __construct()
     {
         $this->id = "bill_purchase_receive_items.id";

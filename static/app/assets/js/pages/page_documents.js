@@ -4870,6 +4870,9 @@ altair_documents  = {
 
                                         if (response.delivery_status !== undefined) {
                                             let status_name = Models.get_delivery_status($scope.root,response.delivery_status);
+                                            if (function_name === 'bill_stock_receive') {
+                                                status_name = Models.get_delivery_receive_status($scope.root,response.delivery_status);
+                                            }
                                             let color_class = Models.delivery_status_class(response.delivery_status);
                                             let status_element = $("[data-document-id="+document_id+"]").find(".delivery-status");
                                             Models.remove_badge_class(status_element);

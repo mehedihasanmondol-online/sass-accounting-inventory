@@ -40,6 +40,8 @@ class PurchaseReceiveItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join bill_purchase_receives on bill_purchase_receives.document_id = bill_purchase_receive_items.document_id 
+        
      
         where bill_purchase_receive_items.document_id = :document_id";
         $data = array(
