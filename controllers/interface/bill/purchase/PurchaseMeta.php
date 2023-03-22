@@ -15,6 +15,7 @@ class PurchaseChangeViewMeta
 {
     public $return_items = array();
     public $cancel_items = array();
+    public $receive_items = array();
     public $all_change_available = 0;
 }
 

@@ -5175,7 +5175,7 @@ altair_documents  = {
                         $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table,.sale-service-process-status-table").addClass("uk-hidden");
                     }
                     let type = $(this).attr("data-type");
-                    if (type === 'delivered'){
+                    if (type === 'delivered' || type === 'stock_received'){
                         all_close();
                         $(".delivered-items-table").removeClass("uk-hidden");
                     }

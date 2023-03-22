@@ -791,12 +791,12 @@
                                                     </div>
                                                     <div class="uk-margin-top uk-hidden">
                                                         <label>Enter quantity (Max: {{selected_unit_receivable_quantity}})</label>
-                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input" value="0">
+                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input" value="{{selected_unit_receivable_quantity}}">
                                                     </div>
                                                     {{else}}
                                                     <div class="uk-margin-top">
                                                         <label>Enter quantity (Max: {{selected_unit_receivable_quantity}})</label>
-                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input">
+                                                        <input name="{{id}}_receive_quantity" type="tel" class="md-input" value="{{selected_unit_receivable_quantity}}">
                                                     </div>
                                                     {{/if}}
 
@@ -872,17 +872,6 @@
 
                             </td>
                             {{/if}}
-
-                            {{#if adjustable_quantity}}
-                            <td class="uk-text-center stock-adjust-view">
-                                <p class="uk-margin-top-30">
-                                    <input type="checkbox" name="{{id}}_stock_out_select" id="item_{{id}}" data-md-icheck />
-                                    <label for="item_{{id}}" class="inline-label"></label>
-                                </p>
-
-                            </td>
-                            {{/if}}
-
 
                             {{#if ../review_customization}}
                                 {{#if review_action}}
@@ -1389,6 +1378,9 @@
                                     {{#if delivered_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="delivered">Delivered</button>
                                     {{/if}}
+                                    {{#if receive_items.length}}
+                                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock_received">Received</button>
+                                    {{/if}}
                                     {{#if undelivered_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="undelivered">Undelivered</button>
                                     {{/if}}
@@ -1405,6 +1397,9 @@
                                     {{#if cancel_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="undelivered_cancel">Canceled</button>
                                     {{/if}}
+
+
+
 
                                     {{#ifCond software_info.service.active '==' 1}}
                                         {{#if process_status_list.length}}
@@ -1494,6 +1489,77 @@
                                     </table>
                                 </div>
                                 {{/ifCond}}
+                                <!--received items-->
+                                {{#ifCond document_type '==' '2'}}
+                                <div class="delivered-items-table uk-hidden">
+                                    <table class="uk-table">
+                                        <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Doc ID</th>
+                                            <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size.document_view}}
+                                            <th>Size</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.inventory_type.document_view}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
+
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
+                                            <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
+                                            {{#if software_info.item_warranty}}
+                                            <th>Serial </th>
+                                            {{/if}}
+
+                                            <th>QTY</th>
+                                        </tr>
+
+                                        </thead>
+                                        <tbody>
+
+                                        {{#each receive_items}}
+                                        <tr>
+                                            <td>{{time}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/stock_receive/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
+
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                                            <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_warranty}}
+                                            <td>{{warranty_serial_name}} </td>
+                                            {{/if}}
+
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size.active}} {{else}} {{unit_name}} {{/if}}
+                                            </td>
+                                        </tr>
+                                        {{/each}}
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                {{/ifCond}}
+
 
                                 <!--returned items-->
                                 <div class="returned-items-table uk-hidden">

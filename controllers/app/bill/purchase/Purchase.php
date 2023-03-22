@@ -472,8 +472,9 @@ class Purchase
             $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
             $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
             $change_view->cancel_items = (new PurchaseUndeliveredCancelItem())->get_purchase_cancel_items($document_id);
+            $change_view->receive_items = (new PurchaseReceiveItem())->get_purchase_receive_items($document_id);
 
-            if ($change_view->return_items or $change_view->cancel_items) {
+            if ($change_view->return_items or $change_view->cancel_items or $change_view->receive_items) {
                 $change_view->all_change_available = 1;
             }
         }
