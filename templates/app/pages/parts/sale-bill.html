@@ -425,6 +425,18 @@
 
                             {{/ifCond}}
 
+                            {{#ifCond document_type '==' '2'}}
+                                <div class="uk-display-inline-block">
+                                    {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                                    <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
+                                    <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
+                                    {{/ifCond}}
+                                </div>
+
+
+                            {{/ifCond}}
+
+
                         </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <p class="uk-margin-right">
@@ -2229,12 +2241,15 @@
 
                     {{#ifCond document_type '==' 'bill'}}
                     {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                    {{#if software_info.purchase_stock_reconciliation}}
+                    {{else}}
                     <div class="uk-input-group uk-margin-top">
                         <span class="uk-input-group-addon"><i class="material-icons">add_alert</i></span>
                         <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
                         <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
 
                     </div>
+                    {{/if}}
                     {{/ifCond}}
                     {{/ifCond}}
 
