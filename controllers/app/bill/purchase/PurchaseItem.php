@@ -222,7 +222,7 @@ class PurchaseItem
                 $rack_names[] = "Uncategorized";
 
             }
-            $purchase_document_item_custom_view->rack = join(",",$rack_names);
+            $purchase_document_item_custom_view->rack = join(", ",$rack_names);
 
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchaseItem\Model\purchaseItemDocumentView(),$purchase_document_item),get_object_vars($purchase_document_item_custom_view));

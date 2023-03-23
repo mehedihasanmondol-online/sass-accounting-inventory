@@ -32,6 +32,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         shopping:false,
         searchField: search_fields,
         defaultSearchField:search_fields,
+        last_purchase_cost:false,
         onChange:function () {
 
         },
@@ -318,9 +319,18 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         }
                     });
 
+                    let purchase_last_cost = "";
+                    if (default_options.last_purchase_cost){
+                        if (text_content_list.length){
+                            purchase_last_cost += " | ";
+                        }
+                        purchase_last_cost += data.last_purchase_rate+" : "+data.last_purchase_extra_cost;
+                    }
+
                     return  '<div class="option">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
+                        purchase_last_cost+
                         '</div>';
                 },
                 item: function(data, escape) {

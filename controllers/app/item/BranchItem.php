@@ -507,6 +507,12 @@ class BranchItem
                 "branch_item_id" => $branch_item_id
             ),true);
 
+            if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
+                $data[$index]['last_purchase_rate'] = $this->assistant->number->amount($data[$index]['last_purchase_rate']);
+                $data[$index]['last_purchase_extra_cost'] = $this->assistant->number->amount($data[$index]['last_purchase_extra_cost']);
+
+            }
+
 
         }
         
@@ -832,6 +838,11 @@ class BranchItem
             
             $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($debugger->data[$index]['selling_price'],2);
             $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($debugger->data[$index]['purchase_price'],2);
+            if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
+                $debugger->data[$index]['last_purchase_rate'] = $this->assistant->number->amount($debugger->data[$index]['last_purchase_rate']);
+                $debugger->data[$index]['last_purchase_extra_cost'] = $this->assistant->number->amount($debugger->data[$index]['last_purchase_extra_cost']);
+
+            }
 
 
             $debugger->data[$index]['promotion_status'] = 0;

@@ -588,6 +588,7 @@ class Purchase
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $item_extra_costs = $_REQUEST['extra_cost'] ?? array();
 
         $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
@@ -646,6 +647,7 @@ class Purchase
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
+                "extra_cost" => $item_extra_costs[$index],
                 "warranty_switch" => $filter['warranty_switch'],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
@@ -979,6 +981,13 @@ class Purchase
                     $purchase_item_instance_warranty_serial->create();
                 }
 
+            }
+
+            if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
+                (new Item($this->assistant->crud->connection))->update_item($item['item_id'],array(
+                    "last_purchase_rate" => $item['rate'],
+                    "last_purchase_extra_cost" => $item['extra_cost'],
+                ));
             }
 
         }

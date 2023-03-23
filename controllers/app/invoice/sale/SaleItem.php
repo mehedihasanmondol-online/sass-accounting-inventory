@@ -166,7 +166,7 @@ class SaleItem
                 $rack_names[] = "Uncategorized";
 
             }
-            $sale_document_item_custom_view->rack = join(",",$rack_names);
+            $sale_document_item_custom_view->rack = join(", ",$rack_names);
 
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 $sale_document_item_custom_view->serial_field = 1;

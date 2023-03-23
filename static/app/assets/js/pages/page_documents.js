@@ -1014,6 +1014,7 @@ altair_documents  = {
             stock_required:stock_required,
             inventory_type:inventory_type,
             shortcut_tooltip:false,
+            last_purchase_cost:$scope.document_sub_type === 'sale' && Models.software_setting_by_key('invoice_optional_inputs',$scope.root).last_purchase_cost,
             create,
             onChange:function (value,instance) {
                 let list = Models.get_list_from_selectize(instance);

@@ -2655,6 +2655,13 @@
                 <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Rack">
                     <input type="text" class="rack-tags" name="rack_tags[]" placeholder="Rack">
                 </div>
+
+                {{/if}}
+                {{#if software_info.invoice_optional_inputs.last_purchase_cost}}
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>Extra cost</label>
+                    <input type="tel" class="md-input" name="extra_cost[]" >
+                </div>
                 {{/if}}
                 {{/ifCond}}
 

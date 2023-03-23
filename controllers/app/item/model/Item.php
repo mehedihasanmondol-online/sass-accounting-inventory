@@ -57,6 +57,8 @@ trait ItemTrait
     public $warranty_switch = "";
     public $qrcode = "";
     public $parts_number = "";
+    public $last_purchase_rate = "";
+    public $last_purchase_extra_cost = "";
 
 }
 

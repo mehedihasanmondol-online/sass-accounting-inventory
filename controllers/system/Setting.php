@@ -93,7 +93,8 @@ class Setting
         $this->invoice_optional_inputs = array(
             "vat_type" => "item", // invoice,item
             "vat" => 0,
-            "add_item" => 0
+            "add_item" => 0,
+            "last_purchase_cost" => 0,
         );
 
 

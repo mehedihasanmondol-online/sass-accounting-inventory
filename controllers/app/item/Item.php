@@ -455,6 +455,8 @@ class Item
         $code_generator = new EncryptAction();
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['rack'] = "";
+            $debugger->data[$index]['parts_number'] = (new ArrayAction())->remove_empty_elements(explode(",",$item['parts_number']));
+            $debugger->data[$index]['parts_number'] = join(", ",$debugger->data[$index]['parts_number']);
             if ($this->settings->item_additional_fields['barcode']['active']){
                 $debugger->data[$index]['barcode_blob'] = "";
                 if ($item['barcode'] and !$barcode_zip){
@@ -2024,6 +2026,16 @@ class Item
         }
         return $debugger;
     }
+
+    public function update_item($item_id,$update){
+        $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+            "updates" => $update,
+            "condition_data" => array(
+                ":item_id" => $item_id
+            )
+        ));
+    }
+
     public function add_rack($item_id,$rack){
         $debugger = new Debugger();
         try{

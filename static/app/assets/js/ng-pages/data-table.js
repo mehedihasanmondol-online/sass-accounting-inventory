@@ -2354,7 +2354,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                                     else if(page_name === 'items'){
                                         let button_template = $(".export-branch-items").html();
-                                        $(".heading-addition").html(Models.compiler(button_template,{item_additional_fields:Models.software_setting_by_key("item_additional_fields",$rootScope)}));
+                                        let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
+                                        $(".heading-addition").html(Models.compiler(button_template,{item_additional_fields,code_image: (item_additional_fields.barcode.active || item_additional_fields.qrcode.active) ? 1 : 0}));
 
                                         $(".export-branch-items").click(function () {
                                             Models.request_sender($http,'other','items_opening_balance_importer',function (data,status) {
