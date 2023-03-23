@@ -1585,6 +1585,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OpeningBalanceStockOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',
         'OpeningBalanceType' => __DIR__ . '/../..' . '/../app/document/OpeningBalanceType.php',
         'OpeningBalanceUserOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceUserOption.php',
+        'OverdueSaleReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/OverdueSaleReport.php',
         'PWAConfiguration' => __DIR__ . '/../..' . '/../system/PWAConfiguration.php',
         'PWAssist' => __DIR__ . '/../..' . '/other/PWA-Generator-Package/src/PWAssist.php',
         'PWAssistCloud' => __DIR__ . '/../..' . '/other/PWA-Generator-Package/src/PWAssistCloud.php',

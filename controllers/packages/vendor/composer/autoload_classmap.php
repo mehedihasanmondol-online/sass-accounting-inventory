@@ -1170,6 +1170,7 @@ return array(
     'OpeningBalanceStockOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',
     'OpeningBalanceType' => $baseDir . '/../app/document/OpeningBalanceType.php',
     'OpeningBalanceUserOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceUserOption.php',
+    'OverdueSaleReport' => $baseDir . '/../app/chart-of-accounts/report/OverdueSaleReport.php',
     'PWAConfiguration' => $baseDir . '/../system/PWAConfiguration.php',
     'PWAssist' => $baseDir . '/other/PWA-Generator-Package/src/PWAssist.php',
     'PWAssistCloud' => $baseDir . '/other/PWA-Generator-Package/src/PWAssistCloud.php',

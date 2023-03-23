@@ -664,6 +664,7 @@ class Sale
         $date_type = $requirement['date_type'] ?? '';
         $doctor = $requirement['doctor'] ?? '';
         $institute = $requirement['institute'] ?? '';
+        $due_date = $requirement['due_date'] ?? '';
 
 
 
@@ -706,7 +707,12 @@ class Sale
         }
 
 
+        if ($due_date){
+            $sql .= " and due_date < :due_date and documents.payment_status != :paid ";
+            $data[':due_date'] = $due_date;
+            $data[':paid'] = 1;
 
+        }
 
         if ($receiver_id){
             $sql .= " and documents.receiver_id = :user_id ";

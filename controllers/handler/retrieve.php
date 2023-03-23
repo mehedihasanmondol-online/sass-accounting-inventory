@@ -2036,6 +2036,10 @@
         function customer_sale_report($export=false){
             return (new CustomerSaleReport())->get_report($export)->conclusion();
         }
+        function overdue_sale_report($export=false){
+            return (new OverdueSaleReport())->get_report($export)->conclusion();
+        }
+
         function service_sale_report($export=false){
             return (new ServiceSaleReport())->get_report($export)->conclusion();
         }
