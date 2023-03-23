@@ -1673,7 +1673,7 @@ class Item
             'item_name' => 'required',
             'vat' => 'required|numeric|positive_number',
             'vat_type' => 'required',
-            'selling_price' => 'required|numeric|min:1|positive_number',
+            'selling_price' => 'required|numeric|positive_number',
             'item_unit' => 'required',
             'notification_amount' => 'numeric|positive_number',
             'purchase_price' => 'numeric|positive_number',

@@ -131,13 +131,13 @@
 
                                 </div>
 
-                                <div class="uk-width-large-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="basic_info.software_info.item_price_field">
                                     <label>Selling price</label>
                                     <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
                                 </div>
 
 
-                                <div class="uk-width-large-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="basic_info.software_info.item_price_field">
                                     <label>Purchase price</label>
                                     <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
                                 </div>
@@ -251,6 +251,8 @@
                                     <input type="hidden" value="1" name="first_in_first_out">
                                     <input type="hidden" value="30" name="average_price_day">
                                     <input type="hidden" value="0" name="offer_price">
+                                    <input type="hidden" value="0" name="purchase_price" ng-if="!basic_info.software_info.item_price_field">
+                                    <input type="hidden" value="0" name="selling_price" ng-if="!basic_info.software_info.item_price_field">
                                 </div>
 
                             </div>

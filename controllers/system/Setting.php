@@ -65,6 +65,7 @@ class Setting
     public $delivery_realtime_tracking = 0;
     public $party_statement_report = 0;
     public $purchase_stock_reconciliation = 0;
+    public $item_price_field = 1;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)

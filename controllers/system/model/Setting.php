@@ -78,6 +78,7 @@ class SettingPropertyView{
     public $party_statement_report = true;
     public $delivery_realtime_tracking = true;
     public $purchase_stock_reconciliation = true;
+    public $item_price_field = true;
 }
 
 class BranchSettingPropertyView{
