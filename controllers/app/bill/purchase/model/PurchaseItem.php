@@ -127,4 +127,5 @@ class PurchaseItemDocumentCustomPropertyView{
     public $warranty_serial_name = '';
     public $serial_field = 0;
     public $serials = 0;
+    public $rack = 0;
 }

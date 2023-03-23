@@ -61,6 +61,7 @@ class SaleItem
     public function get_sale_items($document_id){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleItemDocumentView());
@@ -95,7 +96,11 @@ class SaleItem
         }
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
-        $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        $racks = array();
+        if ($setting_instance->item_additional_fields['rack']['document_view']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        }
+
         foreach ($result as $index => $item){
             $sale_document_item = new \App\SaleItem\Model\SaleItemDocumentView();
             foreach ($item as $key => $value){

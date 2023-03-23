@@ -92,6 +92,10 @@ class PurchaseItem
 
 
         }
+        $racks = array();
+        if ($setting_instance->item_additional_fields['rack']['document_view']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        }
 
 
 
@@ -209,6 +213,16 @@ class PurchaseItem
             ),true
             ),$purchase_document_item->default_unit_id);
 
+
+            $rack_names = array();
+            foreach ($racks as $rack){
+                $rack_names[] = $rack['rack_name'];
+            }
+            if (!$rack_names){
+                $rack_names[] = "Uncategorized";
+
+            }
+            $purchase_document_item_custom_view->rack = join(",",$rack_names);
 
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchaseItem\Model\purchaseItemDocumentView(),$purchase_document_item),get_object_vars($purchase_document_item_custom_view));
