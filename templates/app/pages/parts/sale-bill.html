@@ -2650,6 +2650,15 @@
                     {{/if}}
                 {{/ifCond}}
 
+                {{#ifCond document_type_option '===' 'purchase'}}
+                {{#if software_info.item_additional_fields.rack.active}}
+                <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Rack">
+                    <input type="text" class="rack-tags" name="rack_tags[]" placeholder="Rack">
+                </div>
+                {{/if}}
+                {{/ifCond}}
+
+
 
                 {{#ifCond document_type_option '===' 'purchase'}}
                     {{#if software_info.item_warranty}}

@@ -80,6 +80,10 @@ class Tag
     public function add_multiple($tags,$type){
         $debugger = new Debugger();
         try{
+            if (gettype($tags) !== 'array'){
+                $tags = (new ArrayAction())->remove_empty_elements(explode(",",$tags));
+            }
+
             $inserted_ids = array();
             new MysqlTransaction(function ($transaction) use(&$debugger,$tags,$type,&$inserted_ids){
                 $tag_instance = new Tag($this->assistant->crud->connection);

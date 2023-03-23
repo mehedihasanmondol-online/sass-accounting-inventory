@@ -12,6 +12,9 @@ class Rack
     public $assistant;
 
     use \App\Rack\Model\RackTrait;
+
+    public $assigned = 0;
+
     public function __construct($connection = null)
     {
 
@@ -22,7 +25,7 @@ class Rack
 
     public function update_properties($id){
         $columns = $this->assistant->crud->columns_by_model(new App\Rack\Model\RackView());
-        $sql = "
+        $sql = "left join tags on tags.id = item_racks.rack_id 
         where item_racks.id = :id";
         $data = array(
             ":id" => $id,
@@ -36,6 +39,33 @@ class Rack
         return true;
 
     }
+
+    public function update_properties_by_rack($rack_id,$item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Rack\Model\RackView());
+        $sql = "left join tags on tags.id = item_racks.rack_id 
+        where item_racks.item_id = :item_id and item_racks.rack_id = :rack_id and item_racks.active != :delete";
+        $data = array(
+            ":item_id" => $item_id,
+            ":rack_id" => $rack_id,
+            ":delete" => 2,
+        );
+
+        $result = $this->assistant->crud->retriever("item_racks",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+        return true;
+
+    }
+
     public function get_rack(){
         return $this->assistant->crud->object_vars_by_model(new \App\Rack\Model\RackView(),$this);
     }

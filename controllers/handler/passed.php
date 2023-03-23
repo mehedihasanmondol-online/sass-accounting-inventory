@@ -597,6 +597,12 @@
             return (new CourierReconciliation())->save_reconciliation()->conclusion();
         }
 
+        function add_rack($rack,$branch_item_id){
+            $item_id = (new IdInformation())->number_to_id((new IdInformation())->id_info($branch_item_id,"option"));
+            return (new Item())->add_rack($item_id,$rack)->conclusion();
+        }
+
+
 
 
 

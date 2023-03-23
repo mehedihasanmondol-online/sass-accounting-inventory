@@ -939,6 +939,42 @@ altair_documents  = {
 
 
         });
+        Models.tags_maker("#form_document_services .rack-tags",{
+            create:function (input) {
+                let instance = this;
+                let service_item = $(this.$input).closest(".service-item");
+                if (service_item.find(".branch-item-finder").val() !== ""){
+
+                    Models.request_sender($http,"post","add_rack",function (response) {
+                        if (!response.status){
+                            this.setValue("");
+                            this.removeOption(input);
+                        }
+                        else{
+                            $scope.$applyAsync(function () {
+                                let index = Models.index_number($scope.root[key_name].items,"branch_item_id",service_item.find(".branch-item-finder").val());
+                                if (index !== -1){
+                                    $scope.root[key_name].items[index].racks = response.data;
+                                }
+
+                            });
+                        }
+                    },["'"+input+"'","'"+service_item.find(".branch-item-finder").val()+"'"])
+
+                    return {
+                        label:input,
+                        value:input,
+                        name:input
+                    }
+                }
+                else{
+                    return false;
+                }
+            }
+
+
+        });
+
         Models.custom_selectize("#form_document_services .document-service-size",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
@@ -986,6 +1022,7 @@ altair_documents  = {
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                 let this_part_number_selecter = Models.get_selectize_instance(this_service.find(".parts-number-tags"));
+                let this_rack_selecter = Models.get_selectize_instance(this_service.find(".rack-tags"));
                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
                 let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".document-service-inventory-type"));
                 let new_created = false;
@@ -1079,6 +1116,18 @@ altair_documents  = {
                                             })
 
                                         }
+                                        if (this_rack_selecter){
+                                            item_info.racks.forEach(function (item) {
+                                                this_rack_selecter.addOption({
+                                                    name:item.rack_name,
+                                                    label:item.rack_name,
+                                                    value:item.rack_name
+                                                });
+
+                                            })
+
+                                        }
+
 
 
 

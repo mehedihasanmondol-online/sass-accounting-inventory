@@ -796,7 +796,10 @@ class BranchItem
         }
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
-
+        $racks = array();
+        if ($setting_instance->item_additional_fields['rack']['document_view']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        }
         
         $items_sizes = array();
         if ($setting_instance->item_additional_fields['size']['active']) {
@@ -894,6 +897,12 @@ class BranchItem
                 ), true);
             }
         }
+        if ($setting_instance->item_additional_fields['rack']['active']) {
+            foreach ($debugger->data as $index => $branch_item) {
+                $debugger->data[$index]['racks'] = $array_instance->query_in_array($racks,array("item_id" => $branch_item['item_id']),true);
+            }
+        }
+
 
 
         $debugger->status = 1;

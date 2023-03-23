@@ -215,7 +215,7 @@ class PurchaseItem
 
 
             $rack_names = array();
-            foreach ($racks as $rack){
+            foreach ($array_instance->query_in_array($racks,array("item_id" => $purchase_document_item->item_id),true) as $rack){
                 $rack_names[] = $rack['rack_name'];
             }
             if (!$rack_names){

@@ -2024,4 +2024,53 @@ class Item
         }
         return $debugger;
     }
+    public function add_rack($item_id,$rack){
+        $debugger = new Debugger();
+        try{
+
+            new MysqlTransaction(function ($transaction) use($item_id,$rack,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $tag_id = 0;
+                $add_tag = (new Tag($this->assistant->crud->connection))->add_multiple($rack,"item_rack");
+                if ($add_tag->status){
+                    $tag_id = $add_tag->data[0]['id'];
+                }
+
+                $rack_instance = new Rack($this->assistant->crud->connection);
+                $rack_instance->update_properties_by_rack($tag_id,$item_id);
+                if ($rack_instance->assigned){
+                    $debugger->status = 1;
+                    $debugger->data = (new Rack($this->assistant->crud->connection))->get_racks($item_id);
+                    return $debugger;
+                }
+                else{
+                    $rack_instance->rack_id = $tag_id;
+                    $rack_instance->item_id = $item_id;
+                    $rack_instance->time = $this->assistant->time->current_time_stamp();
+                    $rack_instance->active = 1;
+                    $rack_instance->create();
+                    $debugger->data = (new Rack($this->assistant->crud->connection))->get_racks($item_id);
+                    $debugger->status = 1;
+
+                }
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->add_message("Rack add successful");
+        }
+        return $debugger;
+    }
+
 }
