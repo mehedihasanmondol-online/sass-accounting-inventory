@@ -766,6 +766,8 @@ class Sale
             else{
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             }
+            $debugger->data[$index]['due_date'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['due_date']." 00:00:00");
+
             $debugger->data[$index]['balance_due'] = $this->assistant->number->amount($item['net_payable_amount'] - $item['total_paid_amount'],2);
             $item['balance_due'] = $debugger->data[$index]['balance_due'];
             $debugger->data[$index]['net_payable_amount'] = $this->assistant->number->amount($item['net_payable_amount'],2);

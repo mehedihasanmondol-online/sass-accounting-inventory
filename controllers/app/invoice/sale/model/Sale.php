@@ -262,6 +262,7 @@ class SaleReportView extends Sale {
         $this->net_payable_amount = "invoice_sales.net_payable_amount";
         $this->total_paid_amount = "invoice_sales.total_paid_amount + invoice_sales.total_return_amount + invoice_sales.change_total as total_paid_amount ";
         $this->issue_date = "invoice_sales.issue_date";
+        $this->due_date = "invoice_sales.due_date";
         $this->document_id = "invoice_sales.document_id";
     }
 }

@@ -144,6 +144,7 @@
                             <tr>
                                 <th>Date</th>
                                 <th>Invoice</th>
+                                <th>Due date</th>
                                 <th class="uk-text-right">Paid</th>
 
                                 <th class="uk-text-right">Balance due</th>
@@ -196,6 +197,7 @@
             </a>
         </td>
 
+        <td>{{due_date}}</td>
         <td class="uk-text-right">{{readable_number total_paid_amount 1}}{{currency}}</td>
         <td class="uk-text-right">{{readable_number balance_due 1}}{{currency}}</td>
         <td class="uk-text-right">{{readable_number net_payable_amount 1}}{{currency}}</td>
