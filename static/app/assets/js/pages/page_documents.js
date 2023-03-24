@@ -970,6 +970,40 @@ altair_documents  = {
                 else{
                     return false;
                 }
+            },
+            onInitialize:function () {
+                let instance = this;
+                $(this.$input).closest(".add-rack-field").find('.rack-delete-button').click(function () {
+                    if (instance.getValue() !== ""){
+                        Models.request_sender($http,"other","delete_rack",function (response) {
+                            if (response.status){
+                                instance.removeOption(instance.getValue());
+                                instance.removeOption(instance.getValue());
+
+                                $scope.$applyAsync(function () {
+                                    let index = Models.index_number($scope.root[key_name].items,"branch_item_id",$(instance.$input).closest(".service-item").find(".branch-item-finder").val());
+                                    if (index !== -1){
+                                        $scope.root[key_name].items[index].racks = response.data;
+                                    }
+
+                                });
+
+                            }
+                        },["'"+instance.getValue()+"'","'"+$(instance.$input).closest(".service-item").find(".branch-item-finder").val()+"'"]);
+
+                    }
+
+                });
+            },
+            onChange:function (value) {
+                console.log(this)
+                if (this.items.length == 1){
+                    $(this.$input).closest(".add-rack-field").find('.rack-delete-button').removeClass("uk-hidden");
+                }
+                else{
+                    $(this.$input).closest(".add-rack-field").find('.rack-delete-button').addClass("uk-hidden");
+                }
+
             }
 
 

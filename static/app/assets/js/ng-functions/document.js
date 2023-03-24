@@ -324,7 +324,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         if (text_content_list.length){
                             purchase_last_cost += " | ";
                         }
-                        purchase_last_cost += data.last_purchase_rate+" : "+data.last_purchase_extra_cost;
+                        purchase_last_cost += data.last_purchase_rate+" + "+data.last_purchase_extra_cost;
                     }
 
                     return  '<div class="option">' +

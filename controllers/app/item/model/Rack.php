@@ -45,6 +45,7 @@ class RackView {
     public function __construct()
     {
         $this->rack_id = "item_racks.rack_id";
+        $this->id = "item_racks.id";
 
     }
 }

@@ -2652,8 +2652,15 @@
 
                 {{#ifCond document_type_option '===' 'purchase'}}
                 {{#if software_info.item_additional_fields.rack.active}}
-                <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Rack">
-                    <input type="text" class="rack-tags" name="rack_tags[]" placeholder="Rack">
+                <div class="uk-width-medium-4-10 old-item-field" data-uk-tooltip="" title="Rack">
+                    <div class="uk-grid add-rack-field uk-grid-small" data-uk-grid-margin="">
+                        <div class="uk-width-medium-8-10">
+                            <input type="text" class="rack-tags" name="rack_tags[]" placeholder="Rack">
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <i class="material-icons md-icon uk-margin-top rack-delete-button uk-hidden">delete_forever</i>
+                        </div>
+                    </div>
                 </div>
 
                 {{/if}}

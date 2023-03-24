@@ -986,7 +986,7 @@ class Purchase
             if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
                 (new Item($this->assistant->crud->connection))->update_item($item['item_id'],array(
                     "last_purchase_rate" => $item['rate'],
-                    "last_purchase_extra_cost" => $item['extra_cost'],
+                    "last_purchase_extra_cost" => $this->assistant->number->is_divisional($item['extra_cost'],$item['quantity']) ? $item['extra_cost'] / $item['quantity'] : 0,
                 ));
             }
 

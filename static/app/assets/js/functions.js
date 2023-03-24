@@ -54,44 +54,14 @@ var ResouceInitializer = {
                 $("script[src='"+url+"']").attr("loaded",true);
                 call_back();
             };
-            script.src = url;
+            // script.src = url;
+            script.setAttribute("src", url);
+            script.setAttribute("async", "false");
 
             document.body.appendChild(script);
         }
 
 
-    },
-    multiple_script_loader: function(script_list,call_back=function () {}){
-        let fns = {
-            loader:function (script_list,call_back) {
-                let instance = this;
-                if (script_list.length){
-                    let current_script = script_list[0];
-
-                    ResouceInitializer.script_load(current_script,function () {
-
-                        script_list.shift();
-                        instance.loader(script_list,function () {
-                            call_back();
-                        });
-                    });
-                }
-                else{
-                    call_back();
-                }
-
-            },
-            init:function (script_list,call_back) {
-                this.loader(script_list,function () {
-                    call_back();
-                });
-
-            }
-        };
-        fns.init(script_list,function () {
-            call_back();
-        });
-        return fns;
     },
     css_load:function (url,call_back=function () {}) {
         if ((new URL(url,'http://localhost')).search === ''){
@@ -136,13 +106,51 @@ var ResouceInitializer = {
                 $("link[href='"+url+"']").attr("loaded",true);
                 call_back();
             };
-            script.rel = "stylesheet";
-            script.media = "all";
-            script.href = url;
+            // script.rel = "stylesheet";
+            // script.media = "all";
+            // script.href = url;
+
+            script.setAttribute("rel", "stylesheet");
+            script.setAttribute("media", "all");
+            script.setAttribute("href", url);
+
             document.head.appendChild(script);
         }
 
-    }
+    },
+    multiple_script_loader: function(script_list,call_back=function () {}){
+        let fns = {
+            loader:function (script_list,call_back) {
+                let instance = this;
+                if (script_list.length){
+                    let current_script = script_list[0];
+
+                    ResouceInitializer.script_load(current_script,function () {
+
+                        script_list.shift();
+                        instance.loader(script_list,function () {
+                            call_back();
+                        });
+                    });
+                }
+                else{
+                    call_back();
+                }
+
+            },
+            init:function (script_list,call_back) {
+                this.loader(script_list,function () {
+                    call_back();
+                });
+
+            }
+        };
+        fns.init(script_list,function () {
+            call_back();
+        });
+        return fns;
+    },
+
 };
 
 Models.custom_filter = function(obj,key_name,value,list=false,negetive=false){

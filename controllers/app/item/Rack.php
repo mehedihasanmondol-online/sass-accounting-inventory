@@ -107,6 +107,13 @@ class Rack
         ));
     }
 
+    public function delete_rack($id){
+        return $this->assistant->crud->deleter("item_racks","where id = :id",array(
+            ":id" => $id
+        ));
+    }
+
+
 
     public function create(){
         $this->time = $this->assistant->time->current_time_stamp();

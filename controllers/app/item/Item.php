@@ -2084,5 +2084,26 @@ class Item
         }
         return $debugger;
     }
+    public function delete_rack($item_id,$rack){
+        $debugger = new Debugger();
+        try{
+            $tag_instance = new Tag($this->assistant->crud->connection);
+            $tag_instance->update_properties_by_tag($rack,"item_rack");
+
+            $rack_instance = new Rack($this->assistant->crud->connection);
+            $rack_instance->update_properties_by_rack($tag_instance->id,$item_id);
+
+            $rack_instance->delete_rack($rack_instance->id);
+            $debugger->status = 1;
+            $debugger->data = (new Rack($this->assistant->crud->connection))->get_racks($item_id);
+            $debugger->add_message("Rack delete successful");
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
 
 }
