@@ -102,6 +102,7 @@ class ImportCustomer
             $_REQUEST['mobile'] = $item['mobile'];
             $_REQUEST['second_contact'] = $item['second_contact'];
             $_REQUEST['contact_person'] = $item['contact_person'];
+            $_REQUEST['area'] = 0;
 
             $customer_add = $customer_instance->add();
             if (!$customer_add->status){
