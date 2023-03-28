@@ -1030,6 +1030,11 @@
                         $request_instance = new ReceiptCollectionFromSupplier();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "recurring_in"){
+                        $request_instance = new RecurringIn();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
 
                     elseif ($document_type == "receipt" and $document_type_option == "contra"){
@@ -1838,11 +1843,17 @@
             }
 
 
+            elseif ($document_type_option == "recurring_in" and $document_type == "receipt"){
+
+                $request_instance = new RecurringIn();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
             elseif ($document_type_option == "contra" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptContra();
                 $result = $request_instance->get_contra_document($document_id);
             }
+
             elseif ($document_type_option == "withdrawal_expense" and $document_type == "receipt"){
 
                 $request_instance = new Withdrawal();

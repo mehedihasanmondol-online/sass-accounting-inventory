@@ -643,11 +643,85 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 263,
+                "menu_name" => "Stock",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 264,
+                "menu_name" => "Customer",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 265,
+                "menu_name" => "Supplier",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 266,
+                "menu_name" => "Business",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 267,
+                "menu_name" => "Affiliation",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+
+
+
 
             array(
                 "id" => 161,
                 "menu_name" => "Expense",
-                "parent_id" => 157,
+                "parent_id" => 266,
                 "link" => "receipt/payment",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -661,7 +735,7 @@ class Menu
             array(
                 "id" => 160,
                 "menu_name" => "Income",
-                "parent_id" => 157,
+                "parent_id" => 266,
                 "link" => "receipt/collection",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -675,7 +749,7 @@ class Menu
             array(
                 "id" => 174,
                 "menu_name" => "Expense to supplier",
-                "parent_id" => 157,
+                "parent_id" => 265,
                 "link" => "receipt/payment_to_supplier",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -689,7 +763,7 @@ class Menu
             array(
                 "id" => 260,
                 "menu_name" => "Collection from supplier",
-                "parent_id" => 157,
+                "parent_id" => 265,
                 "link" => "receipt/collection_from_supplier",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -706,7 +780,7 @@ class Menu
             array(
                 "id" => 175,
                 "menu_name" => "Income from customer",
-                "parent_id" => 157,
+                "parent_id" => 264,
                 "link" => "receipt/collection_from_customer",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -720,7 +794,7 @@ class Menu
             array(
                 "id" => 259,
                 "menu_name" => "Payment to customer",
-                "parent_id" => 157,
+                "parent_id" => 264,
                 "link" => "receipt/payment_to_customer",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -735,7 +809,7 @@ class Menu
             array(
                 "id" => 258,
                 "menu_name" => "Settlement Discount",
-                "parent_id" => 157,
+                "parent_id" => 264,
                 "link" => "receipt/customer_balance_adjustment",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -746,11 +820,41 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 261,
+                "menu_name" => "Recurring in",
+                "parent_id" => 266,
+                "link" => "receipt/recurring_in",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 262,
+                "menu_name" => "Recurring out",
+                "parent_id" => 266,
+                "link" => "receipt/recurring_out",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+
 
             array(
                 "id" => 251,
                 "menu_name" => "Income from recharge",
-                "parent_id" => 157,
+                "parent_id" => 267,
                 "link" => "receipt/collection_from_recharge",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -764,7 +868,7 @@ class Menu
             array(
                 "id" => 252,
                 "menu_name" => "Expense of recharge",
-                "parent_id" => 157,
+                "parent_id" => 267,
                 "link" => "receipt/payment_of_recharge",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
@@ -790,7 +894,18 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1,
             ),
-
+            array(
+                "id" => 249,
+                "menu_name" => "Withdrawal expense",
+                "parent_id" => 267,
+                "link" => "receipt/withdrawal_expense",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
             array(
                 "id" => 162,
@@ -806,18 +921,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 249,
-                "menu_name" => "Withdrawal expense",
-                "parent_id" => 157,
-                "link" => "receipt/withdrawal_expense",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
 
             array(
                 "id" => 34,
@@ -853,7 +957,7 @@ class Menu
             array(
                 "id" => 158,
                 "menu_name" => "Stock transfer",
-                "parent_id" => 157,
+                "parent_id" => 263,
                 "link" => "bill/transfer",
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
                 "active" => 1,
@@ -867,7 +971,7 @@ class Menu
             array(
                 "id" => 217,
                 "menu_name" => "Stock receive",
-                "parent_id" => 157,
+                "parent_id" => 263,
                 "link" => "bill/receive",
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
                 "active" => 1,
@@ -883,7 +987,7 @@ class Menu
             array(
                 "id" => 102,
                 "menu_name" => "Damage memo",
-                "parent_id" => 157,
+                "parent_id" => 263,
                 "link" => "bill/damage",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,

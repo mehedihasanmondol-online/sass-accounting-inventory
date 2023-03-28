@@ -334,6 +334,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             add_button:false,
                                         },
 
+                                        {
+                                            type: "receipt",
+                                            option:"recurring_in",
+                                            resource_url:'templates/app/pages/parts/recurring-receipt.html',
+                                            add_button:true,
+                                        },
+                                        {
+                                            type: "receipt",
+                                            option:"recurring_out",
+                                            resource_url:'templates/app/pages/parts/recurring-receipt.html',
+                                            add_button:true,
+                                        },
+
+
 
 
                                         {

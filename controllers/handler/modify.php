@@ -405,6 +405,11 @@
                 $request_instance = new Withdrawal();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "recurring_in"){
+                $request_instance = new RecurringIn();
+                $result = $request_instance->edit()->conclusion();
+            }
+
             
 
 

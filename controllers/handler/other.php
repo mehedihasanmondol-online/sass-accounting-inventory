@@ -967,6 +967,11 @@ class other{
             $request_instance = new ReceiptContra();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "recurring_in" and $document_type == "receipt"){
+            $request_instance = new RecurringIn();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
         elseif ($document_sub_type == "withdrawal_expense" and $document_type == "receipt"){
             $request_instance = new Withdrawal();
             $result = $request_instance->delete($document_id)->conclusion();

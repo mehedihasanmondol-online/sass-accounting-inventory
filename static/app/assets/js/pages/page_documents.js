@@ -245,6 +245,39 @@ altair_documents  = {
             tag:$rootScope.basic_info.profile_tag_types.assign_by,
         });
     },
+    receipt_recurring_requirement:function($http,$rootScope){
+        Models.custom_selectize(".recurring-type-selectize",{
+            options:[
+                {
+                    label:"Year",
+                    value:"year"
+                },
+                {
+                    label:"Month",
+                    value:"month"
+                },
+
+            ],
+            onInitialize:function () {
+                this.setValue("month")
+            },
+            onChange:function (value) {
+                if (value !== ""){
+                    if (value === "month"){
+                        $("[name='installment_time']").val(12);
+                        Models.init_requirement();
+                    }
+
+                }
+            }
+        });
+
+
+        Models.payment_selectize($http,$rootScope,{
+            branch_id:Models.logged_branch_id($rootScope)
+        });
+    },
+
     qrcode_scanner_visible:function(){
         $(".document-qr-scanner").removeClass("uk-hidden");
     },
@@ -322,6 +355,8 @@ altair_documents  = {
 
                         });
                     }
+
+
 
 
 
@@ -436,12 +471,18 @@ altair_documents  = {
                 }
 
                 else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "payment_to_supplier" || $scope.document_sub_type === "collection_from_supplier" || $scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "payment_to_customer" || $scope.document_sub_type === "customer_balance_adjustment" || $scope.document_sub_type === "collection_from_recharge"){
-                    //
+
                     altair_documents.append_receipt_service($http,$scope);
                     altair_documents.user_selectize($http,$scope);
                     altair_documents.receipt_reference_requirement($http,$scope.root);
 
                 }
+                else if ($scope.document_sub_type === "recurring_in" || $scope.document_sub_type === "recurring_out"){
+                    altair_documents.append_receipt_service($http,$scope);
+                    altair_documents.receipt_recurring_requirement($http,$scope.root);
+
+                }
+
 
 
 

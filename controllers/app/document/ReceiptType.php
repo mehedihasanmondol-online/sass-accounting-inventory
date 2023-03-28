@@ -41,6 +41,9 @@ class ReceiptType implements DocumentTypeMeta
         $this->add_document_option("Collection from supplier",55,"collection_from_supplier",$document_element_and_switch ? ( new ReceiptCollectionFromSupplierOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptPaymentToSupplierOptionSwitch())->switch_list() : array());
         $this->add_document_option("Payment to customer money receipt",56,"payment_to_customer_money_receipt",array(),array());
 
+        $this->add_document_option("Recurring in",59,"recurring_in",$document_element_and_switch ? ( new ReceiptRecurringInOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptPaymentOptionSwitch())->switch_list() : array());
+        $this->add_document_option("Recurring out",60,"recurring_out",$document_element_and_switch ? ( new ReceiptRecurringOutOption($assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptCollectionOptionSwitch())->switch_list() : array());
+
 
     }
 
