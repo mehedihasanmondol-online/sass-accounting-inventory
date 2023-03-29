@@ -1207,6 +1207,7 @@ return array(
     'ProductSection' => $baseDir . '/../app/ecommerce/product-section/ProductSection.php',
     'ProductSectionBlock' => $baseDir . '/../app/ecommerce/product-section/ProductSectionBlock.php',
     'Profile' => $baseDir . '/../app/profile/Profile.php',
+    'ProfileFix' => $baseDir . '/../app/profile/ProfileFix.php',
     'ProfileTag' => $baseDir . '/../app/profile/ProfileTag.php',
     'ProfitLossReport' => $baseDir . '/../app/chart-of-accounts/report/ProfitLossReport.php',
     'PromotionRule' => $baseDir . '/../app/item/PromotionRule.php',

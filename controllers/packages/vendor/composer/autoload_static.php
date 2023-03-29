@@ -1622,6 +1622,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ProductSection' => __DIR__ . '/../..' . '/../app/ecommerce/product-section/ProductSection.php',
         'ProductSectionBlock' => __DIR__ . '/../..' . '/../app/ecommerce/product-section/ProductSectionBlock.php',
         'Profile' => __DIR__ . '/../..' . '/../app/profile/Profile.php',
+        'ProfileFix' => __DIR__ . '/../..' . '/../app/profile/ProfileFix.php',
         'ProfileTag' => __DIR__ . '/../..' . '/../app/profile/ProfileTag.php',
         'ProfitLossReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/ProfitLossReport.php',
         'PromotionRule' => __DIR__ . '/../..' . '/../app/item/PromotionRule.php',
