@@ -793,7 +793,7 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
-                "id" => 259,
+                "id" => 268,
                 "menu_name" => "Payment to customer",
                 "parent_id" => 264,
                 "link" => "receipt/payment_to_customer",
