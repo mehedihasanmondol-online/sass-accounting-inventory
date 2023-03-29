@@ -16,7 +16,7 @@ $recurring_instance = new RecurringIn($assistant->crud->connection);
 
 while (true){
 
-    $pending_recurring = $assistant->crud->retriever("receipt_recurring_records","receipt_recurring_records.document_id,documents.type_option,receipt_recurring_records.id",
+    $pending_recurring = $assistant->crud->retriever("receipt_recurring_records","receipt_recurring_records.document_id,documents.type_option,receipt_recurring_records.id,documents.branch_id",
         "left join documents on receipt_recurring_records.document_id = documents.document_id 
             where documents.active = :active and receipt_recurring_records.recurring_date = :recurring_date and receipt_recurring_records.installment_remain > :zero limit $limit"
         ,array(
@@ -28,6 +28,7 @@ while (true){
 
     try{
         foreach ($pending_recurring as $item){
+            $assistant->client->set_logged_branch($item['branch_id']);
             $recurring_instance->document_type_option_id = $item['type_option'];
             $create = $recurring_instance->create_receipt($item['document_id']);
             if (!$create->status){
