@@ -9,11 +9,14 @@
 class Menu
 {
     public $assistant;
+    public $first_stage_ids = array(95,42,93,99,100,105,157,172,179,190);
+    public $second_stage_ids = array(263,264,265,266,267);
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
 
     }
+
 
     function menus(){
         $list = array(

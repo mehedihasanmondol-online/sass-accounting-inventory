@@ -564,10 +564,10 @@ class Admin extends Profile
             if ($menus_ids[0] == "all"){
                 $active = 1;
             }
-            $first_stage_ids = array(95,42,93,99,100,105,157,172,179,190);
+            $first_stage_ids = $menu_instance->first_stage_ids;
             $selected_first_stage_ids = array();
             $partial_first_stage_ids = array();
-            $second_stage_ids = array(263,264,265,266,267);
+            $second_stage_ids = $menu_instance->second_stage_ids;
             $selected_second_stage_ids = array();
             $partial_second_stage_ids = array();
 
