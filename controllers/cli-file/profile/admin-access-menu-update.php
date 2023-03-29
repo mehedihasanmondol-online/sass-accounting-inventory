@@ -23,7 +23,8 @@ foreach ($admins as $admin){
 
 }
 
-echo "done";
+$assistant->print_array($admins);
+echo "--------------------------------------------done-------------------------------------------\n";
 
 
 ?>
