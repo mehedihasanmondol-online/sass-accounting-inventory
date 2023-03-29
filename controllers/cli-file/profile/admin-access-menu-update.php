@@ -11,7 +11,7 @@ $menu_instance = new Menu($assistant->crud->connection);
 $admins = $assistant->crud->retriever("admins","user_id",
     "where user_id like :user_id and active != :delete",array(
         ":delete" => 2,
-        ":user_id" => (new IdInformation())->id_type("admin")
+        ":user_id" => (new IdInformation())->id_type("admin")."%"
     ),true);
 
 foreach ($admins as $admin){
