@@ -567,6 +567,12 @@ class RecurringIn
                 //save ReceiptRecurring items information
                 $this->save_receipt_items();
 
+                // save document profs
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
+
                 if ($this->installment_date == date("Y-m-d")){
                     $create_receipt = $this->create_receipt($this->document_id);
                     if (!$create_receipt->status){
@@ -625,7 +631,6 @@ class RecurringIn
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
-        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         return true;
     }
 
@@ -634,7 +639,6 @@ class RecurringIn
         return $this->assistant->crud->modifier("receipt_recurring_records","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
-                "reference_profile_id" => $this->reference_profile_id,
                 "memo_number" => $this->memo_number
             ),
             "condition_data" => array(
