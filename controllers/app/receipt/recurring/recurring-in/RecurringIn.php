@@ -138,18 +138,8 @@ class RecurringIn
                 $receipt_document_custom_property_view->support_image_available = 1;
             }
 
-            $receipt_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
-            $receipt_document_custom_property_view->payment_switch = 1;
-            if ($receipt_document_custom_property_view->payment_amount <= 0){
-                $receipt_document_custom_property_view->payment_switch = 0;
-            }
-            if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30 or $this->document_type_option_id == 54){
-                $receipt_document_custom_property_view->payment_button_text = "Payment";
-            }
-            if ($this->document_type_option_id == 29){
-                $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
-            }
             $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
+            $receipt_document_custom_property_view->receipts = (new ReceiptCollection($this->assistant->crud->connection))->get_reference_receipts($document_id);
 
 
             $remain_adjustments = (new AdvancePaymentAdjustment($this->assistant->crud->connection))->get_remain_adjustments($document_id);
@@ -448,6 +438,7 @@ class RecurringIn
                 $note .= "<a href='receipt/".($document_instance->type_option == 59 ? "recurring_in" : "recurring_out") ."/".$this->document_id."'>".$document_instance->member_id."</a>";
                 $_REQUEST['issue_date'] = date("Y-m-d");
                 $_REQUEST['note'] = $note;
+                $_REQUEST['reference_document_id'] = $recurring_document_id;
                 $_REQUEST['account_id'] = array();
                 $_REQUEST['amount'] = array();
                 $total_amount = 0;

@@ -128,23 +128,33 @@
                 </p>
                 {{/ifCond}}
 
-                {{#if support_image_available}}
-                <div class="uk-margin-top hidden-print">
-                    {{#each support_images}}
-                    {{#ifCond @index '==' '0'}}
-                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">
-                        Document
-                        <span class="uk-badge uk-badge-success uk-badge-notification">{{../support_images.length}}</span></button>
+                <div class="uk-grid hidden-print " data-uk-grid-margin="">
+                    {{#if support_image_available}}
+                    <div class="uk-width-medium-3-10">
+                        {{#each support_images}}
+                        {{#ifCond @index '==' '0'}}
+                        <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">
+                            Document
+                            <span class="uk-badge uk-badge-success uk-badge-notification">{{../support_images.length}}</span></button>
 
-                    {{/ifCond}}
-                    {{#ifCond @index '>' '0'}}
-                    <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"></span>
-                    {{/ifCond}}
-                    {{/each}}
+                        {{/ifCond}}
+                        {{#ifCond @index '>' '0'}}
+                        <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"></span>
+                        {{/ifCond}}
+                        {{/each}}
+                    </div>
+                    {{/if}}
 
-
+                    <div class="uk-width-medium-7-10">
+                        {{#each receipts}}
+                        <a class="uk-margin-right uk-margin-top" target="_blank" href="receipt/{{#ifCond ../document_type_option '===' '59'}}collection{{/ifCond}}{{#ifCond ../document_type_option '===' '60'}}payment{{/ifCond}}/{{document_id}}">
+                            Installment {{calc @index '+' 1}}
+                        </a>
+                        {{/each}}
+                    </div>
                 </div>
-                {{/if}}
+
+
             </div>
 
             <div class="uk-width-medium-1-1 uk-margin-large-top ">

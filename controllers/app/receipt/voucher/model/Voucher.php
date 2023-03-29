@@ -20,6 +20,7 @@ trait VoucherTrait{
     public $note = "";
     public $memo_number = "";
     public $reference_profile_id = "";
+    public $reference_document_id = "";
 }
 
 class Voucher

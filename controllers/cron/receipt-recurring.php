@@ -30,7 +30,6 @@ while (true){
         foreach ($pending_recurring as $item){
             $recurring_instance->document_type_option_id = $item['type_option'];
             $create = $recurring_instance->create_receipt($item['document_id']);
-            $assistant->print_array($create->status);
             if (!$create->status){
                 $debugger->merge_issues_from_other($create);
             }

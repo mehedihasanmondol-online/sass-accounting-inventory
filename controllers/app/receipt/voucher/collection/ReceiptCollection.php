@@ -274,6 +274,16 @@ class ReceiptCollection
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+    public function get_reference_receipts($reference_document_id){
+        $sql = "left join documents on receipts.document_id = documents.document_id 
+        where receipts.reference_document_id = :document_id and documents.active != :delete  ";
+        return $this->assistant->crud->retriever("receipts","receipts.document_id,documents.member_id",$sql,array(
+            ":document_id" => $reference_document_id,
+            ":delete" => 2,
+        ),true);
+    }
+
+
     public function create(){
         //save bill Voucher
         $this->assistant->crud->creator("receipts",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -394,6 +404,7 @@ class ReceiptCollection
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
+        $this->reference_document_id = $_REQUEST['reference_document_id'] ?? $this->reference_document_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
 

@@ -19,7 +19,6 @@ trait ReceiptRecurringTrait{
     public $issue_date = "";
     public $note = "";
     public $memo_number = "";
-    public $reference_document_id = "";
     public $recurring_type = "";
     public $installment_time = "";
     public $installment_date = "";
@@ -60,7 +59,6 @@ class ReceiptRecurringView extends ReceiptRecurring {
         $this->grand_total = "receipt_recurring_records.grand_total";
         $this->total_paid_amount = "receipt_recurring_records.total_paid_amount";
         $this->note = "receipt_recurring_records.note";
-        $this->reference_document_id = "receipt_recurring_records.reference_document_id";
         $this->recurring_date = "receipt_recurring_records.recurring_date";
         $this->recurring_type = "receipt_recurring_records.recurring_type";
         $this->bank_id = "receipt_recurring_records.bank_id";
@@ -109,7 +107,7 @@ class ReceiptRecurringDocumentCustomPropertyView{
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Collection';
-    public $payments = array();
+    public $receipts = array();
 }
 
 class ReceiptRecurringBasicView extends ReceiptRecurring {
