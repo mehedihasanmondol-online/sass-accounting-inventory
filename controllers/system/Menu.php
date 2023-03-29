@@ -643,20 +643,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 263,
-                "menu_name" => "Stock",
-                "parent_id" => 157,
-                "link" => "#",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
             array(
                 "id" => 264,
                 "menu_name" => "Customer",
@@ -688,6 +675,20 @@ class Menu
             array(
                 "id" => 266,
                 "menu_name" => "Business",
+                "parent_id" => 157,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 263,
+                "menu_name" => "Stock",
                 "parent_id" => 157,
                 "link" => "#",
                 "icon" => "",
@@ -1003,7 +1004,7 @@ class Menu
             array(
                 "id" => 164,
                 "menu_name" => "Earning transfer",
-                "parent_id" => 157,
+                "parent_id" => 266,
                 "link" => "transfer/earning-transfer",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
