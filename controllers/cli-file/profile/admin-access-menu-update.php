@@ -14,7 +14,6 @@ $admins = $assistant->crud->retriever("admins","user_id",
         ":user_id" => (new IdInformation())->id_type("admin")
     ),true);
 
-$assistant->print_array($admins);
 foreach ($admins as $admin){
     foreach ($menu_instance->second_stage_ids as $menu_id){
         $access_instance->update_properties($admin['user_id'],"access_menu","admin",$menu_id,1);
