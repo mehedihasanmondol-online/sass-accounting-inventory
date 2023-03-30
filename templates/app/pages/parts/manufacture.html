@@ -890,7 +890,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 uk-hidden {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
