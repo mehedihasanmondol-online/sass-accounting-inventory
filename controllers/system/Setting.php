@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 13.9;
+    public $appVersion = 14.1;
 
 
     public $title = "digitCare ERP";
