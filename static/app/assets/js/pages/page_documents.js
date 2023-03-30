@@ -261,15 +261,6 @@ altair_documents  = {
             onInitialize:function () {
                 this.setValue("month")
             },
-            onChange:function (value) {
-                if (value !== ""){
-                    if (value === "month"){
-                        $("[name='installment_time']").val(12);
-                        Models.init_requirement();
-                    }
-
-                }
-            }
         });
 
 

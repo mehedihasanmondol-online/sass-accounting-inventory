@@ -1034,6 +1034,11 @@
                         $request_instance = new RecurringIn();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "recurring_out"){
+                        $request_instance = new RecurringOut();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
 
 
@@ -1848,6 +1853,12 @@
                 $request_instance = new RecurringIn();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "recurring_out" and $document_type == "receipt"){
+
+                $request_instance = new RecurringOut();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+
             elseif ($document_type_option == "contra" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptContra();

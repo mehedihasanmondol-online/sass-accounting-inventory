@@ -39,53 +39,6 @@
         {{/if}}
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-small-2-5">
-                {{#ifCond document_type_option '===' '29'}}
-                <div class="uk-margin-medium-bottom">
-                    <address>
-                        <p><strong>{{receiver_company_name}}</strong></p>
-                        <p>{{receiver_contact_person}}</p>
-                        <p>{{receiver_address}}</p>
-                        <p class="uk-text-bold">{{receiver_mobile_number}}</p>
-                    </address>
-
-                </div>
-                {{/ifCond}}
-                {{#ifCond document_type_option '===' '53'}}
-                <div class="uk-margin-medium-bottom">
-                    <address>
-                        <p><strong>{{receiver_company_name}}</strong></p>
-                        <p>{{receiver_contact_person}}</p>
-                        <p>{{receiver_address}}</p>
-                        <p class="uk-text-bold">{{receiver_mobile_number}}</p>
-                    </address>
-
-                </div>
-                {{/ifCond}}
-
-                {{#ifCond document_type_option '===' '30'}}
-                <div class="uk-margin-medium-bottom">
-                    <address>
-                        <p><strong>{{sender_company_name}}</strong></p>
-                        <p>{{sender_contact_person}}</p>
-                        <p>{{sender_address}}</p>
-                        <p>{{sender_mobile_number}}</p>
-                    </address>
-
-                </div>
-                {{/ifCond}}
-
-                {{#if reference}}
-                {{#ifCond sale_person_name '!==' ''}}
-                <div class="uk-margin-medium-bottom">
-                    <address>
-                        Assign to
-                        <p><strong>{{sale_person_name}}</strong></p>
-                        <p>{{sale_person_mobile}}</p>
-                    </address>
-
-                </div>
-                {{/ifCond}}
-                {{#ifCond sale_person_name '===' ''}}
                 <div class="uk-margin-medium-bottom">
                     <address>
                         Prepared by
@@ -94,9 +47,6 @@
                     </address>
 
                 </div>
-                {{/ifCond}}
-
-                {{/if}}
 
             </div>
             <div class="uk-width-small-1-5">
@@ -126,8 +76,15 @@
                 </div>
                 {{/if}}
 
+
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
+                </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Installment remain:</span> {{installment_remain}}
+                </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Next recurring:</span> {{recurring_date}}
                 </div>
 
             </div>
@@ -143,55 +100,23 @@
                 <table class="uk-table">
                     <thead>
                         <tr class="uk-text-upper uk-text-bold">
-                            <th>Sl</th>
                             <th>Source name</th>
                             <th class="">Amount</th>
+                            <th class="">Per installment</th>
                         </tr>
                     </thead>
                     <tbody>
                     {{#each items}}
                     <tr class="uk-table-middle">
-                        <td>{{calc @index '+' 1}}. </td>
                         <td>
                             <span class="uk-text-bold">{{account_name}}</span>
                         </td>
                         <td class="">{{readable_number amount 1}} </td>
+                        <td class="">{{readable_number amount_per_installment 1}} </td>
                     </tr>
                     {{/each}}
                     </tbody>
                 </table>
-            </div>
-            <div class="uk-width-medium-1-2 uk-margin-top">
-
-                <p>
-                    <span class="uk-display-block uk-text-bold amount-as-words">Amount in words: {{amount_as_words}}</span>
-                </p>
-                {{#if support_image_available}}
-                <div class="uk-margin-top hidden-print">
-                    {{#each support_images}}
-                    {{#ifCond @index '==' '0'}}
-                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">
-                        Document
-                        <span class="uk-badge uk-badge-success uk-badge-notification">{{../support_images.length}}</span></button>
-
-                    {{/ifCond}}
-                    {{#ifCond @index '>' '0'}}
-                    <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"></span>
-                    {{/ifCond}}
-                    {{/each}}
-                </div>
-                {{/if}}
-
-            </div>
-            <div class="uk-width-medium-1-2 uk-margin-top">
-                <table class="uk-table">
-                    <tr>
-                        <td>Total:</td>
-                        <td class="uk-text-right">{{readable_number grand_total 1}} {{currency}}</td>
-                    </tr>
-                </table>
-
-
             </div>
             <div class="uk-width-medium-1-1 uk-margin-top">
                 {{#ifCond note '!==' '' }}
@@ -210,22 +135,7 @@
 
                     </div>
                     <div class="uk-width-medium-1-4 uk-margin-top signature-box">
-                        <div class="signature">
-                            <p class="uk-text-center uk-text-small">
-                                {{#ifCond document_type_option '===' '15'}}
-                                Customer's
-                                {{/ifCond}}
-                                {{#ifCond document_type_option '===' '53'}}
-                                Customer's
-                                {{/ifCond}}
 
-
-                                {{#ifCond document_type_option '===' '16'}}
-                                Supplier's
-                                {{/ifCond}}
-
-                                signature</p>
-                        </div>
                     </div>
                     <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                         <div class="signature">
@@ -331,31 +241,19 @@
                 <div class="uk-width-1-1">
                     <div id="form_document_services"></div>
                     <hr class="md-hr">
-                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary " id="document_form_append_service_btn" data-uk-tooltip="" title="Add item"><i class="material-icons md-24">add_circle_outline</i> </a>
-                    </div>
+
                 </div>
             </div>
 
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
-                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
+                    <label>Note</label>
+                    <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
                 </div>
-                <div class="uk-width-medium-1-2">
-                    <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Bank account">
-                            <select class="payment-method-selectize" name="bank_id">
-                                <option value="">Bank</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-1-1">
-                            <label>Note</label>
-                            <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
-
-                        </div>
-
-
-                    </div>
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Bank account">
+                    <select class="payment-method-selectize" name="bank_id">
+                        <option value="">Bank</option>
+                    </select>
                 </div>
 
 
@@ -440,27 +338,19 @@
 <script id="document_form_template_services" type="document-template">
     {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
     <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{service_id}}">
-        <div class="uk-width-medium-1-10 uk-text-center">
-            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-            <p class="uk-text-large">{{service_id}}.</p>
+        <div class="uk-width-medium-6-10" data-uk-tooltip="" title="Account">
+            <select type="text" class="document-service-name receipt-item-finder" name="account_id[]" >
+                <option value="">Account</option>
+            </select>
         </div>
-        <div class="uk-width-medium-9-10">
-            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Account">
-                    <select type="text" class="document-service-name receipt-item-finder" name="account_id[]" >
-                        <option value="">Account</option>
-                    </select>
-                </div>
-                <div class="uk-width-medium-5-10">
-                    <div class="uk-margin-top">
-                        <label>Amount</label>
-                        <input type="text" class="md-input" name="amount[]" >
-                        <input type="hidden" class="md-input" name="category_name[]" >
-                        <input type="hidden" class="md-input" name="source[]" >
-                    </div>
-
-                </div>
+        <div class="uk-width-medium-4-10">
+            <div class="uk-margin-top">
+                <label>Amount</label>
+                <input type="text" class="md-input" name="amount[]" >
+                <input type="hidden" class="md-input" name="category_name[]" >
+                <input type="hidden" class="md-input" name="source[]" >
             </div>
+
         </div>
     </div>
 </script>

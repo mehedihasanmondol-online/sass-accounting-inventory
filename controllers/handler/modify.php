@@ -409,6 +409,11 @@
                 $request_instance = new RecurringIn();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "recurring_out"){
+                $request_instance = new RecurringOut();
+                $result = $request_instance->edit()->conclusion();
+            }
+
 
             
 

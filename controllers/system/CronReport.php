@@ -38,6 +38,19 @@ class CronReport
 
             ),
             array(
+                "name" => 'Recurring',
+                "label" => 'receipt_recurring',
+                "icon" => "<i class='material-icons'>add_circle_outline</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/receipt-recurring.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "hour" => 2,
+                    "minute" => 1
+                )
+
+            ),
+
+            array(
                 "name" => 'Database backup',
                 "label" => 'database_backup',
                 "icon" => "<i class='material-icons'>backup</i>",

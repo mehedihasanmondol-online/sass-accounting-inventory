@@ -96,6 +96,7 @@ class RecurringIn
         $this->update_properties($document_id);
         $receipt_document->net_payable_amount = $this->assistant->number->amount($receipt_document->net_payable_amount);
         $receipt_document->grand_total = $this->assistant->number->amount($receipt_document->grand_total,2);
+        $receipt_document->recurring_date = $this->assistant->time->text_date_time(TIME_FORMAT,$receipt_document->recurring_date);
 
 
         $receipt_document_custom_property_view = new \App\ReceiptRecurring\Model\ReceiptRecurringDocumentCustomPropertyView();
@@ -128,6 +129,9 @@ class RecurringIn
                 $receipt_document->check_status_text = $string_instance->readable_text($receipt_document->check_status_text);
             }
             $receipt_document_custom_property_view->items = $receipt_item_instance->get_receipt_recurring_items($document_id);
+            foreach ($receipt_document_custom_property_view->items as $index => $item){
+                $receipt_document_custom_property_view->items[$index]['amount_per_installment'] = $this->assistant->number->amount($item['amount'] / $receipt_document->installment_time,2);
+            }
             $receipt_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($receipt_document->net_payable_amount);
             $receipt_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($receipt_document_custom_property_view->support_images){
@@ -181,7 +185,7 @@ class RecurringIn
         }
 
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,$receipt_document->reference_profile_id,$receipt_document->branch_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,"",$receipt_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\ReceiptRecurring\Model\ReceiptRecurringDocumentView(),
             $receipt_document),
             get_object_vars($receipt_document_custom_property_view),
@@ -394,15 +398,124 @@ class RecurringIn
         $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
-        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->recurring_type = $_REQUEST['recurring_type'] ?? $this->recurring_type;
         $this->installment_time = $_REQUEST['installment_time'] ?? $this->installment_time;
         $this->installment_date = $_REQUEST['installment_date'] ?? $this->installment_date;
         $this->bank_id = $_REQUEST['bank_id'] ?? $this->bank_id;
+        $this->installment_remain = $this->installment_time;
+        $this->recurring_date = $this->installment_date;
 
         return true;
+    }
+
+    public function update_receipt($document_id,$updates){
+        return $this->assistant->crud->modifier("receipt_recurring_records","where document_id = :document_id",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+    public function create_receipt($recurring_document_id){
+        $debugger_instance = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$recurring_document_id){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->update_properties($recurring_document_id);
+                $this->update_properties($recurring_document_id);
+
+                $items = (new RecurringInItem($this->assistant->crud->connection))->get_receipt_recurring_items($recurring_document_id);
+                $receipt_items = array();
+
+                foreach ($items as $item){
+                    $receipt_items[] = array(
+                        "account_id" => $item['account_id'],
+                        "amount" => $this->assistant->number->amount($item['amount'] / $this->installment_time,2),
+                    );
+                }
+
+                $d = new DateTime($this->recurring_date);
+                $d->modify('next '.$this->recurring_type);
+                $next_recurring_date = $d->format('Y-m-d');
+
+                $note = "Automated recurring against ";
+                $note .= "<a href='receipt/".($document_instance->type_option == 59 ? "recurring_in" : "recurring_out") ."/".$this->document_id."'>".$document_instance->member_id."</a>";
+                $_REQUEST['issue_date'] = date("Y-m-d");
+                $_REQUEST['note'] = $note;
+                $_REQUEST['account_id'] = array();
+                $_REQUEST['amount'] = array();
+                $total_amount = 0;
+                foreach ($receipt_items as $receipt_item){
+                    $_REQUEST['account_id'][] = $receipt_item['account_id'];
+                    $_REQUEST['amount'][] = $receipt_item['amount'];
+                    $total_amount += $receipt_item['amount'];
+                }
+                if ($document_instance->type_option == 59){
+                    $receipt_instance = new ReceiptCollection($this->assistant->crud->connection);
+                    $receipt = $receipt_instance->add();
+                }
+                else{
+                    $receipt_instance = new ReceiptPayment($this->assistant->crud->connection);
+                    $receipt = $receipt_instance->add();
+                }
+
+                if (!$receipt->status){
+                    $debugger_instance->merge_issues_from_other($receipt);
+                }
+                else{
+                    $debugger_instance->data = $receipt_instance->document_id;
+
+                    if ($this->bank_id){
+                        $bank_info = (new AccountHead($this->assistant->crud->connection))->bank_type_head($this->bank_id);
+                        if (!$bank_info){
+                            throw new Exception("Bank not found");
+                        }
+                        else{
+                            $current_balance = $bank_info['balance'] ?? 0;
+                            if ($current_balance >= $total_amount){
+                                $_REQUEST['note'] = "Paid by"." system";
+                                $_REQUEST['bank_id'] = $this->bank_id;
+                                $_REQUEST['amount'] = $total_amount;
+                                $_REQUEST['document_id'] = $receipt_instance->document_id;
+                                $payment = (new Payment($this->assistant->crud->connection))->add();
+                                if (!$payment->status) {
+                                    $debugger_instance->merge_issues_from_other($payment);
+                                }
+                            }
+
+                        }
+                    }
+
+
+                }
+
+                $this->update_receipt($this->document_id,array(
+                    "recurring_date" => $next_recurring_date,
+                    "installment_remain" => $this->installment_remain - 1,
+                ));
+
+
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
     }
 
 
@@ -454,12 +567,13 @@ class RecurringIn
                 //save ReceiptRecurring items information
                 $this->save_receipt_items();
 
-                // save document profs
-                $image_upload = $this->save_images();
-                if (!$image_upload->status){
-                    $debugger_instance->merge_issues_from_other($image_upload);
+                if ($this->installment_date == date("Y-m-d")){
+                    $create_receipt = $this->create_receipt($this->document_id);
+                    if (!$create_receipt->status){
+                        $debugger_instance->merge_issues_from_other($create_receipt);
+                    }
                 }
-                
+
                 $this->save_activity($this->document_id,"add");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
