@@ -765,7 +765,7 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
-                "id" => 260,
+                "id" => 269,
                 "menu_name" => "Collection from supplier",
                 "parent_id" => 265,
                 "link" => "receipt/collection_from_supplier",
