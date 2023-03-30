@@ -8,15 +8,35 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/document.js",
             "static/app/assets/js/ng-functions/item.js",
+            "static/app/assets/js/ng-functions/sale-calculation.js",
+            "static/app/assets/js/ng-functions/manufacture-calculation.js",
         ],function () {
             Models.handlebars_resource(function () {
                 $scope.$applyAsync(function () {
+                    let calculator = Models.manufacture_template_calculation();
+                    $scope.calculation = {};
+
+                    $("#page_content").on("keyup paste",".add_manufacture_template input",function (e) {
+                        let selectize_parent = $(this).closest(".selectize-control");
+                        if (!selectize_parent.length){
+                            $scope.$applyAsync(function () {
+                                $scope.calculation = calculator.calculation();
+                            });
+                        }
+
+                    });
 
                     $scope.line_initialize = function(element){
                         let selectize_element = element.find(".item-finder");
                         let inventory_type = selectize_element.attr("data-type") || '';
                         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
-                        Models.custom_selectize(".document-service-unit",{});
+                        Models.custom_selectize(".document-service-unit",{
+                            onChange:function () {
+                                $scope.$applyAsync(function () {
+                                    $scope.calculation = calculator.calculation();
+                                });
+                            }
+                        });
 
                         Models.custom_selectize(".document-service-size",{});
 
@@ -37,6 +57,8 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                     if (item_info !== undefined){
                                         Models.item_sizes($http,item_info,function (sizes) {
                                             Models.item_units($http,item_info,function (units) {
+                                                item_info.units = units;
+                                                $(this_service).data(item_info);
                                                 //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                                 this_unit_selecter.clearOptions();
                                                 this_unit_selecter.clearOptions();
@@ -52,7 +74,7 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                                     item.value = item.id;
                                                     this_unit_selecter.addOption(item);
                                                     if (i===0){
-                                                        this_unit_selecter.setValue(item.id,"silent");
+                                                        this_unit_selecter.setValue(item.id);
                                                     }
                                                     i++;
                                                 }
@@ -65,7 +87,7 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                                         item.value = item.id;
                                                         this_size_selecter.addOption(item);
                                                         if (i === 0) {
-                                                            this_size_selecter.setValue(item.id, "silent");
+                                                            this_size_selecter.setValue(item.id);
                                                         }
                                                         i++;
                                                     }
@@ -86,6 +108,10 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                                         }
                                                     }
                                                 }
+
+                                                $scope.$applyAsync(function () {
+                                                    $scope.calculation = calculator.calculation();
+                                                });
                                             });
                                         });
 

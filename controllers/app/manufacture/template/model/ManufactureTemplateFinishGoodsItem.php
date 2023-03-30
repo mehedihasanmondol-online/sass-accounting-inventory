@@ -16,6 +16,7 @@ trait ManufactureTemplateFinishGoodsTrait{
     public $size_id = "";
     public $unit_id = "";
     public $active = "";
+    public $rate = "";
 }
 
 class ManufactureTemplateFinishGoods

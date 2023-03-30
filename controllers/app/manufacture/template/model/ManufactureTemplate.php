@@ -18,6 +18,9 @@ trait ManufactureTemplateTrait
     public $note = "";
     public $active = "";
     public $time = "";
+    public $labor_cost = "";
+    public $transport_cost = "";
+    public $other_cost = "";
 
 }
 
@@ -52,6 +55,9 @@ class ManufactureTemplateView extends ManufactureTemplate {
         $this->note = "manufacture_templates.note";
         $this->active = "manufacture_templates.active";
         $this->time = "manufacture_templates.time";
+        $this->labor_cost = "manufacture_templates.labor_cost";
+        $this->transport_cost = "manufacture_templates.transport_cost";
+        $this->other_cost = "manufacture_templates.other_cost";
 
     }
 }
@@ -70,6 +76,7 @@ class ManufactureTemplatePropertyView extends ManufactureTemplateView {
     public $raw_materials = true;
     public $finish_goods = true;
     public $pipeline_items = true;
+    public $calculation = true;
 
 
 }

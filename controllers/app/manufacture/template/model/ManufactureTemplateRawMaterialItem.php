@@ -43,6 +43,7 @@ class ManufactureTemplateRawMaterialView extends ManufactureTemplateRawMaterial 
         $this->quantity = "manufacture_template_raw_materials.quantity";
         $this->size_id = "manufacture_template_raw_materials.size_id";
         $this->unit_id = "manufacture_template_raw_materials.unit_id";
+        $this->rate = "manufacture_template_raw_materials.rate";
     }
 }
 

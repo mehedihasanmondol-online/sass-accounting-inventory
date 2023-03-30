@@ -146,6 +146,7 @@ class ItemSelectizeView extends Item{
         $this->qrcode = "items.qrcode";
         $this->barcode = "items.barcode";
         $this->parts_number = "items.parts_number";
+        $this->default_unit_id = "items.default_unit_id";
     }
 }
 class ItemSelectizeCloneView extends ItemSelectizeView{

@@ -22,6 +22,7 @@ class ManufactureTemplate
 
     public $settings;
     public $template_row_id = 0;
+    public $calculation = array();
 
     public function __construct($connection = null)
     {
@@ -47,12 +48,22 @@ class ManufactureTemplate
         }
 
         if ($items){
+            $this->calculation = array(
+                "grand_total" => 0,
+                "actual_total_price" => 0,
+            );
+            $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
+            $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
+            $this->other_cost = $this->assistant->number->amount($this->other_cost);
             $this->raw_materials = (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials($this->id);
             $this->finish_goods = (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods($this->id);
             $this->pipeline_items = (new ManufactureTemplatePipeLineItem($this->assistant->crud->connection))->get_manufacture_template_pipeline_items($this->id);
 
             foreach ($this->raw_materials as $index => $item){
                 $this->raw_materials[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+                $this->raw_materials[$index]['rate'] = $this->assistant->number->amount($item['rate']);
+                $this->raw_materials[$index]['line_total'] = $item['rate'] * $item['quantity'];
+                $this->calculation['actual_total_price'] += $this->raw_materials[$index]['line_total'];
             }
             foreach ($this->finish_goods as $index => $item){
                 $this->finish_goods[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
@@ -60,6 +71,10 @@ class ManufactureTemplate
             foreach ($this->pipeline_items as $index => $item){
                 $this->pipeline_items[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             }
+
+
+            $this->calculation['grand_total'] = $this->calculation['actual_total_price'] + $this->labor_cost + $this->transport_cost + $this->other_cost;
+
 
         }
         $this->template_row_id = $id;
@@ -162,6 +177,9 @@ class ManufactureTemplate
         $rules = [
             "template_id" => "required",
             "template_name" => "required",
+            "labor_cost" => "required|numeric|positive_number",
+            "transport_cost" => "required|numeric|positive_number",
+            "other_cost" => "required|numeric|positive_number",
             //// raw materials items
             'raw_material_item_id' => 'array|required',
             "raw_material_item_id.*" => "required",
@@ -223,13 +241,13 @@ class ManufactureTemplate
         $raw_materials_item_quantities = $_REQUEST['raw_material_quantity'] ?? array();
         $raw_materials_item_units = $_REQUEST['raw_material_item_unit'] ?? array();
         $raw_materials_item_sizes = $_REQUEST['raw_material_item_size'] ?? array();
-        
+        $raw_materials_item_rates = $_REQUEST['raw_material_rate'] ?? array();
+
         $pipeline_item_ids = $_REQUEST['pipeline_item_id'] ?? array();
         $pipeline_item_quantities = $_REQUEST['pipeline_item_quantity'] ?? array();
         $pipeline_item_units = $_REQUEST['pipeline_item_unit'] ?? array();
         $pipeline_item_sizes = $_REQUEST['pipeline_item_size'] ?? array();
-        
-        
+
 
         foreach ($finish_goods_item_ids as $index => $item_id){
             $item = array(
@@ -249,6 +267,7 @@ class ManufactureTemplate
                 "item_id" => $item_id,
                 "quantity" => $raw_materials_item_quantities[$index],
                 "unit_id" => $raw_materials_item_units[$index],
+                "rate" => $raw_materials_item_rates[$index],
                 "size_id" => $raw_materials_item_sizes[$index] ?? 0,
             );
             if ($item['item_id'] and $item['quantity'] and $item['unit_id']) {
@@ -275,6 +294,10 @@ class ManufactureTemplate
     public function form_data_collection(){
 
         $this->job_title = $_REQUEST['template_name'] ?? $this->job_title;
+        $this->template_id = $_REQUEST['template_id'] ?? $this->template_id;
+        $this->labor_cost = $_REQUEST['labor_cost'] ?? $this->labor_cost;
+        $this->transport_cost = $_REQUEST['transport_cost'] ?? $this->transport_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
         $this->template_id = $_REQUEST['template_id'] ?? $this->template_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->time = $this->assistant->time->current_time_stamp();
@@ -306,6 +329,7 @@ class ManufactureTemplate
             $raw_materials_item_instance->quantity = $item['quantity'];
             $raw_materials_item_instance->unit_id = $item['unit_id'];
             $raw_materials_item_instance->size_id = $item['size_id'];
+            $raw_materials_item_instance->rate = $item['rate'];
             $raw_materials_item_instance->active = 1;
             $raw_materials_item_instance->template_row_id = $this->template_row_id;
 

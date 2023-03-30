@@ -8,10 +8,24 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/document.js",
             "static/app/assets/js/ng-functions/item.js",
+            "static/app/assets/js/ng-functions/sale-calculation.js",
+            "static/app/assets/js/ng-functions/manufacture-calculation.js",
         ],function () {
             Models.handlebars_resource(function () {
                 $scope.$applyAsync(function () {
 
+                    let calculator = Models.manufacture_template_calculation();
+                    $scope.calculation = {};
+                    $("#page_content").on("keyup paste",".add_manufacture_template input",function (e) {
+                        let selectize_parent = $(this).closest(".selectize-control");
+                        if (!selectize_parent.length){
+                            $scope.$applyAsync(function () {
+                                $scope.calculation = calculator.calculation();
+                            });
+
+                        }
+
+                    });
                     Models.request_sender($http,"get","manufacture_template",function (template_info) {
                         $scope.template = template_info;
                         $timeout(function () {
@@ -54,7 +68,13 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                         let inventory_type = selectize_element.attr("data-type") || '';
 
                         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
-                        Models.custom_selectize(".document-service-unit",{});
+                        Models.custom_selectize(".document-service-unit",{
+                            onChange:function () {
+                                $scope.$applyAsync(function () {
+                                    $scope.calculation = calculator.calculation();
+                                });
+                            }
+                        });
 
                         Models.custom_selectize(".document-service-size",{});
 
@@ -71,10 +91,13 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
 
+
                                 if (this_unit_selecter){
                                     if (item_info !== undefined){
                                         Models.item_sizes($http,item_info,function (sizes) {
                                             Models.item_units($http,item_info,function (units) {
+                                                item_info.units = units;
+                                                $(this_service).data(item_info);
                                                 //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                                 this_unit_selecter.clearOptions();
                                                 this_unit_selecter.clearOptions();
@@ -90,7 +113,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                     item.value = item.id;
                                                     this_unit_selecter.addOption(item);
                                                     if (i===0){
-                                                        this_unit_selecter.setValue(item.id,"silent");
+                                                        this_unit_selecter.setValue(item.id);
                                                     }
                                                     i++;
                                                 }
@@ -114,7 +137,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                 if (instance.getValue() === $(instance.$input).attr("data-default-value")){
                                                     let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
                                                     if (default_unit_id !== undefined){
-                                                        this_unit_selecter.setValue(default_unit_id,"silent");
+                                                        this_unit_selecter.setValue(default_unit_id);
                                                     }
 
                                                     if (size_switch && this_size_selecter) {
@@ -124,12 +147,19 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                         }
                                                     }
                                                 }
+
+                                                $scope.$applyAsync(function () {
+                                                    $scope.calculation = calculator.calculation();
+                                                });
+
                                             });
                                         });
 
 
                                     }
                                 }
+
+
 
                             }
                         });

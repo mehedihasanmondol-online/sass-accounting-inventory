@@ -59,12 +59,16 @@
                                                                     <th ng-if="software_info.item_additional_fields.size.active">Size</th>
                                                                     <th>Unit</th>
                                                                     <th>Quantity</th>
+                                                                    <th>Rate</th>
+                                                                    <th>Line total</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.raw_materials">
                                                                     <td>((item.item_name))</td>
                                                                     <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
                                                                     <td>((item.quantity))</td>
+                                                                    <td>((item.rate))</td>
+                                                                    <td>((item.line_total))</td>
                                                                 </tr>
 
                                                             </table>
@@ -100,17 +104,33 @@
 
                                                     </div>
                                                 </li>
-
-
-                                                <li>
-                                                    <div class="md-list-content">
-                                                        <span class="md-list-heading">Note</span>
-                                                        <span class="uk-text-small uk-text-muted">((template.note)) </span>
-                                                    </div>
-                                                </li>
-
-
                                             </ul>
+                                            <div class="md-list-content">
+                                                <table class="uk-table">
+                                                    <tr>
+                                                        <td>Item value</td>
+                                                        <td>Labor cost</td>
+                                                        <td>Transport cost</td>
+                                                        <td>Other cost</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>((template.calculation.actual_total_price))</td>
+                                                        <td>((template.labor_cost))</td>
+                                                        <td>((template.transport_cost))</td>
+                                                        <td>((template.other_cost))</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th colspan="3">Total</th>
+                                                        <th>((template.calculation.grand_total))</th>
+                                                    </tr>
+                                                </table>
+
+                                            </div>
+
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Note</span>
+                                                <span class="uk-text-small uk-text-muted">((template.note)) </span>
+                                            </div>
                                         </div>
 
                                     </div>
