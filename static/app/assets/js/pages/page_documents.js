@@ -2155,7 +2155,10 @@ altair_documents  = {
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                             document_type_option:$scope.document_sub_type
                         }));
-                        
+
+                        $("[name='labor_cost']").val(response.data.labor_cost);
+                        $("[name='transport_cost']").val(response.data.transport_cost);
+                        $("[name='other_cost']").val(response.data.other_cost);
 
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
@@ -3550,7 +3553,6 @@ altair_documents  = {
                         }
 
                         if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation'  )){
-
                             $('#lc').on('ifChecked', function(event){
                                 $(".lc-field").removeClass("uk-hidden");
                                 altair_uikit.reinitialize_grid_margin();

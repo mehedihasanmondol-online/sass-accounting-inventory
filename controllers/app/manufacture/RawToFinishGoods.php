@@ -99,7 +99,7 @@ class RawToFinishGoods
         $new_goods_document->grand_total = $this->assistant->number->amount($new_goods_document->grand_total);
 
         $new_goods_document->material_grand_total = $this->assistant->number->amount($new_goods_document->material_grand_total);
-         $new_goods_document_custom_property_view = new \App\RawToFinishGoods\Model\RawToFinishGoodsDocumentCustomPropertyView();
+        $new_goods_document_custom_property_view = new \App\RawToFinishGoods\Model\RawToFinishGoodsDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
         $manufacture_instance = new ManufactureType();
@@ -253,6 +253,10 @@ class RawToFinishGoods
             "item_size.*" => "required",
             "item_inventory_type" => "array",
             "item_inventory_type.*" => "required",
+
+            "labor_cost" => "numeric|positive_number",
+            "transport_cost" => "numeric|positive_number",
+            "other_cost" => "numeric|positive_number",
 
         ];
         if (!$this->settings->item_additional_fields['size']['active']){
@@ -581,6 +585,9 @@ class RawToFinishGoods
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->template_id = $_REQUEST['template'] ?? $this->template_id;
+        $this->labor_cost = $_REQUEST['labor_cost'] ?? $this->labor_cost;
+        $this->transport_cost = $_REQUEST['transport_cost'] ?? $this->transport_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
 
         return true;
     }

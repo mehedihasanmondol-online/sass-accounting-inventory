@@ -17,6 +17,9 @@ trait RawToFinishGoodsTrait{
     public $note = "";
     public $memo_number = "";
     public $batch = "";
+    public $labor_cost = "";
+    public $transport_cost = "";
+    public $other_cost = "";
 }
 
 class RawToFinishGoods
@@ -49,6 +52,9 @@ class RawToFinishGoodsView extends RawToFinishGoods {
         $this->grand_total = "$table_name.grand_total";
         $this->note = "$table_name.note";
         $this->batch = "$table_name.batch";
+        $this->labor_cost = "$table_name.labor_cost";
+        $this->transport_cost = "$table_name.transport_cost";
+        $this->other_cost = "$table_name.other_cost";
 
 
     }
@@ -96,6 +102,7 @@ class RawToFinishGoodsDocumentCustomPropertyView{
     public $support_image_available = 0;
     public $date_format_issue_date = "";
     public $activities = array();
+
 }
 
 class RawToFinishGoodsBasicView extends RawToFinishGoods {

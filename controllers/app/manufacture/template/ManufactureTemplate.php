@@ -47,14 +47,16 @@ class ManufactureTemplate
             $this->$key = $value;
         }
 
+        $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
+        $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
+        $this->other_cost = $this->assistant->number->amount($this->other_cost);
+
+
         if ($items){
             $this->calculation = array(
                 "grand_total" => 0,
                 "actual_total_price" => 0,
             );
-            $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
-            $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
-            $this->other_cost = $this->assistant->number->amount($this->other_cost);
             $this->raw_materials = (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials($this->id);
             $this->finish_goods = (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods($this->id);
             $this->pipeline_items = (new ManufactureTemplatePipeLineItem($this->assistant->crud->connection))->get_manufacture_template_pipeline_items($this->id);
@@ -121,10 +123,15 @@ class ManufactureTemplate
     public function template_data($template_row_id){
         $debugger = new Debugger();
 
+        $template = new ManufactureTemplate($this->assistant->crud->connection);
+        $template->update_properties($template_row_id);
         $debugger->data = array(
             "finish_goods" => (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
             "raw_materials" => (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
             "pipeline_items" => (new ManufactureTemplatePipeLineItem($this->assistant->crud->connection))->get_manufacture_template_pipeline_items_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
+            "labor_cost" => $template->labor_cost,
+            "transport_cost" => $template->transport_cost,
+            "other_cost" => $template->other_cost,
         );
 
         foreach ($debugger->data['finish_goods'] as $index => $item){

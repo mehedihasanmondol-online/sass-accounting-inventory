@@ -197,13 +197,8 @@
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Expire date</th>
                             {{/if}}
-
                             <th class="">Rate</th>
-
                             <th class="">QTY</th>
-
-
-
                             <th class="uk-text-right">Total</th>
                         </tr>
 
@@ -238,7 +233,6 @@
                             <td>{{quantity}} {{unit_name}}</td>
 
                             <td class="uk-text-right">
-
                                 {{readable_number line_total 1}}
                             </td>
                         </tr>
@@ -275,11 +269,9 @@
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Batch</th>
                             {{/if}}
-
+                            <th class="">Rate</th>
                             <th class="">QTY</th>
-
-
-
+                            <th class="uk-text-right">Total</th>
                         </tr>
 
                         </thead>
@@ -309,7 +301,11 @@
                             <td>{{batch_name}}</td>
                             {{/if}}
 
+                            <td>{{rate}} </td>
                             <td>{{quantity}} {{unit_name}}</td>
+                            <td class="uk-text-right">
+                                {{readable_number line_total 1}}
+                            </td>
 
 
                         </tr>
@@ -352,14 +348,28 @@
 
                             <tr>
                                 <td>
+                                    {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 41}}Pipeline{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 43}}Refurbished{{/ifCond}}
+
+                                    total:
+                                </td>
+                                <td class="uk-text-right">{{readable_number material_grand_total 1}} {{currency}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>
                                     {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
                                     {{#ifCond document_type_option '==' 41}}Finish goods{{/ifCond}}
                                     {{#ifCond document_type_option '==' 40}}Pipeline items{{/ifCond}}
                                     {{#ifCond document_type_option '==' 43}}Finish goods{{/ifCond}}
 
-                                    total:</td>
+                                    total:
+                                </td>
                                 <td class="uk-text-right">{{readable_number grand_total 1}} {{currency}}</td>
                             </tr>
+
 
                         </table>
 
@@ -596,10 +606,26 @@
 
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
+                <div class="uk-width-medium-1-3">
+                    <label>Labor cost</label>
+                    <input name="labor_cost" class="md-input" value="0">
+                </div>
+                <div class="uk-width-medium-1-3">
+                    <label>Transport cost</label>
+                    <input name="transport_cost" class="md-input" value="0">
+                </div>
+                <div class="uk-width-medium-1-3">
+                    <label>Other cost</label>
+                    <input name="other_cost" class="md-input" value="0">
+                </div>
+
+
+
                 <div class="uk-width-medium-1-2">
                     <label>Conversion number</label>
                     <input name="memo_number" class="md-input">
                 </div>
+
                 <div class="uk-width-medium-1-2">
                     <label>Note</label>
                     <input name="note" class="md-input">
