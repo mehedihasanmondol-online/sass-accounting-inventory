@@ -261,7 +261,7 @@ class Purchase
             }
 
 
-            if ($purchase_document->exchange_rate and $document_action_permissions['lc']){
+            if ($this->assistant->number->amount($purchase_document->exchange_rate) and $document_action_permissions['lc']){
                 $purchase_document_custom_property_view->lc_available = 1;
             }
             else{
@@ -984,9 +984,15 @@ class Purchase
             }
 
             if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
+                $last_purchase_extra_cost = 0;
+                if ($item['extra_cost']){
+                    $last_purchase_extra_cost = $this->assistant->number->is_divisional($item['extra_cost'],$item['quantity']) ? $item['extra_cost'] / $item['quantity'] : 0;
+
+                }
+
                 (new Item($this->assistant->crud->connection))->update_item($item['item_id'],array(
                     "last_purchase_rate" => $item['rate'],
-                    "last_purchase_extra_cost" => $this->assistant->number->is_divisional($item['extra_cost'],$item['quantity']) ? $item['extra_cost'] / $item['quantity'] : 0,
+                    "last_purchase_extra_cost" => $last_purchase_extra_cost,
                 ));
             }
 

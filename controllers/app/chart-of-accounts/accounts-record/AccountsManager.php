@@ -960,6 +960,63 @@ class AccountsManager
                         $this->assistant->crud->modifier("invoice_delivery_change_out_items", $sql,$sql_data);
 
                     }
+                    /// manufacture item materials
+                    elseif ($this->document_type_option_id == 14 or $this->document_type_option_id == 40 or $this->document_type_option_id == 41 or $this->document_type_option_id == 43){
+
+                        $sql = "line_purchase_price = line_purchase_price + :new_price 
+                            where document_id = :document_id 
+                            and branch_item_id = :branch_item_id
+                            
+                            ";
+                        $sql_data = array(
+                            ":new_price" => $item['purchase_price'],
+                            ":branch_item_id" => $item['branch_item_id'],
+                            ":document_id" => $this->document_id,
+                        );
+
+
+                        foreach ($item['additional_service_ids'] as $line_additional_service_id){
+                            if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
+                                if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
+                                    $sql .= " and combined_stock_id = :combined_stock_id ";
+                                    $sql_data['combined_stock_id'] = $line_additional_service_id;
+                                }
+                                break;
+                            }
+                            elseif ($this->settings->item_additional_fields['size']['active']){
+                                if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
+                                    $sql .= " and branch_item_size_id = :branch_item_size_id ";
+                                    $sql_data['branch_item_size_id'] = $line_additional_service_id;
+                                }
+                                break;
+                            }
+                            elseif ($this->settings->is_manufacture_switch_on()){
+                                if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_inventory_type'){
+                                    $sql .= " and branch_item_inventory_type_id = :branch_item_inventory_type_id ";
+                                    $sql_data['branch_item_inventory_type_id'] = $line_additional_service_id;
+                                }
+                                break;
+                            }
+
+                        }
+                        $table_name = "";
+                        if ($this->document_type_option_id == 14){
+                            $table_name = "manufacture_raw_to_finish_goods_material_items";
+                        }
+                        elseif ($this->document_type_option_id == 40){
+                            $table_name = "manufacture_raw_to_pipeline_material_items";
+                        }
+                        elseif ($this->document_type_option_id == 41){
+                            $table_name = "manufacture_pipeline_to_finish_goods_material_items";
+                        }
+                        elseif ($this->document_type_option_id == 43){
+                            $table_name = "manufacture_refurbished_to_finish_goods_material_items";
+                        }
+
+                        $this->assistant->crud->modifier($table_name, $sql,$sql_data);
+
+                    }
+
 
                 }
 

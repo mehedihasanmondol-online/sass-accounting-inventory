@@ -3559,7 +3559,7 @@ altair_documents  = {
                                 $(".lc-field").addClass("uk-hidden");
                                 altair_uikit.reinitialize_grid_margin();
                             });
-                            if (document_data.lc){
+                            if (document_data.lc_available){
                                 $('#lc').iCheck('check');
                             }
 

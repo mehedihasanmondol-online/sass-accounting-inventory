@@ -817,7 +817,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -963,7 +963,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#ifCond ../document_type_option '==' 'pipeline_to_finish_goods'}}uk-hidden{{/ifCond}}">
+                <div class="uk-width-medium-2-10">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -1036,7 +1036,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 uk-hidden {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -1128,7 +1128,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10  {{#if rate_field}} {{else}} uk-hidden {{/if}}">
+                <div class="uk-width-medium-2-10">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>

@@ -23,6 +23,7 @@ trait RawToFinishGoodsItemTrait{
     public $line_total = "";
     public $expire_date = "";
     public $batch = "";
+    public $line_purchase_price = "";
 }
 
 
@@ -78,6 +79,7 @@ class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
         $this->line_total = "$table_name.line_total";
         $this->expire_date = "$table_name.expire_date";
         $this->batch = "$table_name.batch";
+        $this->line_purchase_price = "$table_name.line_purchase_price";
     }
 }
 
