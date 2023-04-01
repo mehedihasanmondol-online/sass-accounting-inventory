@@ -48,6 +48,7 @@ class ManufactureTemplateFinishGoodsView extends ManufactureTemplateFinishGoods 
         $this->quantity = "manufacture_template_finish_goods.quantity";
         $this->size_id = "manufacture_template_finish_goods.size_id";
         $this->unit_id = "manufacture_template_finish_goods.unit_id";
+        $this->rate = "manufacture_template_finish_goods.rate";
     }
 }
 

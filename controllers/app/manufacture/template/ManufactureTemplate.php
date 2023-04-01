@@ -68,9 +68,11 @@ class ManufactureTemplate
                 $this->calculation['actual_total_price'] += $this->raw_materials[$index]['line_total'];
             }
             foreach ($this->finish_goods as $index => $item){
+                $this->finish_goods[$index]['rate'] = $this->assistant->number->amount($item['rate']);
                 $this->finish_goods[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             }
             foreach ($this->pipeline_items as $index => $item){
+                $this->pipeline_items[$index]['rate'] = $this->assistant->number->amount($item['rate']);
                 $this->pipeline_items[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             }
 
@@ -243,6 +245,7 @@ class ManufactureTemplate
         $finish_goods_item_quantities = $_REQUEST['finish_goods_quantity'] ?? array();
         $finish_goods_item_units = $_REQUEST['finish_goods_item_unit'] ?? array();
         $finish_goods_item_sizes = $_REQUEST['finish_goods_item_size'] ?? array();
+        $finish_goods_item_rates = $_REQUEST['finish_goods_rate'] ?? array();
 
         $raw_materials_item_ids = $_REQUEST['raw_material_item_id'] ?? array();
         $raw_materials_item_quantities = $_REQUEST['raw_material_quantity'] ?? array();
@@ -254,6 +257,7 @@ class ManufactureTemplate
         $pipeline_item_quantities = $_REQUEST['pipeline_item_quantity'] ?? array();
         $pipeline_item_units = $_REQUEST['pipeline_item_unit'] ?? array();
         $pipeline_item_sizes = $_REQUEST['pipeline_item_size'] ?? array();
+        $pipeline_item_rates = $_REQUEST['pipeline_item_rate'] ?? array();
 
 
         foreach ($finish_goods_item_ids as $index => $item_id){
@@ -261,6 +265,7 @@ class ManufactureTemplate
                 "item_id" => $item_id,
                 "quantity" => $finish_goods_item_quantities[$index],
                 "unit_id" => $finish_goods_item_units[$index],
+                "rate" => $finish_goods_item_rates[$index],
                 "size_id" => $finish_goods_item_sizes[$index] ?? 0,
             );
             if ($item['item_id'] and $item['quantity'] and $item['unit_id'] ){
@@ -287,6 +292,7 @@ class ManufactureTemplate
                 "item_id" => $item_id,
                 "quantity" => $pipeline_item_quantities[$index],
                 "unit_id" => $pipeline_item_units[$index],
+                "rate" => $pipeline_item_rates[$index],
                 "size_id" => $pipeline_item_sizes[$index] ?? 0,
             );
             if ($item['item_id'] and $item['quantity'] and $item['unit_id']) {

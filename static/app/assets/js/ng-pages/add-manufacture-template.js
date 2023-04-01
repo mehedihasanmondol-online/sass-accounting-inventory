@@ -108,6 +108,8 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                                         }
                                                     }
                                                 }
+                                                this_service.find(".rate-field").val(item_info.purchase_price);
+                                                Models.update_inputs();
 
                                                 $scope.$applyAsync(function () {
                                                     $scope.calculation = calculator.calculation();

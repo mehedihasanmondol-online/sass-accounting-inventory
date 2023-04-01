@@ -43,6 +43,7 @@ class ManufactureTemplatePipeLineItemView extends ManufactureTemplatePipeLineIte
         $this->quantity = "manufacture_template_pipeline_items.quantity";
         $this->size_id = "manufacture_template_pipeline_items.size_id";
         $this->unit_id = "manufacture_template_pipeline_items.unit_id";
+        $this->rate = "manufacture_template_pipeline_items.rate";
     }
 }
 

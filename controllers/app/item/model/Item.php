@@ -147,6 +147,8 @@ class ItemSelectizeView extends Item{
         $this->barcode = "items.barcode";
         $this->parts_number = "items.parts_number";
         $this->default_unit_id = "items.default_unit_id";
+        $this->purchase_price = "items.purchase_price";
+        $this->selling_price = "items.selling_price";
     }
 }
 class ItemSelectizeCloneView extends ItemSelectizeView{

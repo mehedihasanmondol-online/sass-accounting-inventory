@@ -56,34 +56,40 @@
                                     <label>Note</label>
                                     <input type="text" name="note" class="md-input">
                                 </div>
+
                                 <div class="uk-width-medium-1-3 uk-margin-large-top">
                                     <div class="total uk-margin-small-right">
-                                        <table>
+                                        <table  class="uk-table">
                                             <tr>
-                                                <td>Item value</td>
-                                                <td>:</td>
-                                                <td class="uk-text-right">((calculation.actual_total_price)) ((currency))</td>
+                                                <td>Item value:</td>
+                                                <td class="uk-text-right">((calculation.total_raw_material_price)) ((currency))</td>
                                             </tr>
                                             <tr>
-                                                <td>Labor cost</td>
-                                                <td>:</td>
+                                                <td>Labor cost:</td>
                                                 <td class="uk-text-right">((calculation.labor_cost)) ((currency))</td>
                                             </tr>
                                             <tr>
-                                                <td>Transport cost</td>
-                                                <td>:</td>
+                                                <td>Transport cost:</td>
                                                 <td class="uk-text-right">((calculation.transport_cost)) ((currency))</td>
                                             </tr>
                                             <tr>
-                                                <td>Other cost</td>
-                                                <td>:</td>
+                                                <td>Other cost:</td>
                                                 <td class="uk-text-right">((calculation.other_cost)) ((currency))</td>
                                             </tr>
                                             <tr>
-                                                <td>Total</td>
-                                                <td>:</td>
+                                                <td>Total cost:</td>
                                                 <td class="uk-text-right">((calculation.grand_total)) ((currency))</td>
                                             </tr>
+                                            <tr>
+                                                <td>Pipeline value:</td>
+                                                <td class="uk-text-right">((calculation.total_pipeline_price)) ((currency))</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Finish goods value:</td>
+                                                <td class="uk-text-right">((calculation.total_finish_goods_price)) ((currency))</td>
+                                            </tr>
+
+
 
 
                                         </table>
@@ -103,7 +109,7 @@
 
                         </div>
 
-                        <div class="uk-width-medium-1-2 uk-margin-top">
+                        <div class="uk-width-medium-8-10 uk-margin-top uk-text-right">
                             <button class="md-btn md-btn-success" data-button-name="save">Save</button>
                             <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
 
@@ -124,13 +130,13 @@
     <div class="form_section">
         {{#if index}}<hr class="hr">{{/if}}
         <div class="uk-input-group">
-            <div class="uk-grid service-item" data-uk-grid-margin >
+            <div class="uk-grid finish-goods service-item" data-uk-grid-margin >
                 <div class="uk-width-medium-1-10 uk-text-center">
                     <p class="uk-text-large">{{calc index '+' 1}}.</p>
                 </div>
                 <div class="uk-width-medium-9-10">
                     <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                        <div class="uk-width-medium-6-10" >
+                        <div class="uk-width-medium-4-10" >
                             <select type="text" class="document-service-name item-finder " name="finish_goods_item_id[]" data-type="finish_goods"  >
                                 <option value="">Select item</option>
 
@@ -138,23 +144,31 @@
 
                         </div>
 
-                        <div class="uk-width-medium-2-10">
+                        <div class="uk-width-medium-1-10">
                             <label>Quantity</label>
-                            <input type="tel" class="md-input" name="finish_goods_quantity[]" />
+                            <input type="tel" class="md-input quantity-field" name="finish_goods_quantity[]" />
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <label>Rate</label>
+                            <input type="tel" class="md-input rate-field" name="finish_goods_rate[]"/>
                         </div>
 
                         {{#if software_info.item_additional_fields.size.active}}
-                        <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                        <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                             <select type="text" class="document-service-size" name="finish_goods_item_size[]" >
                                 <option value="">Size</option>
                             </select>
                         </div>
                         {{/if}}
 
-                        <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                        <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                             <select type="text" class="document-service-unit" name="finish_goods_item_unit[]" >
                                 <option value="">Unit</option>
                             </select>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <label>Total</label>
+                            <input type="tel" class="md-input total-field" readonly name="finish_goods_total[]"/>
                         </div>
 
 
@@ -187,11 +201,11 @@
 
                         <div class="uk-width-medium-1-10">
                             <label>Quantity</label>
-                            <input type="tel" class="md-input" name="raw_material_quantity[]" />
+                            <input type="tel" class="md-input quantity-field" name="raw_material_quantity[]" />
                         </div>
                         <div class="uk-width-medium-2-10">
                             <label>Rate</label>
-                            <input type="tel" class="md-input" name="raw_material_rate[]"  value="{{rate}}"/>
+                            <input type="tel" class="md-input rate-field" name="raw_material_rate[]"  value="{{rate}}"/>
                         </div>
 
                         {{#if software_info.item_additional_fields.size.active}}
@@ -209,7 +223,7 @@
                         </div>
                         <div class="uk-width-medium-2-10">
                             <label>Total</label>
-                            <input type="tel" class="md-input" readonly name="raw_material_total[]"/>
+                            <input type="tel" class="md-input total-field" readonly name="raw_material_total[]"/>
                         </div>
 
 
@@ -227,36 +241,44 @@
     <div class="form_section">
         {{#if index}}<hr class="hr">{{/if}}
         <div class="uk-input-group">
-            <div class="uk-grid service-item" data-uk-grid-margin >
+            <div class="uk-grid service-item pipeline" data-uk-grid-margin >
                 <div class="uk-width-medium-1-10 uk-text-center">
                     <p class="uk-text-large">{{calc index '+' 1}}.</p>
                 </div>
                 <div class="uk-width-medium-9-10">
                     <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                        <div class="uk-width-medium-6-10" >
+                        <div class="uk-width-medium-4-10" >
                             <select type="text" class="document-service-name item-finder " name="pipeline_item_id[]" data-type="pipeline" >
                                 <option value="">Select item</option>
 
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-2-10">
+                        <div class="uk-width-medium-1-10">
                             <label>Quantity</label>
-                            <input type="tel" class="md-input" name="pipeline_item_quantity[]" />
+                            <input type="tel" class="md-input quantity-field" name="pipeline_item_quantity[]" />
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <label>Rate</label>
+                            <input type="tel" class="md-input rate-field" name="pipeline_item_rate[]"/>
                         </div>
 
                         {{#if software_info.item_additional_fields.size.active}}
-                        <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                        <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                             <select type="text" class="document-service-size" name="pipeline_item_size[]" >
                                 <option value="">Size</option>
                             </select>
                         </div>
                         {{/if}}
 
-                        <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                        <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                             <select type="text" class="document-service-unit" name="pipeline_item_unit[]" >
                                 <option value="">Unit</option>
                             </select>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <label>Total</label>
+                            <input type="tel" class="md-input total-field" readonly name="pipeline_item_total[]"/>
                         </div>
 
 

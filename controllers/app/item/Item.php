@@ -761,6 +761,10 @@ class Item
         }
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($item['selling_price']);
+            $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($item['purchase_price']);
+        }
 
         $search_item_ids = array();
         foreach ($debugger->data as $item) {
