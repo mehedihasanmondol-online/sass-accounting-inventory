@@ -51,6 +51,35 @@
 
                                                     </div>
                                                 </li>
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Pipelines</span>
+                                                        <div>
+                                                            <table class="uk-table">
+                                                                <tr>
+                                                                    <th>Item</th>
+                                                                    <th ng-if="software_info.item_additional_fields.size.active">Size</th>
+                                                                    <th>Unit</th>
+                                                                    <th>Quantity</th>
+                                                                    <th>Rate</th>
+                                                                    <th>Line total</th>
+                                                                </tr>
+                                                                <tr ng-repeat="item in template.pipeline_items">
+                                                                    <td>((item.item_name))</td>
+                                                                    <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
+                                                                    <td>((item.unit))</td>
+                                                                    <td>((item.quantity))</td>
+                                                                    <td>((item.rate))</td>
+                                                                    <td>((item.line_total))</td>
+                                                                </tr>
+
+                                                            </table>
+
+
+                                                        </div>
+
+                                                    </div>
+                                                </li>
 
 
                                                 <li>
@@ -83,35 +112,7 @@
                                                     </div>
                                                 </li>
 
-                                                <li>
-                                                    <div class="md-list-content">
-                                                        <span class="md-list-heading">Pipelines</span>
-                                                        <div>
-                                                            <table class="uk-table">
-                                                                <tr>
-                                                                    <th>Item</th>
-                                                                    <th ng-if="software_info.item_additional_fields.size.active">Size</th>
-                                                                    <th>Unit</th>
-                                                                    <th>Quantity</th>
-                                                                    <th>Rate</th>
-                                                                    <th>Line total</th>
-                                                                </tr>
-                                                                <tr ng-repeat="item in template.pipeline_items">
-                                                                    <td>((item.item_name))</td>
-                                                                    <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
-                                                                    <td>((item.unit))</td>
-                                                                    <td>((item.quantity))</td>
-                                                                    <td>((item.rate))</td>
-                                                                    <td>((item.line_total))</td>
-                                                                </tr>
 
-                                                            </table>
-
-
-                                                        </div>
-
-                                                    </div>
-                                                </li>
                                             </ul>
                                             <div class="md-list-content">
                                                 <table class="uk-table">

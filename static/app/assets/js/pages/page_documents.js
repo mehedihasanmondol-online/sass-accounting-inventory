@@ -547,6 +547,20 @@ altair_documents  = {
                             Models.multiple_image_uploader().init();
 
                         }
+                        else if($scope.doc_type === "manufacture" ){
+                            $("#invoice-form-content").on("scroll",function () {
+                                let scrollTop=$(this).scrollTop();
+                                if (scrollTop > 150){
+                                    $(".document-fixed-total-amount").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $(".document-fixed-total-amount").addClass("uk-hidden");
+                                }
+                            });
+                            Models.multiple_image_uploader().init();
+
+                        }
+
                         else if($scope.document_sub_type === "contra" ){
                             Models.custom_selectize(".payment-method-selectize", {
                                 onInitialize: function () {
@@ -593,7 +607,7 @@ altair_documents  = {
 
                         }
 
-                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"  || $scope.doc_type === "manufacture" ){
+                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"){
 
                             Models.multiple_image_uploader().init();
 
@@ -2109,8 +2123,8 @@ altair_documents  = {
 
 
     manufacture_form_requirement:function($scope,$http,edit=false,dropDownOption=true){
-        invoice_calculation = Models.invoice_bill_calculation($scope);
-
+        invoice_calculation = Models.manufacture_template_calculation($scope);
+        invoice_calculation.calculation();
         Models.dropify({
             messages: {
                 'default': 'Support document image',
@@ -3366,7 +3380,7 @@ altair_documents  = {
     },
     edit: function($http,$scope) {
         $rootScope = $scope.root;
-        invoice_calculation = Models.invoice_bill_calculation($scope);
+
         let insert_form = function(document_data,param_edit_form=null) {
             if ($scope.document_sub_type === "delivery_challan") {
                 /// line total customize
@@ -3445,6 +3459,7 @@ altair_documents  = {
             $document_preview.html('');
             $document_form.html('');
             altair_documents.qrcode_scanner_visible();
+            invoice_calculation = Models.invoice_bill_calculation($scope);
 
             setTimeout(function() {
                 // reinitialize uikit margin

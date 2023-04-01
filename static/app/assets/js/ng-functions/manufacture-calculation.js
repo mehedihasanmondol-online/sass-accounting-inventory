@@ -42,7 +42,7 @@ Models.manufacture_template_item_line_total_calculation = function(item_info,ser
     }
     return return_object;
 };
-Models.manufacture_template_calculation = function () {
+Models.manufacture_template_calculation = function ($scope=null) {
     let return_object = {};
     return_object.calculation = function () {
         let total_transport_cost = 0;
@@ -52,6 +52,7 @@ Models.manufacture_template_calculation = function () {
         let total_raw_material_price = 0;
         let total_pipeline_price = 0;
         let total_finish_goods_price = 0;
+        let total_refurbished_price = 0;
         $(".service-item.raw-material").each(function () {
             let service_item = $(this);
             let item_info = service_item.data();
@@ -78,10 +79,42 @@ Models.manufacture_template_calculation = function () {
                 total_pipeline_price += line_total_calculation.line_total;
             }
         });
+        
+        $(".service-item.refurbished").each(function () {
+            let service_item = $(this);
+            let item_info = service_item.data();
+            if (item_info.item_id !== "demo_item" && item_info.units !== undefined){
+                let line_total_calculation = Models.manufacture_template_item_line_total_calculation(item_info,service_item);
+                total_refurbished_price += line_total_calculation.line_total;
+            }
+        });
+        
+
+        
 
         let transport_cost = Number($("[name='transport_cost']").val() || 0);
         let labor_cost = Number($("[name='labor_cost']").val() || 0);
         let other_cost = Number($("[name='other_cost']").val() || 0);
+
+        $(".input-value-type").text("Raw material ");
+        $(".output-value-type").text("Finish goods ");
+        if ($scope){
+            if ($scope.document_sub_type === 'pipeline_to_finish_goods'){
+                total_raw_material_price = total_pipeline_price;
+                $(".input-value-type").text("Pipeline ");
+            }
+            else if ($scope.document_sub_type === 'refurbished_to_finish_goods'){
+                total_raw_material_price = total_refurbished_price;
+                $(".input-value-type").text("Refurbished ");
+            }
+
+
+            if ($scope.document_sub_type === 'raw_to_pipeline'){
+                total_finish_goods_price = total_pipeline_price;
+                $(".output-value-type").text("Pipeline ");
+            }
+
+        }
 
         // grand total
         grand_total = total_raw_material_price + transport_cost + labor_cost + other_cost;
@@ -93,10 +126,22 @@ Models.manufacture_template_calculation = function () {
         round_amount = round_info.round_amount;
         net_payable_amount = round_info.amount;
         Models.update_inputs();
+
+        $(".net_payable_amount span").html(Models.number_conversion(grand_total,"e2b"));
+
+        $(".total-input span").html(Models.number_conversion(total_raw_material_price,"e2b"));
+        $(".labor-cost span").html(Models.number_conversion(labor_cost,"e2b"));
+        $(".transport-cost span").html(Models.number_conversion(transport_cost,"e2b"));
+        $(".other-cost span").html(Models.number_conversion(other_cost,"e2b"));
+        $(".total-cost span").html(Models.number_conversion(grand_total,"e2b"));
+        $(".total-output span").html(Models.number_conversion(total_finish_goods_price,"e2b"));
+
+
         return {
             grand_total:grand_total,
             total_raw_material_price:total_raw_material_price,
             total_pipeline_price:total_pipeline_price,
+            total_refurbished_price:total_refurbished_price,
             total_finish_goods_price:total_finish_goods_price,
             transport_cost: transport_cost,
             labor_cost: labor_cost,
@@ -107,7 +152,15 @@ Models.manufacture_template_calculation = function () {
 
     };
 
+    $("#page_content").on("keyup paste","#document_form input,#document_edit_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+        }
+
+    });
 
 
     return return_object;
 };
+

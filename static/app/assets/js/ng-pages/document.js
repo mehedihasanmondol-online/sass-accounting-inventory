@@ -10,6 +10,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
             "static/app/assets/js/pages/page_documents.js",
             "static/app/assets/js/ng-functions/document.js",
             "static/app/assets/js/ng-functions/sale-calculation.js",
+            "static/app/assets/js/ng-functions/manufacture-calculation.js",
             "static/app/assets/js/ng-functions/item.js",
             "static/app/assets/js/ng-functions/pos.js",
         ],function () {
