@@ -32,12 +32,16 @@
                                                                     <th ng-if="software_info.item_additional_fields.size.active">Size</th>
                                                                     <th>Unit</th>
                                                                     <th>Quantity</th>
+                                                                    <th>Rate</th>
+                                                                    <th>Line total</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.finish_goods">
                                                                     <td>((item.item_name))</td>
                                                                     <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
                                                                     <td>((item.quantity))</td>
+                                                                    <td>((item.rate))</td>
+                                                                    <td>((item.line_total))</td>
                                                                 </tr>
 
                                                             </table>
@@ -89,12 +93,16 @@
                                                                     <th ng-if="software_info.item_additional_fields.size.active">Size</th>
                                                                     <th>Unit</th>
                                                                     <th>Quantity</th>
+                                                                    <th>Rate</th>
+                                                                    <th>Line total</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.pipeline_items">
                                                                     <td>((item.item_name))</td>
                                                                     <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
                                                                     <td>((item.quantity))</td>
+                                                                    <td>((item.rate))</td>
+                                                                    <td>((item.line_total))</td>
                                                                 </tr>
 
                                                             </table>
@@ -120,9 +128,19 @@
                                                         <td>((template.other_cost))</td>
                                                     </tr>
                                                     <tr>
-                                                        <th colspan="3">Total</th>
+                                                        <th colspan="3">Total cost</th>
                                                         <th>((template.calculation.grand_total))</th>
                                                     </tr>
+                                                    <tr>
+                                                        <td colspan="3">Total Finish goods</td>
+                                                        <td>((template.calculation.total_finish_goods))</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="3">Total Pipeline</td>
+                                                        <td>((template.calculation.total_pipeline))</td>
+                                                    </tr>
+
+
                                                 </table>
 
                                             </div>

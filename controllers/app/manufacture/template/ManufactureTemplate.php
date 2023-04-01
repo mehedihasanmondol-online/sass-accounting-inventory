@@ -56,6 +56,8 @@ class ManufactureTemplate
             $this->calculation = array(
                 "grand_total" => 0,
                 "actual_total_price" => 0,
+                "total_finish_goods" => 0,
+                "total_pipeline" => 0,
             );
             $this->raw_materials = (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials($this->id);
             $this->finish_goods = (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods($this->id);
@@ -70,10 +72,14 @@ class ManufactureTemplate
             foreach ($this->finish_goods as $index => $item){
                 $this->finish_goods[$index]['rate'] = $this->assistant->number->amount($item['rate']);
                 $this->finish_goods[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+                $this->finish_goods[$index]['line_total'] = $this->assistant->number->amount($item['rate'] * $item['quantity']);
+                $this->calculation['total_finish_goods'] += $this->assistant->number->amount($this->finish_goods[$index]['line_total']);
             }
             foreach ($this->pipeline_items as $index => $item){
                 $this->pipeline_items[$index]['rate'] = $this->assistant->number->amount($item['rate']);
                 $this->pipeline_items[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+                $this->pipeline_items[$index]['line_total'] = $this->assistant->number->amount($item['rate'] * $item['quantity']);
+                $this->calculation['total_pipeline'] += $this->pipeline_items[$index]['line_total'];
             }
 
 
