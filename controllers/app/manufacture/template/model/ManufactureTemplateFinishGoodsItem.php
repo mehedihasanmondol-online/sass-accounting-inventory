@@ -60,7 +60,7 @@ class ManufactureTemplateFinishGoodsBranchItemView extends ManufactureTemplateFi
         $this->template_row_id = "manufacture_template_finish_goods.template_row_id";
         $this->quantity = "manufacture_template_finish_goods.quantity";
         $this->unit_id = "manufacture_template_finish_goods.unit_id";
-        $this->rate = "items.purchase_price as rate";
+        $this->rate = "manufacture_template_finish_goods.rate";
     }
 }
 

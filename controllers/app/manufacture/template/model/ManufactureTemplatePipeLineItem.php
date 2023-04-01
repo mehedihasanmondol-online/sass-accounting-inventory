@@ -50,11 +50,11 @@ class ManufactureTemplatePipeLineItemView extends ManufactureTemplatePipeLineIte
 class ManufactureTemplatePipeLineItemBranchItemView extends ManufactureTemplatePipeLineItem {
     public $branch_item_id = "branch_items.branch_item_id";
     public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
-    public $rate = "items.purchase_price as rate";
     public function __construct()
     {
         $this->template_row_id = "manufacture_template_pipeline_items.template_row_id";
         $this->quantity = "manufacture_template_pipeline_items.quantity";
         $this->unit_id = "manufacture_template_pipeline_items.unit_id";
+        $this->rate = "manufacture_template_finish_goods.rate";
     }
 }

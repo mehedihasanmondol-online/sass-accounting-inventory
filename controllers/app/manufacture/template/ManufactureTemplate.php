@@ -331,6 +331,7 @@ class ManufactureTemplate
             $finish_goods_item_instance->quantity = $item['quantity'];
             $finish_goods_item_instance->unit_id = $item['unit_id'];
             $finish_goods_item_instance->size_id = $item['size_id'];
+            $finish_goods_item_instance->rate = $item['rate'];
             $finish_goods_item_instance->active = 1;
             $finish_goods_item_instance->template_row_id = $this->template_row_id;
 
@@ -354,6 +355,7 @@ class ManufactureTemplate
             $pipeline_items_instance->quantity = $item['quantity'];
             $pipeline_items_instance->unit_id = $item['unit_id'];
             $pipeline_items_instance->size_id = $item['size_id'];
+            $pipeline_items_instance->rate = $item['rate'];
             $pipeline_items_instance->active = 1;
             $pipeline_items_instance->template_row_id = $this->template_row_id;
 
