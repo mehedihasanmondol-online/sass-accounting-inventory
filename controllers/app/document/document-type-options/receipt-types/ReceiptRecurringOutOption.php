@@ -20,7 +20,7 @@ class ReceiptRecurringOutOption
 
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial") {
-            $this->add_element("collection", 137, 'secondary_account');
+            $this->add_element("payment", 137, 'secondary_account');
             $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts", "recurring_out");
 
 
