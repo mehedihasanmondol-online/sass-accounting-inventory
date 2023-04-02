@@ -469,8 +469,13 @@ class RecurringIn
                         }
                         else{
                             $current_balance = $bank_info['balance'] ?? 0;
-                            if ($current_balance >= $total_amount){
-                                $_REQUEST['note'] = "Paid by"." system";
+                            $payment_possible = 1;
+
+                            if ($current_balance < $total_amount and $document_instance->type_option == 60){
+                                $payment_possible = 0;
+                            }
+                            if ($payment_possible){
+                                $_REQUEST['note'] = ($document_instance->type_option == 59 ? "Collection" : "Paid")." by"." system";
                                 $_REQUEST['bank_id'] = $this->bank_id;
                                 $_REQUEST['amount'] = $total_amount;
                                 $_REQUEST['document_id'] = $receipt_instance->document_id;
@@ -479,6 +484,7 @@ class RecurringIn
                                     $debugger_instance->merge_issues_from_other($payment);
                                 }
                             }
+
 
                         }
                     }

@@ -698,15 +698,22 @@ class Payment
         $debugger = new Debugger();
         $file_instance = new FileAction();
 
-        //upload logo image
-        $upload_image = $file_instance->image_uploader("image","payment proof image");
-        if ($upload_image->status){
-            $upload_data = $upload_image->data;
-            $this->image = $upload_data['file_path'];
+        if (isset($_FILES['image'])){
+            $image_name = $_FILES['image']['name'] ?? '';
+            if (gettype($image_name) != 'array'){
+                //upload logo image
+                $upload_image = $file_instance->image_uploader("image","payment proof image");
+                if ($upload_image->status){
+                    $upload_data = $upload_image->data;
+                    $this->image = $upload_data['file_path'];
+                }
+                else{
+                    $debugger->merge_issues_from_other($upload_image);
+                }
+            }
+
         }
-        else{
-            $debugger->merge_issues_from_other($upload_image);
-        }
+
 
         if (!$this->image && $this->online_image_url){
             $this->image = $this->online_image_url;
