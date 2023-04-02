@@ -16,7 +16,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
 
                     let calculator = Models.manufacture_template_calculation();
                     $scope.calculation = {};
-                    $("#page_content").on("keyup paste",".add_manufacture_template input",function (e) {
+                    $("#page_content").on("keyup paste",".edit_manufacture_template input",function (e) {
                         let selectize_parent = $(this).closest(".selectize-control");
                         if (!selectize_parent.length){
                             $scope.$applyAsync(function () {
