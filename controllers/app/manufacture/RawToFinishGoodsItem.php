@@ -54,20 +54,49 @@ class RawToFinishGoodsItem
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
         }
+        $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
         foreach ($result as $index => $item){
             $manufacture_item_document_item = new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView();
             foreach ($item as $key => $value){
                 $manufacture_item_document_item->$key = $value;
             }
+
+            $manufacture_item_document_item_custom_property_view = new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemPropertyView();
+
             $manufacture_item_document_item->flat_quantity = $this->assistant->number->amount($manufacture_item_document_item->flat_quantity);
             $manufacture_item_document_item->quantity = $this->assistant->number->amount($manufacture_item_document_item->quantity);
 
             $manufacture_item_document_item->rate = $this->assistant->number->amount($manufacture_item_document_item->rate,2);
             $manufacture_item_document_item->line_total = $this->assistant->number->amount($manufacture_item_document_item->line_total,2);
 
+            $manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price = $unit_instance->item_unit_price($manufacture_item_document_item->line_purchase_price,$manufacture_item_document_item->default_unit_id,$manufacture_item_document_item->unit_id,$array_instance->query_in_array($items_units,array(
+                "item_id" => $manufacture_item_document_item->item_id
+            ),true),$manufacture_item_document_item->default_unit_id);
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView(),$manufacture_item_document_item));
+
+
+
+            $manufacture_item_document_item_custom_property_view->purchase_rate = $manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price / $manufacture_item_document_item->quantity;
+
+            $change_rate = $manufacture_item_document_item->rate - $manufacture_item_document_item_custom_property_view->purchase_rate;
+            $change_text = "";
+            if ($change_rate < 0){
+                $change_text = "over";
+            }
+            else{
+                $change_text = "under";
+            }
+
+            $manufacture_item_document_item_custom_property_view->change_rate = abs($change_rate);
+            $manufacture_item_document_item_custom_property_view->change_total = abs($manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price - $manufacture_item_document_item->line_total);
+            $manufacture_item_document_item_custom_property_view->change_percent = ($manufacture_item_document_item->rate * abs($change_rate)) / 100;
+            $manufacture_item_document_item_custom_property_view->change_text = $change_text;
+
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView(),$manufacture_item_document_item),get_object_vars($manufacture_item_document_item_custom_property_view));
 
         }
         return $result;

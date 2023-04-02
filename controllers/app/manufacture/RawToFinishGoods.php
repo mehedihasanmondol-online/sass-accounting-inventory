@@ -114,6 +114,7 @@ class RawToFinishGoods
             $new_goods_document_custom_property_view->document_type_option_name = $filter['name'];
         }
         if ($new_goods_document->document_id){
+            $new_goods_document_custom_property_view->material_all_total = $new_goods_document->material_grand_total + $new_goods_document->labor_cost + $new_goods_document->transport_cost + $new_goods_document->other_cost;
             $new_goods_document_custom_property_view->different_date = 0;
             $new_goods_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$new_goods_document->time);
             $new_goods_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$new_goods_document->issue_date);
@@ -131,6 +132,23 @@ class RawToFinishGoods
 
             $new_goods_document_custom_property_view->new_items = $new_goods_item_instance->get_manufacture_items($document_id);
             $new_goods_document_custom_property_view->material_items = $material_item_instance->get_manufacture_items($document_id);
+            foreach ($new_goods_document_custom_property_view->material_items as $item){
+                $new_goods_document_custom_property_view->purchase_price_total += $item['line_purchase_price'];
+            }
+
+            $change_total = $new_goods_document->grand_total - $new_goods_document_custom_property_view->purchase_price_total;
+            $change_text = "";
+            if ($change_total < 0){
+                $change_text = "over";
+            }
+            else{
+                $change_text = "under";
+            }
+
+
+            $new_goods_document_custom_property_view->change_text = $change_text;
+            $new_goods_document_custom_property_view->change_total = abs($change_total);
+            $new_goods_document_custom_property_view->change_percent = ($new_goods_document->grand_total * abs($change_total)) / 100;
 
             $new_goods_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($new_goods_document_custom_property_view->support_images){

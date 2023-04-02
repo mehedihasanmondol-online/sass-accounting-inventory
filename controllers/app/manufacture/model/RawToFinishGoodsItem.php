@@ -83,3 +83,13 @@ class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
     }
 }
 
+class RawToFinishGoodsItemPropertyView  {
+    public $purchase_rate = 0;
+    public $selected_unit_line_purchase_price = 0;
+    public $change_rate = 0;
+    public $change_total = 0;
+    public $change_percent = 0;
+    public $change_text = "";
+
+}
+

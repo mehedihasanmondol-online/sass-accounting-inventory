@@ -102,6 +102,11 @@ class RawToFinishGoodsDocumentCustomPropertyView{
     public $support_image_available = 0;
     public $date_format_issue_date = "";
     public $activities = array();
+    public $purchase_price_total = 0;
+    public $change_total = 0;
+    public $change_percent = 0;
+    public $change_text = "";
+    public $material_all_total = 0;
 
 }
 

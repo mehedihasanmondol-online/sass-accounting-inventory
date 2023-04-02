@@ -229,7 +229,7 @@
                             <td>{{formatted_date expire_date}}</td>
                             {{/if}}
 
-                            <td>{{rate}} </td>
+                            <td>{{readable_number rate 1}} </td>
                             <td>{{quantity}} {{unit_name}}</td>
 
                             <td class="uk-text-right">
@@ -269,7 +269,7 @@
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Batch</th>
                             {{/if}}
-                            <th class="">Rate</th>
+                            <th class="">Est. Rate</th>
                             <th class="">QTY</th>
                             <th class="uk-text-right">Total</th>
                         </tr>
@@ -301,10 +301,23 @@
                             <td>{{batch_name}}</td>
                             {{/if}}
 
-                            <td>{{rate}} </td>
-                            <td>{{quantity}} {{unit_name}}</td>
+                            <td>
+                                {{readable_number rate 1}}<br>
+                                Pur. Rate {{readable_number purchase_rate 1}}
+                                <hr class="md-hr uk-grid-divider uk-margin-remove">
+                                Est. change {{change_text}} ({{readable_number change_percent}}%) {{readable_number change_rate 1}}
+                            </td>
+                            <td>{{quantity}} {{unit_name}}
+                                <br>
+                                <br>
+                                <hr class="md-hr uk-grid-divider uk-margin-remove">
+
+                            </td>
                             <td class="uk-text-right">
-                                {{readable_number line_total 1}}
+                                {{readable_number line_total 1}}<br>
+                                {{readable_number selected_unit_line_purchase_price 1}}
+                                <hr class="md-hr uk-grid-divider uk-margin-remove">
+                                {{readable_number change_total 1}}
                             </td>
 
 
@@ -347,7 +360,7 @@
                         <table class="uk-table">
 
                             <tr>
-                                <td>
+                                <td>Est.
                                     {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
                                     {{#ifCond document_type_option '==' 41}}Pipeline{{/ifCond}}
                                     {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
@@ -357,6 +370,53 @@
                                 </td>
                                 <td class="uk-text-right">{{readable_number material_grand_total 1}} {{currency}}</td>
                             </tr>
+
+                            <tr>
+                                <td>Pur.
+                                    {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 41}}Pipeline{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 43}}Refurbished{{/ifCond}}
+
+                                    total:
+                                </td>
+                                <td class="uk-text-right">{{readable_number purchase_price_total 1}} {{currency}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Est. change {{change_text}} ({{readable_number change_percent}}%):</td>
+                                <td class="uk-text-right">{{readable_number change_total 1}}{{currency}}</td>
+                            </tr>
+
+                            {{#ifCond labor_cost '>' 0}}
+                            <tr>
+                                <td>Labor cost:</td>
+                                <td class="uk-text-right">{{readable_number labor_cost 1}}{{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+
+
+
+                            {{#ifCond transport_cost '>' 0}}
+                            <tr>
+                                <td>Transport cost:</td>
+                                <td class="uk-text-right">{{readable_number transport_cost 1}}{{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond other_cost '>' 0}}
+                            <tr>
+                                <td>Other cost:</td>
+                                <td class="uk-text-right">{{readable_number other_cost 1}}{{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            <tr>
+                                <td class="uk-text-bold">Total cost:</td>
+                                <td class="uk-text-right uk-text-bold">{{readable_number material_all_total 1}}{{currency}}</td>
+                            </tr>
+
+
+
 
                             <tr>
                                 <td>
