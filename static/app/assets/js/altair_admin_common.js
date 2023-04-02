@@ -650,7 +650,11 @@
             }
             var $dynamic_fields = parent ? $(parent).find('[data-dynamic-fields]') : $('[data-dynamic-fields]');
             $dynamic_fields.each(function () {
-                var $this = $(this).attr('dynamic-fields-counter',0),
+                var before_counter = $(this).attr("dynamic-fields-counter") || 0;
+                if (before_counter > 0){
+                    before_counter -= 1;
+                }
+                var $this = $(this).attr('dynamic-fields-counter',before_counter),
                     this_template = $this.data('dynamicFields'),
                     json_data = $this.data('jsonString') || {};
 

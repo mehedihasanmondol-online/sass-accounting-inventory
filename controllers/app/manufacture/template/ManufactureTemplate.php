@@ -192,9 +192,9 @@ class ManufactureTemplate
         $rules = [
             "template_id" => "required",
             "template_name" => "required",
-            "labor_cost" => "required|numeric|positive_number",
-            "transport_cost" => "required|numeric|positive_number",
-            "other_cost" => "required|numeric|positive_number",
+            "labor_cost" => "numeric|positive_number",
+            "transport_cost" => "numeric|positive_number",
+            "other_cost" => "numeric|positive_number",
             //// raw materials items
             'raw_material_item_id' => 'array|required',
             "raw_material_item_id.*" => "required",

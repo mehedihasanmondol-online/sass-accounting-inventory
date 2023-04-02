@@ -148,7 +148,7 @@ class RawToFinishGoods
 
             $new_goods_document_custom_property_view->change_text = $change_text;
             $new_goods_document_custom_property_view->change_total = abs($change_total);
-            $new_goods_document_custom_property_view->change_percent = ($new_goods_document->grand_total * abs($change_total)) / 100;
+            $new_goods_document_custom_property_view->change_percent = $this->assistant->number->amount(abs($change_total) / $new_goods_document->material_grand_total * 100);
 
             $new_goods_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($new_goods_document_custom_property_view->support_images){
@@ -632,17 +632,33 @@ class RawToFinishGoods
         $new_goods_document_element_id = 52;
         $material_document_element_id = 50;
 
+        $labor_cost_document_element_id = 138;
+        $transport_cost_document_element_id = 139;
+        $other_cost_document_element_id = 140;
+
         if ($this->document_type_option_id == 40){
             $new_goods_document_element_id = 107;
             $material_document_element_id = 106;
+
+            $labor_cost_document_element_id = 144;
+            $transport_cost_document_element_id = 145;
+            $other_cost_document_element_id = 146;
         }
         elseif ($this->document_type_option_id == 41){
             $new_goods_document_element_id = 113;
             $material_document_element_id = 112;
+
+            $labor_cost_document_element_id = 141;
+            $transport_cost_document_element_id = 142;
+            $other_cost_document_element_id = 123;
         }
         elseif ($this->document_type_option_id == 43){
             $new_goods_document_element_id = 118;
             $material_document_element_id = 117;
+
+            $labor_cost_document_element_id = 147;
+            $transport_cost_document_element_id = 148;
+            $other_cost_document_element_id = 149;
         }
 
 
@@ -668,6 +684,13 @@ class RawToFinishGoods
             $accounts_manager_instance->add_registry($new_goods_document_element_id,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources),"",$item['flat_quantity']);
 
         }
+
+        //labor cost
+        $accounts_manager_instance->add_registry($labor_cost_document_element_id,$this->receiver_id,"",$this->labor_cost,"Labor cost");
+        //transport cost
+        $accounts_manager_instance->add_registry($transport_cost_document_element_id,$this->receiver_id,"",$this->transport_cost,"Transport cost");
+        //other cost
+        $accounts_manager_instance->add_registry($other_cost_document_element_id,$this->receiver_id,"",$this->other_cost,"Other cost");
 
 
         return $accounts_manager_instance->execute();

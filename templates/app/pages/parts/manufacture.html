@@ -951,7 +951,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                         <option value="">Unit</option>
                     </select>

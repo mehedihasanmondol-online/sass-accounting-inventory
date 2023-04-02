@@ -976,7 +976,6 @@ altair_documents  = {
                 }
 
 
-
             },
 
         });
@@ -1219,7 +1218,7 @@ altair_documents  = {
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }
 
-                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition"){
+                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition" || $scope.doc_type === "manufacture"){
                                                     setTimeout(function () {
                                                         invoice_calculation.calculation();
                                                     },500);

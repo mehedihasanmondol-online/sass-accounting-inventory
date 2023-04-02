@@ -21,7 +21,7 @@
                             <h3 class="">Finished goods </h3>
 
                             <div class="items-parent">
-                                <div data-dynamic-fields="finished_items_template" data-json-string='{"software_info":((software_info))}'>
+                                <div dynamic-fields-counter="0" data-dynamic-fields="finished_items_template" data-json-string='{"software_info":((software_info))}'>
 
 
                                 </div>
@@ -30,7 +30,7 @@
 
                             <h3 class="">Pipeline items </h3>
                             <div class="items-parent">
-                                <div data-dynamic-fields="pipeline_items_template" data-json-string='{"software_info":((software_info))}'>
+                                <div dynamic-fields-counter="0" data-dynamic-fields="pipeline_items_template" data-json-string='{"software_info":((software_info))}'>
 
                                 </div>
                             </div>
@@ -38,7 +38,7 @@
 
                             <h3 class="">Raw materials </h3>
                             <div class="items-parent">
-                                <div data-dynamic-fields="raw_items_template" data-json-string='{"software_info":((software_info))}'>
+                                <div dynamic-fields-counter="0" data-dynamic-fields="raw_items_template" data-json-string='{"software_info":((software_info))}'>
 
                                 </div>
                             </div>
@@ -182,7 +182,11 @@
             </div>
 
             <span class="uk-input-group-addon">
-                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{#if delete_button}}
+                    <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                {{else}}
+                    <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{/if}}
             </span>
         </div>
     </div>
@@ -238,7 +242,11 @@
             </div>
 
             <span class="uk-input-group-addon">
-                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{#if delete_button}}
+                    <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                {{else}}
+                    <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{/if}}
             </span>
         </div>
     </div>
@@ -293,7 +301,11 @@
             </div>
 
             <span class="uk-input-group-addon">
-                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{#if delete_button}}
+                    <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                {{else}}
+                    <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                {{/if}}
             </span>
         </div>
     </div>

@@ -92,7 +92,8 @@ class RawToFinishGoodsItem
 
             $manufacture_item_document_item_custom_property_view->change_rate = abs($change_rate);
             $manufacture_item_document_item_custom_property_view->change_total = abs($manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price - $manufacture_item_document_item->line_total);
-            $manufacture_item_document_item_custom_property_view->change_percent = ($manufacture_item_document_item->rate * abs($change_rate)) / 100;
+//            $manufacture_item_document_item_custom_property_view->change_percent = ($manufacture_item_document_item->rate * abs($change_rate)) / 100;
+            $manufacture_item_document_item_custom_property_view->change_percent = $this->assistant->number->amount(abs($change_rate) / $manufacture_item_document_item->rate * 100);
             $manufacture_item_document_item_custom_property_view->change_text = $change_text;
 
 

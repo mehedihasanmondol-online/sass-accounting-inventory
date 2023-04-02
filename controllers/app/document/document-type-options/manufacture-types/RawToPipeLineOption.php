@@ -15,6 +15,10 @@ class RawToPipeLineOption
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("Raw materials purchase price",106);
             $this->add_element("Pipeline",107);
+
+            $this->add_element("Labor cost",144);
+            $this->add_element("Transport cost",145);
+            $this->add_element("Other cost",146);
         }
         else{
             $this->add_element("Raw materials stock",108);
