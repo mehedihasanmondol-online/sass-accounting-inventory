@@ -55,6 +55,6 @@ class ManufactureTemplateRawMaterialBranchItemView extends ManufactureTemplateRa
         $this->template_row_id = "manufacture_template_raw_materials.template_row_id";
         $this->quantity = "manufacture_template_raw_materials.quantity";
         $this->unit_id = "manufacture_template_raw_materials.unit_id";
-        $this->rate = "manufacture_template_finish_goods.rate";
+        $this->rate = "manufacture_template_raw_materials.rate";
     }
 }

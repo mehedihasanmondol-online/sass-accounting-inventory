@@ -1036,7 +1036,7 @@ class Menu
             ),
             array(
                 "id" => 180,
-                "menu_name" => "Template",
+                "menu_name" => "BOM",
                 "parent_id" => 179,
                 "link" => "manufacture-templates",
                 "icon" => "",

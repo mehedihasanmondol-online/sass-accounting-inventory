@@ -304,20 +304,26 @@
                             <td>
                                 {{readable_number rate 1}}<br>
                                 Pur. Rate {{readable_number purchase_rate 1}}
-                                <hr class="md-hr uk-grid-divider uk-margin-remove">
-                                Est. change {{change_text}} ({{readable_number change_percent}}%) {{readable_number change_rate 1}}
+                                <hr class="md-hr uk-margin-remove" style="border-top-width: 3px">
+                                <span class="uk-text-bold">Est. change {{change_text}} ({{readable_number change_percent 0}}%) {{readable_number change_rate 1}}
+                            </span>
+
                             </td>
                             <td>{{quantity}} {{unit_name}}
                                 <br>
                                 <br>
-                                <hr class="md-hr uk-grid-divider uk-margin-remove">
+                                <hr class="md-hr uk-margin-remove" style="border-top-width: 3px">
+
 
                             </td>
                             <td class="uk-text-right">
                                 {{readable_number line_total 1}}<br>
                                 {{readable_number selected_unit_line_purchase_price 1}}
-                                <hr class="md-hr uk-grid-divider uk-margin-remove">
+                                <hr class="md-hr uk-margin-remove" style="border-top-width: 3px">
+
+                                <span class="uk-text-bold">
                                 {{readable_number change_total 1}}
+                                </span>
                             </td>
 
 
@@ -383,8 +389,8 @@
                                 <td class="uk-text-right">{{readable_number purchase_price_total 1}} {{currency}}</td>
                             </tr>
 
-                            <tr>
-                                <td>Est. change {{change_text}} ({{readable_number change_percent}}%):</td>
+                            <tr class="uk-text-bold">
+                                <td>Est. change {{change_text}} ({{readable_number change_percent 0}}%):</td>
                                 <td class="uk-text-right">{{readable_number change_total 1}}{{currency}}</td>
                             </tr>
 

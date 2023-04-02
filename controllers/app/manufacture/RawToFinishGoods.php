@@ -136,7 +136,7 @@ class RawToFinishGoods
                 $new_goods_document_custom_property_view->purchase_price_total += $item['line_purchase_price'];
             }
 
-            $change_total = $new_goods_document->grand_total - $new_goods_document_custom_property_view->purchase_price_total;
+            $change_total = $new_goods_document->material_grand_total - $new_goods_document_custom_property_view->purchase_price_total;
             $change_text = "";
             if ($change_total < 0){
                 $change_text = "over";

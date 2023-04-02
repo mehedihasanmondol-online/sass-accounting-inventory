@@ -2170,9 +2170,12 @@ altair_documents  = {
                             document_type_option:$scope.document_sub_type
                         }));
 
-                        $("[name='labor_cost']").val(response.data.labor_cost);
-                        $("[name='transport_cost']").val(response.data.transport_cost);
-                        $("[name='other_cost']").val(response.data.other_cost);
+                        if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline"){
+                            $("[name='labor_cost']").val(response.data.labor_cost);
+                            $("[name='transport_cost']").val(response.data.transport_cost);
+                            $("[name='other_cost']").val(response.data.other_cost);
+                        }
+
 
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
