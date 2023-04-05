@@ -135,9 +135,21 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
     public $item_name = "items.name as item_name";
     public $item_id = "items.item_id";
     public $default_unit_name = "item_units.unit_name as unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
     public $time = "documents.time";
     public $issue_date = "bill_purchases.issue_date";
     public $document_member_id = "documents.member_id as document_member_id ";
+    public $model_number = "items.model_number";
+    public $parts_number = "items.parts_number";
+    public $style = "items.style";
+    public $ctn_number = "bill_purchase_item_custom_fields.ctn_number";
+    public $shipping_mark = "bill_purchase_item_custom_fields.shipping_mark";
+    public $weight = "bill_purchase_item_custom_fields.weight";
+    public $cmb = "bill_purchase_item_custom_fields.cmb";
+    public $tracking_number = "bill_purchase_item_custom_fields.tracking_number";
 
 
     public function __construct()
@@ -145,5 +157,6 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
         $this->rate = "bill_purchase_items.rate";
         $this->line_total = "bill_purchase_items.line_total";
         $this->document_id = "bill_purchase_items.document_id";
+        $this->quantity = "bill_purchase_items.quantity";
     }
 }

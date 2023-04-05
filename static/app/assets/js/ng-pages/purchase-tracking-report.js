@@ -93,17 +93,21 @@ app.register.controller("purchase_tracking_report",['$scope','$http','$rootScope
                         }
                         
                         Models.request_sender($http,"get","purchase_tracking_report",function (response) {
-                            // console.log(response);
-                            if (response.status){
-                                $scope.report_info = response.report_info;
-                                $scope.total_stock_value = response.total_stock_value;
-                                $scope.print_time = response.print_time;
-                                Models.load_data_by_scroll(response.data,$rootScope,function () {
-
-                                });
-                            }
                             $scope.report_switch = 1;
+                            // console.log(response);
+
+
                             $timeout(function () {
+                                if (response.status){
+                                    $scope.report_info = response.report_info;
+                                    $scope.bill_total = response.bill_total;
+                                    $scope.print_time = response.print_time;
+                                    Models.load_data_by_scroll(response.data,$rootScope,function () {
+
+                                    });
+                                }
+
+
                                 let table = $(".uk-table").eq(0);
                                 if (table.length){
                                     let headings = [];

@@ -19,38 +19,17 @@
                     <div class="uk-grid" data-uk-grid-margin="">
                         <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
 
-                            <select class="report-branch-selectize" name="branch_id">
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
                                 <option value="">Branch</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-1-4">
-                            <select type="text" class="item-finder" name="item_id" >
+                            <select type="text" class="item-finder double-selectize-height" name="item_id" >
                                 <option value="">Item</option>
 
                             </select>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size.active">
-                            <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
-                                <select name="size">
-                                    <option value="">Size</option>
-                                </select>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch">
-                            <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
-                                <select name="inventory_type">
-                                    <option value="">Inventory type</option>
-                                </select>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                </span>
-                            </div>
-                        </div>
+
                         <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.group.active">
                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group name">
                                 <select name="group">
@@ -75,7 +54,7 @@
                         </div>
                         <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.brand.active">
                             <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
-                                <select name="brand">
+                                <select name="brand" >
                                     <option value="">Brand</option>
                                 </select>
                                 <span class="uk-input-group-addon">
@@ -92,6 +71,31 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="uk-width-medium-1-4">
+                            <label>CTN</label>
+                            <input name="ctn_number" class="md-input">
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <label>Shipping mark</label>
+                            <input name="shipping_mark" class="md-input">
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <label>Weight</label>
+                            <input name="weight" class="md-input">
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <label>CMB</label>
+                            <input name="cmb" class="md-input">
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <label>Tracking number</label>
+                            <input name="tracking_number" class="md-input">
+                        </div>
+
+
+
+
+
                         <div class="uk-width-medium-1-1"></div>
 
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
@@ -165,46 +169,31 @@
                         <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                             <thead>
                             <tr>
+                                <th>Date</th>
+                                <th>CTN NO.</th>
+                                <th>Shipping mark</th>
                                 <th>Item name</th>
+                                <th class="">Quantity</th>
+                                <th class="">Weight</th>
+                                <th class="">CMB</th>
+                                <th class="">Tracking number</th>
 
-                                <th class="" ng-if="item_additional_fields.size.active">Size</th>
-                                <th class="" ng-if="manufacture_switch">Inventory type</th>
                                 <th ng-if="item_additional_fields.brand.active">Brand</th>
                                 <th ng-if="item_additional_fields.model_number.active">Model</th>
-                                <th ng-if="item_additional_fields.stock_alert.active">Alert</th>
                                 <th ng-if="item_additional_fields.style.active">Style</th>
                                 <th ng-if="item_additional_fields.parts_number.active">Parts No.</th>
                                 <th ng-if="item_additional_fields.category.active">Category</th>
+                                <th ng-if="item_additional_fields.group.active">Group</th>
 
-                                <th  ng-if="item_additional_fields.group.active">Group</th>
-                                <th class="">Inventory</th>
-                                <th class="">Unit</th>
+                                <th class="">Rate</th>
                                 <th class="uk-text-right">Value</th>
 
                             </tr>
                             </thead>
                             <tbody>
-                            <tr ng-repeat="row in rows">
-                                <td>((row.name))</td>
-                                <td ng-if="item_additional_fields.size.active">((row.size))</td>
-                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
-                                <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
-                                <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
-                                <td ng-if="item_additional_fields.stock_alert.active">
-                                    <span class="uk-badge uk-badge-warning" ng-if="row.stock_alert_show && row.stock_alert_show !== 'N/A'">((row.stock_alert_show))</span>
-                                    <span class="" ng-if="row.stock_alert_show && row.stock_alert_show == 'N/A'">((row.stock_alert_show))</span>
-                                </td>
-                                <td ng-if="item_additional_fields.style.active">((row.style))</td>
-                                <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
-                                <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
 
-                                <td  ng-if="item_additional_fields.group.active">((row.group_name))</td>
-                                <td>((row.total_stock | readable_number))
-                                    <span ng-if="!item_additional_fields.size.active">((row.unit_name))</span>
 
-                                </td>
-                                <td>((row.unit_price | readable_number))((currency))</td>
-                                <td class="uk-text-right">((row.total_stock_value | readable_number))((currency))</td>
+                            <tr class="footer-row total-row">
 
                             </tr>
                             </tbody>
@@ -241,43 +230,41 @@
     {{#each this}}
     <tr class="data-row">
         <td>{{time}}</td>
-        <td>
-            <a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">
-                {{item_name}}
-            </a>
-        </td>
+        <td>{{ctn_number}}</td>
+        <td>{{shipping_mark}}</td>
+        <td>{{item_name}}</td>
 
-        <td>{{net_delivered_quantity}}
-            {{#if item_additional_fields.size}}
+        <td>{{readable_number quantity 0}}
+            {{#if item_additional_fields.size.active}}
             {{else}}
-            {{default_unit_name}}
+            <span >{{unit_name}}</span>
             {{/if}}
         </td>
+        <td>{{weight}}</td>
+        <td>{{cmb}}</td>
+        <td>{{tracking_number}}</td>
+        {{#if item_additional_fields.brand.active}}
+        <td>{{brand_name}}</td>
+        {{/if}}
+        {{#if item_additional_fields.model_number.active}}
+        <td >{{model_number}}</td>
+        {{/if}}
+        {{#if item_additional_fields.style.active}}
+        <td>{{style}}</td>
+        {{/if}}
+        {{#if item_additional_fields.parts_number.active}}
+        <td>{{parts_number}}</td>
+        {{/if}}
+        {{#if item_additional_fields.category.active}}
+        <td>{{category_name}}</td>
+        {{/if}}
+        {{#if item_additional_fields.group.active}}
+        <td>{{group_name}}</td>
+        {{/if}}
 
-        <td class="uk-text-right">{{readable_number cogs 1}}{{currency}}</td>
-        <td class="uk-text-right">{{readable_number gross_profit 1}}{{currency}}</td>
+
+        <td>{{readable_number rate 1}}{{currency}}</td>
         <td class="uk-text-right">{{readable_number line_total 1}}{{currency}}</td>
-
-        <td>((row.name))</td>
-        <td ng-if="item_additional_fields.size.active">((row.size))</td>
-        <td ng-if="manufacture_switch">((row.inventory_type))</td>
-        <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
-        <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
-        <td ng-if="item_additional_fields.stock_alert.active">
-            <span class="uk-badge uk-badge-warning" ng-if="row.stock_alert_show && row.stock_alert_show !== 'N/A'">((row.stock_alert_show))</span>
-            <span class="" ng-if="row.stock_alert_show && row.stock_alert_show == 'N/A'">((row.stock_alert_show))</span>
-        </td>
-        <td ng-if="item_additional_fields.style.active">((row.style))</td>
-        <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
-        <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
-
-        <td  ng-if="item_additional_fields.group.active">((row.group_name))</td>
-        <td>((row.total_stock | readable_number))
-            <span ng-if="!item_additional_fields.size.active">((row.unit_name))</span>
-
-        </td>
-        <td>((row.unit_price | readable_number))((currency))</td>
-        <td class="uk-text-right">((row.total_stock_value | readable_number))((currency))</td>
 
     </tr>
     {{/each}}

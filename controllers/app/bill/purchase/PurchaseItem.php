@@ -247,6 +247,11 @@ class PurchaseItem
         $size_id = $requirement['size_id'] ?? '';
         $inventory_type_id = $requirement['inventory_type_id'] ?? '';
         $brand_id = $requirement['brand_id'] ?? '';
+        $ctn_number = $requirement['ctn_number'] ?? '';
+        $shipping_mark = $requirement['shipping_mark'] ?? '';
+        $cmb = $requirement['cmb'] ?? '';
+        $weight = $requirement['weight'] ?? '';
+        $tracking_number = $requirement['tracking_number'] ?? '';
 
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
@@ -275,6 +280,11 @@ class PurchaseItem
         left join branch_items on branch_items.branch_item_id = bill_purchase_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = bill_purchase_items.unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
+        
+        left join bill_purchase_item_custom_fields on bill_purchase_item_custom_fields.document_item_row_id = bill_purchase_items.id 
         
         $join_sql
         
@@ -361,10 +371,39 @@ class PurchaseItem
         }
 
         if ($inventory_type_id){
-            $sql .= " and item_inventory_types.inventory_type_id = :inventory_type_id ";
-            $data[':inventory_type_id'] = $inventory_type_id;
+            $sql .= " and item_inventory_types.inventory_type_id like :inventory_type_id ";
+            $data[':inventory_type_id'] = "%".$inventory_type_id."%";
 
         }
+        if ($ctn_number){
+            $sql .= " and bill_purchase_item_custom_fields.ctn_number like :ctn_number ";
+            $data[':ctn_number'] = "%".$ctn_number."%";
+
+        }
+        if ($shipping_mark){
+            $sql .= " and bill_purchase_item_custom_fields.shipping_mark like :shipping_mark ";
+            $data[':shipping_mark'] = "%".$shipping_mark."%";
+
+        }
+        if ($weight){
+            $sql .= " and bill_purchase_item_custom_fields.weight like :weight ";
+            $data[':weight'] = "%".$weight."%";
+
+        }
+        if ($cmb){
+            $sql .= " and bill_purchase_item_custom_fields.cmb like :cmb ";
+            $data[':cmb'] = "%".$cmb."%";
+
+        }
+
+        if ($tracking_number){
+            $sql .= " and bill_purchase_item_custom_fields.tracking_number like :tracking_number ";
+            $data[':tracking_number'] = "%".$tracking_number."%";
+
+        }
+        
+
+
 
 
         if ($limit){
@@ -384,8 +423,10 @@ class PurchaseItem
             }
 
             $debugger->data[$index]['rate'] = $this->assistant->number->amount($item['rate'],2);
-            $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total']);
+            $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total'],2);
+            $debugger->data[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             $invoice_total += $debugger->data[$index]['line_total'];
+
         }
 
         $debugger->add_property('bill_total',$invoice_total);

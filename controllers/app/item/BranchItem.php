@@ -803,7 +803,7 @@ class BranchItem
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
         $racks = array();
-        if ($setting_instance->item_additional_fields['rack']['document_view']){
+        if ($setting_instance->item_additional_fields['rack']['active']){
             $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
         }
         

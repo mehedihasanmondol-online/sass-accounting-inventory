@@ -24,6 +24,11 @@ class PurchaseTrackingReport
     public $size_id = "";
     public $inventory_type_id = "";
     public $brand_id = "";
+    public $ctn_number = "";
+    public $shipping_mark = "";
+    public $weight = "";
+    public $cmb = "";
+    public $tracking_number = "";
 
     public function __construct($connection = null)
     {
@@ -69,6 +74,11 @@ class PurchaseTrackingReport
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->doctor_id = $_REQUEST['doctor'] ?? $this->doctor_id;
         $this->institute_id = $_REQUEST['institute'] ?? $this->institute_id;
+        $this->ctn_number = $_REQUEST['ctn_number'] ?? $this->ctn_number;
+        $this->shipping_mark = $_REQUEST['shipping_mark'] ?? $this->shipping_mark;
+        $this->weight = $_REQUEST['weight'] ?? $this->weight;
+        $this->cmb = $_REQUEST['cmb'] ?? $this->cmb;
+        $this->tracking_number = $_REQUEST['tracking_number'] ?? $this->tracking_number;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -174,6 +184,11 @@ class PurchaseTrackingReport
                 "size_id" => $this->size_id,
                 "inventory_type_id" => $this->inventory_type_id,
                 "brand_id" => $this->brand_id,
+                "ctn_number" => $this->ctn_number,
+                "shipping_mark" => $this->shipping_mark,
+                "tracking_number" => $this->tracking_number,
+                "cmb" => $this->cmb,
+                "weight" => $this->weight,
             ));
 
 
@@ -199,17 +214,9 @@ class PurchaseTrackingReport
                     }
                     $excel_rows[] = $debugger->data;
 
-//                    if ($change_out_total){
-//                        $excel_rows[] = array("simple_row" => "Change out");
-//                        $excel_rows[] = $change_out_data->data;
-//
-//                    }
-
-
-
 
                     try{
-                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,"Sale report");
+                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,"Purchase tracking report");
                         if ($result->status){
                             $debugger = $result;
 
