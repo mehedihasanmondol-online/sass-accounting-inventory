@@ -2670,6 +2670,31 @@
                     <input type="tel" class="md-input" name="extra_cost[]" >
                 </div>
                 {{/if}}
+
+                {{#if software_info.purchase_tracking_report}}
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>CTN number.</label>
+                    <input type="text" class="md-input" name="ctn_number[]" >
+                </div>
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>Shipping mark</label>
+                    <input type="text" class="md-input" name="shipping_mark[]" >
+                </div>
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>Weight</label>
+                    <input type="text" class="md-input" name="weight[]" >
+                </div>
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>CMB</label>
+                    <input type="text" class="md-input" name="cmb[]" >
+                </div>
+                <div class="uk-width-medium-2-10 old-item-field">
+                    <label>Tracking number</label>
+                    <input type="text" class="md-input" name="tracking_number[]" >
+                </div>
+
+                {{/if}}
+
                 {{/ifCond}}
 
 
@@ -2707,6 +2732,8 @@
                     </div>
                     {{/if}}
                 {{/ifCond}}
+
+
 
 
 
@@ -2875,12 +2902,6 @@
                 <div class="uk-width-medium-1-10 new-item-field uk-text-right uk-float-right ">
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>
                 </div>
-
-
-
-
-
-
 
             </div>
         </div>

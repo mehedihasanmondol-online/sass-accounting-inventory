@@ -27,7 +27,7 @@
                                 </div>
                             </div>
                             <hr>
-
+                            <div ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
                             <h3 class="">Pipeline items </h3>
                             <div class="items-parent">
                                 <div dynamic-fields-counter="0" data-dynamic-fields="pipeline_items_template" data-json-string='{"software_info":((software_info))}'>
@@ -35,6 +35,7 @@
                                 </div>
                             </div>
                             <hr>
+                            </div>
 
                             <h3 class="">Raw materials </h3>
                             <div class="items-parent">
@@ -90,7 +91,7 @@
                                                 <td>Total cost:</td>
                                                 <td class="uk-text-right">((calculation.grand_total)) ((currency))</td>
                                             </tr>
-                                            <tr>
+                                            <tr ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
                                                 <td>Pipeline value:</td>
                                                 <td class="uk-text-right">((calculation.total_pipeline_price)) ((currency))</td>
                                             </tr>

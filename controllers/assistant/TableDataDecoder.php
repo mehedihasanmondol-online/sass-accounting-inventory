@@ -39,6 +39,7 @@ class TableDataDecoder
             "party_statement_report",
             "purchase_stock_reconciliation",
             "item_price_field",
+            "purchase_tracking_report",
         );
         $this->json_params = array(
             "footer_mark",

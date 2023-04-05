@@ -26,6 +26,11 @@ trait DocumentDuplicateItemRemover
             $set_ids = $_REQUEST['set_id'] ?? array();
             $parts_numbers = $_REQUEST['part_number'] ?? array();
             $extra_costs = $_REQUEST['extra_cost'] ?? array();
+            $ctn_numbers = $_REQUEST['ctn_number'] ?? array();
+            $shipping_marks = $_REQUEST['shipping_mark'] ?? array();
+            $weights = $_REQUEST['weight'] ?? array();
+            $cmbs = $_REQUEST['cmb'] ?? array();
+            $tracking_numbers = $_REQUEST['tracking_number'] ?? array();
 
 
             $item = array(
@@ -41,6 +46,11 @@ trait DocumentDuplicateItemRemover
                 "set_id" => $set_ids[$index] ?? '',
                 "part_number" => $parts_numbers[$index] ?? '',
                 "extra_cost" => $extra_costs[$index] ?? '',
+                "ctn_number" => $ctn_numbers[$index] ?? '',
+                "shipping_mark" => $shipping_marks[$index] ?? '',
+                "weight" => $weights[$index] ?? '',
+                "cmb" => $cmbs[$index] ?? '',
+                "tracking_number" => $tracking_numbers[$index] ?? '',
 
             );
 
@@ -69,6 +79,11 @@ trait DocumentDuplicateItemRemover
         $_REQUEST['set_id'] = array();
         $_REQUEST['part_number'] = array();
         $_REQUEST['extra_cost'] = array();
+        $_REQUEST['ctn_number'] = array();
+        $_REQUEST['shipping_mark'] = array();
+        $_REQUEST['weight'] = array();
+        $_REQUEST['cmb'] = array();
+        $_REQUEST['tracking_number'] = array();
 
         foreach ($data_list as $index => $item){
             foreach ($item as $key => $value){

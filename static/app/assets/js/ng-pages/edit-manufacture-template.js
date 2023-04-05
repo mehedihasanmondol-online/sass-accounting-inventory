@@ -52,8 +52,11 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
 
                                 wraper.attr('dynamic-fields-counter',i);
 
-                                altair_forms.dynamic_fields($(this).closest(".items-parent"),null,items.length,function (element) {
+                                altair_forms.dynamic_fields($(this).closest(".items-parent"),null,items.length,function (element,brand_new) {
                                     $scope.line_initialize(element);
+                                    if (brand_new){
+                                        Models.init_requirement();
+                                    }
                                 });
 
                             });

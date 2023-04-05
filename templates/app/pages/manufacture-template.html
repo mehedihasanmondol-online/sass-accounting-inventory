@@ -51,7 +51,7 @@
 
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Pipelines</span>
                                                         <div>
@@ -136,7 +136,7 @@
                                                         <td colspan="3">Total Finish goods</td>
                                                         <td>((template.calculation.total_finish_goods))</td>
                                                     </tr>
-                                                    <tr>
+                                                    <tr ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
                                                         <td colspan="3">Total Pipeline</td>
                                                         <td>((template.calculation.total_pipeline))</td>
                                                     </tr>

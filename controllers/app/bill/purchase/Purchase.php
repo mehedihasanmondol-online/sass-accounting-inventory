@@ -589,6 +589,11 @@ class Purchase
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $item_extra_costs = $_REQUEST['extra_cost'] ?? array();
+        $item_ctn_numbers = $_REQUEST['ctn_number'] ?? array();
+        $item_shipping_marks = $_REQUEST['shipping_mark'] ?? array();
+        $item_weights = $_REQUEST['weight'] ?? array();
+        $item_cmbs = $_REQUEST['cmb'] ?? array();
+        $item_tracking_numbers = $_REQUEST['tracking_number'] ?? array();
 
         $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
@@ -648,6 +653,14 @@ class Purchase
                 "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
                 "extra_cost" => $item_extra_costs[$index],
+
+                "ctn_number" => $item_ctn_numbers[$index],
+                "shipping_mark" => $item_shipping_marks[$index],
+                "weight" => $item_weights[$index],
+                "cmb" => $item_cmbs[$index],
+                "tracking_number" => $item_tracking_numbers[$index],
+
+
                 "warranty_switch" => $filter['warranty_switch'],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],

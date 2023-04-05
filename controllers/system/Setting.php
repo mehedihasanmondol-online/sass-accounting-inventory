@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 14.2;
+    public $appVersion = 14.3;
 
 
     public $title = "digitCare ERP";
@@ -66,6 +66,7 @@ class Setting
     public $party_statement_report = 0;
     public $purchase_stock_reconciliation = 0;
     public $item_price_field = 1;
+    public $purchase_tracking_report = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)
