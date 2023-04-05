@@ -53,10 +53,10 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                 let upload_image_size = Models.get_upload_image_size("square");
                                 Models.image_size_adjustment();
                                 $(".dropify")
-                                    .attr("data-min-width",upload_image_size.width)
-                                    .attr("data-max-width",upload_image_size.width)
-                                    .attr("data-min-height",upload_image_size.height)
-                                    .attr("data-max-height",upload_image_size.height);
+                                    // .attr("data-min-width",upload_image_size.width)
+                                    // .attr("data-max-width",upload_image_size.width)
+                                    // .attr("data-min-height",upload_image_size.height)
+                                    // .attr("data-max-height",upload_image_size.height);
                                 $(".image-messages .width").text(upload_image_size.width);
                                 $(".image-messages .height").text(upload_image_size.height);
                                 Models.dropify();

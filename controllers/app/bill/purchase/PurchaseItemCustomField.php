@@ -27,19 +27,8 @@ class PurchaseItemCustomField
         return $create;
     }
 
-    public function get_multiple_bill_purchase_item_custom_fields($document_item_row_ids){
-        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItemCustomField\Model\PurchaseItemCustomFieldDocumentView());
-        $join_ids = $this->assistant->crud->sql_in_maker($document_item_row_ids);
-        $sql = "left join item_warranty_serials on  item_warranty_serials.id = bill_purchase_item_custom_fields.warranty_serial 
-        where bill_purchase_item_custom_fields.document_item_row_id in($join_ids) ";
-        $data = array(
-        );
-
-        return $this->assistant->crud->retriever("bill_purchase_item_custom_fields",$columns,$sql,$data,true);
-    }
-
     public function get_purchase_item_custom_fields($document_item_row_id){
-        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItemCustomField\Model\PurchaseItemCustomFieldDocumentView());
+        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItemCustomField\Model\PurchaseItemCustomFieldView());
 
         $sql = "left join item_warranty_serials on  item_warranty_serials.id = bill_purchase_item_custom_fields.warranty_serial 
         where bill_purchase_item_custom_fields.document_item_row_id = :document_item_row_id ";
@@ -55,15 +44,13 @@ class PurchaseItemCustomField
         return $this->assistant->crud->modifier("bill_purchase_item_custom_fields",
             "adjusted = :adjusted 
             where document_item_row_id = :document_item_row_id 
-            and warranty_serial = :warranty_serial
+            
             "
             ,array(
                 ":adjusted" => $adjustment,
-                ":warranty_serial" => $warranty_serial,
                 ":document_item_row_id" => $document_item_row_id
             ));
 
     }
-
 
 }

@@ -129,3 +129,21 @@ class PurchaseItemDocumentCustomPropertyView{
     public $serials = 0;
     public $rack = 0;
 }
+
+
+class PurchaseItemTrackingReportView extends PurchaseItem {
+    public $item_name = "items.name as item_name";
+    public $item_id = "items.item_id";
+    public $default_unit_name = "item_units.unit_name as unit_name";
+    public $time = "documents.time";
+    public $issue_date = "bill_purchases.issue_date";
+    public $document_member_id = "documents.member_id as document_member_id ";
+
+
+    public function __construct()
+    {
+        $this->rate = "bill_purchase_items.rate";
+        $this->line_total = "bill_purchase_items.line_total";
+        $this->document_id = "bill_purchase_items.document_id";
+    }
+}

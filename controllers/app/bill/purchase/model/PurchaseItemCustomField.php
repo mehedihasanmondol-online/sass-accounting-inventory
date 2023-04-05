@@ -10,8 +10,12 @@ namespace App\PurchaseItemCustomField\Model;
 
 trait PurchaseItemCustomFieldTrait{
     public $id = "";
-    public $warranty_serial = "";
+    public $ctn_number = "";
     public $document_item_row_id = "";
+    public $shipping_mark = "";
+    public $weight = "";
+    public $cmb = "";
+    public $tracking_number = "";
     public $adjusted = "";
 }
 
@@ -33,30 +37,16 @@ class PurchaseItemCustomFieldSchema implements \ModelInterface {
         // TODO: Implement table_name() method.
     }
 }
+
 class PurchaseItemCustomFieldView extends PurchaseItemCustomField {
     public function __construct()
     {
-        $this->warranty_serial = "bill_purchase_item_custom_fields.quantity";
+        $this->ctn_number = "bill_purchase_item_custom_fields.quantity";
         $this->document_item_row_id = "bill_purchase_item_custom_fields.rate";
         $this->id = "bill_purchase_item_custom_fields.id";
-    }
-}
-
-class PurchaseItemCustomFieldDocumentView extends PurchaseItemCustomField {
-    public $warranty_serial_name = "item_custom_fields.warranty_serial as warranty_serial_name";
-    public function __construct()
-    {
-        $this->warranty_serial = "bill_purchase_item_custom_fields.warranty_serial";
-        $this->document_item_row_id = "bill_purchase_item_custom_fields.document_item_row_id";
-        $this->adjusted = "bill_purchase_item_custom_fields.adjusted";
-    }
-}
-
-class PurchaseItemCustomFieldCopyView extends PurchaseItemCustomField {
-    public $warranty_serial_name = "item_custom_fields.warranty_serial as warranty_serial_name";
-    public function __construct()
-    {
-        $this->document_item_row_id = "bill_purchase_item_custom_fields.document_item_row_id";
-        $this->warranty_serial = "bill_purchase_items.warranty_serial";
+        $this->shipping_mark = "bill_purchase_item_custom_fields.shipping_mark";
+        $this->weight = "bill_purchase_item_custom_fields.weight";
+        $this->cmb = "bill_purchase_item_custom_fields.cmb";
+        $this->tracking_number = "bill_purchase_item_custom_fields.tracking_number";
     }
 }

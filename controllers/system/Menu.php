@@ -1645,6 +1645,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 270,
+                "menu_name" => "Purchase tracking",
+                "parent_id" => 105,
+                "link" => "purchase-tracking-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 188,
@@ -2471,6 +2486,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->purchase_tracking_report){
+            $index = $array_instance->index_number_in_array($list,"link","purchase-tracking-report");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
 
 

@@ -178,6 +178,7 @@ var urls = {
     patient_report:{"url":"/patient-report/:report_type","page":"patient-report","controllers":["patient-report","patient-statement-report","new-patient-statement-report","patient-therapy-report"]},
     customer_balance_report:{"url":"/customer-balance-report","page":"customer-balance-report"},
     supplier_balance_report:{"url":"/supplier-balance-report","page":"supplier-balance-report"},
+    purchase_tracking_report:{"url":"/purchase-tracking-report","page":"purchase-tracking-report"},
     sale_delete_report:{"url":"/sales-delete-report","page":"sales-delete-report"},
     customer_report:{"url":"/customer-report","page":"customer-report"},
     vendor_report:{"url":"/vendor-report","page":"vendor-report"},

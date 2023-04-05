@@ -507,6 +507,26 @@ class Purchase
         return (new DashboardCardMeta("Purchase",$report_data->data,$report_data->total))->get_meta();
     }
 
+    public function get_first_entry_date(){
+        $sql = " order by issue_date asc 
+         limit 1";
+        $result = $this->assistant->crud->retriever("bill_purchases","date(issue_date) as date",$sql,array(
+
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = "where type = :type and type_option = :type_option and active != :delete 
+         order by time desc limit 1";
+        $result = $this->assistant->crud->retriever("documents","date(time) as date",$sql,array(
+            ":type" => $this->document_type_id,
+            ":type_option" => $this->document_type_option_id,
+            ":delete" => 2
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
     public function create(){
         //save bill purchase
         $this->assistant->crud->creator("bill_purchases",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -963,6 +983,7 @@ class Purchase
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_item_instance_warranty_serial = new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $purchase_item_instance->document_id = $this->document_id;
+        $custom_field_instance = new PurchaseItemCustomField($this->assistant->crud->connection);
 
         foreach ($this->items as $item){
             $purchase_item_instance->branch_item_id = $item['branch_item_id'];
@@ -995,6 +1016,17 @@ class Purchase
                 }
 
             }
+
+            if ($this->settings->purchase_tracking_report){
+                $custom_field_instance->ctn_number = $item['ctn_number'];
+                $custom_field_instance->shipping_mark = $item['shipping_mark'];
+                $custom_field_instance->weight = $item['weight'];
+                $custom_field_instance->cmb = $item['cmb'];
+                $custom_field_instance->tracking_number = $item['tracking_number'];
+                $custom_field_instance->document_item_row_id = $purchase_item_instance->id;
+                $custom_field_instance->create();
+            }
+
 
             if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
                 $last_purchase_extra_cost = 0;
