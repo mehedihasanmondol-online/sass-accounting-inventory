@@ -78,7 +78,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
             },
             {
                 link:"add-manufacture-template",
-                name:"Add new manufacture template",
+                name:"Add new BOM",
                 label:"manufacture-templates"
             },
             {
@@ -1071,7 +1071,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         else if (page_name === "manufacture-templates"){
 
                             $scope.query_data = {};
-                            $scope.page_title = "Manufacture templates";
+                            $scope.page_title = "BOM list";
                             $scope.collection_name = "manufacture_templates";
                             $scope.columnDefs = [
                                 {
