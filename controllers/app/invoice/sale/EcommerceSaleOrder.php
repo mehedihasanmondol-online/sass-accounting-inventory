@@ -15,6 +15,8 @@ class EcommerceSaleOrder
     public $items = array();
     public $auto_payment_transaction = false;
 
+    public $without_login = 0;
+
     public function __construct($connection = null)
     {
 
@@ -62,7 +64,7 @@ class EcommerceSaleOrder
     public function form_data_collection(){
         $_REQUEST['note'] = 'Ecommerce sale';
         $_REQUEST['issue_date'] = date("Y-m-d");
-        $_REQUEST['receiver_id'] = $this->assistant->client->logged_user_id();
+        $_REQUEST['receiver_id'] = $_REQUEST['receiver_id'] ?? $this->assistant->client->logged_user_id();
 
         $_REQUEST['auto_generate_warranty'] = true;
         return true;
@@ -99,6 +101,33 @@ class EcommerceSaleOrder
         }
     }
 
+    public function customer_registration(){
+        $debugger = new Debugger();
+
+        $customer = new Customer($this->assistant->crud->connection);
+        $user_id = $customer->get_user_id_by_mobile($_REQUEST['mobile']);
+        if (!$user_id){
+            $_REQUEST['address_line_1'] = $_REQUEST['shipping_address'];
+            $registration = $customer->add();
+            if ($registration->status){
+                $_REQUEST['receiver_id'] = $customer->user_id;
+                $this->assistant->client->set_logged_user($customer->user_id);
+                $this->without_login = 1;
+                $debugger->status = 1;
+            }
+        }
+        else{
+            $_REQUEST['receiver_id'] = $user_id;
+            $this->assistant->client->set_logged_user($user_id);
+            $this->without_login = 1;
+            $debugger->status = 1;
+        }
+
+
+        return $debugger;
+    }
+
+
 
     public function add(){
         $debugger = new Debugger();
@@ -110,7 +139,18 @@ class EcommerceSaleOrder
                 $debugger->merge_issues_from_other($validation);
             }
             else{
+
                 $this->form_data_collection();
+
+                $setting_instance = new Setting($this->assistant->crud->connection);
+                $setting_instance->update_property();
+                if (!$setting_instance->ecommerce_order_login_restriction and !$this->assistant->client->logged_user_id()){
+                    $registration = $this->customer_registration();
+                    if (!$registration->status){
+                        $debugger->merge_issues_from_other($registration);
+                        return $debugger;
+                    }
+                }
 
                 new MysqlTransaction(function ($transaction) use(&$debugger){
 
@@ -127,8 +167,14 @@ class EcommerceSaleOrder
                         $debugger->merge_issues_from_other($sale);
                     }
 
+                    if ($this->without_login){
+                        $this->assistant->client->unset_logged_user();
+                    }
+
                     if (!$debugger->issue_found()){
+
                         $debugger->status = 1;
+                        $debugger->add_property("without_login",$this->without_login);
                         $transaction->status = 1;
                         $debugger->add_message('Order done');
                     }

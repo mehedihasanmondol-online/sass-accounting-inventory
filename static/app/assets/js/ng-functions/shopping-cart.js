@@ -13,7 +13,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
 
         order:function ($event,call_back=function () {}) {
             let logged_user_type = Models.logged_user_type($rootScope);
-            if (!Models.logged_user_id($rootScope)){
+            if (!Models.logged_user_id($rootScope) && Models.software_setting_by_key("ecommerce_order_login_restriction",$rootScope)){
                 Models.notify("Your are not logged yet!. <a href='login'>Login</a> required, if you want to checkout");
                 return;
             }
@@ -84,7 +84,7 @@ Models.load_cart = function ($http,$scope,$rootScope,$location,$timeout,options 
 
             Models.request_sender($http,"post",function_name,function (response) {
                 if(response.status){
-                    if ($("[name='name']").length){
+                    if ($("[name='name']").length && !(response.without_login || 0) ){
                         $rootScope.basic_info.logged_user.name = $("[name='name']").val();
                     }
 

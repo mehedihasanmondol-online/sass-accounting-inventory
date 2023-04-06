@@ -50,8 +50,9 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     $("[name='name']").val(response.data.name);
 
                     if (response.data.last_courier) {
-                        Models.get_selectize_instance(".location-selectize").setValue(response.data.last_courier_area);
                         Models.get_selectize_instance(".courier-selectize").setValue(response.data.last_courier);
+                        Models.get_selectize_instance(".location-selectize").setValue(response.data.last_courier_area);
+
                     }
 
                     Models.init_requirement();

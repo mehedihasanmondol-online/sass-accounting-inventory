@@ -40,6 +40,7 @@ class TableDataDecoder
             "purchase_stock_reconciliation",
             "item_price_field",
             "purchase_tracking_report",
+            "ecommerce_order_login_restriction",
         );
         $this->json_params = array(
             "footer_mark",

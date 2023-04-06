@@ -148,10 +148,11 @@ class Customer extends Profile
     public function get_customer_for_order($mobile){
         $debugger = new Debugger();
         $sql = "
-        where profiles.mobile = :mobile and profiles.user_id like :user_id ";
+        where profiles.mobile = :mobile and profiles.user_id like :user_id and profiles.active != :delete ";
 
         $customer = $this->assistant->crud->retriever("profiles","user_id",$sql,array(
             ":mobile" => $mobile,
+            ":delete" => 2,
             ":user_id" => (new IdInformation())->id_type("customer")."%",
         ));
 
@@ -164,6 +165,21 @@ class Customer extends Profile
         return $debugger;
 
     }
+
+    public function get_user_id_by_mobile($mobile){
+        $sql = "
+        where profiles.mobile = :mobile and profiles.user_id like :user_id and profiles.active != :delete ";
+
+        $customer = $this->assistant->crud->retriever("profiles","user_id",$sql,array(
+            ":mobile" => $mobile,
+            ":delete" => 2,
+            ":user_id" => (new IdInformation())->id_type("customer")."%",
+        ));
+        return $customer['user_id'] ?? '';
+    }
+
+
+
 
 
     public function get_document_creator_customer($user_id){

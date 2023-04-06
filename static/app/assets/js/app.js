@@ -969,7 +969,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         },
                         onOrderButtonPress:function () {
                             $scope.$applyAsync(function () {
-                                if (!Models.logged_user_id($rootScope) && Models.ecommerce_order_login_restriction){
+                                if (!Models.logged_user_id($rootScope) && Models.software_setting_by_key("ecommerce_order_login_restriction",$rootScope)){
                                     $location.path("/login-signup/order");
                                     $rootScope.bag_close();
 

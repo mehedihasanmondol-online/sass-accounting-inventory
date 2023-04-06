@@ -787,6 +787,9 @@ Models.payment_selectize = function($http,$rootScope,options={}){
                 button_content += "</div>";
 
                 $(".auto-transaction-payment-methods").append(button_content);
+                if (api_based_banks.length){
+                    $(".auto-transaction-payment-methods-heading").removeClass("uk-hidden");
+                }
 
                 $("#page_content").on("click",".auto-payment-transaction-button",function (e) {
                     e.stopImmediatePropagation();
