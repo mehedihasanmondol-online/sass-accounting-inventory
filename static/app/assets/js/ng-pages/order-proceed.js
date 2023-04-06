@@ -31,6 +31,36 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
         }
     };
 
+    $scope.mobile_number = "";
+
+
+    $("#page_content").on("paste","#mobile_number",function () {
+        $scope.$applyAsync(function () {
+            $scope.get_customer_by_mobile();
+        })
+
+    });
+
+    $scope.get_customer_by_mobile = function(){
+        $scope.mobile_number = $("#mobile_number").val();
+        if ($scope.mobile_number.length === 11){
+            Models.request_sender($http,"get","get_customer_for_order",function (response) {
+                if (response.status){
+                    $("[name='shipping_address']").val(response.data.last_shipping_address);
+                    $("[name='name']").val(response.data.name);
+
+                    if (response.data.last_courier) {
+                        Models.get_selectize_instance(".location-selectize").setValue(response.data.last_courier_area);
+                        Models.get_selectize_instance(".courier-selectize").setValue(response.data.last_courier);
+                    }
+
+                    Models.init_requirement();
+
+                }
+            },["'"+$scope.mobile_number+"'"]);
+        }
+
+    };
     $rootScope.navigator_switch = 1;
     $rootScope.ecommerce_route = $rootScope.navigation_generator($location);
 

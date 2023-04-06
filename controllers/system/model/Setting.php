@@ -80,6 +80,7 @@ class SettingPropertyView{
     public $purchase_stock_reconciliation = true;
     public $item_price_field = true;
     public $purchase_tracking_report = true;
+    public $ecommerce_order_login_restriction = true;
 }
 
 class BranchSettingPropertyView{

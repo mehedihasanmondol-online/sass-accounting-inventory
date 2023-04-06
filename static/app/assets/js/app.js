@@ -484,6 +484,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "invoice/sale",
         "invoice/quotation",
         "bill/purchase",
+        "order-proceed",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [
@@ -968,7 +969,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         },
                         onOrderButtonPress:function () {
                             $scope.$applyAsync(function () {
-                                if (!Models.logged_user_id($rootScope)){
+                                if (!Models.logged_user_id($rootScope) && Models.ecommerce_order_login_restriction){
                                     $location.path("/login-signup/order");
                                     $rootScope.bag_close();
 

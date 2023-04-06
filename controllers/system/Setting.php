@@ -67,6 +67,7 @@ class Setting
     public $purchase_stock_reconciliation = 0;
     public $item_price_field = 1;
     public $purchase_tracking_report = 0;
+    public $ecommerce_order_login_restriction = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)

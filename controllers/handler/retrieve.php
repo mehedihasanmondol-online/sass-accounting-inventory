@@ -2048,6 +2048,10 @@
         function item_barcode_report($export=false){
             return (new ItemBarcodeReport())->get_report($export)->conclusion();
         }
+        function get_customer_for_order($mobile){
+            return (new Customer())->get_customer_for_order($mobile)->conclusion();
+        }
+
 
 
 

@@ -98,6 +98,9 @@ class Customer extends Profile
                 $this->last_courier_area = $last_invoice['courier_area'];
                 $this->last_shipping_address = $last_invoice['shipping_address'];
             }
+            else{
+                $this->last_shipping_address = $this->address;
+            }
         }
 
 
@@ -141,6 +144,27 @@ class Customer extends Profile
         ));
 
     }
+
+    public function get_customer_for_order($mobile){
+        $debugger = new Debugger();
+        $sql = "
+        where profiles.mobile = :mobile and profiles.user_id like :user_id ";
+
+        $customer = $this->assistant->crud->retriever("profiles","user_id",$sql,array(
+            ":mobile" => $mobile,
+            ":user_id" => (new IdInformation())->id_type("customer")."%",
+        ));
+
+        if ($customer){
+            $this->update_properties($customer['user_id']);
+            $debugger->data = $this->get_customer();
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+
+    }
+
 
     public function get_document_creator_customer($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerDocumentCreatorView());

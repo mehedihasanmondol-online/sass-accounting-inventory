@@ -12,22 +12,29 @@
                     <form class="payment-form checkout-form" id="form" data-ng-submit="submit($event)">
                         <div ng-if="ecommerce_cart_loaded" ng-include="'templates/app/body-parts/cart-items.html?version=((AppVersion))'"  class="uk-margin-medium-bottom"></div>
                         <div class="uk-grid" data-uk-grid-margin="" ng-if="ecommerce_cart_loaded && cart.length" ng-init="order_proceed_init()">
+                            <div class="uk-width-medium-1-1" ng-if="!basic_info.logged_user_id">
+                                <label for="mobile_number">Mobile number</label>
+                                <input class="md-input" name="mobile" id="mobile_number" data-ng-keyup="get_customer_by_mobile()" autocomplete="off">
+                            </div>
                             <div class="uk-width-medium-1-1" ng-if="basic_info.logged_user.name == basic_info.logged_user.mobile">
                                 <label for="name">Your name</label>
                                 <input class="md-input" name="name" required id="name" >
                             </div>
+
                             <div class="uk-width-medium-1-1">
                                 <label for="shipping_address">Shipping address</label>
                                 <textarea class="md-input" name="shipping_address" required id="shipping_address" ></textarea>
                             </div>
                             <div class="uk-width-medium-1-2">
+                                <label>Courier</label>
                                 <select class="courier-selectize uk-margin-small-left " name="courier">
-                                    <option value="">Courier</option>
+                                    <option value="">Select courier</option>
                                 </select>
                             </div>
                             <div class="uk-width-medium-1-2">
+                                <label>Location</label>
                                 <select name="area" class="location-selectize">
-                                    <option value="">Location</option>
+                                    <option value="">Select location</option>
                                 </select>
                             </div>
                             <div class="uk-width-medium-1-2">
