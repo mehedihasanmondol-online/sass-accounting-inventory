@@ -80,6 +80,25 @@ class PurchaseDraftClone
         $this->create();
 
     }
+    
+    public function copy_Purchase_custom_field_table(){
+        $Purchase_instance = new PurchaseCustomField($this->assistant->crud->connection);
+        $Purchase_draft_instance = new PurchaseDraftCustomField($this->assistant->crud->connection);
+        $Purchase_instance->update_properties($this->Purchase_document_id);
+        foreach (get_object_vars(new \App\PurchaseDraftCustomField\Model\PurchaseDraftCustomFieldCopyView()) as $key => $value){
+            if ($value){
+                $Purchase_draft_instance->$key = $Purchase_instance->$key;
+            }
+        }
+        $Purchase_draft_instance->document_id = $this->document_id;
+
+        if ($Purchase_instance->assigned){
+            $Purchase_draft_instance->create();
+        }
+
+
+    }
+    
 
 
     public function copy_purchase_items_table(){
@@ -162,6 +181,7 @@ class PurchaseDraftClone
 
                 /// save information
                 $this->copy_Purchase_table();
+                $this->copy_Purchase_custom_field_table();
                 $this->copy_purchase_items_table();
                 $this->copy_coordinator_table();
                 $this->copy_support_image_table();

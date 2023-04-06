@@ -10,6 +10,7 @@ class PurchaseCustomField
 {
     public $model;
     public $assistant;
+    public $assigned = 0;
 
     use \App\PurchaseCustomField\Model\PurchaseCustomFieldTrait;
 
@@ -19,6 +20,26 @@ class PurchaseCustomField
 
         $this->model = new App\PurchaseCustomField\Model\PurchaseCustomField();
         $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseCustomField\Model\PurchaseCustomFieldView());
+        $sql = "
+        where bill_purchase_custom_fields.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("bill_purchase_custom_fields",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+
+        return true;
+
     }
 
     public function create(){

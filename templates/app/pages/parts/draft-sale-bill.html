@@ -1231,6 +1231,29 @@
 
                 {{/ifCond}}
 
+                {{#if software_info.purchase_tracking_report}}
+                <div class="uk-width-medium-1-4">
+                    <label>CTN number.</label>
+                    <input type="text" class="md-input" name="ctn_number"  value="{{ctn_number}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Shipping mark</label>
+                    <input type="text" class="md-input" name="shipping_mark"  value="{{shipping_mark}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Weight</label>
+                    <input type="text" class="md-input" name="weight"  value="{{weight}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>CMB</label>
+                    <input type="text" class="md-input" name="cmb"  value="{{cmb}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Tracking number</label>
+                    <input type="text" class="md-input" name="tracking_number"  value="{{tracking_number}}">
+                </div>
+                {{/if}}
+
 
 
 

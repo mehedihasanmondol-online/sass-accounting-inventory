@@ -151,8 +151,18 @@ class PurchaseDraft extends Purchase
         $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
+        $extra_fields = array(
+            "ctn_number" => "",
+            "shipping_mark" => "",
+            "weight" => "",
+            "cmb" => "",
+            "tracking_number" => "",
+        );
+        if ($this->settings->purchase_tracking_report){
+            $extra_fields = array_merge($extra_fields,(new PurchaseDraftCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
+        }
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions);
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions,$extra_fields);
 
 
     }

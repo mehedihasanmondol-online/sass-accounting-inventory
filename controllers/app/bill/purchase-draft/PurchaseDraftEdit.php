@@ -356,6 +356,32 @@ class PurchaseDraftEdit
             $coordinator_instance->create();
         }
     }
+    public function save_custom_fields(){
+        $custom_field_instance = new PurchaseDraftCustomField($this->assistant->crud->connection);
+        $custom_field_instance->ctn_number = $_REQUEST['ctn_number'] ?? '';
+        $custom_field_instance->shipping_mark = $_REQUEST['shipping_mark'] ?? '';
+        $custom_field_instance->weight = $_REQUEST['weight'] ?? '';
+        $custom_field_instance->cmb = $_REQUEST['cmb'] ?? '';
+        $custom_field_instance->tracking_number = $_REQUEST['tracking_number'] ?? '';
+        $custom_field_instance->document_id = $this->document_id;
+        $custom_field_instance->create();
+
+    }
+
+    public function edit_custom_fields(){
+        return $this->assistant->crud->modifier("bill_draft_purchase_custom_fields","where document_id = :document_id",array(
+            "updates" => array(
+                "ctn_number" => $_REQUEST['ctn_number'] ?? '',
+                "shipping_mark" => $_REQUEST['shipping_mark'] ?? '',
+                "weight" => $_REQUEST['weight'] ?? '',
+                "cmb" => $_REQUEST['cmb'] ?? '',
+                "tracking_number" => $_REQUEST['tracking_number'] ?? '',
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
 
 
     public function edit_self(){
@@ -392,6 +418,23 @@ class PurchaseDraftEdit
 
                 /// save draft Purchase information
                 $this->edit_self();
+
+                if ($this->settings->purchase_tracking_report and (
+                        $_REQUEST['ctn_number']
+                        or $_REQUEST['shipping_mark']
+                        or $_REQUEST['cmb']
+                        or $_REQUEST['weight']
+                        or $_REQUEST['tracking_number']
+                    ) ){
+
+                    if ((new PurchaseDraftCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id)){
+                        $this->edit_custom_fields();
+                    }
+                    else{
+                        $this->save_custom_fields();
+                    }
+
+                }
 
                 //remove before items
                 $this->remove_before_items();
