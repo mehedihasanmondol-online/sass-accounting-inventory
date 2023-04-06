@@ -253,6 +253,8 @@ class PurchaseItem
         $weight = $requirement['weight'] ?? '';
         $tracking_number = $requirement['tracking_number'] ?? '';
 
+        $status = $requirement['status'] ?? 'all';
+
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
         $settings->update_property();
@@ -415,6 +417,7 @@ class PurchaseItem
 
         $invoice_total = 0;
         foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['mark'] = 0;
             if ($date_type == 'issue_date'){
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['issue_date']);
             }
@@ -425,6 +428,13 @@ class PurchaseItem
             $debugger->data[$index]['rate'] = $this->assistant->number->amount($item['rate'],2);
             $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total'],2);
             $debugger->data[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+
+            if ($status == 'all'){
+
+                $debugger->data[$index]['mark'] = $item['delivered_quantity'] == $item['flat_quantity'] ? 1 : 0;
+
+            }
+
             $invoice_total += $debugger->data[$index]['line_total'];
 
         }

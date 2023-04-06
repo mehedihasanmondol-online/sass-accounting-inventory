@@ -2060,3 +2060,9 @@ footer li a {
 .qrcode img {
 	padding: 8px;
 }
+.marked-row:nth-of-type(odd) {
+	background: #ffffc2 !important;
+}
+.marked-row:nth-of-type(even) {
+	background: #d9d983;
+}

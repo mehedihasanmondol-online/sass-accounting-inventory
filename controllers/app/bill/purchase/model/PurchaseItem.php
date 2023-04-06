@@ -158,5 +158,7 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
         $this->line_total = "bill_purchase_items.line_total";
         $this->document_id = "bill_purchase_items.document_id";
         $this->quantity = "bill_purchase_items.quantity";
+        $this->delivered_quantity = "bill_purchase_items.delivered_quantity";
+        $this->flat_quantity = "bill_purchase_items.flat_quantity";
     }
 }

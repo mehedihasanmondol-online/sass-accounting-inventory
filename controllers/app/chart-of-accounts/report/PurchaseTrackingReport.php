@@ -29,6 +29,7 @@ class PurchaseTrackingReport
     public $weight = "";
     public $cmb = "";
     public $tracking_number = "";
+    public $status = "";
 
     public function __construct($connection = null)
     {
@@ -79,6 +80,7 @@ class PurchaseTrackingReport
         $this->weight = $_REQUEST['weight'] ?? $this->weight;
         $this->cmb = $_REQUEST['cmb'] ?? $this->cmb;
         $this->tracking_number = $_REQUEST['tracking_number'] ?? $this->tracking_number;
+        $this->status = $_REQUEST['status'] ?? $this->status;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -136,11 +138,11 @@ class PurchaseTrackingReport
                 $report_info_array[] = "Supplier: ".$profile->name;
             }
 
-            $extra_fields = array("ctn_number","shipping_mark","cmb","weight","tracking_number");
+            $extra_fields = array("ctn_number","shipping_mark","cmb","weight","tracking_number","status");
             foreach ($extra_fields as $extra_field){
                 if ($_REQUEST[$extra_field]){
-                    $report_info .= "<p>".(new StringAction())->readable_text($extra_field).": ".$_REQUEST[$extra_field];
-                    $report_info_array[] = (new StringAction())->readable_text($extra_field).": ".$_REQUEST[$extra_field];
+                    $report_info .= "<p>".(new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
+                    $report_info_array[] = (new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
                 }
             }
 
@@ -184,6 +186,7 @@ class PurchaseTrackingReport
                 "tracking_number" => $this->tracking_number,
                 "cmb" => $this->cmb,
                 "weight" => $this->weight,
+                "status" => $this->status,
             ));
 
 

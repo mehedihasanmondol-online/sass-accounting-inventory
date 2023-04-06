@@ -184,6 +184,14 @@
                 </div>
                 {{/if}}
 
+                <div class="uk-text-bold">
+                    <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
+                </div>
+                {{#ifCond memo_number '!==' ''}}
+                <div class="">
+                    <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
+                </div>
+                {{/ifCond}}
 
 
                 {{#ifCond document_type '==' 2}}
@@ -248,14 +256,7 @@
 
 
 
-                <div class="uk-text-bold">
-                    <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
-                </div>
-                {{#ifCond memo_number '!==' ''}}
-                <div class="">
-                    <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
-                </div>
-                {{/ifCond}}
+
 
 
                 {{#ifCond document_type '==' '1'}}

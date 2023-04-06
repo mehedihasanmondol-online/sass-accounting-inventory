@@ -208,6 +208,27 @@ app.register.controller("purchase_tracking_report",['$scope','$http','$rootScope
                                 $scope.date_range_end_date = response.data.end_date;
                             }
 
+                            Models.custom_selectize(".status-selectize",{
+                                options:[
+                                    {
+                                        label:"Delivered",
+                                        value:'delivered',
+                                    },
+                                    {
+                                        label:"Pending",
+                                        value:'pending',
+                                    },
+                                    {
+                                        label:"All",
+                                        value:'all',
+                                    },
+
+                                ],
+                                onInitialize:function () {
+                                    this.setValue('all');
+                                },
+                            });
+
                             Models.date_type_selectize();
 
                             Models.date_shortcut_of_report(function () {

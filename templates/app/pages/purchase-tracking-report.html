@@ -17,6 +17,7 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
+
                         <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
 
                             <select class="report-branch-selectize double-selectize-height" name="branch_id">
@@ -71,6 +72,7 @@
                                 </select>
                             </div>
                         </div>
+
                         <div class="uk-width-medium-1-4">
                             <label>CTN</label>
                             <input name="ctn_number" class="md-input">
@@ -90,6 +92,12 @@
                         <div class="uk-width-medium-1-4">
                             <label>Tracking number</label>
                             <input name="tracking_number" class="md-input">
+                        </div>
+
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Status">
+                            <select class="status-selectize" name="status">
+                                <option value="">Status</option>
+                            </select>
                         </div>
 
 
@@ -170,6 +178,7 @@
                             <thead>
                             <tr>
                                 <th>Date</th>
+                                <th>Bill</th>
                                 <th>CTN NO.</th>
                                 <th>Shipping mark</th>
                                 <th>Item name</th>
@@ -228,8 +237,9 @@
 
 <script class="row-template" type="row-template">
     {{#each this}}
-    <tr class="data-row">
+    <tr class="data-row {{#if mark}} marked-row{{/if}}" >
         <td>{{time}}</td>
+        <td><a href="bill/purchase/{{document_id}}" target="_blank">{{document_member_id}}</a></td>
         <td>{{ctn_number}}</td>
         <td>{{shipping_mark}}</td>
         <td>{{item_name}}</td>
