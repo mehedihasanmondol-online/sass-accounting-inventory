@@ -215,6 +215,34 @@
                         <span class="uk-text-muted  uk-text-bold">IND date:</span> {{ind_date}}
                     </div>
                     {{/ifCond}}
+                    {{#if software_info.purchase_tracking_report}}
+                        {{#ifCond ctn_number '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">CTN Number:</span> {{ctn_number}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond shipping_mark '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">Shipping mark:</span> {{shipping_mark}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond weight '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">Weight:</span> {{weight}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond cmb '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">CMB:</span> {{cmb}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond tracking_number '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">Tracking Number:</span> {{tracking_number}}
+                        </div>
+                        {{/ifCond}}
+
+                    {{/if}}
 
                 {{/ifCond}}
 
@@ -2352,6 +2380,30 @@
                     <input name="ind_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
 
+                {{#if software_info.purchase_tracking_report}}
+                <div class="uk-width-medium-1-4">
+                    <label>CTN number.</label>
+                    <input type="text" class="md-input" name="ctn_number" >
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Shipping mark</label>
+                    <input type="text" class="md-input" name="shipping_mark" >
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Weight</label>
+                    <input type="text" class="md-input" name="weight" >
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>CMB</label>
+                    <input type="text" class="md-input" name="cmb" >
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Tracking number</label>
+                    <input type="text" class="md-input" name="tracking_number" >
+                </div>
+
+                {{/if}}
+
 
                 {{/ifCond}}
 
@@ -2463,6 +2515,7 @@
 
                 {{#ifCond document_type_option '==' 6}}
 
+                {{#if lc_available}}
                 <div class="uk-width-medium-3-10">
                     <label>LC number</label>
                     <input name="lc_number" class="md-input" value="{{lc_number}}">
@@ -2481,6 +2534,31 @@
                     <label>IND date</label>
                     <input name="ind_date" class="md-input" value="{{ind_raw_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
+                {{/if}}
+
+                {{#if software_info.purchase_tracking_report}}
+                <div class="uk-width-medium-1-4">
+                    <label>CTN number.</label>
+                    <input type="text" class="md-input" name="ctn_number"  value="{{ctn_number}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Shipping mark</label>
+                    <input type="text" class="md-input" name="shipping_mark"  value="{{shipping_mark}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Weight</label>
+                    <input type="text" class="md-input" name="weight"  value="{{weight}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>CMB</label>
+                    <input type="text" class="md-input" name="cmb"  value="{{cmb}}">
+                </div>
+                <div class="uk-width-medium-1-4">
+                    <label>Tracking number</label>
+                    <input type="text" class="md-input" name="tracking_number"  value="{{tracking_number}}">
+                </div>
+                {{/if}}
+
 
 
                 {{/ifCond}}
@@ -2669,30 +2747,6 @@
                     <label>Extra cost</label>
                     <input type="tel" class="md-input" name="extra_cost[]" >
                 </div>
-                {{/if}}
-
-                {{#if software_info.purchase_tracking_report}}
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>CTN number.</label>
-                    <input type="text" class="md-input" name="ctn_number[]" >
-                </div>
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>Shipping mark</label>
-                    <input type="text" class="md-input" name="shipping_mark[]" >
-                </div>
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>Weight</label>
-                    <input type="text" class="md-input" name="weight[]" >
-                </div>
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>CMB</label>
-                    <input type="text" class="md-input" name="cmb[]" >
-                </div>
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>Tracking number</label>
-                    <input type="text" class="md-input" name="tracking_number[]" >
-                </div>
-
                 {{/if}}
 
                 {{/ifCond}}

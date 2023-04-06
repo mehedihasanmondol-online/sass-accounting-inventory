@@ -313,13 +313,23 @@ class Purchase
         else{
             $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($purchase_document->receiver_id,$purchase_document->creator_id,$purchase_document->check_user_id,"",$purchase_document->branch_id);
 
+            $extra_fields = array(
+                "ctn_number" => "",
+                "shipping_mark" => "",
+                "weight" => "",
+                "cmb" => "",
+                "tracking_number" => "",
+            );
+            if ($this->settings->purchase_tracking_report){
+                $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
+            }
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
                 $purchase_document),
                 get_object_vars($purchase_document_custom_property_view),
                 $maintainer_info,
                 $this->document_change_view_data($document_id),
                 $document_action_instance->get_action_data(),
-                $document_action_permissions);
+                $document_action_permissions,$extra_fields);
         }
 
         return $result;
@@ -609,11 +619,7 @@ class Purchase
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $item_extra_costs = $_REQUEST['extra_cost'] ?? array();
-        $item_ctn_numbers = $_REQUEST['ctn_number'] ?? array();
-        $item_shipping_marks = $_REQUEST['shipping_mark'] ?? array();
-        $item_weights = $_REQUEST['weight'] ?? array();
-        $item_cmbs = $_REQUEST['cmb'] ?? array();
-        $item_tracking_numbers = $_REQUEST['tracking_number'] ?? array();
+
 
         $warranty_days = $_REQUEST['warranty_day'] ?? array();
 
@@ -673,13 +679,6 @@ class Purchase
                 "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
                 "extra_cost" => $item_extra_costs[$index],
-
-                "ctn_number" => $item_ctn_numbers[$index],
-                "shipping_mark" => $item_shipping_marks[$index],
-                "weight" => $item_weights[$index],
-                "cmb" => $item_cmbs[$index],
-                "tracking_number" => $item_tracking_numbers[$index],
-
 
                 "warranty_switch" => $filter['warranty_switch'],
                 "default_unit_id" => $filter['default_unit_id'],
@@ -983,7 +982,6 @@ class Purchase
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_item_instance_warranty_serial = new PurchaseItemWarrantySerial($this->assistant->crud->connection);
         $purchase_item_instance->document_id = $this->document_id;
-        $custom_field_instance = new PurchaseItemCustomField($this->assistant->crud->connection);
 
         foreach ($this->items as $item){
             $purchase_item_instance->branch_item_id = $item['branch_item_id'];
@@ -1017,17 +1015,6 @@ class Purchase
 
             }
 
-            if ($this->settings->purchase_tracking_report){
-                $custom_field_instance->ctn_number = $item['ctn_number'];
-                $custom_field_instance->shipping_mark = $item['shipping_mark'];
-                $custom_field_instance->weight = $item['weight'];
-                $custom_field_instance->cmb = $item['cmb'];
-                $custom_field_instance->tracking_number = $item['tracking_number'];
-                $custom_field_instance->document_item_row_id = $purchase_item_instance->id;
-                $custom_field_instance->create();
-            }
-
-
             if ($this->settings->invoice_optional_inputs['last_purchase_cost']){
                 $last_purchase_extra_cost = 0;
                 if ($item['extra_cost']){
@@ -1052,6 +1039,18 @@ class Purchase
             $coordinator_instance->coordinator = $coordinator_id;
             $coordinator_instance->create();
         }
+    }
+
+    public function save_custom_fields(){
+        $custom_field_instance = new PurchaseCustomField($this->assistant->crud->connection);
+        $custom_field_instance->ctn_number = $_REQUEST['ctn_number'] ?? '';
+        $custom_field_instance->shipping_mark = $_REQUEST['shipping_mark'] ?? '';
+        $custom_field_instance->weight = $_REQUEST['weight'] ?? '';
+        $custom_field_instance->cmb = $_REQUEST['cmb'] ?? '';
+        $custom_field_instance->tracking_number = $_REQUEST['tracking_number'] ?? '';
+        $custom_field_instance->document_id = $this->document_id;
+        $custom_field_instance->create();
+
     }
 
     public function lc_last_update(){
@@ -1154,6 +1153,10 @@ class Purchase
 
                 /// save bill purchase information
                 $this->create();
+
+                if($this->settings->purchase_tracking_report){
+                    $this->save_custom_fields();
+                }
 
                 (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
@@ -1366,6 +1369,22 @@ class Purchase
             )
         ));
     }
+
+    public function edit_custom_fields(){
+        return $this->assistant->crud->modifier("bill_purchase_custom_fields","where document_id = :document_id",array(
+            "updates" => array(
+                "ctn_number" => $_REQUEST['ctn_number'] ?? '',
+                "shipping_mark" => $_REQUEST['shipping_mark'] ?? '',
+                "weight" => $_REQUEST['weight'] ?? '',
+                "cmb" => $_REQUEST['cmb'] ?? '',
+                "tracking_number" => $_REQUEST['tracking_number'] ?? '',
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+
     public function remove_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         return $coordinator_instance->remove_coordinators($this->document_id);
@@ -1396,6 +1415,23 @@ class Purchase
 
                 /// update invoice sale information
                 $this->edit_basic();
+                if ($this->settings->purchase_tracking_report and (
+                    $_REQUEST['ctn_number']
+                    or $_REQUEST['shipping_mark']
+                    or $_REQUEST['cmb']
+                    or $_REQUEST['weight']
+                    or $_REQUEST['tracking_number']
+                    ) ){
+
+                    if ((new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id)){
+                        $this->edit_custom_fields();
+                    }
+                    else{
+                        $this->save_custom_fields();
+                    }
+
+                }
+
                 (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs

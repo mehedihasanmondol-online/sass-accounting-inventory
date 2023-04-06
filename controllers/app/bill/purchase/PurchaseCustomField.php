@@ -1,0 +1,42 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/17/2021
+ * Time: 9:04 AM
+ */
+
+class PurchaseCustomField
+{
+    public $model;
+    public $assistant;
+
+    use \App\PurchaseCustomField\Model\PurchaseCustomFieldTrait;
+
+
+    public function __construct($connection = null)
+    {
+
+        $this->model = new App\PurchaseCustomField\Model\PurchaseCustomField();
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function create(){
+        $create = $this->assistant->crud->creator("bill_purchase_custom_fields",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $this->id = $this->assistant->crud->last_insert_id();
+        return $create;
+    }
+
+    public function get_purchase_custom_fields($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseCustomField\Model\PurchaseCustomFieldView());
+
+        $sql = "
+        where bill_purchase_custom_fields.document_id = :document_id ";
+        $data = array(
+            ":document_id" => $document_id
+        );
+
+        return $this->assistant->crud->retriever("bill_purchase_custom_fields",$columns,$sql,$data);
+    }
+
+}

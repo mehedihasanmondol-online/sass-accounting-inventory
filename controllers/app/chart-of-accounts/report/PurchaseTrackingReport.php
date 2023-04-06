@@ -132,21 +132,16 @@ class PurchaseTrackingReport
             if ($this->receiver_id){
                 $profile->update_properties($this->receiver_id);
 
-                $report_info .= "<p>Customer: ".$profile->name;
-                $report_info_array[] = "Customer: ".$profile->name;
+                $report_info .= "<p>Supplier: ".$profile->name;
+                $report_info_array[] = "Supplier: ".$profile->name;
             }
 
-            if ($this->sale_person_id){
-                $profile->update_properties($this->sale_person_id);
-
-                $report_info .= "<p>Sale reference: ".$profile->name;
-                $report_info_array[] = "Sale reference: ".$profile->name;
-            }
-            if ($this->doctor_id){
-                $profile->update_properties($this->doctor_id);
-
-                $report_info .= "<p>Doctor: ".$profile->name;
-                $report_info_array[] = "Doctor: ".$profile->name;
+            $extra_fields = array("ctn_number","shipping_mark","cmb","weight","tracking_number");
+            foreach ($extra_fields as $extra_field){
+                if ($_REQUEST[$extra_field]){
+                    $report_info .= "<p>".(new StringAction())->readable_text($extra_field).": ".$_REQUEST[$extra_field];
+                    $report_info_array[] = (new StringAction())->readable_text($extra_field).": ".$_REQUEST[$extra_field];
+                }
             }
 
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");

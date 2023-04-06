@@ -284,7 +284,7 @@ class PurchaseItem
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.category_id 
         
-        left join bill_purchase_item_custom_fields on bill_purchase_item_custom_fields.document_item_row_id = bill_purchase_items.id 
+        left join bill_purchase_custom_fields on bill_purchase_custom_fields.document_id = bill_purchases.document_id 
         
         $join_sql
         
@@ -376,28 +376,28 @@ class PurchaseItem
 
         }
         if ($ctn_number){
-            $sql .= " and bill_purchase_item_custom_fields.ctn_number like :ctn_number ";
+            $sql .= " and bill_purchase_custom_fields.ctn_number like :ctn_number ";
             $data[':ctn_number'] = "%".$ctn_number."%";
 
         }
         if ($shipping_mark){
-            $sql .= " and bill_purchase_item_custom_fields.shipping_mark like :shipping_mark ";
+            $sql .= " and bill_purchase_custom_fields.shipping_mark like :shipping_mark ";
             $data[':shipping_mark'] = "%".$shipping_mark."%";
 
         }
         if ($weight){
-            $sql .= " and bill_purchase_item_custom_fields.weight like :weight ";
+            $sql .= " and bill_purchase_custom_fields.weight like :weight ";
             $data[':weight'] = "%".$weight."%";
 
         }
         if ($cmb){
-            $sql .= " and bill_purchase_item_custom_fields.cmb like :cmb ";
+            $sql .= " and bill_purchase_custom_fields.cmb like :cmb ";
             $data[':cmb'] = "%".$cmb."%";
 
         }
 
         if ($tracking_number){
-            $sql .= " and bill_purchase_item_custom_fields.tracking_number like :tracking_number ";
+            $sql .= " and bill_purchase_custom_fields.tracking_number like :tracking_number ";
             $data[':tracking_number'] = "%".$tracking_number."%";
 
         }

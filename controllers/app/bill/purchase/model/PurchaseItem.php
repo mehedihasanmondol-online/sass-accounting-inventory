@@ -145,11 +145,11 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
     public $model_number = "items.model_number";
     public $parts_number = "items.parts_number";
     public $style = "items.style";
-    public $ctn_number = "bill_purchase_item_custom_fields.ctn_number";
-    public $shipping_mark = "bill_purchase_item_custom_fields.shipping_mark";
-    public $weight = "bill_purchase_item_custom_fields.weight";
-    public $cmb = "bill_purchase_item_custom_fields.cmb";
-    public $tracking_number = "bill_purchase_item_custom_fields.tracking_number";
+    public $ctn_number = "bill_purchase_custom_fields.ctn_number";
+    public $shipping_mark = "bill_purchase_custom_fields.shipping_mark";
+    public $weight = "bill_purchase_custom_fields.weight";
+    public $cmb = "bill_purchase_custom_fields.cmb";
+    public $tracking_number = "bill_purchase_custom_fields.tracking_number";
 
 
     public function __construct()
