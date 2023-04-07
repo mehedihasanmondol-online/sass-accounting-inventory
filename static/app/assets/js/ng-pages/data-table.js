@@ -2473,6 +2473,23 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         });
 
                                     }
+                                    else if(page_name === 'bank-cashes'){
+                                        let mark_template = $(".total-bank-balance-template").html();
+                                        let total_balance = 0;
+                                        table.ajax.json().data.forEach(function (item) {
+                                            total_balance += Number(item.balance);
+                                        });
+
+                                        let button_html = Models.compiler(mark_template,{
+                                            total_balance
+                                        });
+                                        $("#dt_tableHeeshab tfoot").empty();
+                                        if (table.ajax.json().data.length){
+                                            $("#dt_tableHeeshab tfoot").append(button_html);
+                                        }
+
+
+                                    }
 
                                     if (page_name === "registration-requests"){
                                         let clipboard = new ClipboardJS('.copy-btn');
