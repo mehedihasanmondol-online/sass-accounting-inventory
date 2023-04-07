@@ -4,9 +4,9 @@ app.register.controller("customer_statement_report",['$scope','$http','$rootScop
     $scope.loading = true;
     $scope.load_status = 0;
     $scope.page_permission = 1;
-
     $scope.account_id = $routeParams.account_id || null;
     Models.get_basic_info($http,$rootScope,function () {
+
         if ($scope.account_id){
             $scope.loading = 0;
             $scope.load_status = 1;

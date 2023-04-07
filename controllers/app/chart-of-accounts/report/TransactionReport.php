@@ -31,7 +31,8 @@ class TransactionReport
 
     public $settings;
     public $limit = 200;
-    public $party_statement_report = 0;
+    public $customer_statement_report = 0;
+    public $supplier_statement_report = 0;
 
 
     public function __construct($connection = null)
@@ -198,10 +199,15 @@ class TransactionReport
             $this->account_ids = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label($this->report_tag));
         }
 
-        if (isset($_REQUEST['party_statement_report'])){
+        if (isset($_REQUEST['customer_statement_report'])){
             $this->limit = 0;
-            $this->party_statement_report = 1;
+            $this->customer_statement_report = 1;
         }
+        elseif (isset($_REQUEST['supplier_statement_report'])){
+            $this->limit = 0;
+            $this->supplier_statement_report = 1;
+        }
+
 
 
 
@@ -504,7 +510,7 @@ class TransactionReport
                 $report_info_array[] = "Branch: All";
             }
 
-            if (!$this->party_statement_report) {
+            if (!$this->customer_statement_report and !$this->supplier_statement_report) {
                 $report_info .= "<p>Report type: " . $string_instance->readable_text($this->transaction_method);
                 $report_info_array[] = "Report type: " . $string_instance->readable_text($this->transaction_method);
             }
@@ -514,14 +520,23 @@ class TransactionReport
             if ($this->user_ids){
                 $profile_instance->update_properties($this->user_ids[0]);
 
-                $report_info .= "<p>".($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
-                $report_info_array[] = ($this->party_statement_report ? "Party" : "Contact").": ".$profile_instance->name;
+                if ($this->customer_statement_report){
+                    $report_info .= "<p>".($this->customer_statement_report ? "Customer" : "Contact").": ".$profile_instance->name;
+                    $report_info_array[] = ($this->customer_statement_report ? "Customer" : "Contact").": ".$profile_instance->name;
+
+                }
+                elseif ($this->supplier_statement_report){
+                    $report_info .= "<p>".($this->supplier_statement_report ? "Supplier" : "Contact").": ".$profile_instance->name;
+                    $report_info_array[] = ($this->supplier_statement_report ? "Supplier" : "Contact").": ".$profile_instance->name;
+
+                }
+
                 $user_name = $profile_instance->name;
             }
 
             $debugger->add_property("user",$user_name);
 
-            if (!$this->party_statement_report){
+            if (!$this->customer_statement_report and !$this->supplier_statement_report){
                 if (count($this->account_ids) == 1){
                     $account_head_instance = new AccountHead($this->assistant->crud->connection);
                     $account_head_instance->update_properties($this->account_ids[0]);
@@ -574,8 +589,11 @@ class TransactionReport
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
 
-                    if ($this->party_statement_report){
-                        $report_title = "Party report";
+                    if ($this->customer_statement_report or $this->supplier_statement_report){
+                        $report_title = "Customer report";
+                        if ($this->supplier_statement_report){
+                            $report_title = "Supplier report";
+                        }
 
                         $excel_rows[] = array("simple_row" => $report_title." report");
                         $excel_rows[] = array("general_row" => array(
@@ -584,16 +602,27 @@ class TransactionReport
                         foreach ($arranged_data as $item){
                             $excel_rows[] = array("simple_row" => '');
 
-//                            $excel_rows[] = array("simple_row" => $item['account_name']);
-//                            $excel_rows[] = array("simple_row" => $item['path']);
-                            $excel_rows[] = array(
-                                "general_row" => array(
-                                    "Starting balance" , "",
-                                    $item['subjective_starting_balance'],
-                                    "" , $item['starting_debit'],$item['starting_credit'],$item['starting_balance']
+                            if ($this->supplier_statement_report){
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Starting balance" , "",
+                                        $item['subjective_starting_balance'],
+                                        "" , $item['starting_credit'],$item['starting_debit'],$item['starting_balance']
 
-                                )
-                            );
+                                    )
+                                );
+                            }
+                            else{
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Starting balance" , "",
+                                        $item['subjective_starting_balance'],
+                                        "" , $item['starting_debit'],$item['starting_credit'],$item['starting_balance']
+
+                                    )
+                                );
+                            }
+
                             $rows = array();
                             foreach ($item['rows'] as $entry){
                                 $debit = "";
@@ -605,26 +634,50 @@ class TransactionReport
                                     $credit = $entry['amount'];
                                 }
 
-                                $update_entry = array(
-                                    "date" => $entry['time'],
-                                    "description" => $entry['description'],
-                                    "quantity" => $entry['subjective_amount'],
-                                    "unit_price" => $entry['unit_amount'],
-                                    "total_price" => $debit,
-                                    "received" => $credit,
-                                    "line_balance" => $entry['line_balance'],
-                                );
+                                if ($this->supplier_statement_report){
+                                    $update_entry = array(
+                                        "date" => $entry['time'],
+                                        "description" => $entry['description'],
+                                        "quantity" => $entry['subjective_amount'],
+                                        "unit_price" => $entry['unit_amount'],
+                                        "total_price" => $credit,
+                                        "given" => $debit,
+                                        "line_balance" => $entry['line_balance'],
+                                    );
+                                }
+                                else{
+                                    $update_entry = array(
+                                        "date" => $entry['time'],
+                                        "description" => $entry['description'],
+                                        "quantity" => $entry['subjective_amount'],
+                                        "unit_price" => $entry['unit_amount'],
+                                        "total_price" => $debit,
+                                        "received" => $credit,
+                                        "line_balance" => $entry['line_balance'],
+                                    );
+                                }
 
                                 $rows[] = $update_entry;
 
                             }
                             $excel_rows[] = $rows;
                             $excel_rows[] = array("simple_row" => '');
-                            $excel_rows[] = array(
-                                "general_row" => array(
-                                    "Totals","" , $item['subjective_ending_balance'],"" , $item['ending_debit'],$item['ending_credit'],$item['ending_balance']
-                                )
-                            );
+                            if ($this->supplier_statement_report){
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Totals","" , $item['subjective_ending_balance'],"" , $item['ending_credit'],$item['ending_debit'],$item['ending_balance']
+                                    )
+                                );
+                            }
+                            else{
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Totals","" , $item['subjective_ending_balance'],"" , $item['ending_debit'],$item['ending_credit'],$item['ending_balance']
+                                    )
+                                );
+                            }
+
+
 
                             $excel_rows[] = array("simple_row" => '');
 

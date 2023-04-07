@@ -10,7 +10,7 @@ class Menu
 {
     public $assistant;
     public $first_stage_ids = array(95,42,93,99,100,105,157,172,179,190);
-    public $second_stage_ids = array(263,264,265,266,267);
+    public $second_stage_ids = array(263,264,265,266,267,271,272);
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -1577,7 +1577,7 @@ class Menu
             array(
                 "id" => 178,
                 "menu_name" => "To be received",
-                "parent_id" => 105,
+                "parent_id" => 271,
                 "link" => "customer-balance-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
@@ -1589,9 +1589,39 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 271,
+                "menu_name" => "Customer",
+                "parent_id" => 105,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 272,
+                "menu_name" => "Supplier",
+                "parent_id" => 105,
+                "link" => "#",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+
+            array(
                 "id" => 189,
                 "menu_name" => "To be paid out",
-                "parent_id" => 105,
+                "parent_id" => 272,
                 "link" => "supplier-balance-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
@@ -1605,7 +1635,7 @@ class Menu
             array(
                 "id" => 246,
                 "menu_name" => "Patient",
-                "parent_id" => 105,
+                "parent_id" => 271,
                 "link" => "patient-report/statement",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
@@ -1619,9 +1649,9 @@ class Menu
 
             array(
                 "id" => 187,
-                "menu_name" => "Customer statement",
-                "parent_id" => 105,
-                "link" => "customer-statement-report",
+                "menu_name" => "Accounts",
+                "parent_id" => 271,
+                "link" => "customer-accounts-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1633,9 +1663,9 @@ class Menu
             ),
             array(
                 "id" => 257,
-                "menu_name" => "Party statement",
-                "parent_id" => 105,
-                "link" => "party-statement-report",
+                "menu_name" => "Statement",
+                "parent_id" => 271,
+                "link" => "customer-statement-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1645,6 +1675,35 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 188,
+                "menu_name" => "Accounts",
+                "parent_id" => 272,
+                "link" => "supplier-accounts-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 273,
+                "menu_name" => "Statement",
+                "parent_id" => 272,
+                "link" => "supplier-statement-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
             array(
                 "id" => 270,
                 "menu_name" => "Purchase tracking",
@@ -1661,20 +1720,7 @@ class Menu
             ),
 
 
-            array(
-                "id" => 188,
-                "menu_name" => "Supplier statement",
-                "parent_id" => 105,
-                "link" => "supplier-statement-report",
-                "icon" => "<i class='material-icons'>timeline</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
             array(
                 "id" => 186,
                 "menu_name" => "Sales tax",
@@ -2481,7 +2527,7 @@ class Menu
             }
         }
         if (!$setting_instance->party_statement_report){
-            $index = $array_instance->index_number_in_array($list,"link","party-statement-report");
+            $index = $array_instance->index_number_in_array($list,"link","customer-statement-report");
             if (strlen($index)){
                 $remove_list[] = $index;
             }

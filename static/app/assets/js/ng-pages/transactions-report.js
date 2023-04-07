@@ -108,9 +108,13 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                     report_tag:$scope.report_tag
                                 }
                             };
-                            if ($scope.page_name === 'party-statement-report'){
-                                other.data.party_statement_report = 1;
+                            if ($scope.page_name === 'customer-statement-report'){
+                                other.data.customer_statement_report = 1;
                             }
+                            if ($scope.page_name === 'supplier-statement-report'){
+                                other.data.supplier_statement_report = 1;
+                            }
+
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response)
                                 if (response.status){
@@ -233,46 +237,60 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                             },options);
 
-
-                            Models.end_user_finder($http,$rootScope,{
-                                onInitialize:function (instance) {
-                                    instance.addOption({
-                                        label:"All",
-                                        value:"all",
-                                        name:"All",
-                                        address:"",
-                                        user_type:"",
-                                        mobile:""
-
-                                    });
-
-                                    instance.setValue('all');
-                                    if (user_id !== undefined){
-                                        instance.setValue(user_id);
-                                    }
+                            if ($scope.page_name === 'customer-statement-report' || $scope.page_name === 'supplier-statement-report'){
+                                let user_type = '';
+                                if ($scope.page_name === 'customer-statement-report'){
+                                    user_type = "customer";
                                 }
-                            });
-
-                            Models.customer_vendor_finder($http,$rootScope,{
-                                key_name:'customer',
-                                user_type:'customer',
-                                element:".user-selector",onInitialize:function (instance) {
-                                    instance.addOption({
-                                        label:"All",
-                                        value:"all",
-                                        name:"All",
-                                        address:"",
-                                        user_type:"",
-                                        mobile:""
-
-                                    });
-
-                                    instance.setValue('all');
-                                    if (user_id !== undefined){
-                                        instance.setValue(user_id);
-                                    }
+                                else if ($scope.page_name === 'supplier-statement-report'){
+                                    user_type = "vendor";
                                 }
-                            },$scope);
+
+                                Models.customer_vendor_finder($http,$rootScope,{
+                                    key_name:user_type,
+                                    user_type:user_type,
+                                    element:".user-selector",
+                                    onInitialize:function (instance) {
+                                        instance.addOption({
+                                            label:"All",
+                                            value:"all",
+                                            name:"All",
+                                            address:"",
+                                            user_type:"",
+                                            mobile:""
+
+                                        });
+
+                                        instance.setValue('all');
+                                        if (user_id !== undefined){
+                                            instance.setValue(user_id);
+                                        }
+                                    }
+                                },$scope);
+                            }
+                            else{
+                                Models.end_user_finder($http,$rootScope,{
+                                    onInitialize:function (instance) {
+                                        instance.addOption({
+                                            label:"All",
+                                            value:"all",
+                                            name:"All",
+                                            address:"",
+                                            user_type:"",
+                                            mobile:""
+
+                                        });
+
+                                        instance.setValue('all');
+                                        if (user_id !== undefined){
+                                            instance.setValue(user_id);
+                                        }
+                                    }
+                                });
+                            }
+
+
+
 
                             Models.branch_finder($http,$rootScope,{
                                 element:".report-branch-selectize",
