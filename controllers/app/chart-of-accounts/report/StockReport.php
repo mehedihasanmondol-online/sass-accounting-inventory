@@ -22,6 +22,7 @@ class StockReport
     public $active_status = 1;
     public $stock_sort_order = "";
     public $rate_sort_order = "";
+    public $amount_type = "";
 
     public function __construct($connection = null)
     {
@@ -63,6 +64,7 @@ class StockReport
         $this->active_status = $_REQUEST['active_status'] ?? $this->active_status;
         $this->stock_sort_order = $_REQUEST['stock_sort_order'] ?? $this->stock_sort_order;
         $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
+        $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -137,6 +139,7 @@ class StockReport
                 "active_status" => $this->active_status,
                 "stock_sort_order" => $this->stock_sort_order,
                 "alert_type" => $this->alert_type,
+                "amount_type" => $this->amount_type,
             ))->data;
             $total_stock_value = 0;
 

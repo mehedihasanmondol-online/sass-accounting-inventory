@@ -195,7 +195,27 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
 
                     $timeout(function () {
+                        Models.custom_selectize(".amount-type-selectize",{
+                            options:[
+                                {
+                                    label:"Without zero",
+                                    value:'without_zero',
+                                },
+                                {
+                                    label:"Only zero",
+                                    value:'zero',
+                                },
+                                {
+                                    label:"All",
+                                    value:'all',
+                                },
 
+                            ],
+                            onInitialize:function () {
+                                this.setValue('all');
+                                Models.selectize_height_reinitialized(this);
+                            },
+                        });
                         Models.custom_selectize(".active_status",{
                             options:[
                                 {

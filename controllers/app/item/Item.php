@@ -890,6 +890,7 @@ class Item
         $active_status = $requirement['active_status'] ?? 1;
         $stock_sort_order = $requirement['stock_sort_order'] ?? "";
         $alert_type = $requirement['alert_type'] ?? "";
+        $amount_type = $requirement['amount_type'] ?? "all";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -1081,9 +1082,6 @@ class Item
 
         }
 
-
-
-
         if ($this->manufacture and $this->item_additional_fields['size']['active']) {
             $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0 ";
         }
@@ -1107,6 +1105,15 @@ class Item
         elseif ($alert_type == 'excess' ){
             $sql .= " and total_stock > stock_alert_max ";
 
+        }
+
+        if ($amount_type == 'zero'){
+            $sql .= " and total_stock = :zero";
+            $sql_data[':zero'] = 0;
+        }
+        else if ($amount_type == 'without_zero'){
+            $sql .= " and total_stock > :zero";
+            $sql_data[':zero'] = 0;
         }
 
         if ($limit){
