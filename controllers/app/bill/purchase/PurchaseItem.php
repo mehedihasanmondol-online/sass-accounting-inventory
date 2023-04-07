@@ -254,6 +254,7 @@ class PurchaseItem
         $tracking_number = $requirement['tracking_number'] ?? '';
 
         $status = $requirement['status'] ?? 'all';
+        $memo_number = $requirement['memo_number'] ?? '';
 
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
@@ -263,6 +264,12 @@ class PurchaseItem
         $settings->set_manufacture_item_additional_field();
 
         $join_sql = "";
+
+        if ($settings->purchase_tracking_report){
+            $join_sql .= "
+            left join bill_purchase_custom_fields on bill_purchase_custom_fields.document_id = bill_purchases.document_id 
+            ";
+        }
         if ($settings->item_additional_fields['size']){
             $join_sql .= " left join branch_item_sizes on branch_item_sizes.branch_item_size_id = bill_purchase_items.branch_item_size_id 
             left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
@@ -275,7 +282,14 @@ class PurchaseItem
         }
 
 
-        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItem\Model\PurchaseItemTrackingReportView());
+        if ($settings->purchase_tracking_report){
+            $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItem\Model\PurchaseItemTrackingReportView());
+
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseItem\Model\PurchaseItemReportView());
+
+        }
         $sql = "left join documents on documents.document_id = bill_purchase_items.document_id 
         left join bill_purchases on bill_purchases.document_id = bill_purchase_items.document_id 
          left join user_sales_records on user_sales_records.document_id = bill_purchase_items.document_id 
@@ -286,7 +300,6 @@ class PurchaseItem
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.category_id 
         
-        left join bill_purchase_custom_fields on bill_purchase_custom_fields.document_id = bill_purchases.document_id 
         
         $join_sql
         
@@ -403,6 +416,13 @@ class PurchaseItem
             $data[':tracking_number'] = "%".$tracking_number."%";
 
         }
+
+        if ($memo_number){
+            $sql .= " and bill_purchases.memo_number like :memo_number ";
+            $data[':memo_number'] = "%".$memo_number."%";
+
+        }
+        
         
 
 
@@ -429,10 +449,8 @@ class PurchaseItem
             $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total'],2);
             $debugger->data[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
 
-            if ($status == 'all'){
-
+            if ($status == 'all' and $settings->purchase_tracking_report){
                 $debugger->data[$index]['mark'] = $item['delivered_quantity'] == $item['flat_quantity'] ? 1 : 0;
-
             }
 
             $invoice_total += $debugger->data[$index]['line_total'];

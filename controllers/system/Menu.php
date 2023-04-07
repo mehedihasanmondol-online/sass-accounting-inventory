@@ -1706,9 +1706,9 @@ class Menu
 
             array(
                 "id" => 270,
-                "menu_name" => "Purchase tracking",
+                "menu_name" => "Purchase",
                 "parent_id" => 105,
-                "link" => "purchase-tracking-report",
+                "link" => "purchase-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -2536,12 +2536,6 @@ class Menu
                 $remove_list[] = $index;
             }
 
-        }
-        if (!$setting_instance->purchase_tracking_report){
-            $index = $array_instance->index_number_in_array($list,"link","purchase-tracking-report");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
         }
 
 

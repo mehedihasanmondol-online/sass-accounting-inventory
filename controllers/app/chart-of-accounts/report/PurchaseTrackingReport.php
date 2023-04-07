@@ -30,6 +30,7 @@ class PurchaseTrackingReport
     public $cmb = "";
     public $tracking_number = "";
     public $status = "";
+    public $memo_number = "";
 
     public function __construct($connection = null)
     {
@@ -81,6 +82,7 @@ class PurchaseTrackingReport
         $this->cmb = $_REQUEST['cmb'] ?? $this->cmb;
         $this->tracking_number = $_REQUEST['tracking_number'] ?? $this->tracking_number;
         $this->status = $_REQUEST['status'] ?? $this->status;
+        $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -140,10 +142,13 @@ class PurchaseTrackingReport
 
             $extra_fields = array("ctn_number","shipping_mark","cmb","weight","tracking_number","status");
             foreach ($extra_fields as $extra_field){
-                if ($_REQUEST[$extra_field]){
-                    $report_info .= "<p>".(new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
-                    $report_info_array[] = (new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
+                if (isset($_REQUEST[$extra_field])){
+                    if ($_REQUEST[$extra_field]){
+                        $report_info .= "<p>".(new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
+                        $report_info_array[] = (new StringAction())->readable_text($extra_field).": ".(new StringAction())->readable_text($_REQUEST[$extra_field]);
+                    }
                 }
+
             }
 
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
@@ -187,6 +192,7 @@ class PurchaseTrackingReport
                 "cmb" => $this->cmb,
                 "weight" => $this->weight,
                 "status" => $this->status,
+                "memo_number" => $this->memo_number,
             ));
 
 

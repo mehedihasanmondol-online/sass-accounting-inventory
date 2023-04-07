@@ -131,7 +131,7 @@ class PurchaseItemDocumentCustomPropertyView{
 }
 
 
-class PurchaseItemTrackingReportView extends PurchaseItem {
+class PurchaseItemReportView extends PurchaseItem {
     public $item_name = "items.name as item_name";
     public $item_id = "items.item_id";
     public $default_unit_name = "item_units.unit_name as unit_name";
@@ -145,12 +145,7 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
     public $model_number = "items.model_number";
     public $parts_number = "items.parts_number";
     public $style = "items.style";
-    public $ctn_number = "bill_purchase_custom_fields.ctn_number";
-    public $shipping_mark = "bill_purchase_custom_fields.shipping_mark";
-    public $weight = "bill_purchase_custom_fields.weight";
-    public $cmb = "bill_purchase_custom_fields.cmb";
-    public $tracking_number = "bill_purchase_custom_fields.tracking_number";
-
+    public $memo_number = "bill_purchases.memo_number";
 
     public function __construct()
     {
@@ -162,3 +157,14 @@ class PurchaseItemTrackingReportView extends PurchaseItem {
         $this->flat_quantity = "bill_purchase_items.flat_quantity";
     }
 }
+
+class PurchaseItemTrackingReportView extends PurchaseItemReportView {
+    public $ctn_number = "bill_purchase_custom_fields.ctn_number";
+    public $shipping_mark = "bill_purchase_custom_fields.shipping_mark";
+    public $weight = "bill_purchase_custom_fields.weight";
+    public $cmb = "bill_purchase_custom_fields.cmb";
+    public $tracking_number = "bill_purchase_custom_fields.tracking_number";
+
+
+}
+

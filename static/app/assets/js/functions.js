@@ -4746,7 +4746,7 @@ Models.make_random_id = function(length) {
 };
 
 Models.current_load_scroll_id = "";
-Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}){
+Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {},extra_item_values={}){
     let current_load_scroll_id = Models.make_random_id(10);
     Models.current_load_scroll_id = current_load_scroll_id;
 
@@ -4766,6 +4766,7 @@ Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}
             loaded = loaded + loadable_rows.length;
             for (let item of loadable_rows){
                 item.item_additional_fields = item_additional_fields;
+                Object.assign(item,extra_item_values);
             }
             let output = Models.compiler(template,loadable_rows);
 

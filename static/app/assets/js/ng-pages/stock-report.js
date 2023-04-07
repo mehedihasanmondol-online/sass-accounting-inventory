@@ -212,8 +212,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
                             ],
                             onInitialize:function () {
-                                this.setValue('all');
-                                Models.selectize_height_reinitialized(this);
+                                this.setValue('without_zero');
                             },
                         });
                         Models.custom_selectize(".active_status",{

@@ -1,8 +1,8 @@
 // purchase tracking report
-app.register.controller("purchase_tracking_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+app.register.controller("purchase_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
-    $scope.page_title = "Purchase tracking report";
+    $scope.page_title = "Purchase report";
     let visible_columns = [];
 
     let loaded = 0;
@@ -104,6 +104,8 @@ app.register.controller("purchase_tracking_report",['$scope','$http','$rootScope
                                     $scope.print_time = response.print_time;
                                     Models.load_data_by_scroll(response.data,$rootScope,function () {
 
+                                    },{
+                                        purchase_tracking_report:Models.software_setting_by_key("purchase_tracking_report",$rootScope)
                                     });
                                 }
 

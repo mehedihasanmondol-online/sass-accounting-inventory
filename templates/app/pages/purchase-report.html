@@ -1,4 +1,4 @@
-<div id="page_content_inner" ng-controller="purchase_tracking_report">
+<div id="page_content_inner" ng-controller="purchase_report">
     <h3 class="uk-margin-bottom"> ((page_title))
         <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
             <button class="md-btn"><i class="material-icons">get_app</i></button>
@@ -73,26 +73,32 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="basic_info.software_info.purchase_tracking_report">
                             <label>CTN</label>
                             <input name="ctn_number" class="md-input">
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="basic_info.software_info.purchase_tracking_report">
                             <label>Shipping mark</label>
                             <input name="shipping_mark" class="md-input">
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="basic_info.software_info.purchase_tracking_report">
                             <label>Weight</label>
                             <input name="weight" class="md-input">
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="basic_info.software_info.purchase_tracking_report">
                             <label>CMB</label>
                             <input name="cmb" class="md-input">
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-1-4" ng-if="basic_info.software_info.purchase_tracking_report">
                             <label>Tracking number</label>
                             <input name="tracking_number" class="md-input">
                         </div>
+
+                        <div class="uk-width-medium-1-4">
+                            <label>Bill number</label>
+                            <input name="memo_number" class="md-input">
+                        </div>
+
 
                         <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Status">
                             <select class="status-selectize" name="status">
@@ -178,15 +184,15 @@
                             <thead>
                             <tr>
                                 <th>Date</th>
-                                <th>Bill</th>
-                                <th>CTN NO.</th>
-                                <th>Shipping mark</th>
+                                <th>Bill ID</th>
+                                <th ng-if="basic_info.software_info.purchase_tracking_report">CTN NO.</th>
+                                <th ng-if="basic_info.software_info.purchase_tracking_report">Shipping mark</th>
                                 <th>Item name</th>
                                 <th class="">Quantity</th>
-                                <th class="">Weight</th>
-                                <th class="">CMB</th>
-                                <th class="">Tracking number</th>
-
+                                <th ng-if="basic_info.software_info.purchase_tracking_report">Weight</th>
+                                <th ng-if="basic_info.software_info.purchase_tracking_report">CMB</th>
+                                <th ng-if="basic_info.software_info.purchase_tracking_report">Tracking number</th>
+                                <th>Bill</th>
                                 <th ng-if="item_additional_fields.brand.active">Brand</th>
                                 <th ng-if="item_additional_fields.model_number.active">Model</th>
                                 <th ng-if="item_additional_fields.style.active">Style</th>
@@ -240,8 +246,10 @@
     <tr class="data-row {{#if mark}} marked-row{{/if}}" >
         <td>{{time}}</td>
         <td><a href="bill/purchase/{{document_id}}" target="_blank">{{document_member_id}}</a></td>
+        {{#if purchase_tracking_report}}
         <td>{{ctn_number}}</td>
         <td>{{shipping_mark}}</td>
+        {{/if}}
         <td>{{item_name}}</td>
 
         <td>{{readable_number quantity 0}}
@@ -250,9 +258,12 @@
             <span >{{unit_name}}</span>
             {{/if}}
         </td>
+        {{#if purchase_tracking_report}}
         <td>{{weight}}</td>
         <td>{{cmb}}</td>
         <td>{{tracking_number}}</td>
+        {{/if}}
+        <td>{{memo_number}}</td>
         {{#if item_additional_fields.brand.active}}
         <td>{{brand_name}}</td>
         {{/if}}
