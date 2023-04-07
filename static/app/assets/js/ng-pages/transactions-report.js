@@ -52,9 +52,13 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             Object.assign(required_data,default_data);
                             other.data = required_data;
 
-                            if ($scope.page_name === 'party-statement-report'){
-                                other.data.party_statement_report = 1;
+                            if ($scope.page_name === 'customer-statement-report'){
+                                other.data.customer_statement_report = 1;
                             }
+                            else if ($scope.page_name === 'supplier-statement-report'){
+                                other.data.supplier_statement_report = 1;
+                            }
+
 
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response);
@@ -237,19 +241,19 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                             },options);
 
-                            if ($scope.page_name === 'customer-statement-report' || $scope.page_name === 'supplier-statement-report'){
+                            if ($scope.page_name === 'customer-statement-report' || $scope.page_name === 'supplier-statement-report' || $scope.page_name === 'supplier-accounts-report' || $scope.page_name === 'customer-accounts-report'){
                                 let user_type = '';
-                                if ($scope.page_name === 'customer-statement-report'){
+                                if ($scope.page_name === 'customer-statement-report' || $scope.page_name === 'customer-accounts-report' ){
                                     user_type = "customer";
                                 }
-                                else if ($scope.page_name === 'supplier-statement-report'){
+                                else if ($scope.page_name === 'supplier-statement-report' || $scope.page_name === 'supplier-accounts-report'){
                                     user_type = "vendor";
                                 }
 
                                 Models.customer_vendor_finder($http,$rootScope,{
                                     key_name:user_type,
                                     user_type:user_type,
-                                    element:".user-selector",
+                                    element:".user-selector,.end-user-finder",
                                     onInitialize:function (instance) {
                                         instance.addOption({
                                             label:"All",
