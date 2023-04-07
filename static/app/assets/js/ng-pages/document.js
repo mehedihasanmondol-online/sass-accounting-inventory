@@ -2363,6 +2363,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     });
 
+                                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).item_name_mask){
+                                        $("#page_content").on("click",".item-mask-maker",function (e) {
+                                            e.preventDefault();
+                                            e.stopImmediatePropagation();
+                                            let service_item = $(this).closest(".service-item");
+                                            let options = Models.get_list_from_selectize(Models.get_selectize_instance(service_item.find(".branch-item-finder")));
+                                            let option = Models.filter_in_array(options,{value:Models.get_selectize_instance(service_item.find(".branch-item-finder")).getValue()});
+                                            service_item.find("[name='item_mask[]']").val("");
+                                            if (option){
+                                                service_item.find("[name='item_mask[]']").val(option.name);
+                                            }
+                                            Models.update_inputs();
+                                        });
+                                    }
 
 
                                     ///support document delete

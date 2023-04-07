@@ -2729,9 +2729,18 @@
                     {{/if}}
                     {{#if software_info.invoice_optional_inputs.item_name_mask}}
                     <div class="uk-width-medium-4-10 old-item-field">
-                        <label>Item name mask</label>
-                        <input type="text" class="md-input" name="item_mask[]" >
+                        <div class="uk-input-group" data-uk-tooltip="" title="Item">
+                            <span class="uk-input-group-addon">
+                                <i class="material-icons md-icon item-mask-maker">content_copy</i>
+                            </span>
+                            <div>
+                                <label>Item name mask</label>
+                                <input type="text" class="md-input" name="item_mask[]" >
+                            </div>
+
+                        </div>
                     </div>
+
                     {{/if}}
                 {{/ifCond}}
 
