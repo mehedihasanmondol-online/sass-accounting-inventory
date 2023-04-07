@@ -38,6 +38,7 @@ trait SaleItemTrait{
     public $set_id = "";
     public $set_quantity = "";
     public $parts_number = "";
+    public $item_mask = "";
 }
 
 class SaleItem
@@ -76,6 +77,7 @@ class SaleItemCopyView extends SaleItem {
         $this->set_id = "invoice_sale_items.set_id";
         $this->set_quantity = "invoice_sale_items.set_quantity";
         $this->parts_number = "invoice_sale_items.parts_number";
+        $this->item_mask = "invoice_sale_items.item_mask";
     }
 }
 
@@ -134,6 +136,7 @@ class SaleItemDocumentView extends SaleItem {
         $this->set_id = "invoice_sale_items.set_id";
         $this->set_quantity = "invoice_sale_items.set_quantity";
         $this->parts_number = "invoice_sale_items.parts_number";
+        $this->item_mask = "invoice_sale_items.item_mask";
     }
 }
 

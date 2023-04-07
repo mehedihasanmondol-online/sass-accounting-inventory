@@ -745,6 +745,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.last_purchase_cost == 0" data-switchery id="last_purchase_cost" name="last_purchase_cost" value="1">
                                         <label for="last_purchase_cost" class="inline-label">Last purchase cost</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.item_name_mask == 1" checked data-switchery id="item_name_mask" name="item_name_mask" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.item_name_mask == 0" data-switchery id="item_name_mask" name="item_name_mask" value="1">
+                                        <label for="item_name_mask" class="inline-label">Item name mask</label>
+                                    </div>
+                                    
 
 
 

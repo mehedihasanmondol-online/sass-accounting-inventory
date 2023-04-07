@@ -2727,6 +2727,12 @@
                         <input type="text" class="parts-number-tags" name="part_number[]" placeholder="Parts number">
                     </div>
                     {{/if}}
+                    {{#if software_info.invoice_optional_inputs.item_name_mask}}
+                    <div class="uk-width-medium-4-10 old-item-field">
+                        <label>Item name mask</label>
+                        <input type="text" class="md-input" name="item_mask[]" >
+                    </div>
+                    {{/if}}
                 {{/ifCond}}
 
                 {{#ifCond document_type_option '===' 'purchase'}}
@@ -2751,6 +2757,8 @@
                 {{/if}}
 
                 {{/ifCond}}
+
+
 
 
 

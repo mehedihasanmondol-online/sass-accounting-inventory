@@ -253,6 +253,7 @@ class SaleDraft extends Sale
             $draft_item_instance->flat_vat = $item['flat_vat'];
             $draft_item_instance->set_id = $item['set_id'];
             $draft_item_instance->parts_number = $item['parts_number'];
+            $draft_item_instance->item_mask = $item['item_mask'];
 
             if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
                 $draft_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];

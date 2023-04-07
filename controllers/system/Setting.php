@@ -97,6 +97,7 @@ class Setting
             "vat" => 0,
             "add_item" => 0,
             "last_purchase_cost" => 0,
+            "item_name_mask" => 0,
         );
 
 

@@ -377,6 +377,13 @@ class Sale
                 }
             }
         }
+        if ($this->settings->invoice_optional_inputs['item_name_mask']){
+            foreach ($sale_document_custom_property_view->items as $index => $item){
+                $sale_document_custom_property_view->items[$index]['name'] = $item['item_mask'] ? $item['item_mask'] : $item['name'];
+            }
+
+        }
+
 
 
 
@@ -1049,6 +1056,7 @@ class Sale
         $item_rates = $_REQUEST['rate'] ?? array();
         $set_ids = $_REQUEST['set_id'] ?? array();
         $parts_numbers = $_REQUEST['part_number'] ?? array();
+        $item_masks = $_REQUEST['item_mask'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -1096,6 +1104,7 @@ class Sale
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "set_id" => $set_ids[$index] ?? 0,
                 "parts_number" => $parts_numbers[$index] ?? '',
+                "item_mask" => $item_masks[$index] ?? '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -1550,6 +1559,7 @@ class Sale
             $sale_item_instance->flat_vat = $item['flat_vat'];
             $sale_item_instance->set_id = $item['set_id'];
             $sale_item_instance->parts_number = $item['parts_number'];
+            $sale_item_instance->item_mask = $item['item_mask'];
             if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
                 $sale_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
             }

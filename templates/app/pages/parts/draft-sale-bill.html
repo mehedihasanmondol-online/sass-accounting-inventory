@@ -948,7 +948,7 @@
                             <div class="uk-width-medium-9-10">
                                 <input type="hidden" name="set_id[]" value="{{set_id}}">
                                 <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                                    <div class="uk-width-medium-3-10" >
+                                    <div class="uk-width-medium-4-10" >
                                         {{#if ../manufacture_switch}}
 
                                         <div class="uk-input-group" >
@@ -982,7 +982,7 @@
 
                                     </div>
 
-                                    <div class="uk-width-medium-2-10">
+                                    <div class="uk-width-medium-1-10">
                                         <label>Quantity</label>
                                         <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                                     </div>
@@ -1039,12 +1039,14 @@
                                         <input type="text" class="parts-number-tags" name="part_number[]" value="{{parts_number}}" placeholder="Parts number">
                                     </div>
                                     {{/if}}
+                                    {{#if ../software_info.invoice_optional_inputs.item_name_mask}}
+                                    <div class="uk-width-medium-4-10 old-item-field">
+                                        <label>Item name mask</label>
+                                        <input type="text" class="md-input" name="item_mask[]" value="{{item_mask}}">
+                                    </div>
+                                    {{/if}}
+
                                     {{/ifCond}}
-
-
-
-
-
 
 
                                     {{#ifCond ../document_type '==' 2}}
@@ -1678,6 +1680,12 @@
                 {{#if software_info.item_additional_fields.parts_number.active}}
                 <div class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Parts number">
                     <input type="text" class="parts-number-tags" name="part_number[]" placeholder="Parts number">
+                </div>
+                {{/if}}
+                {{#if software_info.invoice_optional_inputs.item_name_mask}}
+                <div class="uk-width-medium-4-10 old-item-field">
+                    <label>Item name mask</label>
+                    <input type="text" class="md-input" name="item_mask[]" >
                 </div>
                 {{/if}}
                 {{/ifCond}}
