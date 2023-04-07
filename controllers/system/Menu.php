@@ -2531,6 +2531,11 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","supplier-statement-report");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
         }
         if (!$setting_instance->purchase_tracking_report){
             $index = $array_instance->index_number_in_array($list,"link","purchase-tracking-report");
