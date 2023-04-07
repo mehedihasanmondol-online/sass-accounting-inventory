@@ -34,12 +34,6 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
     $scope.mobile_number = "";
 
 
-    $("#page_content").on("paste","#mobile_number",function () {
-        $scope.$applyAsync(function () {
-            $scope.get_customer_by_mobile();
-        })
-
-    });
 
     $scope.get_customer_by_mobile = function(){
         $scope.mobile_number = $("#mobile_number").val();

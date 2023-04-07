@@ -2283,7 +2283,7 @@
 
         function courier_api_areas($token){
             $response = new Debugger();
-            $redex_courier = new RedExCourier($token);
+            $redex_courier = new RedExCourier(null,$token);
             try{
                 if ($token){
                     $response->data = $redex_courier->get_areas();
