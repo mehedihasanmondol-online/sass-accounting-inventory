@@ -590,9 +590,9 @@ class TransactionReport
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
 
                     if ($this->customer_statement_report or $this->supplier_statement_report){
-                        $report_title = "Customer report";
+                        $report_title = "Customer statement report";
                         if ($this->supplier_statement_report){
-                            $report_title = "Supplier report";
+                            $report_title = "Supplier statement report";
                         }
 
                         $excel_rows[] = array("simple_row" => $report_title." report");

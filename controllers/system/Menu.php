@@ -707,7 +707,7 @@ class Menu
                 "id" => 267,
                 "menu_name" => "Affiliation",
                 "parent_id" => 157,
-                "link" => "#",
+                "link" => "affiliation",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -2547,6 +2547,11 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","affiliation");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
         }
 
 
