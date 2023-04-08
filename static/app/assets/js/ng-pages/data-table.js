@@ -2264,17 +2264,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.column_format.push(ob);
                             i++;
                         }
-                        let data = {
-                            "columns": "*",
-                            "sql":"",
-                            "sql_data": {},
-                            "table_name":$scope.collection_name,
-                            "data_table":true
-                        };
 
-                        Object.assign(data,$scope.query_data);
-                        let data_object = Models.retrive_request_object("request_data_list()");
-                        data_object['query_data']=JSON.stringify(data);
                         // console.log(data_object);
                         // let form_data = Models.form_data_maker("",data_object);
                         $timeout(function () {
@@ -2283,7 +2273,22 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 "serverSide": true,
                                 "ajax":{
                                     url:"request",
-                                    data:data_object,
+                                    // data:data_object,
+                                    data:function ( d ) {
+                                        let data = {
+                                            "columns": "*",
+                                            "sql":"",
+                                            "sql_data": {},
+                                            "table_name":$scope.collection_name,
+                                            "data_table":true
+                                        };
+
+                                        Object.assign(data,$scope.query_data);
+                                        let data_object = Models.retrive_request_object("request_data_list()");
+                                        data_object['query_data']=JSON.stringify(data);
+
+                                        return  $.extend(d, data_object);
+                                    },
                                 },
                                 "columns":$scope.column_format,
                                 "columnDefs":$scope.columnDefs,
@@ -2346,6 +2351,36 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             });
                                         }
 
+                                        $("#dt_tableHeeshab_wrapper .dataTables_length").append($(".bank-type-template").html());
+
+                                        Models.custom_selectize(".bank-type-selectize",{
+                                            onInitialize:function () {
+                                                let instance = this;
+                                                Models.get_bank_cash_types($http,$rootScope,function (types) {
+                                                    for (let item of types){
+                                                        instance.addOption({
+                                                            label:item.name,
+                                                            value:item.label
+                                                        });
+                                                    }
+                                                    instance.addOption({
+                                                        label:'All',
+                                                        value:'all'
+                                                    });
+
+                                                    instance.setValue('all');
+                                                });
+                                            },
+                                            onChange:function (value) {
+                                                $scope.$applyAsync(function () {
+                                                    $scope.query_data = {
+                                                        bank_type:value
+                                                    };
+                                                    table.ajax.reload();
+                                                })
+                                            }
+
+                                        });
 
 
 
@@ -2485,7 +2520,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         });
                                         $("#dt_tableHeeshab tfoot").empty();
                                         if (table.ajax.json().data.length){
-                                            $("#dt_tableHeeshab tfoot").append(button_html);
+                                            $("#dt_tableHeeshab tbody").append(button_html);
                                         }
 
 

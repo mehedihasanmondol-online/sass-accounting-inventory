@@ -1355,7 +1355,11 @@
             elseif ($table_name == "bank_cashes"){
                 if ($data_table_request){
                     $request_instance = new AccountHead();
-                    $result = $request_instance->data_table_format_bank_cash_list()->data;
+                    $result = $request_instance->data_table_format_bank_cash_list(
+                        array(
+                            "bank_type" => $query_data['bank_type'] ?? 'all'
+                        )
+                    )->data;
                 }
 
 

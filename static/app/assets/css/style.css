@@ -2066,3 +2066,8 @@ footer li a {
 .marked-row:nth-of-type(even) {
 	background: #d9d983;
 }
+
+#dt_tableHeeshab_length > div {
+	width: 200px;
+	float: right;
+}

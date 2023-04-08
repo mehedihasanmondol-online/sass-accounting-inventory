@@ -734,6 +734,7 @@ class AccountHead
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
         $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
 
+        $bank_type = $requirement['bank_type'] ?? '';
 
         $data_table = new DataTable("accounts_heads");
         try{
@@ -757,15 +758,26 @@ class AccountHead
           where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
           accounts_heads.secondary_account_id = :secondary_account_id  and branch_bank_cashes.active = :branch_active  
           
-          and $data_table->like_sql group by accounts_heads.id 
-         $data_table->order_sql
+          
          ";
+
+
+
+
         $data = array(
             ":delete" => 2,
             ":branch_active" => 1,
             ":secondary_delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
         );
+
+        if ($bank_type != 'all'){
+            $sql .= " and accounts_heads.bank_type = :bank_type ";
+            $data[':bank_type'] = $bank_type;
+        }
+
+        $sql .= " and $data_table->like_sql group by accounts_heads.id 
+         $data_table->order_sql";
 
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
