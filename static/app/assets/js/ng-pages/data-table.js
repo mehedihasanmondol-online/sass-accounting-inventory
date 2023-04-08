@@ -2352,7 +2352,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         }
 
                                         $("#dt_tableHeeshab_wrapper .dataTables_length").append($(".bank-type-template").html());
-
+                                        $(".dt_colVis_buttons .btn-group .buttons-print").addClass("uk-hidden");
+                                        $(".dt_colVis_buttons .btn-group .buttons-copy").after($(".window-print-button-template").html());
                                         Models.custom_selectize(".bank-type-selectize",{
                                             onInitialize:function () {
                                                 let instance = this;
