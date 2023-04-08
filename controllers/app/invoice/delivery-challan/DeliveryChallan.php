@@ -504,11 +504,14 @@ class DeliveryChallan
         ];
 
         if (isset($_REQUEST['courier'])){
-            $rules = array_merge($rules,array(
-                "courier" => "required",
-                "area" => "required",
-                "shipping_address" => "required",
-            ));
+            if ($_REQUEST['courier']){
+                $rules = array_merge($rules,array(
+                    "courier" => "required",
+                    "area" => "required",
+                    "shipping_address" => "required",
+                ));
+            }
+
         }
 
         $validation = $validation_instance->validate($rules,array(
