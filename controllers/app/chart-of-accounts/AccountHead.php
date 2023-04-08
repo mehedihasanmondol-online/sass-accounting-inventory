@@ -783,6 +783,7 @@ class AccountHead
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['balance'] = $this->assistant->number->amount($item['balance'],2);
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
         }
         $debugger->status = 1;
         return $debugger;

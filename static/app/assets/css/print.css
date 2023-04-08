@@ -180,5 +180,13 @@
         white-space: initial !important;
     }
 
+    .dt_colVis_buttons,.dt-uikit-header,.dt-uikit-footer,#dt_tableHeeshab th:after{
+        visibility: hidden;
+        display: none;
+    }
 
+    .heading_a{
+        margin-left: 15px;
+        margin-top: 15px;
+    }
 }
