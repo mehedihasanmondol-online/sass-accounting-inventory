@@ -163,6 +163,8 @@
 
     body {
         padding: 0px !important;
+        height: auto;
+        min-height: auto;
     }
     .header_double_height #page_content{
         padding: 0px;
