@@ -176,7 +176,7 @@ class CourierArea
 
     public function form_data_collection(){
 
-        $this->active = 0;
+        $this->active = 1;
         $this->courier_id = $_REQUEST['courier_id'] ?? $this->courier_id;
         $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
 
@@ -189,7 +189,7 @@ class CourierArea
             $this->areas[] = array(
                 "area" => $area,
                 "rule" => $_REQUEST['rule'][$index],
-                "api_id" => $this->api_id,
+                "api_id" => $_REQUEST['api_area_id'][$index],
             );
         }
 
@@ -280,7 +280,7 @@ class CourierArea
 
     public function edit_form_data_collection(){
 
-        $this->active = 0;
+        $this->active = 1;
         $this->area_id = $_REQUEST['area_id'] ?? $this->area_id;
         $this->rule_id = $_REQUEST['rule_id'] ?? $this->rule_id;
         $this->courier_id = $_REQUEST['courier_id'] ?? $this->courier_id;

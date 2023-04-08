@@ -470,6 +470,9 @@ class DeliveryChallan
             $parcel_meta->cash_collection_amount = $sale_instance->get_net_payable_amount();
             $parcel_meta->parcel_weight = $shipping_calculation['total_weight'] * 1000;
             $parcel_meta->delivery_area_id = intval($shipping_calculation['area_api_id']);
+            if (!$parcel_meta->delivery_area_id){
+                throw new Exception("This location not valid for courier api");
+            }
             $parcel_meta->delivery_area = $shipping_calculation['area_name'];
             $parcel_meta->pickup_store_id = intval($courier_instance->api_store_id);
 

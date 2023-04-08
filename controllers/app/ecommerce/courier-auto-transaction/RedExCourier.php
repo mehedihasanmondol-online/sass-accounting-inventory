@@ -59,6 +59,25 @@ class RedExCourier
         $obj = json_decode($resultdata,"true");
         if (isset($obj['areas'])){
             $areas = $obj['areas'];
+            if ((new Server())->is_localhost()){
+                $areas[] = array(
+                    "id"=> 2,
+                    "name"=> "Kushtia area",
+                    "post_code"=> 1214,
+                    "district_name"=> "KUshtai",
+                    "division_name"=> "Khulna",
+                    "zone_id"=> 2
+                );
+                $areas[] = array(
+                    "id"=> 3,
+                    "name"=> "Meherpur area",
+                    "post_code"=> 1213,
+                    "district_name"=> "Meherpur",
+                    "division_name"=> "Meherpur",
+                    "zone_id"=> 3
+                );
+
+            }
         }
         else{
             throw new Exception("Some error from server when get areas ".$resultdata);

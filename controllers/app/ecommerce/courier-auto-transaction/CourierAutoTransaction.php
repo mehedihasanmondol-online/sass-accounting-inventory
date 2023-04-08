@@ -60,6 +60,7 @@ class CourierAutoTransaction
 
         $_REQUEST['area'] = array();
         $_REQUEST['rule'] = array();
+        $_REQUEST['api_area_id'] = array();
 
         foreach ($api_areas as $area){
 
@@ -93,6 +94,7 @@ class CourierAutoTransaction
 
             $_REQUEST['area'][] = $area_tag_id;
             $_REQUEST['rule'][] = $price_rule_instance->id;
+            $_REQUEST['api_area_id'][] = $area['id'];
 
 
         }

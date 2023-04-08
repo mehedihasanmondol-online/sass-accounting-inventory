@@ -362,7 +362,7 @@ class Courier
             $this->areas[] = array(
                 "area" => $area,
                 "rule" => $_REQUEST['rule'][$index],
-                "api_id" => $this->api_id,
+                "api_id" => $_REQUEST['api_area_id'][$index],
             );
         }
 
