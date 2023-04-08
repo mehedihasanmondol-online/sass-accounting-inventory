@@ -21,7 +21,14 @@ class AccountHead
             "BKASH_CHECKOUT_URL_PASSWORD",
             "BKASH_CHECKOUT_URL_APP_KEY",
             "BKASH_CHECKOUT_URL_APP_SECRET",
-        )
+        ),
+        "shurjopay" => array(
+            "base_url" ,
+            "API_USERNAME",
+            "API_PASSWORD",
+            "API_ORDER_PREFIX",
+        ),
+
     );
 
     public function __construct($connection=null)
