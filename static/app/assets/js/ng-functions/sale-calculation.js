@@ -825,14 +825,29 @@ Models.payment_selectize = function($http,$rootScope,options={}){
                     if (default_options.auto_transaction_mode){
                         let api_based_banks = Models.filter_in_array(bank_cashes,{api_configuration_type:""},true,true);
                         if (api_based_banks.length){
-                            let button_content = "<div>";
-                            api_based_banks.forEach(function (item) {
-                                button_content += "<button class='auto-payment-transaction-button md-btn' type='button' data-api-type='"+item.api_configuration_type+"' data-bank-id='"+item.id+"'>"
+                            let button_content = '<div data-uk-button-radio="{target:\'.auto-payment-transaction-button\'}">';
+                            api_based_banks.forEach(function (item,index) {
+                                button_content += "<button class='auto-payment-transaction-button md-btn "+(!index ? 'uk-active' : '')+"' type='button' data-api-type='"+item.api_configuration_type+"' data-bank-id='"+item.id+"'>"
                             });
 
                             button_content += "</div>";
 
-                            $(instance.$input).parent().append(button_content);
+                            if ($(".auto-transaction-payment-methods").length){
+                                $(".auto-transaction-payment-methods").append(button_content);
+                            }
+                            else{
+                                $(instance.$input).parent().append(button_content);
+                            }
+
+                            $(".auto-transaction-payment-methods-container").removeClass("uk-hidden");
+
+                            $("[data-uk-button-radio]").each(function() {
+                                var element = $(this);
+                                if (!element.data("buttonRadio")) {
+                                    $.UIkit.buttonRadio(element, $.UIkit.Utils.options(element.attr("data-uk-button-radio")));
+                                }
+                            });
+
 
                             $("#page_content").on("click",".auto-payment-transaction-button",function (e) {
                                 e.stopImmediatePropagation();

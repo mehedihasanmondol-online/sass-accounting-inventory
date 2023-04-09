@@ -92,6 +92,7 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     auto_transaction_mode:true,
                     onClickAutoTransaction:function (api_type,bank_id,e) {
 
+                        return;
                         $scope.$applyAsync(function () {
                             $rootScope.shopping_cart.auto_transaction_mode = true;
                             $rootScope.shopping_cart.order(e,function (response) {
@@ -235,10 +236,41 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
             });
 
             $scope.submit = function ($event) {
-                $rootScope.shopping_cart.auto_transaction_mode = false;
+
+
+                $rootScope.shopping_cart.auto_transaction_mode = $("#pm_live_card").prop("checked");
                 $rootScope.shopping_cart.order($event,function (response) {
                     if (response.status){
-                        $location.path("/invoice/sale/"+response.data.member_id);
+                        if ($("#pm_live_card").prop("checked")){
+                            let api_type = $(".auto-payment-transaction-button.uk-active").attr("data-api-type");
+                            let bank_id = $(".auto-payment-transaction-button.uk-active").attr("data-bank-id");
+                            Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
+                                Models.auto_transaction_online_payment($http,{
+                                    amount:$rootScope.net_payable_amount,
+                                    document_id:response.data.document_id,
+                                    bank_id,
+                                    api_type,
+                                    onSuccessPayment:function () {
+                                        $scope.$applyAsync(function () {
+                                            $rootScope.clear_cart();
+                                            $location.path("/invoice/sale/"+response.data.member_id);
+                                        });
+                                    },
+                                    onFailPayment:function () {
+                                        Models.notify("Payment failed! Retry again by invoice");
+                                        $scope.$applyAsync(function () {
+                                            $rootScope.clear_cart();
+                                            $location.path("/invoice/sale/"+response.data.member_id);
+                                        });
+                                    },
+
+                                });
+                            });
+                        }
+                        else{
+                            $location.path("/invoice/sale/"+response.data.member_id);
+                        }
+
                     }
 
                 });
