@@ -16,11 +16,14 @@ class EcommerceSaleOrder
     public $auto_payment_transaction = false;
 
     public $without_login = 0;
+    public $settings;
 
     public function __construct($connection = null)
     {
 
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
     }
 
     public function form_data_validator($update_rules=array()){
@@ -46,6 +49,12 @@ class EcommerceSaleOrder
         if ($this->auto_payment_transaction){
             unset($rules['bank_id']);
         }
+
+        if (!$this->settings->invoice_optional_inputs['ecommerce_courier']){
+            unset($rules['courier']);
+            unset($rules['area']);
+        }
+
         $rules = array_merge($rules,$update_rules);
 
         $validation = $validation_instance->validate($rules,array(
@@ -142,9 +151,8 @@ class EcommerceSaleOrder
 
                 $this->form_data_collection();
 
-                $setting_instance = new Setting($this->assistant->crud->connection);
-                $setting_instance->update_property();
-                if (!$setting_instance->ecommerce_order_login_restriction and !$this->assistant->client->logged_user_id()){
+
+                if (!$this->settings->ecommerce_order_login_restriction and !$this->assistant->client->logged_user_id()){
                     $registration = $this->customer_registration();
                     if (!$registration->status){
                         $debugger->merge_issues_from_other($registration);

@@ -750,6 +750,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.item_name_mask == 0" data-switchery id="item_name_mask" name="item_name_mask" value="1">
                                         <label for="item_name_mask" class="inline-label">Item name mask</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.ecommerce_courier == 1" checked data-switchery id="ecommerce_courier" name="ecommerce_courier" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.ecommerce_courier == 0" data-switchery id="ecommerce_courier" name="ecommerce_courier" value="1">
+                                        <label for="ecommerce_courier" class="inline-label">Ecommerce courier</label>
+                                    </div>
+
                                     
 
 

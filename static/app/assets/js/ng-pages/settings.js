@@ -419,6 +419,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 let last_purchase_cost = 0;
                                 let item_name_mask = 0;
                                 let vat_type = 'item';
+                                let ecommerce_courier = 0;
 
                                 if (this_form.find("input#vat").prop("checked")){
                                     vat = 1;
@@ -432,6 +433,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 if (this_form.find("input#item_name_mask").prop("checked")){
                                     item_name_mask = 1;
                                 }
+                                if (this_form.find("input#ecommerce_courier").prop("checked")){
+                                    ecommerce_courier = 1;
+                                }
+                                
 
 
 
@@ -445,6 +450,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     add_item:add_item,
                                     last_purchase_cost:last_purchase_cost,
                                     item_name_mask:item_name_mask,
+                                    ecommerce_courier:ecommerce_courier,
                                     vat_type:vat_type
                                 };
                                 let data = {

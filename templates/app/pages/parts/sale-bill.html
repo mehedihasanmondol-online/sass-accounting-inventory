@@ -116,9 +116,11 @@
                             {{#ifCond shipping_address '!==' ''}}
                                 <p class="uk-margin-top"><strong>Shipping address</strong></p>
                                 <p>{{shipping_address}}</p>
+                                {{#ifCond courier_id '!==' '0'}}
                                 <p class="uk-margin-top">
                                     Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
                                 </p>
+                                {{/ifCond}}
                             {{/ifCond}}
 
                             {{#each api_courier_details}}
