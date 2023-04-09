@@ -41,6 +41,7 @@ class TableDataDecoder
             "item_price_field",
             "purchase_tracking_report",
             "ecommerce_order_login_restriction",
+            "dashboard_only_logged_branch",
         );
         $this->json_params = array(
             "footer_mark",

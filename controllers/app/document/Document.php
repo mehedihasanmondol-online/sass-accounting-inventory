@@ -183,12 +183,24 @@ class Document
         where documents.active != :delete and date(documents.time) = :date 
          ";
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
-            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+
+        if ($settings->dashboard_only_logged_branch){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker(array($this->assistant->client->logged_branch_id()));
             $sql .= " and documents.branch_id in($join_branch_ids) ";
         }
+        else{
+            $logged_user_type = $this->assistant->client->logged_user_type();
+            if ($logged_user_type and $logged_user_type == "admin"){
+                $branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+                $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+                $sql .= " and documents.branch_id in($join_branch_ids) ";
+            }
+        }
+
+
+
 
         $sql .= " and $data_table->like_sql 
          $data_table->order_sql ";

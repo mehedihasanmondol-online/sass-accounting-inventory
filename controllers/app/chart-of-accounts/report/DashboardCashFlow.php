@@ -58,12 +58,19 @@ class DashboardCashFlow
             $this->start_date = date("Y-m-d");
             $this->end_date = $this->start_date;
             $this->transaction_method = "cash_equivalent";
-            $this->branch_ids = array();
 
-            $logged_user_type = $this->assistant->client->logged_user_type();
-            if ($logged_user_type and $logged_user_type == "admin"){
-                $this->branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+            if ($this->settings->dashboard_only_logged_branch){
+                $this->branch_ids[] = $this->assistant->client->logged_branch_id();
             }
+            else{
+                $this->branch_ids = array();
+
+                $logged_user_type = $this->assistant->client->logged_user_type();
+                if ($logged_user_type and $logged_user_type == "admin"){
+                    $this->branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+                }
+            }
+
 
             $finish = 0;
 
