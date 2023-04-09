@@ -20,7 +20,7 @@ Models.auto_transaction_online_payment = function ($http,options) {
         if (response.status){
             Models.request_sender($http,"post","create_payment_url",function (response) {
                 if (response.status) {
-                    Models.popupWindow(response.data,"Online payment",window,400,600);
+                    Models.popupWindowCenter(response.data,"Online payment",window,500,600);
                     // window.open(response.data, "_blank", "width=400");
 
                     let before_interval = Models.filter_in_array(Models.intervals,{key:"payment_check_interval"});

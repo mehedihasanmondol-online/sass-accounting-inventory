@@ -6441,6 +6441,12 @@ Models.get_categories = function ($http,$rootScope,call_back) {
     }
 };
 
+Models.popupWindowCenter = function(url, title,win, w, h) {
+    var left = (screen.width/2)-(w/2);
+    var top = (screen.height/2)-(h/2);
+    return win.open(url, title, 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width='+w+', height='+h+', top='+top+', left='+left);
+}
+
 Models.popupWindow = function(url, windowName, win, w, h) {
     // const y = win.top.outerHeight / 2 + win.top.screenY - ( h / 2);
     const x = win.top.outerWidth / 2 + win.top.screenX - ( w / 2);
