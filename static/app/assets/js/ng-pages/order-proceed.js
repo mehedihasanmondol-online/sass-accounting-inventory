@@ -12,7 +12,7 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     $rootScope.couriers = data.data;
                 }
 
-            });
+            },[1]);
         }
     };
 

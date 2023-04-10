@@ -8,7 +8,7 @@
 
 class AutoTransaction
 {
-    private $model;
+    public $model;
     public $assistant;
 
     use \App\PaymentAutoTransaction\Model\PaymentAutoTransactionTrait;

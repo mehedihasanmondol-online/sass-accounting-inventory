@@ -3,6 +3,9 @@ app.register.controller("courier",['$scope','$http','$rootScope','service','$loc
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","courier_info",function (data) {
             $scope.courier = data;
+            $timeout(function () {
+                Models.init_requirement();
+            })
 
             // console.log(data);
         },["'"+$routeParams.id+"'",1]);

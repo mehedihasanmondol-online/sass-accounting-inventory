@@ -35,6 +35,7 @@ class Courier
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->ecommerce = intval($this->ecommerce);
 
         if (!$result){
             $this->time = $this->assistant->time->current_time_stamp();
@@ -85,6 +86,7 @@ class Courier
         $array_instance = new ArrayAction();
 
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $only_ecommerce = $requirement['only_ecommerce'] ?? 0;
         $type = $requirement['type'] ?? '';
         $ids = $requirement['ids'] ?? '';
         if (gettype($ids) != 'array'){
@@ -94,15 +96,20 @@ class Courier
         $ids = $array_instance->remove_empty_elements($ids);
 
         $columns = $this->assistant->crud->columns_by_model(new App\Courier\Model\CourierListView());
-        $sql = " where  couriers.active != :delete ";
+        $sql = " where  couriers.active = :active ";
         $data = array(
-            ":delete" => 2,
+            ":active" => 1,
         );
 
         if ($type){
             $sql .= " and couriers.type = :type ";
             $data[':type'] = $type;
         }
+        if ($only_ecommerce){
+            $sql .= " and couriers.ecommerce = :only_ecommerce ";
+            $data[':only_ecommerce'] = 1;
+        }
+
 
         if ($search_keyword){
             $sql .= " and (couriers.name like :name) ";
@@ -346,7 +353,9 @@ class Courier
     public function form_data_collection(){
 
         $this->active = 0;
+        $this->ecommerce = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->ecommerce = $_REQUEST['ecommerce'] ?? $this->ecommerce;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->api_id = $_REQUEST['api_id'] ?? $this->api_id;
         $this->token = $_REQUEST['token'] ?? $this->token;

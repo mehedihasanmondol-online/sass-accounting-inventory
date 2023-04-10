@@ -1,10 +1,10 @@
 <div id="page_content_inner" class="uk-padding-bottom-remove" ng-controller="edit_courier">
-    <div class="md-card">
-        <div class="md-card-content">
-            <h5 class="heading_c uk-margin-bottom">Edit courier</h5>
-            <form class="edit-courier" id="form" data-ng-submit="submit()">
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-7-10 parsley-row">
+    <h5 class="heading_c uk-margin-bottom">Edit courier</h5>
+    <form class="edit-courier" id="form" data-ng-submit="submit()">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-7-10 parsley-row">
+                <div class="md-card">
+                    <div class="md-card-content">
                         <div class="uk-grid" data-uk-grid-margin>
                             <div class="uk-width-medium-1-1">
                                 <label>Name</label>
@@ -61,12 +61,38 @@
                                 <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
-            </form>
+
+
+            </div>
+            <div class="uk-width-medium-3-10">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
+                        <div class="uk-form-row">
+                            <input type="checkbox" ng-if="courier.active" checked data-switchery id="user_edit_active" name="active" value="1">
+                            <input type="checkbox" ng-if="!courier.active" data-switchery id="user_edit_active" name="active" value="1">
+                            <label for="user_edit_active" class="inline-label">Active</label>
+                        </div>
+                        <div class="uk-form-row" ng-if="basic_info.software_info.ecommerce">
+                            <input type="checkbox" ng-if="courier.ecommerce" checked data-switchery id="user_edit_ecommerce" name="ecommerce" value="1">
+                            <input type="checkbox" ng-if="!courier.ecommerce" data-switchery id="user_edit_ecommerce" name="ecommerce" value="1">
+                            <label for="user_edit_ecommerce" class="inline-label">ecommerce</label>
+                        </div>
+                        
+
+                        <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
+                            <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
+                                <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </form>
 
 </div>
 

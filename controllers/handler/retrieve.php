@@ -448,9 +448,12 @@
             return $request_instance->get_footer_sections()->conclusion();
 
         }
-        function couriers(){
+
+        function couriers($only_ecommerce = 0){
             $request_instance = new Courier();
-            return $request_instance->get_couriers()->conclusion();
+            return $request_instance->get_couriers(array(
+                "only_ecommerce" => $only_ecommerce
+            ))->conclusion();
 
         }
 

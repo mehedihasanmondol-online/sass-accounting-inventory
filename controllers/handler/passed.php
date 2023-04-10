@@ -593,7 +593,14 @@
             return (new EcommercePageBrand())->add()->conclusion();
         }
         function create_payment_url(){
-            return (new AutoTransaction())->create_payment()->conclusion();
+            $api_type = $_REQUEST['api_type'] ?? '';
+            if ($api_type == "bkash"){
+                return (new AutoTransaction())->create_payment()->conclusion();
+            }
+            else{
+                return (new ShurjoPayAutoTransaction())->create_payment()->conclusion();
+            }
+
         }
 
         function add_item_set(){

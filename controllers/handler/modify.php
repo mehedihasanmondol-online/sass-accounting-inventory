@@ -511,7 +511,15 @@
         }
 
         function set_token(){
-            return (new AutoTransaction())->set_token()->conclusion();
+            $account_head = new AccountHead();
+            $account_head->update_properties($_REQUEST['bank_id'] ?? 0);
+            if ($account_head->api_configuration_type == "bkash"){
+                return (new AutoTransaction($account_head->assistant->crud->connection))->set_token()->conclusion();
+            }
+            else{
+                return (new ShurjoPayAutoTransaction($account_head->assistant->crud->connection))->set_token()->conclusion();
+            }
+
         }
         function edit_item_set(){
             return (new ItemSet())->update()->conclusion();

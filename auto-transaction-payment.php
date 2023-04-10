@@ -46,7 +46,34 @@ $close_window = 0;
 <div class="error_page_header">
     <div class="uk-width-8-10 uk-container-center">
         <?php
+            $_REQUEST['paymentID'] = $_REQUEST['paymentID'] ?? $_REQUEST['order_id'];
 
+            $payment_instance = new AutoTransaction($setting_instance->assistant->crud->connection);
+            $payment_instance->update_properties($_REQUEST['paymentID']);
+            $_REQUEST['bank_id'] = $payment_instance->bank_id;
+
+            /// if api type is shurjopay
+            /// then generate status query param manually
+            if (isset($_REQUEST['order_id'])){
+                $payment_instance = new ShurjoPayAutoTransaction($setting_instance->assistant->crud->connection);
+                $payment_query = $payment_instance->query_payment($_REQUEST['paymentID']);
+                if ($payment_query->status){
+                    if ($payment_query->data['sp_code'] == 1000){
+                        $_REQUEST['status'] = 'success';
+                    }
+                    elseif ($payment_query->data['sp_code'] == 1001){
+                        $_REQUEST['status'] = 'failure';
+                    }
+                    elseif ($payment_query->data['sp_code'] == 1002){
+                        $_REQUEST['status'] = 'cancel';
+                    }
+                }
+                else{
+                    $payment_instance->assistant->print_array($payment_query->conclusion());
+                    $_REQUEST['status'] = 'unwanted';
+                }
+
+            }
             $page_messages = array(
                     "success" => "Payment done",
                     "failure" => "Payment failed",
@@ -55,12 +82,10 @@ $close_window = 0;
                     "cancel" => "Payment canceled",
                     "unwanted" => "Unwanted failed"
             );
-            $payment_instance = new AutoTransaction($setting_instance->assistant->crud->connection);
-            $payment_instance->update_properties($_REQUEST['paymentID']);
+
             if ($payment_instance->assigned){
                 if ($payment_instance->active == 0 and $_REQUEST['status'] == 'success'){
 
-                    $_REQUEST['bank_id'] = $payment_instance->bank_id;
                     $execute_payment = $payment_instance->execute_payment($_REQUEST['paymentID']);
                     if ($execute_payment->status){
                         $_REQUEST['document_id'] = $payment_instance->document_id;
