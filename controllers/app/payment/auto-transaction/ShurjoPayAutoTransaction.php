@@ -179,8 +179,12 @@ class ShurjoPayAutoTransaction extends AutoTransaction
 
             $header = array(
                 'Content-Type:application/json',
-                'Authorization:' . $this->get_token_session()['token'],
+                'Authorization: Bearer ' . $this->get_token_session()['token'],
             );
+//            $header=array(
+//                'Content-Type:application/json',
+//                'Authorization: Bearer '.$token['token']
+//            );
 
             curl_setopt($url, CURLOPT_HTTPHEADER, $header);
             curl_setopt($url, CURLOPT_CUSTOMREQUEST, "POST");
@@ -249,7 +253,7 @@ class ShurjoPayAutoTransaction extends AutoTransaction
 
             $header = array(
                 'Content-Type:application/json',
-                'Authorization: Bearer Token' . $this->get_token_session()['token'],
+                'Authorization: Bearer ' . $this->get_token_session()['token'],
             );
 
             curl_setopt($url, CURLOPT_HTTPHEADER, $header);
@@ -262,6 +266,7 @@ class ShurjoPayAutoTransaction extends AutoTransaction
             curl_close($url);
 
             $obj = json_decode($resultdata,"true");
+            $obj = $obj[0] ?? array();
 
             if (isset($obj['order_id'])){
                 $debugger->data = $obj;

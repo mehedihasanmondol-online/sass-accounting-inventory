@@ -72,6 +72,7 @@ $close_window = 0;
                     $payment_instance->assistant->print_array($payment_query->conclusion());
                     $_REQUEST['status'] = 'unwanted';
                 }
+                $payment_instance->update_properties($_REQUEST['paymentID']);;
 
             }
             $page_messages = array(
