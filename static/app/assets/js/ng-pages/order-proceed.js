@@ -80,7 +80,18 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                             bank_type:"cash",
                             account_number:"",
                         });
-                        instance.setValue('cash_on_delivery')
+                        instance.setValue('cash_on_delivery');
+
+                        $('#pm_credit_card').on('ifChecked', function(event){
+                            $(".proceed-button").removeClass("force-disabled");
+                        });
+
+                        $(".auto-transaction-payment-methods input[name='pm']").each(function () {
+                            $(this).on('ifChecked', function(event){
+                                $(".proceed-button").removeClass("force-disabled");
+                            });
+                        })
+
 
                     },
                     onChange:function (value,instance) {
@@ -90,42 +101,6 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                     cash:false,
                     reconciliation_required:true,
                     auto_transaction_mode:true,
-                    onClickAutoTransaction:function (api_type,bank_id,e) {
-
-                        return;
-                        $scope.$applyAsync(function () {
-                            $rootScope.shopping_cart.auto_transaction_mode = true;
-                            $rootScope.shopping_cart.order(e,function (response) {
-                                if (response.status){
-                                    Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
-                                        Models.auto_transaction_online_payment($http,{
-                                            amount:$rootScope.net_payable_amount,
-                                            document_id:response.data.document_id,
-                                            bank_id,
-                                            api_type,
-                                            onSuccessPayment:function () {
-                                                $scope.$applyAsync(function () {
-                                                    $rootScope.clear_cart();
-                                                    $location.path("/invoice/sale/"+response.data.member_id);
-                                                });
-                                            },
-                                            onFailPayment:function () {
-                                                Models.notify("Payment failed! Retry again by invoice");
-                                                $scope.$applyAsync(function () {
-                                                    $rootScope.clear_cart();
-                                                    $location.path("/invoice/sale/"+response.data.member_id);
-                                                });
-                                            },
-
-                                        });
-                                    });
-
-
-                                }
-
-                            });
-                        });
-                    }
                 });
                 if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).ecommerce_courier){
                     let options = {
@@ -236,14 +211,15 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
             });
 
             $scope.submit = function ($event) {
-
-
-                $rootScope.shopping_cart.auto_transaction_mode = $("#pm_live_card").prop("checked");
+                $rootScope.shopping_cart.auto_transaction_mode = !$("#pm_credit_card").prop("checked");
+                $(".proceed-button").addClass("force-disabled");
                 $rootScope.shopping_cart.order($event,function (response) {
                     if (response.status){
-                        if ($("#pm_live_card").prop("checked")){
-                            let api_type = $(".auto-payment-transaction-button.uk-active").attr("data-api-type");
-                            let bank_id = $(".auto-payment-transaction-button.uk-active").attr("data-bank-id");
+                        if ($rootScope.shopping_cart.auto_transaction_mode){
+                            $(".proceed-button").addClass("force-disabled");
+                            let active_input_group = $(".auto-transaction-payment-methods .iradio_md.checked").closest(".uk-input-group");
+                            let api_type = active_input_group.find(".auto-payment-transaction-button").attr("data-api-type");
+                            let bank_id = active_input_group.find(".auto-payment-transaction-button").attr("data-bank-id");
                             Models.script_load("static/app/assets/js/ng-functions/online-payment.js",function () {
                                 Models.auto_transaction_online_payment($http,{
                                     amount:$rootScope.net_payable_amount,
@@ -271,6 +247,9 @@ app.register.controller("order_proceed",['$scope','$http','$rootScope','service'
                             $location.path("/invoice/sale/"+response.data.member_id);
                         }
 
+                    }
+                    else{
+                        $(".proceed-button").removeClass("force-disabled");
                     }
 
                 });

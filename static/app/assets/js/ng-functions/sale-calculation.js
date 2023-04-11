@@ -825,9 +825,17 @@ Models.payment_selectize = function($http,$rootScope,options={}){
                     if (default_options.auto_transaction_mode){
                         let api_based_banks = Models.filter_in_array(bank_cashes,{api_configuration_type:""},true,true);
                         if (api_based_banks.length){
-                            let button_content = '<div data-uk-button-radio="{target:\'.auto-payment-transaction-button\'}">';
+                            let button_content = '<div>';
                             api_based_banks.forEach(function (item,index) {
-                                button_content += "<button class='auto-payment-transaction-button md-btn "+(!index ? 'uk-active' : '')+"' type='button' data-api-type='"+item.api_configuration_type+"' data-bank-id='"+item.id+"'>"
+                                button_content += '<div class="uk-input-group uk-margin-bottom">' +
+                                    '<span class="uk-input-group-addon">\n' +
+                                    '        <input type="radio" name="pm" id="bank_id_'+item.id+'" value="auto" data-md-icheck required />\n' +
+                                    '</span>\n' +
+                                    '<label for="bank_id_'+item.id+'" class="inline-label">' +
+                                    "<button class='auto-payment-transaction-button md-btn' type='button' data-api-type='"+item.api_configuration_type+"' data-bank-id='"+item.id+"'>" +
+                                    '</label>' +
+                                    '</div>';
+
                             });
 
                             button_content += "</div>";
@@ -839,14 +847,14 @@ Models.payment_selectize = function($http,$rootScope,options={}){
                                 $(instance.$input).parent().append(button_content);
                             }
 
-                            $(".auto-transaction-payment-methods-container").removeClass("uk-hidden");
-
-                            $("[data-uk-button-radio]").each(function() {
-                                var element = $(this);
-                                if (!element.data("buttonRadio")) {
-                                    $.UIkit.buttonRadio(element, $.UIkit.Utils.options(element.attr("data-uk-button-radio")));
-                                }
-                            });
+                            $(".auto-transaction-payment-methods").removeClass("uk-hidden");
+                            //
+                            // $("[data-uk-button-radio]").each(function() {
+                            //     var element = $(this);
+                            //     if (!element.data("buttonRadio")) {
+                            //         $.UIkit.buttonRadio(element, $.UIkit.Utils.options(element.attr("data-uk-button-radio")));
+                            //     }
+                            // });
 
 
                             $("#page_content").on("click",".auto-payment-transaction-button",function (e) {

@@ -27,6 +27,11 @@ class ShurjoPayAutoTransaction extends AutoTransaction
     public function set_token($expire_check=true){
         $debugger = new Debugger();
         try{
+            if ($_REQUEST['bank_id'] != $this->get_token_session_bank_id()){
+                unset($_SESSION['payment_token']);
+                unset($_SESSION['payment_token_bank_id']);
+            }
+
             if (!isset($_SESSION['payment_token'])){
                 $bank_id = $_REQUEST['bank_id'] ?? 0;
                 $account_head = new AccountHead($this->assistant->crud->connection);
@@ -59,6 +64,7 @@ class ShurjoPayAutoTransaction extends AutoTransaction
                 if (($obj['token'] ?? '')){
                     $obj['expire_time'] = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",null,$obj['expires_in']);
                     $_SESSION['payment_token'] = $obj;
+                    $_SESSION['payment_token_bank_id'] = $_REQUEST['bank_id'];
                     $debugger->status = 1;
 //                    $debugger->add_property("session_token",$obj);
                 }
@@ -74,6 +80,7 @@ class ShurjoPayAutoTransaction extends AutoTransaction
                     $expire_time = $this->assistant->time->next_time(0,0,-10,"Y-m-d H:i:s",$_SESSION['payment_token']['expire_time']);
                     if ($this->assistant->time->current_time_stamp() >= $expire_time){
                         unset($_SESSION['payment_token']);
+                        unset($_SESSION['payment_token_bank_id']);
                         $new_token = $this->set_token(false);
                         if (!$new_token->status){
                             $debugger->merge_issues_from_other($new_token);

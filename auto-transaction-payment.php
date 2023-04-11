@@ -67,6 +67,9 @@ $close_window = 0;
                     elseif ($payment_query->data['sp_code'] == 1002){
                         $_REQUEST['status'] = 'cancel';
                     }
+                    else{
+                        $_REQUEST['status'] = 'cancel';
+                    }
                 }
                 else{
                     $payment_instance->assistant->print_array($payment_query->conclusion());

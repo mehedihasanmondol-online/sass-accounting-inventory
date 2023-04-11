@@ -41,7 +41,7 @@
                             <div class="uk-width-medium-1-2">
                                 <div class="uk-input-group">
                                     <span class="uk-input-group-addon">
-                                        <input type="radio" name="pm" id="pm_credit_card" value="manual" checked data-md-icheck required />
+                                        <input type="radio" name="pm" id="pm_credit_card" value="manual" data-md-icheck required />
                                     </span>
                                     <label for="pm_credit_card" class="inline-label">
                                         <div class="uk-grid" data-uk-grid-margin="">
@@ -85,11 +85,8 @@
                                     </label>
 
                                 </div>
-                                <div class="uk-input-group auto-transaction-payment-methods-container uk-hidden">
-                                    <span class="uk-input-group-addon">
-                                        <input type="radio" name="pm" id="pm_live_card" value="auto" data-md-icheck required />
-                                    </span>
-                                    <label for="pm_live_card" class="inline-label auto-transaction-payment-methods"></label>
+
+                                <div class="auto-transaction-payment-methods uk-hidden">
 
                                 </div>
 
@@ -102,7 +99,7 @@
 
 
                             <div class="uk-width-medium-1-1">
-                                <button class="md-btn md-btn-primary">Proceed</button>
+                                <button class="md-btn md-btn-primary force-disabled proceed-button">Proceed</button>
                             </div>
 
                         </div>
@@ -121,3 +118,11 @@
 
 
 </div>
+
+<script id="auto-transaction-button-template" type="transaction-button-template">
+    <span class="uk-input-group-addon">
+        <input type="radio" name="pm" id="bank_id_{{bank_id}}" value="auto" data-md-icheck required />
+    </span>
+    <label for="bank_id_{{bank_id}}" class="inline-label"></label>
+
+</script>

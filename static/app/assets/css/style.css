@@ -1259,10 +1259,13 @@ body > .content-preloader {
 #tab_price_plans .gallery_grid_item {
 	padding: 16px !important;
 }
-.disabled,.sync-disabled{
+.disabled,.sync-disabled,.force-disabled{
 	opacity: 0.5;
 	cursor: not-allowed !important;
 	pointer-events: none;
+	color: #a8a8a8;
+	background: #eaeaea;
+	box-shadow: none !important;
 }
 
 .footer-informer .content {
