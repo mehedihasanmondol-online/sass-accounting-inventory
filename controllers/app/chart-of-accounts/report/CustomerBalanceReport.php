@@ -13,6 +13,7 @@ class CustomerBalanceReport
 
     public $active = 1;
     public $amount_type = 'without_zero';
+    public $balance_type = 'all';
     public $user_id = '';
 
     public function __construct($connection = null)
@@ -45,6 +46,7 @@ class CustomerBalanceReport
 
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
+        $this->balance_type = $_REQUEST['balance_type'] ?? $this->balance_type;
         $this->user_id = $_REQUEST['customer_id'] ?? $this->user_id;
 
         return true;
@@ -79,6 +81,9 @@ class CustomerBalanceReport
             $report_info .= "<p>Amount type: ".$string_instance->readable_text($this->amount_type);
             $report_info_array[] = "Amount type: ".$string_instance->readable_text($this->amount_type);
 
+            $report_info .= "<p>Balance type: ".$string_instance->readable_text($this->balance_type);
+            $report_info_array[] = "Balance type: ".$string_instance->readable_text($this->balance_type);
+            
             $profile = new Profile($this->assistant->crud->connection);
             if ($this->user_id){
                 $profile->update_properties($this->user_id);
@@ -129,6 +134,16 @@ class CustomerBalanceReport
                 $sql .= "  and (balance_update.accural_balance = :zero or balance_update.id is null)  ";
                 $sql_data[':zero'] = 0;
             }
+
+            if ($this->balance_type == 'due'){
+                $sql .= " and balance_update.accural_balance > :zero_balance ";
+                $sql_data[':zero_balance'] = 0;
+            }
+            elseif ($this->balance_type == 'advance'){
+                $sql .= " and balance_update.accural_balance < :zero_balance ";
+                $sql_data[':zero_balance'] = 0;
+            }
+
 
 
             $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);

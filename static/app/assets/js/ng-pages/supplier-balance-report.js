@@ -148,6 +148,27 @@ app.register.controller("supplier_balance_report",['$scope','$http','$rootScope'
                         Models.selectize_height_reinitialized(this);
                     },
                 });
+                Models.custom_selectize(".balance-type-selectize",{
+                    options:[
+                        {
+                            label:"Due",
+                            value:'due',
+                        },
+                        {
+                            label:"Advance",
+                            value:'advance',
+                        },
+                        {
+                            label:"All",
+                            value:'all',
+                        },
+
+                    ],
+                    onInitialize:function () {
+                        this.setValue('all');
+                        Models.selectize_height_reinitialized(this);
+                    },
+                });
 
                 Models.custom_selectize(".status-selectize",{
                     options:[
