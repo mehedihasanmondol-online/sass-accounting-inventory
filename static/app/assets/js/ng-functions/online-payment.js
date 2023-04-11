@@ -57,6 +57,9 @@ Models.auto_transaction_online_payment = function ($http,options) {
                     });
 
                 }
+                else{
+                    default_options.onFailPayment();
+                }
             },[],{
                 data:default_options
             });
