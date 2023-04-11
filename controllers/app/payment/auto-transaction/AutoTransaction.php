@@ -236,7 +236,7 @@ class AutoTransaction
                 $debugger->status = 1;
             }
             else{
-                $debugger->add_property("prop",$requestbody);
+//                $debugger->add_property("prop",$requestbody);
                 $debugger->add_error($account_head->api_configuration_type." payment create failed!");
                 $debugger->add_property("Curl response",$resultdata);
             }

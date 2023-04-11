@@ -174,8 +174,8 @@ class ShurjoPayAutoTransaction extends AutoTransaction
                 'payerReference' => $profile_instance->mobile ? $this->assistant->number->accurate_local_mobile_number($profile_instance->mobile) : "",
                 'order_id' => $this->document_id,
                 'customer_name' => $profile_instance->name,
-                'customer_address' => $profile_instance->address,
-                'customer_email' => $profile_instance->email,
+                'customer_address' => $profile_instance->address ? $profile_instance->address : 'N/A',
+                'customer_email' => $profile_instance->email ? $profile_instance->email : 'N/A',
                 'customer_phone' => $profile_instance->mobile,
                 'customer_city' => "N/A",
                 'client_ip' => $this->assistant->client->getRealIpAddr(),
@@ -211,7 +211,7 @@ class ShurjoPayAutoTransaction extends AutoTransaction
                 $debugger->status = 1;
             }
             else{
-                $debugger->add_property("prop",$requestbody);
+//                $debugger->add_property("prop",$requestbody);
                 $debugger->add_error($account_head->api_configuration_type." payment create failed!");
                 $debugger->add_property("Curl response",$resultdata);
             }
