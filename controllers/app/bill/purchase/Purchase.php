@@ -580,7 +580,7 @@ class Purchase
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
-        if (!$this->settings->item_additional_fields['batch']['active']){
+        if (!$this->settings->item_additional_fields['batch']['required']){
             unset($rules['expire_date']);
             unset($rules['expire_date.*']);
         }
@@ -1146,7 +1146,7 @@ class Purchase
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
-                if ($this->settings->item_additional_fields['batch']['active']){
+                if ($this->settings->item_additional_fields['batch']['active'] and !$this->settings->purchase_stock_reconciliation){
                     $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
 
                 }

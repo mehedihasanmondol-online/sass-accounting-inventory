@@ -1011,7 +1011,7 @@ class BranchItem
         if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
         }
-        if (!$this->settings->item_additional_fields['batch']['active']){
+        if (!$this->settings->item_additional_fields['batch']['required']){
             unset($rules['expire_date']);
         }
 

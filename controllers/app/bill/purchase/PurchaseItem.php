@@ -76,6 +76,7 @@ class PurchaseItem
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
             $document_item_row_ids[] = $item['id'];
+            $batch = $item['batch'];
         }
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
@@ -169,7 +170,7 @@ class PurchaseItem
             if ($setting_instance->item_additional_fields['batch']['active']) {
                 ///// returnable quantity based on document base stock availibility
                 $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
+                if ($setting_instance->item_additional_fields['size']['active']) {
                     $additional_stock_id = $item['combined_stock_id'];
                 } elseif ($setting_instance->item_additional_fields['size']['active']) {
                     $additional_stock_id = $item['branch_item_size_id'];

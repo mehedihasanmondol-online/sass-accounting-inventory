@@ -123,6 +123,7 @@ class PurchaseStockReceive
                 $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($purchase_item['branch_item_id'],"option"));
 
                 $quantity = $_REQUEST[$purchase_item_id."_receive_quantity"] ?? 0;
+                $expire_date = $_REQUEST[$purchase_item_id."_expire_date"] ?? "0000-00-00";
                 $warranty_serials = $array_instance->remove_empty_elements(explode(",",$_REQUEST[$purchase_item_id."_warranty_serial"] ?? ''));
                 if ($warranty_serials){
                     $quantity = count($warranty_serials);
@@ -152,7 +153,7 @@ class PurchaseStockReceive
                         "flat_quantity" => $flat_quantity,
                         "remark" => $remark,
                         "batch" => $purchase_instance->batch,
-                        "expire_date" => $purchase_item['expire_date'],
+                        "expire_date" => $expire_date,
                         "serials" => $warranty_serials,
                         "warranty_serial_ids" => array(),
                         "warranty_switch" => $stock_item['warranty_switch'],

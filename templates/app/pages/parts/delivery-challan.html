@@ -52,6 +52,7 @@
                     {{#ifCond shipping_address '!==' ''}}
                     <p class="uk-margin-top uk-margin-bottom-remove"><strong>Shipping address</strong></p>
                     <p class="uk-margin-top-remove">{{shipping_address}}</p>
+                    {{#ifCond courier_id '!==' '0'}}
                     <p class="uk-margin-top uk-margin-bottom-remove">
                         Shipped by: <span class="uk-text-bold">{{courier_name}}</span> in <span class="uk-text-bold">{{courier_area}}</span>
                         {{#if software_info.delivery_realtime_tracking}}
@@ -59,6 +60,7 @@
 
                         {{/if}}
                     </p>
+                    {{/ifCond}}
 
 
                     {{/ifCond}}
@@ -187,7 +189,7 @@
                         {{/if}}
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
-                        <td>{{expire_date}}</td>
+                        <td>{{formatted_date expire_date}}</td>
                         {{/if}}
                         {{#if ../software_info.item_warranty}}
                         <td>{{warranty_days_remain}}</td>

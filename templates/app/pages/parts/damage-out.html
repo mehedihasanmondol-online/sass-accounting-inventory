@@ -111,6 +111,7 @@
                         {{/if}}
                         {{#if software_info.item_additional_fields.batch.document_view}}
                         <th>Batch</th>
+                        <th>Expire</th>
                         {{/if}}
 
                         <th class="">Quantity</th>
@@ -140,6 +141,7 @@
                         {{/if}}
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
+                        <td>{{formatted_date expire_date}}</td>
                         {{/if}}
 
                         <td>{{quantity}}

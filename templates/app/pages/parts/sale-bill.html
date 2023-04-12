@@ -198,11 +198,14 @@
 
                 {{#ifCond document_type '==' 2}}
 
+                {{#if software_info.purchase_stock_reconciliation}}
+                {{else}}
                     {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
                     <div>
                         <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch_name}}
                     </div>
                     {{/ifCond}}
+                {{/if}}
 
                     {{#ifCond lc_number '!==' ''}}
                     <div>
@@ -524,11 +527,15 @@
                             <th>Code</th>
                             {{/if}}
 
-                            {{#ifCond document_type '==' '2'}}
-                            {{#if software_info.item_additional_fields.batch.document_view}}
-                            <th>Expire</th>
+                            {{#if software_info.purchase_stock_reconciliation}}
+                            {{else}}
+
+                                {{#ifCond document_type '==' '2'}}
+                                {{#if software_info.item_additional_fields.batch.document_view}}
+                                <th>Expire</th>
+                                {{/if}}
+                                {{/ifCond}}
                             {{/if}}
-                            {{/ifCond}}
 
 
 
@@ -588,11 +595,14 @@
                                 <td></td>
                                 {{/if}}
 
-                                {{#ifCond document_type '==' '2'}}
-                                {{#if ../software_info.item_additional_fields.batch.document_view}}
-                                <td></td>
+                                {{#if software_info.purchase_stock_reconciliation}}
+                                {{else}}
+                                    {{#ifCond document_type '==' '2'}}
+                                    {{#if ../software_info.item_additional_fields.batch.document_view}}
+                                    <td></td>
+                                    {{/if}}
+                                    {{/ifCond}}
                                 {{/if}}
-                                {{/ifCond}}
 
                                 
                                 <td class=""></td>
@@ -662,13 +672,15 @@
                             <td>{{code}} </td>
                             {{/if}}
 
-                            {{#ifCond ../document_type '==' '2'}}
-                            {{#if ../software_info.item_additional_fields.batch.document_view}}
-                            <td>{{formatted_date expire_date}} </td>
+                            {{#if ../software_info.purchase_stock_reconciliation}}
+                            {{else}}
+                                {{#ifCond ../document_type '==' '2'}}
+                                {{#if ../software_info.item_additional_fields.batch.document_view}}
+                                <td>{{formatted_date expire_date}} </td>
+                                {{/if}}
+
+                                {{/ifCond}}
                             {{/if}}
-
-                            {{/ifCond}}
-
 
 
 
@@ -844,12 +856,21 @@
                                                     {{/if}}
 
                                                 </td>
+                                                {{#if ../software_info.item_additional_fields.batch.active}}
+                                                <td style="width: 100px">
+                                                    <div class="uk-margin-top">
+                                                        <label>Expire date</label>
+                                                        <input type="text" class="md-input" name="{{id}}_expire_date" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>
+                                                    </div>
+                                                </td>
+                                                {{/if}}
                                                 <td>
                                                     <div class="uk-margin-top">
                                                         <label>Enter remarks</label>
                                                         <input name="{{id}}_remarks" type="text" class="md-input">
                                                     </div>
                                                 </td>
+
                                             </tr>
 
                                             {{else}}
@@ -2798,14 +2819,17 @@
 
                 {{/ifCond}}
 
-                {{#ifCond document_type_option '===' 'purchase'}}
-                    {{#if software_info.item_additional_fields.batch.active}}
-                    <div class="uk-width-medium-2-10 old-item-field">
-                        <label>Expire date</label>
-                        <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>
-                    </div>
-                    {{/if}}
-                {{/ifCond}}
+                {{#if software_info.purchase_stock_reconciliation}}
+                {{else}}
+                    {{#ifCond document_type_option '===' 'purchase'}}
+                        {{#if software_info.item_additional_fields.batch.active}}
+                        <div class="uk-width-medium-2-10 old-item-field">
+                            <label>Expire date</label>
+                            <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>
+                        </div>
+                        {{/if}}
+                    {{/ifCond}}
+                {{/if}}
 
 
 

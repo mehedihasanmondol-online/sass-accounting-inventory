@@ -407,6 +407,7 @@ class PurchaseReceive
             $purchase_receive_item_instance->line_total = $item['line_total'];
             $purchase_receive_item_instance->remark = $item['remark'];
             $purchase_receive_item_instance->expire_date = $item['expire_date'];
+            $purchase_receive_item_instance->batch = $this->batch;
             $purchase_receive_item_instance->create();
 
             $purchase_receive_item_instance->id = $this->assistant->crud->last_insert_id();
@@ -514,9 +515,15 @@ class PurchaseReceive
 
                 $this->assistant->crud->connection = $transaction->connection;
 
+
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->purchase_document_info->branch_id,$this->receiver_id);
                 $this->document_id = $document_info->document_id;
+
+                if ($this->settings->item_additional_fields['batch']['active']){
+                    $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+
+                }
 
                 /// save return information
                 $this->create();

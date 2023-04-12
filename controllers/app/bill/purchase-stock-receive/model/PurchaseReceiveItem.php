@@ -21,6 +21,7 @@ trait PurchaseReceiveItemTrait{
     public $rate = "";
     public $line_total = "";
     public $remark = "";
+    public $batch = "";
     public $expire_date = "";
     public $warranty_serial = "";
 
@@ -83,6 +84,7 @@ class PurchaseReceiveItemDocumentView extends PurchaseReceiveItem {
         $this->rate = "bill_purchase_receive_items.rate";
         $this->remark = "bill_purchase_receive_items.remark";
         $this->expire_date = "bill_purchase_receive_items.expire_date";
+        $this->batch = "bill_purchase_receive_items.batch";
         $this->warranty_serial = "bill_purchase_receive_items.warranty_serial";
 
     }

@@ -118,6 +118,7 @@
                             {{/if}}
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Batch</th>
+                            <th>Expire</th>
                             {{/if}}
 
                             <th class="">Challan</th>
@@ -150,6 +151,7 @@
                         {{/if}}
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
+                        <td>{{formatted_date expire_date}}</td>
                         {{/if}}
 
                         <td>{{challan_member_id}}</td>

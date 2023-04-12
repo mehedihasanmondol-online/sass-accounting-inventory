@@ -76,10 +76,10 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                                     Object.assign(stock_info,response);
                                                                 }
                                                                 $(".stock-customization [name='rate']").val(stock_info.purchase_price);
-                                                                if ($scope.item_additional_fields.batch.active){
-                                                                    $(".stock-customization [name='expire_date']").val( moment().add("days",Number($scope.item.expire_day)).format("YYYY-MM-DD"));
-
-                                                                }
+                                                                // if ($scope.item_additional_fields.batch.active){
+                                                                //     $(".stock-customization [name='expire_date']").val( moment().add("days",Number($scope.item.expire_day)).format("YYYY-MM-DD"));
+                                                                //
+                                                                // }
                                                                 $(".stock-customization [name='quantity']").val(0);
                                                                 $(".stock-customization [name='label']").val("");
                                                                 $(".stock-customization [name='item_id']").val(stock_info.item_id);

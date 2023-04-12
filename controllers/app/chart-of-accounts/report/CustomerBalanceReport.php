@@ -83,7 +83,7 @@ class CustomerBalanceReport
 
             $report_info .= "<p>Balance type: ".$string_instance->readable_text($this->balance_type);
             $report_info_array[] = "Balance type: ".$string_instance->readable_text($this->balance_type);
-            
+
             $profile = new Profile($this->assistant->crud->connection);
             if ($this->user_id){
                 $profile->update_properties($this->user_id);

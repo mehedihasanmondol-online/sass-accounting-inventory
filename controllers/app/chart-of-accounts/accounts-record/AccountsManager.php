@@ -109,8 +109,8 @@ class AccountsManager
 
         if ($amount){
             if ($this->settings->item_additional_fields['batch']['active'] and $this->business_type_id == $this->settings->stock_business_type_id){
-                if (!$batch or !$expire_date){
-                    throw new Exception("Batch and expire date required for accounts registry");
+                if (!$batch){
+                    throw new Exception("Batch required for accounts registry");
                 }
             }
 
@@ -369,46 +369,6 @@ class AccountsManager
                     "warranty_serial" => $item['warranty_serial'],
                 ),true,false,true);
 
-//                $document_base_stock_items_without_limit = $array_instance->filter_in_array($this->document_base_stock_update_instance->without_limit_stocks,array(
-//                    "branch_item_id" => $item['branch_item_id'],
-//                    "additional_stock_id" => $item['additional_stock_id'],
-//                    "batch" => $item['batch'],
-//                    "warranty_serial" => $item['warranty_serial'],
-//                ),true,false,true);
-
-
-//                $stock_amounts = array();
-//                $net_total_stock = 0;
-//
-//                foreach ($document_base_stock_items as $istem){
-//                    $stock_amounts[] = $istem['stock'];
-//                    $net_total_stock += $istem['stock'];
-//                }
-//
-//
-//
-//                $stock_amounts_without_limit = array();
-//                $net_total_stock_without_limit = 0;
-//
-//                foreach ($document_base_stock_items_without_limit as $istem_without_limit){
-//                    $stock_amounts_without_limit[] = $istem_without_limit['stock'];
-//                    $net_total_stock_without_limit += $istem_without_limit['stock'];
-//                }
-//
-//
-//
-//                $this->assistant->print_array(array(
-//                    "expected_quantity" => $item['expected_amount'],
-//                    "branch_item_id" => $item['branch_item_id'],
-//                    "description" => $item['description'],
-//                    "dbs_stock" => $stock_amounts,
-//                    "net_total_stock" => $net_total_stock,
-//
-//                    "dbs_stock_without_limit" => $stock_amounts_without_limit,
-//                    "net_total_stock_without_limit" => $net_total_stock_without_limit,
-//
-//                ));
-
 
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
 
@@ -427,6 +387,12 @@ class AccountsManager
 
                     if ($document_base_stock_item['stock'] > 0){
                         if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
+
+                            if ($document_base_stock_item['expire_date'] == "0000-00-00"){
+                                $document_base_stock_item['expire_date'] = (date("Y") + 1)."-01-01";
+                            }
+
+//                            if ($this->settings)
                             if ($document_base_stock_item['expire_date'] < $current_date){
                                 $batch_instance = new ItemBatch($this->assistant->crud->connection);
                                 $batch_instance->update_properties($document_base_stock_item['batch']);
