@@ -166,33 +166,39 @@ class PurchaseItem
 
             }
 
-
-            if ($setting_instance->item_additional_fields['batch']['active']) {
-                ///// returnable quantity based on document base stock availibility
-                $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active']) {
-                    $additional_stock_id = $item['combined_stock_id'];
-                } elseif ($setting_instance->item_additional_fields['size']['active']) {
-                    $additional_stock_id = $item['branch_item_size_id'];
-
-                } elseif ($setting_instance->is_manufacture_switch_on()) {
-                    $additional_stock_id = $item['branch_item_inventory_type_id'];
-
-                }
-
-                $filter_document_base_stocks = $array_instance->query_in_array($document_base_stocks, array(
-                    "branch_item_id" => $item['branch_item_id'],
-                    "additional_stock_id" => $additional_stock_id,
-                    "batch" => $item['batch'],
-                ),true);
-                $net_document_base_stock = 0;
-                foreach($filter_document_base_stocks as $base_stock){
-                    $net_document_base_stock += $base_stock['stock'];
-                }
-
-                $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($net_document_base_stock);
-
+            if ($setting_instance->purchase_stock_reconciliation){
+                $purchase_document_item_custom_view->returnable_quantity = 0;
             }
+            else{
+                if ($setting_instance->item_additional_fields['batch']['active'] and $purchase_document_item_custom_view->returnable_quantity) {
+                    ///// returnable quantity based on document base stock availibility
+                    $additional_stock_id = '';
+                    if ($setting_instance->item_additional_fields['size']['active']) {
+                        $additional_stock_id = $item['combined_stock_id'];
+                    } elseif ($setting_instance->item_additional_fields['size']['active']) {
+                        $additional_stock_id = $item['branch_item_size_id'];
+
+                    } elseif ($setting_instance->is_manufacture_switch_on()) {
+                        $additional_stock_id = $item['branch_item_inventory_type_id'];
+
+                    }
+
+                    $filter_document_base_stocks = $array_instance->query_in_array($document_base_stocks, array(
+                        "branch_item_id" => $item['branch_item_id'],
+                        "additional_stock_id" => $additional_stock_id,
+                        "batch" => $item['batch'],
+                    ),true);
+                    $net_document_base_stock = 0;
+                    foreach($filter_document_base_stocks as $base_stock){
+                        $net_document_base_stock += $base_stock['stock'];
+                    }
+
+                    $purchase_document_item_custom_view->returnable_quantity = $this->assistant->number->amount($net_document_base_stock);
+
+                }
+            }
+
+
 
 
 

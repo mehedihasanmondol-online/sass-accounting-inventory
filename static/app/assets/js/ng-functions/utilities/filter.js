@@ -53,6 +53,15 @@ app.filter('time', [function() {
         return moment(input).format("MMMM Do YYYY, h:mm:ss a");
     };
 }]);
+app.filter('formatted_date', [function() {
+    return function(input) {
+        if (input === "0000-00-00"){
+            return "N/A";
+        }
+        return moment(input).format("DD-MM-YYYY");
+
+    };
+}]);
 
 app.filter('activity_icon', ['$rootScope',function($rootScope) {
     return function(input) {

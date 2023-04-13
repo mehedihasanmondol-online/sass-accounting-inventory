@@ -948,6 +948,7 @@ class Item
 
 
 
+
         if ($this->item_additional_fields['size']['active'] and $this->manufacture){
             $join_sql .= "
              
@@ -1003,6 +1004,24 @@ class Item
             
             ";
         }
+
+        if ($this->item_additional_fields['batch']['active']){
+            $join_sql .= "
+            left join document_base_stocks on document_base_stocks.branch_item_id 
+            left join item_batches on item_batches.id = document_base_stocks.batch 
+            ";
+            if ($this->item_additional_fields['size']['active'] and $this->manufacture){
+                $join_sql .= " and combined_additional_stocks.combined_stock_id = document_base_stocks.additional_stock_id ";
+            }
+
+            $batch_columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBatchStockValueView());
+
+            $columns = array_merge(explode(",",$columns),explode(",",$batch_columns));
+            $columns = join(",",$array_instance->remove_empty_elements($columns));
+
+        }
+
+
 
         $sql = " left join branch_items on branch_items.item_id = items.item_id
         left join item_stock_alerts on item_stock_alerts.branch_item_id = branch_items.branch_item_id 
@@ -1082,21 +1101,29 @@ class Item
 
         }
 
+        $group_by_sql = " ";
+
         if ($this->manufacture and $this->item_additional_fields['size']['active']) {
-            $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0 ";
+            $group_by_sql = " group by items.item_id,item_inventory_types.id,item_sizes.id ";
         }
         else{
             if ($this->item_additional_fields['size']['active']) {
-                $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0 ";
+                $group_by_sql = " group by items.item_id,item_sizes.id ";
             }
             elseif ($this->manufacture) {
-                $sql .= "  group by items.item_id,item_inventory_types.id having total_assigned > 0 ";
+                $group_by_sql = " group by items.item_id,item_inventory_types.id ";
             }
-
             else{
-                $sql .= "  group by items.item_id having total_assigned > 0 ";
+                $group_by_sql = "  group by items.item_id  ";
             }
         }
+
+        if ($this->item_additional_fields['batch']['active']){
+            $group_by_sql .= ",document_base_stocks.batch ";
+        }
+
+        $sql .= " $group_by_sql  having total_assigned > 0 ";
+
 
         if ($alert_type == 'short' ){
             $sql .= " and total_stock < stock_alert_min ";
