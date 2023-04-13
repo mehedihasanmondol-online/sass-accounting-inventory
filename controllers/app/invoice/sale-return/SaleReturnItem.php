@@ -109,6 +109,7 @@ class SaleReturnItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = invoice_sale_return_items.unit_id  
+        
         left join documents as challan_document on challan_document.document_id = invoice_sale_return_items.challan_id 
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_sale_return_items.challan_id 
         left join invoice_sales on invoice_delivery_challans.document_id_of = invoice_sales.document_id  

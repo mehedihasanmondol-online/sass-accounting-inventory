@@ -480,7 +480,13 @@ class Purchase
         $change_view = new PurchaseChangeViewMeta();
         if ($this->assistant->client->logged_user_id()) {
             $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
-            $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
+            if ($this->settings->purchase_stock_reconciliation){
+                $change_view->return_items = $return_item_instance->get_purchase_receive_return_items($document_id);
+            }
+            else{
+                $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
+
+            }
             $change_view->cancel_items = (new PurchaseUndeliveredCancelItem())->get_purchase_cancel_items($document_id);
             $change_view->receive_items = (new PurchaseReceiveItem())->get_purchase_receive_items($document_id);
 

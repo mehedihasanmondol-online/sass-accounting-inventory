@@ -4621,7 +4621,7 @@ Models.update_stocks = function($rootScope,stock_updates,selected_items=null){
                 if (item_index !== -1){
                     if (Number(update_amount)){
                         items[item_index].stock = update_amount;
-                        if (Models.software_setting_by_key('invoice_optional_inputs',$scope.root).last_purchase_cost){
+                        if (Models.software_setting_by_key('invoice_optional_inputs',$rootScope).last_purchase_cost){
                             items[item_index].last_purchase_rate = stock.last_purchase_rate;
                             items[item_index].last_purchase_extra_cost = stock.last_purchase_extra_cost;
                         }

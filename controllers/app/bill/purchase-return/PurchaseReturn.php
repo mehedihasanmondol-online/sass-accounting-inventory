@@ -642,7 +642,7 @@ class PurchaseReturn
             }
 
             /// return quantity increment in purchase items
-            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
+            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id'] ?? $this->document_id_of,$item['warranty_serial']);
             $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
 
         }
@@ -896,10 +896,15 @@ class PurchaseReturn
         $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_item_warranty_instance =new PurchaseItemWarrantySerial($this->assistant->crud->connection);
+
+        $challan_item_instance =new PurchaseReceiveItem($this->assistant->crud->connection);
+
         $return_items = $return_item_instance->get_return_items($document_id);
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
+
             $this->branch_item_ids[] = $item['branch_item_id'];
 
             if ($this->settings->item_warranty and $item['warranty_switch']){

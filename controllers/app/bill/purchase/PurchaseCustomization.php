@@ -149,6 +149,8 @@ class PurchaseCustomization
                         "size" => '',
                         "inventory_type" => '',
                         "combined_stock_id" => '',
+                        "original_branch_item_inventory_type_id" => '',
+                        "challan_id" => '',
                         "flat_quantity" => $flat_quantity,
                         "remark" => $remark,
                         "batch" => $purchase_instance->batch,

@@ -121,7 +121,7 @@
                             <th>Expire</th>
                             {{/if}}
 
-                            <th class="">Challan</th>
+                            <th class="">{{#ifCond document_type '==' '2'}}Receive{{/ifCond}}{{#ifCond document_type '==' '1'}}Challan{{/ifCond}}</th>
                             <th class="">Return Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>

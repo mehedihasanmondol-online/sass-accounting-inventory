@@ -144,6 +144,7 @@ class PurchaseReceiveItem
 
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
 
         $excludes = array();
 
@@ -188,7 +189,7 @@ class PurchaseReceiveItem
         documents.branch_id = :branch_id and documents.active != :delete 
         
         ";
-        
+
         $data = array(
             ":receiver_id" => $receiver_id,
             ":delete" => 2,
@@ -219,10 +220,12 @@ class PurchaseReceiveItem
         $document_item_row_ids = array();
         $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
+        $batches = array();
 
         foreach ($result as $index => $item){
             $item_ids[] = $item['item_id'];
             $document_item_row_ids[] = $item['id'];
+            $batches[] = $item['batch'];
         }
 
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
@@ -231,6 +234,14 @@ class PurchaseReceiveItem
         if ($setting_instance->item_warranty){
             $items_serials = (new PurchaseReceiveItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_purchase_receive_item_warranty_serials($document_item_row_ids);
         }
+
+        $document_base_stocks = array();
+        if ($setting_instance->item_additional_fields['batch']['active']){
+            $document_base_stocks = (new DocumentBaseStock($this->assistant->crud->connection))->get_multiple_batch_wise_document_base_stocks($batches);
+
+        }
+
+
 
         foreach ($result as $index => $item){
             $delivery_challan_returnable_item = new \App\PurchaseReceiveItem\Model\PurchaseReceiveItemReturnableView();
@@ -277,6 +288,35 @@ class PurchaseReceiveItem
 
 
             }
+
+            if ($setting_instance->item_additional_fields['batch']['active']) {
+                ///// returnable quantity based on document base stock availibility
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active']) {
+                    $additional_stock_id = $item['combined_stock_id'];
+                } elseif ($setting_instance->item_additional_fields['size']['active']) {
+                    $additional_stock_id = $item['branch_item_size_id'];
+
+                } elseif ($setting_instance->is_manufacture_switch_on()) {
+                    $additional_stock_id = $item['branch_item_inventory_type_id'];
+
+                }
+
+                $filter_document_base_stocks = $array_instance->query_in_array($document_base_stocks, array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                    "batch" => $item['batch'],
+                ),true);
+                $net_document_base_stock = 0;
+                foreach($filter_document_base_stocks as $base_stock){
+                    $net_document_base_stock += $base_stock['stock'];
+                }
+
+                $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($net_document_base_stock);
+
+            }
+
+
             $delivery_challan_returnable_item_custom_property_view->selected_unit_adjustable_quantity = $unit_instance->item_unit_quantity($delivery_challan_returnable_item->adjustable_quantity,$delivery_challan_returnable_item->default_unit_id,$delivery_challan_returnable_item->unit_id,$array_instance->query_in_array($items_units,array(
                 "item_id" => $delivery_challan_returnable_item->item_id
             ),true),$delivery_challan_returnable_item->default_unit_id);

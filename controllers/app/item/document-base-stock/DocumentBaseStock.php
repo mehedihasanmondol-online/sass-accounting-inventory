@@ -106,6 +106,19 @@ class DocumentBaseStock
 
     }
 
+    public function get_multiple_batch_wise_document_base_stocks($batches){
+        $join_batches = $this->assistant->crud->sql_in_maker($batches);
+        $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
+        $sql = " where batch in($join_batches)  and stock > :empty ";
+        $data = array(
+            ":empty" => 0,
+        );
+
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+
+    }
+
+
     public function get_warranty_serial_wise_document_base_stocks($warranty_serials){
         $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
         $join_serials = $this->assistant->crud->sql_in_maker($warranty_serials);

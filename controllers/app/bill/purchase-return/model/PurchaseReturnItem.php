@@ -87,6 +87,8 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
         $this->remark = "bill_purchase_return_items.remark";
         $this->expire_date = "bill_purchase_return_items.expire_date";
         $this->warranty_serial = "bill_purchase_return_items.warranty_serial";
+        $this->batch = "bill_purchase_return_items.batch";
+        $this->challan_id = "bill_purchase_return_items.challan_id";
 
     }
 }
