@@ -1936,8 +1936,16 @@
 
         function returnable_items($receiver_id,$branch_item_id){
             $debugger = new Debugger();
-            $request_instance = new DeliveryChallanItem();
-            $debugger->data = $request_instance->get_returnable_items($receiver_id,$branch_item_id);
+            if ($_REQUEST['document_type'] == "invoice"){
+                $request_instance = new DeliveryChallanItem();
+                $debugger->data = $request_instance->get_returnable_items($receiver_id,$branch_item_id);
+
+            }
+            else{
+                $request_instance = new PurchaseReceiveItem();
+                $debugger->data = $request_instance->get_returnable_items($receiver_id,$branch_item_id);
+
+            }
 
             $debugger->status = 1;
 

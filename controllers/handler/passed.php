@@ -531,6 +531,12 @@
             return $request_instance->add()->conclusion();
         }
 
+        function add_bill_return(){
+            $request_instance = new PurchaseReturn();
+            return $request_instance->add(true)->conclusion();
+        }
+
+
         function add_invoice_bill_change(){
             $request_instance = new SaleChange();
             return $request_instance->add()->conclusion();

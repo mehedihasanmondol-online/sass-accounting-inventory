@@ -31,6 +31,7 @@ class PurchaseReturnItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = bill_purchase_return_items.unit_id  
+        left join documents as challan_document on challan_document.document_id = bill_purchase_return_items.challan_id 
         
         left join branch_item_sizes on branch_item_sizes.branch_item_size_id = bill_purchase_return_items.branch_item_size_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
@@ -39,6 +40,10 @@ class PurchaseReturnItem
         left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = bill_purchase_return_items.branch_item_inventory_type_id 
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        left join item_batches on item_batches.id = bill_purchase_return_items.batch 
+        
+        left join bill_purchase_receives on bill_purchase_receives.document_id = bill_purchase_return_items.challan_id 
         
      
         where bill_purchase_return_items.document_id = :document_id";

@@ -11,6 +11,7 @@ namespace App\PurchaseReturnItem\Model;
 trait PurchaseReturnItemTrait{
     public $id = "";
     public $document_id = "";
+    public $challan_id = "";
     public $branch_item_id = "";
     public $unit_id = "";
     public $branch_item_size_id = "";
@@ -23,6 +24,7 @@ trait PurchaseReturnItemTrait{
     public $remark = "";
     public $expire_date = "";
     public $warranty_serial = "";
+    public $batch = "";
 
 }
 
@@ -68,6 +70,8 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $warranty_switch = "items.warranty_switch";
+    public $batch_name = "item_batches.batch as batch_name";
+    public $challan_member_id = "challan_document.member_id as challan_member_id";
     public function __construct()
     {
         $this->id = "bill_purchase_return_items.id";

@@ -167,12 +167,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/draft-sale-bill.html',
                                             add_button:false,
                                         },
-                                        {
-                                            type: "bill",
-                                            option:"return",
-                                            resource_url:'templates/app/pages/parts/bill-return.html',
-                                            add_button:false,
-                                        },
+
                                         {
                                             type: "bill",
                                             option:"stock_receive",
@@ -405,6 +400,23 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     ];
+
+                                    if (Models.software_setting_by_key("purchase_stock_reconciliation",$rootScope)){
+                                        $scope.document_resource.push({
+                                            type: "bill",
+                                            option:"return",
+                                            resource_url:'templates/app/pages/parts/sale-bill-return.html',
+                                            add_button:true,
+                                        });
+                                    }
+                                    else{
+                                        $scope.document_resource.push({
+                                            type: "bill",
+                                            option:"return",
+                                            resource_url:'templates/app/pages/parts/bill-return.html',
+                                            add_button:false,
+                                        });
+                                    }
                                     $scope.document_add_permission = 0;
 
                                     $scope.default_document_sub_type = "sale";
@@ -1428,12 +1440,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 },[],other);
 
                                             }
+
                                             // add change
                                             else if($scope.doc_type === "invoice" && $scope.document_sub_type === "change"){
                                                 let other = {
                                                     form_name:$(this).closest("form"),
                                                 };
                                                 Models.request_sender($http,"post","add_invoice_bill_change",function (data) {
+                                                    if (data.status) {
+                                                        let new_document_data = data.data;
+                                                        $scope.rows.unshift(new_document_data);
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http, $scope);
+                                                        });
+                                                        /// update stock by last stock updates from response data
+                                                        Models.update_stocks($rootScope,data.stock_updates);
+                                                    }
+                                                },[],other);
+
+                                            }
+
+                                            // add bill return
+                                            else if($scope.doc_type === "bill" && $scope.document_sub_type === "return"){
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                };
+                                                Models.request_sender($http,"post","add_bill_return",function (data) {
                                                     if (data.status) {
                                                         let new_document_data = data.data;
                                                         $scope.rows.unshift(new_document_data);

@@ -24,6 +24,8 @@ trait PurchaseReceiveItemTrait{
     public $batch = "";
     public $expire_date = "";
     public $warranty_serial = "";
+    public $warranty_expire = "";
+    public $return_quantity = "";
 
 }
 
@@ -127,4 +129,39 @@ class PurchaseReceiveItemPropertyView{
     public $warranty_serial_name = true;
     public $warranty_serial_ids = "";
 
+}
+
+class PurchaseReceiveItemReturnableView extends PurchaseReceiveItem {
+    public $member_id = "documents.member_id";
+    public $sale_document_id = "bill_purchase_receives.document_id_of as sale_document_id";
+    public $item_id = "items.item_id";
+    public $time = "documents.time";
+    public $default_unit_id = "items.default_unit_id";
+    public $unit_name = "item_units.unit_name";
+    public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $adjustable_quantity = "bill_purchase_receive_items.flat_quantity - bill_purchase_receive_items.return_quantity as adjustable_quantity";
+    public $batch_name = "item_batches.batch as batch_name";
+    public $warranty_switch = "items.warranty_switch";
+    public $warranty_day = "items.warranty_day";
+    public function __construct()
+    {
+        $this->id = "bill_purchase_receive_items.id";
+        $this->branch_item_id = "bill_purchase_receive_items.branch_item_id";
+        $this->document_id = "bill_purchase_receive_items.document_id";
+        $this->quantity = "bill_purchase_receive_items.quantity";
+        $this->unit_id = "bill_purchase_receive_items.unit_id";
+        $this->rate = "bill_purchase_receive_items.rate";
+        $this->branch_item_size_id = "bill_purchase_receive_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "bill_purchase_receive_items.branch_item_inventory_type_id";
+        $this->batch = "bill_purchase_receive_items.batch";
+        $this->expire_date = "bill_purchase_receive_items.expire_date";
+        $this->warranty_serial = "bill_purchase_receive_items.warranty_serial";
+        $this->warranty_expire = "bill_purchase_receive_items.warranty_expire";
+    }
+}
+class PurchaseReceiveItemReturnableCustomPropertyView {
+    public $selected_unit_adjustable_quantity = 0;
+    public $warranty_serials = array();
+    public $warranty_days_remain = "";
 }

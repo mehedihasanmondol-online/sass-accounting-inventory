@@ -371,10 +371,13 @@
                 </div>
 
                 <div class="uk-width-medium-1-2">
+                    {{#ifCond document_type '==' 'invoice'}}
                     <div>
                         <label>Policy reduce (%)</label>
                         <input name="policy_reduce" class="md-input" value="0">
                     </div>
+                    {{/ifCond}}
+
                     <div class="uk-margin-top">
                         <label>Note</label>
                         <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
@@ -491,7 +494,8 @@
                 </div>
                 <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Challan id">
                     <select name="challan_id[]" class="challan-id-selectize">
-                        <option value="">Challan id</option>
+                        <option value="">{{#ifCond document_type '==' 'invoice'}}Challan{{/ifCond}}{{#ifCond document_type '==' 'bill'}}Receive{{/ifCond}}
+                            id</option>
                     </select>
                 </div>
 

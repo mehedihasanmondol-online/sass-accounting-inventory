@@ -33,6 +33,8 @@ class PurchaseReturn
     public $purchase_document_info;
     public $settings;
     public $manufacture = 0;
+    public $challan_ids = array();
+    public $sale_document_ids = array();
 
     public function __construct($connection = null,$document_id=null,$items=array())
     {
@@ -324,10 +326,12 @@ class PurchaseReturn
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? $this->branch_item_ids;
         $this->policy_reduce = $_REQUEST['policy_reduce'] ?? $this->policy_reduce;
         $this->policy_reduce = empty($this->policy_reduce) ? 0 : $this->policy_reduce;
-        $this->receiver_id = $this->purchase_document_info->receiver_id;
+        $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->purchase_document_info->receiver_id;
+        $this->challan_ids = $_REQUEST['challan_id'] ?? $this->challan_ids;
         if (!$this->issue_date){
             $this->issue_date = date("Y-m-d");
         }
+        $this->branch_id = $this->purchase_document_info->branch_id ?? $this->assistant->client->logged_branch_id();
         return true;
     }
 
@@ -394,6 +398,198 @@ class PurchaseReturn
         return $calculated_data;
     }
 
+    public function form_item_data_collection(){
+        $setting_instance = $this->settings;
+        $id_information_instance = new IdInformation();
+        $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+
+        $stock_type_instance = new ItemStockType();
+        $inventory_type_recommended_tags = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
+
+        $item_quantities = $_REQUEST['quantity'] ?? array();
+        $item_units = $_REQUEST['item_unit'] ?? array();
+        $item_rates = $_REQUEST['rate'] ?? array();
+        $challan_ids = $_REQUEST['challan_id'] ?? array();
+        $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $batches = $_REQUEST['batch'] ?? array();
+        $warranty_serials = $_REQUEST['warranty_serial'] ?? array();
+
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+
+        $branch_item_sizes = array();
+        if ($setting_instance->item_additional_fields['size']['active']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+        }
+
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
+        );
+
+
+        foreach ($this->branch_item_ids as $index => $branch_item_id){
+            //filter branch item
+            $filter = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$filter){
+                throw new Exception("Branch item not found");
+            }
+
+            $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
+            $quantity = $item_quantities[$index];
+            if ($serials){
+                $quantity = count($serials);
+            }
+
+
+            $arranged_item = array(
+                "branch_item_id" => $branch_item_id,
+                "challan_id" => $challan_ids[$index],
+                "quantity" => $quantity,
+                "rate" => $item_rates[$index],
+                "unit_id" => $item_units[$index],
+                "branch_item_size_id" => $item_sizes[$index] ?? '',
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "original_branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "default_unit_id" => $filter['default_unit_id'],
+                "name" => $filter['name'],
+                "size" => '',
+                "inventory_type" => '',
+                "combined_stock_id" => '',
+                "batch" => $batches[$index] ?? 0,
+                "warranty_serial" => $warranty_serials[$index] ?? "",
+                "warranty_switch" => $filter['warranty_switch'],
+                "warranty_serial_ids" => array(),
+                "serials" => $serials,
+                "expire_date" => '',
+                "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
+            ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
+
+
+            $this->items[] = $arranged_item;
+            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+        }
+
+
+        $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+
+        if ($this->settings->item_warranty){
+            foreach ($this->items as $index => $item){
+                if ($item['warranty_switch']){
+                    if (!$item['serials']){
+                        throw new Exception("Serial required of ".$item['name']);
+                    }
+                    if ($item['quantity'] != count($item['serials'])){
+                        throw new Exception("Serial not matched with quantity of ".$item['name']);
+                    }
+
+                    $serials = (new ItemWarrantySerial($this->assistant->crud->connection))->get_multiple_item_warranty_serials_by_tags($item['serials']);
+                    foreach ($item['serials'] as $serial){
+                        if (!$array_instance->query_in_array($serials,array("warranty_serial" => $serial))){
+                            throw new Exception(" Serial ($serial) not found of ".$item['name']);
+                        }
+                    }
+                    foreach ($serials as $warranty_serial){
+                        $this->items[$index]['warranty_serial_ids'][] = $warranty_serial['id'];
+                    }
+                }
+            }
+        }
+
+        foreach ($this->items as $index => $item){
+            $branch_item_id = $item['branch_item_id'];
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
+            }
+
+            $stock_ids = array(
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+            );
+
+            $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+
+            $this->items[$index]['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+
+            $item = $this->items[$index];
+
+            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity'],false);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
+            }
+
+
+        }
+    }
+
+    /// after calculation
+    public function item_data_validation(){
+
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $challan_item_instance = new PurchaseReceiveItem($this->assistant->crud->connection);
+        $returnable_items = $challan_item_instance->get_returnable_items($this->receiver_id,$this->branch_item_ids,$this->challan_ids);
+
+        foreach ($this->items as $index => $item){
+            $returnable = $array_instance->query_in_array($returnable_items,array(
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "branch_item_inventory_type_id" => $item['original_branch_item_inventory_type_id'],
+                "document_id" => $item['challan_id'],
+                "batch" => $item['batch'],
+            ));
+
+            if ($returnable){
+                $this->items[$index]['sale_document_id'] = $returnable['sale_document_id'];
+                $this->items[$index]['expire_date'] = $returnable['expire_date'];
+                $this->items[$index]['row_id'] = $returnable['id'];
+                $this->sale_document_ids[] = $returnable['sale_document_id'];
+                if ($returnable['selected_unit_adjustable_quantity'] < $item['quantity'] ){
+                    $debugger->add_message("Too more adjustment of ".$item['name']);
+                }
+            }
+            else{
+                $debugger->add_error($item['name']." already return");
+            }
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
     public function items_data_prepare(){
 
         $unit_instance = new Unit($this->assistant->crud->connection);
@@ -406,6 +602,7 @@ class PurchaseReturn
 
 
     public function save_return_items(){
+        $challan_item_instance =new PurchaseReceiveItem($this->assistant->crud->connection);
         $purchase_return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_return_item_instance_warranty_serial = new PurchaseReturnItemWarrantySerial($this->assistant->crud->connection);
@@ -422,8 +619,11 @@ class PurchaseReturn
             $purchase_return_item_instance->flat_quantity = $item['flat_quantity'];
             $purchase_return_item_instance->unit_id = $item['unit_id'];
             $purchase_return_item_instance->line_total = $item['line_total'];
-            $purchase_return_item_instance->remark = $item['remark'];
+            $purchase_return_item_instance->remark = $item['remark'] ?? '';
             $purchase_return_item_instance->expire_date = $item['expire_date'];
+            $purchase_return_item_instance->challan_id = $item['challan_id'];
+            $purchase_return_item_instance->batch = $item['batch'] ?? '';
+            $purchase_return_item_instance->warranty_serial = $item['warranty_serial'];
             $purchase_return_item_instance->create();
 
             $purchase_return_item_instance->id = $this->assistant->crud->last_insert_id();
@@ -443,12 +643,14 @@ class PurchaseReturn
 
             /// return quantity increment in purchase items
             $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of,$item['warranty_serial']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['original_branch_item_inventory_type_id'],$item['batch'],$item['challan_id'],$item['warranty_serial']);
+
         }
     }
 
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
-        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->branch_id,$this->document_type_option_id);
         $connector_ids = explode(",",(new Coordinator($this->assistant->crud->connection))->get_coordinator_ids($this->document_id_of));
 
         foreach ($this->items as $item){
@@ -490,7 +692,7 @@ class PurchaseReturn
         $connector_ids = explode(",",(new Coordinator($this->assistant->crud->connection))->get_coordinator_ids($this->document_id_of));
 
         $setting_instance = $this->settings;
-        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
 
         foreach ($this->items as $item){
             $advance_sources = array();
@@ -513,12 +715,12 @@ class PurchaseReturn
 
             if ($item['warranty_serial_ids']) {
                 foreach ($item['warranty_serial_ids'] as $warranty_serial_id) {
-                    $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],1,"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$warranty_serial_id);
+                    $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],1,"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$warranty_serial_id);
 
                 }
             }
             else{
-                $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch,$item['warranty_serial']);
+                $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$item['batch'],$item['warranty_serial']);
 
             }
 
@@ -527,21 +729,36 @@ class PurchaseReturn
         return $accounts_manager_instance->execute();
     }
 
-    public function add(){
+    public function add($data_collection=false){
         $debugger_instance = new Debugger();
 
         try{
 
             $this->form_data_collection();
             $this->items_data_prepare();
+
+            if($data_collection){
+                $this->form_item_data_collection();
+            }
+
             $this->calculation();
+
+            if($data_collection){
+                $item_validation = $this->item_data_validation();
+                if (!$item_validation->status){
+                    $debugger_instance->merge_issues_from_other($item_validation);
+                    return $debugger_instance;
+                }
+            }
+
+
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $document_instance = new Document($this->assistant->crud->connection);
-                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->purchase_document_info->branch_id,$this->receiver_id);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
                 /// save return information

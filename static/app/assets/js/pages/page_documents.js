@@ -2317,6 +2317,7 @@ altair_documents  = {
             let context = {
                 service_id,
                 software_info:Models.software_info($scope.root),
+                document_type:$scope.doc_type,
                 manufacture_switch:Models.is_manufacture_switch_on($scope.root),
             };
             let $document_form_template_services = $('#document_form_template_services');
@@ -2516,7 +2517,7 @@ altair_documents  = {
                         if (user_selectize){
                             let user_id = user_selectize.getValue();
                             if (user_id === ""){
-                                Models.notify("Select receiver first");
+                                Models.notify("Select "+($scope.doc_type === 'invoice' ? 'customer' : 'supplier')+" first");
                                 Models.scroll_by_document_service('.user-selector');
                                 user_selectize.focus();
                                 instance.setValue("",'silent');
@@ -2578,8 +2579,9 @@ altair_documents  = {
                                         }
                                         other.data_list = data_list;
 
-                                        Models.request_sender($http,"get","returnable_items",function (response) {
-                                            console.log(response)
+                                        other.data.document_type = $scope.doc_type;
+
+                                            Models.request_sender($http,"get","returnable_items",function (response) {
                                             if (response.status){
                                                 
                                                 for(let item of response.data){
