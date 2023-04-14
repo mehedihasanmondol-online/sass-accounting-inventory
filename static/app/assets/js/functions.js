@@ -4267,8 +4267,8 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         onChange:function (value) {
             let start_field = $("[name='start_date']");
             let end_field = $("[name='end_date']");
-            start_field.val(current_date);
-            end_field.val(current_date);
+            start_field.val('');
+            end_field.val('');
             if (value !== ""){
                 let filter = Models.filter_in_array(date_options,{value:value});
                 if (filter){
@@ -4276,14 +4276,15 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
                     end_field.val(filter.end_date);
                 }
             }
+            Models.update_inputs();
         },
         onInitialize:function () {
             if (default_options.default_value){
                 this.setValue(default_options.default_value);
             }
-            else{
-                this.setValue("Today");
-            }
+            // else{
+            //     this.setValue("Today");
+            // }
 
             call_back(this);
         }

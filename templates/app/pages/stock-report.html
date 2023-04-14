@@ -106,12 +106,47 @@
                                 <option value="">Batch type</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-1-1">
+                            <div ng-if="!item_additional_fields.batch.active">
+                                <div class="uk-width-medium-1-1 uk-text-right">
+                                    <button class="md-btn md-btn-primary">Update report</button>
+                                </div>
+                            </div>
+                            <div ng-if="item_additional_fields.batch.active">
+                                <div class="uk-grid" data-uk-grid-margin="">
+                                    <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Expire date range">
+                                        <select class="date-shortcut-selectize " >
+                                            <option value="">Expire date</option>
+                                        </select>
+                                    </div>
+                                    <div class="uk-width-medium-2-10">
+                                        <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                            <label>From</label>
+                                            <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
 
+                                        </div>
+                                    </div>
+                                    <div class="uk-width-medium-2-10">
+                                        <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                            <label>To</label>
+                                            <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
 
+                                        </div>
+                                    </div>
+                                    <div class="uk-width-medium-4-10 uk-text-right">
+                                        <button class="md-btn md-btn-primary">Update report</button>
+                                    </div>
+                                </div>
 
-                        <div class="uk-width-medium-1-1 uk-text-right">
-                            <button class="md-btn md-btn-primary">Update report</button>
+                            </div>
                         </div>
+
+
+
+
+
+
+
 
 
                     </div>

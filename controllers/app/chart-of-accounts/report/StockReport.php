@@ -24,6 +24,8 @@ class StockReport
     public $rate_sort_order = "";
     public $amount_type = "";
     public $batch_type = "all";
+    public $start_date = "";
+    public $end_date = "";
 
     public function __construct($connection = null)
     {
@@ -67,6 +69,8 @@ class StockReport
         $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
         $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
         $this->batch_type = $_REQUEST['batch_type'] ?? $this->batch_type;
+        $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
+        $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -143,6 +147,14 @@ class StockReport
                 $report_info .= "<p>Item: ".$item_instance->name;
                 $report_info_array[] = "Item: ".$item_instance->name;
             }
+
+            if ($this->start_date){
+                $report_info .= "<p>Expire date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+                $report_info_array[] = "Expire date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
+            }
+
+
             $debugger->add_property('report_info',$report_info);
 
             $footer_text = "";
@@ -166,6 +178,8 @@ class StockReport
                 "alert_type" => $this->alert_type,
                 "amount_type" => $this->amount_type,
                 "batch_type" => $this->batch_type,
+                "start_date" => $this->start_date,
+                "end_date" => $this->end_date,
             ))->data;
             $total_stock_value = 0;
 

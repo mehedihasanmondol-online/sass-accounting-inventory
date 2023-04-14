@@ -313,5 +313,25 @@ class DocumentBaseStock
         return $document_base_stock_update_instance->sync_data;
     }
 
+    public function get_first_entry_date(){
+        $sql = " where expire_date != :blank_date  and stock > :zero order by expire_date asc 
+         limit 1";
+        $result = $this->assistant->crud->retriever($this->table_name,"expire_date as date",$sql,array(
+            ":blank_date" => "0000-00-00",
+            ":zero" => 0
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = " where expire_date != :blank_date  and stock > :zero
+         order by expire_date desc limit 1";
+        $result = $this->assistant->crud->retriever($this->table_name,"expire_date as date",$sql,array(
+            ":blank_date" => "0000-00-00",
+            ":zero" => 0
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
 
 }

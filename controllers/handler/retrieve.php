@@ -590,6 +590,7 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
         function sale_dates(){
             $debugger = new Debugger();
             $request_instance = new Sale();
@@ -600,6 +601,19 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+
+        function stock_expire_dates(){
+            $debugger = new Debugger();
+            $request_instance = new DocumentBaseStock();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
         function purchase_dates(){
             $debugger = new Debugger();
             $request_instance = new Purchase();

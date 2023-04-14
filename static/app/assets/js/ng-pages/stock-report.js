@@ -195,157 +195,178 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
 
                     $timeout(function () {
-                        Models.custom_selectize(".amount-type-selectize",{
-                            options:[
-                                {
-                                    label:"Without zero",
-                                    value:'without_zero',
-                                },
-                                {
-                                    label:"Only zero",
-                                    value:'zero',
-                                },
-                                {
-                                    label:"All",
-                                    value:'all',
-                                },
-
-                            ],
-                            onInitialize:function () {
-                                this.setValue('without_zero');
-                            },
-                        });
-                        Models.custom_selectize(".active_status",{
-                            options:[
-                                {
-                                    label:"Active",
-                                    value:"1"
-                                },
-                                {
-                                    label:"All",
-                                    value:"2"
-                                },
-                                {
-                                    label:"Inactive",
-                                    value:"0"
-                                },
-
-
-                            ],
-                            onInitialize:function () {
-                                this.setValue(1)
+                        Models.request_sender($http,"get","stock_expire_dates",function (response) {
+                            if (response.status) {
+                                $scope.date_range_start_date = response.data.start_date;
+                                $scope.date_range_end_date = response.data.end_date;
                             }
-                        });
-                        Models.custom_selectize(".alert-type",{
-                            options:[
-                                {
-                                    label:"Short",
-                                    value:"short"
-                                },
-                                {
-                                    label:"Excess",
-                                    value:"excess"
-                                },
 
-                                {
-                                    label:"All",
-                                    value:""
-                                },
-                            ],
-                            onInitialize:function () {
-                                this.setValue('')
-                            }
-                        });
+                            Models.date_shortcut_of_report(function () {
+                                Models.custom_selectize(".amount-type-selectize",{
+                                    options:[
+                                        {
+                                            label:"Without zero",
+                                            value:'without_zero',
+                                        },
+                                        {
+                                            label:"Only zero",
+                                            value:'zero',
+                                        },
+                                        {
+                                            label:"All",
+                                            value:'all',
+                                        },
 
-                        Models.custom_selectize(".batch-type",{
-                            options:[
-                                {
-                                    label:"Expired",
-                                    value:"expired"
-                                },
-                                {
-                                    label:"All",
-                                    value:"all"
-                                },
-                            ],
-                            onInitialize:function () {
-                                this.setValue('all')
-                            }
-                        });
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue('without_zero');
+                                    },
+                                });
+                                Models.custom_selectize(".active_status",{
+                                    options:[
+                                        {
+                                            label:"Active",
+                                            value:"1"
+                                        },
+                                        {
+                                            label:"All",
+                                            value:"2"
+                                        },
+                                        {
+                                            label:"Inactive",
+                                            value:"0"
+                                        },
 
 
-                        Models.branch_finder($http,$rootScope,{
-                            element:".report-branch-selectize",
-                            onInitialize:function (instance) {
-                                instance.addOption({
-                                    label:"All branch",
-                                    name:"All branch",
-                                    address:"",
-                                    value:"all",
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue(1)
+                                    }
+                                });
+                                Models.custom_selectize(".alert-type",{
+                                    options:[
+                                        {
+                                            label:"Short",
+                                            value:"short"
+                                        },
+                                        {
+                                            label:"Excess",
+                                            value:"excess"
+                                        },
+
+                                        {
+                                            label:"All",
+                                            value:""
+                                        },
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue('')
+                                    }
                                 });
 
-                                instance.setValue(Models.logged_branch_id($rootScope));
-                                $scope.update_report();
-                            }
+                                Models.custom_selectize(".batch-type",{
+                                    options:[
+                                        {
+                                            label:"Expired",
+                                            value:"expired"
+                                        },
+                                        {
+                                            label:"All",
+                                            value:"all"
+                                        },
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue('all')
+                                    }
+                                });
+
+
+                                Models.branch_finder($http,$rootScope,{
+                                    element:".report-branch-selectize",
+                                    onInitialize:function (instance) {
+                                        instance.addOption({
+                                            label:"All branch",
+                                            name:"All branch",
+                                            address:"",
+                                            value:"all",
+                                        });
+
+                                        instance.setValue(Models.logged_branch_id($rootScope));
+                                        $scope.update_report();
+                                    }
+                                });
+
+                                let options = {
+                                    type:"item_brand",
+                                    editable:false,
+                                    class_name:".brand-chooser"
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+
+                                },options);
+                                options = {
+                                    type:"item_group",
+                                    editable:false,
+                                    class_name:".group-chooser"
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+
+                                },options);
+
+                                options = {
+                                    type:"item_category",
+                                    editable:false,
+                                    class_name:".category-chooser"
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+
+                                },options);
+
+                                options = {
+                                    type:"item_size",
+                                    class_name:".size-chooser"
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+
+                                },options);
+                                options = {
+                                    type:"item_inventory_type",
+                                    class_name:".inventory-type-chooser"
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+
+                                },options);
+                                Models.item_finder($http,$rootScope,{
+                                    key_name:"only_item",
+                                });
+                                altair_uikit.reinitialize_grid_margin();
+                                Models.report_content_copier();
+
+
+                                Models.init_requirement();
+
+
+                            },{
+                                start_date:response.data.start_date,
+                                end_date:response.data.end_date,
+                                // default_value:'This month'
+                            });
+
                         });
 
-                        let options = {
-                            type:"item_brand",
-                            editable:false,
-                            class_name:".brand-chooser"
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
-
-                        },options);
-                        options = {
-                            type:"item_group",
-                            editable:false,
-                            class_name:".group-chooser"
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
-
-                        },options);
-
-                        options = {
-                            type:"item_category",
-                            editable:false,
-                            class_name:".category-chooser"
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
-
-                        },options);
-
-                        options = {
-                            type:"item_size",
-                            class_name:".size-chooser"
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
-
-                        },options);
-                        options = {
-                            type:"item_inventory_type",
-                            class_name:".inventory-type-chooser"
-                        };
-                        Models.tag_chooser($http,$scope,function (element) {
-
-                        },options);
-                        altair_uikit.reinitialize_grid_margin();
-                    });
 
 
-
-                    Models.item_finder($http,$rootScope,{
-                        key_name:"only_item",
                     });
 
 
 
 
 
-                    Models.report_content_copier();
 
 
-                    Models.init_requirement();
+
+
+
 
                 });
             });
