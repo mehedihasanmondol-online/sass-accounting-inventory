@@ -108,7 +108,7 @@ class AccountsManager
         $connector_id = join(",",(new ArrayAction())->remove_empty_elements(explode(",",$connector_id)));
 
         if ($amount){
-            if ($this->settings->item_additional_fields['batch']['active'] and $this->business_type_id == $this->settings->stock_business_type_id){
+            if ($this->settings->item_additional_fields['batch']['required'] and $this->business_type_id == $this->settings->stock_business_type_id){
                 if (!$batch){
                     throw new Exception("Batch required for accounts registry");
                 }
