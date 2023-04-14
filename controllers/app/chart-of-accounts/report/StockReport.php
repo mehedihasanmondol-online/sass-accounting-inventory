@@ -23,6 +23,7 @@ class StockReport
     public $stock_sort_order = "";
     public $rate_sort_order = "";
     public $amount_type = "";
+    public $batch_type = "all";
 
     public function __construct($connection = null)
     {
@@ -65,6 +66,7 @@ class StockReport
         $this->stock_sort_order = $_REQUEST['stock_sort_order'] ?? $this->stock_sort_order;
         $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
         $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
+        $this->batch_type = $_REQUEST['batch_type'] ?? $this->batch_type;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -104,12 +106,35 @@ class StockReport
                 $report_info_array[] = "Branch: All";
             }
 
+
             $tag_ids = array($this->group,$this->brand,$this->category,$this->inventory_type,$this->size);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
                 $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
                 $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
             }
+
+            $report_info .= "<p>Amount type: ".$string_instance->readable_text($this->amount_type);
+            $report_info_array[] = "Amount type: ".$string_instance->readable_text($this->amount_type);
+
+            $status_name = "";
+            if ($this->active_status == 1){
+                $status_name = "Active";
+            }
+            elseif ($this->active_status == 0){
+                $status_name = "Inactive";
+            }
+            elseif ($this->active_status == 2){
+                $status_name = "All";
+            }
+
+
+            $report_info .= "<p>Status: ".$string_instance->readable_text($status_name);
+            $report_info_array[] = "Status: ".$string_instance->readable_text($status_name);
+
+            $report_info .= "<p>Batch type: ".$string_instance->readable_text($this->batch_type);
+            $report_info_array[] = "Batch type: ".$string_instance->readable_text($this->batch_type);
+
 
             $item_instance = new Item($this->assistant->crud->connection);
             if ($this->item_id){
@@ -140,6 +165,7 @@ class StockReport
                 "stock_sort_order" => $this->stock_sort_order,
                 "alert_type" => $this->alert_type,
                 "amount_type" => $this->amount_type,
+                "batch_type" => $this->batch_type,
             ))->data;
             $total_stock_value = 0;
 

@@ -257,6 +257,23 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                             }
                         });
 
+                        Models.custom_selectize(".batch-type",{
+                            options:[
+                                {
+                                    label:"Expired",
+                                    value:"expired"
+                                },
+                                {
+                                    label:"All",
+                                    value:"all"
+                                },
+                            ],
+                            onInitialize:function () {
+                                this.setValue('all')
+                            }
+                        });
+
+
                         Models.branch_finder($http,$rootScope,{
                             element:".report-branch-selectize",
                             onInitialize:function (instance) {

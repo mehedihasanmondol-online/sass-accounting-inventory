@@ -891,6 +891,7 @@ class Item
         $stock_sort_order = $requirement['stock_sort_order'] ?? "";
         $alert_type = $requirement['alert_type'] ?? "";
         $amount_type = $requirement['amount_type'] ?? "all";
+        $batch_type = $requirement['batch_type'] ?? "all";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -1100,6 +1101,12 @@ class Item
             $sql .= " and item_inventory_types.active = :inventory_type_active";
             $sql_data[':inventory_type_active'] = 1;
 
+        }
+
+        if ($this->item_additional_fields['batch']['active'] and $batch_type == "expired"){
+            $sql .= " and document_base_stocks.expire_date < :current_date  and document_base_stocks.expire_date != :blank_date  ";
+            $sql_data[':current_date'] = date("Y-m-d");
+            $sql_data[':blank_date'] = "0000-00-00";
         }
 
         $group_by_sql = " ";
