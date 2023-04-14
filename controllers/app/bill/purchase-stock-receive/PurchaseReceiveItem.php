@@ -312,6 +312,10 @@ class PurchaseReceiveItem
                     $net_document_base_stock += $base_stock['stock'];
                 }
 
+                if ($delivery_challan_returnable_item->adjustable_quantity < $net_document_base_stock){
+                    $net_document_base_stock = $delivery_challan_returnable_item->adjustable_quantity;
+                }
+
                 $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($net_document_base_stock);
 
             }

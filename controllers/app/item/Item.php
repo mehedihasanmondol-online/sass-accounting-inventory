@@ -951,67 +951,59 @@ class Item
 
 
         if ($this->item_additional_fields['size']['active'] and $this->manufacture){
-            if (!$this->item_additional_fields['batch']['active']) {
-                $join_sql .= "
+            $join_sql .= "
              
-                left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-                stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-                stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-                
-                left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-                value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-                value_stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-               
-                ";
-            }
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+           
+            ";
         }
 
         elseif ($this->item_additional_fields['size']['active']){
-            if (!$this->item_additional_fields['batch']['active']) {
-                $join_sql .= "
+            $join_sql .= "
+            
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
                 
-                left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-                stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-                stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-                
-                left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-                value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-                value_stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-                    
-                ";
-            }
+            ";
 
         }
         elseif ($this->manufacture){
-            if (!$this->item_additional_fields['batch']['active']) {
-                $join_sql .= "
-                left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-                stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-                stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-                
-                left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-                value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-                value_stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-                        
-                
-                ";
-            }
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+                    
+            
+            ";
         }
 
         else if (!$this->item_additional_fields['size']['active'] and !$this->manufacture){
-            if (!$this->item_additional_fields['batch']['active']) {
-                $join_sql .= "
-                left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-                stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-                stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
-                
-                left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-                value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-                value_stock_update.additional_service_id = '' and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-                
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
             
-                ";
-            }
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = '' and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+            
+        
+            ";
         }
 
         if ($this->item_additional_fields['batch']['active']){
@@ -1023,17 +1015,9 @@ class Item
                 $join_sql .= " and combined_additional_stocks.combined_stock_id = document_base_stocks.additional_stock_id ";
             }
 
-            $before_columns = explode(",",$columns);
-            foreach ($before_columns as $c_index => $column){
-                if(strpos($column, 'accural_balance') !== false){
-                    unset($before_columns[$c_index]);
-                }
-            }
-            $before_columns = array_values($before_columns);
-
             $batch_columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBatchStockValueView());
 
-            $columns = array_merge($before_columns,explode(",",$batch_columns));
+            $columns = array_merge(explode(",",$columns),explode(",",$batch_columns));
             $columns = join(",",$array_instance->remove_empty_elements($columns));
 
         }
@@ -1061,11 +1045,6 @@ class Item
             ":stock_account_id" => $stock_account,
             ":value_stock_account_id" => $inventory_account,
         );
-
-        if ($this->item_additional_fields['batch']['active']) {
-            unset($sql_data[':stock_account_id']);
-            unset($sql_data[':value_stock_account_id']);
-        }
 
 
 
@@ -1136,7 +1115,7 @@ class Item
                 $group_by_sql = " group by items.item_id,item_inventory_types.id";
             }
             else{
-                $group_by_sql = "  group by items.item_id";
+                $group_by_sql = "  group by items.item_id ";
             }
         }
 
