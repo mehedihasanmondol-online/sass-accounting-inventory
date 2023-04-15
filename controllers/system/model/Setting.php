@@ -82,6 +82,7 @@ class SettingPropertyView{
     public $purchase_tracking_report = true;
     public $ecommerce_order_login_restriction = true;
     public $dashboard_only_logged_branch = true;
+    public $cold_storage_report = true;
 }
 
 class BranchSettingPropertyView{

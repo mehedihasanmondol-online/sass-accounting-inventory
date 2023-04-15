@@ -75,6 +75,7 @@ class ReceiveItem
             $receive_document_item->flat_quantity = $this->assistant->number->amount($receive_document_item->flat_quantity);
             $receive_document_item->quantity = $this->assistant->number->amount($receive_document_item->quantity);
             $receive_document_item->delivered_quantity = $this->assistant->number->amount($receive_document_item->delivered_quantity);
+            $receive_document_item->storage_rate = $this->assistant->number->amount($receive_document_item->storage_rate,2);
 
             $receive_document_item->rate = $this->assistant->number->amount($receive_document_item->rate,2);
             $receive_document_item->line_total = $this->assistant->number->amount($receive_document_item->line_total,2);

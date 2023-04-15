@@ -82,6 +82,7 @@ class TransferItem
             $transfer_document_item->rate = $this->assistant->number->amount($transfer_document_item->rate,2);
             $transfer_document_item->line_total = $this->assistant->number->amount($transfer_document_item->line_total,2);
             $transfer_document_item->grand_line_total = $this->assistant->number->amount($transfer_document_item->grand_line_total,2);
+            $transfer_document_item->storage_rate = $this->assistant->number->amount($transfer_document_item->storage_rate,2);
 
             $transfer_item_custom_view = new \App\TransferItem\Model\TransferItemPropertyView();
             if ($setting_instance->item_warranty and $item['warranty_switch']) {

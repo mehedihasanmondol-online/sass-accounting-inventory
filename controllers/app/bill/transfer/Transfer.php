@@ -387,6 +387,7 @@ class Transfer
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $warranty_serials = $_REQUEST["warranty_serial"] ?? array();
+        $storage_rates = $_REQUEST["storage_rate"] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -436,6 +437,7 @@ class Transfer
                 "flat_quantity" => 0,
                 "flat_rate" => 0,
                 "rate" => $item_rates[$index],
+                "storage_rate" => $storage_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
@@ -842,6 +844,7 @@ class Transfer
             $transfer_item_instance->batch = $item['batch'];
             $transfer_item_instance->expire_date = $item['expire_date'];
             $transfer_item_instance->warranty_serial = $item['warranty_serial'];
+            $transfer_item_instance->storage_rate = $item['storage_rate'];
 
             $transfer_item_instance->create();
             $transfer_item_instance->id = $this->assistant->crud->last_insert_id();
@@ -886,6 +889,7 @@ class Transfer
             $receive_item_instance->batch = $item['batch'];
             $receive_item_instance->expire_date = $item['expire_date'];
             $receive_item_instance->warranty_serial = $item['warranty_serial'];
+            $receive_item_instance->storage_rate = $item['storage_rate'];
 
             $receive_item_instance->create();
             $receive_item_instance->id = $this->assistant->crud->last_insert_id();

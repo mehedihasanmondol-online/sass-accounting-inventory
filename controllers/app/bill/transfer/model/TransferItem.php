@@ -25,6 +25,7 @@ trait TransferItemTrait{
     public $expire_date = "";
     public $batch = "";
     public $warranty_serial = "";
+    public $storage_rate = "";
 }
 
 class TransferItem
@@ -87,6 +88,7 @@ class TransferItemDocumentView extends TransferItem {
         $this->batch = "bill_transfer_items.batch";
         $this->branch_item_size_id = "bill_transfer_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_transfer_items.branch_item_inventory_type_id";
+        $this->storage_rate = "bill_transfer_items.storage_rate";
     }
 }
 

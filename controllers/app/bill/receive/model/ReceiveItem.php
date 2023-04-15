@@ -32,6 +32,7 @@ trait ReceiveItemTrait{
     public $transfer_batch = "";
     public $transfer_expire_date = "";
     public $transfer_warranty_serial = "";
+    public $storage_rate = "";
 }
 
 class ReceiveItem
@@ -102,6 +103,7 @@ class ReceiveItemDocumentView extends ReceiveItem {
         $this->transfer_expire_date = "bill_receive_items.transfer_expire_date";
         $this->warranty_serial = "bill_receive_items.warranty_serial";
         $this->transfer_warranty_serial = "bill_receive_items.transfer_warranty_serial";
+        $this->storage_rate = "bill_receive_items.storage_rate";
     }
 }
 

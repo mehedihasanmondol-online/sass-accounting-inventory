@@ -69,6 +69,7 @@ class Setting
     public $purchase_tracking_report = 0;
     public $ecommerce_order_login_restriction = 1;
     public $dashboard_only_logged_branch = 0;
+    public $cold_storage_report = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     function __construct($connection=null)

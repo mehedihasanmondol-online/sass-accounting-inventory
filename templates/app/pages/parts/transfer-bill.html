@@ -198,6 +198,11 @@
                             <th class="">Receive quantity</th>
                             {{/ifCond}}
 
+                            {{#if software_info.cold_storage_report}}
+                            <th class="">Storage rate</th>
+                            {{/if}}
+
+
                         </tr>
                     </thead>
                     <tbody>
@@ -230,6 +235,10 @@
 
                         <td>{{quantity}} {{unit_name}}</td>
                         <td>{{delivered_quantity}} {{default_unit_name}}</td>
+
+                        {{#if ../software_info.cold_storage_report}}
+                        <td>{{storage_rate}}</td>
+                        {{/if}}
 
                     </tr>
                     {{#if ../software_info.item_warranty}}
@@ -626,6 +635,12 @@
                         <option value="">Unit</option>
                     </select>
                 </div>
+                {{#if software_info.cold_storage_report}}
+                <div class="uk-width-medium-2-10">
+                    <label>Storage rate</label>
+                    <input type="tel" class="md-input" name="storage_rate[]" />
+                </div>
+                {{/if}}
 
 
             </div>
