@@ -206,6 +206,7 @@ var urls = {
     bank_cash_transfer_report:{"url":"/bank-cash-transfer-report","page":"bank-cash-transfer-report"},
     stock_report:{"url":"/stock-report/:stock_sort?/:stock_sort_order?/:rate_sort?/:rate_sort_order?","page":"stock-report"},
     item_report:{"url":"/item-report","page":"item-report"},
+    cold_storage_report:{"url":"/cold-storage-report","page":"cold-storage-report"},
     local_purchase_report:{"url":"/local-purchase-report","page":"local-purchase-report"},
     document_elements_in_accounts:{"url":"/document-elements-in-accounts/:business_type_id","page":"document-elements-in-accounts"},
     accounts_mask:{"url":"/accounts-mask/:business_type_id","page":"accounts-mask"},

@@ -1544,6 +1544,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 274,
+                "menu_name" => "Cold storage",
+                "parent_id" => 105,
+                "link" => "cold-storage-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 106,
                 "menu_name" => "Sales",
                 "parent_id" => 105,
@@ -2537,6 +2552,13 @@ class Menu
             }
 
         }
+        if (!$setting_instance->cold_storage_report){
+            $index = $array_instance->index_number_in_array($list,"link","cold-storage-report");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
 
 

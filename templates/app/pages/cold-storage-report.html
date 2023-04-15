@@ -1,0 +1,209 @@
+<div id="page_content_inner" ng-controller="cold_storage_report">
+    <h3 class="uk-margin-bottom"> ((page_title))
+        <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
+
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                                <option value="">Branch</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <select type="text" class="item-finder double-selectize-height" name="item_id" >
+                                <option value="">Item</option>
+
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.group.active">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group name">
+                                <select name="group">
+                                    <option value="">Group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.group.active">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category name">
+                                <select name="category">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.brand.active">
+                            <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                                <select name="brand" >
+                                    <option value="">Brand</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-1-1 uk-text-right">
+                            <button class="md-btn md-btn-primary">Update report</button>
+                        </div>
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch">
+                <div class="details report-view-table">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-2">
+                            <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-1-2">
+                            <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
+                                <button class="md-btn md-btn-small" data-uk-tooltip="" title="Column selector"><i class="material-icons">view_module</i> </button>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <div class="md-card-content">
+                                        <ul class="uk-nav uk-nav-dropdown column-selector-parent">
+
+                                        </ul>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="uk-text-center md-bg-grey-100 uk-margin-top calculation-summery">
+                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                            <span class="uk-display-block uk-margin-bottom">Total storage charge</span>
+                            <span class="uk-display-block md-24">((bill_total | readable_number))((currency))</span>
+                        </div>
+
+
+                    </div>
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                            <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Receive ID</th>
+                                <th>Item name</th>
+                                <th ng-if="item_additional_fields.brand.active">Brand</th>
+                                <th ng-if="item_additional_fields.model_number.active">Model</th>
+                                <th ng-if="item_additional_fields.style.active">Style</th>
+                                <th ng-if="item_additional_fields.parts_number.active">Parts No.</th>
+                                <th ng-if="item_additional_fields.category.active">Category</th>
+                                <th ng-if="item_additional_fields.group.active">Group</th>
+                                <th class="">Quantity</th>
+                                <th class="">Rate</th>
+                                <th class="">Month</th>
+                                <th class="uk-text-right">Line charge</th>
+
+                            </tr>
+                            </thead>
+                            <tbody>
+
+
+                            <tr class="footer-row total-row">
+
+                            </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+            <div ng-if="!report_switch">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
+<script type="column-selector-template" class="columns-template">
+    {{#each this}}
+    <li style="margin-top: 5px">
+        <input type="checkbox" {{#if status}}checked{{/if}} data-number="{{id}}" id="col_{{id}}" data-md-icheck />
+        <label for="col_{{id}}" class="inline-label">{{name}}</label>
+    </li>
+    {{/each}}
+</script>
+
+
+
+<script class="row-template" type="row-template">
+    {{#each this}}
+    <tr class="data-row {{#if mark}} marked-row{{/if}}" >
+        <td>{{time}}</td>
+        <td><a href="bill/receive/{{document_id}}" target="_blank">{{document_member_id}}</a></td>
+
+        <td>{{item_name}}</td>
+
+        {{#if item_additional_fields.brand.active}}
+        <td>{{brand_name}}</td>
+        {{/if}}
+        {{#if item_additional_fields.model_number.active}}
+        <td >{{model_number}}</td>
+        {{/if}}
+        {{#if item_additional_fields.style.active}}
+        <td>{{style}}</td>
+        {{/if}}
+        {{#if item_additional_fields.parts_number.active}}
+        <td>{{parts_number}}</td>
+        {{/if}}
+        {{#if item_additional_fields.category.active}}
+        <td>{{category_name}}</td>
+        {{/if}}
+        {{#if item_additional_fields.group.active}}
+        <td>{{group_name}}</td>
+        {{/if}}
+
+        <td>{{readable_number quantity 0}}
+            {{#if item_additional_fields.size.active}}
+            {{else}}
+            <span >{{unit_name}}</span>
+            {{/if}}
+        </td>
+
+        <td>{{readable_number storage_rate 1}}{{currency}}</td>
+        <td>{{readable_number storage_month 0}}</td>
+        <td class="uk-text-right">{{readable_number grand_line_total 1}}{{currency}}</td>
+
+    </tr>
+    {{/each}}
+</script>
+
+
+

@@ -27,6 +27,9 @@ class DocumentBaseStockUpdate
     public $table_name = "document_base_stocks";
     public $adjustable_items = array();
 
+    public $stock_synced_ids = array();
+
+
     public function __construct($connection = null,$branch_id,$table_name="")
     {
         $this->model = new App\DocumentBaseStock\Model\DocumentBaseStock();
@@ -81,8 +84,13 @@ class DocumentBaseStockUpdate
                 $more_and .= " and warranty_serial = '$warranty_serial' ";
             }
 
+            $not_in_ids_sql = "";
+            if ($this->stock_synced_ids){
+                $join_synced_ids = $this->assistant->crud->sql_in_maker($this->stock_synced_ids);
+                $not_in_ids_sql .= " and id not in ($join_synced_ids) ";
+            }
             $additional_sql_array[] = " id in( select id from (
-            select id from $this->table_name where branch_item_id = '$branch_item_id' and additional_stock_id = '$additional_stock_id' $more_and and stock > '0' and branch_id = '$this->branch_id' limit $limit 
+            select id from $this->table_name where branch_item_id = '$branch_item_id' $not_in_ids_sql and additional_stock_id = '$additional_stock_id' $more_and and stock > '0' and branch_id = '$this->branch_id' limit $limit 
              ) as ids )";
 
             $this->branch_item_ids[] = $item['branch_item_id'];
@@ -99,6 +107,9 @@ class DocumentBaseStockUpdate
             );
 
             $this->stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+            foreach ($this->stocks as $db_stock){
+                $this->stock_synced_ids[] = $db_stock['id'];
+            }
         }
         else{
             $this->stocks = array();

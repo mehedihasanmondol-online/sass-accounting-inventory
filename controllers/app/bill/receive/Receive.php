@@ -232,7 +232,25 @@ class Receive
         ));
         return $result['transfer_document_id'] ?? '';
     }
+    public function get_first_entry_date(){
+        $sql = " order by issue_date asc 
+         limit 1";
+        $result = $this->assistant->crud->retriever("bill_receives","date(issue_date) as date",$sql,array(
 
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = "where type = :type and type_option = :type_option and active != :delete 
+         order by time desc limit 1";
+        $result = $this->assistant->crud->retriever("documents","date(time) as date",$sql,array(
+            ":type" => $this->document_type_id,
+            ":type_option" => $this->document_type_option_id,
+            ":delete" => 2
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
 
     public function form_item_data_collection()
     {
@@ -584,6 +602,7 @@ class Receive
     }
 
     public function generate_receive_stock_accounts(){
+
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         foreach ($this->items as $item){

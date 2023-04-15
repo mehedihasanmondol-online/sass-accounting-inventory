@@ -113,3 +113,27 @@ class ReceiveItemPropertyView {
     public $transfer_serial_ids = array();
 
 }
+
+
+class ReceiveItemReportView extends ReceiveItem {
+    public $item_name = "items.name as item_name";
+    public $item_id = "items.item_id";
+    public $default_unit_name = "item_units.unit_name as unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
+    public $time = "documents.time";
+    public $issue_date = "bill_receives.issue_date";
+    public $document_member_id = "documents.member_id as document_member_id ";
+    public $model_number = "items.model_number";
+    public $parts_number = "items.parts_number";
+    public $style = "items.style";
+
+    public function __construct()
+    {
+        $this->storage_rate = "bill_receive_items.storage_rate";
+        $this->document_id = "bill_receive_items.document_id";
+        $this->delivered_quantity = "bill_receive_items.delivered_quantity";
+    }
+}

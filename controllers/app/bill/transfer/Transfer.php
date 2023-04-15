@@ -534,45 +534,47 @@ class Transfer
 
         }
 
-        if ($setting_instance->item_additional_fields['batch']['active']) {
-            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->items,$this->assistant->client->logged_branch_id());
+        $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->items,$this->assistant->client->logged_branch_id());
 
-            $batch_wise_items = array();
+        $batch_wise_items = array();
 
-            foreach ($this->items as $delivery_item){
-                $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
-                    $additional_stock_id = $delivery_item['combined_stock_id'];
-                }
-                elseif ($setting_instance->item_additional_fields['size']['active']){
-                    $additional_stock_id = $delivery_item['branch_item_size_id'];
+        foreach ($this->items as $delivery_item){
+            $additional_stock_id = '';
+            if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                $additional_stock_id = $delivery_item['combined_stock_id'];
+            }
+            elseif ($setting_instance->item_additional_fields['size']['active']){
+                $additional_stock_id = $delivery_item['branch_item_size_id'];
 
-                }
-                elseif ($setting_instance->is_manufacture_switch_on()){
-                    $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
+            }
+            elseif ($setting_instance->is_manufacture_switch_on()){
+                $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
 
-                }
-
-                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
-                    "branch_item_id" => $delivery_item['branch_item_id'],
-                    "additional_stock_id" => $additional_stock_id,
-                ));
-
-
-                foreach ($stock_adjustment['adjustment_items'] as $item){
-                    $batch_wise_items[] = array_merge($delivery_item,array(
-                        "quantity" =>$unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($this->item_units,array(
-                            "item_id" => $delivery_item['item_id'],
-                        )),$delivery_item['default_unit_id']),
-                        "flat_quantity" => $item['amount'],
-                        "batch" => $item['batch'],
-                        "expire_date" => $item['expire_date'],
-                    ));
-                }
             }
 
-            $this->items = $batch_wise_items;
+            $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                "branch_item_id" => $delivery_item['branch_item_id'],
+                "additional_stock_id" => $additional_stock_id,
+            ));
+
+
+            foreach ($stock_adjustment['adjustment_items'] as $item){
+                $batch_wise_items[] = array_merge($delivery_item,array(
+                    "quantity" =>$unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($this->item_units,array(
+                        "item_id" => $delivery_item['item_id'],
+                    )),$delivery_item['default_unit_id']),
+                    "flat_quantity" => $item['amount'],
+                    "flat_rate" => $item['rate'],
+                    "rate" => $unit_instance->item_unit_price($item['rate'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($this->item_units,array(
+                        "item_id" => $delivery_item['item_id'],
+                    )),$delivery_item['default_unit_id']),
+                    "batch" => $item['batch'],
+                    "expire_date" => $item['expire_date'],
+                ));
+            }
         }
+
+        $this->items = $batch_wise_items;
 
 
 

@@ -189,13 +189,26 @@ class DocumentBaseStock
             while (true){
                 
                 $document_base_stock_update_instance->sync_stocks();
+
+                //// এখান থেকে নিচের কোড টুকু Account manager এর মত হুবহু হবে। কিন্তু Filter array থেকে batch এবং warranty serial key
+                ///  দুটো মুছে ফেলতে হবে।
+                /// ‍array(
+                ///     "branch_item_id" => $item['branch_item_id'],
+                //      "additional_stock_id" => $item['additional_stock_id'],
+                //      "batch" => $item['batch'],------------ deletable --------------
+                //      "warranty_serial" => $item['warranty_serial'],-------- deletable ----------------
+                //      "sync_data_index" => $index,
+                ///  )
+
                 if ($document_base_stock_update_instance->sync_data){
-                    foreach ($array_instance->query_in_array($document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
+                    foreach ($array_instance->filter_in_array($document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">",true) as $index => $item){
+//                $this->assistant->print_array($item);
                         //below line for which item pending for stock match
 
                         $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
+                            "sync_data_index" => $index,
                         ),true,false,true);
                         if ($pending_index){
                             foreach ($pending_index as $p_index => $pending){
@@ -207,14 +220,16 @@ class DocumentBaseStock
                                 "expected_amount" => $item['expected_amount'],
                                 "branch_item_id" => $item['branch_item_id'],
                                 "additional_stock_id" => $item['additional_stock_id'],
+                                "sync_data_index" => $index,
                             );
                         }
 
 
-                        $items = $array_instance->query_in_array($document_base_stock_update_instance->stocks,array(
+                        $document_base_stock_items = $array_instance->filter_in_array($document_base_stock_update_instance->stocks,array(
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
-                        ),true);
+                        ),true,false,true);
+
 
                         $document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $document_base_stock_update_instance->item_per_line;
 
@@ -222,71 +237,85 @@ class DocumentBaseStock
                         $have_pending = 0;
                         $purchase_price = 0;
 
-                        foreach ($items as $dc_item){
-                            if ($dc_item['stock'] >= $item['expected_amount']){
-                                $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
-                                    "id" => $dc_item['id'],
-                                    "amount" => $item['expected_amount'],
-                                    "batch" => $dc_item['batch'],
-                                    "expire_date" => $dc_item['expire_date'],
-                                    "warranty_serial" => $dc_item['warranty_serial'],
-                                );
+
+                        foreach ($document_base_stock_items as $dbsi => $document_base_stock_item){
 
 
-                                $document_base_stock_update_instance->total_adjusted++;
-                                $purchase_price += $dc_item['rate'] * $item['expected_amount'];
+                            if ($document_base_stock_item['stock'] > 0){
+                                if ($document_base_stock_item['stock'] >= $item['expected_amount']){
+                                    $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = 0;
 
-                                $item['expected_amount'] = 0;
+                                    $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                        "id" => $document_base_stock_item['id'],
+                                        "amount" => $item['expected_amount'],
+                                        "batch" => $document_base_stock_item['batch'],
+                                        "expire_date" => $document_base_stock_item['expire_date'],
+                                        "warranty_serial" => $document_base_stock_item['warranty_serial'],
+                                        "rate" => $document_base_stock_item['rate'],
+                                    );
 
-                                $have_pending = 0;
 
-                                //below line for clear item pending for stock match
-                                $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
-                                    "branch_item_id" => $item['branch_item_id'],
-                                    "additional_stock_id" => $item['additional_stock_id'],
-                                ),true,false,true);
-                                foreach ($pending_index as $p_index => $pending){
-                                    unset($document_base_stock_update_instance->adjustable_items[$p_index]);
+
+                                    $document_base_stock_update_instance->total_adjusted++;
+                                    $purchase_price += $document_base_stock_item['rate'] * $item['expected_amount'];
+
+                                    $document_base_stock_update_instance->stocks[$dbsi]['stock'] = $document_base_stock_item['stock'] - $item['expected_amount'];
+                                    $item['expected_amount'] = 0;
+
+                                    $have_pending = 0;
+
+                                    //below line for clear item pending for stock match
+                                    $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
+                                        "branch_item_id" => $item['branch_item_id'],
+                                        "additional_stock_id" => $item['additional_stock_id'],
+                                        "sync_data_index" => $index,
+                                    ),true,false,true);
+                                    foreach ($pending_index as $p_index => $pending){
+                                        unset($document_base_stock_update_instance->adjustable_items[$p_index]);
+                                    }
+
+                                }
+                                else{
+
+
+                                    $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+
+                                    $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                        "id" => $document_base_stock_item['id'],
+                                        "amount" => $document_base_stock_item['stock'],
+                                        "batch" => $document_base_stock_item['batch'],
+                                        "expire_date" => $document_base_stock_item['expire_date'],
+                                        "warranty_serial" => $document_base_stock_item['warranty_serial'],
+                                        "rate" => $document_base_stock_item['rate'],
+                                    );
+
+                                    $purchase_price += $document_base_stock_item['rate'] * $document_base_stock_item['stock'];
+
+                                    $item['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+
+                                    $document_base_stock_update_instance->stocks[$dbsi]['stock'] = 0;
+                                    unset($document_base_stock_update_instance->stocks[$dbsi]);
+
+                                    $have_pending = 1;
+
+
+                                    $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
+                                        "branch_item_id" => $item['branch_item_id'],
+                                        "additional_stock_id" => $item['additional_stock_id'],
+                                        "sync_data_index" => $index,
+                                    ),true,false,true);
+                                    foreach ($pending_index as $p_index => $pending){
+                                        $document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                                    }
+
+
                                 }
 
-
-
-                            }
-                            else{
-                                $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
-
-                                $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
-                                    "id" => $dc_item['id'],
-                                    "amount" => $dc_item['stock'],
-                                    "batch" => $dc_item['batch'],
-                                    "expire_date" => $dc_item['expire_date'],
-                                    "warranty_serial" => $dc_item['warranty_serial'],
-                                );
-
-                                $purchase_price += $dc_item['rate'] * $dc_item['stock'];
-
-                                $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
-
-
-                                $have_pending = 1;
-
-                                //below line for which item pending for stock match
-                                $document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
-
-                                $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
-                                    "branch_item_id" => $item['branch_item_id'],
-                                    "additional_stock_id" => $item['additional_stock_id'],
-                                ),true,false,true);
-                                foreach ($pending_index as $p_index => $pending){
-                                    $document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                                if (!$have_pending){
+                                    break;
                                 }
-
-
                             }
 
-                            if (!$have_pending){
-                                break;
-                            }
                         }
 
                         $document_base_stock_update_instance->sync_data[$index]['purchase_price'] = $purchase_price;
