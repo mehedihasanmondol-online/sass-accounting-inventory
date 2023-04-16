@@ -961,6 +961,16 @@ class other{
             $request_instance = new ReceiptCustomerBalanceAdjustment();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "payment_to_customer" and $document_type == "receipt"){
+            $request_instance = new ReceiptPaymentToCustomer();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "collection_from_supplier" and $document_type == "receipt"){
+            $request_instance = new ReceiptCollectionFromSupplier();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
+
 
 
         elseif ($document_sub_type == "contra" and $document_type == "receipt"){

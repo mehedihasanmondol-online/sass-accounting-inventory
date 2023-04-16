@@ -192,16 +192,31 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
                     };
 
+                    $scope.date_shortcut_selectize_init = function(response,call_back){
+                        if ($("input[name='start_date']").length){
+                            Models.date_shortcut_of_report(function () {
+                                call_back();
+                            },{
+                                start_date:response.data.start_date,
+                                end_date:response.data.end_date,
+                                // default_value:'This month'
+                            });
+                        }
+                        else{
+                            call_back();
+                        }
+                    };
 
 
                     $timeout(function () {
                         Models.request_sender($http,"get","stock_expire_dates",function (response) {
+
                             if (response.status) {
                                 $scope.date_range_start_date = response.data.start_date;
                                 $scope.date_range_end_date = response.data.end_date;
                             }
 
-                            Models.date_shortcut_of_report(function () {
+                            $scope.date_shortcut_selectize_init(response,function () {
                                 Models.custom_selectize(".amount-type-selectize",{
                                     options:[
                                         {
@@ -281,6 +296,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                 });
 
 
+
                                 Models.branch_finder($http,$rootScope,{
                                     element:".report-branch-selectize",
                                     onInitialize:function (instance) {
@@ -295,6 +311,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                         $scope.update_report();
                                     }
                                 });
+
 
                                 let options = {
                                     type:"item_brand",
@@ -344,13 +361,9 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
 
                                 Models.init_requirement();
-
-
-                            },{
-                                start_date:response.data.start_date,
-                                end_date:response.data.end_date,
-                                // default_value:'This month'
                             });
+
+
 
                         });
 

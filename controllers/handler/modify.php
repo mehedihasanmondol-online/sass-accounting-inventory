@@ -394,6 +394,16 @@
                 $request_instance = new ReceiptCustomerBalanceAdjustment();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "payment_to_customer"){
+                $request_instance = new ReceiptPaymentToCustomer();
+                $result = $request_instance->edit()->conclusion();
+            }
+            elseif ($document_type_option == "collection_from_supplier"){
+                $request_instance = new ReceiptCollectionFromSupplier();
+                $result = $request_instance->edit()->conclusion();
+            }
+
+
 
 
 
