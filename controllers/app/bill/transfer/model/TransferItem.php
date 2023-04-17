@@ -54,6 +54,12 @@ class TransferItemView extends TransferItem {
         $this->line_total = "bill_transfer_items.line_total";
         $this->grand_line_total = "bill_transfer_items.grand_line_total";
         $this->delivered_quantity = "bill_transfer_items.delivered_quantity";
+        $this->branch_item_id = "bill_transfer_items.branch_item_id";
+        $this->branch_item_inventory_type_id = "bill_transfer_items.branch_item_inventory_type_id";
+        $this->branch_item_size_id = "bill_transfer_items.branch_item_size_id";
+        $this->batch = "bill_transfer_items.batch";
+        $this->warranty_serial = "bill_transfer_items.warranty_serial";
+        $this->combined_stock_id = "bill_transfer_items.combined_stock_id";
     }
 }
 

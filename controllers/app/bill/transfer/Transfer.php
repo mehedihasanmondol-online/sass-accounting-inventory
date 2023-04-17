@@ -149,11 +149,13 @@ class Transfer
             $transfer_document_custom_property_view->different_date = 0;
             $transfer_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$transfer_document->time);
             $transfer_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$transfer_document->issue_date);
+            $transfer_document_custom_property_view->input_issue_date = $this->assistant->time->text_date_time("Y-m-d",$transfer_document->issue_date);
             if ($this->assistant->time->text_date_time("Y-m-d",$transfer_document->time) != $this->assistant->time->text_date_time("Y-m-d",$transfer_document->issue_date)){
                 $transfer_document_custom_property_view->different_date = 1;
                 $transfer_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$transfer_document->time);
 
             }
+//            $this->assistant->print_array($transfer_document_custom_property_view->date_format_issue_date);
             $transfer_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $transfer_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$transfer_document->issue_date);
 
@@ -1017,9 +1019,9 @@ class Transfer
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
-//            'labor_cost' => 'numeric|positive_number',
-//            'transport_cost' => 'numeric|positive_number',
+            'issue_date' => 'required|date',
         ];
+
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -1036,6 +1038,7 @@ class Transfer
 
     public function edit_form_data_collection(){
         $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
@@ -1052,6 +1055,7 @@ class Transfer
         return $this->assistant->crud->modifier("bill_transfers","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
+                "issue_date" => $this->issue_date,
                 "memo_number" => $this->memo_number
             ),
             "condition_data" => array(
@@ -1059,6 +1063,42 @@ class Transfer
             )
         ));
     }
+
+    public function edit_items_basic(){
+        $ids = $_REQUEST['id'] ?? array();
+        $transfer_item_instance = new TransferItem($this->assistant->crud->connection);
+        $receive_item_instance = new ReceiveItem($this->assistant->crud->connection);
+        foreach ($ids as $index => $id){
+            $transfer_item_instance->update_fields($id,array(
+                "storage_rate" => $_REQUEST['storage_rate'][$index] ?? 0
+            ));
+
+            $transfer_item_instance->update_properties($id);
+            $receive_item_instance->update_storage_rate($_REQUEST['storage_rate'][$index] ?? 0
+                ,$this->receive_document_id
+                ,$transfer_item_instance->branch_item_id
+                ,$transfer_item_instance->branch_item_size_id
+                ,$transfer_item_instance->branch_item_inventory_type_id
+                ,$transfer_item_instance->batch
+                ,$transfer_item_instance->warranty_serial
+            );
+        }
+
+
+
+    }
+
+
+    public function edit_receive_basic(){
+        $receive_instance = new Receive($this->assistant->crud->connection);
+        $receive_instance->document_id = $this->receive_document_id;
+        $receive_instance->update_fields($this->receive_document_id,array(
+            "note" => $this->note,
+            "issue_date" => $this->issue_date,
+            "memo_number" => $this->memo_number
+        ));
+    }
+
     public function remove_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         return $coordinator_instance->remove_coordinators($this->document_id);
@@ -1073,6 +1113,9 @@ class Transfer
                 $debugger_instance->merge_issues_from_other($validation_result);
                 return $debugger_instance;
             }
+
+            $this->update_properties($_REQUEST['document_id'] ?? $this->document_id);
+
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->edit_form_data_collection();
 
@@ -1088,6 +1131,12 @@ class Transfer
 
                 /// update invoice sale information
                 $this->edit_basic();
+                $this->edit_receive_basic();
+
+                if($this->settings->cold_storage_report){
+                    $this->edit_items_basic();
+                }
+
                 (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs

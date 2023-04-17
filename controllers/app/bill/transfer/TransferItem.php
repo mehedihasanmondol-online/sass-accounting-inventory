@@ -21,7 +21,23 @@ class TransferItem
         $this->assistant = new CommonAssistant($connection);
 
     }
+    
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\TransferItem\Model\TransferItemView());
+        $sql = "left join documents on documents.id = bill_transfer_items.id 
+        where bill_transfer_items.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
 
+        $result = $this->assistant->crud->retriever("bill_transfer_items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
     public function create(){
         return $this->assistant->crud->creator("bill_transfer_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
@@ -126,6 +142,18 @@ class TransferItem
                 ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
                 ":batch" => $batch,
                 ":warranty_serial" => $warranty_serial,
+            )
+
+        ));
+    }
+
+    public function update_fields($id,$updates){
+        return $this->assistant->crud->modifier("bill_transfer_items","where 
+        id = :id 
+         ",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":id" => $id,
             )
 
         ));

@@ -520,7 +520,97 @@
         </div>
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
 
+            {{#if software_info.cold_storage_report}}
+            <div class="uk-grid view-content uk-margin-bottom" data-uk-grid-margin>
+                <div class="uk-width-1-1 items-view">
+                    <table class="uk-table">
+                        <thead>
+                        <tr class="uk-text-upper">
+                            <th>Sl</th>
+                            <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size.document_view}}
+                            <th>Size</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.inventory_type.document_view}}
+                            <th>Inventory type</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
+                            <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Batch</th>
+                            <th>Expire date</th>
+                            {{/if}}
+
+                            <th class="">Quantity</th>
+                            <th class="">Storage rate</th>
+
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                        <tr class="uk-table-middle decision-row">
+
+                            <td>{{calc @index '+' 1}}. </td>
+                            <td>
+                                <input type="hidden" name="id[]" value="{{id}}">
+                                <span class="uk-text-bold">{{name}}</span>
+                            </td>
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
+                            <td>{{size}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
+                            <td>{{inventory_type}} </td>
+                            {{/if}}
+
+                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                            <td>{{brand}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.batch.document_view}}
+                            <td>{{batch_name}}</td>
+                            <td>{{formatted_date expire_date}}</td>
+                            {{/if}}
+
+                            <td>{{quantity}} {{unit_name}}</td>
+                            <td>
+                                <label>Rate</label>
+                                <input name="storage_rate[]" type="tel" class="md-input" value="{{storage_rate}}">
+                            </td>
+
+                        </tr>
+                        {{/each}}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+            {{/if}}
+
             <div class="uk-grid" data-uk-grid-margin="">
+                {{#if software_info.cold_storage_report}}
+                <div class="uk-width-medium-1-4">
+                    <label>Issue date</label>
+                    <input type="text"  data-uk-datepicker="{format:'YYYY-MM-DD'}" class="md-input" name="issue_date"  value="{{input_issue_date}}">
+                </div>
+                {{else}}
+                <input type="hidden" name="issue_date"  value="{{input_issue_date}}">
+                {{/if}}
+
                 <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
                     <select class="sales-person-selectize" name="coordinator[]" multiple>
                         <option value="">Coordinator</option>
@@ -556,6 +646,7 @@
                 </div>
 
             </div>
+
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn md-btn-primary" data-button-name="save" >Save</button>

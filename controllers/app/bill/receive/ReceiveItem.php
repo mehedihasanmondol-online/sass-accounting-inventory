@@ -314,4 +314,29 @@ class ReceiveItem
         ));
     }
 
+    public function update_storage_rate($storage_rate,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$warranty_serial){
+
+        return $this->assistant->crud->modifier("bill_receive_items","where 
+        document_id = :document_id 
+         and transfer_branch_item_id = :branch_item_id 
+         and transfer_branch_item_size_id = :branch_item_size_id 
+         and transfer_branch_item_inventory_type_id = :branch_item_inventory_type_id 
+         and transfer_batch = :batch 
+         and transfer_warranty_serial = :warranty_serial 
+         ",array(
+            "updates" => array(
+                "storage_rate" => $storage_rate
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id,
+                ":branch_item_id" => $branch_item_id,
+                ":branch_item_size_id" => $branch_item_size_id,
+                ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+                ":batch" => $batch,
+                ":warranty_serial" => $warranty_serial,
+            )
+
+        ));
+    }
+
 }
