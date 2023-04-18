@@ -20,8 +20,8 @@ $send_message_instance = new SendCustomerMessageAndNotification($assistant->crud
 
 $template_params_instance = new SystemNotificationTemplateParams();
 
-$text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
-$template_key = "delivery_done";
+$text_message_sender_instance = new TextMessageSender($assistant->crud->connection);
+$template_key = "due_date_arrived";
 
 if (!$setting_instance->customer_bulk_promotion_switches[$template_key]){
     $debugger->add_message("Due date notification switch off");
@@ -36,13 +36,13 @@ while (true){
     try{
         foreach ($overdue_sales->data as $item){
 
-            $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/sale/".$item['document_id'];
+            $preview_link = (new Server())->site_protocol()."://".$assistant->client->main_domain()."/invoice/sale/".$item['document_id'];
 
 
             /// chat head and push pull notification
             $send_message_instance->message_title = $item['member_id'];
             $send_message_instance->notification_title = "Invoice Over Notice";
-            $send_message_instance->message = $setting_instance->customer_bulk_message_templates['due_date_arrived'];
+            $send_message_instance->message = $setting_instance->customer_bulk_message_templates[$template_key];
             $send_message_instance->sender = $item['document_id'];
             $send_message_instance->receiver = $item['receiver_id'];
             $send_message_instance->message_category = "notify";
@@ -72,7 +72,7 @@ while (true){
             $text_message_sender_instance->total_amount = $item['net_payable_amount'];
             $text_message_sender_instance->due_amount = $item['due_amount'];
             $text_message_sender_instance->document_preview_link = $preview_link;
-            $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->assistant->time->current_time_stamp());
+            $text_message_sender_instance->issue_date = $assistant->time->text_date_time("", $assistant->time->current_time_stamp());
             $text_message_sender_instance->send($item['mobile']);
 
 

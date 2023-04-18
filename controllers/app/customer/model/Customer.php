@@ -183,6 +183,19 @@ class CustomerBalanceReportView extends Customer {
     }
 }
 
+class CustomerBalanceAdvanceDueView extends Customer {
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
+    public $total_amount = "balance_update.total_accural_balance_debit as total_amount";
+    public $due_found = " case when date(payments.time) > :before_week_date then 0 else 1 end as due_found ";
+    public function __construct()
+    {
+        $this->balance = "balance_update.accural_balance as balance";
+        $this->user_id = "customers.user_id";
+    }
+}
+
 class CustomerDocumentView extends Customer {
 
     public $receiver_company_name = "profiles.name as receiver_company_name";

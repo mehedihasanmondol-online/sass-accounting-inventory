@@ -38,6 +38,19 @@ class CronReport
 
             ),
             array(
+                "name" => 'Adv. due reminder',
+                "label" => 'customer_due_balance_reminder',
+                "icon" => "<i class='material-icons'>add_alert</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/advance-due-notification.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "hour" => 1,
+                    "minute" => 1
+                )
+
+            ),
+
+            array(
                 "name" => 'Recurring',
                 "label" => 'receipt_recurring',
                 "icon" => "<i class='material-icons'>add_circle_outline</i>",

@@ -323,6 +323,50 @@ class Customer extends Profile
 
     }
 
+    public function get_advance_due_customers($requirement=array(),$limit=0,$skip=0){
+        $columns = $this->assistant->crud->columns_by_model(new \App\Customer\Model\CustomerBalanceAdvanceDueView());
+        $before_week_date = $this->assistant->time->next_time(-6,0,0,"Y-m-d",$this->assistant->time->current_time_stamp());
+
+        $sql = "left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
+            balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+            balance_update.additional_service_id = '' and balance_update.connector_id = ''  
+            
+            left join profiles on profiles.user_id = customers.user_id 
+            
+            left join documents on documents.receiver_id = customers.user_id 
+            left join payments on payments.document_id = documents.document_id 
+                where 
+                balance_update.accural_balance > :zero_balance and 
+                profiles.active != :delete   ";
+
+
+        $data = array(
+            ":zero_balance" => 0,
+            ":delete" => 2,
+            ":before_week_date" => $before_week_date,
+            ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account(),
+
+        );
+
+
+
+        $sql .= " group by customers.user_id having due_found = 1 ";
+        if ($limit){
+            $sql .= "  limit $skip,$limit ";
+        }
+
+        $data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,true);
+
+        foreach ($data as $index => $item){
+            $data[$index]['balance'] = $this->assistant->number->amount($item['balance']);
+            $data[$index]['total_amount'] = $this->assistant->number->amount($item['total_amount']);
+        }
+
+        return $data;
+
+
+    }
+
     public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);

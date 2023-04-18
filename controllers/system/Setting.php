@@ -403,6 +403,7 @@ class Setting
             "delivery_done" => "delivery_done",
             "sale_return_done" => "sale_return_done",
             "due_date_arrived" => "due_date_arrived",
+            "customer_balance_due" => "customer_balance_due",
             "invoice_canceled" => "invoice_canceled",
 //            "bank_reconciliation_date_arrived" => "bank_reconciliation_date_arrived",
             "document_delete_done" => "document_delete_done",
