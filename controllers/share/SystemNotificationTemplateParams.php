@@ -20,6 +20,9 @@ class SystemNotificationTemplateParams
     public $status = "";
     public $document_preview_link = "";
     public $document_member_id = "";
+    public $item_name = "";
+    public $expire_date = "";
+    public $batch = "";
 
 
     public function get_params(){

@@ -49,6 +49,19 @@ class CronReport
                 )
 
             ),
+            array(
+                "name" => 'Stock expire notification',
+                "label" => 'stock_expire_notification',
+                "icon" => "<i class='material-icons'>add_alert</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/stock-expire-notification.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "hour" => 1,
+                    "minute" => 1
+                )
+
+            ),
+
 
             array(
                 "name" => 'Recurring',

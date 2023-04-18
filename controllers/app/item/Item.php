@@ -894,6 +894,7 @@ class Item
         $batch_type = $requirement['batch_type'] ?? "all";
         $start_date = $requirement['start_date'] ?? "";
         $end_date = $requirement['end_date'] ?? "";
+        $estimate_expire_date = $requirement['estimate_expire_date'] ?? "";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -1117,6 +1118,14 @@ class Item
                 $sql_data[':end_date'] = $end_date;
 
             }
+            if ($estimate_expire_date){
+                $sql .= " and document_base_stocks.expire_date <= :estimate_expire_date and document_base_stocks.expire_date != :expire_blank_date ";
+                $sql_data[':estimate_expire_date'] = $estimate_expire_date;
+                $sql_data[':expire_blank_date'] = "0000-00-00";
+
+            }
+
+
         }
 
         $group_by_sql = " ";

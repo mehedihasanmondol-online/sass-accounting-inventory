@@ -407,6 +407,7 @@ class Setting
             "invoice_canceled" => "invoice_canceled",
 //            "bank_reconciliation_date_arrived" => "bank_reconciliation_date_arrived",
             "document_delete_done" => "document_delete_done",
+            "stock_expire_notification" => "stock_expire_notification",
             "admin_suspend" => "admin_suspend"
         );
 

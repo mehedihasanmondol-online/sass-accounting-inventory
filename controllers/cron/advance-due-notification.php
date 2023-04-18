@@ -31,9 +31,7 @@ if (!$setting_instance->customer_bulk_promotion_switches[$template_key]){
 $skip = 0;
 
 while (true){
-    $customers = $customer_instance->get_advance_due_customers(array(
-        "due_date" => $search_date
-    ),$limit,$skip);
+    $customers = $customer_instance->get_advance_due_customers(array(),$limit,$skip);
 
     $skip += $limit;
 

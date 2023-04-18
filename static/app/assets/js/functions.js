@@ -6415,6 +6415,20 @@ Models.template_params = function(){
             label:"Document id",
             value:"{{document_member_id}}",
         },
+        {
+            label:"Item name",
+            value:"{{item_name}}",
+        },
+        {
+            label:"Batch",
+            value:"{{batch}}",
+        },
+        {
+            label:"Expire date",
+            value:"{{expire_date}}",
+        },
+
+
 
 
 
