@@ -2642,10 +2642,10 @@ class Menu
                 $remove_list[] = $index;
             }
             
-            $index = $array_instance->index_number_in_array($list,"link","system-notification-settings");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
+//            $index = $array_instance->index_number_in_array($list,"link","system-notification-settings");
+//            if (strlen($index)){
+//                $remove_list[] = $index;
+//            }
 
         }
         if (!$setting_instance->doctor_and_patient){
