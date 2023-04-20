@@ -1999,7 +1999,7 @@ class Menu
             array(
                 "id" => 173,
                 "menu_name" => "SMS template",
-                "parent_id" => 190,
+                "parent_id" => 1,
                 "link" => "system-notification-settings",
                 "icon" => "",
                 "active" => 1,
