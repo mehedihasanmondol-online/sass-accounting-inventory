@@ -26,20 +26,22 @@ class MessageQueue
     }
 
 
+
     public function get_undelivered_queue(){
         $columns = $this->assistant->crud->columns_by_model(new System\MessageQueue\Model\MessageQueueView());
         $sql = "
-        where active = :active and freeze = :not_freeze and expire_time >= :current_time ";
+        where active = :active and freeze = :not_freeze and expire_time >= :current_time limit 100 ";
 
         $data = $this->assistant->crud->retriever("message_queue",$columns,$sql,array(
             ":active" => 0,
             ":not_freeze" => 0,
             ":current_time" => $this->assistant->time->current_time_stamp(),
-        ));
-        if ($data){
-            $data['mobile'] = $this->assistant->number->accurate_mobile_number($data['mobile']);
-            $this->queue_freeze($data['id']);
+        ),true);
+        foreach ($data as $index => $item){
+            $data[$index]['mobile'] = $this->assistant->number->accurate_mobile_number($item['mobile']);
+            $this->queue_freeze($item['id']);
         }
+
 
         return $data;
     }
