@@ -287,7 +287,7 @@
             <link rel="stylesheet" href="static/app/assets/css/main.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
             <!-- themes -->
             <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
-            <link rel="stylesheet" href="static/app/assets/css/login_page.min.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
+<!--            <link rel="stylesheet" href="static/app/assets/css/login_page.min.css?version=--><?php //echo $software_info['appVersion'] ?><!--" media="all">-->
 
 
 

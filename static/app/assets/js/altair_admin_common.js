@@ -1504,7 +1504,7 @@
         },
         card_overlay: function(options={}) {
 
-            var $md_card = $('[data-uk-grid] .md-card');
+            var $md_card;
             let default_options = {
                 rearrange:function () {
                     $md_card.each(function() {
@@ -1520,9 +1520,15 @@
                                 .css({height:"initial"});
                         }
                     });
-                }
+                },
+                cards:$('[data-uk-grid] .md-card')
+
             };
+
             Object.assign(default_options,options);
+
+            $md_card = default_options.cards;
+
             // replace toggler icon (x) when overlay is active
             $md_card.each(function() {
                 var $this = $(this);
