@@ -29,7 +29,7 @@ altair_contact_list = {
         $("#contact_list_search").keyup(function(){
             var sValue = $(this).val().toLowerCase();
 
-            if(sValue.length > 2) {
+            if(sValue.length > 0) {
                 var filteredItems = '';
                 for($i=0;$i<searchArray_length;$i++) {
                     if(searchArray[$i].indexOf(sValue) !== -1) {
