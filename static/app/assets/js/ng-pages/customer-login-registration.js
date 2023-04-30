@@ -24,7 +24,6 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
                         });
                     }
 
-
                     if ($scope.reference === 'order'){
                         $location.path("/order-proceed");
                     }
@@ -32,6 +31,9 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
                         $rootScope.previous_page();
                     }
 
+                }
+                else{
+                    grecaptcha.reset(recaptchaWidgetId1);
                 }
 
             },[],other_data);

@@ -271,6 +271,19 @@ class Login
             $debugger_instance->messages = $validation->messages;
         }
         else{
+            try{
+                if (!(new RecaptchaValidation())->check_validity()){
+                    $debugger_instance->add_message("Recaptcha not matched");
+                    $debugger_instance->add_property("recaptcha_regenerate",1);
+                    return $debugger_instance;
+                }
+            }catch (Exception $exception){
+                $debugger_instance->add_message($exception->getMessage());
+                return $debugger_instance;
+            }
+
+
+
             $mobile = $_REQUEST['mobile'];
             $min_mobile = substr($mobile,-10);
             $sql = " where mobile like :mobile and active != :delete";
@@ -299,6 +312,7 @@ class Login
                     $debugger_instance = $this->login();
                 }
             }
+
 
         }
         return $debugger_instance;
