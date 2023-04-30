@@ -33,11 +33,16 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
 
                 }
                 else{
-                    grecaptcha.reset(recaptchaWidgetId1);
+                    if (grecaptcha !== undefined){
+                        grecaptcha.reset(recaptchaWidgetId1);
+                    }
+
                 }
 
             },[],other_data);
         };
     });
+
+
 
 }]);

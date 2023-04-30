@@ -271,18 +271,21 @@ class Login
             $debugger_instance->messages = $validation->messages;
         }
         else{
-            try{
-                if (!(new RecaptchaValidation())->check_validity()){
-                    $debugger_instance->add_message("Recaptcha not matched");
-                    $debugger_instance->add_property("recaptcha_regenerate",1);
+            $settings = new Setting($this->assistant->crud->connection);
+            $settings->update_property();
+
+            if ($settings->recaptcha['ecommerce_login']){
+                try{
+                    if (!(new RecaptchaValidation())->check_validity()){
+                        $debugger_instance->add_message("Recaptcha not matched");
+                        $debugger_instance->add_property("recaptcha_regenerate",1);
+                        return $debugger_instance;
+                    }
+                }catch (Exception $exception){
+                    $debugger_instance->add_message($exception->getMessage());
                     return $debugger_instance;
                 }
-            }catch (Exception $exception){
-                $debugger_instance->add_message($exception->getMessage());
-                return $debugger_instance;
             }
-
-
 
             $mobile = $_REQUEST['mobile'];
             $min_mobile = substr($mobile,-10);

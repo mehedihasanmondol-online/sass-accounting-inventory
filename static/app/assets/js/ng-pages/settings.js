@@ -305,6 +305,32 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     };
                                     other.data = data;
                                 }
+                                else if (form_type === 'recaptcha'){
+                                    other.form_name = this_form;
+                                    let active = 0;
+                                    let default_process_status = [];
+                                    let recaptcha_active_ecommerce_login = this_form.find("[name='recaptcha_active_ecommerce_login']").prop("checked");
+                                    if (recaptcha_active_ecommerce_login){
+                                        recaptcha_active_ecommerce_login = 1;
+                                    }
+                                    let recaptcha_active_order= this_form.find("[name='recaptcha_active_order']").prop("checked");
+                                    if (recaptcha_active_order){
+                                        recaptcha_active_order= 1;
+                                    }
+
+                                    let obj = {
+                                        ecommerce_login:recaptcha_active_ecommerce_login,
+                                        order:recaptcha_active_order
+                                    };
+
+                                    let value = JSON.stringify(obj);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                    };
+                                    other.data = data;
+                                }
+
                                 else if (form_type === 'dbid'){
                                     other.form_name = this_form;
                                     let active = 0;

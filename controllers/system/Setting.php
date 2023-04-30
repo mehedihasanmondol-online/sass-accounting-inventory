@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 16.4;
+    public $appVersion = 16.5;
 
 
     public $title = "digitCare ERP";
@@ -54,6 +54,7 @@ class Setting
     public $pos_print_view = array();
     public $store_locator = array();
     public $footer_mark = array();
+    public $recaptcha = array();
     public $dbid = array();
     public $sms_expiration_minute = 5;
     public $app_balance_view = 1;
@@ -92,8 +93,6 @@ class Setting
             "link" => "https://digit.care",
         );
 
-
-
         $this->invoice_optional_inputs = array(
             "vat_type" => "item", // invoice,item
             "vat" => 0,
@@ -102,6 +101,12 @@ class Setting
             "item_name_mask" => 0,
             "ecommerce_courier" => 1,
         );
+
+        $this->recaptcha = array(
+            "ecommerce_login" => 0,
+            "order" => 0,
+        );
+
 
 
 

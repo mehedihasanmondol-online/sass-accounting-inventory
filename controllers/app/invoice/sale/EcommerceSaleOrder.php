@@ -137,11 +137,25 @@ class EcommerceSaleOrder
     }
 
 
-
     public function add(){
         $debugger = new Debugger();
 
+        if ($this->settings->recaptcha['order']){
+            try{
+                if (!(new RecaptchaValidation())->check_validity()){
+                    $debugger->add_message("Recaptcha not matched");
+                    $debugger->add_property("recaptcha_regenerate",1);
+                    return $debugger;
+                }
+            }catch (Exception $exception){
+                $debugger->add_message($exception->getMessage());
+                return $debugger;
+            }
+        }
+
         try{
+
+
 
             $validation = $this->form_data_validator();
             if (!$validation->status){

@@ -46,6 +46,7 @@ class TableDataDecoder
         );
         $this->json_params = array(
             "footer_mark",
+            "recaptcha",
             "construction_mode",
             "item_additional_fields",
             "customer_bulk_message_templates",

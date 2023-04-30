@@ -97,6 +97,20 @@
 
                             </div>
 
+                            <div class="uk-width-medium-1-1" ng-if="basic_info.software_info.recaptcha.order">
+                                <script type="text/javascript">
+                                    var onloadCallback = function() {
+                                        recaptchaWidgetId1 = grecaptcha.render('html_element', {
+                                            'sitekey' : '6LdM08slAAAAAE0MuZr2DyUWllc49qK05rFzL9wp'
+                                        });
+                                    };
+                                </script>
+
+                                <div id="html_element"></div>
+                                <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
+                                        async defer>
+                                </script>
+                            </div>
 
                             <div class="uk-width-medium-1-1">
                                 <button class="md-btn md-btn-primary force-disabled proceed-button">Proceed</button>
