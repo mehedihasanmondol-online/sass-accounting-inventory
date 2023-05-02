@@ -43,6 +43,7 @@ class TableDataDecoder
             "ecommerce_order_login_restriction",
             "dashboard_only_logged_branch",
             "cold_storage_report",
+            "drop_shipping",
         );
         $this->json_params = array(
             "footer_mark",

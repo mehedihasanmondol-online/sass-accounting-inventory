@@ -48,6 +48,13 @@
                         <li><a href="#" class="uk-text-info document-clone not-allow-offline" data-id={{document_id}}><i class="material-icons">content_copy</i> Clone as draft</a></li>
                         {{/if}}
 
+                        {{#ifCond document_type '==' '2'}}
+                        {{#if drop_shipping}}
+                        <li><a href="#" class="uk-text-info document-drop-shipping not-allow-offline" data-id={{document_id}}><i class="material-icons">assignment_turned_in</i> Drop shipping</a></li>
+                        {{/if}}
+                        {{/ifCond}}
+
+
                         {{#if delete}}
                         <li><a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
@@ -194,6 +201,12 @@
                     <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
                 </div>
                 {{/ifCond}}
+                {{#ifCond drop_shipping_sale_id '!==' ''}}
+                <div class="">
+                    <span class="uk-text-muted  uk-text-bold">Drop shipping:</span> {{drop_shipping_sale_id}}
+                </div>
+                {{/ifCond}}
+
 
 
                 {{#ifCond document_type '==' 2}}
@@ -2172,7 +2185,10 @@
                             {{#ifCond document_type '==' 'bill'}}
                             From
                             {{/ifCond}}
-                            :</span>
+                            :
+
+                        </span>
+                        
                         <div>
                             <select class="user-selector double-selectize-height" name="receiver_id">
                                 {{#ifCond document_type '==' 'invoice'}}
@@ -2184,13 +2200,23 @@
                                 {{/ifCond}}
 
                             </select>
+                            <div class="user-info uk-margin-top"></div>
                         </div>
                     </div>
                     <div class="new-user-form uk-hidden">
                         <div class="uk-grid " data-uk-grid-margin  >
                             <div class="uk-width-medium-10-10">
                                 <div class="md-card user_content">
-                                    <h4 class="heading_c uk-margin-bottom ">Add new {{user_type}}</h4>
+                                    <h4 class="heading_c uk-margin-bottom ">Add new
+                                        {{#ifCond document_type '==' 'invoice'}}
+                                        Customer
+                                        {{/ifCond}}
+
+                                        {{#ifCond document_type '==' 'bill'}}
+                                        Supplier
+                                        {{/ifCond}}
+
+                                    </h4>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-large-1-1 parsley-row">
                                             <input type="hidden" name="email">
@@ -2270,12 +2296,19 @@
                             </div>
                         </div>
                     </div>
-                    <div class="user-info"></div>
+
 
 
                 </div>
 
                 <div class="uk-width-medium-3-10">
+                    {{#if software_info.drop_shipping}}
+                    <div class="uk-margin-bottom">
+                        <input type="checkbox" checked data-switchery id="drop_shipping" name="drop_shipping" value="1">
+                        <label for="drop_shipping" class="inline-label">Drop shipping</label>
+                    </div>
+                    {{/if}}
+
                     <div class="suggest-before-documents uk-hidden">
                         <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
                             <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
@@ -2306,6 +2339,132 @@
                     {{/ifCond}}
 
                 </div>
+
+                {{#ifCond document_type '==' 'bill'}}
+                {{#if software_info.drop_shipping}}
+                <div class="uk-width-medium-7-10 drop-shipping-customer uk-hidden">
+                    <div class="uk-input-group">
+                        <span class="uk-input-group-addon">
+                            To
+                            : &nbsp;&nbsp;&nbsp;&nbsp;
+                        </span>
+
+                        <div>
+                            <select class="drop-shipping-user-selector double-selectize-height" name="customer_id">
+                                <option value="">Customer</option>
+
+                            </select>
+                            <div class="drop-shipping-user-info uk-margin-top"></div>
+                        </div>
+                    </div>
+                    <div class="drop-shipping-new-user-form uk-hidden">
+                        <div class="uk-grid " data-uk-grid-margin  >
+                            <div class="uk-width-medium-10-10">
+                                <div class="md-card user_content">
+                                    <h4 class="heading_c uk-margin-bottom ">Add new
+                                        Customer
+                                    </h4>
+                                    <div class="uk-grid" data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <input type="hidden" name="email">
+                                            <input type="hidden" name="address_line_2">
+                                            <div class="uk-grid "  data-uk-grid-margin>
+
+                                                <div class="uk-width-medium-1-1">
+                                                    <label for="company">Name</label>
+                                                    <input class="md-input" type="text" name="company_name" id="company" >
+                                                </div>
+                                                <div class="uk-width-medium-1-1">
+                                                    <label for="mobile">Mobile</label>
+                                                    <input class="md-input" type="tel" name="mobile" id="mobile" >
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1 parsley-row">
+                                                    <label>Contact person</label>
+                                                    <input class="md-input" type="text" name="name">
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1">
+                                                    <label>Address</label>
+                                                    <input type="text" class="md-input" name="address_line_1">
+                                                </div>
+
+                                                {{#if doctor_and_patient}}
+
+                                                <div class="uk-width-medium-1-2" >
+                                                    <div class="uk-form-row">
+                                                        <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
+                                                        <label for="user_edit_patient" class="inline-label">Patient</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
+                                                            <select class="age-selectize" name="birth_date" >
+                                                                <option value="">Age</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Gender" >
+                                                            <select class="gender-selectize" name="gender" >
+                                                                <option value="">Gender</option>
+                                                                <option>Male</option>
+                                                                <option>Female</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Doctor" >
+                                                            <select class="doctor-selectize" name="doctor" >
+                                                                <option value="">Doctor</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Hospital">
+                                                            <select class="doctor-institute-selectize" name="doctor_institute" >
+                                                                <option value="">Hospital</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {{/if}}
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="uk-grid">
+                                        <div class="uk-width-large-1-2">
+                                            <button type="button" class="md-btn md-btn-success drop-shipping user-save">Save</button>
+                                            <button type="button" class="md-btn md-btn-info drop-shipping user-cancel">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="uk-width-medium-3-10 drop-shipping-customer uk-hidden">
+
+                    <div class="drop-shipping-suggest-before-documents uk-hidden">
+                        <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
+                            <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <span class="drop-shipping-number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
+                                <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
+                                    <ul class="uk-nav uk-nav-dropdown">
+
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="drop-shipping-suggestion-description uk-margin-top"></div>
+                    </div>
+
+                </div>
+
+                {{/if}}
+                {{/ifCond}}
+
 
             </div>
             <div class="uk-grid" data-uk-grid-margin>
@@ -2644,22 +2803,15 @@
 
 
 <script type="user-template" class="user-template">
-    <div class="uk-input-group uk-margin-top">
-        <span class="uk-input-group-addon"></span>
-        <div>
+    <div class="uk-text-small">{{address}}</div>
+    <div class="uk-text-small">{{contact_person}}</div>
 
-            <div class="uk-text-small">{{address}}</div>
-            <div class="uk-text-small">{{contact_person}}</div>
+    {{#ifCond patient '==' '1'}}
+    <div class="uk-text-small">Age: {{age}} |  Gender: {{gender}}</div>
 
-            {{#ifCond patient '==' '1'}}
-            <div class="uk-text-small">Age: {{age}} |  Gender: {{gender}}</div>
+    <div class="uk-text-small">Doctor: {{doctor_name}} | Hospital: {{chamber}}</div>
 
-            <div class="uk-text-small">Doctor: {{doctor_name}} | Hospital: {{chamber}}</div>
-
-            {{/ifCond}}
-
-        </div>
-    </div>
+    {{/ifCond}}
 </script>
 <script type="item-tooltip-template" class="item-tooltip-template">
     <p class="uk-margin-remove">Generic name: {{generic_name}}</p>
@@ -3217,6 +3369,148 @@
 
     </div>
     {{/if}}
+</script>
+
+<!---------------------------------------------------------Drop shipping form------------------------------------------------>
+<script id="document_drop_shipping_form_template" type="document-template">
+    <form action="" class="uk-form-stacked edit-document">
+        <div class="md-card-toolbar">
+            <div class="md-card-toolbar-actions">
+                <i class="md-icon material-icons">&#xE161;</i>
+            </div>
+            <h4 class="document-heading">Drop shipping sale {{document_type_option_name}} {{member_id}}</h4>
+            <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
+
+        </div>
+        <div class="md-card-content large-padding" id="invoice-edit-form-content">
+            <div>
+                <span class="uk-text-bold">
+                    {{receiver_company_name}}
+                </span>
+
+                {{#ifCond receiver_contact_person '!==' ''}}
+                ({{receiver_contact_person}})
+                {{/ifCond}}
+
+            </div>
+            <span class="uk-display-block uk-margin-bottom">{{receiver_mobile_number}}</span>
+
+
+            <div class="uk-grid view-content uk-margin-bottom" data-uk-grid-margin>
+                <div class="uk-width-1-1 items-view">
+                    <table class="uk-table">
+                        <thead>
+                        <tr class="uk-text-upper">
+                            <th>Sl</th>
+                            <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size.document_view}}
+                            <th>Size</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.inventory_type.document_view}}
+                            <th>Inventory type</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
+                            <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Batch</th>
+                            <th>Expire date</th>
+                            {{/if}}
+
+                            <th class="">Quantity</th>
+                            <th class="">Rate</th>
+
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#each items}}
+                        <tr class="uk-table-middle decision-row">
+
+                            <td>{{calc @index '+' 1}}. </td>
+                            <td>
+                                <span class="uk-text-bold">{{name}}</span>
+                            </td>
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
+                            <td>{{size}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
+                            <td>{{inventory_type}} </td>
+                            {{/if}}
+
+                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                            <td>{{brand}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.batch.document_view}}
+                            <td>{{batch_name}}</td>
+                            <td>{{formatted_date expire_date}}</td>
+                            {{/if}}
+
+                            <td>{{quantity}} {{unit_name}}</td>
+                            <td>
+                                <div>
+                                    <input name="branch_item_id[]" type="hidden" value="{{branch_item_id}}">
+                                    <input name="item_inventory_type[]" type="hidden" value="{{branch_item_inventory_type_id}}">
+                                    <input name="quantity[]" type="hidden"  value="{{quantity}}">
+                                    <input name="item_size[]" type="hidden"  value="{{branch_item_size_id}}">
+                                    <input name="item_unit[]" type="hidden"  value="{{unit_id}}">
+                                </div>
+
+                                <label>Rate</label>
+                                <input name="rate[]" type="tel" class="md-input" value="{{rate}}">
+                            </td>
+
+                        </tr>
+                        {{/each}}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+            <div class="uk-grid" data-uk-grid-margin="">
+                <div class="uk-width-medium-1-4">
+                    <label>Issue date</label>
+                    <input type="text"  data-uk-datepicker="{format:'YYYY-MM-DD'}" class="md-input" name="issue_date"  value="{{current_date}}">
+                </div>
+
+            </div>
+
+            <h3 class="support-document-heading">Support documents</h3>
+            <div class="uk-grid" data-uk-grid-margin>
+                <div class="uk-width-medium-1-3">
+                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
+                </div>
+                <div class="uk-width-medium-1-10"></div>
+                <div class="uk-width-medium-5-10">
+                    <label>Note</label>
+                    <input name="note" class="md-input" value="Drop shipping sale by {{document_type_option_name}} {{member_id}}">
+                </div>
+
+            </div>
+
+            <div class="uk-grid" data-uk-grid-margin>
+                <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
+                    <button type="button" class="md-btn md-btn-primary" data-button-name="drop-shipping-save" >Save</button>
+                    <button type="button" class="md-btn md-btn-flat edit-cancel-button" data-cancel-id="{{document_id}}">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </form>
 </script>
 
 <!---------------------------------------------------------Generate item sticker------------------------------------------------>

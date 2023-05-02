@@ -40,6 +40,8 @@ trait PurchaseTrait{
     public $exchange_currency = "";
     public $batch = "";
     public $deliverable = "";
+    public $drop_shipping_sale_id = "";
+    public $customer_id = "";
 }
 
 class Purchase
@@ -89,6 +91,8 @@ class PurchaseView extends Purchase {
         $this->ind_number = 'bill_purchases.ind_number';
         $this->ind_date = 'bill_purchases.ind_date';
         $this->batch = "bill_purchases.batch";
+        $this->drop_shipping_sale_id = "bill_purchases.drop_shipping_sale_id";
+        $this->customer_id = "bill_purchases.customer_id";
     }
 }
 
@@ -144,6 +148,7 @@ class PurchaseDocumentCustomPropertyView{
     public $payment_switch = 0;
     public $payment_button_text = 'Payment';
     public $payments = array();
+    public $drop_shipping_sale_id = "";
 }
 
 class PurchaseBasicView extends Purchase {

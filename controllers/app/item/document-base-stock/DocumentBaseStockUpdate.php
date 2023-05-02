@@ -84,6 +84,8 @@ class DocumentBaseStockUpdate
                 $more_and .= " and warranty_serial = '$warranty_serial' ";
             }
 
+
+
             $not_in_ids_sql = "";
             if ($this->stock_synced_ids){
                 $join_synced_ids = $this->assistant->crud->sql_in_maker($this->stock_synced_ids);
@@ -105,6 +107,11 @@ class DocumentBaseStockUpdate
             $data = array(
                 ":empty" => 0,
             );
+
+            if (isset($_REQUEST['cogs_document_id'])){
+                $cogs_document_id = $_REQUEST['cogs_document_id'];
+                $sql .= " and document_id = '$cogs_document_id' ";
+            }
 
             $this->stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
             foreach ($this->stocks as $db_stock){

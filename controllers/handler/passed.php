@@ -445,6 +445,11 @@
             $request_instance = new StockInDraft();
             return $request_instance->add()->conclusion();
         }
+        function add_drop_shipping(){
+            $request_instance = new DropShipping();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
 

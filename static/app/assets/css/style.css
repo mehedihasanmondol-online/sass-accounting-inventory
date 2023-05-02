@@ -1480,7 +1480,7 @@ span.fancytree-title .uk-dropdown p {
     background: white;
     width: 80%;
 }
-.suggest-before-documents .uk-button-dropdown {
+.suggest-before-documents .uk-button-dropdown, .drop-shipping-suggest-before-documents .uk-button-dropdown {
 	padding-left: 8px;
 	padding-right: 5px;
 	border-radius: 10px;
@@ -2080,4 +2080,9 @@ footer li a {
 #dt_tableHeeshab_length > div {
 	width: 200px;
 	float: right;
+}
+
+#invoice-form-content .uk-width-medium-7-10 .uk-input-group-addon {
+	vertical-align: top;
+	line-height: 40px;
 }

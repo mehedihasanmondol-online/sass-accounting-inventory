@@ -5279,6 +5279,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             return {
                 value: input,
                 label: input,
+                name: input,
                 company_name: input,
                 mobile: "",
             }

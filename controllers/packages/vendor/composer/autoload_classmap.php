@@ -1109,6 +1109,7 @@ return array(
     'DocumentTypeOptionInfoMeta' => $baseDir . '/../interface/DocumentMeta.php',
     'DocumentTypeOptionMetaCreator' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentTypeSetter' => $baseDir . '/../share/DocumentTypeSetter.php',
+    'DropShipping' => $baseDir . '/../app/bill/purchase/DropShipping.php',
     'DynamicPage' => $baseDir . '/../system/dynamic-page/DynamicPage.php',
     'EarningTransfer' => $baseDir . '/../app/transfer/earning-transfer/EarningTransfer.php',
     'EcommerceOtherSetting' => $baseDir . '/../app/ecommerce/EcommerceOtherSetting.php',

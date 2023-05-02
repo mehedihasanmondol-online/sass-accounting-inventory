@@ -84,6 +84,7 @@ class SettingPropertyView{
     public $dashboard_only_logged_branch = true;
     public $cold_storage_report = true;
     public $recaptcha = true;
+    public $drop_shipping = true;
 }
 
 class BranchSettingPropertyView{

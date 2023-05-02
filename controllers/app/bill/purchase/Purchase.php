@@ -277,8 +277,15 @@ class Purchase
             $document_action_instance->payment = 0;
             $document_action_instance->return = 0;
 
+        }
 
-
+        if (!$this->settings->drop_shipping){
+            $document_action_instance->drop_shipping = 0;
+            $document_action_permissions['drop_shipping'] = 0;
+        }
+        if ($purchase_document->drop_shipping_sale_id){
+            $document_action_instance->drop_shipping = 0;
+            $document_action_permissions['drop_shipping'] = 0;
         }
 
         $purchase_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
@@ -323,6 +330,17 @@ class Purchase
             if ($this->settings->purchase_tracking_report){
                 $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
             }
+
+            if ($purchase_document->customer_id){
+                $extra_fields = array_merge($extra_fields,(new Customer($this->assistant->crud->connection))->customer_document_data($purchase_document->customer_id));
+
+            }
+            if ($purchase_document->drop_shipping_sale_id and $this->settings->drop_shipping){
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->update_properties($purchase_document->drop_shipping_sale_id);
+                $extra_fields['drop_shipping_sale_id'] = $document_instance->member_id;
+            }
+
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
                 $purchase_document),
                 get_object_vars($purchase_document_custom_property_view),
@@ -555,6 +573,7 @@ class Purchase
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
+            'customer_id' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
             'due_day' => 'integer|positive_number',
@@ -594,6 +613,10 @@ class Purchase
         if (!$this->manufacture){
             unset($rules['item_inventory_type']);
             unset($rules['item_inventory_type.*']);
+        }
+
+        if (!isset($_REQUEST['drop_shipping'])){
+            unset($rules['customer_id']);
         }
 
         
@@ -861,6 +884,11 @@ class Purchase
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
+        if (!isset($_REQUEST['drop_shipping'])){
+            $this->customer_id = "";
+        }
+
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -1390,6 +1418,17 @@ class Purchase
             )
         ));
     }
+    public function update_drop_shipping_sale_id($document_id,$sale_id){
+        return $this->assistant->crud->modifier("bill_purchases","where document_id = :document_id",array(
+            "updates" => array(
+                "drop_shipping_sale_id" => $sale_id,
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
 
     public function remove_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
@@ -1480,6 +1519,7 @@ class Purchase
         return $debugger_instance;
     }
 
+
     public function release_warranty_serials($document_id){
         $purchase_items = (new PurchaseItem($this->assistant->crud->connection))->get_purchase_items($document_id);
         $document_item_row_ids = array();
@@ -1542,7 +1582,14 @@ class Purchase
 
     public function is_delete_possible($document_id){
         $purchase_instance = new PurchaseReturn($this->assistant->crud->connection);
+        if ($this->settings->drop_shipping and $this->drop_shipping_sale_id){
+            $document_instance = new Document($this->assistant->crud->connection);
+            $document_instance->update_properties($this->drop_shipping_sale_id);
+            if ($document_instance->active != 2){
+                throw new Exception("Not allow for drop shipping available");
+            }
 
+        }
         $get_return_records = $purchase_instance->get_return_basic_records($document_id);
 
         if ($get_return_records){

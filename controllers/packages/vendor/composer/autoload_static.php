@@ -1524,6 +1524,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentTypeOptionInfoMeta' => __DIR__ . '/../..' . '/../interface/DocumentMeta.php',
         'DocumentTypeOptionMetaCreator' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentTypeSetter' => __DIR__ . '/../..' . '/../share/DocumentTypeSetter.php',
+        'DropShipping' => __DIR__ . '/../..' . '/../app/bill/purchase/DropShipping.php',
         'DynamicPage' => __DIR__ . '/../..' . '/../system/dynamic-page/DynamicPage.php',
         'EarningTransfer' => __DIR__ . '/../..' . '/../app/transfer/earning-transfer/EarningTransfer.php',
         'EcommerceOtherSetting' => __DIR__ . '/../..' . '/../app/ecommerce/EcommerceOtherSetting.php',

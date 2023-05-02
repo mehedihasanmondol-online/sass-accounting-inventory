@@ -22,6 +22,7 @@ altair_documents  = {
         /// edit document
         altair_documents.edit($http,$scope);
         altair_documents.cancel($http,$scope);
+        altair_documents.drop_shipping($http,$scope);
         altair_documents.sticker_print($http,$scope);
 
         if ($scope.requisition_mode){
@@ -163,21 +164,30 @@ altair_documents  = {
                     else{
                         /// item selectize
 
-                        if ($(".document-service-name").length){
+                        let drop_shipping = $("#drop_shipping").prop("checked") || 0;
 
-                            let item_selectize = $(".document-service-name").get(0).selectize;
+                        if (!drop_shipping){
+                            if ($(".document-service-name").length){
 
-                            if ($scope.document_sub_type === 'change'){
-                                item_selectize = $(".change-in-document-service-name").get(0).selectize;
+                                let item_selectize = $(".document-service-name").get(0).selectize;
+
+                                if ($scope.document_sub_type === 'change'){
+                                    item_selectize = $(".change-in-document-service-name").get(0).selectize;
+                                }
+
+                                Models.scroll_by_document_service(".user-info");
+                                // console.log(item_selectize);
+                                if (item_selectize !== undefined){
+                                    item_selectize.focus();
+                                }
+
                             }
-
-                            Models.scroll_by_document_service(".user-info");
-                            // console.log(item_selectize);
-                            if (item_selectize !== undefined){
-                                item_selectize.focus();
-                            }
-
                         }
+                        else{
+                            Models.get_selectize_instance(".drop-shipping-user-selector").focus();
+                        }
+
+
 
                         if ($(".number-of-suggest").length){
                             Models.request_sender($http,"get","get_user_documents",function (response) {
@@ -236,6 +246,143 @@ altair_documents  = {
                 altair_uikit.reinitialize_grid_margin();
             }
         },$scope);
+
+        if (Models.software_setting_by_key("drop_shipping",$scope.root) && $scope.document_sub_type === "purchase"){
+
+            if ($("#drop_shipping").prop("checked")){
+                $(".drop-shipping-customer").removeClass("uk-hidden");
+            }
+
+            document.querySelector('#drop_shipping').onchange = function(e){
+                if ($(this).prop("checked")){
+                    $(".drop-shipping-customer").removeClass("uk-hidden");
+                }
+                else{
+                    $(".drop-shipping-customer").addClass("uk-hidden");
+                }
+            };
+            Models.customer_vendor_finder($http,$scope.root,{
+                key_name:"drop_shipping_customer",
+                user_type:"customer",
+                element:".drop-shipping-user-selector",
+                create:selectize_create,
+                shortcut_tooltip:false,
+                onInitialize:function(instance){
+                    /// for new user add
+                    let default_user_id = $(instance.$input).attr("data-default-value");
+                    let options = {
+                        type:"customer_vendor_area",
+                    };
+                    Models.tag_chooser($http,$scope,function (instance) {
+                        let chemist_form = $(".drop-shippin-new-user-form");
+                        instance.on("change",function (value) {
+                            if (value !== ""){
+                                chemist_form.find("[name='mobile']").focus();
+                            }
+                        });
+                    },options,$scope.root);
+
+
+                },
+                onChange:function (value,instance) {
+                    $(".drop-shipping-suggest-before-documents").addClass("uk-hidden");
+                    let list = Models.get_list_from_selectize(instance);
+                    let user_info = Models.custom_filter(list,"user_id",value);
+
+                    if (user_info !== undefined){
+                        let template = $(".user-template").html();
+                        user_info.document_type = $scope.doc_type;
+                        let compile = Handlebars.compile(template)(user_info);
+                        $(".drop-shipping-user-info").html(compile);
+                        let sale_person_instance = Models.get_selectize_instance(".sales-person-selectize");
+
+                        if (sale_person_instance){
+                            sale_person_instance.setValue(user_info.sale_person_id)
+                        }
+
+                        if (value === ""){
+                            $(".drop-shipping-user-info").html("");
+                            $(".add-new-vendor-button").removeClass("uk-hidden");
+                        }
+                        else{
+                            /// item selectize
+
+                            if ($(".document-service-name").length){
+
+                                let item_selectize = $(".document-service-name").get(0).selectize;
+
+                                if ($scope.document_sub_type === 'change'){
+                                    item_selectize = $(".change-in-document-service-name").get(0).selectize;
+                                }
+
+                                Models.scroll_by_document_service(".drop-shipping-user-info");
+                                // console.log(item_selectize);
+                                if (item_selectize !== undefined){
+                                    item_selectize.focus();
+                                }
+
+                            }
+
+                            if ($(".drop-shipping-number-of-suggest").length){
+                                Models.request_sender($http,"get","get_user_documents",function (response) {
+                                    // console.log(response);
+                                    if (response.data !== undefined){
+                                        $(".drop-shipping-number-of-suggest").text(response.data.length);
+                                        $(".drop-shipping-suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
+                                        let suggest_elem = $(".drop-shipping-suggest-before-documents");
+                                        suggest_elem.removeClass("uk-hidden");
+                                        suggest_elem.find(".uk-button-dropdown").addClass("disabled");
+                                        if (response.data.length){
+                                            suggest_elem.find(".uk-button-dropdown").removeClass("disabled");
+                                            let list_template = $(".suggest-document-items-template").html();
+                                            if (list_template !== undefined){
+                                                list_template = Models.compiler(list_template,response.data);
+                                                suggest_elem.find("ul").html(list_template);
+                                            }
+
+                                        }
+                                        else{
+                                            $(".add-new-vendor-button").removeClass("uk-hidden");
+                                        }
+
+
+                                    }
+                                    else{
+                                        $(".add-new-vendor-button").removeClass("uk-hidden");
+                                    }
+                                },["'"+value+"'","'sale'","'invoice'"]);
+                            }
+
+
+                        }
+                    }
+                    else{
+                        if (value !== ""){
+                            let user_form = $(".drop-shipping-new-user-form");
+                            user_form.removeClass("uk-hidden");
+                            let name_field = user_form.find("[name='company_name']");
+                            name_field.val(value);
+                            Models.scroll_by_document_service(user_form);
+
+                            Models.update_inputs();
+                            name_field.focus();
+                            $(".drop-shipping-user-info").html("");
+                        }
+
+                    }
+                    if (value === ""){
+                        $(".drop-shipping-user-info").html("");
+                        $(".add-new-vendor-button").removeClass("uk-hidden");
+                    }
+                    else{
+                        $(".add-new-vendor-button").addClass("uk-hidden");
+                    }
+                    altair_uikit.reinitialize_grid_margin();
+                }
+            },$scope);
+        }
+
+
 
     },
     receipt_reference_requirement:function($http,$rootScope){
@@ -3894,6 +4041,83 @@ altair_documents  = {
 
 
     },
+    drop_shipping: function($http,$scope) {
+        $rootScope = $scope.root;
+        let invoice_calculation = null;
+        let insert_form = function(document_data) {
+            // console.log(document_data);
+            let $document_form_template = $('#document_drop_shipping_form_template'),
+                card_height = $document_card.height(),
+                content_height = $document_card.find('.md-card-content').innerHeight(),
+                document_form_template_content = $document_form_template.html();
+            let context = document_data;
+
+
+            document_form_template_content = Handlebars.compile(document_form_template_content)(context);
+            // set height for card-single
+            $document_card.height(card_height);
+
+            $document_edit_form
+                .hide()
+                // add form to card
+                .html(document_form_template_content)
+                // set height for card content
+                .find('.md-card-content').innerHeight(content_height);
+
+            // invoice due-date radio boxes
+            altair_md.checkbox_radio();
+            $document_edit_form.data(document_data);
+
+
+        };
+
+        // show invoice form on animation complete
+        let show_form = function(call_back=function () {}) {
+            $document_card.css({
+                'height': ''
+            });
+            $document_edit_form.show();
+            $document_preview.html('');
+            $document_form.html('');
+
+
+            setTimeout(function() {
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+                call_back();
+            },560); //2 x animation duration
+
+
+        };
+
+        // show invoice form on fab click event
+        $("#page_content").on('click',".document-drop-shipping", function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            let document_id = $(this).attr('data-id');
+
+            altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
+
+                document_data.software_info = Models.software_info($scope.root);
+                document_data.current_date = $scope.current_date;
+                altair_md.card_show_hide($document_card, insert_form, function () {
+                    show_form(function () {
+
+                        Models.init_requirement();
+                        Models.multiple_image_uploader().init();
+                        //note
+                        Models.document_helper_suggester("note","#document_edit_form [name='note']",$scope,$http);
+
+
+                    });
+                }, document_data);
+            });
+
+        });
+
+
+    },
+
     sticker_print: function($http,$scope) {
         $rootScope = $scope.root;
         let invoice_calculation = null;

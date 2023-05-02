@@ -1656,6 +1656,35 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                 },[],other);
                                             }
+                                            else if($scope.document_sub_type === "purchase" && button_name === 'drop-shipping-save'){
+                                                let edit_data = $('#document_edit_form').data();
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:edit_data.document_id,
+                                                    }
+                                                };
+                                                Models.request_sender($http,"post","add_drop_shipping",function (data) {
+                                                    if (data.status){
+                                                        let document_id = edit_data.document_id;
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http,$scope,document_id);
+                                                            let delivery_status = data.delivery_status;
+                                                            let color_class = Models.delivery_status_class(delivery_status);
+                                                            let status_name = Models.delivery_status_name(delivery_status);
+                                                            let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
+                                                            Models.remove_badge_class(status_element);
+                                                            status_element.addClass(color_class).text(status_name);
+                                                        });
+
+
+                                                    }
+
+                                                },[],other);
+                                            }
+
 
                                             /// edit cash sales draft
                                             else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
@@ -2111,6 +2140,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
                                             /// end transfer condition
 
+
                                             /// edit damage out
                                             else if ($scope.document_sub_type === "damage"){
                                                 let document_info = $("#document_edit_form").data();
@@ -2531,6 +2561,26 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     });
+                                    // /// drop shipping
+                                    // $("#page_content").on("click",".document-drop-shipping",function () {
+                                    //     let document_id = $(this).attr("data-id");
+                                    //     let other = {
+                                    //         data:{
+                                    //             document_id:document_id
+                                    //         },
+                                    //     };
+                                    //
+                                    //     Models.request_sender($http,"post","add_drop_shipping",function (data) {
+                                    //         if (data.status){
+                                    //             Models.notify("Drop shipping document create done");
+                                    //             altair_documents.open_document($http,$scope,document_id);
+                                    //
+                                    //         }
+                                    //     },[],other);
+                                    //
+                                    //
+                                    // });
+
 
 
                                     /// document pos print
@@ -2561,12 +2611,22 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     $("#page_content").on("click",".user-save",function (e) {
+                                        let drop_shipping = 0;
+                                        if ($(this).hasClass("drop-shipping")){
+                                            drop_shipping = 1;
+                                        }
                                         let user_type = "customer";
                                         if ($scope.doc_type === "bill"){
                                             user_type = "vendor";
                                         }
+                                        if ($(this).hasClass("drop-shipping")){
+                                            user_type = "customer";
+                                        }
                                         e.stopImmediatePropagation();
                                         let user_form = $(".new-user-form");
+                                        if (drop_shipping){
+                                            user_form = $(".drop-shipping-new-user-form");
+                                        }
                                         let name_field = user_form.find("[name='name']");
                                         let company_name_field = user_form.find("[name='company_name']");
                                         let bangla_company_name_field = user_form.find("[name='bangla_company_name']");
@@ -2638,6 +2698,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 Models.request_sender($http,"get","customer_vendor_info",function (data) {
                                                     if (data.user_id !== undefined) {
                                                         let user_selectize = $(".user-selector").get(0).selectize;
+                                                        if (drop_shipping){
+                                                            user_selectize = $(".drop-shipping-user-selector").get(0).selectize;
+                                                        }
                                                         let user_name = data.name;
                                                         data.label = user_name;
                                                         data.value = data.user_id;
@@ -2665,8 +2728,22 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                         let template = $(".user-template").html();
                                                         let compile = Handlebars.compile(template)(data);
-                                                        $(".user-info").html(compile);
-                                                        Models.empty_service_item();
+                                                        if (drop_shipping){
+                                                            $(".drop-shipping-user-info").html(compile);
+                                                            Models.empty_service_item();
+                                                        }
+                                                        else{
+
+                                                            $(".user-info").html(compile);
+                                                            if ($(".drop-shipping-customer:visible").length){
+                                                                Models.get_selectize_instance(".drop-shipping-user-selector").focus();
+                                                            }
+                                                            else{
+                                                                Models.empty_service_item();
+                                                            }
+                                                        }
+
+
                                                     }
                                                     else{
                                                         Models.notify("user info not found");

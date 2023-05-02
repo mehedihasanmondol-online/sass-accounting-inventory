@@ -101,6 +101,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         return {
             value: input,
             label: input,
+            name: input,
             address_line_1: '',
             english_address: '',
             sales_person_name: '',

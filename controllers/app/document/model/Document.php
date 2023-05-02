@@ -100,6 +100,7 @@ class DocumentActionSwitch{
     public $confirm = 0;
     public $lc = 0;
     public $sticker_print = 0;
+    public $drop_shipping = 0;
 
     public $total_available_action = 0;
     public function get_action_data(){
