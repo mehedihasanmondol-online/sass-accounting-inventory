@@ -201,10 +201,13 @@
                     <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
                 </div>
                 {{/ifCond}}
-                {{#ifCond drop_shipping_sale_id '!==' ''}}
-                <div class="">
-                    <span class="uk-text-muted  uk-text-bold">Drop shipping:</span> {{drop_shipping_sale_id}}
-                </div>
+
+                {{#ifCond document_type '==' '2'}}
+                    {{#ifCond drop_shipping_sale_id '!==' ''}}
+                    <div class="">
+                        <span class="uk-text-muted  uk-text-bold">Drop shipping:</span> {{drop_shipping_sale_id}}
+                    </div>
+                    {{/ifCond}}
                 {{/ifCond}}
 
 
