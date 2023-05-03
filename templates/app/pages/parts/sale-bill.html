@@ -1239,6 +1239,14 @@
                                 </td>
                             </tr>
                             {{/ifCond}}
+
+                            {{#ifCond  lc_value '>' 0}}
+                            <tr>
+                                <td>LC value:</td>
+                                <td class="uk-text-right">{{readable_number lc_value 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
                             {{#ifCond software_info.service.active '==' 1}}
                             {{#ifCond service_total '>' 0}}
                             <tr>
@@ -1269,6 +1277,72 @@
                                 <td class="uk-text-right">{{readable_number total_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
+
+                            <!---- drop shipping data --->
+                            {{#ifCond  cnf_cost '>' 0}}
+                            <tr>
+                                <td>CNF cost:</td>
+                                <td class="uk-text-right">{{readable_number cnf_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+                            {{#ifCond  customs_duty_cost '>' 0}}
+                            <tr>
+                                <td>Customs duty:</td>
+                                <td class="uk-text-right">{{readable_number customs_duty_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  air_freight_cost '>' 0}}
+                            <tr>
+                                <td>Air freight:</td>
+                                <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  lc_charge '>' 0}}
+                            <tr>
+                                <td>LC charge:</td>
+                                <td class="uk-text-right">{{readable_number lc_charge 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  international_transport_cost '>' 0}}
+                            <tr>
+                                <td>International transport:</td>
+                                <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  international_warehouse_cost '>' 0}}
+                            <tr>
+                                <td>International warehouse:</td>
+                                <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  local_transport_cost '>' 0}}
+                            <tr>
+                                <td>Local transport:</td>
+                                <td class="uk-text-right">{{readable_number local_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  local_office_cost '>' 0}}
+                            <tr>
+                                <td>Local office:</td>
+                                <td class="uk-text-right">{{readable_number local_office_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+                            {{#ifCond  local_labor_cost '>' 0}}
+                            <tr>
+                                <td>Local labour cost:</td>
+                                <td class="uk-text-right">{{readable_number local_labor_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  other_cost '>' 0}}
+                            <tr>
+                                <td>Other cost:</td>
+                                <td class="uk-text-right">{{readable_number other_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
@@ -2305,12 +2379,14 @@
                 </div>
 
                 <div class="uk-width-medium-3-10">
+                    {{#ifCond document_type '==' 'bill'}}
                     {{#if software_info.drop_shipping}}
                     <div class="uk-margin-bottom">
                         <input type="checkbox" checked data-switchery id="drop_shipping" name="drop_shipping" value="1">
                         <label for="drop_shipping" class="inline-label">Drop shipping</label>
                     </div>
                     {{/if}}
+                    {{/ifCond}}
 
                     <div class="suggest-before-documents uk-hidden">
                         <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
@@ -2590,6 +2666,53 @@
 
                 {{/if}}
 
+                {{#if software_info.drop_shipping}}
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>CNF cost</label>
+                    <input type="text" class="md-input" name="cnf_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Customs duty</label>
+                    <input type="text" class="md-input" name="customs_duty_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Sea/Air freight</label>
+                    <input type="text" class="md-input" name="air_freight_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>LC Charge</label>
+                    <input type="text" class="md-input" name="lc_charge" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>LC Value</label>
+                    <input type="text" class="md-input" name="lc_value" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Int. Transport</label>
+                    <input type="text" class="md-input" name="international_transport_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Int. Warehouse cost</label>
+                    <input type="text" class="md-input" name="international_warehouse_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local Transport</label>
+                    <input type="text" class="md-input" name="local_transport_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local office cost</label>
+                    <input type="text" class="md-input" name="local_office_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local labour cost</label>
+                    <input type="text" class="md-input" name="local_labor_cost" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Others cost</label>
+                    <input type="text" class="md-input" name="other_cost" >
+                </div>
+
+                {{/if}}
 
                 {{/ifCond}}
 

@@ -12,6 +12,7 @@ class Purchase
     public $assistant;
 
     use \App\Purchase\Model\PurchaseTrait;
+    use \App\PurchaseCustomField\Model\PurchaseCustomFieldTrait;
     use SupportImageActionTrait;
     use ActivityActionTrait;
     use DocumentDuplicateItemRemover;
@@ -326,9 +327,34 @@ class Purchase
                 "weight" => "",
                 "cmb" => "",
                 "tracking_number" => "",
+                "cnf_cost" => 0,
+                "customs_duty_cost" => 0,
+                "air_freight_cost" => 0,
+                "lc_charge" => 0,
+                "lc_value" => 0,
+                "international_transport_cost" => 0,
+                "international_warehouse_cost" => 0,
+                "local_transport_cost" => 0,
+                "local_office_cost" => 0,
+                "local_labor_cost" => 0,
+                "other_cost" => 0,
             );
             if ($this->settings->purchase_tracking_report){
                 $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
+            }
+
+            if ($lc) {
+                $extra_fields['cnf_cost'] = $this->lc_price($extra_fields['cnf_cost'], $purchase_document->exchange_rate);
+                $extra_fields['customs_duty_cost'] = $this->lc_price($extra_fields['customs_duty_cost'], $purchase_document->exchange_rate);
+                $extra_fields['air_freight_cost'] = $this->lc_price($extra_fields['air_freight_cost'], $purchase_document->exchange_rate);
+                $extra_fields['lc_charge'] = $this->lc_price($extra_fields['lc_charge'], $purchase_document->exchange_rate);
+                $extra_fields['lc_value'] = $this->lc_price($extra_fields['lc_value'], $purchase_document->exchange_rate);
+                $extra_fields['international_transport_cost'] = $this->lc_price($extra_fields['international_transport_cost'], $purchase_document->exchange_rate);
+                $extra_fields['international_warehouse_cost'] = $this->lc_price($extra_fields['international_warehouse_cost'], $purchase_document->exchange_rate);
+                $extra_fields['local_transport_cost'] = $this->lc_price($extra_fields['local_transport_cost'], $purchase_document->exchange_rate);
+                $extra_fields['local_office_cost'] = $this->lc_price($extra_fields['local_office_cost'], $purchase_document->exchange_rate);
+                $extra_fields['local_labor_cost'] = $this->lc_price($extra_fields['local_labor_cost'], $purchase_document->exchange_rate);
+                $extra_fields['other_cost'] = $this->lc_price($extra_fields['other_cost'], $purchase_document->exchange_rate);
             }
 
             if ($purchase_document->customer_id){
@@ -842,6 +868,9 @@ class Purchase
         }
 
         $this->grand_total = $calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost;
+        if (isset($_REQUEST['drop_shipping'])){
+            $this->grand_total += $this->cnf_cost + $this->customs_duty_cost + $this->air_freight_cost + $this->lc_charge + $this->international_transport_cost + $this->international_warehouse_cost + $this->local_transport_cost + $this->local_office_cost + $this->local_labor_cost + $this->other_cost;
+        }
         $this->actual_total_price = $calculated_data['actual_total'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
 
@@ -903,12 +932,46 @@ class Purchase
         $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
         $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
         $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+
         $this->deliverable = 1;
 
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
         $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
         $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
+
+        $this->cnf_cost = $_REQUEST['cnf_cost'] ?? $this->cnf_cost;
+        $this->customs_duty_cost = $_REQUEST['customs_duty_cost'] ?? $this->customs_duty_cost;
+        $this->air_freight_cost = $_REQUEST['air_freight_cost'] ?? $this->air_freight_cost;
+        $this->lc_charge = $_REQUEST['lc_charge'] ?? $this->lc_charge;
+        $this->lc_value = $_REQUEST['lc_value'] ?? $this->lc_value;
+        $this->international_transport_cost = $_REQUEST['international_transport_cost'] ?? $this->international_transport_cost;
+        $this->international_warehouse_cost = $_REQUEST['international_warehouse_cost'] ?? $this->international_warehouse_cost;
+        $this->local_transport_cost = $_REQUEST['local_transport_cost'] ?? $this->local_transport_cost;
+        $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
+        $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
+
+
+        //// default value 0 assign
+        foreach (array("cnf_cost"
+                 ,"customs_duty_cost"
+                 ,"air_freight_cost"
+                 ,"lc_charge"
+                 ,"lc_value"
+                 ,"international_transport_cost"
+                 ,"international_warehouse_cost"
+                 ,"local_transport_cost"
+                 ,"local_office_cost"
+                 ,"local_labor_cost"
+                 ,"other_cost"
+                 ) as $key){
+
+            if (!$this->$key){
+                $this->$key = 0;
+            }
+        }
+
 
         $this->lc = $_REQUEST['lc'] ?? $this->lc;
         if (!$this->lc){
@@ -967,6 +1030,28 @@ class Purchase
         //discount account entry
         $accounts_manager_instance->add_registry(24,$this->receiver_id,'',$this->flat_discount,"Purchase discount ",'',join(",",$this->sales_coordinator_ids));
 
+        if (isset($_REQUEST['drop_shipping'])) {
+            //cnf_cost
+            $accounts_manager_instance->add_registry(150, $this->receiver_id, '', $this->cnf_cost, "CNF cost", '', join(",", $this->sales_coordinator_ids));
+            //customs_duty_cost
+            $accounts_manager_instance->add_registry(151, $this->receiver_id, '', $this->customs_duty_cost, "Customs duty cost", '', join(",", $this->sales_coordinator_ids));
+            //air_freight_cost
+            $accounts_manager_instance->add_registry(152, $this->receiver_id, '', $this->air_freight_cost, "Air freight cost", '', join(",", $this->sales_coordinator_ids));
+            //lc_charge
+            $accounts_manager_instance->add_registry(153, $this->receiver_id, '', $this->lc_charge, "LC charge", '', join(",", $this->sales_coordinator_ids));
+            //international_transport_cost
+            $accounts_manager_instance->add_registry(154, $this->receiver_id, '', $this->international_transport_cost, "International transport cost", '', join(",", $this->sales_coordinator_ids));
+            //international_warehouse_cost
+            $accounts_manager_instance->add_registry(155, $this->receiver_id, '', $this->international_warehouse_cost, "International warehouse cost", '', join(",", $this->sales_coordinator_ids));
+            //local_transport_cost
+            $accounts_manager_instance->add_registry(156, $this->receiver_id, '', $this->local_transport_cost, "Local transport cost", '', join(",", $this->sales_coordinator_ids));
+            //local_office_cost
+            $accounts_manager_instance->add_registry(157, $this->receiver_id, '', $this->local_office_cost, "Localhost office cost", '', join(",", $this->sales_coordinator_ids));
+            //local_labor_cost
+            $accounts_manager_instance->add_registry(158, $this->receiver_id, '', $this->local_labor_cost, "Local labor cost", '', join(",", $this->sales_coordinator_ids));
+            //other_cost
+            $accounts_manager_instance->add_registry(159, $this->receiver_id, '', $this->other_cost, "Other cost", '', join(",", $this->sales_coordinator_ids));
+        }
         return $accounts_manager_instance->execute();
     }
 
@@ -1082,6 +1167,17 @@ class Purchase
         $custom_field_instance->weight = $_REQUEST['weight'] ?? '';
         $custom_field_instance->cmb = $_REQUEST['cmb'] ?? '';
         $custom_field_instance->tracking_number = $_REQUEST['tracking_number'] ?? '';
+        $custom_field_instance->cnf_cost = $this->cnf_cost;
+        $custom_field_instance->customs_duty_cost = $this->customs_duty_cost;
+        $custom_field_instance->air_freight_cost = $this->air_freight_cost;
+        $custom_field_instance->lc_charge = $this->lc_charge;
+        $custom_field_instance->lc_value = $this->lc_value;
+        $custom_field_instance->international_transport_cost = $this->international_transport_cost;
+        $custom_field_instance->international_warehouse_cost = $this->international_warehouse_cost;
+        $custom_field_instance->local_transport_cost = $this->local_transport_cost;
+        $custom_field_instance->local_office_cost = $this->local_office_cost;
+        $custom_field_instance->local_labor_cost = $this->local_labor_cost;
+        $custom_field_instance->other_cost = $this->other_cost;
         $custom_field_instance->document_id = $this->document_id;
         $custom_field_instance->create();
 
