@@ -176,6 +176,8 @@ class SaleDocumentCustomPropertyView{
     public $review_customization = 0;
     public $dbid = 0;
     public $public_payment_switch = 0;
+    public $due_date_viewable = 0;
+    public $due_date_string = '';
     public $payment_button_text = 'Collection';
 }
 

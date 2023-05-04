@@ -206,6 +206,7 @@ class Purchase
             }
             $purchase_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $purchase_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$purchase_document->issue_date);
+            $purchase_document_custom_property_view->due_date_string = $this->assistant->time->text_date_time(TIME_FORMAT,$purchase_document->due_date." 00:00:00");
 
             if ($purchase_document->check_status_text){
                 $purchase_document->check_status_text = $string_instance->readable_text($purchase_document->check_status_text);
@@ -293,6 +294,9 @@ class Purchase
         $purchase_document_custom_property_view->payment_switch = 1;
         if ($purchase_document_custom_property_view->payment_amount <= 0){
             $purchase_document_custom_property_view->payment_switch = 0;
+        }
+        else{
+            $purchase_document_custom_property_view->due_date_viewable = 1;
         }
 
         if ($lc){

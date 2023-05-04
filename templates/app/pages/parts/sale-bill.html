@@ -193,6 +193,12 @@
                 </div>
                 {{/if}}
 
+                {{#if due_date_viewable}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Due date:</span> {{due_date_string}}
+                </div>
+                {{/if}}
+
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
                 </div>

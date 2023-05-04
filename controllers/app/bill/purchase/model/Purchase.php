@@ -149,6 +149,8 @@ class PurchaseDocumentCustomPropertyView{
     public $payment_button_text = 'Payment';
     public $payments = array();
     public $drop_shipping_sale_id = "";
+    public $due_date_viewable = 0;
+    public $due_date_string = '';
 }
 
 class PurchaseBasicView extends Purchase {

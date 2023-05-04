@@ -259,6 +259,7 @@ class Sale
             }
             $sale_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $sale_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->issue_date);
+            $sale_document_custom_property_view->due_date_string = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->due_date." 00:00:00");
 
             if ($sale_document->check_status_text){
                 $sale_document->check_status_text = $string_instance->readable_text($sale_document->check_status_text);
@@ -342,6 +343,10 @@ class Sale
         $sale_document_custom_property_view->payment_switch = 1;
         if ($sale_document_custom_property_view->payment_amount <= 0){
             $sale_document_custom_property_view->payment_switch = 0;
+
+        }
+        else{
+            $sale_document_custom_property_view->due_date_viewable = 1;
         }
 
         if ($this->assistant->client->logged_user_type() == "customer"){
@@ -351,6 +356,8 @@ class Sale
         if (!($document_action_permissions['payment'] ?? 0)){
             $sale_document_custom_property_view->payment_switch = 0;
         }
+
+
 
         if ($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()){
             $sale_document_custom_property_view->public_payment_switch = $sale_document_custom_property_view->payment_amount > 0 ? 1 : 0;
@@ -441,6 +448,8 @@ class Sale
                     $maintainer_info['profit_viewable'] = 1;
 
                     $extra_fields = (new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($sale_document->drop_shipping_purchase_id);
+
+                    unset($extra_fields['document_id']);
 
                     $extra_fields['cnf_cost'] = $this->assistant->number->amount($extra_fields['cnf_cost'], 2);
                     $extra_fields['customs_duty_cost'] = $this->assistant->number->amount($extra_fields['customs_duty_cost'], 2);
