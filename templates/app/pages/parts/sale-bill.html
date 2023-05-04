@@ -2868,6 +2868,55 @@
                 </div>
                 {{/if}}
 
+                {{#if software_info.drop_shipping}}
+                {{#ifCond customer_id '!==' ''}}
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>CNF cost</label>
+                    <input type="text" class="md-input" name="cnf_cost" value="{{cnf_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Customs duty</label>
+                    <input type="text" class="md-input" name="customs_duty_cost" value="{{customs_duty_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Sea/Air freight</label>
+                    <input type="text" class="md-input" name="air_freight_cost" value="{{air_freight_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>LC Charge</label>
+                    <input type="text" class="md-input" name="lc_charge" value="{{lc_charge}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>LC Value</label>
+                    <input type="text" class="md-input" name="lc_value" value="{{lc_value}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Int. Transport</label>
+                    <input type="text" class="md-input" name="international_transport_cost" value="{{international_transport_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Int. Warehouse cost</label>
+                    <input type="text" class="md-input" name="international_warehouse_cost" value="{{international_warehouse_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local Transport</label>
+                    <input type="text" class="md-input" name="local_transport_cost" value="{{local_transport_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local office cost</label>
+                    <input type="text" class="md-input" name="local_office_cost" value="{{local_office_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Local labour cost</label>
+                    <input type="text" class="md-input" name="local_labor_cost" value="{{local_labor_cost}}" >
+                </div>
+                <div class="uk-width-medium-1-4 drop-shipping-customer">
+                    <label>Others cost</label>
+                    <input type="text" class="md-input" name="other_cost" value="{{other_cost}}" >
+                </div>
+                {{/ifCond}}
+                {{/if}}
+
 
 
                 {{/ifCond}}

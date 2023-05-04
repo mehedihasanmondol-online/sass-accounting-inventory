@@ -1531,30 +1531,6 @@ class Sale
         $accounts_manager_instance->add_registry(2,$this->receiver_id,'',$this->flat_discount,"Sale discount ",'',
             join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
 
-        if (isset($_REQUEST['drop_shipping'])) {
-            //cnf_cost
-            $accounts_manager_instance->add_registry(160, $this->receiver_id, '', $this->cnf_cost, "CNF cost", '',join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //customs_duty_cost
-            $accounts_manager_instance->add_registry(161, $this->receiver_id, '', $this->customs_duty_cost, "Customs duty cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //air_freight_cost
-            $accounts_manager_instance->add_registry(162, $this->receiver_id, '', $this->air_freight_cost, "Air freight cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //lc_charge
-            $accounts_manager_instance->add_registry(163, $this->receiver_id, '', $this->lc_charge, "LC charge", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //international_transport_cost
-            $accounts_manager_instance->add_registry(164, $this->receiver_id, '', $this->international_transport_cost, "International transport cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //international_warehouse_cost
-            $accounts_manager_instance->add_registry(165, $this->receiver_id, '', $this->international_warehouse_cost, "International warehouse cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //local_transport_cost
-            $accounts_manager_instance->add_registry(166, $this->receiver_id, '', $this->local_transport_cost, "Local transport cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //local_office_cost
-            $accounts_manager_instance->add_registry(167, $this->receiver_id, '', $this->local_office_cost, "Localhost office cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //local_labor_cost
-            $accounts_manager_instance->add_registry(168, $this->receiver_id, '', $this->local_labor_cost, "Local labor cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-            //other_cost
-            $accounts_manager_instance->add_registry(169, $this->receiver_id, '', $this->other_cost, "Other cost", '', join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
-        }
-
-
         return $accounts_manager_instance->execute();
     }
 

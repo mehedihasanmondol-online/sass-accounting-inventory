@@ -341,6 +341,19 @@ class Purchase
             );
             if ($this->settings->purchase_tracking_report){
                 $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
+
+                $extra_fields['cnf_cost'] = $this->assistant->number->amount($extra_fields['cnf_cost'], 2);
+                $extra_fields['customs_duty_cost'] = $this->assistant->number->amount($extra_fields['customs_duty_cost'], 2);
+                $extra_fields['air_freight_cost'] = $this->assistant->number->amount($extra_fields['air_freight_cost'], 2);
+                $extra_fields['lc_charge'] = $this->assistant->number->amount($extra_fields['lc_charge'], 2);
+                $extra_fields['lc_value'] = $this->assistant->number->amount($extra_fields['lc_value'], 2);
+                $extra_fields['international_transport_cost'] = $this->assistant->number->amount($extra_fields['international_transport_cost'], 2);
+                $extra_fields['international_warehouse_cost'] = $this->assistant->number->amount($extra_fields['international_warehouse_cost'], 2);
+                $extra_fields['local_transport_cost'] = $this->assistant->number->amount($extra_fields['local_transport_cost'], 2);
+                $extra_fields['local_office_cost'] = $this->assistant->number->amount($extra_fields['local_office_cost'], 2);
+                $extra_fields['local_labor_cost'] = $this->assistant->number->amount($extra_fields['local_labor_cost'], 2);
+                $extra_fields['other_cost'] = $this->assistant->number->amount($extra_fields['other_cost'], 2);
+
             }
 
             if ($lc) {
@@ -1423,6 +1436,41 @@ class Purchase
         $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
         $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
 
+
+        $this->cnf_cost = $_REQUEST['cnf_cost'] ?? $this->cnf_cost;
+        $this->customs_duty_cost = $_REQUEST['customs_duty_cost'] ?? $this->customs_duty_cost;
+        $this->air_freight_cost = $_REQUEST['air_freight_cost'] ?? $this->air_freight_cost;
+        $this->lc_charge = $_REQUEST['lc_charge'] ?? $this->lc_charge;
+        $this->lc_value = $_REQUEST['lc_value'] ?? $this->lc_value;
+        $this->international_transport_cost = $_REQUEST['international_transport_cost'] ?? $this->international_transport_cost;
+        $this->international_warehouse_cost = $_REQUEST['international_warehouse_cost'] ?? $this->international_warehouse_cost;
+        $this->local_transport_cost = $_REQUEST['local_transport_cost'] ?? $this->local_transport_cost;
+        $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
+        $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
+
+
+        //// default value 0 assign
+        foreach (array("cnf_cost"
+                 ,"customs_duty_cost"
+                 ,"air_freight_cost"
+                 ,"lc_charge"
+                 ,"lc_value"
+                 ,"international_transport_cost"
+                 ,"international_warehouse_cost"
+                 ,"local_transport_cost"
+                 ,"local_office_cost"
+                 ,"local_labor_cost"
+                 ,"other_cost"
+                 ) as $key){
+
+            if (!$this->$key){
+                $this->$key = 0;
+            }
+        }
+
+
+
         return true;
     }
 
@@ -1431,8 +1479,18 @@ class Purchase
         $purchase_instance = new Purchase($this->assistant->crud->connection);
         $purchase_instance->update_properties($this->document_id);
         $this->edit_purchase_info = $purchase_instance->get_purchase();
+        $this->edit_purchase_info['total_labor_cost'] = $this->assistant->number->amount($this->edit_purchase_info['total_labor_cost']);
+        $this->edit_purchase_info['total_transport_cost'] = $this->assistant->number->amount($this->edit_purchase_info['total_transport_cost']);
         if ($this->document_id){
             $this->grand_total = $purchase_instance->grand_total - ($purchase_instance->total_labor_cost + $purchase_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
+
+            if ($purchase_instance->customer_id){
+                $custom_fields = (new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id);
+                $this->grand_total -= $custom_fields['cnf_cost'] + $custom_fields['customs_duty_cost'] + $custom_fields['air_freight_cost'] + $custom_fields['lc_charge'] + $custom_fields['international_transport_cost'] + $custom_fields['international_warehouse_cost'] + $custom_fields['local_transport_cost'] + $custom_fields['local_office_cost'] + $custom_fields['local_labor_cost'] + $custom_fields['other_cost'] ;
+
+                $this->grand_total += $this->cnf_cost + $this->customs_duty_cost + $this->air_freight_cost + $this->lc_charge + $this->international_transport_cost + $this->international_warehouse_cost + $this->local_transport_cost + $this->local_office_cost + $this->local_labor_cost + $this->other_cost;
+            }
+
             $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
 
             $round_figure = $this->assistant->number->round($this->net_payable_amount);
@@ -1475,11 +1533,90 @@ class Purchase
         // new account entry for round amount
         $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,'',$this->round_amount,"Purchase Round amount ");
 
+        if ($this->edit_purchase_info['customer_id']) {
+
+            $custom_fields = (new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id);
+
+            if ($custom_fields['cnf_cost']){
+                //reverse accounts entry for cnf_cost
+                $accounts_manager_instance->add_registry(150,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['cnf_cost']),"CNF cost");
+
+            }
+            if ($custom_fields['customs_duty_cost']){
+                //reverse accounts entry for customs_duty_cost
+                $accounts_manager_instance->add_registry(151,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['customs_duty_cost']),"Customs duty cost");
+
+            }
+            if ($custom_fields['air_freight_cost']){
+                //reverse accounts entry for air_freight_cost
+                $accounts_manager_instance->add_registry(152,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['air_freight_cost']),"Air freight cost");
+
+            }
+            if ($custom_fields['lc_charge']){
+                //reverse accounts entry for lc_charge
+                $accounts_manager_instance->add_registry(153,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['lc_charge']),"LC charge");
+
+            }
+            if ($custom_fields['international_transport_cost']){
+                //reverse accounts entry for international_transport_cost
+                $accounts_manager_instance->add_registry(154,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['international_transport_cost']),"International transport cost");
+
+            }
+            if ($custom_fields['international_warehouse_cost']){
+                //reverse accounts entry for international_warehouse_cost
+                $accounts_manager_instance->add_registry(155,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['international_warehouse_cost']),"International warehouse cost");
+
+            }
+            if ($custom_fields['local_transport_cost']){
+                //reverse accounts entry for local_transport_cost
+                $accounts_manager_instance->add_registry(156,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['local_transport_cost']),"Local transport cost");
+
+            }
+            if ($custom_fields['local_office_cost']){
+                //reverse accounts entry for local_office_cost
+                $accounts_manager_instance->add_registry(157,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['local_office_cost']),"Localhost office cost");
+
+            }
+            if ($custom_fields['local_labor_cost']){
+                //reverse accounts entry for local_labor_cost
+                $accounts_manager_instance->add_registry(158,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['local_labor_cost']),"Local labor cost");
+
+            }
+            if ($custom_fields['other_cost']){
+                //reverse accounts entry for other_cost
+                $accounts_manager_instance->add_registry(159,$document_instance->receiver_id,'',$number_instance->negative_number($custom_fields['other_cost']),"Other cost");
+
+            }
+
+
+            //cnf_cost
+            $accounts_manager_instance->add_registry(150, $document_instance->receiver_id, '', $this->cnf_cost, "CNF cost" );
+            //customs_duty_cost
+            $accounts_manager_instance->add_registry(151, $document_instance->receiver_id, '', $this->customs_duty_cost, "Customs duty cost");
+            //air_freight_cost
+            $accounts_manager_instance->add_registry(152, $document_instance->receiver_id, '', $this->air_freight_cost, "Air freight cost");
+            //lc_charge
+            $accounts_manager_instance->add_registry(153, $document_instance->receiver_id, '', $this->lc_charge, "LC charge");
+            //international_transport_cost
+            $accounts_manager_instance->add_registry(154, $document_instance->receiver_id, '', $this->international_transport_cost, "International transport cost");
+            //international_warehouse_cost
+            $accounts_manager_instance->add_registry(155, $document_instance->receiver_id, '', $this->international_warehouse_cost, "International warehouse cost");
+            //local_transport_cost
+            $accounts_manager_instance->add_registry(156, $document_instance->receiver_id, '', $this->local_transport_cost, "Local transport cost");
+            //local_office_cost
+            $accounts_manager_instance->add_registry(157, $document_instance->receiver_id, '', $this->local_office_cost, "Localhost office cost");
+            //local_labor_cost
+            $accounts_manager_instance->add_registry(158, $document_instance->receiver_id, '', $this->local_labor_cost, "Local labor cost");
+            //other_cost
+            $accounts_manager_instance->add_registry(159, $document_instance->receiver_id, '', $this->other_cost, "Other cost");
+        }
+
 
         return $accounts_manager_instance->execute();
     }
 
     public function edit_basic(){
+
         return $this->assistant->crud->modifier("bill_purchases","where document_id = :document_id",array(
             "updates" => array(
                 "grand_total" => $this->grand_total,
@@ -1514,6 +1651,28 @@ class Purchase
             )
         ));
     }
+
+    public function edit_drop_shipping_custom_fields(){
+        return $this->assistant->crud->modifier("bill_purchase_custom_fields","where document_id = :document_id",array(
+            "updates" => array(
+                "cnf_cost" => $this->cnf_cost,
+                "customs_duty_cost" => $this->customs_duty_cost,
+                "air_freight_cost" => $this->air_freight_cost,
+                "lc_charge" => $this->lc_charge,
+                "international_transport_cost" => $this->international_transport_cost,
+                "international_warehouse_cost" => $this->international_warehouse_cost,
+                "local_transport_cost" => $this->local_transport_cost,
+                "local_office_cost" => $this->local_office_cost,
+                "local_labor_cost" => $this->local_labor_cost,
+                "other_cost" => $this->other_cost,
+
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+
     public function update_drop_shipping_sale_id($document_id,$sale_id){
         return $this->assistant->crud->modifier("bill_purchases","where document_id = :document_id",array(
             "updates" => array(
@@ -1572,6 +1731,18 @@ class Purchase
                     }
 
                 }
+
+                if ($this->settings->drop_shipping and $this->edit_purchase_info['customer_id']){
+
+                    if ((new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id)){
+                        $this->edit_drop_shipping_custom_fields();
+                    }
+                    else{
+                        $this->save_custom_fields();
+                    }
+
+                }
+
 
                 (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 

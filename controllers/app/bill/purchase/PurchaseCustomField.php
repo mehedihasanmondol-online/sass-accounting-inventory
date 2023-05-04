@@ -57,7 +57,21 @@ class PurchaseCustomField
             ":document_id" => $document_id
         );
 
-        return $this->assistant->crud->retriever("bill_purchase_custom_fields",$columns,$sql,$data);
+        $result = $this->assistant->crud->retriever("bill_purchase_custom_fields",$columns,$sql,$data);
+
+        if ($result){
+            $result['cnf_cost'] = $this->assistant->number->amount($result['cnf_cost']);
+            $result['customs_duty_cost'] = $this->assistant->number->amount($result['customs_duty_cost']);
+            $result['air_freight_cost'] = $this->assistant->number->amount($result['air_freight_cost']);
+            $result['lc_charge'] = $this->assistant->number->amount($result['lc_charge']);
+            $result['international_transport_cost'] = $this->assistant->number->amount($result['international_transport_cost']);
+            $result['international_warehouse_cost'] = $this->assistant->number->amount($result['international_warehouse_cost']);
+            $result['local_transport_cost'] = $this->assistant->number->amount($result['local_transport_cost']);
+            $result['local_office_cost'] = $this->assistant->number->amount($result['local_office_cost']);
+            $result['local_labor_cost'] = $this->assistant->number->amount($result['local_labor_cost']);
+            $result['other_cost'] = $this->assistant->number->amount($result['other_cost']);
+        }
+        return $result;
     }
 
 }

@@ -23,17 +23,6 @@ class SaleInvoiceOption
             $this->add_element("labor cost",62);
             $this->add_element("service",123);
 
-            $this->add_element("cnf_cost",160);
-            $this->add_element("customs_duty_cost",161);
-            $this->add_element("air_freight_cost",162);
-            $this->add_element("lc_charge",163);
-            $this->add_element("international_transport_cost",164);
-            $this->add_element("international_warehouse_cost",165);
-            $this->add_element("local_transport_cost",166);
-            $this->add_element("local_office_cost",167);
-            $this->add_element("local_labor_cost",168);
-            $this->add_element("other_cost",169);
-            
         }
 
     }
