@@ -109,8 +109,8 @@ class DocumentBaseStockUpdate
             );
 
             if (isset($_REQUEST['cogs_document_id'])){
-                $cogs_document_id = $_REQUEST['cogs_document_id'];
-                $sql .= " and document_id = '$cogs_document_id' ";
+                $cogs_document_ids = $this->assistant->crud->sql_in_maker(explode(",",$_REQUEST['cogs_document_id']));
+                $sql .= " and document_id in($cogs_document_ids) ";
             }
 
             $this->stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);

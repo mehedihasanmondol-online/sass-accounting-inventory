@@ -164,6 +164,8 @@ class PurchaseBasicView extends Purchase {
     {
         $this->document_id = "bill_purchases.document_id";
         $this->memo_number = "bill_purchases.memo_number";
+        $this->customer_id = "bill_purchases.customer_id";
+        $this->drop_shipping_sale_id = "bill_purchases.drop_shipping_sale_id";
     }
 }
 

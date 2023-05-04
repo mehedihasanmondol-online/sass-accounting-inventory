@@ -514,6 +514,7 @@ class Purchase
                 $debugger->data[$index]['payment_status_switch'] = 1;
                 $debugger->data[$index]['document_check_switch'] = 1;
                 $debugger->data[$index]['receive_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
+                $debugger->data[$index]['drop_shipping_available'] = ($this->settings->drop_shipping and $item['customer_id']) ? 1 : 0;
             }
         }
         elseif($debugger->data){
@@ -521,6 +522,7 @@ class Purchase
             $debugger->data['document_check_switch'] = 1;
             $debugger->data['payment_status_switch'] = 1;
             $debugger->data['receive_status_switch'] = $this->settings->purchase_stock_reconciliation ? 1 : 0;
+            $debugger->data['drop_shipping_available'] = ($this->settings->drop_shipping and $debugger->data['customer_id']) ? 1 : 0;
         }
 
         $debugger->status = 1;

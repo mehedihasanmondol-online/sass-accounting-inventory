@@ -78,6 +78,12 @@
                         <span ng-if="document.active == '3'" class="uk-badge uk-badge-warning receive-status">Canceled</span>
 
                     </div>
+                    <div class="uk-display-inline" ng-if="document.drop_shipping_available">
+                        <span ng-if="document.drop_shipping_sale_id == ''" class="uk-badge uk-badge-primary drop-shipping-status">Drop shippable</span>
+                        <span ng-if="document.drop_shipping_sale_id !== ''" class="uk-badge drop-shipping-status">Drop shipped</span>
+
+                    </div>
+
 
 
 

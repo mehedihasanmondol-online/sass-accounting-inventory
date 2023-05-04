@@ -14,11 +14,13 @@ class DropShipping
     public $document_id = "";
     public $sale_document_id = "";
     public $items = array();
-
+    public $settings;
     public function __construct($connection = null)
     {
 
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
     }
 
     public function form_data_validator($update_rules=array()){
@@ -68,6 +70,19 @@ class DropShipping
 
     public function add_delivery(){
         $_REQUEST['cogs_document_id'] = $this->document_id;
+        if ($this->settings->purchase_stock_reconciliation){
+            $receive_documents = (new PurchaseReceive($this->assistant->crud->connection))->get_receive_basic_records($this->document_id);
+            $receive_document_ids = array();
+            foreach ($receive_documents as $document){
+                $receive_document_ids[] = $document['document_id'];
+            }
+
+            $_REQUEST['cogs_document_id'] = join(",",$receive_document_ids);
+            if (!$receive_document_ids){
+                throw new Exception("Purchase receive not found");
+            }
+        }
+
         $_REQUEST['document_id'] = $this->sale_document_id;
         $logged_branch_id = $this->assistant->client->logged_branch_id();
         $sale_items = (new SaleItem($this->assistant->crud->connection))->get_copy_sale_items($this->sale_document_id);
