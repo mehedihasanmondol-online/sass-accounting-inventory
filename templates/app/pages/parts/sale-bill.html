@@ -211,7 +211,8 @@
                 {{#ifCond document_type '==' '2'}}
                     {{#ifCond drop_shipping_sale_id '!==' ''}}
                     <div class="">
-                        <span class="uk-text-muted  uk-text-bold">Drop shipping:</span> {{drop_shipping_sale_id}}
+                        <span class="uk-text-muted  uk-text-bold">Drop shipping:</span>
+                        <a href="invoice/sale/{{drop_shipping_sale_id}}" target="_blank">{{drop_shipping_sale_member_id}}</a>
                     </div>
                     {{/ifCond}}
                 {{/ifCond}}
@@ -1302,7 +1303,7 @@
                             {{/ifCond}}
                             {{#ifCond  air_freight_cost '>' 0}}
                             <tr>
-                                <td>Air freight:</td>
+                                <td>Sea/Air freight:</td>
                                 <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
@@ -1314,13 +1315,13 @@
                             {{/ifCond}}
                             {{#ifCond  international_transport_cost '>' 0}}
                             <tr>
-                                <td>International transport:</td>
+                                <td>Int. transport:</td>
                                 <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             {{#ifCond  international_warehouse_cost '>' 0}}
                             <tr>
-                                <td>International warehouse:</td>
+                                <td>Int. warehouse:</td>
                                 <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
@@ -1422,7 +1423,7 @@
                             {{/ifCond}}
                             {{#ifCond  air_freight_cost '>' 0}}
                             <tr>
-                                <td>Air freight:</td>
+                                <td>Sea/Air freight:</td>
                                 <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}
@@ -1434,13 +1435,13 @@
                             {{/ifCond}}
                             {{#ifCond  international_transport_cost '>' 0}}
                             <tr>
-                                <td>International transport:</td>
+                                <td>Int. transport:</td>
                                 <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}
                             {{#ifCond  international_warehouse_cost '>' 0}}
                             <tr>
-                                <td>International warehouse:</td>
+                                <td>Int. warehouse:</td>
                                 <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}

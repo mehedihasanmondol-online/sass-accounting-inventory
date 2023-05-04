@@ -384,7 +384,8 @@ class Purchase
             if ($purchase_document->drop_shipping_sale_id and $this->settings->drop_shipping){
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->update_properties($purchase_document->drop_shipping_sale_id);
-                $extra_fields['drop_shipping_sale_id'] = $document_instance->member_id;
+                $extra_fields['drop_shipping_sale_id'] = $purchase_document->drop_shipping_sale_id;
+                $extra_fields['drop_shipping_sale_member_id'] = $document_instance->member_id;
             }
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
@@ -1677,6 +1678,7 @@ class Purchase
                 "customs_duty_cost" => $this->customs_duty_cost,
                 "air_freight_cost" => $this->air_freight_cost,
                 "lc_charge" => $this->lc_charge,
+                "lc_value" => $this->lc_value,
                 "international_transport_cost" => $this->international_transport_cost,
                 "international_warehouse_cost" => $this->international_warehouse_cost,
                 "local_transport_cost" => $this->local_transport_cost,
