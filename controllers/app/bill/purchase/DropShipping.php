@@ -57,6 +57,7 @@ class DropShipping
         $purchase_instance->update_properties($this->document_id);
         $_REQUEST['sale_person'] = $this->assistant->client->logged_user_id();
         $_REQUEST['receiver_id'] = $purchase_instance->customer_id;
+        $_REQUEST['drop_shipping_purchase_id'] = $this->document_id;
 
         $result = $sale_instance->add();
         $this->sale_document_id = $sale_instance->document_id;

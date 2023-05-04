@@ -435,6 +435,44 @@ class Sale
 
             }
 
+            $maintainer_info['profit_viewable'] = 0;
+            if ($this->settings->drop_shipping and $sale_document->drop_shipping_purchase_id){
+                if ($this->assistant->client->logged_user_type() == "admin" or $this->assistant->client->logged_user_type() == "system_designer" ){
+                    $maintainer_info['profit_viewable'] = 1;
+
+                    $extra_fields = (new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($sale_document->drop_shipping_purchase_id);
+
+                    $extra_fields['cnf_cost'] = $this->assistant->number->amount($extra_fields['cnf_cost'], 2);
+                    $extra_fields['customs_duty_cost'] = $this->assistant->number->amount($extra_fields['customs_duty_cost'], 2);
+                    $extra_fields['air_freight_cost'] = $this->assistant->number->amount($extra_fields['air_freight_cost'], 2);
+                    $extra_fields['lc_charge'] = $this->assistant->number->amount($extra_fields['lc_charge'], 2);
+                    $extra_fields['lc_value'] = $this->assistant->number->amount($extra_fields['lc_value'], 2);
+                    $extra_fields['international_transport_cost'] = $this->assistant->number->amount($extra_fields['international_transport_cost'], 2);
+                    $extra_fields['international_warehouse_cost'] = $this->assistant->number->amount($extra_fields['international_warehouse_cost'], 2);
+                    $extra_fields['local_transport_cost'] = $this->assistant->number->amount($extra_fields['local_transport_cost'], 2);
+                    $extra_fields['local_office_cost'] = $this->assistant->number->amount($extra_fields['local_office_cost'], 2);
+                    $extra_fields['local_labor_cost'] = $this->assistant->number->amount($extra_fields['local_labor_cost'], 2);
+                    $extra_fields['other_cost'] = $this->assistant->number->amount($extra_fields['other_cost'], 2);
+
+                    $extra_fields['total_purchase_price'] = 0;
+                    $extra_fields['total_cost'] = $extra_fields['cnf_cost'] + $extra_fields['customs_duty_cost'] + $extra_fields['air_freight_cost'] + $extra_fields['lc_charge'] + $extra_fields['international_transport_cost'] + $extra_fields['international_warehouse_cost'] + $extra_fields['local_transport_cost'] + $extra_fields['local_office_cost'] + $extra_fields['local_labor_cost'] + $extra_fields['other_cost'] ;
+
+                    foreach ($sale_document_custom_property_view->items as $item){
+                        $extra_fields['total_purchase_price'] += $item['line_purchase_price'];
+                    }
+
+                    $extra_fields['net_profit'] = $this->net_payable_amount - ($extra_fields['total_purchase_price'] + $extra_fields['total_cost']);
+
+                    $maintainer_info = array_merge($maintainer_info,$extra_fields);
+                }
+
+
+
+
+
+            }
+
+
 
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
@@ -1402,6 +1440,7 @@ class Sale
         $this->courier_id = $_REQUEST['courier'] ?? $this->courier_id;
         $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
         $this->other_note = $_REQUEST['other_note'] ?? $this->other_note;
+        $this->drop_shipping_purchase_id = $_REQUEST['drop_shipping_purchase_id'] ?? $this->drop_shipping_purchase_id;
 
         $this->vat = $_REQUEST['vat'] ?? $this->vat;
         $this->vat = empty($this->vat) ? 0 : $this->vat;

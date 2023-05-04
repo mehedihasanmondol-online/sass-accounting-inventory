@@ -1239,12 +1239,13 @@
                                 </td>
                             </tr>
                             {{/ifCond}}
-
-                            {{#ifCond  lc_value '>' 0}}
-                            <tr>
-                                <td>LC value:</td>
-                                <td class="uk-text-right">{{readable_number lc_value 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
-                            </tr>
+                            {{#ifCond document_type '==' '2'}}
+                                {{#ifCond  lc_value '>' 0}}
+                                <tr>
+                                    <td>LC value:</td>
+                                    <td class="uk-text-right">{{readable_number lc_value 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                </tr>
+                                {{/ifCond}}
                             {{/ifCond}}
 
                             {{#ifCond software_info.service.active '==' 1}}
@@ -1278,6 +1279,7 @@
                             </tr>
                             {{/ifCond}}
 
+                            {{#ifCond document_type '==' '2'}}
                             <!---- drop shipping data --->
                             {{#ifCond  cnf_cost '>' 0}}
                             <tr>
@@ -1342,6 +1344,8 @@
                             </tr>
                             {{/ifCond}}
 
+                            {{/ifCond}}
+
 
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
@@ -1387,6 +1391,88 @@
                             </tr>
 
                         </table>
+                        {{#ifCond document_type '==' '1'}}
+                        {{#if profit_viewable}}
+                        <table class="uk-table hidden-print">
+                            <tr>
+                                <td>Total purchase price:</td>
+                                <td class="uk-text-right">{{readable_number total_purchase_price 1}} {{currency}}
+                                </td>
+                            </tr>
+
+                            <!---- drop shipping data --->
+                            {{#ifCond  cnf_cost '>' 0}}
+                            <tr>
+                                <td>CNF cost:</td>
+                                <td class="uk-text-right">{{readable_number cnf_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+                            {{#ifCond  customs_duty_cost '>' 0}}
+                            <tr>
+                                <td>Customs duty:</td>
+                                <td class="uk-text-right">{{readable_number customs_duty_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  air_freight_cost '>' 0}}
+                            <tr>
+                                <td>Air freight:</td>
+                                <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  lc_charge '>' 0}}
+                            <tr>
+                                <td>LC charge:</td>
+                                <td class="uk-text-right">{{readable_number lc_charge 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  international_transport_cost '>' 0}}
+                            <tr>
+                                <td>International transport:</td>
+                                <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  international_warehouse_cost '>' 0}}
+                            <tr>
+                                <td>International warehouse:</td>
+                                <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  local_transport_cost '>' 0}}
+                            <tr>
+                                <td>Local transport:</td>
+                                <td class="uk-text-right">{{readable_number local_transport_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  local_office_cost '>' 0}}
+                            <tr>
+                                <td>Local office:</td>
+                                <td class="uk-text-right">{{readable_number local_office_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+                            {{#ifCond  local_labor_cost '>' 0}}
+                            <tr>
+                                <td>Local labour cost:</td>
+                                <td class="uk-text-right">{{readable_number local_labor_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+                            {{#ifCond  other_cost '>' 0}}
+                            <tr>
+                                <td>Other cost:</td>
+                                <td class="uk-text-right">{{readable_number other_cost 1}} {{currency}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+                            <tr>
+                                <td>Net profit:</td>
+                                <td class="uk-text-right">{{readable_number net_profit 1}} {{currency}}</td>
+                            </tr>
+
+                        </table>
+                        {{/if}}
+                        {{/ifCond}}
+
 
 
                         {{#if lc_available}}

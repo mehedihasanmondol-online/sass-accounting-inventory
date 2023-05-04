@@ -133,6 +133,7 @@ class SaleItemDocumentView extends SaleItem {
         $this->canceled_quantity = "invoice_sale_items.canceled_quantity";
         $this->delivered_quantity = "invoice_sale_items.delivered_quantity";
         $this->delivered_bonus_quantity = "invoice_sale_items.delivered_bonus_quantity";
+        $this->line_purchase_price = "invoice_sale_items.line_purchase_price";
         $this->set_id = "invoice_sale_items.set_id";
         $this->set_quantity = "invoice_sale_items.set_quantity";
         $this->parts_number = "invoice_sale_items.parts_number";

@@ -50,6 +50,7 @@ trait SaleTrait{
     public $courier_id = "";
     public $courier_area = "";
     public $other_note = "";
+    public $drop_shipping_purchase_id = "";
 }
 class Sale
 {
@@ -99,6 +100,7 @@ class SaleView extends Sale {
         $this->due_day = "invoice_sales.due_day";
         $this->shipping_address = "invoice_sales.shipping_address";
         $this->courier_id = "invoice_sales.courier_id";
+        $this->drop_shipping_purchase_id = "invoice_sales.drop_shipping_purchase_id";
     }
 }
 

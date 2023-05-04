@@ -342,6 +342,10 @@ class Purchase
             if ($this->settings->purchase_tracking_report){
                 $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
 
+
+            }
+
+            if ($this->settings->drop_shipping){
                 $extra_fields['cnf_cost'] = $this->assistant->number->amount($extra_fields['cnf_cost'], 2);
                 $extra_fields['customs_duty_cost'] = $this->assistant->number->amount($extra_fields['customs_duty_cost'], 2);
                 $extra_fields['air_freight_cost'] = $this->assistant->number->amount($extra_fields['air_freight_cost'], 2);
@@ -355,7 +359,6 @@ class Purchase
                 $extra_fields['other_cost'] = $this->assistant->number->amount($extra_fields['other_cost'], 2);
 
             }
-
             if ($lc) {
                 $extra_fields['cnf_cost'] = $this->lc_price($extra_fields['cnf_cost'], $purchase_document->exchange_rate);
                 $extra_fields['customs_duty_cost'] = $this->lc_price($extra_fields['customs_duty_cost'], $purchase_document->exchange_rate);
@@ -582,6 +585,14 @@ class Purchase
         return (new DashboardCardMeta("Purchase",$report_data->data,$report_data->total))->get_meta();
     }
 
+    public function get_document_id_by_drop_shipping_sale_id($sale_document_id){
+        $sql = " where drop_shipping_sale_id = :drop_shipping_sale_id 
+         ";
+        $result = $this->assistant->crud->retriever("bill_purchases","document_id",$sql,array(
+            ":drop_shipping_sale_id" => $sale_document_id
+        ));
+        return $result['document_id'] ?? '';
+    }
     public function get_first_entry_date(){
         $sql = " order by issue_date asc 
          limit 1";
@@ -590,6 +601,7 @@ class Purchase
         ));
         return $result['date'] ?? date("Y-m-d");
     }
+
 
     public function get_last_entry_date(){
         $sql = "where type = :type and type_option = :type_option and active != :delete 
