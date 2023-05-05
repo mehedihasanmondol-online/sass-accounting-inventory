@@ -296,7 +296,10 @@ class Purchase
             $purchase_document_custom_property_view->payment_switch = 0;
         }
         else{
-            $purchase_document_custom_property_view->due_date_viewable = 1;
+            if ($purchase_document->due_date !== "0000-00-00"){
+                $purchase_document_custom_property_view->due_date_viewable = 1;
+            }
+
         }
 
         if ($lc){
@@ -944,6 +947,8 @@ class Purchase
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
+        $this->due_date = $this->assistant->time->due_date($this->issue_date,$this->due_day);
+
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
         if (!isset($_REQUEST['drop_shipping'])){

@@ -84,6 +84,7 @@ class PurchaseView extends Purchase {
         $this->total_labor_cost = "bill_purchases.total_labor_cost";
         $this->total_transport_cost = "bill_purchases.total_transport_cost";
         $this->due_day = "bill_purchases.due_day";
+        $this->due_date = "bill_purchases.due_date";
         $this->exchange_currency = 'bill_purchases.exchange_currency';
         $this->exchange_rate = 'bill_purchases.exchange_rate';
         $this->lc_date = 'bill_purchases.lc_date';

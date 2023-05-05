@@ -98,6 +98,7 @@ class SaleView extends Sale {
         $this->adjustment_discount = "invoice_sales.adjustment_discount";
         $this->service_total = "invoice_sales.service_total";
         $this->due_day = "invoice_sales.due_day";
+        $this->due_date = "invoice_sales.due_date";
         $this->shipping_address = "invoice_sales.shipping_address";
         $this->courier_id = "invoice_sales.courier_id";
         $this->drop_shipping_purchase_id = "invoice_sales.drop_shipping_purchase_id";

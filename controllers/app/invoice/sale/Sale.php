@@ -1468,6 +1468,7 @@ class Sale
             $this->due_day = 0;
         }
         $this->due_date = $this->assistant->time->due_date($this->issue_date,$this->due_day);
+
         $this->notify_date = $this->due_date;
 
         $this->total_paid_amount = 0;
@@ -1682,6 +1683,8 @@ class Sale
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
+
+            
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
