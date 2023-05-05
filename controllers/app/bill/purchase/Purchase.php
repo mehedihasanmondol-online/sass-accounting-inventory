@@ -343,7 +343,7 @@ class Purchase
                 "local_labor_cost" => 0,
                 "other_cost" => 0,
             );
-            if ($this->settings->purchase_tracking_report){
+            if ($this->settings->purchase_tracking_report || $this->settings->drop_shipping){
                 $extra_fields = array_merge($extra_fields,(new PurchaseCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
 
 

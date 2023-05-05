@@ -158,8 +158,23 @@ class PurchaseDraft extends Purchase
             "cmb" => "",
             "tracking_number" => "",
         );
-        if ($this->settings->purchase_tracking_report){
+        if ($this->settings->purchase_tracking_report or $this->settings->drop_shipping){
             $extra_fields = array_merge($extra_fields,(new PurchaseDraftCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($document_id));
+        }
+
+        if ($this->settings->drop_shipping){
+            $extra_fields['cnf_cost'] = $this->assistant->number->amount($extra_fields['cnf_cost'], 2);
+            $extra_fields['customs_duty_cost'] = $this->assistant->number->amount($extra_fields['customs_duty_cost'], 2);
+            $extra_fields['air_freight_cost'] = $this->assistant->number->amount($extra_fields['air_freight_cost'], 2);
+            $extra_fields['lc_charge'] = $this->assistant->number->amount($extra_fields['lc_charge'], 2);
+            $extra_fields['lc_value'] = $this->assistant->number->amount($extra_fields['lc_value'], 2);
+            $extra_fields['international_transport_cost'] = $this->assistant->number->amount($extra_fields['international_transport_cost'], 2);
+            $extra_fields['international_warehouse_cost'] = $this->assistant->number->amount($extra_fields['international_warehouse_cost'], 2);
+            $extra_fields['local_transport_cost'] = $this->assistant->number->amount($extra_fields['local_transport_cost'], 2);
+            $extra_fields['local_office_cost'] = $this->assistant->number->amount($extra_fields['local_office_cost'], 2);
+            $extra_fields['local_labor_cost'] = $this->assistant->number->amount($extra_fields['local_labor_cost'], 2);
+            $extra_fields['other_cost'] = $this->assistant->number->amount($extra_fields['other_cost'], 2);
+
         }
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions,$extra_fields);

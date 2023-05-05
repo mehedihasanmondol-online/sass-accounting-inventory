@@ -58,6 +58,7 @@ class PurchaseDraftView extends PurchaseDraft {
         $this->ind_number = "bill_draft_purchases.ind_number";
         $this->exchange_rate = "bill_draft_purchases.exchange_rate";
         $this->exchange_currency = "bill_draft_purchases.exchange_currency";
+        $this->customer_id = "bill_draft_purchases.customer_id";
     }
 }
 

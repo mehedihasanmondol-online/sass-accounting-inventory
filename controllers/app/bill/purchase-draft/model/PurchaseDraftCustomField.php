@@ -40,6 +40,18 @@ class PurchaseDraftCustomFieldView extends PurchaseDraftCustomField {
         $this->weight = "bill_draft_purchase_custom_fields.weight";
         $this->cmb = "bill_draft_purchase_custom_fields.cmb";
         $this->tracking_number = "bill_draft_purchase_custom_fields.tracking_number";
+        
+        $this->cnf_cost = "bill_draft_purchase_custom_fields.cnf_cost";
+        $this->customs_duty_cost = "bill_draft_purchase_custom_fields.customs_duty_cost";
+        $this->air_freight_cost = "bill_draft_purchase_custom_fields.air_freight_cost";
+        $this->lc_charge = "bill_draft_purchase_custom_fields.lc_charge";
+        $this->lc_value = "bill_draft_purchase_custom_fields.lc_value";
+        $this->international_transport_cost = "bill_draft_purchase_custom_fields.international_transport_cost";
+        $this->international_warehouse_cost = "bill_draft_purchase_custom_fields.international_warehouse_cost";
+        $this->local_transport_cost = "bill_draft_purchase_custom_fields.local_transport_cost";
+        $this->local_office_cost  = "bill_draft_purchase_custom_fields.local_office_cost ";
+        $this->local_labor_cost  = "bill_draft_purchase_custom_fields.local_labor_cost";
+        $this->other_cost = "bill_draft_purchase_custom_fields.other_cost";
     }
 }
 

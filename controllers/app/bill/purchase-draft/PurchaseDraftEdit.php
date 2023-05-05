@@ -12,6 +12,7 @@ class PurchaseDraftEdit
     public $assistant;
 
     use \App\Purchase\Model\PurchaseTrait;
+    use \App\PurchaseCustomField\Model\PurchaseCustomFieldTrait;
     use SupportImageActionTrait;
     use ActivityActionTrait;
     use DocumentDuplicateItemRemover;
@@ -54,6 +55,7 @@ class PurchaseDraftEdit
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
+            'customer_id' => 'required',
             'document_id' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
@@ -87,6 +89,9 @@ class PurchaseDraftEdit
         if (!$this->manufacture){
             unset($rules['item_inventory_type']);
             unset($rules['item_inventory_type.*']);
+        }
+        if (!isset($_REQUEST['drop_shipping'])){
+            unset($rules['customer_id']);
         }
 
 
@@ -321,6 +326,42 @@ class PurchaseDraftEdit
             $this->exchange_rate = "";
         }
 
+        $this->cnf_cost = $_REQUEST['cnf_cost'] ?? $this->cnf_cost;
+        $this->customs_duty_cost = $_REQUEST['customs_duty_cost'] ?? $this->customs_duty_cost;
+        $this->air_freight_cost = $_REQUEST['air_freight_cost'] ?? $this->air_freight_cost;
+        $this->lc_charge = $_REQUEST['lc_charge'] ?? $this->lc_charge;
+        $this->lc_value = $_REQUEST['lc_value'] ?? $this->lc_value;
+        $this->international_transport_cost = $_REQUEST['international_transport_cost'] ?? $this->international_transport_cost;
+        $this->international_warehouse_cost = $_REQUEST['international_warehouse_cost'] ?? $this->international_warehouse_cost;
+        $this->local_transport_cost = $_REQUEST['local_transport_cost'] ?? $this->local_transport_cost;
+        $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
+        $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
+
+        //// default value 0 assign
+        foreach (array("cnf_cost"
+                 ,"customs_duty_cost"
+                 ,"air_freight_cost"
+                 ,"lc_charge"
+                 ,"lc_value"
+                 ,"international_transport_cost"
+                 ,"international_warehouse_cost"
+                 ,"local_transport_cost"
+                 ,"local_office_cost"
+                 ,"local_labor_cost"
+                 ,"other_cost"
+                 ) as $key){
+
+            if (!$this->$key){
+                $this->$key = 0;
+            }
+        }
+
+        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
+        if (!isset($_REQUEST['drop_shipping'])){
+            $this->customer_id = "";
+        }
+
         return true;
     }
 
@@ -364,6 +405,17 @@ class PurchaseDraftEdit
         $custom_field_instance->cmb = $_REQUEST['cmb'] ?? '';
         $custom_field_instance->tracking_number = $_REQUEST['tracking_number'] ?? '';
         $custom_field_instance->document_id = $this->document_id;
+        $custom_field_instance->cnf_cost = $this->cnf_cost;
+        $custom_field_instance->customs_duty_cost = $this->customs_duty_cost;
+        $custom_field_instance->air_freight_cost = $this->air_freight_cost;
+        $custom_field_instance->lc_charge = $this->lc_charge;
+        $custom_field_instance->lc_value = $this->lc_value;
+        $custom_field_instance->international_transport_cost = $this->international_transport_cost;
+        $custom_field_instance->international_warehouse_cost = $this->international_warehouse_cost;
+        $custom_field_instance->local_transport_cost = $this->local_transport_cost;
+        $custom_field_instance->local_office_cost = $this->local_office_cost;
+        $custom_field_instance->local_labor_cost = $this->local_labor_cost;
+        $custom_field_instance->other_cost = $this->other_cost;
         $custom_field_instance->create();
 
     }
@@ -382,6 +434,28 @@ class PurchaseDraftEdit
             )
         ));
     }
+
+    public function edit_drop_shipping_custom_fields(){
+        return $this->assistant->crud->modifier("bill_draft_purchase_custom_fields","where document_id = :document_id",array(
+            "updates" => array(
+                "cnf_cost" => $this->cnf_cost,
+                "customs_duty_cost" => $this->customs_duty_cost,
+                "air_freight_cost" => $this->air_freight_cost,
+                "lc_charge" => $this->lc_charge,
+                "lc_value" => $this->lc_value,
+                "international_transport_cost" => $this->international_transport_cost,
+                "international_warehouse_cost" => $this->international_warehouse_cost,
+                "local_transport_cost" => $this->local_transport_cost,
+                "local_office_cost" => $this->local_office_cost,
+                "local_labor_cost" => $this->local_labor_cost,
+                "other_cost" => $this->other_cost,
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+
 
 
     public function edit_self(){
@@ -435,6 +509,18 @@ class PurchaseDraftEdit
                     }
 
                 }
+
+                if ($this->settings->drop_shipping and $this->customer_id){
+
+                    if ((new PurchaseDraftCustomField($this->assistant->crud->connection))->get_purchase_custom_fields($this->document_id)){
+                        $this->edit_drop_shipping_custom_fields();
+                    }
+                    else{
+                        $this->save_custom_fields();
+                    }
+
+                }
+
 
                 //remove before items
                 $this->remove_before_items();

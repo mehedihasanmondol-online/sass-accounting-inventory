@@ -118,136 +118,7 @@ altair_documents  = {
         }
 
         $scope.http = $http;
-        Models.customer_vendor_finder($http,$scope.root,{
-            key_name:key_name,
-            user_type:user_type,
-            element:".user-selector",
-            create:selectize_create,
-            shortcut_tooltip:false,
-            onInitialize:function(instance){
-                /// for new user add
-                let default_user_id = $(instance.$input).attr("data-default-value");
-                let options = {
-                    type:"customer_vendor_area",
-                };
-                Models.tag_chooser($http,$scope,function (instance) {
-                    let chemist_form = $(".new-user-form");
-                    instance.on("change",function (value) {
-                        if (value !== ""){
-                            chemist_form.find("[name='mobile']").focus();
-                        }
-                    });
-                },options,$scope.root);
-
-
-            },
-            onChange:function (value,instance) {
-                $(".suggest-before-documents").addClass("uk-hidden");
-                let list = Models.get_list_from_selectize(instance);
-                let user_info = Models.custom_filter(list,"user_id",value);
-
-                if (user_info !== undefined){
-                    let template = $(".user-template").html();
-                    user_info.document_type = $scope.doc_type;
-                    let compile = Handlebars.compile(template)(user_info);
-                    $(".user-info").html(compile);
-                    let sale_person_instance = Models.get_selectize_instance(".sales-person-selectize");
-
-                    if (sale_person_instance){
-                        sale_person_instance.setValue(user_info.sale_person_id)
-                    }
-
-                    if (value === ""){
-                        $(".user-info").html("");
-                        $(".add-new-vendor-button").removeClass("uk-hidden");
-                    }
-                    else{
-                        /// item selectize
-
-                        let drop_shipping = $("#drop_shipping").prop("checked") || 0;
-
-                        if (!drop_shipping){
-                            if ($(".document-service-name").length){
-
-                                let item_selectize = $(".document-service-name").get(0).selectize;
-
-                                if ($scope.document_sub_type === 'change'){
-                                    item_selectize = $(".change-in-document-service-name").get(0).selectize;
-                                }
-
-                                Models.scroll_by_document_service(".user-info");
-                                // console.log(item_selectize);
-                                if (item_selectize !== undefined){
-                                    item_selectize.focus();
-                                }
-
-                            }
-                        }
-                        else{
-                            Models.get_selectize_instance(".drop-shipping-user-selector").focus();
-                        }
-
-
-
-                        if ($(".number-of-suggest").length){
-                            Models.request_sender($http,"get","get_user_documents",function (response) {
-                                // console.log(response);
-                                if (response.data !== undefined){
-                                    $(".number-of-suggest").text(response.data.length);
-                                    $(".suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
-                                    let suggest_elem = $(".suggest-before-documents");
-                                    suggest_elem.removeClass("uk-hidden");
-                                    suggest_elem.find(".uk-button-dropdown").addClass("disabled");
-                                    if (response.data.length){
-                                        suggest_elem.find(".uk-button-dropdown").removeClass("disabled");
-                                        let list_template = $(".suggest-document-items-template").html();
-                                        if (list_template !== undefined){
-                                            list_template = Models.compiler(list_template,response.data);
-                                            suggest_elem.find("ul").html(list_template);
-                                        }
-
-                                    }
-                                    else{
-                                        $(".add-new-vendor-button").removeClass("uk-hidden");
-                                    }
-
-
-                                }
-                                else{
-                                    $(".add-new-vendor-button").removeClass("uk-hidden");
-                                }
-                            },["'"+value+"'","'"+$scope.document_sub_type+"'","'"+$scope.doc_type+"'"]);
-                        }
-
-
-                    }
-                }
-                else{
-                    if (value !== ""){
-                        let user_form = $(".new-user-form");
-                        user_form.removeClass("uk-hidden");
-                        let name_field = user_form.find("[name='company_name']");
-                        name_field.val(value);
-                        Models.scroll_by_document_service(user_form);
-
-                        Models.update_inputs();
-                        name_field.focus();
-                        $(".user-info").html("");
-                    }
-
-                }
-                if (value === ""){
-                    $(".user-info").html("");
-                    $(".add-new-vendor-button").removeClass("uk-hidden");
-                }
-                else{
-                    $(".add-new-vendor-button").addClass("uk-hidden");
-                }
-                altair_uikit.reinitialize_grid_margin();
-            }
-        },$scope);
-
-        if (Models.software_setting_by_key("drop_shipping",$scope.root) && $scope.document_sub_type === "purchase"){
+        if (Models.software_setting_by_key("drop_shipping",$scope.root) && ($scope.document_sub_type === "purchase"  || ($scope.document_sub_type === "draft" && $scope.doc_type === "bill"))){
 
             if ($("#drop_shipping").prop("checked")){
                 $(".drop-shipping-customer").removeClass("uk-hidden");
@@ -381,6 +252,136 @@ altair_documents  = {
                 }
             },$scope);
         }
+
+
+        Models.customer_vendor_finder($http,$scope.root,{
+            key_name:key_name,
+            user_type:user_type,
+            element:".user-selector",
+            create:selectize_create,
+            shortcut_tooltip:false,
+            onInitialize:function(instance){
+                /// for new user add
+                let default_user_id = $(instance.$input).attr("data-default-value");
+                let options = {
+                    type:"customer_vendor_area",
+                };
+                Models.tag_chooser($http,$scope,function (instance) {
+                    let chemist_form = $(".new-user-form");
+                    instance.on("change",function (value) {
+                        if (value !== ""){
+                            chemist_form.find("[name='mobile']").focus();
+                        }
+                    });
+                },options,$scope.root);
+
+
+            },
+            onChange:function (value,instance) {
+                $(".suggest-before-documents").addClass("uk-hidden");
+                let list = Models.get_list_from_selectize(instance);
+                let user_info = Models.custom_filter(list,"user_id",value);
+
+                if (user_info !== undefined){
+                    let template = $(".user-template").html();
+                    user_info.document_type = $scope.doc_type;
+                    let compile = Handlebars.compile(template)(user_info);
+                    $(".user-info").html(compile);
+                    let sale_person_instance = Models.get_selectize_instance(".sales-person-selectize");
+
+                    if (sale_person_instance){
+                        sale_person_instance.setValue(user_info.sale_person_id)
+                    }
+
+                    if (value === ""){
+                        $(".user-info").html("");
+                        $(".add-new-vendor-button").removeClass("uk-hidden");
+                    }
+                    else{
+                        /// item selectize
+
+                        let drop_shipping = $("#drop_shipping").prop("checked") || 0;
+
+                        if (!drop_shipping){
+                            if ($(".document-service-name").length){
+
+                                let item_selectize = $(".document-service-name").get(0).selectize;
+
+                                if ($scope.document_sub_type === 'change'){
+                                    item_selectize = $(".change-in-document-service-name").get(0).selectize;
+                                }
+
+                                Models.scroll_by_document_service(".user-info");
+                                // console.log(item_selectize);
+                                if (item_selectize !== undefined){
+                                    item_selectize.focus();
+                                }
+
+                            }
+                        }
+                        else{
+                            Models.get_selectize_instance(".drop-shipping-user-selector").focus();
+                        }
+
+
+
+                        if ($(".number-of-suggest").length){
+                            Models.request_sender($http,"get","get_user_documents",function (response) {
+                                // console.log(response);
+                                if (response.data !== undefined){
+                                    $(".number-of-suggest").text(response.data.length);
+                                    $(".suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
+                                    let suggest_elem = $(".suggest-before-documents");
+                                    suggest_elem.removeClass("uk-hidden");
+                                    suggest_elem.find(".uk-button-dropdown").addClass("disabled");
+                                    if (response.data.length){
+                                        suggest_elem.find(".uk-button-dropdown").removeClass("disabled");
+                                        let list_template = $(".suggest-document-items-template").html();
+                                        if (list_template !== undefined){
+                                            list_template = Models.compiler(list_template,response.data);
+                                            suggest_elem.find("ul").html(list_template);
+                                        }
+
+                                    }
+                                    else{
+                                        $(".add-new-vendor-button").removeClass("uk-hidden");
+                                    }
+
+
+                                }
+                                else{
+                                    $(".add-new-vendor-button").removeClass("uk-hidden");
+                                }
+                            },["'"+value+"'","'"+$scope.document_sub_type+"'","'"+$scope.doc_type+"'"]);
+                        }
+
+
+                    }
+                }
+                else{
+                    if (value !== ""){
+                        let user_form = $(".new-user-form");
+                        user_form.removeClass("uk-hidden");
+                        let name_field = user_form.find("[name='company_name']");
+                        name_field.val(value);
+                        Models.scroll_by_document_service(user_form);
+
+                        Models.update_inputs();
+                        name_field.focus();
+                        $(".user-info").html("");
+                    }
+
+                }
+                if (value === ""){
+                    $(".user-info").html("");
+                    $(".add-new-vendor-button").removeClass("uk-hidden");
+                }
+                else{
+                    $(".add-new-vendor-button").addClass("uk-hidden");
+                }
+                altair_uikit.reinitialize_grid_margin();
+            }
+        },$scope);
 
 
 
