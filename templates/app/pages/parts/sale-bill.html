@@ -155,14 +155,28 @@
                             <p>{{sender_address}}</p>
 
                         {{/ifCond}}
+                    </address>
 
+                    {{#ifCond document_type '==' '2'}}
+                    {{#ifCond customer_id '!==' ''}}
+                    <hr class="md-hr uk-padding-remove uk-grid-divider"  style="margin: 5px 0;"/>
+                    <address>
+                        <div>
+                            <span class="uk-text-bold">
+                                {{receiver_company_name}}
+                            </span>
 
+                            {{#ifCond receiver_contact_person '!==' ''}}
+                            ({{receiver_contact_person}})
+                            {{/ifCond}}
 
-
-
-
+                        </div>
+                        <span class="uk-display-block uk-margin-bottom">{{receiver_mobile_number}}</span>
 
                     </address>
+                    {{/ifCond}}
+                    {{/ifCond}}
+
                 </div>
             </div>
             <div class="uk-width-small-1-5 uk-padding-remove">
@@ -194,9 +208,11 @@
                 {{/if}}
 
                 {{#if due_date_viewable}}
+                {{#ifCond due_day '>' 0}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Due date:</span> {{due_date_string}}
                 </div>
+                {{/ifCond}}
                 {{/if}}
 
                 <div class="uk-text-bold">
