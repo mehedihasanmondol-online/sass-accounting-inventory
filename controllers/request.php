@@ -9,17 +9,27 @@
 
     extract($_REQUEST);
 
-    if (isset($_REQUEST['ui_branch_id'])){
-        if ((new Client())->logged_branch_id() !== "public" and (new Client())->logged_branch_id() !== $ui_branch_id and $request_type != "get"){
-            $branch_instance = new Branch($setting_instance->assistant->crud->connection);
-            $branch_instance->update_properties((new Client())->logged_branch_id());
-            $logged_branch = $branch_instance->get_branch();
-            $branch_instance->update_properties($ui_branch_id);
-            $ui_branch = $branch_instance->get_branch();
-            $return_object['errors'][] = "You are logged as  (".$logged_branch['name'].") branch. But you are requesting for (".$ui_branch['name'].") branch.";
-            echo json_encode($return_object);
-            return;
+    $ui_branch_id = $ui_branch_id ?? '';
+
+
+
+    if ($ui_branch_id and  $request_type != "get"){
+        $exclude_methods = array("activate_branch");
+        $request_method = explode("(",$request_name)[0];
+
+        if (!strlen((new ArrayAction())->index_number_in_list($exclude_methods,$request_method))){
+            if ((new Client())->logged_branch_id() !== "public" and (new Client())->logged_branch_id() !== $ui_branch_id){
+                $branch_instance = new Branch($setting_instance->assistant->crud->connection);
+                $branch_instance->update_properties((new Client())->logged_branch_id());
+                $logged_branch = $branch_instance->get_branch();
+                $branch_instance->update_properties($ui_branch_id);
+                $ui_branch = $branch_instance->get_branch();
+                $return_object['errors'][] = "You are logged as  (".$logged_branch['name'].") branch. But you are requesting for (".$ui_branch['name'].") branch.";
+                echo json_encode($return_object);
+                return;
+            }
         }
+
     }
 
     if (isset($request_name) and isset($request_type)){
