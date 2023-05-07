@@ -754,7 +754,13 @@ Models.is_multiple_form_key = function(str){
     return result;
 };
 
-
+Models.get_selected_branch_id = function(){
+    let result = '';
+    if ($(".sidebar_main_header .sidebar_actions .branch-selectize").length){
+        result = $(".sidebar_main_header .sidebar_actions .branch-selectize").val();
+    }
+    return result;
+};
 
 
 Models.$http = function($http,data,call_back,loading = true,request_url="request",validation = true,$scope=null,method="POST"){
@@ -806,6 +812,7 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
         }
     }
 
+    data.set("ui_branch_id",Models.get_selected_branch_id());
     if (Models.connection){
         // When connection is on
         $http({
