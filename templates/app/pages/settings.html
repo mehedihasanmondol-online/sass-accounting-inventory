@@ -356,6 +356,19 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.ecommerce_courier == 0" data-switchery id="ecommerce_courier" name="ecommerce_courier" value="1">
                                         <label for="ecommerce_courier" class="inline-label">Ecommerce courier</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.po_number == 1" checked data-switchery id="po_number" name="po_number" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.po_number == 0" data-switchery id="po_number" name="po_number" value="1">
+                                        <label for="po_number" class="inline-label">PO number field</label>
+                                    </div>
+                                    
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_mode == 1" checked data-switchery id="challan_mode" name="challan_mode" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_mode == 0" data-switchery id="challan_mode" name="challan_mode" value="1">
+                                        <label for="challan_mode" class="inline-label">Invoice challan print</label>
+                                    </div>
+                                    
+                                    
 
 
 

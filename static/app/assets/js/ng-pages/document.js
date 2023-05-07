@@ -2589,6 +2589,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     });
 
+                                    /// document-challan-mode
+                                    $("#page_content").on("click",".document-challan-mode.hidden-for-challan-mode",function () {
+                                        $(".hidden-for-challan-mode").addClass("uk-hidden");
+                                        $(".visible-for-challan-mode").removeClass("uk-hidden");
+
+                                    });
+                                    $("#page_content").on("click",".document-challan-mode.visible-for-challan-mode",function () {
+                                        $(".hidden-for-challan-mode").removeClass("uk-hidden");
+                                        $(".visible-for-challan-mode").addClass("uk-hidden");
+
+                                    });
+
+
+
                                     if (Models.software_setting_by_key('item_set',$scope.root)) {
                                         /// document item-set-quantity
                                         $("#page_content").on("keyup", ".item-set-quantity", function () {

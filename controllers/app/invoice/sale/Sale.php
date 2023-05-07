@@ -296,6 +296,9 @@ class Sale
 
             $document_action_instance->delivery = 0;
             $document_action_instance->payment = 0;
+            if (!$this->settings->invoice_optional_inputs['challan_mode']){
+                $document_action_instance->challan_mode = 0;
+            }
 
             /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
             আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
@@ -307,8 +310,10 @@ class Sale
                 $document_action_instance->cancel = 0;
             }
 
-
-
+            if (!$this->settings->invoice_optional_inputs['challan_mode']){
+                $sale_document_custom_property_view->challan_mode = 0;
+                $document_action_permissions['challan_mode'] = 0;
+            }
 
             if (!($document_action_permissions['payment'] ?? 0)){
                 $sale_document_custom_property_view->payment_switch = 0;
@@ -655,6 +660,11 @@ class Sale
         }
 
         if ($search_keyword){
+            $po_number_sql = " invoice_sales.po_number like :po_number_keyword or ";
+            if ($this->settings->invoice_optional_inputs['po_number']){
+                $data[':po_number_keyword'] = "%$search_keyword%";
+            }
+
             $sql .= " and 
             ( 
             creator_profile.name like :sale_person_keyword or 
@@ -662,6 +672,7 @@ class Sale
             customer_profile.mobile like :customer_mobile_keyword or 
             invoice_sales.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
+            $po_number_sql
             documents.time like :time_keyword 
             )
             ";
@@ -1457,6 +1468,7 @@ class Sale
         
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->po_number = $_REQUEST['po_number'] ?? $this->po_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
         $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
@@ -1816,6 +1828,7 @@ class Sale
     public function edit_form_data_collection(){
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->po_number = $_REQUEST['po_number'] ?? $this->po_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
         $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
@@ -1911,7 +1924,8 @@ class Sale
                 "total_transport_cost" => $this->total_transport_cost,
                 "adjustment_discount" => $this->adjustment_discount,
                 "note" => $this->note,
-                "memo_number" => $this->memo_number
+                "memo_number" => $this->memo_number,
+                "po_number" => $this->po_number
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id

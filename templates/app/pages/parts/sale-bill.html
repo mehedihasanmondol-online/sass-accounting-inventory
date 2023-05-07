@@ -79,6 +79,12 @@
                         <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
                         {{/if}}
 
+                        {{#if challan_mode}}
+                        <li><a href="#" class="uk-text-muted document-challan-mode not-allow-offline hidden-for-challan-mode" data-id={{document_id}}><i class="material-icons">card_travel</i> Challan view</a></li>
+                        <li><a href="#" class="uk-text-muted document-challan-mode not-allow-offline visible-for-challan-mode uk-hidden" data-id={{document_id}}><i class="material-icons">library_books</i> Invoice view</a></li>
+                        {{/if}}
+
+
 
                         {{#if lc}}
                             {{#if lc_available}}
@@ -180,16 +186,23 @@
                 </div>
             </div>
             <div class="uk-width-small-1-5 uk-padding-remove">
-                <h3 class="document-type-heading uk-text-center uk-margin-remove">
+                <h3 class="document-type-heading uk-text-center uk-margin-remove hidden-for-challan-mode">
                     <span class="">
                         {{document_type_option_name}}
                     </span>
 
                 </h3>
+                <h3 class="document-type-heading uk-text-center uk-margin-remove visible-for-challan-mode uk-hidden">
+                    <span class="">
+                        Challan
+                    </span>
+
+                </h3>
+
 
             </div>
             <div class="uk-width-small-2-5">
-                <div class="uk-hidden visible-print">
+                <div class="uk-hidden visible-print hidden-for-challan-mode">
                     <span class="uk-text-muted uk-text-bold">Print time:</span> {{print_date}}
                 </div>
 
@@ -223,6 +236,18 @@
                     <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
                 </div>
                 {{/ifCond}}
+
+                {{#ifCond document_type '==' 1}}
+                {{#if software_info.invoice_optional_inputs.po_number}}
+
+                {{#ifCond po_number '!==' ''}}
+                <div class="">
+                    <span class="uk-text-muted  uk-text-bold">PO number:</span> {{po_number}}
+                </div>
+                {{/ifCond}}
+                {{/if}}
+                {{/ifCond}}
+
 
                 {{#ifCond document_type '==' '2'}}
                     {{#ifCond drop_shipping_sale_id '!==' ''}}
@@ -348,7 +373,7 @@
 
             </div>
 
-            <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
+            <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove hidden-for-challan-mode">
                 <!--Check status here-->
                 <div class="check-status-content uk-display-inline-block">
 
@@ -431,7 +456,7 @@
         {{#if public_view}}
         {{else}}
         {{#if customization}}
-        <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print" data-uk-grid-margin="">
+        <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print hidden-for-challan-mode" data-uk-grid-margin="">
             <div class="uk-width-medium-4-10 hr-line">
                 <hr class="uk-grid-divider">
             </div>
@@ -579,7 +604,7 @@
 
 
 
-                            <th class="">Rate</th>
+                            <th class="hidden-for-challan-mode">Rate</th>
                             {{#ifCond document_type '==' '1'}}
                             <th class="">QTY
                                 {{#ifCond bonus_total '>' 0}}
@@ -594,14 +619,14 @@
                             {{#ifCond document_type '==' '1'}}
                                 {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
                                 {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                                <th class="">Vat</th>
+                                <th class="hidden-for-challan-mode">Vat</th>
                                 {{/ifCond}}
                                 {{/ifCond}}
                             {{/ifCond}}
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                            <th class="">Commission</th>
+                            <th class="hidden-for-challan-mode">Commission</th>
                             {{/ifCond}}
-                            <th class="uk-text-right">Total</th>
+                            <th class="uk-text-right hidden-for-challan-mode">Total</th>
                         </tr>
 
                         </thead>
@@ -644,12 +669,12 @@
                                 {{/if}}
 
                                 
-                                <td class=""></td>
+                                <td class="hidden-for-challan-mode"></td>
 
                                 <td>
                                     {{set_quantity}} Set
                                 </td>
-                                <td class=""></td>
+                                <td class="hidden-for-challan-mode"></td>
 
                             {{/if}}
                         <tr class="uk-table-middle item-row">
@@ -723,7 +748,7 @@
 
 
 
-                            <td>{{readable_number rate 1}} </td>
+                            <td class="hidden-for-challan-mode">{{readable_number rate 1}} </td>
                             {{#ifCond ../document_type '==' '1'}}
                             <td>{{quantity}}
                                 {{#ifCond selected_unit_bonus_quantity '>' '0'}}
@@ -744,15 +769,15 @@
                             {{#ifCond ../document_type '==' '1'}}
                                 {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
                                 {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                                <td>{{readable_number flat_vat 1}}</td>
+                                <td class="hidden-for-challan-mode">{{readable_number flat_vat 1}}</td>
                                 {{/ifCond}}
                                 {{/ifCond}}
                             {{/ifCond}}
 
                             {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
-                            <td>{{commission}}</td>
+                            <td class="hidden-for-challan-mode">{{commission}}</td>
                             {{/ifCond}}
-                            <td class="uk-text-right">
+                            <td class="uk-text-right hidden-for-challan-mode">
                                 {{#ifCond bonus_quantity '===' '0'}}
                                     {{#ifCond bonus_amount '>' 0}}
                                             ({{readable_number bonus_amount 1}})
@@ -1216,14 +1241,14 @@
                         <!--                <p>Due amount: {{due}} {{currency}}</p>-->
                         <!--                {{/ifCond}}-->
 
-                        <p>
+                        <p class="hidden-for-challan-mode">
                             <span class="uk-display-block uk-text-bold amount-as-words">Amount in words: {{amount_as_words}}</span>
                         </p>
 
 
                         {{#if payment_switch}}
-                        <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
-                        <div class="payment-form uk-hidden"></div>
+                        <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button hidden-for-challan-mode">{{payment_button_text}}</button>
+                        <div class="payment-form uk-hidden "></div>
                         {{/if}}
 
                         {{#if public_payment_switch}}
@@ -1252,8 +1277,8 @@
 
 
                     </div>
-                    <div class="uk-width-medium-1-2 uk-margin-top">
-                        <table class="uk-table">
+                    <div class="uk-width-medium-1-2 uk-margin-top hidden-for-challan-mode">
+                        <table class="uk-table ">
                             {{#ifCond actual_total_price '>' 0}}
                             <tr>
                                 <td>Item value:</td>
@@ -1631,7 +1656,7 @@
                         </div>
                     </div>
                     {{#if all_change_available}}
-                    <div class="uk-width-medium-1-1 hidden-print">
+                    <div class="uk-width-medium-1-1 hidden-print hidden-for-challan-mode">
                         <div class="uk-grid uk-margin-top invoice-changed-info-helper uk-margin-bottom" data-uk-grid-margin="">
                             <div class="uk-width-medium-4-10 hr-line">
                                 <hr class="uk-grid-divider">
@@ -2271,7 +2296,7 @@
                     {{/if}}
 
                     {{#if related_links.length}}
-                    <div class="uk-width-medium-1-1 hidden-print">
+                    <div class="uk-width-medium-1-1 hidden-print hidden-for-challan-mode">
                         <h5 class="uk-margin-small-bottom uk-text-upper  uk-margin-large">Links</h5>
                         <div class="blog_tags">
                             {{#each related_links}}
@@ -2283,7 +2308,7 @@
                     </div>
                     {{/if}}
 
-                    <div class="uk-width-medium-7-10 activities hidden-print uk-hidden">
+                    <div class="uk-width-medium-7-10 activities hidden-print uk-hidden hidden-for-challan-mode">
 
                     </div>
 
@@ -2706,6 +2731,16 @@
                         number</label>
                     <input name="memo_number" class="md-input">
                 </div>
+
+                {{#ifCond document_type '==' 'invoice'}}
+                {{#if software_info.invoice_optional_inputs.po_number}}
+                <div class="uk-width-medium-2-10">
+                    <label>PO number</label>
+                    <input name="po_number" class="md-input">
+                </div>
+                {{/if}}
+                {{/ifCond}}
+
                 <div class="uk-width-medium-3-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input">
@@ -2915,6 +2950,16 @@
                     <label>{{document_type_option_name}} number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
+                {{#ifCond document_type '==' 1}}
+                {{#if software_info.invoice_optional_inputs.po_number}}
+
+                <div class="uk-width-medium-4-10">
+                    <label>PO number</label>
+                    <input name="po_number" class="md-input" value="{{po_number}}">
+                </div>
+                {{/if}}
+                {{/ifCond}}
+
                 <div class="uk-width-medium-2-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">

@@ -452,6 +452,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let item_name_mask = 0;
                                     let vat_type = 'item';
                                     let ecommerce_courier = 0;
+                                    let po_number = 0;
+                                    let challan_mode = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -468,10 +470,12 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#ecommerce_courier").prop("checked")){
                                         ecommerce_courier = 1;
                                     }
-
-
-
-
+                                    if (this_form.find("input#po_number").prop("checked")){
+                                        po_number = 1;
+                                    }
+                                    if (this_form.find("input#challan_mode").prop("checked")){
+                                        challan_mode = 1;
+                                    }
 
                                     if (this_form.find("input#vat_type_invoice").prop("checked")){
                                         vat_type = 'invoice';
@@ -483,8 +487,11 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         last_purchase_cost:last_purchase_cost,
                                         item_name_mask:item_name_mask,
                                         ecommerce_courier:ecommerce_courier,
-                                        vat_type:vat_type
+                                        vat_type:vat_type,
+                                        po_number:po_number,
+                                        challan_mode:challan_mode
                                     };
+
                                     let data = {
                                         type: "software_"+form_type,
                                         value: JSON.stringify(value_data),
