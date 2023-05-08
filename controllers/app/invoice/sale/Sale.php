@@ -660,10 +660,12 @@ class Sale
         }
 
         if ($search_keyword){
-            $po_number_sql = " invoice_sales.po_number like :po_number_keyword or ";
+            $po_number_sql = "";
             if ($this->settings->invoice_optional_inputs['po_number']){
+                $po_number_sql = " invoice_sales.po_number like :po_number_keyword or ";
                 $data[':po_number_keyword'] = "%$search_keyword%";
             }
+
 
             $sql .= " and 
             ( 
