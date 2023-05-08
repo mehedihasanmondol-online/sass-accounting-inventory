@@ -22,6 +22,9 @@ trait DocumentOptionSwitchIdTrait
         $document_action_instance->delivery = 8;
         $document_action_instance->payment = 9;
         $document_action_instance->lc = 10;
+        $document_action_instance->challan_mode = 11;
+        $document_action_instance->sticker_print = 12;
+        $document_action_instance->drop_shipping = 13;
         $switches = get_object_vars($document_action_instance);
         unset($switches['total_available_action']);
 
