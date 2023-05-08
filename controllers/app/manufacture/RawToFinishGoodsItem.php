@@ -78,8 +78,12 @@ class RawToFinishGoodsItem
 
 
 
+            $manufacture_item_document_item_custom_property_view->purchase_rate = 0;
+            if ($this->assistant->number->is_divisional($manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price,$manufacture_item_document_item->quantity)){
+                $manufacture_item_document_item_custom_property_view->purchase_rate = $manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price / $manufacture_item_document_item->quantity;
 
-            $manufacture_item_document_item_custom_property_view->purchase_rate = $manufacture_item_document_item_custom_property_view->selected_unit_line_purchase_price / $manufacture_item_document_item->quantity;
+            }
+
 
             $change_rate = $manufacture_item_document_item->rate - $manufacture_item_document_item_custom_property_view->purchase_rate;
             $change_text = "";
