@@ -2593,11 +2593,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $("#page_content").on("click",".document-challan-mode.hidden-for-challan-mode",function () {
                                         $(".hidden-for-challan-mode").addClass("uk-hidden");
                                         $(".visible-for-challan-mode").removeClass("uk-hidden");
+                                        $(".print-time-text").removeClass("visible-print");
 
                                     });
                                     $("#page_content").on("click",".document-challan-mode.visible-for-challan-mode",function () {
                                         $(".hidden-for-challan-mode").removeClass("uk-hidden");
                                         $(".visible-for-challan-mode").addClass("uk-hidden");
+                                        $(".print-time-text").addClass("visible-print");
 
                                     });
 
