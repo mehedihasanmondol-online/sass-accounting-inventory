@@ -1328,11 +1328,24 @@
                         number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
-                <div class="uk-width-medium-3-10">
+
+                {{#ifCond document_type '==' 1}}
+                {{#if software_info.invoice_optional_inputs.po_number}}
+                <div class="uk-width-medium-2-10">
+                    <label>PO number</label>
+                    <input name="po_number" class="md-input" value="{{po_number}}">
+                </div>
+                {{/if}}
+                {{/ifCond}}
+
+                <div class="uk-width-medium-2-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">
                 </div>
-                <div class="uk-width-medium-3-10">
+
+
+
+                <div class="uk-width-medium-2-10">
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>

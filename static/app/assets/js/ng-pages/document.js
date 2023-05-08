@@ -109,7 +109,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             type: "invoice",
                                             option:"draft",
                                             resource_url:'templates/app/pages/parts/draft-sale-bill.html',
-                                            add_button:true,
+                                            add_button:false,
                                         },
                                         {
                                             type: "invoice",
