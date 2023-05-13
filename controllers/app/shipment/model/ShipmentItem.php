@@ -1,0 +1,81 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/17/2021
+ * Time: 8:25 AM
+ */
+
+namespace App\ShipmentItem\Model;
+
+trait ShipmentItemTrait{
+    public $id = "";
+    public $shipment_id = "";
+    public $branch_item_id = "";
+    public $branch_item_size_id = "";
+    public $branch_item_inventory_type_id = "";
+    public $unit_id = "";
+    public $ctn_number = "";
+    public $shipping_mark = "";
+    public $weight = "";
+    public $cmb = "";
+    public $quantity = "";
+    public $time = "";
+    public $active = "";
+    public $status = "";
+}
+
+class ShipmentItem
+{
+    use ShipmentItemTrait;
+}
+class ShipmentItemSchema implements \ModelInterface {
+    use ShipmentItemTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class ShipmentItemView extends ShipmentItem {
+    public $item_name = "items.name as item_name";
+    public function __construct()
+    {
+        $this->shipment_id = "shipment_items.shipment_id";
+        $this->branch_item_id = "shipment_items.branch_item_id";
+        $this->quantity = "shipment_items.quantity";
+        $this->branch_item_size_id = "shipment_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "shipment_items.branch_item_inventory_type_id";
+        $this->unit_id = "shipment_items.unit_id";
+        $this->ctn_number = "shipment_items.ctn_number";
+        $this->shipping_mark = "shipment_items.shipping_mark";
+        $this->weight = "shipment_items.weight";
+        $this->cmb = "shipment_items.cmb";
+        $this->quantity = "shipment_items.quantity";
+    }
+}
+
+
+class ShipmentItemDataTableView extends ShipmentItem {
+    public $item_name = "items.name as item_name";
+    public function __construct()
+    {
+        $this->id = "shipment_items.id";
+        $this->time = "shipment_items.time";
+        $this->ctn_number = "shipment_items.ctn_number";
+        $this->shipping_mark = "shipment_items.shipping_mark";
+        $this->weight = "shipment_items.weight";
+        $this->cmb = "shipment_items.cmb";
+        $this->quantity = "shipment_items.quantity";
+        $this->status = "shipment_items.status";
+
+
+    }
+}

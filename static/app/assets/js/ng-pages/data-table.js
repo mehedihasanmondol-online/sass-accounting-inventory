@@ -92,6 +92,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add new item set",
                 label:"item-sets"
             },
+            {
+                link:"add-shipment",
+                name:"Add new shipment",
+                label:"shipments"
+            },
+
 
 
             {
@@ -1018,30 +1024,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
-                                // {
-                                //     targets:2,
-                                //     render:function (data) {
-                                //        return data.process_status
-                                //     },
-                                //     orderable:false
-                                // },
-                                // {
-                                //     targets:3,
-                                //     render:function (data) {
-                                //         let html = $(".active-status-action").html() || '';
-                                //         return Handlebars.compile(html)({
-                                //             active:data
-                                //         });
-                                //     },
-                                // },
-                                // {
-                                //     targets:0,
-                                //     render:function (data,m,row_data) {
-                                //         return "<a href='service/"+row_data.id+"'>"+data+"</a>"
-                                //     },
-                                //     orderable:false
-                                // },
-
 
                             ];
 
@@ -1066,6 +1048,126 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "shipments"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Shipments";
+                            $scope.collection_name = "shipments";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+
+                                        let html = $(".shipment-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,d,row_data) {
+                                        return "<a href='shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                    },
+                                    orderable:false
+                                },
+
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "shipment"){
+
+
+
+                            $scope.query_data = {
+                                shipment_id:$routeParams.id,
+                                include_ids:function () {
+                                    let checked_ids = [];
+                                    $("#dt_tableHeeshab_wrapper tr").each(function () {
+                                        if ($(this).find(".shipment-mark-checkbox input").prop("checked")) {
+                                            checked_ids.push($(this).find(".shipment-mark-checkbox input").attr("data-id"))
+                                        }
+                                    });
+                                    return checked_ids.join(",");
+                                },
+                                // include_ids:checked_ids.join(","),
+                            };
+                            $scope.page_title = "Shipment items";
+                            $scope.collection_name = "shipment_items";
+                            Models.request_sender($http,"get","get_shipment_name",function (response) {
+                                $scope.page_title += " of "+response.data;
+                            },["'"+$routeParams.id+"'"]);
+
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data,d,row_data) {
+                                        return Handlebars.compile($(".shipment-mark-action-template").html())(row_data);
+
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"ctn_number",
+                                    name:"CTN"
+                                },
+                                {
+                                    label:"shipping_mark",
+                                    name:"Shipping mark"
+                                },
+                                {
+                                    label:"item_name",
+                                    name:"Item"
+                                },
+                                {
+                                    label:"quantity",
+                                    name:"Quantity"
+                                },
+                                {
+                                    label:"weight",
+                                    name:"Weight"
+                                },
+                                {
+                                    label:"cmb",
+                                    name:"CMB"
+                                },
+
+                                // {
+                                //     label:"time",
+                                //     name:"Time"
+                                // },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
 
 
                         else if (page_name === "manufacture-templates"){
@@ -2283,7 +2385,16 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             "data_table":true
                                         };
 
+
+
                                         Object.assign(data,$scope.query_data);
+
+                                        for (const [key, value] of Object.entries(data)) {
+                                            if (typeof value === 'function'){
+                                                data[key] = data[key]();
+                                            }
+                                        }
+
                                         let data_object = Models.retrive_request_object("request_data_list()");
                                         data_object['query_data']=JSON.stringify(data);
 
@@ -2482,7 +2593,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         Models.init_requirement();
                                     }
 
-                                    if (page_name === "branch-items" || page_name === "warehouse-items" ){
+
+                                    if (page_name === "branch-items" || page_name === "warehouse-items"  ){
                                         let action_column = container.find("thead tr:first th:last");
                                         let mark_template = $(".mark-action-template").html();
                                         let footer_action_column = container.find("tfoot tr:first th:last");
@@ -2491,6 +2603,39 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         let mark_save_button = $(".mark-save-button").html();
                                         footer_action_column.append(mark_save_button);
                                     }
+                                    else if (page_name === "shipment" ){
+                                        let action_column = container.find("thead tr:first th:last");
+                                        let mark_template = $(".shipment-mark-dropdown-action-template").html();
+                                        let footer_action_column = container.find("tfoot tr:first th:last");
+                                        action_column.html(mark_template);
+                                        footer_action_column.html(mark_template);
+                                        let mark_save_button = $(".shipment-mark-save-button").html();
+                                        footer_action_column.append(mark_save_button);
+                                        altair_md.checkbox_radio();
+
+                                        $('.shipment-mark-checkbox [data-md-icheck]').each(function () {
+                                            $(this).on('ifChanged', function(event){
+                                                let total_checked = 0;
+                                                $("#dt_tableHeeshab_wrapper tr").each(function () {
+                                                    if ($(this).find('.shipment-mark-checkbox [data-md-icheck]').prop("checked")) {
+                                                        total_checked++;
+                                                    }
+                                                });
+
+                                                if ($("#dt_tableHeeshab_wrapper tbody tr").length === total_checked){
+                                                    $(".shipment-unmark-all").removeClass("uk-hidden");
+                                                    $(".shipment-mark-all").addClass("uk-hidden");
+                                                }
+                                                else{
+                                                    $(".shipment-unmark-all").addClass("uk-hidden");
+                                                    $(".shipment-mark-all").removeClass("uk-hidden");
+                                                }
+
+                                            });
+                                        });
+
+                                    }
+
                                     else if (page_name === 'sms-logs'){
                                         $timeout(function () {
                                             $('.more_content').readmore({
@@ -2760,6 +2905,111 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         },[],other_options);
                                     })
                                 });
+
+
+                                container.on("click",".shipment-mark-all",function () {
+                                    container.find("tbody .shipment-mark-checkbox").each(function() {
+                                        let check_box = $(this).find("input");
+                                        check_box.iCheck('check');
+                                    });
+                                    // container.find(".shipment-save-marked").removeClass("uk-hidden");
+                                    container.find(".shipment-unmark-all").removeClass("uk-hidden");
+                                    container.find(".shipment-mark-all").addClass("uk-hidden");
+
+                                });
+                                container.on("click",".shipment-unmark-all",function () {
+                                    container.find("tbody .shipment-mark-checkbox").each(function() {
+                                        let check_box = $(this).find("input");
+                                        check_box.iCheck('uncheck');
+                                    });
+                                    // container.find(".shipment-save-marked").addClass("uk-hidden");
+                                    container.find(".shipment-unmark-all").addClass("uk-hidden");
+                                    container.find(".shipment-mark-all").removeClass("uk-hidden");
+
+                                });
+
+                                container.on("click",".shipment-save-marked",function () {
+                                    let form_data = [];
+                                    container.find("tbody tr").each(function () {
+                                        let this_row = $(this);
+                                        let checkbox = this_row.find(".mark-checkbox input").prop("checked");
+                                        if (checkbox){
+                                            let price = this_row.find("[name='price']").val();
+                                            let quantity = this_row.find("[name='quantity']").val();
+                                            let date = this_row.find("[name='date']").val();
+                                            let unit = this_row.find(".item-unit").val();
+                                            let row_data = table.row( this_row ).data();
+                                            let item_id = row_data.item_id;
+                                            let branch_item_id = row_data.branch_item_id;
+                                            let default_unit_id = row_data.default_unit_id;
+                                            let assign = 0;
+                                            if (row_data.stock){
+                                                assign = 1;
+                                            }
+                                            form_data = form_data.concat([
+                                                {
+                                                    name:"price[]",
+                                                    value: price
+                                                },
+                                                {
+                                                    name:"quantity[]",
+                                                    value: quantity
+                                                },
+                                                {
+                                                    name:"date[]",
+                                                    value: date
+                                                },
+                                                {
+                                                    name:"unit[]",
+                                                    value: unit
+                                                },
+                                                {
+                                                    name:"item_id[]",
+                                                    value: item_id
+                                                },
+                                                {
+                                                    name:"assign[]",
+                                                    value: assign
+                                                },
+                                                {
+                                                    name:"default_unit_id[]",
+                                                    value: default_unit_id
+                                                },
+                                                {
+                                                    name:"branch_item_id[]",
+                                                    value: branch_item_id
+                                                },
+
+
+
+                                            ])
+                                        }
+
+                                    });
+                                    let other_options = {
+                                        data_list:form_data
+                                    }
+
+                                    if (!form_data.length){
+                                        Models.notify("At least 1 item required");
+                                        return;
+                                    }
+                                    Models.confirm(function () {
+                                        Models.request_sender($http,"post","add_item_to_branch_multiple",function (response) {
+                                            if (response.status){
+                                                Models.notify("Add to store done.");
+                                                table.draw(false);
+
+                                            }
+                                            else{
+                                                Models.notify("Data initiate failed");
+                                            }
+                                        },[],other_options);
+                                    })
+                                });
+
+
+
 
                                 container.on("click",".add-item-to-branch",function () {
                                     let this_tr =$(this).closest("tr");

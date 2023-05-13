@@ -1,0 +1,127 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/17/2021
+ * Time: 9:39 AM
+ */
+
+class ShipmentItem
+{
+    public $model;
+    public $assistant;
+
+    use \App\ShipmentItem\Model\ShipmentItemTrait;
+    public function __construct($connection = null)
+    {
+        $this->model = new App\ShipmentItem\Model\ShipmentItem();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function create(){
+        return $this->assistant->crud->creator("shipment_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function get_shipment_items($shipment_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ShipmentItem\Model\ShipmentItemView());
+        $sql = " left join branch_items on branch_items.branch_item_id = shipment_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        where shipment_items.shipment_id = :shipment_id";
+        $data = array(
+            ":shipment_id" => $shipment_row_id,
+        );
+
+        return $this->assistant->crud->retriever("shipment_items",$columns,$sql,$data,true);
+
+    }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $shipment_id = $requirement['shipment_id'] ?? 0;
+        $include_ids = $requirement['include_ids'] ?? '';
+
+        if (gettype($include_ids) != 'array'){
+            $include_ids = (new ArrayAction())->remove_empty_elements(explode(",",$include_ids));
+        }
+        $data_table = new DataTable("shipment_items");
+        try{
+            $data_table->column_update("item_name", "items.name");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\ShipmentItem\Model\ShipmentItemDataTableView());
+
+
+        $sql = " 
+        left join branch_items on branch_items.branch_item_id = shipment_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        ";
+
+        $sql .= "where  shipment_items.active != :delete ";
+        $data = array(
+            ":delete" => 2,
+        );
+        if ($shipment_id){
+            $sql .= " and shipment_items.shipment_id = :shipment_id ";
+            $data[':shipment_id'] = $shipment_id;
+        }
+
+        $include_data_sql = $sql;
+
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql";
+        }
+
+
+        if ($include_ids){
+            $join_ids = $this->assistant->crud->sql_in_maker($include_ids);
+            $include_data_sql .= " and shipment_items.id in($join_ids) ";
+        }
+        if ($include_ids){
+            $join_ids = $this->assistant->crud->sql_in_maker($include_ids);
+            $sql .= " and shipment_items.id not in($join_ids) ";
+        }
+
+
+        $sql .= " $data_table->order_sql ";
+
+        $include_data = $data;
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['checked'] = 0;
+        }
+
+        if ($include_ids){
+            $include_rows = $this->assistant->crud->retriever($data_table->table_name,$columns,$include_data_sql,$include_data,true);
+
+            foreach ($include_rows as $index => $item){
+                $include_rows[$index]['checked'] = 1;
+            }
+
+            if ($include_rows){
+                $debugger->data['data'] = array_merge($include_rows,$debugger->data['data']);
+            }
+        }
+
+
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
+
+    public function remove_shipment_items($template_row_id){
+        return $this->assistant->crud->deleter("shipment_items","where template_row_id = :template_row_id",array(
+            ":template_row_id" => $template_row_id
+        ));
+    }
+
+}

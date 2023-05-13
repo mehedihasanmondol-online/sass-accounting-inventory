@@ -1,0 +1,332 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/17/2021
+ * Time: 9:04 AM
+ */
+
+class Shipment
+{
+    public $model;
+    public $assistant;
+
+    use \App\Shipment\Model\ShipmentTrait;
+
+    public $assigned = 0;
+    public $items = array();
+
+    public function __construct($connection = null)
+    {
+        $this->model = new App\Shipment\Model\Shipment();
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\Shipment\Model\ShipmentView());
+        $sql = "
+        where shipments.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("shipments",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        $this->items = (new ShipmentItem($this->assistant->crud->connection))->get_shipment_items($this->id);
+
+        return true;
+
+    }
+    public function shipment_name($id){
+        $sql = "
+        where shipments.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("shipments","name",$sql,$data);
+
+        return $result['name'] ?? '';
+
+    }
+
+
+    public function get_shipment(){
+        return $this->assistant->crud->object_vars_by_model(new \App\Shipment\Model\ShipmentPropertyView(),$this);
+
+    }
+
+    public function create(){
+        $create = $this->assistant->crud->creator("shipments",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $this->id = $this->assistant->crud->last_insert_id();
+        return $create;
+    }
+
+    public function new_shipment_name(){
+        $debugger = new Debugger();
+        try{
+            $name = "Shipment";
+            $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+            $last_update_instance->update_properties('shipment_name',$name);
+            $next_amount = intval($last_update_instance->value) + 1;
+            $last_update_instance->value = $next_amount;
+            $last_update_instance->assign();
+            $debugger->data = $name.$next_amount;
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger;
+
+    }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $enrolment_data = $requirement['enrolment_data'] ?? 0;
+
+        $data_table = new DataTable("shipments");
+        try{
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\Shipment\Model\ShipmentDataTableView());
+
+
+        $sql = " 
+    
+        ";
+
+        $sql .= "where  shipments.active != :delete ";
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql";
+        }
+        $sql .= " $data_table->order_sql ";
+        $data = array(
+            ":delete" => 2,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
+
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($this->is_name_exist()){
+                $debugger_instance->add_message("Name exist");
+            }
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                //save ItemSet
+                $this->assistant->crud->creator("shipments",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                $this->id = $this->assistant->crud->last_insert_id();
+
+                $this->save_shipment_items();
+
+                $debugger_instance->data['id'] = $this->id;
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে ItemSet_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['id'] ?? $this->id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($this->is_name_exist()){
+                $debugger_instance->add_message("Name exist");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                //update ItemSet
+                $sql = "where id = :id ";
+                $this->assistant->crud->modifier("shipments",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "condition_data" => array(
+                        ":id" => $this->id
+                    )
+                ));
+
+                (new ItemSetUnit($this->assistant->crud->connection))->delete_item_shipment_items($this->id);
+                $this->save_shipment_items();
+
+                $debugger_instance->data['id'] = $this->id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function save_shipment_items(){
+        $item_set_unit_instance =  new ShipmentItem($this->assistant->crud->connection);
+        //save process_status
+        $item_set_unit_instance->shipment_id = $this->id;
+        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $item_id){
+            $item_set_unit_instance->branch_item_id = $item_id;
+            $item_set_unit_instance->quantity = $_REQUEST['quantity'][$index];
+            $item_set_unit_instance->ctn_number = $_REQUEST['ctn_number'][$index];
+            $item_set_unit_instance->shipping_mark = $_REQUEST['shipping_mark'][$index];
+            $item_set_unit_instance->weight = $_REQUEST['weight'][$index];
+            $item_set_unit_instance->cmb = $_REQUEST['cmb'][$index];
+            $item_set_unit_instance->create();
+        }
+
+        return true;
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'name' => 'required',
+            'branch_item_id' => 'array|required',
+            "branch_item_id.*" => "required",
+            "quantity" => "array",
+            "quantity.*" => "required|numeric|min:1|positive_number",
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+
+        return $debugger_instance;
+    }
+
+    public function is_name_exist(){
+
+        $sql = " where name = :name and active != :active ";
+
+        $sql_data = array(
+            ":name" => $this->name,
+            ":active" => 2,
+        );
+
+        /// editable is true code will be with not self ItemSet id
+        if ($this->id){
+            $sql .= " and id != :id";
+            $sql_data[":id"] = $this->id;
+        }
+        return $this->assistant->crud->retriever("shipments","id",$sql,$sql_data,false);
+
+    }
+
+    public function form_data_collection(){
+
+        $this->active = 0;
+        $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        return true;
+    }
+    public function delete($ItemSet_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($ItemSet_id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assistant->crud->modifier("shipments","where id = :id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":id" => $ItemSet_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
+}

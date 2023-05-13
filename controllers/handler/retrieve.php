@@ -1415,6 +1415,29 @@
 
 
             }
+            elseif ($table_name == "shipments"){
+                if ($data_table_request){
+                    $request_instance = new Shipment();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+            elseif ($table_name == "shipment_items"){
+                if ($data_table_request){
+                    $request_instance = new ShipmentItem();
+                    $result = $request_instance->data_table_format_list(
+                        array(
+                            "shipment_id" => $query_data['shipment_id'] ?? '',
+                            "include_ids" => $query_data['include_ids'] ?? '',
+                        )
+                    )->data;
+                }
+
+
+            }
+
+
 
 
 
@@ -1710,11 +1733,13 @@
         }
 
 
+
         function service_info($id){
             $request_instance = new Service();
             $request_instance->update_properties($id);
             return $request_instance->get_service();
         }
+
 
 
         function manufacture_template($id){
@@ -2293,6 +2318,10 @@
         function new_item_set_name(){
             return (new ItemSet())->new_set_name()->conclusion();
         }
+        function new_shipment_name(){
+            return (new Shipment())->new_shipment_name()->conclusion();
+        }
+
         function new_qrcode(){
             return (new Item())->new_qrcode()->conclusion();
         }
@@ -2302,6 +2331,12 @@
             $instance->update_properties($id);
             return $instance->get_item_set();
         }
+        function shipment_info($id){
+            $instance = new Shipment();
+            $instance->update_properties($id);
+            return $instance->get_shipment();
+        }
+
         function get_sale_stickers($document_id){
             return (new Sale())->get_sale_stickers($document_id)->conclusion();
         }
@@ -2323,6 +2358,14 @@
             $response->status = 1;
             return $response->conclusion();
         }
+        function get_shipment_name($id){
+            $response = new Debugger();
+            $response->data = (new Shipment())->shipment_name($id);
+
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
 
 
         function courier_api_areas($token){
@@ -2343,6 +2386,7 @@
             $response->status = 1;
             return $response->conclusion();
         }
+
 
         function courier_reconciliations(){
             return (new CourierReconciliation())->get_report()->conclusion();

@@ -1,0 +1,84 @@
+
+        <div id="page_content_inner" data-ng-controller="add_shipment">
+            <form method="post" class="add-shipment" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Add new shipment</h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <label>Shipment name</label>
+                                    <input class="md-input item-name-field" type="text" name="name" required  value="((name))">
+                                </div>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-margin-bottom" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal"></div>
+                                    <script id="field_template_modal" type="text/x-handlebars-template">
+                                        <div class="uk-grid form_section" data-uk-grid-margin="">
+                                            <div class="uk-width-1-1">
+                                                <div class="uk-input-group">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Item">
+                                                            <select class="branch-item-finder" name="branch_item_id[]">
+                                                                <option value="">Item</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>CTN</label>
+                                                            <input name="ctn_number[]" class="md-input">
+                                                        </div>
+                                                        <div class="uk-width-medium-2-10">
+                                                            <label>Shipping mark</label>
+                                                            <input name="shipping_mark[]" class="md-input">
+                                                        </div>
+
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>Quantity</label>
+                                                            <input name="quantity[]" class="md-input">
+                                                        </div>
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>Weight</label>
+                                                            <input name="weight[]" class="md-input">
+                                                        </div>
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>CMB</label>
+                                                            <input name="cmb[]" class="md-input">
+                                                        </div>
+
+
+
+                                                    </div>
+                                                    <span class="uk-input-group-addon">
+                                                                {{#if delete_button}}
+                                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                    {{else}}
+                                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                    {{/if}}
+                                                            </span>
+
+                                                </div>
+                                                <hr class="md-hr">
+                                            </div>
+                                        </div>
+                                    </script>
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                    <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
