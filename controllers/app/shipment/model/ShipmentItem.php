@@ -62,6 +62,25 @@ class ShipmentItemView extends ShipmentItem {
     }
 }
 
+class ShipmentItemDraftView extends ShipmentItem {
+    public $branch_item_id = "branch_items.branch_item_id";
+    public function __construct()
+    {
+        $this->id = "shipment_items.id";
+        $this->shipment_id = "shipment_items.shipment_id";
+        $this->item_id = "shipment_items.id";
+        $this->quantity = "shipment_items.quantity";
+        $this->size_id = "shipment_items.size_id";
+        $this->inventory_type_id = "shipment_items.inventory_type_id";
+        $this->unit_id = "shipment_items.unit_id";
+        $this->ctn_number = "shipment_items.ctn_number";
+        $this->shipping_mark = "shipment_items.shipping_mark";
+        $this->weight = "shipment_items.weight";
+        $this->cmb = "shipment_items.cmb";
+        $this->quantity = "shipment_items.quantity";
+    }
+}
+
 
 class ShipmentItemDataTableView extends ShipmentItem {
     public $item_name = "items.name as item_name";

@@ -338,6 +338,82 @@
 
 
     </script>
+    <script class="shipment-profit-calculation-template" type="template">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-5-10">
+                <table class="uk-table">
+                    {{#ifCond  cnf_cost '>' 0}}
+                    <tr>
+                        <td>CNF cost:</td>
+                        <td class="uk-text-right">{{readable_number cnf_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+                    {{#ifCond  customs_duty_cost '>' 0}}
+                    <tr>
+                        <td>Customs duty:</td>
+                        <td class="uk-text-right">{{readable_number customs_duty_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  air_freight_cost '>' 0}}
+                    <tr>
+                        <td>Sea/Air freight:</td>
+                        <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  lc_charge '>' 0}}
+                    <tr>
+                        <td>LC charge:</td>
+                        <td class="uk-text-right">{{readable_number lc_charge 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  international_transport_cost '>' 0}}
+                    <tr>
+                        <td>Int. transport:</td>
+                        <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  international_warehouse_cost '>' 0}}
+                    <tr>
+                        <td>Int. warehouse:</td>
+                        <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  local_transport_cost '>' 0}}
+                    <tr>
+                        <td>Local transport:</td>
+                        <td class="uk-text-right">{{readable_number local_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  local_office_cost '>' 0}}
+                    <tr>
+                        <td>Local office:</td>
+                        <td class="uk-text-right">{{readable_number local_office_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+                    {{#ifCond  local_labor_cost '>' 0}}
+                    <tr>
+                        <td>Local labour cost:</td>
+                        <td class="uk-text-right">{{readable_number local_labor_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  other_cost '>' 0}}
+                    <tr>
+                        <td>Other cost:</td>
+                        <td class="uk-text-right">{{readable_number other_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                </table>
+
+            </div>
+
+
+        </div>
+        <hr class=""/>
+
+
+    </script>
 
     <script class="shipment-mark-dropdown-action-template" type="dataTableData">
         Action

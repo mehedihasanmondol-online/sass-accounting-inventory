@@ -39,6 +39,7 @@ trait SaleItemTrait{
     public $set_quantity = "";
     public $parts_number = "";
     public $item_mask = "";
+    public $shipment_item_row_id = "";
 }
 
 class SaleItem

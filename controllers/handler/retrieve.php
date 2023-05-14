@@ -1430,6 +1430,7 @@
                         array(
                             "shipment_id" => $query_data['shipment_id'] ?? '',
                             "include_ids" => $query_data['include_ids'] ?? '',
+                            "shipment_to_invoice" => $query_data['shipment_to_invoice'] ?? false,
                         )
                     )->data;
                 }

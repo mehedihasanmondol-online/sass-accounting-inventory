@@ -623,6 +623,10 @@
         function shipment_transfer(){
             return (new ShipmentTransfer())->transfer()->conclusion();
         }
+        function shipment_to_invoice(){
+            return (new ShipmentTransfer())->shipment_to_invoice_id_save()->conclusion();
+        }
+
 
 
         function import_courier(){

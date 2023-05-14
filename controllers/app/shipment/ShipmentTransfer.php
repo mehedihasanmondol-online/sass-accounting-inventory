@@ -77,6 +77,49 @@ class ShipmentTransfer
         return $debugger_instance;
     }
 
+    public function shipment_to_invoice_id_save(){
+        $debugger_instance = new Debugger();
+        try{
+            $items = (new ShipmentItem($this->assistant->crud->connection))->get_shipment_items_by_ids($_REQUEST['shipment_item_row_id'] ?? array());
+            if ($items){
+                $_REQUEST['issue_date'] = date("Y-m-d");
+                $_REQUEST['receiver_id'] = "0";
+                $_REQUEST['document_type'] = "invoice";
+                $_REQUEST['document_type'] = "invoice";
+                $_REQUEST['type_option'] = "draft";
+
+                $_REQUEST['branch_item_id'] = array();
+                $_REQUEST['rate'] = array();
+                $_REQUEST['quantity'] = array();
+                $_REQUEST['item_unit'] = array();
+                $_REQUEST['shipment_item_row_id'] = array();
+
+                foreach ($items as $item){
+                    $_REQUEST['branch_item_id'][] = $item['branch_item_id'];
+                    $_REQUEST['shipment_item_row_id'][] = $item['id'];
+                    $_REQUEST['rate'][] = 0;
+                    $_REQUEST['quantity'][] = $this->assistant->number->amount($item['quantity']);
+                    $_REQUEST['item_unit'][] = $this->assistant->number->amount($item['unit_id']);
+                }
+
+
+                $sale_draft = (new SaleDraft($this->assistant->crud->connection))->add();
+                if (!$sale_draft->status){
+                    $debugger_instance->merge_issues_from_other($sale_draft);
+                }
+                else{
+                    $debugger_instance->status = 1;
+                }
+            }
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();

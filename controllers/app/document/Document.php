@@ -378,6 +378,18 @@ class Document
             )
         ));
     }
+
+    public function update_receiver_id($document_id,$receiver_id){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "receiver_id" => $receiver_id
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
     public function update_requisition_status($document_id,$status){
         return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
             "updates" => array(

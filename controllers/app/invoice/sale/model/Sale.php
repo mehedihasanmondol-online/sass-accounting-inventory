@@ -52,6 +52,7 @@ trait SaleTrait{
     public $other_note = "";
     public $drop_shipping_purchase_id = "";
     public $po_number = "";
+    public $shipment_id = "";
 }
 class Sale
 {
@@ -104,6 +105,7 @@ class SaleView extends Sale {
         $this->courier_id = "invoice_sales.courier_id";
         $this->drop_shipping_purchase_id = "invoice_sales.drop_shipping_purchase_id";
         $this->po_number = "invoice_sales.po_number";
+        $this->shipment_id = "invoice_sales.shipment_id";
     }
 }
 

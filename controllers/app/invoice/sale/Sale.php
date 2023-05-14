@@ -1117,6 +1117,7 @@ class Sale
         $set_ids = $_REQUEST['set_id'] ?? array();
         $parts_numbers = $_REQUEST['part_number'] ?? array();
         $item_masks = $_REQUEST['item_mask'] ?? array();
+        $shipment_item_row_ids = $_REQUEST['shipment_item_row_id'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -1165,6 +1166,7 @@ class Sale
                 "set_id" => $set_ids[$index] ?? 0,
                 "parts_number" => $parts_numbers[$index] ?? '',
                 "item_mask" => $item_masks[$index] ?? '',
+                "shipment_item_row_id" => $shipment_item_row_ids[$index] ?? '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -1463,6 +1465,7 @@ class Sale
         $this->shipping_address = $_REQUEST['shipping_address'] ?? $this->shipping_address;
         $this->other_note = $_REQUEST['other_note'] ?? $this->other_note;
         $this->drop_shipping_purchase_id = $_REQUEST['drop_shipping_purchase_id'] ?? $this->drop_shipping_purchase_id;
+        $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
 
         $this->vat = $_REQUEST['vat'] ?? $this->vat;
         $this->vat = empty($this->vat) ? 0 : $this->vat;
@@ -1623,6 +1626,7 @@ class Sale
             $sale_item_instance->set_id = $item['set_id'];
             $sale_item_instance->parts_number = $item['parts_number'];
             $sale_item_instance->item_mask = $item['item_mask'];
+            $sale_item_instance->shipment_item_row_id = $item['shipment_item_row_id'];
             if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
                 $sale_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
             }

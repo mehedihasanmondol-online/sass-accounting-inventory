@@ -253,6 +253,7 @@ class Shipment
         foreach (($_REQUEST['item_id'] ?? array()) as $index => $item_id){
             $item_set_unit_instance->item_id = $item_id;
             $item_set_unit_instance->quantity = $_REQUEST['quantity'][$index];
+            $item_set_unit_instance->unit_id = $_REQUEST['unit_id'][$index];
             $item_set_unit_instance->ctn_number = $_REQUEST['ctn_number'][$index];
             $item_set_unit_instance->shipping_mark = $_REQUEST['shipping_mark'][$index];
             $item_set_unit_instance->weight = $_REQUEST['weight'][$index];

@@ -1143,10 +1143,9 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         }
                         else if (page_name === "shipment-to-invoice"){
 
-
-
                             $scope.query_data = {
                                 shipment_id:$routeParams.id,
+                                shipment_to_invoice:true,
                                 include_ids:function () {
                                     let checked_ids = [];
                                     $("#dt_tableHeeshab_wrapper tr").each(function () {
@@ -2624,7 +2623,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         Models.request_sender($http,"get","get_shipment_basic",function (response) {
                                             $scope.page_title = "Shipment items of "+response.data.name;
 
+                                            if (Models.logged_branch_id($rootScope) === response.data.branch_id && Number(response.data.transfer)){
+                                                $location.path("/shipment-to-invoice/"+$routeParams.id);
+                                                return;
+                                            }
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".shipment-calculation-template").html(),response.data));
+
                                             Models.branch_finder($http,$rootScope,{
                                                 element:".branch-selectize",
                                                 onInitialize:function (instance) {
@@ -2635,12 +2639,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                 Models.request_sender($http,"post","shipment_transfer",function (response) {
                                                     if (response.status){
                                                         Models.notify("Shipment transfer done.");
-                                                        table.draw(false);
+                                                        $route.reload();
                                                     }
                                                 },[],{
                                                     form_name:$(this).closest("form")
                                                 })
                                             });
+                                        },["'"+$routeParams.id+"'"]);
+
+                                    }
+                                    else if (page_name === "shipment-to-invoice"){
+                                        Models.request_sender($http,"get","get_shipment_basic",function (response) {
+                                            $scope.page_title = "Shipment items of "+response.data.name;
+                                            $("#dt_tableHeeshab").before(Models.compiler($(".shipment-profit-calculation-template").html(),response.data));
                                         },["'"+$routeParams.id+"'"]);
 
                                     }
@@ -3002,80 +3013,39 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     let form_data = [];
                                     container.find("tbody tr").each(function () {
                                         let this_row = $(this);
-                                        let checkbox = this_row.find(".mark-checkbox input").prop("checked");
+                                        let checkbox = this_row.find(".shipment-mark-checkbox input").prop("checked");
                                         if (checkbox){
-                                            let price = this_row.find("[name='price']").val();
-                                            let quantity = this_row.find("[name='quantity']").val();
-                                            let date = this_row.find("[name='date']").val();
-                                            let unit = this_row.find(".item-unit").val();
-                                            let row_data = table.row( this_row ).data();
-                                            let item_id = row_data.item_id;
-                                            let branch_item_id = row_data.branch_item_id;
-                                            let default_unit_id = row_data.default_unit_id;
-                                            let assign = 0;
-                                            if (row_data.stock){
-                                                assign = 1;
-                                            }
                                             form_data = form_data.concat([
                                                 {
-                                                    name:"price[]",
-                                                    value: price
+                                                    name:"shipment_item_row_id[]",
+                                                    value: this_row.find(".shipment-mark-checkbox input").attr("data-id")
                                                 },
-                                                {
-                                                    name:"quantity[]",
-                                                    value: quantity
-                                                },
-                                                {
-                                                    name:"date[]",
-                                                    value: date
-                                                },
-                                                {
-                                                    name:"unit[]",
-                                                    value: unit
-                                                },
-                                                {
-                                                    name:"item_id[]",
-                                                    value: item_id
-                                                },
-                                                {
-                                                    name:"assign[]",
-                                                    value: assign
-                                                },
-                                                {
-                                                    name:"default_unit_id[]",
-                                                    value: default_unit_id
-                                                },
-                                                {
-                                                    name:"branch_item_id[]",
-                                                    value: branch_item_id
-                                                },
-
-
-
                                             ])
                                         }
 
                                     });
-                                    let other_options = {
-                                        data_list:form_data
-                                    }
+
 
                                     if (!form_data.length){
                                         Models.notify("At least 1 item required");
                                         return;
                                     }
-                                    Models.confirm(function () {
-                                        Models.request_sender($http,"post","add_item_to_branch_multiple",function (response) {
-                                            if (response.status){
-                                                Models.notify("Add to store done.");
-                                                table.draw(false);
 
-                                            }
-                                            else{
-                                                Models.notify("Data initiate failed");
-                                            }
-                                        },[],other_options);
-                                    })
+                                    Models.request_sender($http,"post","shipment_to_invoice",function (response) {
+                                        if (response.status){
+                                            $location.path("/invoice/draft");
+
+                                        }
+                                        else{
+                                            Models.notify("Shipment marking data save failed");
+                                        }
+                                    },[],{
+                                        data_list:form_data,
+                                        data:{
+                                            shipment_id:$routeParams.id
+                                        }
+                                    });
+
                                 });
 
 

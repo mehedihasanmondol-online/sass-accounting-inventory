@@ -169,6 +169,7 @@ class SaleDraftEdit
         $set_ids = $_REQUEST['set_id'] ?? array();
         $parts_numbers = $_REQUEST['part_number'] ?? array();
         $item_masks = $_REQUEST['item_mask'] ?? array();
+        $shipment_item_row_ids = $_REQUEST['shipment_item_row_id'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -188,6 +189,7 @@ class SaleDraftEdit
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "shipment_item_row_id" => $shipment_item_row_ids[$index] ?? '',
                 "set_id" => $set_ids[$index] ?? 0,
                 "parts_number" => $parts_numbers[$index] ?? '',
                 "item_mask" => $item_masks[$index] ?? '',
@@ -430,7 +432,7 @@ class SaleDraftEdit
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
-        
+        $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -483,6 +485,7 @@ class SaleDraftEdit
             $sale_draft_item_instance->set_id = $item['set_id'];
             $sale_draft_item_instance->parts_number = $item['parts_number'];
             $sale_draft_item_instance->item_mask = $item['item_mask'];
+            $sale_draft_item_instance->shipment_item_row_id = $item['shipment_item_row_id'];
             if (isset($_REQUEST['item_set_quantity'][$item['set_id']])){
                 $sale_draft_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
             }
@@ -555,6 +558,7 @@ class SaleDraftEdit
 
                 /// save draft sale information
                 $this->edit_self();
+                (new Document($this->assistant->crud->connection))->update_receiver_id($this->document_id,$this->receiver_id);
 
 
                 //remove before items

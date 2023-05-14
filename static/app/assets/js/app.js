@@ -277,6 +277,7 @@ var urls = {
 
     add_shipment:{"url":"/add-shipment","page":"add-shipment"},
     shipment:{"url":"/shipment/:id","page":"data-table"},
+    shipment_to_invoice:{"url":"/shipment-to-invoice/:id","page":"data-table"},
     // edit_item_set:{"url":"/edit-item-set/:id","page":"edit-item-set"},
 
 

@@ -28,6 +28,7 @@ trait DocumentDuplicateItemRemover
             $extra_costs = $_REQUEST['extra_cost'] ?? array();
             $item_masks = $_REQUEST['item_mask'] ?? array();
             $storage_rates = $_REQUEST['storage_rate'] ?? array();
+            $shipment_item_row_ids = $_REQUEST['shipment_item_row_id'] ?? array();
 
 
 
@@ -46,6 +47,7 @@ trait DocumentDuplicateItemRemover
                 "extra_cost" => $extra_costs[$index] ?? '',
                 "item_mask" => $item_masks[$index] ?? '',
                 "storage_rate" => $storage_rates[$index] ?? '',
+                "shipment_item_row_id" => $shipment_item_row_ids[$index] ?? '',
 
 
             );
@@ -77,6 +79,7 @@ trait DocumentDuplicateItemRemover
         $_REQUEST['extra_cost'] = array();
         $_REQUEST['item_mask'] = array();
         $_REQUEST['storage_rate'] = array();
+        $_REQUEST['shipment_item_row_id'] = array();
 
         foreach ($data_list as $index => $item){
             foreach ($item as $key => $value){

@@ -55,6 +55,7 @@ class SaleDraftCopyItemView extends SaleDraftItem {
         $this->item_mask = "invoice_draft_sale_items.item_mask";
         $this->set_quantity = "invoice_draft_sale_items.set_quantity";
         $this->set_id = "invoice_draft_sale_items.set_id";
+        $this->shipment_item_row_id = "invoice_draft_sale_items.shipment_item_row_id";
     }
 }
 

@@ -56,6 +56,7 @@ class SaleDraftView extends SaleDraft {
         $this->due_day = "invoice_draft_sales.due_day";
         $this->other_note = "invoice_draft_sales.other_note";
         $this->po_number = "invoice_draft_sales.po_number";
+        $this->shipment_id = "invoice_draft_sales.shipment_id";
     }
 }
 

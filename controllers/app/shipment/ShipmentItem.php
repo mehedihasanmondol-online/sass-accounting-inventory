@@ -36,10 +36,27 @@ class ShipmentItem
 
     }
 
+    public function get_shipment_items_by_ids($shipment_item_row_ids){
+        $columns = $this->assistant->crud->columns_by_model(new App\ShipmentItem\Model\ShipmentItemDraftView());
+        $join_ids = $this->assistant->crud->sql_in_maker($shipment_item_row_ids);
+        $sql = " 
+        left join items on items.item_id = shipment_items.item_id 
+        left join branch_items on branch_items.item_id = shipment_items.item_id 
+        where shipment_items.id in($join_ids) and branch_items.branch_id = :branch_id ";
+        $data = array(
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+        );
+
+        return $this->assistant->crud->retriever("shipment_items",$columns,$sql,$data,true);
+
+    }
+
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $shipment_id = $requirement['shipment_id'] ?? 0;
         $include_ids = $requirement['include_ids'] ?? '';
+        $shipment_to_invoice = $requirement['shipment_to_invoice'] ?? false;
 
         if (gettype($include_ids) != 'array'){
             $include_ids = (new ArrayAction())->remove_empty_elements(explode(",",$include_ids));
@@ -66,9 +83,13 @@ class ShipmentItem
             ":pending" => 0,
         );
         if ($shipment_id){
+            $data[':pending'] = 1;
+        }
+        if ($shipment_to_invoice){
             $sql .= " and shipment_items.shipment_id = :shipment_id ";
             $data[':shipment_id'] = $shipment_id;
         }
+
 
         $include_data_sql = $sql;
 

@@ -580,8 +580,8 @@ class other{
 
             "notifications",
             "payments","push_pull_notifications","push_pull_subscriptions",
-            "receipts","receipts_contra","receipt_items","receipt_recurring_records","receipt_recurring_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
-            "sms_recharges","sms_reports","transfer_earnings","user_sales_records",
+            "receipts","receipts_contra","receipt_items","receipt_recurring_records","receipt_recurring_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services",
+            "sms_recharges","sms_reports","transfer_earnings","user_sales_records","shipments","shipment_items"
 
 
         );
