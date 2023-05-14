@@ -22,9 +22,9 @@ class Shipment
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($id){
+    public function update_properties($id,$basic=false){
         $columns = $this->assistant->crud->columns_by_model(new \App\Shipment\Model\ShipmentView());
-        $sql = "
+        $sql = "left join branches on branches.branch_id = shipments.branch_id 
         where shipments.id = :id";
         $data = array(
             ":id" => $id,
@@ -37,8 +37,25 @@ class Shipment
 
         if ($result){
             $this->assigned = 1;
+
+            $this->cnf_cost = $this->assistant->number->amount($this->cnf_cost, 2);
+            $this->customs_duty_cost = $this->assistant->number->amount($this->customs_duty_cost, 2);
+            $this->air_freight_cost = $this->assistant->number->amount($this->air_freight_cost, 2);
+            $this->lc_charge = $this->assistant->number->amount($this->lc_charge, 2);
+            $this->lc_value = $this->assistant->number->amount($this->lc_value, 2);
+            $this->international_transport_cost = $this->assistant->number->amount($this->international_transport_cost, 2);
+            $this->international_warehouse_cost = $this->assistant->number->amount($this->international_warehouse_cost, 2);
+            $this->local_transport_cost = $this->assistant->number->amount($this->local_transport_cost, 2);
+            $this->local_office_cost = $this->assistant->number->amount($this->local_office_cost, 2);
+            $this->local_labor_cost = $this->assistant->number->amount($this->local_labor_cost, 2);
+            $this->other_cost = $this->assistant->number->amount($this->other_cost, 2);
+
+
         }
-        $this->items = (new ShipmentItem($this->assistant->crud->connection))->get_shipment_items($this->id);
+        if (!$basic){
+            $this->items = (new ShipmentItem($this->assistant->crud->connection))->get_shipment_items($this->id);
+
+        }
 
         return true;
 
@@ -106,13 +123,14 @@ class Shipment
     
         ";
 
-        $sql .= "where  shipments.active != :delete ";
+        $sql .= "where  shipments.active != :delete and shipments.branch_id = :branch_id ";
         if ($data_table->like_sql){
             $sql .= " and $data_table->like_sql";
         }
         $sql .= " $data_table->order_sql ";
         $data = array(
             ":delete" => 2,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
@@ -232,8 +250,8 @@ class Shipment
         $item_set_unit_instance =  new ShipmentItem($this->assistant->crud->connection);
         //save process_status
         $item_set_unit_instance->shipment_id = $this->id;
-        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $item_id){
-            $item_set_unit_instance->branch_item_id = $item_id;
+        foreach (($_REQUEST['item_id'] ?? array()) as $index => $item_id){
+            $item_set_unit_instance->item_id = $item_id;
             $item_set_unit_instance->quantity = $_REQUEST['quantity'][$index];
             $item_set_unit_instance->ctn_number = $_REQUEST['ctn_number'][$index];
             $item_set_unit_instance->shipping_mark = $_REQUEST['shipping_mark'][$index];
@@ -250,8 +268,8 @@ class Shipment
         $validation_instance = new DataValidator();
         $rules = [
             'name' => 'required',
-            'branch_item_id' => 'array|required',
-            "branch_item_id.*" => "required",
+            'item_id' => 'array|required',
+            "item_id.*" => "required",
             "quantity" => "array",
             "quantity.*" => "required|numeric|min:1|positive_number",
         ];
@@ -294,6 +312,41 @@ class Shipment
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->time = $this->assistant->time->current_time_stamp();
+        $this->branch_id = $this->assistant->client->logged_branch_id();
+
+
+        $this->cnf_cost = $_REQUEST['cnf_cost'] ?? $this->cnf_cost;
+        $this->customs_duty_cost = $_REQUEST['customs_duty_cost'] ?? $this->customs_duty_cost;
+        $this->air_freight_cost = $_REQUEST['air_freight_cost'] ?? $this->air_freight_cost;
+        $this->lc_charge = $_REQUEST['lc_charge'] ?? $this->lc_charge;
+        $this->lc_value = $_REQUEST['lc_value'] ?? $this->lc_value;
+        $this->international_transport_cost = $_REQUEST['international_transport_cost'] ?? $this->international_transport_cost;
+        $this->international_warehouse_cost = $_REQUEST['international_warehouse_cost'] ?? $this->international_warehouse_cost;
+        $this->local_transport_cost = $_REQUEST['local_transport_cost'] ?? $this->local_transport_cost;
+        $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
+        $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
+        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
+
+
+        //// default value 0 assign
+        foreach (array("cnf_cost"
+                 ,"customs_duty_cost"
+                 ,"air_freight_cost"
+                 ,"lc_charge"
+                 ,"lc_value"
+                 ,"international_transport_cost"
+                 ,"international_warehouse_cost"
+                 ,"local_transport_cost"
+                 ,"local_office_cost"
+                 ,"local_labor_cost"
+                 ,"other_cost"
+                 ) as $key){
+
+            if (!$this->$key){
+                $this->$key = 0;
+            }
+        }
+
 
         return true;
     }

@@ -245,6 +245,100 @@
             <button class="md-btn shipment-save-marked uk-margin-top ">Make invoice</button>
         </div>
     </script>
+
+    <script class="shipment-calculation-template" type="template">
+        <hr class=""/>
+        {{#ifCond transfer '===' '1'}}
+            <h3 class="uk-text-center">
+                Shipment has been transferred in {{branch_name}}
+            </h3>
+
+        {{/ifCond}}
+
+        {{#ifCond transfer '===' '0'}}
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-4-10"></div>
+            <div class="uk-width-medium-5-10">
+                <table class="uk-table">
+                    {{#ifCond  cnf_cost '>' 0}}
+                    <tr>
+                        <td>CNF cost:</td>
+                        <td class="uk-text-right">{{readable_number cnf_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+                    {{#ifCond  customs_duty_cost '>' 0}}
+                    <tr>
+                        <td>Customs duty:</td>
+                        <td class="uk-text-right">{{readable_number customs_duty_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  air_freight_cost '>' 0}}
+                    <tr>
+                        <td>Sea/Air freight:</td>
+                        <td class="uk-text-right">{{readable_number air_freight_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  lc_charge '>' 0}}
+                    <tr>
+                        <td>LC charge:</td>
+                        <td class="uk-text-right">{{readable_number lc_charge 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  international_transport_cost '>' 0}}
+                    <tr>
+                        <td>Int. transport:</td>
+                        <td class="uk-text-right">{{readable_number international_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  international_warehouse_cost '>' 0}}
+                    <tr>
+                        <td>Int. warehouse:</td>
+                        <td class="uk-text-right">{{readable_number international_warehouse_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  local_transport_cost '>' 0}}
+                    <tr>
+                        <td>Local transport:</td>
+                        <td class="uk-text-right">{{readable_number local_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  local_office_cost '>' 0}}
+                    <tr>
+                        <td>Local office:</td>
+                        <td class="uk-text-right">{{readable_number local_office_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+                    {{#ifCond  local_labor_cost '>' 0}}
+                    <tr>
+                        <td>Local labour cost:</td>
+                        <td class="uk-text-right">{{readable_number local_labor_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                    {{#ifCond  other_cost '>' 0}}
+                    <tr>
+                        <td>Other cost:</td>
+                        <td class="uk-text-right">{{readable_number other_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
+                </table>
+                <form class="shipment-transfer-form uk-margin-large-bottom" data-uk-tooltip="" title="Transfer">
+                    <select class="branch-selectize double-selectize-height" name="branch_id">
+                        <option value="">Select transfer Branch</option>
+                    </select>
+                    <input type="hidden" value="{{id}}" name="shipment_id">
+                    <button class="md-btn shipment-transfer uk-margin-top " type="button">Transfer</button>
+                </form>
+            </div>
+
+
+        </div>
+        {{/ifCond}}
+
+
+    </script>
+
     <script class="shipment-mark-dropdown-action-template" type="dataTableData">
         Action
         <div class="uk-button-dropdown mark-action-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">

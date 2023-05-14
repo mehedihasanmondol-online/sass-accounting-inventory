@@ -2358,10 +2358,11 @@
             $response->status = 1;
             return $response->conclusion();
         }
-        function get_shipment_name($id){
+        function get_shipment_basic($id){
             $response = new Debugger();
-            $response->data = (new Shipment())->shipment_name($id);
-
+            $shipment = new Shipment();
+            $shipment->update_properties($id,true);
+            $response->data = $shipment->get_shipment();
             $response->status = 1;
             return $response->conclusion();
         }

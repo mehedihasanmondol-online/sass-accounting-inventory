@@ -1,0 +1,109 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/17/2021
+ * Time: 9:04 AM
+ */
+
+class ShipmentTransfer
+{
+    public $assistant;
+
+    public $shipment_id;
+    public $branch_id;
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function is_transfer_assigned(){
+        $shipment = new Shipment($this->assistant->crud->connection);
+        $shipment->update_properties($this->shipment_id,true);
+        return $shipment->transfer;
+    }
+
+    public function transfer(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($this->is_transfer_assigned()){
+                $debugger_instance->add_message("Transfer assigned");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                //update shipment
+                $sql = "where id = :id ";
+                $this->assistant->crud->modifier("shipments",$sql,array(
+                    "updates" => array(
+                        "branch_id" => $this->branch_id,
+                        "transfer" => 1,
+                    ),
+                    "condition_data" => array(
+                        ":id" => $this->shipment_id
+                    )
+                ));
+
+                $debugger_instance->data['shipment_id'] = $this->shipment_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'branch_id' => 'required',
+            'shipment_id' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
+
+        return true;
+    }
+
+}

@@ -10,6 +10,7 @@ namespace App\Shipment\Model;
 
 trait ShipmentTrait{
     public $id = "";
+    public $branch_id = "";
     public $name = "";
     public $tracking_number = "";
     public $cnf_cost = "";
@@ -26,6 +27,7 @@ trait ShipmentTrait{
     public $active  = "";
     public $time  = "";
     public $status  = "";
+    public $transfer  = "";
 }
 
 class Shipment
@@ -48,9 +50,11 @@ class ShipmentSchema implements \ModelInterface {
 }
 
 class ShipmentView extends Shipment {
+    public $branch_name = "branches.name as branch_name";
     public function __construct()
     {
         $this->id = "shipments.id";
+        $this->branch_id = "shipments.branch_id";
         $this->name = "shipments.name";
         $this->tracking_number = "shipments.tracking_number";
         $this->cnf_cost = "shipments.cnf_cost";
@@ -66,6 +70,7 @@ class ShipmentView extends Shipment {
         $this->other_cost = "shipments.other_cost";
         $this->active = "shipments.active";
         $this->time = "shipments.time";
+        $this->transfer = "shipments.transfer";
     }
 }
 
@@ -76,12 +81,13 @@ class ShipmentDataTableView extends Shipment {
         $this->id = "shipments.id";
         $this->active = "shipments.active";
         $this->time = "shipments.time";
+        $this->transfer = "shipments.transfer";
 
 
     }
 }
 
-class ShipmentPropertyView extends Shipment {
+class ShipmentPropertyView extends ShipmentView {
     public $items = true;
 
 }

@@ -11,9 +11,9 @@ namespace App\ShipmentItem\Model;
 trait ShipmentItemTrait{
     public $id = "";
     public $shipment_id = "";
-    public $branch_item_id = "";
-    public $branch_item_size_id = "";
-    public $branch_item_inventory_type_id = "";
+    public $item_id = "";
+    public $size_id = "";
+    public $inventory_type_id = "";
     public $unit_id = "";
     public $ctn_number = "";
     public $shipping_mark = "";
@@ -49,10 +49,10 @@ class ShipmentItemView extends ShipmentItem {
     public function __construct()
     {
         $this->shipment_id = "shipment_items.shipment_id";
-        $this->branch_item_id = "shipment_items.branch_item_id";
+        $this->item_id = "shipment_items.id";
         $this->quantity = "shipment_items.quantity";
-        $this->branch_item_size_id = "shipment_items.branch_item_size_id";
-        $this->branch_item_inventory_type_id = "shipment_items.branch_item_inventory_type_id";
+        $this->size_id = "shipment_items.size_id";
+        $this->inventory_type_id = "shipment_items.inventory_type_id";
         $this->unit_id = "shipment_items.unit_id";
         $this->ctn_number = "shipment_items.ctn_number";
         $this->shipping_mark = "shipment_items.shipping_mark";

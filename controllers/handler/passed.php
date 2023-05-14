@@ -620,6 +620,10 @@
         function add_shipment(){
             return (new Shipment())->add()->conclusion();
         }
+        function shipment_transfer(){
+            return (new ShipmentTransfer())->transfer()->conclusion();
+        }
+
 
         function import_courier(){
             return (new CourierAutoTransaction())->import()->conclusion();

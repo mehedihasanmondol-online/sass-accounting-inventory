@@ -835,6 +835,7 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+
         elseif ($table_name == "primary_accounts"){
             $request_instance = new PrimaryAccount();
             $result = $request_instance->delete($id)->conclusion();
@@ -855,6 +856,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "shipments"){
+            $request_instance = new Shipment();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
         return $result;

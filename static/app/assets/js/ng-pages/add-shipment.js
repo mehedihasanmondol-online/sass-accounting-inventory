@@ -20,8 +20,8 @@ app.register.controller("add_shipment",['$scope','$http','$rootScope','service',
                                     altair_uikit.reinitialize_grid_margin();
                                     Models.init_requirement();
 
-                                    Models.branch_item_finder($http,$rootScope,{
-                                        key_name:"branch_item",
+                                    Models.item_finder($http,$rootScope,{
+                                        key_name:"only_item",
                                         dropDownAnimation:true,
                                     });
 

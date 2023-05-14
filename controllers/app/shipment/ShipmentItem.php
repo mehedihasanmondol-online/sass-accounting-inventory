@@ -56,14 +56,14 @@ class ShipmentItem
         $columns = $this->assistant->crud->columns_by_model(new \App\ShipmentItem\Model\ShipmentItemDataTableView());
 
 
-        $sql = " 
-        left join branch_items on branch_items.branch_item_id = shipment_items.branch_item_id 
-        left join items on items.item_id = branch_items.item_id 
+        $sql = " left join shipments on shipments.id = shipment_items.shipment_id 
+        left join items on items.item_id = shipment_items.item_id 
         ";
 
-        $sql .= "where  shipment_items.active != :delete ";
+        $sql .= "where  shipment_items.active != :delete and shipments.transfer = :pending ";
         $data = array(
             ":delete" => 2,
+            ":pending" => 0,
         );
         if ($shipment_id){
             $sql .= " and shipment_items.shipment_id = :shipment_id ";

@@ -1069,7 +1069,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:0,
                                     render:function (data,d,row_data) {
-                                        return "<a href='shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                        if (Number(row_data.transfer)){
+                                            return "<a href='shipment-to-invoice/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                        }
+                                        else{
+                                            return "<a href='shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                        }
                                     },
                                     orderable:false
                                 },
@@ -1099,6 +1104,48 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
                             $scope.query_data = {
+
+                            };
+                            $scope.page_title = "Shipment items";
+                            $scope.collection_name = "shipment_items";
+
+                            $scope.columnDefs = [
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"ctn_number",
+                                    name:"CTN"
+                                },
+                                {
+                                    label:"shipping_mark",
+                                    name:"Shipping mark"
+                                },
+                                {
+                                    label:"item_name",
+                                    name:"Item"
+                                },
+                                {
+                                    label:"quantity",
+                                    name:"Quantity"
+                                },
+                                {
+                                    label:"weight",
+                                    name:"Weight"
+                                },
+                                {
+                                    label:"cmb",
+                                    name:"CMB"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "shipment-to-invoice"){
+
+
+
+                            $scope.query_data = {
                                 shipment_id:$routeParams.id,
                                 include_ids:function () {
                                     let checked_ids = [];
@@ -1113,9 +1160,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             };
                             $scope.page_title = "Shipment items";
                             $scope.collection_name = "shipment_items";
-                            Models.request_sender($http,"get","get_shipment_name",function (response) {
-                                $scope.page_title += " of "+response.data;
-                            },["'"+$routeParams.id+"'"]);
 
                             $scope.columnDefs = [
                                 {
@@ -1167,6 +1211,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+
 
 
 
@@ -2575,6 +2620,31 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         }
 
                                     }
+                                    else if (page_name === "shipment"){
+                                        Models.request_sender($http,"get","get_shipment_basic",function (response) {
+                                            $scope.page_title = "Shipment items of "+response.data.name;
+
+                                            $("#dt_tableHeeshab_processing").after(Models.compiler($(".shipment-calculation-template").html(),response.data));
+                                            Models.branch_finder($http,$rootScope,{
+                                                element:".branch-selectize",
+                                                onInitialize:function (instance) {
+                                                    instance.removeOption(Models.logged_branch_id($rootScope));
+                                                }
+                                            });
+                                            $(".shipment-transfer").click(function () {
+                                                Models.request_sender($http,"post","shipment_transfer",function (response) {
+                                                    if (response.status){
+                                                        Models.notify("Shipment transfer done.");
+                                                        table.draw(false);
+                                                    }
+                                                },[],{
+                                                    form_name:$(this).closest("form")
+                                                })
+                                            });
+                                        },["'"+$routeParams.id+"'"]);
+
+                                    }
+
 
                                 }
                             };
@@ -2603,7 +2673,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         let mark_save_button = $(".mark-save-button").html();
                                         footer_action_column.append(mark_save_button);
                                     }
-                                    else if (page_name === "shipment" ){
+                                    else if (page_name === "shipment-to-invoice" ){
                                         let action_column = container.find("thead tr:first th:last");
                                         let mark_template = $(".shipment-mark-dropdown-action-template").html();
                                         let footer_action_column = container.find("tfoot tr:first th:last");
