@@ -14,6 +14,10 @@ class Shipment
     use \App\Shipment\Model\ShipmentTrait;
 
     public $assigned = 0;
+
+    public $sale = 0;
+    public $profit = 0;
+    public $total_cost = 0;
     public $items = array();
 
     public function __construct($connection = null)
@@ -49,6 +53,14 @@ class Shipment
             $this->local_office_cost = $this->assistant->number->amount($this->local_office_cost, 2);
             $this->local_labor_cost = $this->assistant->number->amount($this->local_labor_cost, 2);
             $this->other_cost = $this->assistant->number->amount($this->other_cost, 2);
+            $this->total_sale = $this->assistant->number->amount($this->total_sale, 2);
+            if ($this->transfer){
+                $this->sale = $this->total_sale;
+                $this->total_cost += $this->cnf_cost + $this->customs_duty_cost + $this->air_freight_cost + $this->lc_charge + $this->lc_value + $this->international_transport_cost + $this->international_warehouse_cost + $this->local_transport_cost + $this->local_office_cost + $this->local_labor_cost + $this->other_cost;
+                $this->profit = $this->assistant->number->amount($this->sale - $this->total_cost);
+            }
+
+
 
 
         }
@@ -105,8 +117,6 @@ class Shipment
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
-        $array_instance = new ArrayAction();
-        $enrolment_data = $requirement['enrolment_data'] ?? 0;
 
         $data_table = new DataTable("shipments");
         try{
@@ -135,6 +145,9 @@ class Shipment
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
 
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
         $debugger->status = 1;
         return $debugger;
 
@@ -202,7 +215,7 @@ class Shipment
 
             // যেহেতু edit request তাই Form data এর মধ্যে ItemSet_id field আছে
             // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['id'] ?? $this->id);
+            $this->update_properties($_REQUEST['id'] ?? $this->id,true);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
@@ -226,7 +239,7 @@ class Shipment
                     )
                 ));
 
-                (new ItemSetUnit($this->assistant->crud->connection))->delete_item_shipment_items($this->id);
+                (new ShipmentItem($this->assistant->crud->connection))->remove_shipment_items($this->id);
                 $this->save_shipment_items();
 
                 $debugger_instance->data['id'] = $this->id;
@@ -258,6 +271,10 @@ class Shipment
             $item_set_unit_instance->shipping_mark = $_REQUEST['shipping_mark'][$index];
             $item_set_unit_instance->weight = $_REQUEST['weight'][$index];
             $item_set_unit_instance->cmb = $_REQUEST['cmb'][$index];
+            $item_set_unit_instance->time = $_REQUEST['time'][$index] ?? '';
+            if (!$item_set_unit_instance->time){
+                $item_set_unit_instance->time = $this->assistant->time->current_time_stamp();
+            }
             $item_set_unit_instance->create();
         }
 
@@ -382,5 +399,37 @@ class Shipment
         }
         return $debugger;
     }
+
+    public function update_status($id){
+        $status = 0;
+        $total_done = (new ShipmentItem($this->assistant->crud->connection))->total_item_by_status($id);
+        $total_pending = (new ShipmentItem($this->assistant->crud->connection))->total_item_by_status($id,0);
+
+        if ( !$total_pending ){
+            $status = 1;
+        }
+        elseif( $total_done ){
+            $status = 3;
+        }
+
+        return $this->assistant->crud->modifier("shipments","where id = :id",array(
+            "updates" => array(
+                "status" => $status
+            ),
+            "condition_data" => array(
+                ":id" => $id
+            ),
+        ));
+    }
+
+    public function update_fields($id,$updates){
+        return $this->assistant->crud->modifier("shipments","where id = :id",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":id" => $id
+            ),
+        ));
+    }
+
 
 }

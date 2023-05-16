@@ -2544,6 +2544,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->shipment){
+            $index = $array_instance->index_number_in_array($list,"link","shipments");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
         if (!$setting_instance->item_set){
             $index = $array_instance->index_number_in_array($list,"link","item-sets");
             if (strlen($index)){

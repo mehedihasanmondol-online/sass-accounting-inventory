@@ -28,6 +28,7 @@ trait ShipmentTrait{
     public $time  = "";
     public $status  = "";
     public $transfer  = "";
+    public $total_sale  = "";
 }
 
 class Shipment
@@ -71,6 +72,8 @@ class ShipmentView extends Shipment {
         $this->active = "shipments.active";
         $this->time = "shipments.time";
         $this->transfer = "shipments.transfer";
+        $this->total_sale = "shipments.total_sale";
+        $this->status = "shipments.status";
     }
 }
 
@@ -82,6 +85,7 @@ class ShipmentDataTableView extends Shipment {
         $this->active = "shipments.active";
         $this->time = "shipments.time";
         $this->transfer = "shipments.transfer";
+        $this->status = "shipments.status";
 
 
     }
@@ -89,5 +93,8 @@ class ShipmentDataTableView extends Shipment {
 
 class ShipmentPropertyView extends ShipmentView {
     public $items = true;
+    public $sale = true;
+    public $profit = true;
+    public $total_cost = true;
 
 }

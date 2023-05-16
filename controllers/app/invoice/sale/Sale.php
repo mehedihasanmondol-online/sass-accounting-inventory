@@ -125,6 +125,15 @@ class Sale
     }
 
 
+    public function total_sale_by_shipment($id){
+        $result = $this->assistant->crud->retriever("invoice_sales","sum(net_payable_amount) as total",
+            "left join documents on documents.document_id = invoice_sales.document_id 
+            where  shipment_id = :shipment_id and documents.active != :delete ",array(
+            ":shipment_id" => $id,
+            ":delete" => 2,
+        ));
+        return $result['total'] ?? 0;
+    }
 
     public function get_user_documents($user_id){
         $debugger = new Debugger();
@@ -984,6 +993,18 @@ class Sale
 
     }
 
+    public function update_shipment(){
+        if ($this->settings->shipment){
+            (new Shipment($this->assistant->crud->connection))->update_status($this->shipment_id);
+            (new Shipment($this->assistant->crud->connection))->update_fields($this->shipment_id,array(
+                "total_sale" => $this->total_sale_by_shipment($this->shipment_id)
+            ));
+        }
+
+    }
+
+
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
@@ -1631,6 +1652,10 @@ class Sale
                 $sale_item_instance->set_quantity = $_REQUEST['item_set_quantity'][$item['set_id']];
             }
 
+            if ($this->settings->shipment){
+                (new ShipmentItem($this->assistant->crud->connection))->update_status($sale_item_instance->shipment_item_row_id);
+            }
+
 
 
 
@@ -1721,6 +1746,7 @@ class Sale
                 //save invoice items information
                 $this->save_sale_items();
 
+                $this->update_shipment();
                 //save invoice items information
                 if ($this->settings->service['active']){
                     $this->save_sale_services();
@@ -2202,6 +2228,9 @@ class Sale
             ":amount" => $amount,
         ));
     }
+
+
+
 
 
 

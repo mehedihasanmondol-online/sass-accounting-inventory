@@ -247,6 +247,11 @@
             $request_instance = new Service();
             return $request_instance->update()->conclusion();
         }
+        function edit_shipment(){
+            $request_instance = new Shipment();
+            return $request_instance->update()->conclusion();
+        }
+
 
 
         function update_accounts_default_map(){

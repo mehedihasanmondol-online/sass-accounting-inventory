@@ -25,8 +25,8 @@ class ShipmentItem
 
     public function get_shipment_items($shipment_row_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ShipmentItem\Model\ShipmentItemView());
-        $sql = " left join branch_items on branch_items.branch_item_id = shipment_items.branch_item_id 
-        left join items on items.item_id = branch_items.item_id 
+        $sql = " 
+        left join items on items.item_id = shipment_items.item_id 
         where shipment_items.shipment_id = :shipment_id";
         $data = array(
             ":shipment_id" => $shipment_row_id,
@@ -35,6 +35,19 @@ class ShipmentItem
         return $this->assistant->crud->retriever("shipment_items",$columns,$sql,$data,true);
 
     }
+
+    public function total_item_by_status($shipment_row_id,$status=1){
+        $sql = " 
+        where shipment_items.shipment_id = :shipment_id and status = :status";
+        $data = array(
+            ":shipment_id" => $shipment_row_id,
+            ":status" => $status,
+        );
+
+        return $this->assistant->crud->data_counter("shipment_items",$sql,$data);
+
+    }
+
 
     public function get_shipment_items_by_ids($shipment_item_row_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\ShipmentItem\Model\ShipmentItemDraftView());
@@ -130,6 +143,10 @@ class ShipmentItem
             }
         }
 
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
+
 
 
         $debugger->status = 1;
@@ -139,9 +156,20 @@ class ShipmentItem
 
 
 
-    public function remove_shipment_items($template_row_id){
-        return $this->assistant->crud->deleter("shipment_items","where template_row_id = :template_row_id",array(
-            ":template_row_id" => $template_row_id
+    public function remove_shipment_items($shipment_id){
+        return $this->assistant->crud->deleter("shipment_items","where shipment_id = :shipment_id",array(
+            ":shipment_id" => $shipment_id
+        ));
+    }
+
+    public function update_status($id,$status=1){
+        return $this->assistant->crud->modifier("shipment_items","where id = :id",array(
+            "updates" => array(
+                "status" => $status
+            ),
+            "condition_data" => array(
+                ":id" => $id
+            ),
         ));
     }
 

@@ -85,6 +85,7 @@ class SettingPropertyView{
     public $cold_storage_report = true;
     public $recaptcha = true;
     public $drop_shipping = true;
+    public $shipment = true;
 }
 
 class BranchSettingPropertyView{

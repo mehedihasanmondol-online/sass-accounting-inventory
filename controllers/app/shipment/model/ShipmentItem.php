@@ -49,7 +49,8 @@ class ShipmentItemView extends ShipmentItem {
     public function __construct()
     {
         $this->shipment_id = "shipment_items.shipment_id";
-        $this->item_id = "shipment_items.id";
+        $this->id = "shipment_items.id";
+        $this->item_id = "shipment_items.item_id";
         $this->quantity = "shipment_items.quantity";
         $this->size_id = "shipment_items.size_id";
         $this->inventory_type_id = "shipment_items.inventory_type_id";
@@ -59,6 +60,7 @@ class ShipmentItemView extends ShipmentItem {
         $this->weight = "shipment_items.weight";
         $this->cmb = "shipment_items.cmb";
         $this->quantity = "shipment_items.quantity";
+        $this->time = "shipment_items.time";
     }
 }
 
@@ -68,7 +70,7 @@ class ShipmentItemDraftView extends ShipmentItem {
     {
         $this->id = "shipment_items.id";
         $this->shipment_id = "shipment_items.shipment_id";
-        $this->item_id = "shipment_items.id";
+        $this->item_id = "shipment_items.item_id";
         $this->quantity = "shipment_items.quantity";
         $this->size_id = "shipment_items.size_id";
         $this->inventory_type_id = "shipment_items.inventory_type_id";

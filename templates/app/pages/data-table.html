@@ -241,8 +241,11 @@
         </div>
     </script>
     <script class="shipment-mark-save-button" type="template">
-        <div>
-            <button class="md-btn shipment-save-marked uk-margin-top ">Make invoice</button>
+        <!--<button  class="md-btn shipment-save-marked uk-margin-top ">Make&nbsp;invoice</button>-->
+        <div class="md-fab-wrapper">
+            <a data-uk-tooltip="" title="Make invoice" class="md-fab md-fab-accent md-fab-wave-light shipment-save-marked" href="#" id="document_add">
+                <i class="material-icons">save</i>
+            </a>
         </div>
     </script>
 
@@ -260,6 +263,12 @@
             <div class="uk-width-medium-4-10"></div>
             <div class="uk-width-medium-5-10">
                 <table class="uk-table">
+                    {{#ifCond  lc_value '>' 0}}
+                    <tr>
+                        <td>LC value:</td>
+                        <td class="uk-text-right">{{readable_number lc_value 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
                     {{#ifCond  cnf_cost '>' 0}}
                     <tr>
                         <td>CNF cost:</td>
@@ -342,6 +351,12 @@
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-5-10">
                 <table class="uk-table">
+                    {{#ifCond  lc_value '>' 0}}
+                    <tr>
+                        <td>LC value:</td>
+                        <td class="uk-text-right">{{readable_number lc_value 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                    </tr>
+                    {{/ifCond}}
                     {{#ifCond  cnf_cost '>' 0}}
                     <tr>
                         <td>CNF cost:</td>
@@ -407,6 +422,31 @@
                 </table>
 
             </div>
+            <div class="uk-width-medium-5-10">
+                <table class="uk-table">
+                    {{#ifCond  total_cost '>' 0}}
+                    <tr>
+                        <td>Total cost:</td>
+                        <td class="uk-text-right">{{readable_number total_cost 1}} {{currency}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+                    <tr>
+                        <td>Sale:</td>
+                        <td class="uk-text-right">{{readable_number sale 1}} {{currency}}</td>
+                    </tr>
+                    {{#ifCond  profit '>' 0}}
+                    <tr>
+                        <td>Profit:</td>
+                        <td class="uk-text-right">{{readable_number profit 1}} {{currency}}</td>
+                    </tr>
+                    {{/ifCond}}
+
+
+
+                </table>
+
+            </div>
 
 
         </div>
@@ -433,7 +473,9 @@
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav uk-nav-dropdown">
                     <li><a  class="allow-offline" href="shipment/{{id}}"><i class="material-icons">find_in_page</i> View</a></li>
+                    {{#ifCond transfer '===' '0'}}
                     <li><a  class="allow-offline" href="edit-shipment/{{id}}"><i class="material-icons">create</i> Edit</a></li>
+                    {{/ifCond}}
                     {{#ifCond logged_user_type '==' 'system_designer'}}
                     <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
                     {{/ifCond}}

@@ -44,6 +44,7 @@ class TableDataDecoder
             "dashboard_only_logged_branch",
             "cold_storage_report",
             "drop_shipping",
+            "shipment",
         );
         $this->json_params = array(
             "footer_mark",

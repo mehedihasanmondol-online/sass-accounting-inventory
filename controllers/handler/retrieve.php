@@ -2335,7 +2335,10 @@
         function shipment_info($id){
             $instance = new Shipment();
             $instance->update_properties($id);
-            return $instance->get_shipment();
+            $response = new Debugger();
+            $response->data = $instance->get_shipment();
+            $response->status = 1;
+            return $response->conclusion();
         }
 
         function get_sale_stickers($document_id){

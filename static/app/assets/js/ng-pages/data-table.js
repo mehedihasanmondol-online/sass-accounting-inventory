@@ -1078,6 +1078,23 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+                                {
+                                    targets:1,
+                                    render:function (data,d,row_data) {
+                                        if (Number(data) === 1){
+                                            return "<span class='uk-badge uk-badge-success'>Done</span>";
+                                        }
+                                        else if (Number(data) === 3){
+                                            return "<span class='uk-badge uk-badge-warning'>Partial</span>";
+                                        }
+
+                                        else{
+                                            return "<span class='uk-badge'>Pending</span>";
+                                        }
+
+
+                                    },
+                                },
 
 
                             ];
@@ -1087,6 +1104,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"name",
                                     name:"Name"
                                 },
+                                {
+                                    label:"status",
+                                    name:"Status"
+                                },
+
                                 {
                                     label:"time",
                                     name:"Time"
@@ -1138,6 +1160,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"cmb",
                                     name:"CMB"
                                 },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
 
                             ];
                         }
@@ -1169,6 +1196,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+                                {
+                                    targets:6,
+                                    render:function (data,d,row_data) {
+                                        if (Number(data)){
+                                            return "<span class='uk-badge uk-badge-success'>Done</span>";
+                                        }
+                                        else{
+                                            return "<span class='uk-badge'>Pending</span>";
+                                        }
+
+
+                                    },
+                                },
+
 
                             ];
 
@@ -1198,15 +1239,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"CMB"
                                 },
 
-                                // {
-                                //     label:"time",
-                                //     name:"Time"
-                                // },
+                                {
+                                    label:"status",
+                                    name:"Status"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
 
                                 {
                                     label:null,
                                     name:"Action"
                                 },
+
 
                             ];
                         }
@@ -2685,35 +2731,46 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         footer_action_column.append(mark_save_button);
                                     }
                                     else if (page_name === "shipment-to-invoice" ){
-                                        let action_column = container.find("thead tr:first th:last");
-                                        let mark_template = $(".shipment-mark-dropdown-action-template").html();
-                                        let footer_action_column = container.find("tfoot tr:first th:last");
-                                        action_column.html(mark_template);
-                                        footer_action_column.html(mark_template);
-                                        let mark_save_button = $(".shipment-mark-save-button").html();
-                                        footer_action_column.append(mark_save_button);
-                                        altair_md.checkbox_radio();
+                                        Models.request_sender($http,"get","get_shipment_basic",function (response) {
+                                            console.log(response.data)
+                                            if (Number(response.data.status) !== 1) {
+                                                let action_column = container.find("thead tr:first th:last");
+                                                let mark_template = $(".shipment-mark-dropdown-action-template").html();
+                                                let footer_action_column = container.find("tfoot tr:first th:last");
+                                                action_column.html(mark_template);
+                                                footer_action_column.html(mark_template);
+                                                let mark_save_button = $(".shipment-mark-save-button").html();
+                                                footer_action_column.append(mark_save_button);
+                                                altair_md.checkbox_radio();
 
-                                        $('.shipment-mark-checkbox [data-md-icheck]').each(function () {
-                                            $(this).on('ifChanged', function(event){
-                                                let total_checked = 0;
-                                                $("#dt_tableHeeshab_wrapper tr").each(function () {
-                                                    if ($(this).find('.shipment-mark-checkbox [data-md-icheck]').prop("checked")) {
-                                                        total_checked++;
-                                                    }
+                                                $('.shipment-mark-checkbox [data-md-icheck]').each(function () {
+                                                    $(this).on('ifChanged', function(event){
+                                                        let total_checked = 0;
+                                                        $("#dt_tableHeeshab_wrapper tr").each(function () {
+                                                            if ($(this).find('.shipment-mark-checkbox [data-md-icheck]').prop("checked")) {
+                                                                total_checked++;
+                                                            }
+                                                        });
+
+                                                        if ($("#dt_tableHeeshab_wrapper tbody tr").length === total_checked){
+                                                            $(".shipment-unmark-all").removeClass("uk-hidden");
+                                                            $(".shipment-mark-all").addClass("uk-hidden");
+                                                        }
+                                                        else{
+                                                            $(".shipment-unmark-all").addClass("uk-hidden");
+                                                            $(".shipment-mark-all").removeClass("uk-hidden");
+                                                        }
+
+                                                    });
                                                 });
 
-                                                if ($("#dt_tableHeeshab_wrapper tbody tr").length === total_checked){
-                                                    $(".shipment-unmark-all").removeClass("uk-hidden");
-                                                    $(".shipment-mark-all").addClass("uk-hidden");
-                                                }
-                                                else{
-                                                    $(".shipment-unmark-all").addClass("uk-hidden");
-                                                    $(".shipment-mark-all").removeClass("uk-hidden");
-                                                }
+                                            }
+                                            else{
+                                                table.column(-1).visible(false);
+                                            }
 
-                                            });
-                                        });
+                                        },["'"+$routeParams.id+"'"]);
+                                        
 
                                     }
 
