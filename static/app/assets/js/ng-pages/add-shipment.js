@@ -23,6 +23,7 @@ app.register.controller("add_shipment",['$scope','$http','$rootScope','service',
                                     Models.item_finder($http,$rootScope,{
                                         key_name:"only_item",
                                         dropDownAnimation:true,
+                                        create:true,
                                         onChange:function (value,instance) {
                                             $(instance.$input).closest(".form_section").find("input[name='unit_id[]']").val(0);
                                             let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{value});

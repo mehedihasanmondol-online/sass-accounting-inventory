@@ -46,6 +46,7 @@ app.register.controller("edit_shipment",['$scope','$http','$rootScope','service'
                                     }
                                     Models.item_finder($http,$rootScope,{
                                         key_name:"only_item",
+                                        create:true,
                                         dropDownAnimation:true,
                                         onChange:function (value,instance) {
                                             $(instance.$input).closest(".form_section").find("input[name='unit_id[]']").val(0);

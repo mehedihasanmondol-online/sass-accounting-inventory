@@ -649,6 +649,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
 
 
     let default_options = {
+        create:null,
         key_name:null,
         parent_ids:[],
         element:".item-finder,.item-selectize",
@@ -675,6 +676,42 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         $rootScope[default_options.key_name] = {
             items:[],
             skip:[]
+        };
+    }
+
+    let create = false;
+    if (default_options.create){
+        create = function(input) {
+            let instance = this;
+            let new_item = Models.demo_item();
+            new_item.name = input;
+            new_item.label = input;
+            new_item.value = input;
+            new_item.created = true;
+            new_item.branch_item_id = input;
+            let other = {
+                data:{
+                    item_name:input,
+                    selling_price:0,
+                    purchase_price:0,
+                    item_unit:"Pcs",
+                    category_id:0,
+                    vat:0,
+                    vat_type:'flat',
+                    model_number:input,
+
+                }
+            };
+            Models.request_sender($http,"post","add_item_from_document",function (new_item_response) {
+                if (new_item_response.status){
+                    new_item_response.data.name = new_item_response.data.name;
+                    new_item_response.data.label = new_item_response.data.name;
+                    new_item_response.data.value = new_item_response.data.item_id;
+                    $rootScope[default_options.key_name].items.push(new_item_response.data);
+                    instance.addOption(new_item_response.data);
+                    instance.setValue(new_item_response.data.item_id);
+                }
+            },[],other);
         };
     }
 
@@ -738,6 +775,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
     let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
     Models.custom_selectize(default_options.element,{
         searchField: default_options.searchField,
+        create,
         defaultSearchField:default_options.defaultSearchField,
         onChange:function(value){
             default_options.onChange(value,this);
