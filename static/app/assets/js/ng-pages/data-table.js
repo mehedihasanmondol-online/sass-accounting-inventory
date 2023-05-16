@@ -2732,42 +2732,48 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     }
                                     else if (page_name === "shipment-to-invoice" ){
                                         Models.request_sender($http,"get","get_shipment_basic",function (response) {
-                                            console.log(response.data)
-                                            if (Number(response.data.status) !== 1) {
-                                                let action_column = container.find("thead tr:first th:last");
-                                                let mark_template = $(".shipment-mark-dropdown-action-template").html();
-                                                let footer_action_column = container.find("tfoot tr:first th:last");
-                                                action_column.html(mark_template);
-                                                footer_action_column.html(mark_template);
-                                                let mark_save_button = $(".shipment-mark-save-button").html();
-                                                footer_action_column.append(mark_save_button);
-                                                altair_md.checkbox_radio();
+                                            if (response.data.branch_id === Models.logged_branch_id($rootScope)){
+                                                if (Number(response.data.status) !== 1) {
+                                                    let action_column = container.find("thead tr:first th:last");
+                                                    let mark_template = $(".shipment-mark-dropdown-action-template").html();
+                                                    let footer_action_column = container.find("tfoot tr:first th:last");
+                                                    action_column.html(mark_template);
+                                                    footer_action_column.html(mark_template);
+                                                    let mark_save_button = $(".shipment-mark-save-button").html();
+                                                    footer_action_column.append(mark_save_button);
+                                                    altair_md.checkbox_radio();
 
-                                                $('.shipment-mark-checkbox [data-md-icheck]').each(function () {
-                                                    $(this).on('ifChanged', function(event){
-                                                        let total_checked = 0;
-                                                        $("#dt_tableHeeshab_wrapper tr").each(function () {
-                                                            if ($(this).find('.shipment-mark-checkbox [data-md-icheck]').prop("checked")) {
-                                                                total_checked++;
+                                                    $('.shipment-mark-checkbox [data-md-icheck]').each(function () {
+                                                        $(this).on('ifChanged', function(event){
+                                                            let total_checked = 0;
+                                                            $("#dt_tableHeeshab_wrapper tr").each(function () {
+                                                                if ($(this).find('.shipment-mark-checkbox [data-md-icheck]').prop("checked")) {
+                                                                    total_checked++;
+                                                                }
+                                                            });
+
+                                                            if ($("#dt_tableHeeshab_wrapper tbody tr").length === total_checked){
+                                                                $(".shipment-unmark-all").removeClass("uk-hidden");
+                                                                $(".shipment-mark-all").addClass("uk-hidden");
                                                             }
+                                                            else{
+                                                                $(".shipment-unmark-all").addClass("uk-hidden");
+                                                                $(".shipment-mark-all").removeClass("uk-hidden");
+                                                            }
+
                                                         });
-
-                                                        if ($("#dt_tableHeeshab_wrapper tbody tr").length === total_checked){
-                                                            $(".shipment-unmark-all").removeClass("uk-hidden");
-                                                            $(".shipment-mark-all").addClass("uk-hidden");
-                                                        }
-                                                        else{
-                                                            $(".shipment-unmark-all").addClass("uk-hidden");
-                                                            $(".shipment-mark-all").removeClass("uk-hidden");
-                                                        }
-
                                                     });
-                                                });
+
+                                                }
+                                                else{
+                                                    table.column(-1).visible(false);
+                                                }
 
                                             }
                                             else{
                                                 table.column(-1).visible(false);
                                             }
+
 
                                         },["'"+$routeParams.id+"'"]);
                                         
