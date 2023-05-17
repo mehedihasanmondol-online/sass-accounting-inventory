@@ -947,15 +947,9 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+
                                 {
-                                    targets:2,
-                                    render:function (data) {
-                                       return data.process_status
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:3,
+                                    targets:-3,
                                     render:function (data) {
                                         let html = $(".active-status-action").html() || '';
                                         return Handlebars.compile(html)({
@@ -974,6 +968,18 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
 
+                            let service_setting = Models.software_setting_by_key("service",$rootScope);
+
+                            if (service_setting.process){
+                                $scope.columnDefs.push({
+                                    targets:2,
+                                    render:function (data) {
+                                        return data.process_status
+                                    },
+                                    orderable:false
+                                });
+                            }
+
                             $scope.table_columns_format = [
                                 {
                                     label:"name",
@@ -983,10 +989,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"cost",
                                     name:"Cost"
                                 },
-                                {
+
+
+
+                            ];
+
+                            if (service_setting.process){
+                                $scope.table_columns_format.push({
                                     label:null,
                                     name:"Process status"
-                                },
+                                });
+                            }
+
+                            $scope.table_columns_format = $scope.table_columns_format.concat([
                                 {
                                     label:'active',
                                     name:"Active"
@@ -1003,8 +1018,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:null,
                                     name:"Action"
                                 },
+                            ]);
 
-                            ];
                         }
                         else if (page_name === "item-sets"){
 

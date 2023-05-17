@@ -126,6 +126,7 @@ class Service
             }
             $process_status = join(", ", $process_status_names);
             $debugger->data['data'][$index]['process_status'] = $process_status;
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$service['time']);
             $debugger->data['data'][$index]['cost'] = $this->assistant->number->amount($service['cost'],2);
 
 

@@ -241,18 +241,26 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 else if (form_type === 'service'){
                                     other.form_name = this_form;
                                     let active = 0;
+                                    let process = 0;
                                     let default_process_status = [];
                                     let status = this_form.find("[name='active']").prop("checked");
                                     if (status){
                                         active = 1;
                                     }
+
+                                    status = this_form.find("[name='process']").prop("checked");
+                                    if (status){
+                                        process = 1;
+                                    }
+
                                     let default_status_selectize = Models.get_selectize_instance(this_form.find("[name='service_process_status']"));
                                     if (default_status_selectize){
                                         default_process_status = default_status_selectize.getValue();
                                     }
                                     let obj = {
-                                        default_process_status:default_process_status,
-                                        active:active
+                                        default_process_status,
+                                        active,
+                                        process
                                     };
 
                                     let value = JSON.stringify(obj);

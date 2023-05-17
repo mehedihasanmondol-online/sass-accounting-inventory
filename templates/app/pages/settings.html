@@ -513,6 +513,14 @@
                                     </div>
                                 </div>
                                 <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.service.process" checked data-switchery id="service_process" name="process" value="1">
+                                        <input type="checkbox" ng-if="!software.service.process" data-switchery id="service_process" name="process" value="1">
+                                        <label for="service_process" class="inline-label">Process</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="uk-width-medium-10-10 parsley-row">
                                     <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Default Status">
                                         <select name="service_process_status" multiple>
                                             <option value="">Status</option>

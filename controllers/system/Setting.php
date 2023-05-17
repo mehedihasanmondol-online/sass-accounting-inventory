@@ -87,6 +87,7 @@ class Setting
         );
         $this->service = array(
             "active" => 0,
+            "process" => 0,
             "default_process_status" => array(),
         );
         $this->footer_mark = array(
