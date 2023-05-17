@@ -1132,8 +1132,9 @@
                     <div class="uk-width-medium-2-10 info-buttons uk-text-center">
                         <div class="md-btn-group uk-margin-small-top service-report-view-type" data-uk-button-radio="{target:'.service-btn'}">
                             <button class="md-btn service-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Service</button>
+                            {{#ifCond software_info.service.process '==' 1}}
                             <button class="md-btn service-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process">Process</button>
-
+                            {{/ifCond}}
 
                         </div>
                     </div>
@@ -1154,7 +1155,9 @@
                         <th>Sl</th>
                         <th>Service name</th>
                         <th>Cost</th>
+                        {{#ifCond software_info.service.process '==' 1}}
                         <th>Status</th>
+                        {{/ifCond}}
                     </tr>
                     </thead>
                     <tbody>
@@ -1163,7 +1166,9 @@
                         <td>{{calc @index '+' 1}}. </td>
                         <td>{{name}}</td>
                         <td>{{cost}}</td>
+                        {{#ifCond ../software_info.service.process '==' 1}}
                         <td>{{last_status}}</td>
+                        {{/ifCond}}
                     </tr>
 
                     <tr class="uk-table-middle service-details-view-line uk-hidden">

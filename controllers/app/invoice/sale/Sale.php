@@ -960,7 +960,7 @@ class Sale
             $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
             $change_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
 
-            if ($this->settings->service['active']){
+            if ($this->settings->service['active'] and $this->settings->service['process']){
                 $change_view->process_status_list = (new SaleServiceProcessStatus($this->assistant->crud->connection))->get_sale_service_process_status_list($document_id);
 
             }
