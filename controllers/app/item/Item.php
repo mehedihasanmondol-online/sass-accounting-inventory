@@ -1024,6 +1024,7 @@ class Item
             $columns = array_merge(explode(",",$columns),explode(",",$batch_columns));
             $columns = join(",",$array_instance->remove_empty_elements($columns));
 
+//            $this->assistant->print_line($columns);
         }
 
 
@@ -1152,6 +1153,7 @@ class Item
         $sql .= " $group_by_sql  having total_assigned > 0 ";
 
 
+
         if ($alert_type == 'short' ){
             $sql .= " and total_stock < stock_alert_min ";
 
@@ -1161,13 +1163,24 @@ class Item
 
         }
 
-        if ($amount_type == 'zero'){
-            $sql .= " and total_stock = :zero";
-            $sql_data[':zero'] = 0;
+        if (!$this->item_additional_fields['batch']['active']) {
+
+            if ($amount_type == 'zero') {
+                $sql .= " and total_stock = :zero";
+                $sql_data[':zero'] = 0;
+            } else if ($amount_type == 'without_zero') {
+                $sql .= " and total_stock > :zero";
+                $sql_data[':zero'] = 0;
+            }
         }
-        else if ($amount_type == 'without_zero'){
-            $sql .= " and total_stock > :zero";
-            $sql_data[':zero'] = 0;
+        else{
+            if ($amount_type == 'zero') {
+                $sql .= " and document_base_total_stock = :zero";
+                $sql_data[':zero'] = 0;
+            } else if ($amount_type == 'without_zero') {
+                $sql .= " and document_base_total_stock > :zero";
+                $sql_data[':zero'] = 0;
+            }
         }
 
         if ($limit){

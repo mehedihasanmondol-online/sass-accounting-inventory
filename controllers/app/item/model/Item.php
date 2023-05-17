@@ -282,6 +282,7 @@ class ItemSizeAndInventoryTypeStockValueView extends ItemStockValueCommonField{
 
 class ItemBatchStockValueView extends ItemStockValueCommonField{
     public $total_stock = " case when sum(document_base_stocks.stock) is null then 0 else  sum(document_base_stocks.stock) end as total_stock";
+    public $document_base_total_stock = " case when sum(document_base_stocks.stock) is null then 0 else  sum(document_base_stocks.stock) end as document_base_total_stock";
     public $stock_value = "sum(document_base_stocks.stock * document_base_stocks.rate) as total_stock_value ";
     public $batch_name = "item_batches.batch as batch_name ";
     public $expire_date = "document_base_stocks.expire_date ";
