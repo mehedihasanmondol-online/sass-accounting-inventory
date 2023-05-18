@@ -755,13 +755,18 @@
                                 + {{selected_unit_bonus_quantity}}
                                 {{/ifCond}}
                                 {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
+                                <span class="visible-for-challan-mode uk-float-right uk-hidden line-item-hidden">
+                                        <i class="material-icons md-icon">remove_red_eye</i>
+                                    </span>
                             </td>
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '2'}}
                             <td>
                                 {{quantity}}
-                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}</td>
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
+
+                            </td>
 
 
                             {{/ifCond}}

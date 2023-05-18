@@ -2590,18 +2590,30 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     });
 
                                     /// document-challan-mode
-                                    $("#page_content").on("click",".document-challan-mode.hidden-for-challan-mode",function () {
+                                    $("#page_content").on("click",".document-challan-mode.hidden-for-challan-mode",function (e) {
+                                        e.preventDefault();
+                                        e.stopImmediatePropagation();
                                         $(".hidden-for-challan-mode").addClass("uk-hidden");
                                         $(".visible-for-challan-mode").removeClass("uk-hidden");
                                         $(".print-time-text").removeClass("visible-print");
 
                                     });
-                                    $("#page_content").on("click",".document-challan-mode.visible-for-challan-mode",function () {
+                                    $("#page_content").on("click",".document-challan-mode.visible-for-challan-mode",function (e) {
+                                        e.preventDefault();
+                                        e.stopImmediatePropagation();
                                         $(".hidden-for-challan-mode").removeClass("uk-hidden");
                                         $(".visible-for-challan-mode").addClass("uk-hidden");
                                         $(".print-time-text").addClass("visible-print");
+                                        $("#document_preview tbody tr").removeClass("uk-hidden");
 
                                     });
+                                    $("#page_content").on("click",".line-item-hidden",function (e) {
+                                        e.preventDefault();
+                                        e.stopImmediatePropagation();
+                                        $(this).closest("tr").addClass("uk-hidden");
+
+                                    });
+
 
 
 
