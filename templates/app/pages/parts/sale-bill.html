@@ -1154,7 +1154,7 @@
                     <tr class="uk-text-upper uk-text-bold">
                         <th>Sl</th>
                         <th>Service name</th>
-                        <th>Cost</th>
+                        <th class="uk-text-right">Cost</th>
                         {{#ifCond software_info.service.process '==' 1}}
                         <th>Status</th>
                         {{/ifCond}}
@@ -1165,7 +1165,7 @@
                     <tr class="">
                         <td>{{calc @index '+' 1}}. </td>
                         <td>{{name}}</td>
-                        <td>{{cost}}</td>
+                        <td class="uk-text-right">{{cost}}</td>
                         {{#ifCond ../software_info.service.process '==' 1}}
                         <td>{{last_status}}</td>
                         {{/ifCond}}
@@ -3516,6 +3516,7 @@
                 </div>
                 <div class="uk-width-medium-1-1"></div>
 
+                {{#ifCond software_info.service.process '===' '1'}}
                 <div class="uk-width-medium-7-10 parsley-row new-service-field">
                     <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Process status">
                         <select name="process_status[]" multiple>
@@ -3527,6 +3528,7 @@
                         </span>
                     </div>
                 </div>
+                {{/ifCond}}
 
                 <div class="uk-width-large-2-10 new-service-field parsley-row">
                     <label>Cost</label>
