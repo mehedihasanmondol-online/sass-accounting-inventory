@@ -4174,7 +4174,10 @@ altair_documents  = {
             e.preventDefault();
             e.stopImmediatePropagation();
             let document_id = $(this).attr('data-id');
-            Models.request_sender($http,"get","get_sale_stickers",function (sticker_response) {
+            if ($scope.doc_type === "invoice"){
+
+            }
+            Models.request_sender($http,"get",($scope.doc_type === "invoice" ? "get_sale_stickers"  : "get_purchase_stickers"),function (sticker_response) {
                 let document_data = {
                     software_info:Models.software_info($scope.root),
                     data:sticker_response.data

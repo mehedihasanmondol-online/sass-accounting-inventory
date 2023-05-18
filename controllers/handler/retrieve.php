@@ -2344,6 +2344,10 @@
         function get_sale_stickers($document_id){
             return (new Sale())->get_sale_stickers($document_id)->conclusion();
         }
+        function get_purchase_stickers($document_id){
+            return (new Purchase())->get_purchase_stickers($document_id)->conclusion();
+        }
+
         function api_courier_last_status($document_id){
             $response = new Debugger();
             $response->data = (new DeliveryChallan())->courier_info($document_id,true)['last_api_status'];

@@ -85,7 +85,9 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
     public $code = "items.code";
+    public $qrcode = "items.qrcode";
     public $model_number = "items.model_number";
+    public $parts_number = "items.parts_number";
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";

@@ -102,6 +102,48 @@ class Purchase
         return $price;
     }
 
+    public function get_purchase_stickers($document_id){
+        $debugger = new Debugger();
+        try{
+            $document_instance = new Document($this->assistant->crud->connection);
+            $document_instance->update_properties($document_id);
+            $sale_items = (new PurchaseItem($this->assistant->crud->connection))->get_purchase_items($document_id);
+            $encrypt_instance = new EncryptAction();
+            $images = array();
+
+            $file_folder = "uploads/export/qrcode/".(new WebSiteHandShack())->customer_id."/".(new Client())->logged_user_row_id();
+
+            if (file_exists(PROJECT_ROOT.$file_folder)){
+                (new FileAction())->deleteDirectory(PROJECT_ROOT.$file_folder);
+            }
+            $time = $this->assistant->time->current_time_stamp();
+
+            foreach ($sale_items as $item){
+                $images[] = array(
+                    "blob" => $encrypt_instance->qrcode_generator($item['qrcode'],true,300,10,true,0),
+                    "name" => $item['name'],
+                    "quantity" => $item['quantity']." ".$item['unit_name'],
+                    "price" => $item['rate'],
+                    "line_total" => $item['grand_line_total'],
+                    "parts_number" => $item['parts_number'],
+                    "title" => $this->settings->company_name,
+                );
+//                break;
+            }
+
+            $debugger->data = array(
+                "images" => $images,
+                "member_id" => $document_instance->member_id
+            );
+            $debugger->status = 1;
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
     public function get_purchase_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
@@ -117,6 +159,7 @@ class Purchase
         $purchase_document = new \App\Purchase\Model\PurchaseDocumentView();
 
         $this->update_properties($document_id);
+        $this->settings->update_sale_sticker_print_property();
 
         foreach ($this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data) as $key => $value){
             $purchase_document->$key = $value;
@@ -257,6 +300,13 @@ class Purchase
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
 
+            if (!$this->settings->sale_sticker_print ){
+                $document_action_permissions['sticker_print'] = 0;
+            }
+            else if (!$this->assistant->client->logged_user_id() ){
+                $document_action_permissions['sticker_print'] = 0;
+            }
+
 
             foreach ($document_action_permissions as $action => $value){
                 $document_action_instance->$action = $value;
@@ -326,7 +376,11 @@ class Purchase
                 get_object_vars($purchase_document_custom_property_view));
         }
         else{
+            if ($this->assistant->client->logged_user_type() == "vendor"){
+                $document_action_permissions['sticker_print'] = 0;
+            }
             $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($purchase_document->receiver_id,$purchase_document->creator_id,$purchase_document->check_user_id,"",$purchase_document->branch_id);
+
 
             $extra_fields = array(
                 "ctn_number" => "",

@@ -20,5 +20,6 @@ class PurchaseBillOptionSwitch extends \App\Document\Model\DocumentActionSwitch
         $this->return = 1;
         $this->lc = 1;
         $this->drop_shipping = 1;
+        $this->sticker_print = 1;
     }
 }
