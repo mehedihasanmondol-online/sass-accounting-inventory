@@ -139,13 +139,32 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                         Models.image_size_adjustment();
                                         Models.dropify();
-                                        Models.multiple_image_uploader().init({
-                                            minHeight:upload_image_size.height,
-                                            maxHeight:upload_image_size.height,
-                                            minWidth:upload_image_size.width,
-                                            maxWidth:upload_image_size.width,
-                                            message:"Add more images"
-                                        });
+
+                                        if ($scope.ecommerce || $scope.item_additional_fields.extra_image.active) {
+
+                                            Models.multiple_image_uploader().init({
+                                                minHeight: upload_image_size.height,
+                                                maxHeight: upload_image_size.height,
+                                                minWidth: upload_image_size.width,
+                                                maxWidth: upload_image_size.width,
+                                                message: "Add more images"
+                                            });
+                                            $("#page_content").on("click", ".support-document-deleter", function () {
+                                                let target_element = $(this);
+                                                let id = $(this).attr("data-id");
+                                                Models.confirm(function () {
+                                                    Models.request_sender($http, "other", "support_document_deleter", function (data) {
+                                                        if (data.status) {
+                                                            target_element.closest(".support-document-item").remove();
+                                                            if (!$(".support-document-item").length) {
+                                                                $(".support-document-heading").after('<div class="uk-badge uk-badge-warning  uk-margin-bottom">Empty</div>');
+                                                            }
+                                                        }
+                                                    }, ["'" + id + "'"]);
+                                                });
+
+                                            });
+                                        }
 
                                         if ($scope.ecommerce){
                                             let editor = Models.ck_editor_init();
@@ -190,21 +209,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 $(".item-video").attr("src",url);
                                             });
 
-                                            $("#page_content").on("click",".support-document-deleter",function () {
-                                                let target_element = $(this);
-                                                let id = $(this).attr("data-id");
-                                                Models.confirm(function () {
-                                                    Models.request_sender($http,"other","support_document_deleter",function (data) {
-                                                        if (data.status){
-                                                            target_element.closest(".support-document-item").remove();
-                                                            if (!$(".support-document-item").length){
-                                                                $(".support-document-heading").after('<div class="uk-badge uk-badge-warning  uk-margin-bottom">Empty</div>');
-                                                            }
-                                                        }
-                                                    },["'"+id+"'"]);
-                                                });
 
-                                            });
                                         }
 
 

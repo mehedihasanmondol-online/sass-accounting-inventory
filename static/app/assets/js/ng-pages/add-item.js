@@ -61,11 +61,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                 $(".image-messages .height").text(upload_image_size.height);
                                 Models.dropify();
 
-                                if ($scope.ecommerce){
-                                    $("#page_content").on("keyup",".item-video-field",function () {
-                                        let url = "https://www.youtube.com/embed/"+$(this).val();
-                                        $(".item-video").attr("src",url);
-                                    });
+                                if ($scope.ecommerce || $scope.item_additional_fields.extra_image.active){
                                     Models.multiple_image_uploader().init({
                                         minHeight:upload_image_size.height,
                                         maxHeight:upload_image_size.height,
@@ -73,6 +69,13 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                         maxWidth:upload_image_size.width,
                                         message:"Add more images"
                                     });
+                                }
+                                if ($scope.ecommerce){
+                                    $("#page_content").on("keyup",".item-video-field",function () {
+                                        let url = "https://www.youtube.com/embed/"+$(this).val();
+                                        $(".item-video").attr("src",url);
+                                    });
+
 
                                     let editor = Models.ck_editor_init();
                                     editor.init({

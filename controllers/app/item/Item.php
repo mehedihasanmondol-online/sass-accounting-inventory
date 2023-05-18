@@ -1303,7 +1303,7 @@ class Item
                     $this->save_rack();
                 }
 
-                if ($this->settings->ecommerce){
+                if ($this->settings->ecommerce || $this->settings->item_additional_fields['extra_image']['active']){
                     // save more image preview
                     $image_upload = $this->save_images("images",$this->item_id,"Item preview");
                     if (!$image_upload->status){
@@ -1427,7 +1427,8 @@ class Item
                 }
 
 
-                if ($this->settings->ecommerce){
+                if ($this->settings->ecommerce || $this->settings->item_additional_fields['extra_image']['active']){
+
                     // save more image preview
                     $image_upload = $this->save_images("images",$this->item_id,"Item preview");
                     if (!$image_upload->status){

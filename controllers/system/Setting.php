@@ -310,6 +310,14 @@ class Setting
                 "selectize_view" => 0,
                 "document_view" => 0,
             ),
+            "extra_image" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+                "selectize_view" => 0,
+                "document_view" => 0,
+            ),
+
 
 
 
