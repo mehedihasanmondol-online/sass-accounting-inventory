@@ -2341,6 +2341,32 @@
             return $response->conclusion();
         }
 
+        function generate_challan_id(){
+            $document_instance = new Document();
+            $document_info = $document_instance->create_document(1,3,$document_instance->assistant->client->logged_branch_id(),'');
+            $response = new Debugger();
+
+            $document_type_option = $document_instance->document_type_option_info(1,3);
+
+            $response->data = $document_type_option->type_option_name." ".$document_info->member_id;
+
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
+        function user_last_price($user_id,$branch_item_id){
+            $instance = new UserLastPrice();
+            $instance->update_properties($user_id,$branch_item_id);
+            $response = new Debugger();
+            if ($instance->assigned){
+                $response->data = $instance->price;
+                $response->status = 1;
+            }
+            return $response->conclusion();
+        }
+
+
+
         function get_sale_stickers($document_id){
             return (new Sale())->get_sale_stickers($document_id)->conclusion();
         }

@@ -1362,6 +1362,20 @@ altair_documents  = {
 
                                         Models.put_data_in_service($scope,item_info,this_service,function () {
                                             setTimeout(function () {
+
+                                                if ($scope.document_sub_type === "sale"){
+                                                    if (Models.software_setting_by_key("invoice_optional_inputs",$scope.root).last_price_recommendation && !Models.fast_sale_mode()){
+                                                        Models.request_sender($http,"get","user_last_price",function (last_price_response) {
+                                                            if (last_price_response.status){
+                                                                this_service.find("[name='rate[]']").val(last_price_response.data);
+                                                                Models.update_inputs();
+
+                                                            }
+                                                        },["'"+$(".user-selector").val()+"'","'"+value+"'"]);
+                                                    }
+
+                                                }
+
                                                 if (value !== ""){
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }

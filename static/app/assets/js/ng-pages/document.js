@@ -2593,14 +2593,26 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $("#page_content").on("click",".document-challan-mode.hidden-for-challan-mode",function (e) {
                                         e.preventDefault();
                                         e.stopImmediatePropagation();
-                                        $(".hidden-for-challan-mode").addClass("uk-hidden");
-                                        $(".visible-for-challan-mode").removeClass("uk-hidden");
-                                        $(".print-time-text").removeClass("visible-print");
+
+                                        Models.request_sender($http,"get","generate_challan_id",function (response) {
+                                            $("#dummy_document_name").remove();
+                                            if (response.status){
+                                                $("#document_name").addClass("uk-hidden");
+                                                $("#document_name").after("<h3 class=\"md-card-toolbar-heading-text large\" id=\"dummy_document_name\">\n" +
+                                                    response.data+
+                                                    "        </h3>");
+                                                $(".hidden-for-challan-mode").addClass("uk-hidden");
+                                                $(".visible-for-challan-mode").removeClass("uk-hidden");
+                                                $(".print-time-text").removeClass("visible-print");
+                                            }
+                                        })
 
                                     });
                                     $("#page_content").on("click",".document-challan-mode.visible-for-challan-mode",function (e) {
                                         e.preventDefault();
                                         e.stopImmediatePropagation();
+                                        $("#dummy_document_name").remove();
+                                        $("#document_name").removeClass("uk-hidden");
                                         $(".hidden-for-challan-mode").removeClass("uk-hidden");
                                         $(".visible-for-challan-mode").addClass("uk-hidden");
                                         $(".print-time-text").addClass("visible-print");

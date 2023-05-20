@@ -1332,82 +1332,11 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
 
 
     let selected_user_id = $(".user-selector").val();
-    // if(Models.connection){
-    //     if (selected_user_id !== ""){
-    //         Models.get_document_save_users($scope.root,function (users) {
-    //             console.log('lsdkfjd');
-    //             let selected_user = Models.filter_in_array(users,{user_id:selected_user_id});
-    //             if (selected_user){
-    //                 let user_wise_data = selected_user.user_wise_data;
-    //                 let item = Models.filter_in_array(user_wise_data,{item_id:item_id});
-    //                 if (item){
-    //
-    //                     let item_info = item.item_info;
-    //                     let user_wise_rate = item_info.rate;
-    //                     let user_wise_commission = item_info.commission;
-    //                     let user_wise_quantity = item_info.quantity;
-    //                     let user_wise_unit_id = item_info.unit_id;
-    //                     if (bangla_switch){
-    //                         user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
-    //                         user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
-    //                         user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
-    //                     }
-    //                     if (!offer_price){
-    //                         rate = user_wise_rate;
-    //                     }
-    //                     commission = user_wise_commission;
-    //
-    //                     let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
-    //                     unit_selectize.setValue(user_wise_unit_id);
-    //                     rate_input.val(rate);
-    //
-    //                 }
-    //                 else{
-    //                     Models.request_sender($scope.http,"get","user_wise_item",function (response) {
-    //
-    //                         if (response.item_id !== undefined){
-    //                             let item_info = response.item_info;
-    //                             let user_wise_rate = item_info.rate;
-    //                             let user_wise_commission = item_info.commission;
-    //                             let user_wise_quantity = item_info.quantity;
-    //                             let user_wise_unit_id = item_info.unit_id;
-    //                             if (bangla_switch){
-    //                                 user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
-    //                                 user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
-    //                                 user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
-    //                             }
-    //
-    //                             if (!offer_price){
-    //                                 rate = user_wise_rate;
-    //                             }
-    //
-    //                             commission = user_wise_commission;
-    //
-    //                             let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
-    //                             unit_selectize.setValue(user_wise_unit_id);
-    //                             // quantity_input.val(user_wise_quantity);
-    //
-    //                             commission_input.val(user_wise_commission);
-    //                             rate_input.val(rate);
-    //
-    //                             // append new item info
-    //                             let index_of_user = Models.index_number(users,"user_id",selected_user_id);
-    //                             if (index_of_user !== -1){
-    //                                 $scope.root.document_save_users[index_of_user].user_wise_data.push(response);
-    //
-    //                             }
-    //
-    //                         }
-    //                     },["'"+selected_user_id+"'","'"+item_id+"'","'"+$scope.doc_type+"'"]);
-    //                 }
-    //             }
-    //         })
-    //     }
-    // }
 
     rate_input.val(rate);
     commission_input.val(commission);
     vat_input.val(vat);
+
 
     if ($scope.item_additional_fields.batch.active && $scope.document_sub_type === 'purchase'){
         if (Number(data.expire_day)){

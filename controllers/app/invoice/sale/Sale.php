@@ -1656,6 +1656,13 @@ class Sale
                 (new ShipmentItem($this->assistant->crud->connection))->update_status($sale_item_instance->shipment_item_row_id);
             }
 
+            if ($this->settings->invoice_optional_inputs['last_price_recommendation']){
+                $last_price = (new UserLastPrice());
+                $last_price->update_properties($this->receiver_id,$sale_item_instance->branch_item_id);
+                $last_price->price = $item['rate'];
+                $last_price->update();
+
+            }
 
 
 

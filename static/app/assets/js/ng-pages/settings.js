@@ -462,6 +462,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let ecommerce_courier = 0;
                                     let po_number = 0;
                                     let challan_mode = 0;
+                                    let last_price_recommendation = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -484,6 +485,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#challan_mode").prop("checked")){
                                         challan_mode = 1;
                                     }
+                                    if (this_form.find("input#last_price_recommendation").prop("checked")){
+                                        last_price_recommendation = 1;
+                                    }
+
 
                                     if (this_form.find("input#vat_type_invoice").prop("checked")){
                                         vat_type = 'invoice';
@@ -497,6 +502,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         ecommerce_courier:ecommerce_courier,
                                         vat_type:vat_type,
                                         po_number:po_number,
+                                        last_price_recommendation:last_price_recommendation,
                                         challan_mode:challan_mode
                                     };
 

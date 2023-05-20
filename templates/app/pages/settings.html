@@ -367,6 +367,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_mode == 0" data-switchery id="challan_mode" name="challan_mode" value="1">
                                         <label for="challan_mode" class="inline-label">Invoice challan print</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.last_price_recommendation == 1" checked data-switchery id="last_price_recommendation" name="last_price_recommendation" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.last_price_recommendation == 0" data-switchery id="last_price_recommendation" name="last_price_recommendation" value="1">
+                                        <label for="last_price_recommendation" class="inline-label">Last price recommendation</label>
+                                    </div>
+
                                     
                                     
 
@@ -1696,7 +1702,7 @@
             </div>
         </div>
         <!--- Drop shipping-->
-        <div  data-uk-filter="extra,item,item prince field" ng-if="is_main_domain">
+        <div  data-uk-filter="extra,drop shipping" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">
                 <div class="md-card-content truncate-text">
                     Drop shipping
@@ -1726,7 +1732,7 @@
             </div>
         </div>
         <!--- Shipment -->
-        <div  data-uk-filter="extra,item,item prince field" ng-if="is_main_domain">
+        <div  data-uk-filter="extra,shipment stock" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">
                 <div class="md-card-content truncate-text">
                     Shipment stock
@@ -1755,6 +1761,7 @@
                 </div>
             </div>
         </div>
+
 
         
 
