@@ -21,6 +21,7 @@ trait VoucherTrait{
     public $memo_number = "";
     public $reference_profile_id = "";
     public $reference_document_id = "";
+    public $extra_data = "";
 }
 
 class Voucher
@@ -56,6 +57,7 @@ class VoucherView extends Voucher {
         $this->total_paid_amount = "receipts.total_paid_amount";
         $this->note = "receipts.note";
         $this->reference_profile_id = "receipts.reference_profile_id";
+        $this->extra_data = "receipts.extra_data";
 
 
     }

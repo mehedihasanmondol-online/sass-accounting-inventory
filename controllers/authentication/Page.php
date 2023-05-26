@@ -42,6 +42,7 @@ class Page
         "invoice/quotation",
         "bill/purchase",
         "order-proceed",
+        "receipt/collection_from_recharge",
     );
 
     public $insufficient_balance_pages = array(

@@ -83,5 +83,14 @@ class OTPToken
 
     }
 
+    public function delete_multiple($category,$min_expire_time){
+        return $this->assistant->crud->deleter("otp_tokens","where category = :category and expire < :current_time",array(
+            ":current_time" => $min_expire_time,
+            ":category" => $category,
+        ));
+
+    }
+
+
 
 }

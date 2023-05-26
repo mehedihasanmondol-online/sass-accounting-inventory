@@ -15,6 +15,7 @@ class OnlineReceiptCollection
     public $response_url = "";
     public $amount = "";
     public $document_id = "";
+    public $auto_transaction_mode = "";
 
     public function __construct($connection = null)
     {
@@ -49,9 +50,12 @@ class OnlineReceiptCollection
         $this->response_url = $_REQUEST['response_url'] ?? $this->response_url;
         $this->amount = $_REQUEST['amount'] ?? $this->amount;
         $this->referrer_user_id = $_REQUEST['referrer_user_id'] ?? $this->referrer_user_id;
+        $this->auto_transaction_mode = $_REQUEST['auto_transaction_mode'] ?? $this->auto_transaction_mode;
 
         $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->online_payment_branch_name);
         $this->assistant->client->set_logged_branch($default_branch['branch_id'] ?? '');
+
+
         return true;
     }
 
@@ -120,20 +124,24 @@ class OnlineReceiptCollection
                     $receipt = $this->add_receipt();
                     if ($receipt->status){
                         $debugger->data = $receipt->data;
-                        $payment = $this->add_payment();
-                        if (!$payment->status){
-                            $debugger->merge_issues_from_other($payment);
-                        }
-                        else{
-                            /// app reference commission distribution
-                            if (($payment->payment_status ?? 0) == 1){
-                                $receipt = $this->add_commission_receipt();
-                                if (!$receipt->status){
-                                    $debugger->merge_issues_from_other($receipt);
-                                }
-                            }
+                        if (!$this->auto_transaction_mode){
 
+                            $payment = $this->add_payment();
+                            if (!$payment->status){
+                                $debugger->merge_issues_from_other($payment);
+                            }
+                            else{
+                                /// app reference commission distribution
+                                if (($payment->payment_status ?? 0) == 1){
+                                    $receipt = $this->add_commission_receipt();
+                                    if (!$receipt->status){
+                                        $debugger->merge_issues_from_other($receipt);
+                                    }
+                                }
+
+                            }
                         }
+
                     }
                     else{
                         $debugger->merge_issues_from_other($receipt);

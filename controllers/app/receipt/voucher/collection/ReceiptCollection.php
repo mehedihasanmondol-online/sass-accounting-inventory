@@ -215,8 +215,9 @@ class ReceiptCollection
             ":type_option" => $this->document_type_option_id,
         );
         if ($document_id){
-            $sql .= ' and receipts.document_id = :document_id ';
+            $sql .= ' and (receipts.document_id = :document_id or documents.member_id = :member_id)';
             $data[':document_id'] = $document_id;
+            $data[':member_id'] = $document_id;
         }
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
@@ -407,6 +408,19 @@ class ReceiptCollection
         $this->reference_document_id = $_REQUEST['reference_document_id'] ?? $this->reference_document_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+
+        $extra_data = array();
+
+        if (isset($_REQUEST['online_image_url'])){
+            $extra_data['online_image_url'] = $_REQUEST['online_image_url'];
+        }
+
+        if (isset($_REQUEST['response_url'])){
+            $extra_data['response_url'] = $_REQUEST['response_url'];
+        }
+
+        $this->extra_data = json_encode($extra_data);
+
 
         return true;
     }

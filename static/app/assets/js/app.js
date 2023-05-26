@@ -495,6 +495,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "invoice/quotation",
         "bill/purchase",
         "order-proceed",
+        "receipt/collection_from_recharge",
     ];
     public_pages = public_pages.concat(non_requirement_pages);
     let branch_less_pages = [

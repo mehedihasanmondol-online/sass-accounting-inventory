@@ -52,6 +52,12 @@ $close_window = 0;
             $payment_instance->update_properties($_REQUEST['paymentID']);
             $_REQUEST['bank_id'] = $payment_instance->bank_id;
 
+            $OTPToken = new OTPToken($payment_instance->assistant->crud->connection);
+            $OTPToken->update_properties("payment_api_token",$payment_instance->document_id);
+            if ($OTPToken->assigned){
+                $_SESSION['payment_token'] = json_decode($OTPToken->token,true);
+            }
+
             /// if api type is shurjopay
             /// then generate status query param manually
             if (isset($_REQUEST['order_id'])){
@@ -81,7 +87,7 @@ $close_window = 0;
             $page_messages = array(
                     "success" => "Payment done",
                     "failure" => "Payment failed",
-                    "invalid" => "invalid Id",
+                    "invalid" => "Invalid Id",
                     "already_paid" => "Already paid",
                     "cancel" => "Payment canceled",
                     "unwanted" => "Unwanted failed"
@@ -108,6 +114,7 @@ $close_window = 0;
                         }
                         else{
                             $payment_instance->assistant->print_array($payment->conclusion());
+                            $close_window = 1;
                         }
                     }
                     else{

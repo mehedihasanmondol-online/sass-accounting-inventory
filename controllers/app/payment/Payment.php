@@ -414,6 +414,12 @@ class Payment
                 throw new Exception("You have a pending request");
             }
 
+            if ($information_instance->extra_data){
+                $extra_data = json_decode($information_instance->extra_data,true);
+                $this->response_url = $extra_data['response_url'] ?? $this->response_url;
+            }
+
+
         }
         elseif ($this->payment_document_info->type_option == 50){/// receipt payment of recharge
             $information_instance = new ReceiptExpenseOfRecharge($this->assistant->crud->connection);
@@ -1352,21 +1358,23 @@ class Payment
 
                     $this->update_properties($this->document_id);
 
-                    if ($this->request_to_response_url()){
-                        //// receipt commission distribution when recharge receipt paid
-                        $customer_instance = new Customer($this->assistant->crud->connection);
-                        $customer_instance->update_config_properties($this->receiver_id);
-                        $referrer_commission = new OnlineReceiptCollection($this->assistant->crud->connection);
-                        $referrer_commission->amount = $this->amount;
-                        $referrer_commission->referrer_user_id = $customer_instance->sale_person;
-                        $_REQUEST['receiver_id'] = $referrer_commission->referrer_user_id;
-                        $_REQUEST['issue_date'] = date("Y-m-d");
-                        $commission_create = $referrer_commission->add_commission_receipt();
+                    $this->request_to_response_url();
 
-                        if (!$commission_create->status){
-                            throw new Exception("Recharge commission distribution failed");
-                        }
-                    }
+//                    if ($this->request_to_response_url()){
+//                        //// receipt commission distribution when recharge receipt paid
+////                        $customer_instance = new Customer($this->assistant->crud->connection);
+////                        $customer_instance->update_config_properties($this->receiver_id);
+////                        $referrer_commission = new OnlineReceiptCollection($this->assistant->crud->connection);
+////                        $referrer_commission->amount = $this->amount;
+////                        $referrer_commission->referrer_user_id = $customer_instance->sale_person;
+////                        $_REQUEST['receiver_id'] = $referrer_commission->referrer_user_id;
+////                        $_REQUEST['issue_date'] = date("Y-m-d");
+////                        $commission_create = $referrer_commission->add_commission_receipt();
+////
+////                        if (!$commission_create->status){
+////                            throw new Exception("Recharge commission distribution failed");
+////                        }
+//                    }
 
                     $this->assign_payment_status();
 
@@ -1402,6 +1410,20 @@ class Payment
 
     public function request_to_response_url(){
         if ($this->response_url){
+            //// receipt commission distribution when recharge receipt paid
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_config_properties($this->receiver_id);
+            $referrer_commission = new OnlineReceiptCollection($this->assistant->crud->connection);
+            $referrer_commission->amount = $this->amount;
+            $referrer_commission->referrer_user_id = $customer_instance->sale_person;
+            $_REQUEST['receiver_id'] = $referrer_commission->referrer_user_id;
+            $_REQUEST['issue_date'] = date("Y-m-d");
+            $commission_create = $referrer_commission->add_commission_receipt();
+
+            if (!$commission_create->status){
+                throw new Exception("Recharge commission distribution failed");
+            }
+
             $curl = curl_init();
             curl_setopt($curl, CURLOPT_URL, $this->response_url);
             curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
@@ -1414,6 +1436,9 @@ class Payment
             if (!$status){
                 throw new Exception("Errors from invoice package set");
             }
+
+
+
 
         }
         return true;
