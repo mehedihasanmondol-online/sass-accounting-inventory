@@ -145,7 +145,9 @@ class ReceiptCollection
             if ($this->document_type_option_id == 29){
                 $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
             }
-            $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
+            if ($this->assistant->client->logged_user_id()) {
+                $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
 
 
             $remain_adjustments = (new AdvancePaymentAdjustment($this->assistant->crud->connection))->get_remain_adjustments($document_id);

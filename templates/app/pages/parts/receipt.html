@@ -188,6 +188,11 @@
                     <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
                     <div class="payment-form uk-hidden"></div>
                     {{/if}}
+                    {{#if public_payment_switch}}
+                    <h3 class="heading_b uk-hidden auto-transaction-payment-methods-heading">Pay with</h3>
+                    <div class="auto-transaction-payment-methods"></div>
+                    {{/if}}
+
                     <div class="uk-margin-top">
                     {{#if remain_adjustment_amount}}
                     <button class="md-btn md-btn-flat-primary md-btn-mini hidden-print adjustment-payment-adjustment">

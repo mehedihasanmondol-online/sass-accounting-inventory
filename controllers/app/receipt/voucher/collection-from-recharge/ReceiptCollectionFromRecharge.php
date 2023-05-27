@@ -46,6 +46,12 @@ class ReceiptCollectionFromRecharge extends ReceiptCollection
 
     public function get_receipt_document($document_id){
         $document = parent::get_receipt_document($document_id);
+
+        if ($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()){
+            $document['public_payment_switch'] = $document['payment_amount'] > 0 ? 1 : 0;
+            $document['document_type_option_name'] = "Recharge";
+        }
+
         foreach ($document['items'] as $index => $item){
             $document['items'][$index]['account_name'] = "Invoice balance recharge";
         }
