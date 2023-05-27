@@ -101,6 +101,10 @@ $close_window = 0;
                         $_REQUEST['document_id'] = $payment_instance->document_id;
                         $_REQUEST['amount'] = $payment_instance->amount;
                         $_REQUEST['note'] = "From auto transaction";
+                        if (isset($execute_payment->data['payerReference'])){
+                            $_REQUEST['note'] = "Account number: ".$execute_payment->data['payerReference'];
+                        }
+
                         $_REQUEST['transaction_number'] = $execute_payment->data['trxID'] ?? '';
 
                         /// below actions execute by new db connection

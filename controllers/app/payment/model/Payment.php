@@ -102,6 +102,8 @@ class PaymentRecordView extends Payment {
 
         $this->document_id = "payments.document_id";
         $this->amount = "payments.amount";
+        $this->note = "payments.note";
+        $this->transaction_number = "payments.transaction_number";
         $this->time = "documents.time";
     }
 }

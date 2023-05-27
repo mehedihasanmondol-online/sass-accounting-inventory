@@ -50,6 +50,14 @@ class ReceiptCollectionFromRecharge extends ReceiptCollection
         if ($this->assistant->client->logged_user_type() == "customer" or !$this->assistant->client->logged_user_type()){
             $document['public_payment_switch'] = $document['payment_amount'] > 0 ? 1 : 0;
             $document['document_type_option_name'] = "Recharge";
+
+            $payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
+
+            if ($payments){
+                $document['note'] .= " Payment by ".$payments[0]['account_name'].". ". $payments[0]['note'].".";
+                $document['note'] .= " Transaction ID: ".$payments[0]['transaction_number'];
+            }
+
         }
 
         foreach ($document['items'] as $index => $item){
