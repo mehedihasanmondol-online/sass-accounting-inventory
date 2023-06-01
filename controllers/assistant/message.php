@@ -92,16 +92,16 @@ class Message
             "message" => "Success",
             "errorCode" => 1,
         );
-//        $user_id = "page71";
-//        $password = "Page71123";
-//        if ((new Server())->is_online_host()){
-//            $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
-//            $server_response=file_get_contents($url);
-//            $server_response=json_decode($server_response,true);
-//            if ($server_response){
-//                $result = array_merge($result,$server_response);
-//            }
-//        }
+        $user_id = "page71";
+        $password = "Page71123";
+        if ((new Server())->is_online_host()){
+            $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
+            $server_response=file_get_contents($url);
+            $server_response=json_decode($server_response,true);
+            if ($server_response){
+                $result = array_merge($result,$server_response);
+            }
+        }
         return $result;
 
     }
@@ -133,6 +133,13 @@ class Message
             $message_queue_instance->expire_time = $message_queue_instance->assistant->time->next_time(0,0,$settings->sms_expiration_minute,"Y-m-d H:i:s",$message_queue_instance->assistant->time->current_time_stamp());
             $message_queue_instance->create();
 
+            //// message send by sms api
+            $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
+            $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
+
+            if (!$result['isError']){
+                $message_queue_instance->queue_delivered($message_queue_instance->id);
+            }
 
         }
 

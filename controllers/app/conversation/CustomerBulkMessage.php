@@ -172,6 +172,7 @@ class CustomerBulkMessage
             try{
                 $this->send_push_pull_notifications();
                 (new PushPullQueueHandler())->execute();
+                (new TextMessageQueueHandler())->execute();
             }catch (Exception $exception){
 
             }

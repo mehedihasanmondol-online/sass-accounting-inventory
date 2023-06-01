@@ -959,20 +959,20 @@ class Payment
 
 
                 /// mobile number text message
-                $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
-                $text_message_sender_instance->template = $setting_instance->customer_bulk_message_templates[$template_key];
-
-                $text_message_sender_instance->company_name = $system_notification_params_instance->company_name;
-                $text_message_sender_instance->document_member_id = $system_notification_params_instance->document_member_id;
-                $text_message_sender_instance->user_name = $system_notification_params_instance->user_name;
-                $text_message_sender_instance->user_type = $system_notification_params_instance->user_type;
-                $text_message_sender_instance->mobile = $system_notification_params_instance->mobile;
-                $text_message_sender_instance->status = $system_notification_params_instance->status;
-                $text_message_sender_instance->total_amount = $system_notification_params_instance->total_amount;
-                $text_message_sender_instance->due_amount = $system_notification_params_instance->due_amount;;
-                $text_message_sender_instance->document_preview_link = $preview_link;
-                $text_message_sender_instance->issue_date = $system_notification_params_instance->issue_date;
-                $text_message_sender_instance->send($profile_instance->mobile);
+//                $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+//                $text_message_sender_instance->template = $setting_instance->customer_bulk_message_templates[$template_key];
+//
+//                $text_message_sender_instance->company_name = $system_notification_params_instance->company_name;
+//                $text_message_sender_instance->document_member_id = $system_notification_params_instance->document_member_id;
+//                $text_message_sender_instance->user_name = $system_notification_params_instance->user_name;
+//                $text_message_sender_instance->user_type = $system_notification_params_instance->user_type;
+//                $text_message_sender_instance->mobile = $system_notification_params_instance->mobile;
+//                $text_message_sender_instance->status = $system_notification_params_instance->status;
+//                $text_message_sender_instance->total_amount = $system_notification_params_instance->total_amount;
+//                $text_message_sender_instance->due_amount = $system_notification_params_instance->due_amount;;
+//                $text_message_sender_instance->document_preview_link = $preview_link;
+//                $text_message_sender_instance->issue_date = $system_notification_params_instance->issue_date;
+//                $text_message_sender_instance->send($profile_instance->mobile);
             }
 
 

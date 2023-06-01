@@ -27,10 +27,10 @@ class MessageQueue
 
 
 
-    public function get_undelivered_queue(){
+    public function get_undelivered_queue($limit = 100){
         $columns = $this->assistant->crud->columns_by_model(new System\MessageQueue\Model\MessageQueueView());
         $sql = "
-        where active = :active and freeze = :not_freeze and expire_time >= :current_time limit 100 ";
+        where active = :active and freeze = :not_freeze and expire_time >= :current_time limit $limit ";
 
         $data = $this->assistant->crud->retriever("message_queue",$columns,$sql,array(
             ":active" => 0,
