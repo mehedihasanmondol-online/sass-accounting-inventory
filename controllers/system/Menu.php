@@ -297,6 +297,20 @@ class Menu
             "side_bar_view" => 1
         );
         $list[] = array(
+            "id" => 173,
+            "menu_name" => "SMS template",
+            "parent_id" => 190,
+            "link" => "system-notification-settings",
+            "icon" => "",
+            "active" => 1,
+            "menu_type" => "single",
+            "admin" => 1,
+            "promoter" => 0,
+            "worker" => 0,
+            "system_designer" => 1,
+            "side_bar_view" => 1
+        );
+        $list[] = array(
             "id" => 254,
             "menu_name" => "Database backup",
             "parent_id" => 190,
@@ -310,6 +324,8 @@ class Menu
             "system_designer" => 1,
             "side_bar_view" => 1
         );
+
+
 
 
         // settings wise menu
@@ -2011,20 +2027,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 173,
-                "menu_name" => "SMS template",
-                "parent_id" => 1,
-                "link" => "system-notification-settings",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
             array(
                 "id" => 237,
                 "menu_name" => "Stock increment",
