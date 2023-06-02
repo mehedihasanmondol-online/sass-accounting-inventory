@@ -1426,28 +1426,29 @@ class Sale
                     $pricing_rule_instance->update_properties($rule_area['rule_id']);
                     if ($pricing_rule_instance->assign){
                         foreach ($this->items as $item_info){
-                            $quantity = $item_info['flat_quantity'];
-                            $courier_unit = round($item_info['weight_per_unit'] * $quantity,2);
-                            $total_weight += $courier_unit;
-                            $rule_found = false;
-
-                            foreach($pricing_rule_instance->rule_items as $rule_item){
-                                if ($courier_unit <= $rule_item['unit']){
-                                    $total_transport_cost += $rule_item['rate'];
-                                    $rule_found = true;
-                                    break;
-                                }
-
-                            }
-                            if(!$rule_found){
-                                $last_rule = $pricing_rule_instance->rule_items[count($pricing_rule_instance->rule_items) - 1];
-                                $total_transport_cost += $last_rule['rate'];
-                            }
+                            $total_weight += $item_info['weight_per_unit'] * $item_info['flat_quantity'] + $item_info['bonus_quantity'];
                         }
                     }
                     else{
                         throw new Exception("Pricing rule info not found");
                     }
+
+                    $rule_found = false;
+
+                    foreach($pricing_rule_instance->rule_items as $rule_item){
+                        if ($total_weight <= $rule_item['unit']){
+                            $total_transport_cost += $rule_item['rate'];
+                            $rule_found = true;
+                            break;
+                        }
+
+                    }
+
+                    if(!$rule_found){
+                        $last_rule = $pricing_rule_instance->rule_items[count($pricing_rule_instance->rule_items) - 1];
+                        $total_transport_cost += $last_rule['rate'];
+                    }
+
                 }
                 else{
                     throw new Exception("Rule area info not found");

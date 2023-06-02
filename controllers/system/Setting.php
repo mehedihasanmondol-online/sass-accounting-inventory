@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 17.5;
+    public $appVersion = 17.6;
 
 
     public $title = "digitCare ERP";
@@ -57,6 +57,7 @@ class Setting
     public $recaptcha = array();
     public $dbid = array();
     public $sms_expiration_minute = 5;
+    public $sms_gateway = 0;
     public $app_balance_view = 1;
     public $item_warranty = 0;
     public $sale_sticker_print = 0;

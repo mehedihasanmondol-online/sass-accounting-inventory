@@ -45,6 +45,7 @@ class TableDataDecoder
             "cold_storage_report",
             "drop_shipping",
             "shipment",
+            "sms_gateway",
         );
         $this->json_params = array(
             "footer_mark",

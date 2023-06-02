@@ -452,29 +452,31 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
 Models.courier_charge_calculation = function($rootScope){
     /// courier charge calculation
     let total_transport_cost = 0;
+    let courier_unit = 0;
     let courier_instance = Models.get_selectize_instance(".courier-selectize");
     if (courier_instance){
         let rules = $(courier_instance.$input).data("rules");
         if (rules !== undefined && rules.length){
 
             for (let item of $rootScope.cart){
-                let courier_unit = item.weight_per_unit * (item.flat_quantity + Number(item.bonus_quantity));
-                let rule_found = false;
+                courier_unit += item.weight_per_unit * (item.flat_quantity + Number(item.bonus_quantity));
 
-                for(let rule_item of rules){
-                    if (courier_unit <= rule_item.unit){
-                        total_transport_cost += Number(rule_item.rate);
-                        rule_found = true;
-                        break;
-                    }
+            }
 
-                }
-                if(!rule_found){
-                    let last_rule = rules[rules.length - 1];
-                    total_transport_cost += Number(last_rule.rate);
+            let rule_found = false;
+
+            for(let rule_item of rules){
+                if (courier_unit <= rule_item.unit){
+                    total_transport_cost += Number(rule_item.rate);
+                    rule_found = true;
+                    break;
                 }
 
+            }
 
+            if(!rule_found){
+                let last_rule = rules[rules.length - 1];
+                total_transport_cost += Number(last_rule.rate);
             }
 
 

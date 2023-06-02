@@ -133,13 +133,16 @@ class Message
             $message_queue_instance->expire_time = $message_queue_instance->assistant->time->next_time(0,0,$settings->sms_expiration_minute,"Y-m-d H:i:s",$message_queue_instance->assistant->time->current_time_stamp());
             $message_queue_instance->create();
 
-            //// message send by sms api
-            $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
-            $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
+            if ($settings->sms_gateway){
+                //// message send by sms api
+                $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
+                $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
 
-            if (!$result['isError']){
-                $message_queue_instance->queue_delivered($message_queue_instance->id);
+                if (!$result['isError']){
+                    $message_queue_instance->queue_delivered($message_queue_instance->id);
+                }
             }
+
 
         }
 
