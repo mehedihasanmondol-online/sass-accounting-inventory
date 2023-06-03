@@ -51,7 +51,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 <div class="error_page_content">
     <div class="uk-width-8-10 uk-container-center">
         <p class="uk-text-large">
-            <a class="md-btn md-btn-primary" href="<?php echo (new Server())->site_protocol()."://".$setting_instance->assistant->client->main_domain() ?>/login">Login</a>  for recharge
+            <a class="md-btn md-btn-primary" href="<?php echo (new Server())->site_protocol()."://".$setting_instance->assistant->client->main_domain() ?>/login">Login</a>  if you want to pay through Bkash
         </p>
         <p class="uk-text-large">
             If necessary, Please contact <a href="https://digit.care">digitCare</a>  administrator <a href="tel:01312345652">01312345652</a>
