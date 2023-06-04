@@ -101,6 +101,7 @@ class Message
             if ($server_response){
                 $result = array_merge($result,$server_response);
             }
+
         }
         return $result;
 
@@ -140,7 +141,13 @@ class Message
 
                 if (!$result['isError']){
                     $message_queue_instance->queue_delivered($message_queue_instance->id);
+
+                    if ((new AppENV())->S_MODE){
+                        (new WebSiteHandShack())->decrement_app_sms_balance();
+                    }
                 }
+
+
             }
 
 
