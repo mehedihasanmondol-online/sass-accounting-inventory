@@ -18,6 +18,7 @@ app.register.controller("app_activation",['$scope','$http','$rootScope','service
             if (response.status){
                 $scope.balance = response.data;
                 $scope.balance.invoice_balance_expire_text = moment($scope.balance.invoice_balance_expire).format('MMMM Do YYYY, h:mm:ss a');
+                $scope.balance.sms_balance_expire_text = moment($scope.balance.sms_balance_expire).format('MMMM Do YYYY, h:mm:ss a');
 
 
                 Models.request_sender($http,"other","domain_payment_address",function (response) {

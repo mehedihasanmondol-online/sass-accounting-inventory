@@ -8,10 +8,12 @@
 
 class ReceiptCollectionFromRecharge extends ReceiptCollection
 {
+    public $package_type = "invoice";
     public function __construct($connection = null)
     {
         parent::__construct($connection);
         $this->document_type_option_id = 49;
+        $this->package_type = $_REQUEST['package_type'] ?? $this->package_type;
     }
     public function form_item_data_collection(){
         $this->account_ids = $_REQUEST['account_id'] ?? array();
@@ -36,7 +38,7 @@ class ReceiptCollectionFromRecharge extends ReceiptCollection
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry(126,$this->receiver_id,'',$item['amount'],"Invoice balance recharge",'',$this->reference_profile_id,0);
+            $accounts_manager_instance->add_registry(126,$this->receiver_id,'',$item['amount'],($this->package_type == "invoice" ? "Invoice" : "SMS")." balance recharge",'',$this->reference_profile_id,0);
 
 
         }
