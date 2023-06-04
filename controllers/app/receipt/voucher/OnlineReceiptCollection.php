@@ -16,6 +16,7 @@ class OnlineReceiptCollection
     public $amount = "";
     public $document_id = "";
     public $auto_transaction_mode = "";
+    public $package_type = "invoice";
 
     public function __construct($connection = null)
     {
@@ -55,6 +56,8 @@ class OnlineReceiptCollection
         $default_branch = (new Branch($this->assistant->crud->connection))->default_branch((new Branch($this->assistant->crud->connection))->online_payment_branch_name);
         $this->assistant->client->set_logged_branch($default_branch['branch_id'] ?? '');
 
+        $this->package_type = $_REQUEST['package_type'] ?? $this->package_type;
+
 
         return true;
     }
@@ -62,6 +65,9 @@ class OnlineReceiptCollection
     public function add_receipt(){
         $_REQUEST['issue_date'] = date("Y-m-d");
         $_REQUEST['account_id'] = array(152847);
+        if ($this->package_type == "sms"){
+            $_REQUEST['account_id'] = array(152849);
+        }
         $_REQUEST['amount'] = array($this->amount);
 
         $receipt_instance = new ReceiptCollectionFromRecharge($this->assistant->crud->connection);

@@ -63,7 +63,7 @@ class ReceiptCollectionFromRecharge extends ReceiptCollection
         }
 
         foreach ($document['items'] as $index => $item){
-            $document['items'][$index]['account_name'] = "Invoice balance recharge";
+            $document['items'][$index]['account_name'] = ($item['account_id'] == 152847 ? "Invoice" : "SMS")." balance recharge";
         }
         return $document;
     }
