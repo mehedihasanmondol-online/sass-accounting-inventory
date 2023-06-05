@@ -40,6 +40,11 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
         $scope.page_title = "Add new Warehouse";
         $scope.type = $routeParams.type;
     }
+    else if ($routeParams.type === "project"){
+        $scope.page_title = "Add new Project";
+        $scope.type = $routeParams.type;
+    }
+
 
     Models.dropify_resource(function () {
         $scope.$applyAsync(function () {

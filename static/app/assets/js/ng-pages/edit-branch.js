@@ -45,6 +45,10 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                 else if ($scope.type === "showroom"){
                     $scope.page_title = "Edit showroom";
                 }
+                else if ($scope.type === "project"){
+                    $scope.page_title = "Edit project";
+                }
+
 
 
                 let branch_id = $routeParams.branch_id;

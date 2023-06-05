@@ -35,6 +35,11 @@ class Branch
             "label" => "warehouse",
             "name" => "Warehouse",
         ),
+        array(
+            "label" => "project",
+            "name" => "Project",
+        ),
+
 
     );
 

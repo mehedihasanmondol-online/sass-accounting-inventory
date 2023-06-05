@@ -92,6 +92,7 @@ class IdInformation
             "store" =>"033",
             "auditor" =>"034",
             "referrer" =>"035",
+            "project" =>"036",
         );
         if ($type){
             if (isset($data[$type])){
@@ -202,6 +203,7 @@ class IdInformation
             "showroom" =>"S",
             "factory" =>"F",
             "warehouse" =>"W",
+            "project" =>"P",
             "office" =>"O",
             "item" =>"I",
             "doctor" =>"DOC",

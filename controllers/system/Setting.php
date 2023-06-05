@@ -187,7 +187,7 @@ class Setting
 
     function update_branch_types_property(){
         foreach ((new Branch($this->assistant->crud->connection))->branch_types as $branch_type){
-            $this->branch_types[$branch_type['label']] = 1;
+            $this->branch_types[$branch_type['label']] = 0;
         }
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this);
         
