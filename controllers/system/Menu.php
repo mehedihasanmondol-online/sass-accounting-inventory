@@ -331,6 +331,7 @@ class Menu
         // settings wise menu
         $setting_instance->update_property();
         $setting_instance->update_engagement_property();
+        $setting_instance->update_sms_expiration_minute_property();
         $multiple_branch_switch = $setting_instance->multiple_branch;
         if (!$multiple_branch_switch){
 

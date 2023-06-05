@@ -393,7 +393,26 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.previous_page_url = "";
    $rootScope.redirectable_url = "";
    $rootScope.ecommerce_mode = 0;
-   $rootScope.notification_informer = function () {}
+   $rootScope.notification_informer = function ($http,$scope) {
+       if (Models.software_setting_by_key("sms_gateway",$rootScope)){
+           setInterval(function () {
+               if (Models.logged_user_type($rootScope) === "admin" || Models.logged_user_type($rootScope) === "system_designer"){
+                   Models.request_sender($http,"other","sms_balance_expired_soon",function (response) {
+                       if (response.status){
+                           $scope.$applyAsync(function () {
+                               $rootScope.basic_info.sms_balance_expired_soon = response.data;
+                           });
+                       }
+                   },[],{},null,false);
+               }
+
+
+           },5000);
+       }
+
+
+
+   };
    $rootScope.index_resources = {
        nav_url:'templates/app/body-parts/nav.html?version='+AppVersion,
        search_bar_url:'templates/app/body-parts/search-bar.html?version='+AppVersion,
@@ -1286,7 +1305,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     $scope.login_check();
 
                     // get unread notifications
-                    $rootScope.notification_informer($http);
+                    $rootScope.notification_informer($http,$scope);
 
                     $scope.invoice_notice_off = function ($event) {
                         $event.preventDefault();
@@ -1296,7 +1315,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                 $rootScope.basic_info.invoice_balance_expired_soon = 0;
                             }
                         })
-                    }
+                    };
+
 
 
                 });
@@ -1623,8 +1643,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
 
         }
-
-
 
     });
     $scope.$on('$routeChangeSuccess', function($event, next, current) {

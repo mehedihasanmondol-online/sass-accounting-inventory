@@ -45,10 +45,10 @@
                             <div class="uk-width-medium-2-10">
 
                                 <div class="switches " style="margin-top: 40px;">
-                                    <div class="uk-form-row" ng-repeat="template_type in template_types">
+                                    <div class="uk-form-row" ng-repeat="template_type in template_types" style="height: 50px;margin-top: 1px !important;">
                                         <input ng-if="switches[template_type] == 1" type="checkbox" checked data-switchery id="((template_type))" name="((template_type))_switch" value="1">
                                         <input ng-if="switches[template_type] == 0" type="checkbox" data-switchery id="((template_type))" name="((template_type))_switch" value="1">
-                                        <label for="((template_type))_switch" class="inline-label">((template_type | readable_text))</label>
+                                        <label for="((template_type))_switch" class="inline-label"></label>
                                     </div>
                                 </div>
 

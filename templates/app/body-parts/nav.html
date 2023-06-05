@@ -34,6 +34,20 @@
     <i class="material-icons uk-text-danger">lightbulb</i> Invoice balance expired soon
 </a>
 
+<a class="uk-margin-top uk-display-inline-block uk-text-bold uk-text-warning" ng-if="basic_info.sms_balance_expired_soon == 1 && (logged_user_type == 'admin' || logged_user_type == 'system_designer') " href="app-activation">
+    <i class="material-icons uk-text-warning">lightbulb</i> SMS balance expired soon <span class="material-icons" data-ng-click="invoice_notice_off($event)" data-uk-tooltip="" title="Ok for this day">highlight_off</span>
+</a>
+
+
+<a class="uk-margin-top uk-display-inline-block uk-text-bold uk-text-danger" ng-if="basic_info.sms_balance_expired_soon == 2 && (logged_user_type == 'admin' || logged_user_type == 'system_designer') " href="app-activation">
+    <i class="material-icons uk-text-danger">lightbulb</i> SMS balance expired soon
+</a>
+<a class="uk-margin-top uk-display-inline-block uk-text-bold uk-text-danger" ng-if="basic_info.sms_balance_expired_soon == 3 && (logged_user_type == 'admin' || logged_user_type == 'system_designer') " href="app-activation">
+    <i class="material-icons uk-text-danger">lightbulb</i> You haven't any SMS balance.
+</a>
+
+
+
 <span class="uk-margin-top uk-display-inline-block md-color-brown-50 uk-text-bold" ng-if="basic_info.software_info.app_active_status == 3">
     <i class="material-icons md-color-brown-50">lightbulb</i> Suspend domain
 </span>

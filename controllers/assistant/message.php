@@ -118,6 +118,14 @@ class Message
     }
 
     public function send_message($sms,$numbers){
+        $return_data = array(
+            "insertedSmsIds" => 0000,
+            "isError" => false,
+            "message" => "Success",
+            "sms_balance" => 1,
+            "errorCode" => 1,
+        );
+
         /// add message queue
         if (gettype($numbers) !== 'array'){
             $numbers = (new ArrayAction())->remove_empty_elements(explode(",",$numbers));
@@ -143,7 +151,10 @@ class Message
                     $message_queue_instance->queue_delivered($message_queue_instance->id);
 
                     if ((new AppENV())->S_MODE){
-                        (new WebSiteHandShack())->decrement_app_sms_balance();
+                        $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance();
+                        if ($balance_info['status']){
+                            $return_data['sms_balance'] = $balance_info['sms_balance'];
+                        }
                     }
                 }
 
@@ -153,12 +164,7 @@ class Message
 
         }
 
-        return array(
-            "insertedSmsIds" => 0000,
-            "isError" => false,
-            "message" => "Success",
-            "errorCode" => 1,
-        );
+        return $return_data;
 
     }
 }

@@ -2086,3 +2086,6 @@ footer li a {
 	vertical-align: top;
 	line-height: 40px;
 }
+#template_tab_handler li {
+	height: 50px;
+}

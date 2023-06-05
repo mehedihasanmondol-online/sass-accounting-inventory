@@ -48,6 +48,7 @@ class AppRenderRequirement
     public $stock_types = array();
     public $default_branch_names = array();
     public $invoice_balance_expired_soon = 0;
+    public $invoice_sms_balance_expired_soon = 0;
 
     public function __construct($connection=null)
     {
@@ -120,6 +121,7 @@ class AppRenderRequirement
         $setting_instance->update_required_document_property();
         $setting_instance->update_pos_property();
         $setting_instance->update_engagement_property();
+        $setting_instance->update_sms_expiration_minute_property();
         $setting_instance->set_manufacture_item_additional_field();
 
         $this->software_info = $setting_instance->get_setting();
@@ -128,6 +130,7 @@ class AppRenderRequirement
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$setting_instance),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$setting_instance),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$setting_instance),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$setting_instance),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$setting_instance)
         );
 

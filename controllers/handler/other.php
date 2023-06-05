@@ -1124,6 +1124,45 @@ class other{
         return (new WebSiteHandShack())->app_balance();
 
     }
+    public function sms_balance_expired_soon(){
+        $debugger = new Debugger();
+        $sms_balance_expired_soon = 0;
+        if ((new AppENV())->S_MODE){
+
+            $balance_info = (new WebSiteHandShack())->app_balance()['data'];
+            $sms_balance = $balance_info['sms_balance'] ?? 0;
+            $expire_time = $balance_info['sms_balance_expire'] ?? $this->assistant->time->current_time_stamp();
+            if ($expire_time <= $this->assistant->time->current_time_stamp()){
+                $sms_balance = 0;
+            }
+
+
+            if ($balance_info['sms_balance_notified'] != date("Y-m-d") and $sms_balance > 0){
+                if ($this->assistant->time->next_time(-2,0,0,"Y-m-d H:i:s",$expire_time) <= $this->assistant->time->current_time_stamp()){
+                    $sms_balance_expired_soon = 2; //2 is not skipable
+                }
+                else if ($this->assistant->time->next_time(-4,0,0,"Y-m-d H:i:s",$expire_time) <= $this->assistant->time->current_time_stamp()){
+                    $sms_balance_expired_soon = 1;//1 is skipable
+                }
+                else if ($sms_balance < 20){
+                    $sms_balance_expired_soon = 2;//2 is not skipable
+                }
+                else if ($sms_balance < 40){
+                    $sms_balance_expired_soon = 1;//1 is skipable
+                }
+            }
+            elseif(!$sms_balance){
+                $sms_balance_expired_soon = 3;
+            }
+
+        }
+        $debugger->status = 1;
+        $debugger->data = $sms_balance_expired_soon;
+        return $debugger->conclusion();
+
+
+    }
+
     public function invoice_balance_notification_off(){
         return (new WebSiteHandShack())->invoice_balance_notification_off();
 
