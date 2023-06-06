@@ -71,13 +71,64 @@ class CustomerBulkMessage
         }
 
         // mobile number text message
-        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
-        $profiles = (new Profile($this->assistant->crud->connection))->get_profiles_for_text_messages($this->selected_customer_ids);
-        foreach ($profiles as $customer){
+//        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+//        $profiles = (new Profile($this->assistant->crud->connection))->get_profiles_for_text_messages($this->selected_customer_ids);
+//        foreach ($profiles as $customer){
+//
+//            $text_message_sender_instance->template = $this->message;
+//            $text_message_sender_instance->send($customer['mobile']);
+//        }
+//
 
-            $text_message_sender_instance->template = $this->message;
-            $text_message_sender_instance->send($customer['mobile']);
+
+
+        $template_param_instance = new SystemNotificationTemplateParams();
+        foreach ($template_param_instance->get_params() as $key => $value){
+            $template_param_instance->$key = $this->$key;
         }
+
+        $message_instance = new Message($this->assistant->crud->connection);
+        $message = $message_instance->template_render($this->message,$template_param_instance->get_params());
+        $mobile_numbers = array();
+
+        $profiles = (new Profile($this->assistant->crud->connection))->get_profiles_for_text_messages($this->selected_customer_ids);
+
+
+        $balance_info = (new WebSiteHandShack())->app_balance()['data'];
+        $sms_balance = $balance_info['sms_balance'] ?? 0;
+
+        if ($sms_balance < count($profiles)){
+            throw new Exception("Insufficient sms balance");
+        }
+
+        $deliverable_balance = 0;
+        if ($sms_balance > 0){
+            if ($sms_balance > count($profiles)){
+                $deliverable_balance = count($profiles);
+            }
+            else{
+                $deliverable_balance = $sms_balance;
+            }
+
+        }
+
+
+
+        foreach ($profiles as $index => $customer){
+            if ($deliverable_balance < ($index + 1)){
+                break;
+            }
+
+            $mobile_numbers[] = $customer['mobile'];
+        }
+
+        if ((new AppENV())->S_MODE){
+            (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message) / 160) * $deliverable_balance);
+        }
+
+        $message_instance->send_bulk_message($message,$mobile_numbers);
+
+
     }
 
 
@@ -172,7 +223,7 @@ class CustomerBulkMessage
             try{
                 $this->send_push_pull_notifications();
                 (new PushPullQueueHandler())->execute();
-                (new TextMessageQueueHandler())->execute();
+//                (new TextMessageQueueHandler())->execute();
             }catch (Exception $exception){
 
             }

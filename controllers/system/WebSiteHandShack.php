@@ -243,12 +243,12 @@ class WebSiteHandShack
         return $debugger->conclusion();
 
     }
-    public function decrement_app_sms_balance(){
+    public function decrement_app_sms_balance($sms_count){
         $debugger = new Debugger();
         try{
             // Send POST query via cURL
             $curl = curl_init();
-            curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/system/CustomerSMSBalanceDecrement.php?domain='.(new Client())->main_domain());
+            curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/system/CustomerSMSBalanceDecrement.php?domain='.(new Client())->main_domain()."&sms_count=$sms_count");
             curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
             curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
             curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);

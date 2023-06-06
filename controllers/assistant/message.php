@@ -151,7 +151,7 @@ class Message
                     $message_queue_instance->queue_delivered($message_queue_instance->id);
 
                     if ((new AppENV())->S_MODE){
-                        $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance();
+                        $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message_queue_instance->message) / 160));
                         if ($balance_info['status']){
                             $return_data['sms_balance'] = $balance_info['sms_balance'];
                         }
@@ -167,4 +167,32 @@ class Message
         return $return_data;
 
     }
+
+    public function send_bulk_message($sms,$numbers,$data=array()){
+        /// add message queue
+        if (gettype($numbers) !== 'array'){
+            $numbers = (new ArrayAction())->remove_empty_elements(explode(",",$numbers));
+        }
+
+        $message_queue_instance = new MessageQueue();
+        $settings = new Setting($message_queue_instance->assistant->crud->connection);
+        $settings->update_sms_expiration_minute_property();
+
+
+        foreach ($numbers as $number){
+            $message_queue_instance->message = str_replace('&nbsp;', ' ', strip_tags($sms));
+            $message_queue_instance->mobile = $number;
+            $message_queue_instance->expire_time = $message_queue_instance->assistant->time->next_time(0,0,$settings->sms_expiration_minute,"Y-m-d H:i:s",$message_queue_instance->assistant->time->current_time_stamp());
+            $message_queue_instance->institute_id = $data['institute_id'] ?? '';
+            $message_queue_instance->create();
+            $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
+            $message_queue_instance->queue_delivered($message_queue_instance->id);
+
+        }
+
+        return $this->sms_sender($message_queue_instance->message,join(",",$numbers));
+
+
+    }
+
 }
