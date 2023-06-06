@@ -2377,20 +2377,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Promotions";
                             $scope.collection_name = "customer_conversation_bulk";
                             $scope.columnDefs = [
-                                {
-                                    targets: -1,
-                                    render: function (data, type, row) {
-                                        let html = $(".bulk-sms-continue").html();
-                                        let template = data;
-                                        if (html !== undefined) {
-                                            if (row.total_customer !== row.total_push_pull_processed){
-                                                template = Handlebars.compile(html)(row);
-                                            }
-
-                                        }
-                                        return template;
-                                    },
-                                }
+                                // {
+                                //     targets: -1,
+                                //     render: function (data, type, row) {
+                                //         let html = $(".bulk-sms-continue").html();
+                                //         let template = data;
+                                //         if (html !== undefined) {
+                                //             if (row.total_customer !== row.total_push_pull_processed){
+                                //                 template = Handlebars.compile(html)(row);
+                                //             }
+                                //
+                                //         }
+                                //         return template;
+                                //     },
+                                // }
 
                             ];
                             $scope.table_columns_format = [
@@ -2407,28 +2407,28 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Total customer"
                                 },
 
-                                {
-                                    label:"total_push_pull_processed",
-                                    name:"Total processed"
-                                },
-                                {
-                                    label:"total_push_pull_delivered",
-                                    name:"Total delivered"
-                                },
-                                {
-                                    label:"total_seen",
-                                    name:"Total seen"
-                                },
+                                // {
+                                //     label:"total_push_pull_processed",
+                                //     name:"Total processed"
+                                // },
+                                // {
+                                //     label:"total_push_pull_delivered",
+                                //     name:"Total delivered"
+                                // },
+                                // {
+                                //     label:"total_seen",
+                                //     name:"Total seen"
+                                // },
 
 
                                 {
                                     label:"time",
                                     name:"Time"
                                 },
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
+                                // {
+                                //     label:null,
+                                //     name:"Action"
+                                // },
 
                             ];
                         }
