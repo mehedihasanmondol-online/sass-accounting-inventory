@@ -95,9 +95,27 @@ class Message
         $user_id = "page71";
         $password = "Page71123";
         if ((new Server())->is_online_host()){
-            $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
-            $server_response=file_get_contents($url);
-            $server_response=json_decode($server_response,true);
+            // Prepare POST query
+            $postvars = array_merge(array(
+                'userId' => $user_id,
+                'password' => $password,
+                'smsText' => $sms,
+                'commaSeperatedReceiverNumbers' => $numbers,
+            ));
+
+            $postdata = http_build_query($postvars);
+
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, 'https://powersms.banglaphone.net.bd/httpapi/sendsms');
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
+
+            $raw_response = curl_exec($curl);
+            $server_response=json_decode($raw_response,true);
             if ($server_response){
                 $result = array_merge($result,$server_response);
             }

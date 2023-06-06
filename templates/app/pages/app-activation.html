@@ -1,51 +1,54 @@
 <div id="page_content_inner" ng-controller="app_activation">
     <h4>App balance</h4>
-    <div class="md-card">
-        <div class="md-card-content" ng-if="activation_process == 'done'">
-            <div class="uk-margin-large uk-margin-large-top uk-text-center">
-                <div class="uk-margin-bottom">
-                    <span class="uk-alert uk-display-inline-block" ng-if="balance.invoice_balance < 0">You have ((balance.pending_invoice)) Ecommerce sale. </span>
+    <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-medium-1-((basic_info.software_info.sms_gateway | if : '2' : '1'))">
+            <div class="md-card">
+                <div class="md-card-content" ng-if="activation_process == 'done'">
+                    <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                        <div class="uk-margin-bottom">
+                            <span class="uk-alert uk-display-inline-block" ng-if="balance.invoice_balance < 0">You have ((balance.pending_invoice)) Ecommerce sale. </span>
 
+                        </div>
+                        <span class="uk-display-block">Your current invoice balance</span>
+                        <span class="uk-display-block" style="font-size: 40px;">((balance.invoice_balance))</span>
+                        <span >Which is valid till. </span>
+                        <span class="uk-text-success">((balance.invoice_balance_expire_text))</span>
+
+                        <div class="uk-margin-top">
+                            <a href="((payment_address))/invoice" target="_blank" class="md-btn md-btn-success" style="text-transform: initial">Pay through <img src="static/app/assets/icons/payments/bkash-png.png" alt="bkash logo" style="height: 30px;margin-left: 5px;vertical-align: top"></a>
+                        </div>
+
+                    </div>
+                    <div class="uk-margin-large-top uk-text-right uk-text-muted uk-text-small">
+                        Balance updated by ((balance.agent_name))
+                    </div>
                 </div>
-                <span class="uk-display-block">Your current invoice balance</span>
-                <span class="uk-display-block" style="font-size: 40px;">((balance.invoice_balance))</span>
-                <span >Which is valid till. </span>
-                <span class="uk-text-success">((balance.invoice_balance_expire_text))</span>
-
-                <div class="uk-margin-top">
-                    <a href="((payment_address))/invoice" target="_blank" class="md-btn md-btn-success" style="text-transform: initial">Pay through <img src="static/app/assets/icons/payments/bkash-png.png" alt="bkash logo" style="height: 30px;margin-left: 5px;vertical-align: top"></a>
-                </div>
-
             </div>
-            <div class="uk-margin-large-top uk-text-right uk-text-muted uk-text-small">
-                Balance updated by ((balance.agent_name))
+        </div>
+        <div class="uk-width-medium-1-2">
+            <div class="md-card" ng-if="basic_info.software_info.sms_gateway">
+                <div class="md-card-content" ng-if="activation_process == 'done'">
+                    <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                        <span class="uk-display-block">Your current sms balance</span>
+                        <span class="uk-display-block" style="font-size: 40px;">((balance.sms_balance))</span>
+                        <div ng-if="balance.sms_package_id != 0">
+                            <span >Which is valid till. </span>
+                            <span class="uk-text-success">((balance.sms_balance_expire_text))</span>
+                        </div>
+
+
+                        <div class="uk-margin-top">
+                            <a href="((payment_address))/sms" target="_blank" class="md-btn md-btn-success" style="text-transform: initial">Pay through <img src="static/app/assets/icons/payments/bkash-png.png" alt="bkash logo" style="height: 30px;margin-left: 5px;vertical-align: top"></a>
+                        </div>
+
+                    </div>
+                    <div class="uk-margin-large-top uk-text-right uk-text-muted uk-text-small">
+                        Balance updated by ((balance.agent_name))
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-
-    <div class="md-card">
-        <div class="md-card-content" ng-if="activation_process == 'done'">
-            <div class="uk-margin-large uk-margin-large-top uk-text-center">
-                <span class="uk-display-block">Your current sms balance</span>
-                <span class="uk-display-block" style="font-size: 40px;">((balance.sms_balance))</span>
-                <div ng-if="balance.sms_package_id != 0">
-                    <span >Which is valid till. </span>
-                    <span class="uk-text-success">((balance.sms_balance_expire_text))</span>
-                </div>
-
-
-                <div class="uk-margin-top">
-                    <a href="((payment_address))/sms" target="_blank" class="md-btn md-btn-success" style="text-transform: initial">Pay through <img src="static/app/assets/icons/payments/bkash-png.png" alt="bkash logo" style="height: 30px;margin-left: 5px;vertical-align: top"></a>
-                </div>
-
-            </div>
-            <div class="uk-margin-large-top uk-text-right uk-text-muted uk-text-small">
-                Balance updated by ((balance.agent_name))
-            </div>
-        </div>
-    </div>
-
-
 
 </div>
 
