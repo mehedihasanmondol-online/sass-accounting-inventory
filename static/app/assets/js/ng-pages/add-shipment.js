@@ -71,6 +71,7 @@ app.register.controller("add_shipment",['$scope','$http','$rootScope','service',
                                             }
                                         }
                                     });
+                                    row.find('.btnSectionClone').replaceWith('<a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>');
 
                                     altair_uikit.reinitialize_grid_margin();
 
