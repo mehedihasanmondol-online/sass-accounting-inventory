@@ -23,6 +23,8 @@ trait ShipmentItemTrait{
     public $time = "";
     public $active = "";
     public $status = "";
+    public $china_name = "";
+    public $tracking_number = "";
 }
 
 class ShipmentItem
@@ -61,6 +63,8 @@ class ShipmentItemView extends ShipmentItem {
         $this->cmb = "shipment_items.cmb";
         $this->quantity = "shipment_items.quantity";
         $this->time = "shipment_items.time";
+        $this->china_name = "shipment_items.china_name";
+        $this->tracking_number = "shipment_items.tracking_number";
     }
 }
 
@@ -80,6 +84,8 @@ class ShipmentItemDraftView extends ShipmentItem {
         $this->weight = "shipment_items.weight";
         $this->cmb = "shipment_items.cmb";
         $this->quantity = "shipment_items.quantity";
+        $this->china_name = "shipment_items.china_name";
+        $this->tracking_number = "shipment_items.tracking_number";
     }
 }
 
@@ -96,6 +102,8 @@ class ShipmentItemDataTableView extends ShipmentItem {
         $this->cmb = "shipment_items.cmb";
         $this->quantity = "shipment_items.quantity";
         $this->status = "shipment_items.status";
+        $this->tracking_number = "shipment_items.tracking_number";
+        $this->china_name = "shipment_items.china_name";
 
 
     }

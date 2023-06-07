@@ -70,6 +70,20 @@ class Admin extends Profile
     public function get_admin(){
         return $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);
     }
+    public function is_page_component_permitted($part_name){
+        $access_instance = new Access($this->assistant->crud->connection);
+        $accesses = $access_instance->get_accesses($this->assistant->client->logged_user_id(),"permission_part","admin");
+        $components = (new PageComponent($this->assistant->crud->connection))->get_components();
+        $component = (new ArrayAction())->query_in_array($components,array(
+            "label" => $part_name
+        ));
+        $id = $component['id'] ?? 0;
+
+        $permission = (new ArrayAction())->query_in_array($accesses,array(
+            "value" => $id
+        ));
+        return $permission['value'] ?? 0;
+    }
 
     public function get_admins($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

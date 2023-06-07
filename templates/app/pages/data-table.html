@@ -262,6 +262,7 @@
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-4-10"></div>
             <div class="uk-width-medium-5-10">
+                {{#if shipping_advance_fields}}
                 <table class="uk-table">
                     {{#ifCond  lc_value '>' 0}}
                     <tr>
@@ -332,6 +333,7 @@
                     </tr>
                     {{/ifCond}}
                 </table>
+                {{/if}}
                 <form class="shipment-transfer-form uk-margin-large-bottom" data-uk-tooltip="" title="Transfer">
                     <select class="branch-selectize double-selectize-height" name="branch_id">
                         <option value="">Select transfer Branch</option>

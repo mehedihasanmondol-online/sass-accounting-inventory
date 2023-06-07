@@ -1096,16 +1096,24 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:1,
                                     render:function (data,d,row_data) {
-                                        if (Number(data) === 1){
-                                            return "<span class='uk-badge uk-badge-success'>Done</span>";
+                                        if (data === "Booked"){
+                                            return "<span class='uk-badge uk-badge-primary'>"+data+"</span>";
                                         }
-                                        else if (Number(data) === 3){
-                                            return "<span class='uk-badge uk-badge-warning'>Partial</span>";
+                                        else if (data === "Forwarded"){
+                                            return "<span class='uk-badge uk-badge-success'>"+data+"</span>";
+                                        }
+                                        else if (data === "Flight done"){
+                                            return "<span class='uk-badge uk-badge-danger'>"+data+"</span>";
+                                        }
+                                        else if (data === "Released"){
+                                            return "<span class='uk-badge'>"+data+"</span>";
+                                        }
+                                        else if (data === "Ready for D/L"){
+                                            return "<span class='uk-badge uk-badge-warning'>"+data+"</span>";
                                         }
 
-                                        else{
-                                            return "<span class='uk-badge'>Pending</span>";
-                                        }
+
+
 
 
                                     },
@@ -1120,7 +1128,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Name"
                                 },
                                 {
-                                    label:"status",
+                                    label:"status_text",
                                     name:"Status"
                                 },
 
@@ -1164,6 +1172,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item"
                                 },
                                 {
+                                    label:"china_name",
+                                    name:"China name"
+                                },
+
+                                {
                                     label:"quantity",
                                     name:"Quantity"
                                 },
@@ -1175,6 +1188,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"cmb",
                                     name:"CMB"
                                 },
+                                {
+                                    label:"tracking_number",
+                                    name:"Tracking number"
+                                },
+
                                 {
                                     label:"time",
                                     name:"Time"
@@ -2688,6 +2706,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                 $location.path("/shipment-to-invoice/"+$routeParams.id);
                                                 return;
                                             }
+                                            response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".shipment-calculation-template").html(),response.data));
 
                                             Models.branch_finder($http,$rootScope,{

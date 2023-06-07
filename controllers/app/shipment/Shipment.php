@@ -69,6 +69,10 @@ class Shipment
 
         }
 
+        if (!$this->status_text){
+            $this->status_text = "Booked";
+        }
+
         return true;
 
     }
@@ -147,6 +151,7 @@ class Shipment
 
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Booked' : $item['status_text'];
         }
         $debugger->status = 1;
         return $debugger;
@@ -166,6 +171,7 @@ class Shipment
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+            $this->status_text = "Booked";
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
@@ -230,17 +236,38 @@ class Shipment
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-                //update ItemSet
+
+                //update
                 $sql = "where id = :id ";
+                $exclude_fields = array('time');
+                if (!(new Admin($this->assistant->crud->connection))->is_page_component_permitted('shipping_advance_fields') and $this->assistant->client->logged_user_type() == "admin"){
+                    $exclude_fields = array_merge($exclude_fields,array(
+                    "cnf_cost"
+                    ,"customs_duty_cost"
+                    ,"air_freight_cost"
+                    ,"lc_charge"
+                    ,"lc_value"
+                    ,"international_transport_cost"
+                    ,"international_warehouse_cost"
+                    ,"local_transport_cost"
+                    ,"local_office_cost"
+                    ,"local_labor_cost"
+                    ,"other_cost"
+                    ));
+                }
                 $this->assistant->crud->modifier("shipments",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,$exclude_fields),
                     "condition_data" => array(
                         ":id" => $this->id
                     )
                 ));
 
-                (new ShipmentItem($this->assistant->crud->connection))->remove_shipment_items($this->id);
-                $this->save_shipment_items();
+                if($this->status_text == "Booked"){
+                    (new ShipmentItem($this->assistant->crud->connection))->remove_shipment_items($this->id);
+                    $this->save_shipment_items();
+                }
+
+
 
                 $debugger_instance->data['id'] = $this->id;
                 if (!$debugger_instance->issue_found()){
@@ -272,6 +299,8 @@ class Shipment
             $item_set_unit_instance->weight = $_REQUEST['weight'][$index];
             $item_set_unit_instance->cmb = $_REQUEST['cmb'][$index];
             $item_set_unit_instance->time = $_REQUEST['time'][$index] ?? '';
+            $item_set_unit_instance->china_name = $_REQUEST['china_name'][$index] ?? '';
+            $item_set_unit_instance->tracking_number = $_REQUEST['tracking_number'][$index] ?? '';
             if (!$item_set_unit_instance->time){
                 $item_set_unit_instance->time = $this->assistant->time->current_time_stamp();
             }
@@ -344,6 +373,7 @@ class Shipment
         $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
         $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
         $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
+        $this->status_text = $_REQUEST['status_text'] ?? $this->status_text;
 
 
         //// default value 0 assign

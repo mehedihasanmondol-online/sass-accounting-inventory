@@ -43,6 +43,13 @@ class PageComponent
                 "parent_id" => 0,
                 "label" => "chart_of_accounts_settings"
             ),
+            array(
+                "name" => "Shipping advance ",
+                "id" => 4,
+                "parent_id" => 0,
+                "label" => "shipping_advance_fields"
+            ),
+
 
 
         );
