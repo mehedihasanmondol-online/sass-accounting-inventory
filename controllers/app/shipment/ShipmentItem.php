@@ -90,17 +90,15 @@ class ShipmentItem
         left join items on items.item_id = shipment_items.item_id 
         ";
 
-        $sql .= "where  shipment_items.active != :delete and shipments.transfer = :pending ";
+        $sql .= "where  shipment_items.active != :delete and shipments.transfer = :pending and shipment_items.shipment_id = :shipment_id ";
         $data = array(
             ":delete" => 2,
             ":pending" => 0,
+            ":shipment_id" => $shipment_id,
         );
-        if ($shipment_id){
-            $data[':pending'] = 1;
-        }
+
         if ($shipment_to_invoice){
-            $sql .= " and shipment_items.shipment_id = :shipment_id ";
-            $data[':shipment_id'] = $shipment_id;
+            $data[':pending'] = 1;
         }
 
 

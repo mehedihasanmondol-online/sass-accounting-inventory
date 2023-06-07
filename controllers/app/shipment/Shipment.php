@@ -253,6 +253,7 @@ class Shipment
                     ,"local_office_cost"
                     ,"local_labor_cost"
                     ,"other_cost"
+                    ,"status_text"
                     ));
                 }
                 $this->assistant->crud->modifier("shipments",$sql,array(

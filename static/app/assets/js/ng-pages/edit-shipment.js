@@ -101,6 +101,44 @@ app.register.controller("edit_shipment",['$scope','$http','$rootScope','service'
 
                                 });
 
+                                $("#page_content").on("click",".btnSectionCopy",function () {
+                                    let row = $(this).closest(".form_section");
+                                    let clean_row = row.clone();
+                                    clean_row.find("[name='unit_id[]'],[name='time[]']").val("").end();
+                                    clean_row.find(".selectize-control.item-finder").remove().end();
+                                    clean_row.find("select.item-finder").removeClass("selectized");
+                                    let item_id = clean_row.find("select.item-finder").val();
+                                    clean_row.find("select.item-finder").removeAttr("data-default-value");
+                                    clean_row.find("select.item-finder option").val("").text("Item");
+                                    clean_row.addClass('new-copy');
+
+                                    // for (let i=1;i<=Number($(".copy-amount").val());i++){
+                                    //     row.after(clean_row);
+                                    // }
+                                    row.after(clean_row);
+
+                                    Models.item_finder($http,$rootScope,{
+                                        key_name:"only_item",
+                                        create:true,
+                                        dropDownAnimation:true,
+                                        onInitialize:function(instance){
+                                            instance.setValue(item_id);
+                                            // instance.updatePlaceholder("Item");
+                                        },
+                                        onChange:function (value,instance) {
+                                            $(instance.$input).closest(".form_section").find("input[name='unit_id[]']").val(0);
+                                            let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{value});
+                                            if (option){
+                                                $(instance.$input).closest(".form_section").find("input[name='unit_id[]']").val(option.default_unit_id);
+                                            }
+                                        }
+                                    });
+
+                                    altair_uikit.reinitialize_grid_margin();
+
+
+                                });
+
                                 setTimeout(function() {
                                     // reinitialize uikit margin
                                     altair_uikit.reinitialize_grid_margin();

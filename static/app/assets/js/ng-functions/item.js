@@ -660,6 +660,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         inventory_type:null,
         searchField: search_fields,
         defaultSearchField:search_fields,
+        placeholder:"Item",
         onChange:function () {},
         onInitialize:function () {},
         addOptions:function (instance,options) {
@@ -795,12 +796,12 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
                         that.addOption(filter_default);
                         that.setValue(default_value);
 
-                        default_options.onInitialize();
+                        default_options.onInitialize(that);
                     }
                     else{
                         search(that,"",function () {
                             that.setValue(default_value);
-                            default_options.onInitialize();
+                            default_options.onInitialize(that);
                         },default_value,false);
                     }
                 }
@@ -810,7 +811,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
                             if (default_options.set_first && items.length){
                                 that.setValue(items[0].item_id);
                             }
-                            default_options.onInitialize();
+                            default_options.onInitialize(that);
                         },null,false);
 
                     }
@@ -821,7 +822,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
                         if (default_options.set_first && items.length){
                             that.setValue(items[0].item_id);
                         }
-                        default_options.onInitialize();
+                        default_options.onInitialize(that);
                     }
                 }
 

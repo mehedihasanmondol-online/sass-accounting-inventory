@@ -1149,7 +1149,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
                             $scope.query_data = {
-
+                                shipment_id:$routeParams.id,
                             };
                             $scope.page_title = "Shipment items";
                             $scope.collection_name = "shipment_items";

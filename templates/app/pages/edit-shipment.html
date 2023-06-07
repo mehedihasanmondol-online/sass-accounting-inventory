@@ -6,10 +6,15 @@
                         <div class="md-card user_content">
                             <h4 class="heading_c uk-margin-bottom ">Edit item set</h4>
                             <div class="uk-grid" data-uk-grid-margin>
-                                <div class="uk-width-large-1-1 parsley-row">
+                                <div class="uk-width-10-10 parsley-row">
                                     <label>Shipment name</label>
                                     <input class="md-input item-name-field" type="text" name="name" required  value="((shipment.name))">
                                 </div>
+                                <!--<div class="uk-width-1-10 parsley-row">-->
+                                    <!--<label>Copy amount</label>-->
+                                    <!--<input class="md-input copy-amount" type="text" value="1">-->
+                                <!--</div>-->
+
                                 <div class="uk-width-large-1-1 parsley-row items">
                                     <div class="uk-margin-bottom" dynamic-fields-counter="((total_items))" data-dynamic-fields="field_template_modal"></div>
                                     <script id="field_template_modal" type="text/x-handlebars-template">
@@ -26,7 +31,7 @@
                                                             <input name="ctn_number[]" class="md-input" value="{{ctn_number}}">
                                                         </div>
                                                         <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Item" >
-                                                            <select class="item-finder" name="item_id[]" data-default-value="{{item_id}}">
+                                                            <select class="item-finder double-selectize-height" name="item_id[]" data-default-value="{{item_id}}">
                                                                 <option value="">Item</option>
                                                             </select>
                                                         </div>
@@ -64,13 +69,17 @@
 
                                                     </div>
                                                     <span class="uk-input-group-addon">
-                                                                {{#if delete_button}}
-                                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
-                                                                    {{else}}
-                                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                                                        {{#if delete_button}}
+                                                        <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                            {{else}}
+                                                        <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
 
-                                                                    {{/if}}
-                                                            </span>
+                                                            {{/if}}
+                                                        <br>
+                                                        <br>
+                                                        <a href="#" data-uk-tooltip="" title="Copy line" class="btnSectionCopy"><i class="material-icons md-24">content_copy</i></a>
+
+                                                    </span>
 
                                                 </div>
                                                 <hr class="md-hr">
@@ -123,7 +132,7 @@
                                     <input type="text" class="md-input" name="other_cost"  value="((shipment.other_cost))">
                                 </div>
                                 <div class="uk-width-medium-1-1"></div>
-                                <div class="uk-width-medium-1-4 drop-shipping-customer" data-uk-tooltip="" title="Shipment status">
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission" data-uk-tooltip="" title="Shipment status">
                                     <select class="shipment-status-selectize" name="status_text">
                                         <option value="">Status</option>
                                     </select>

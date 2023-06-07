@@ -1418,7 +1418,11 @@
             elseif ($table_name == "shipments"){
                 if ($data_table_request){
                     $request_instance = new Shipment();
-                    $result = $request_instance->data_table_format_list()->data;
+                    $result = $request_instance->data_table_format_list(
+                        array(
+                            "shipment_id" => $query_data['shipment_id'] ?? '',
+                        )
+                    )->data;
                 }
 
 
