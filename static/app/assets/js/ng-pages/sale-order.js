@@ -265,6 +265,9 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                 Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                     call_back(data);
+                                    $timeout(function () {
+                                        altair_uikit.reinitialize_grid_margin();
+                                    })
 
                                 });
                             };

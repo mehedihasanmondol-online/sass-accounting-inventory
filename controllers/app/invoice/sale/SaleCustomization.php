@@ -64,6 +64,11 @@ class SaleCustomization
                 $this->invoice_customer_name = $sale_data['receiver_company_name'];
             }
 
+            if ($sale_instance->settings->invoice_optional_inputs['challan_if_paid'] and $this->invoice_payment_status != 1){
+                $debugger_instance->add_message("Delivery not allow! Because invoice payment pending.");
+            }
+
+
 
             $customization_switch = $sale_data['customization'] ?? 0;
             if (!$customization_switch){

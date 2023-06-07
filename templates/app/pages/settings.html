@@ -372,6 +372,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.last_price_recommendation == 0" data-switchery id="last_price_recommendation" name="last_price_recommendation" value="1">
                                         <label for="last_price_recommendation" class="inline-label">Last price recommendation</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_if_paid == 1" checked data-switchery id="challan_if_paid" name="challan_if_paid" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_if_paid == 0" data-switchery id="challan_if_paid" name="challan_if_paid" value="1">
+                                        <label for="challan_if_paid" class="inline-label">Challan if paid invoice</label>
+                                    </div>
+                                    
 
                                     
                                     

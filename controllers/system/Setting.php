@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 18.2;
+    public $appVersion = 18.3;
 
 
     public $title = "digitCare ERP";
@@ -107,6 +107,7 @@ class Setting
             "po_number" => 0,
             "challan_mode" => 0,
             "last_price_recommendation" => 0,
+            "challan_if_paid" => 0,
         );
 
         $this->recaptcha = array(

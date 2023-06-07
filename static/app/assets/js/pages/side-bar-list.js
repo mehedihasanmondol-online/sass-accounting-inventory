@@ -16,6 +16,13 @@ altair_side_bar_list = {
     onContact:function(){},
     expandDependency:"",
     init: function(options) {
+        // variables
+            $side_bar_list = $('.side_bar_list'),
+            $split_view_btn = $('#side_bar_list_list_split'),
+            $combined_view_btn = $('#side_bar_list_list_combined'),
+            $msg_list = $side_bar_list.find('.md-card-list'),
+            anim_duration = 140;
+
         Object.assign(this,options);
         // split/combined list
         // altair_side_bar_list.list_switch();
