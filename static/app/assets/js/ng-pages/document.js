@@ -105,12 +105,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/undelivery-challan.html',
                                             add_button:false,
                                         },
-                                        {
-                                            type: "invoice",
-                                            option:"draft",
-                                            resource_url:'templates/app/pages/parts/draft-sale-bill.html',
-                                            add_button:false,
-                                        },
+
                                         {
                                             type: "invoice",
                                             option:"quotation",
@@ -400,6 +395,24 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     ];
+
+                                    if (page_name === "requisition"){
+                                        $scope.document_resource.push({
+                                            type: "invoice",
+                                            option:"draft",
+                                            resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                            add_button:true,
+                                        });
+                                    }
+                                    else{
+                                        $scope.document_resource.push({
+                                            type: "invoice",
+                                            option:"draft",
+                                            resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                            add_button:false,
+                                        });
+                                    }
+
 
                                     if (Models.software_setting_by_key("purchase_stock_reconciliation",$rootScope)){
                                         $scope.document_resource.push({
