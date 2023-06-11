@@ -31,7 +31,7 @@
                         <div class="uk-dropdown uk-dropdown-small">
                             <ul class="uk-nav">
                                 <li><a href="store/((store.member_id))">View</a></li>
-                                <li><a href="edit-store/((store.store_id))">Edit</a></li>
+                                <li><a href="edit-store/((store.store_id))((reference_id | if : '/'+reference_id : ''))">Edit</a></li>
                                 <li ng-if="logged_user_type=='system_designer'"><a href="#" data-ng-click="delete( ((store.store_id)) )">Delete</a></li>
                             </ul>
                         </div>

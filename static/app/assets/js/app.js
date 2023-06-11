@@ -108,7 +108,7 @@ var urls = {
     edit_branch:{"url":"/edit-branch/:branch_id","page":"edit-branch"},
 
     add_store:{"url":"/add-store/:reference_id?","page":"add-store"},
-    edit_store:{"url":"/edit-store/:store_id","page":"edit-store"},
+    edit_store:{"url":"/edit-store/:store_id/:reference_id?","page":"edit-store"},
     store:{"url":"/store/:member_id","page":"store"},
 
     edit_show_room:{"url":"/edit-show-room/:show_room_id","page":"edit-show-room"},

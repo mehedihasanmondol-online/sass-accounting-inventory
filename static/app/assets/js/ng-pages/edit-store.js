@@ -3,7 +3,7 @@ app.register.controller("edit_store",['$scope','$http','$rootScope','service','$
     $scope.page_title = "Edit store";
     let latitude = 0;
     let longitude = 0;
-
+    $scope.reference_id = $routeParams.reference_id || null;
     Models.dropify_resource(function () {
         Models.google_map_resource(function () {
             $scope.$applyAsync(function () {
@@ -14,7 +14,7 @@ app.register.controller("edit_store",['$scope','$http','$rootScope','service','$
 
                     // Get profile information
                     Models.request_sender($http,"get","store_info",function (data) {
-                        // console.log(data);
+                        console.log(data);
                         $scope.store = data;
                         $scope.name = data.name;
                         $scope.member_id = data.member_id;
