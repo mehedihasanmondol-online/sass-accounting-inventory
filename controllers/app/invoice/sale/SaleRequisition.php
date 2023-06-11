@@ -107,7 +107,7 @@ class SaleRequisition extends SaleDraft
         ));
 
         if ($filter){
-            $draft_document_custom_property_view->document_type_option_name = $filter['name'];
+            $draft_document_custom_property_view->document_type_option_name = "Requsition";
         }
 
         if ($draft_document->document_id){
