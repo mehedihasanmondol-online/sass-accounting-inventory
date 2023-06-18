@@ -44,7 +44,7 @@ class CronReport
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/advance-due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
                     "day" => "*",
-                    "hour" => 1,
+                    "hour" => 17,
                     "minute" => 1
                 )
 
