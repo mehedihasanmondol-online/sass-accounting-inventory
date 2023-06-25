@@ -39,7 +39,7 @@ class CronReport
             ),
             array(
                 "name" => 'Adv. due reminder',
-                "label" => 'customer_due_balance_reminder',
+                "label" => 'customer_balance_due',
                 "icon" => "<i class='material-icons'>add_alert</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/advance-due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
