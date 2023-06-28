@@ -203,6 +203,18 @@ class Customer extends Profile
         ));
         return true;
     }
+    public function update_notify_date($user_id,$notify_date){
+        $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
+            "updates" => array(
+                "notify_date" => $notify_date
+            ),
+            "condition_data" => array(
+                ":user_id" => $user_id
+            )
+        ));
+        return true;
+    }
+    
 
     public function estimate_customers($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -337,11 +349,14 @@ class Customer extends Profile
             left join payments on payments.document_id = documents.document_id 
                 where 
                 balance_update.accural_balance > :zero_balance and 
-                profiles.active != :delete   ";
+                profiles.active != :delete   
+                and (customers.notify_date <= :current_date) 
+                ";
 
 
         $data = array(
             ":zero_balance" => 0,
+            ":current_date" => date("Y-m-d"),
             ":delete" => 2,
             ":before_week_date" => $before_week_date,
             ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account(),

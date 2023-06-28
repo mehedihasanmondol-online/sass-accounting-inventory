@@ -33,42 +33,45 @@ $skip = 0;
 while (true){
     $customers = $customer_instance->get_advance_due_customers(array(),$limit,$skip);
 
+    $assistant->print_array($customers);
     $skip += $limit;
 
     try{
+
         foreach ($customers as $item){
 
 
-            /// chat head and push pull notification
-            $send_message_instance->message_title = $item['member_id'];
-            $send_message_instance->notification_title = "Due balance Notice";
-            $send_message_instance->message = $setting_instance->customer_bulk_message_templates[$template_key];
-            $send_message_instance->sender = 'support_id';
-            $send_message_instance->receiver = $item['user_id'];
-            $send_message_instance->message_category = "notify";
-            $send_message_instance->icon = $setting_instance->favicon;
+//            /// chat head and push pull notification
+//            $send_message_instance->message_title = $item['member_id'];
+//            $send_message_instance->notification_title = "Due balance Notice";
+//            $send_message_instance->message = $setting_instance->customer_bulk_message_templates[$template_key];
+//            $send_message_instance->sender = 'support_id';
+//            $send_message_instance->receiver = $item['user_id'];
+//            $send_message_instance->message_category = "notify";
+//            $send_message_instance->icon = $setting_instance->favicon;
+//
+//
+//            $template_params_instance->company_name = $setting_instance->company_name;
+//            $template_params_instance->total_amount = $item['total_amount'];
+//            $template_params_instance->due_amount = $item['balance'];
+//            $template_params_instance->user_name = $item['name'];
+//
+//
+//            $send_message_instance->template_render_params = $template_params_instance->get_params();
+//            $send_message_instance->execution();
+//
+//            /// mobile number text message
+//            $text_message_sender_instance->template = $setting_instance->customer_bulk_message_templates[$template_key];
+//            $text_message_sender_instance->company_name = $setting_instance->company_name;
+//            $text_message_sender_instance->user_name = $item['name'];
+//            $text_message_sender_instance->user_type = 'customer';
+//            $text_message_sender_instance->mobile = $item['mobile'];
+//            $text_message_sender_instance->total_amount = $item['total_amount'];
+//            $text_message_sender_instance->due_amount = $item['balance'];
+//            $text_message_sender_instance->issue_date = $assistant->time->text_date_time("", $assistant->time->current_time_stamp());
+//            $text_message_sender_instance->send($item['mobile']);
 
-
-            $template_params_instance->company_name = $setting_instance->company_name;
-            $template_params_instance->total_amount = $item['total_amount'];
-            $template_params_instance->due_amount = $item['balance'];
-            $template_params_instance->user_name = $item['name'];
-
-
-            $send_message_instance->template_render_params = $template_params_instance->get_params();
-            $send_message_instance->execution();
-
-            /// mobile number text message
-            $text_message_sender_instance->template = $setting_instance->customer_bulk_message_templates[$template_key];
-            $text_message_sender_instance->company_name = $setting_instance->company_name;
-            $text_message_sender_instance->user_name = $item['name'];
-            $text_message_sender_instance->user_type = 'customer';
-            $text_message_sender_instance->mobile = $item['mobile'];
-            $text_message_sender_instance->total_amount = $item['total_amount'];
-            $text_message_sender_instance->due_amount = $item['balance'];
-            $text_message_sender_instance->issue_date = $assistant->time->text_date_time("", $assistant->time->current_time_stamp());
-            $text_message_sender_instance->send($item['mobile']);
-
+            $customer_instance->update_notify_date($item['user_id'],$assistant->time->next_time(3,0,0,"Y-m-d",$current_time));
         }
     }catch (Exception $exception){
         $debugger->add_error($exception);
