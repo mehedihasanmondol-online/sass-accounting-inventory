@@ -2093,3 +2093,15 @@ footer li a {
 .qr-code-icon-position{
 	right: 167px !important;
 }
+.item-selectize-image {
+	position: absolute;
+	left: -13px;
+	top: 35px;
+	height: 35px;
+	cursor: pointer;
+	padding: 2px;
+	border-radius: 24px;
+}
+.item-selectize-image:hover {
+	background: mistyrose;
+}

@@ -464,6 +464,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let challan_mode = 0;
                                     let last_price_recommendation = 0;
                                     let challan_if_paid = 0;
+                                    let item_preview = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -492,6 +493,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#challan_if_paid").prop("checked")){
                                         challan_if_paid = 1;
                                     }
+                                    if (this_form.find("input#item_preview").prop("checked")){
+                                        item_preview = 1;
+                                    }
+
 
 
 
@@ -509,6 +514,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         po_number:po_number,
                                         last_price_recommendation:last_price_recommendation,
                                         challan_if_paid:challan_if_paid,
+                                        item_preview:item_preview,
                                         challan_mode:challan_mode
                                     };
 

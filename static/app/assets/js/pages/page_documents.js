@@ -1255,6 +1255,7 @@ altair_documents  = {
                 let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".document-service-inventory-type"));
                 let new_created = false;
                 altair_documents.new_item_field_off(this_service);
+                this_service.find(".uk-width-medium-9-10 .item-selectize-image").remove();
                 if (this_unit_selecter){
                     if (item_info !== undefined){
 
@@ -1264,6 +1265,12 @@ altair_documents  = {
                             altair_uikit.reinitialize_grid_margin();
                         }
                         else{
+                            if (Models.software_setting_by_key("invoice_optional_inputs",$scope.root).item_preview){
+                                this_service.find(".uk-width-medium-9-10").addClass("uk-position-relative");
+                                this_service.find(".uk-width-medium-9-10").prepend("<img class='item-selectize-image' data-uk-lightbox=\"{group:'gallery'}\" src='"+item_info.image+"' href='"+item_info.image+"'/>");
+
+                            }
+
                             Models.item_inventory_types($http,item_info,function (inventory_types) {
                                 Models.item_sizes($http,item_info,function (sizes) {
                                     Models.item_units($http,item_info,function (units) {

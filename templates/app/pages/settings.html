@@ -377,6 +377,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.challan_if_paid == 0" data-switchery id="challan_if_paid" name="challan_if_paid" value="1">
                                         <label for="challan_if_paid" class="inline-label">Challan if paid invoice</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.item_preview == 1" checked data-switchery id="item_preview" name="item_preview" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.item_preview == 0" data-switchery id="item_preview" name="item_preview" value="1">
+                                        <label for="item_preview" class="inline-label">Preview on item select</label>
+                                    </div>
+                                    
                                     
 
                                     
