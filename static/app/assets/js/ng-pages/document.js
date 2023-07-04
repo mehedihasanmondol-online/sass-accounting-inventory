@@ -969,6 +969,18 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                         if (!$(".document-qr-scanner:visible").length){
                                                             return;
                                                         }
+                                                        if ($scope.document_sub_type === 'sale' && $("#document_preview .invoice_content").length){
+                                                            if ($("#invoice-filtering").val() !== content){
+                                                                $("#invoice-filtering").val(content);
+                                                                $("#invoice-filtering").trigger("keyup");
+                                                                Models.update_inputs();
+                                                                console.log(content)
+                                                                Models.request_sender($http,"get","document_id_by_member_id",function (response) {
+                                                                    altair_documents.open_document($http,$scope,response.data);
+                                                                },["'"+content+"'"]);
+                                                            }
+                                                            return;
+                                                        }
                                                         if (Models.software_setting_by_key('item_set',$scope.root)) {
                                                             // content = "IS-Set23";
                                                             if (content.split("IS-").length > 1){

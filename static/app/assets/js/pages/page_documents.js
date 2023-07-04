@@ -4425,6 +4425,12 @@ altair_documents  = {
                 if ($scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return" ){
                     Models.init_requirement();
                 }
+                $(".document-qr-scanner .uk-button-dropdown").removeClass("qr-code-icon-position");
+                if ($scope.document_sub_type === "sale"){
+                    altair_documents.qrcode_scanner_visible();
+                    $(".document-qr-scanner .uk-button-dropdown").addClass("qr-code-icon-position");
+                }
+
 
 
                 $document_preview.data(data);

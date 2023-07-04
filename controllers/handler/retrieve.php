@@ -2430,6 +2430,15 @@
         function courier_reconciliations(){
             return (new CourierReconciliation())->get_report()->conclusion();
         }
+        function document_id_by_member_id($member_id){
+            $response = new Debugger();
+            $document = new Document();
+            $document->update_properties_by_member_id($member_id);
+            $response->data = $document->document_id;
+
+            $response->status = 1;
+            return $response->conclusion();
+        }
 
 
     }

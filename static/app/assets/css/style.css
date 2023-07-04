@@ -2089,3 +2089,7 @@ footer li a {
 #template_tab_handler li {
 	height: 50px;
 }
+
+.qr-code-icon-position{
+	right: 167px !important;
+}
