@@ -655,7 +655,7 @@ class BranchItem
         brand_tag.tag like :brand_keyword or 
         group_tag.tag like :group_keyword or 
         category_tag.tag like :category_keyword or 
-        part_number_tag.tag like :part_keyword  
+        items.parts_number like :part_keyword  
         ) 
         ";
 
