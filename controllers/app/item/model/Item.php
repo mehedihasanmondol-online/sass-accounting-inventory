@@ -301,6 +301,7 @@ class ItemDataTableView {
         $this->item_id = "items.item_id";
         $this->name = "items.name";
         $this->code = "items.code";
+        $this->qrcode = "items.qrcode";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
         $this->parts_number = "items.parts_number";
@@ -326,6 +327,7 @@ class ItemDataTableEnrolmentView {
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
         $this->code = "items.code";
+        $this->qrcode = "items.qrcode";
 
     }
 }
