@@ -568,6 +568,9 @@
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th>Item name</th>
 
                             {{#if software_info.item_additional_fields.size.document_view}}
@@ -586,10 +589,13 @@
                             {{#if software_info.item_additional_fields.model_number.document_view}}
                             <th>Model number</th>
                             {{/if}}
-
-                            {{#if software_info.item_additional_fields.code.document_view}}
-                            <th>Code</th>
+                            
+                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                            <th>Bag size</th>
                             {{/if}}
+
+
+                            
 
                             {{#if software_info.purchase_stock_reconciliation}}
                             {{else}}
@@ -637,6 +643,9 @@
                                 <td>
 
                                 </td>
+                                {{#if ../software_info.item_additional_fields.code.document_view}}
+                                <td></td>
+                                {{/if}}
                                 <td class="uk-text-bold">{{set_name}}</td>
                                 {{#if ../software_info.item_additional_fields.size.document_view}}
                                 <td></td>
@@ -654,10 +663,13 @@
                                 {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                 <td></td>
                                 {{/if}}
-
-                                {{#if ../software_info.item_additional_fields.code.document_view}}
+                                
+                                {{#if ../software_info.item_additional_fields.bag_size.document_view}}
                                 <td></td>
                                 {{/if}}
+
+
+                                
 
                                 {{#if software_info.purchase_stock_reconciliation}}
                                 {{else}}
@@ -681,6 +693,9 @@
                             <td>
                                 {{calc @index '+' 1}}.
                             </td>
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}} </td>
+                            {{/if}}
                             <td>
                                 {{#ifCond set_id '!==' "0"}}
                                 <span class="sale-item-set-space uk-display-inline-block" style="width:10px"></span>
@@ -732,9 +747,12 @@
                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                             <td>{{model_number}} </td>
                             {{/if}}
-                            {{#if ../software_info.item_additional_fields.code.document_view}}
-                            <td>{{code}} </td>
+                            
+                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                            <td>{{bag_size}} </td>
                             {{/if}}
+
+                            
 
                             {{#if ../software_info.purchase_stock_reconciliation}}
                             {{else}}
@@ -1736,6 +1754,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -1768,6 +1791,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -1809,6 +1837,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -1840,6 +1873,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -1882,6 +1920,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -1912,6 +1955,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -1947,6 +1995,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -1985,6 +2038,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -2014,6 +2072,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -2054,6 +2117,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -2083,6 +2151,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -2125,6 +2198,11 @@
                                                 {{#if software_info.item_additional_fields.model_number.document_view}}
                                                 <th>Model number</th>
                                                 {{/if}}
+                                                
+                                                {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                                <th>Bag size</th>
+                                                {{/if}}
+
                                                 {{#if software_info.item_additional_fields.code.document_view}}
                                                 <th>Code</th>
                                                 {{/if}}
@@ -2152,6 +2230,11 @@
                                                 {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                                 <td>{{model_number}}</td>
                                                 {{/if}}
+                                                
+                                                {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                                <td>{{bag_size}}</td>
+                                                {{/if}}
+
                                                 {{#if ../software_info.item_additional_fields.code.document_view}}
                                                 <td>{{code}}</td>
                                                 {{/if}}
@@ -2192,6 +2275,11 @@
                                             {{#if software_info.item_additional_fields.model_number.document_view}}
                                             <th>Model number</th>
                                             {{/if}}
+                                            
+                                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                                            <th>Bag size</th>
+                                            {{/if}}
+
                                             {{#if software_info.item_additional_fields.code.document_view}}
                                             <th>Code</th>
                                             {{/if}}
@@ -2224,6 +2312,11 @@
                                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
                                             <td>{{model_number}}</td>
                                             {{/if}}
+                                            
+                                            {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                                            <td>{{bag_size}}</td>
+                                            {{/if}}
+
                                             {{#if ../software_info.item_additional_fields.code.document_view}}
                                             <td>{{code}}</td>
                                             {{/if}}
@@ -3401,6 +3494,14 @@
                     <input class="md-input" type="text" name="model_number" value="">
                 </div>
                 {{/if}}
+                
+                {{#if software_info.item_additional_fields.bag_size.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    <label>Bag size</label>
+                    <input class="md-input" type="text" name="bag_size" value="">
+                </div>
+                {{/if}}
+
 
                 {{#if software_info.item_additional_fields.code.active}}
                 <div class="uk-width-large-3-10 new-item-field parsley-row">

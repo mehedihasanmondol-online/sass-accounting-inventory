@@ -1267,6 +1267,9 @@ class Item
                     $debugger_instance->add_message("Model number exist");
                 }
             }
+            
+        
+            
             if ($this->item_additional_fields['qrcode']['unique']) {
                 if ($this->is_qrcode_exist()) {
                     $debugger_instance->add_message("Qrcode exist");
@@ -1771,6 +1774,7 @@ class Item
             'qrcode' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
+            'bag_size' => 'required',
             'delivery_time' => 'required',
             'style' => 'required',
             'rack_id' => 'required',
@@ -1790,6 +1794,11 @@ class Item
         if (!$this->item_additional_fields['model_number']['required']) {
             unset($rules['model_number']);
         }
+        
+        if (!$this->item_additional_fields['bag_size']['required']) {
+            unset($rules['bag_size']);
+        }
+
         if (!$this->item_additional_fields['size']['required']) {
             unset($rules['sizes']);
         }
@@ -1969,6 +1978,7 @@ class Item
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;
+        $this->bag_size = $_REQUEST['bag_size'] ?? $this->bag_size;
         $this->style = $_REQUEST['style'] ?? $this->style;
         $this->bangla_item_name = $_REQUEST['bangla_item_name'] ?? $this->bangla_item_name;
         $this->vat_amount = $_REQUEST['vat'] ?? $this->vat_amount;

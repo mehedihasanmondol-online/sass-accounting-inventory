@@ -87,6 +87,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $code = "items.code";
     public $qrcode = "items.qrcode";
     public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
     public $parts_number = "items.parts_number";
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
@@ -145,6 +146,7 @@ class PurchaseItemReportView extends PurchaseItem {
     public $issue_date = "bill_purchases.issue_date";
     public $document_member_id = "documents.member_id as document_member_id ";
     public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
     public $parts_number = "items.parts_number";
     public $style = "items.style";
     public $memo_number = "bill_purchases.memo_number";

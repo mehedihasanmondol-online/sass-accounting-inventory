@@ -170,6 +170,7 @@ class SaleUndelivered
                     "code" => $item['code'],
                     "id" => $item['id'],
                     "model_number" => $item['model_number'],
+                    "bag_size" => $item['bag_size'],
                     "bangla_item_name" => $item['bangla_item_name'],
                     "size" => $item['size'],
                     "inventory_type" => $item['inventory_type'],

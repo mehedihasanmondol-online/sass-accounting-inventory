@@ -65,6 +65,7 @@ class PurchaseReceiveItemDocumentView extends PurchaseReceiveItem {
     public $name = "items.name";
     public $code = "items.code";
     public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
@@ -98,6 +99,7 @@ class PurchaseReturnChangeItemDocumentView extends PurchaseReceiveItem {
     public $name = "items.name";
     public $code = "items.code";
     public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";

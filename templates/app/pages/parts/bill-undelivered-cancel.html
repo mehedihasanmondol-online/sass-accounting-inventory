@@ -108,6 +108,9 @@
                     <thead>
                         <tr class="uk-text-upper">
                             <th>Sl</th>
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th>Item name</th>
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
@@ -122,9 +125,10 @@
                             {{#if software_info.item_additional_fields.model_number.document_view}}
                             <th>Model number</th>
                             {{/if}}
-                            {{#if software_info.item_additional_fields.code.document_view}}
-                            <th>Code</th>
+                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                            <th>Bag size</th>
                             {{/if}}
+                            
                             <th class="">Rate</th>
                             <th class="">Quantity</th>
                             <th class="uk-text-right">Total</th>
@@ -134,6 +138,9 @@
                     {{#each items}}
                     <tr class="uk-table-middle">
                         <td>{{calc @index '+' 1}}. </td>
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                             {{#ifCond remarks '!==' ''}}
@@ -154,9 +161,10 @@
                         {{#if ../software_info.item_additional_fields.model_number.document_view}}
                         <td>{{model_number}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_additional_fields.code.document_view}}
-                        <td>{{code}}</td>
+                        {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                        <td>{{bag_size}}</td>
                         {{/if}}
+                        
 
                         <td>{{readable_number rate 1}}</td>
                         <td>{{quantity}}

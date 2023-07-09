@@ -61,6 +61,12 @@
                                             <label>Model number</label>
                                             <input class="md-input" type="text" name="model_number" value="">
                                         </div>
+                                        
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.bag_size.active">
+                                            <label>Bag size</label>
+                                            <input class="md-input" type="text" name="bag_size" value="">
+                                        </div>
+
                                         <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.style.active">
                                             <label>Style</label>
                                             <input class="md-input" type="text" name="style" value="">

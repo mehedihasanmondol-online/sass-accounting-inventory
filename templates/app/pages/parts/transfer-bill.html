@@ -167,6 +167,9 @@
                     <thead>
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th>Item name</th>
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
@@ -182,9 +185,11 @@
                             {{#if software_info.item_additional_fields.model_number.document_view}}
                             <th>Model number</th>
                             {{/if}}
-                            {{#if software_info.item_additional_fields.code.document_view}}
-                            <th>Code</th>
+                            
+                            {{#if software_info.item_additional_fields.bag_size.document_view}}
+                            <th>Bag size</th>
                             {{/if}}
+                            
                             {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Batch</th>
                             <th>Expire date</th>
@@ -209,6 +214,9 @@
                     {{#each items}}
                     <tr class="uk-table-middle">
                         <td>{{calc @index '+' 1}}. </td>
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
@@ -225,9 +233,12 @@
                         {{#if ../software_info.item_additional_fields.model_number.document_view}}
                         <td>{{model_number}}</td>
                         {{/if}}
-                        {{#if ../software_info.item_additional_fields.code.document_view}}
-                        <td>{{code}}</td>
+                        
+                        {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                        <td>{{bag_size}}</td>
                         {{/if}}
+
+                        
                         {{#if ../software_info.item_additional_fields.batch.document_view}}
                         <td>{{batch_name}}</td>
                         <td>{{formatted_date expire_date}}</td>

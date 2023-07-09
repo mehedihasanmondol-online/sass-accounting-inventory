@@ -59,6 +59,7 @@ trait ItemTrait
     public $parts_number = "";
     public $last_purchase_rate = "";
     public $last_purchase_extra_cost = "";
+    public $bag_size = "";
 
 }
 
@@ -106,6 +107,7 @@ class ItemView {
         $this->default_unit_id = "items.default_unit_id";
         $this->tax_account_id = "items.tax_account_id";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->brand_id = "items.brand_id";
         $this->group_id = "items.group_id";
         $this->promotion_status = "items.promotion_status";
@@ -142,6 +144,7 @@ class ItemSelectizeView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->style = "items.style";
         $this->qrcode = "items.qrcode";
         $this->barcode = "items.barcode";
@@ -209,6 +212,7 @@ class ItemBarcodeView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->style = "items.style";
         $this->barcode = "items.barcode";
         $this->qrcode = "items.qrcode";
@@ -238,6 +242,7 @@ class ItemStockValueCommonField extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
     }
@@ -304,6 +309,7 @@ class ItemDataTableView {
         $this->qrcode = "items.qrcode";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
 
@@ -324,6 +330,7 @@ class ItemDataTableEnrolmentView {
         $this->name = "items.name";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->bag_size = "items.bag_size";
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
         $this->code = "items.code";

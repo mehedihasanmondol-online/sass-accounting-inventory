@@ -65,6 +65,7 @@ class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
     public $size = "size_tag.tag as size";
     public $code = "items.code";
     public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
     public $batch_name = "item_batches.batch as batch_name";
     public function __construct($table_name="manufacture_raw_to_finish_goods_items")
     {
