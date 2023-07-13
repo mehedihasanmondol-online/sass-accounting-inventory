@@ -640,6 +640,7 @@ class Customer extends Profile
         $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
         $this->patient = 0;
         $this->patient = $_REQUEST['patient'] ?? $this->patient;
+        $this->status_type = $_REQUEST['status_type'] ?? $this->status_type;
 
         /// password encripted by md5
 

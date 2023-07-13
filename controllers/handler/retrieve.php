@@ -675,7 +675,7 @@
             $request_instance = new CustomerTherapySchedule();
             $debugger->data = array(
                 'start_date' => $request_instance->get_first_entry_date(),
-                'end_date' => $request_instance->get_last_entry_date(),
+                'end_date' => date("Y-m-d"),
             );
             $debugger->status = 1;
             return $debugger->conclusion();

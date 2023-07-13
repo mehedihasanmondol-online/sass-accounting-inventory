@@ -110,7 +110,11 @@
                                                                 ((user.therapy_schedule_date_string))
                                                             </div>
                                                             <div class="uk-width-medium-1-2">
-                                                                <label ><b>Death date</b></label>
+                                                                <label >
+                                                                    <b ng-if="user.status_type == 0">Death date</b>
+                                                                    <b ng-if="user.status_type == 1">Tnx date</b>
+                                                                    <b ng-if="user.status_type == 2">HD date</b>
+                                                                </label>
                                                                 <br>
                                                                 ((user.death_date))
                                                             </div>

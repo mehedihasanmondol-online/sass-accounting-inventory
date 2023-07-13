@@ -115,6 +115,36 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                             }
                         });
 
+                        Models.custom_selectize(".status-type-selectize",{
+                            onInitialize:function () {
+                                this.setValue($(this.$input).attr("data-default-value"));
+                            },
+                            options:[
+                                {
+                                    label:"Death",
+                                    name:"Death",
+                                    value:0,
+                                },
+                                {
+                                    label:"Txn",
+                                    name:"Txn",
+                                    value:1,
+                                },
+                                {
+                                    label:"HD",
+                                    name:"HD",
+                                    value:2,
+                                },
+
+                            ],
+                            onChange:function(value){
+                                let place_holder = this.options[value] !== undefined ? this.options[value].label : this.options[0].label;
+                                $("#death_date").closest("div").find("label").text(place_holder + " date");
+
+                            }
+                        });
+
+
                         Models.custom_selectize(".doctor-institute-selectize");
 
                         Models.controller_finder($http,$rootScope,{

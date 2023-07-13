@@ -156,6 +156,14 @@ app.register.controller("patient_statement_report",['$scope','$http','$rootScope
                                             label:"Died",
                                             value:3,
                                         },
+                                        {
+                                            label:"Tnx",
+                                            value:4,
+                                        },
+                                        {
+                                            label:"HD",
+                                            value:5,
+                                        },
 
                                     ],
                                     onInitialize:function () {

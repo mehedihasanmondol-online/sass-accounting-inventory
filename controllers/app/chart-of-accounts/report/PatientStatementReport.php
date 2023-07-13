@@ -11,7 +11,7 @@ class PatientStatementReport
     public $model;
     public $assistant;
 
-    public $active = '';
+    public $active = 0;
     public $amount_type = 'without_zero';
     public $doctor = '';
     public $doctor_institute = '';
@@ -47,7 +47,7 @@ class PatientStatementReport
     public function form_data_collection(){
 
         $this->active = $_REQUEST['active'] ?? $this->active;
-
+        $this->active = $this->active ? $this->active : 0;
         $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
         $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
         $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
@@ -94,7 +94,7 @@ class PatientStatementReport
 
             if (strlen($this->active)){
                 $status_names = array(
-                    "Deactivate","Alive",'',"Died"
+                    "Deactivate","Alive",'',"Died","Tnx","HD"
                 );
                 $report_info .= "<p>Status: ".$status_names[$this->active];
                 $report_info_array[] = "Status: ".$status_names[$this->active];
@@ -129,21 +129,43 @@ class PatientStatementReport
 
                 );
 
-            if ($this->active === 0){
+            if ($this->active == 0){
                 $sql .= " and customers.active = :active ";
-                $sql_data[':active'] = $this->active;
+                $sql_data[':active'] = 1;
+
             }
             elseif ($this->active == 1){
                 $sql .= " and customers.active = :active ";
                 $sql_data[':active'] = $this->active;
 
-                $sql .= " and customers.death_date = :death_date ";
+
+                $sql .= " and (
+                (customers.death_date = :death_date and customers.status_type = :death_type) or 
+                (customers.death_date != :alive_date and customers.status_type != :alive_type) 
+                ) ";
                 $sql_data[':death_date'] = "0000-00-00";
+                $sql_data[':death_type'] = 0;
+
+                $sql_data[':alive_date'] = "0000-00-00";
+                $sql_data[':alive_type'] = 0;
+
             }
 
             elseif ($this->active == 3){
-                $sql .= " and customers.death_date != :death_date ";
+                $sql .= " and customers.death_date != :death_date and customers.status_type = :status_type  ";
                 $sql_data[':death_date'] = "0000-00-00";
+                $sql_data[':status_type'] = 0;
+            }
+            elseif ($this->active == 4){///Tnx
+                $sql .= " and customers.death_date != :death_date and customers.status_type = :status_type ";
+                $sql_data[':death_date'] = "0000-00-00";
+                $sql_data[':status_type'] = 1;
+
+            }
+            elseif ($this->active == 5){///HD
+                $sql .= " and customers.death_date != :death_date and customers.status_type = :status_type ";
+                $sql_data[':death_date'] = "0000-00-00";
+                $sql_data[':status_type'] = 2;
             }
 
 
@@ -157,7 +179,7 @@ class PatientStatementReport
             }
 
 
-            if ($this->active == 3){
+            if ($this->active == 3 or $this->active == 4 or $this->active == 5){
                 if ($this->start_date){
                     $sql .= " and customers.death_date>=:start_date ";
                     $sql_data[':start_date'] = $this->start_date;
@@ -185,7 +207,6 @@ class PatientStatementReport
             }
 
 
-
             $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
 
             foreach ($debugger->data as $index => $item){
@@ -196,9 +217,17 @@ class PatientStatementReport
                     $debugger->data[$index]['age'] = "0 Year";
                 }
                 $debugger->data[$index]['status'] = $item['active'];
-                if ($item['death_date'] != '0000-00-00'){
+                if ($item['death_date'] != '0000-00-00' and $item['status_type'] == 0){
                     $debugger->data[$index]['status'] = 3;
                 }
+                else if ($item['death_date'] != '0000-00-00' and $item['status_type'] == 1){
+                    $debugger->data[$index]['status'] = 4;
+                }
+                else if ($item['death_date'] != '0000-00-00' and $item['status_type'] == 1){
+                    $debugger->data[$index]['status'] = 5;
+                }
+
+
                 $debugger->data[$index]['death_date'] = $item['death_date'] != '0000-00-00' ?  $this->assistant->time->text_date_time(TIME_FORMAT,$item['death_date']." 01:01:01") : "";
             }
             if ($export){

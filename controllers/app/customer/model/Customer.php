@@ -28,6 +28,7 @@ trait CustomerTrait{
     public $doctor =  "";
     public $doctor_institute =  "";
     public $patient =  "";
+    public $status_type =  "";
 }
 class Customer{
     use CustomerTrait;
@@ -71,6 +72,7 @@ class CustomerView extends Customer {
         $this->patient = "customers.patient";
         $this->doctor = "customers.doctor";
         $this->doctor_institute = "customers.doctor_institute";
+        $this->status_type = "customers.status_type";
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
         $this->address_in_english = "customers.address_in_english";
@@ -165,6 +167,7 @@ class PatientListView extends Customer {
         $this->birth_date = "customers.birth_date";
         $this->death_date = "customers.death_date";
         $this->time = "customers.time";
+        $this->status_type = "customers.status_type";
 
     }
 }
