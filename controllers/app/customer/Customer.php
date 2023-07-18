@@ -28,6 +28,8 @@ class Customer extends Profile
     public $therapy_schedule_date_string = '';
     public $therapy_schedule_dates = array();
 
+    public $settings;
+
     use CustomerVendorBalanceUpdateTrait;
 
     public function __construct($connection=null)
@@ -36,6 +38,10 @@ class Customer extends Profile
         $this->model = new App\Customer\Model\Customer();
         $this->assistant = new CommonAssistant($connection);
         $this->type = "customer";
+
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
+
     }
 
     public function update_properties($user_id){
@@ -292,15 +298,33 @@ class Customer extends Profile
 
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerListDataTableView());
 
+        $join_sql = "";
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_sql .= " left join sale_representative_distributors on sale_representative_distributors.distributor_id = customers.user_id
+             left join sale_representatives on sale_representatives.user_id = sale_representative_distributors.user_id 
+             ";
+        }
+
         $sql = " left join profiles on customers.user_id = profiles.user_id 
         left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
         left join tags as location_tag on location_tag.id = customers.location  
+        $join_sql 
          where  customers.active != :delete and $data_table->like_sql 
-         $data_table->order_sql
+         
          ";
         $data = array(
             ":delete" => 2,
         );
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and sale_representatives.cluster_id in($join_area_ids) group by customers.user_id ";
+        }
+
+        $sql .= $data_table->order_sql;
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
         $debugger->status = 1;
