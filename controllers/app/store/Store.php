@@ -15,11 +15,16 @@ class Store
 
     public $sale_representative_name;
 
+    public $settings;
+
     public function __construct($connection = null)
     {
 
         $this->model = new App\Store\Model\Store();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
 
     }
 
@@ -111,6 +116,7 @@ class Store
 
         $sql = "
         left join profiles as sale_representative_profile on sale_representative_profile.user_id = stores.sale_representative_id  
+        left join sale_representatives on sale_representatives.user_id = stores.sale_representative_id 
         left join sale_representative_distributors on sale_representative_distributors.user_id = stores.sale_representative_id 
          where  stores.active != :delete ";
         $data = array(
@@ -136,6 +142,12 @@ class Store
         if ($store_ids){
             $join_store_ids = $this->assistant->crud->sql_in_maker($store_ids);
             $sql .= " and stores.store_id in($join_store_ids) ";
+        }
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and sale_representatives.cluster_id in($join_area_ids) ";
         }
 
         if ($map_radius_view){
