@@ -21,7 +21,14 @@ class Admin extends Profile
     public $tag_names = '';
     public $tag_ids = array();
     public $new_password = "";
-    
+
+    public $permission_area_parent = 0;
+    public $permission_area_parent_name = "";
+    public $permission_area_ids = array();
+    public $permission_areas = array();
+    public $permission_area_names = array();
+    public $settings;
+
     public $table_name = "admins";
 
     public function __construct($connection=null)
@@ -30,6 +37,9 @@ class Admin extends Profile
         $this->model = new App\Admin\Model\Admin();
         $this->assistant = new CommonAssistant($connection);
         $this->type = "admin";
+
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
     }
 
     public function update_properties($user_id){
@@ -62,6 +72,21 @@ class Admin extends Profile
 
         $this->tag_names = join(", ",$admin_tag_names);
         $this->tag_ids = $admin_tag_ids;
+
+
+        if ($this->settings->distribution){
+            $this->permission_areas = (new AuthorityUserArea($this->assistant->crud->connection))->get_permissions($user_id);
+            $permission_names = array();
+            foreach ($this->permission_areas as $area){
+                $this->permission_area_parent = $area['parent_id'];
+                $this->permission_area_parent_name = $area['area_parent_name'];
+                $permission_names[] = $area['area_name'];
+                $this->permission_area_ids[] = $area['area_id'];
+            }
+            $this->permission_area_names = join(", ",$permission_names);
+        }
+
+
 
 
         return true;
@@ -182,7 +207,27 @@ class Admin extends Profile
         ));
 
     }
+    public function save_authority_area(){
+        $authority_user_area_instance = new AuthorityUserArea($this->assistant->crud->connection);
+        foreach ($this->permission_area_ids as $permission_area){
+            $authority_user_area_instance->area_id = $permission_area;
+            $authority_user_area_instance->parent_id = $this->permission_area_parent;
+            $authority_user_area_instance->user_id = $this->user_id;
+            $authority_user_area_instance->create();
+        }
+    }
 
+    public function is_authority_area_exist(){
+        $authority_user_area_instance = new AuthorityUserArea($this->assistant->crud->connection);
+        $monitoring_area_instance = new MonitoringArea($this->assistant->crud->connection);
+        foreach ($this->permission_area_ids as $permission_area){
+            if ($authority_user_area_instance->is_exist($permission_area,$this->permission_area_parent,$this->user_id)){
+                $monitoring_area_instance->update_properties($permission_area);
+                throw new Exception($monitoring_area_instance->name." already adjusted");
+            }
+
+        }
+    }
     public function save_tags(){
         $profile_tag_instance = new ProfileTag($this->assistant->crud->connection);
 
@@ -275,6 +320,9 @@ class Admin extends Profile
                 $this->save_access_menu();
                 $this->save_access_branch();
                 $this->save_access_page_components();
+                if ($this->settings->distribution){
+                    $this->save_authority_area();
+                }
 
                 /// registration message by message queue
                 $this->send_text_message();
@@ -372,6 +420,12 @@ class Admin extends Profile
                     $this->save_access_menu();
                     $this->save_access_branch();
                     $this->save_access_page_components();
+
+                    if($this->settings->distribution){
+                        (new AuthorityUserArea($this->assistant->crud->connection))->clear_permissions($this->user_id);
+                        $this->save_authority_area();
+                    }
+
 
                 }
 
@@ -553,6 +607,9 @@ class Admin extends Profile
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
         $this->tag_ids = $_REQUEST['tag'] ?? $this->tag_ids;
+
+        $this->permission_area_parent = $_REQUEST['permission_area_parent'] ?? $this->permission_area_parent;
+        $this->permission_area_ids = $_REQUEST['permission_area'] ?? array();
 
         /// password encripted by md5
         $this->password = md5($this->password);

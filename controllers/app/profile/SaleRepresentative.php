@@ -19,6 +19,7 @@ class SaleRepresentative extends Profile
     public $blood_group_id = "";
 
     public $distributor_id = '';
+    public $settings;
 
 
     public function __construct($connection=null)
@@ -27,6 +28,8 @@ class SaleRepresentative extends Profile
         $this->model = new App\SaleRepresentative\Model\SaleRepresentative();
         $this->assistant = new CommonAssistant($connection);
         $this->type = "sale_representative";
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
     }
 
     public function update_properties($user_id){
@@ -34,6 +37,8 @@ class SaleRepresentative extends Profile
         $sql = "left join profiles on sale_representatives.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = sale_representatives.designation 
         left join tags as blood_group_tag on blood_group_tag.id = sale_representatives.blood_group 
+        left join monitoring_areas as cluster_info on cluster_info.id = sale_representatives.cluster_id 
+        left join monitoring_areas as  area_info on area_info.id = sale_representatives.area_id  
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("sale_representatives",$columns,$sql,array(
             ":user_id" => $user_id
@@ -72,6 +77,13 @@ class SaleRepresentative extends Profile
             $sql .= " and sale_representative_distributors.distributor_id = :distributor_id ";
             $data[':distributor_id'] = $distributor_id;
         }
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and sale_representatives.cluster_id in($join_area_ids) ";
+        }
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
@@ -434,6 +446,9 @@ class SaleRepresentative extends Profile
 
         $this->distributor_id = $_REQUEST['reference_id'] ?? $this->distributor_id;
 
+        $this->cluster_id = $_REQUEST['permission_area'] ?? $this->cluster_id;
+        $this->area_id = $_REQUEST['permission_area_parent'] ?? $this->area_id;
+
         $this->password = md5($this->password);
         if ($this->user_id and !$this->new_password){
             $this->password = $default_password;
@@ -441,6 +456,7 @@ class SaleRepresentative extends Profile
 
         return true;
     }
+
     public function delete($user_id){
         $debugger = new Debugger();
         try{

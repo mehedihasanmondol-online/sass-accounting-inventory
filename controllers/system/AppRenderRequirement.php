@@ -49,6 +49,7 @@ class AppRenderRequirement
     public $default_branch_names = array();
     public $invoice_balance_expired_soon = 0;
     public $invoice_sms_balance_expired_soon = 0;
+    public $monitoring_positions = array();
 
     public function __construct($connection=null)
     {
@@ -80,7 +81,7 @@ class AppRenderRequirement
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
-
+        $this->monitoring_positions = (new MonitoringPosition())->positions;
 
         if ((new AppENV())->S_MODE){
 

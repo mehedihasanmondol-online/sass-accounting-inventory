@@ -84,6 +84,12 @@ class AdminPropertyView extends AdminView {
     public $access_page_components = true;
     public $tag_names = true;
     public $tag_ids = true;
+
+    public $permission_area_parent = true;
+    public $permission_area_parent_name = true;
+    public $permission_areas = true;
+    public $permission_area_names = true;
+    public $permission_area_ids = true;
 }
 
 

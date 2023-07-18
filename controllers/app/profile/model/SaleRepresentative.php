@@ -26,6 +26,8 @@ trait SaleRepresentativeTrait{
     public $login_schedule = "";
     public $last_latitude = "";
     public $last_longitude = "";
+    public $area_id = "";
+    public $cluster_id = "";
 }
 class SaleRepresentative{
     use SaleRepresentativeTrait;
@@ -47,6 +49,9 @@ class sale_representativeschema implements \ModelInterface
 class SaleRepresentativeView extends SaleRepresentative {
     public $designation_id = "designation_tag.tag as designation";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
+
+    public $cluster_name = "cluster_info.name as cluster_name";
+    public $area_name = "area_info.name as area_name";
 
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
@@ -73,6 +78,8 @@ class SaleRepresentativeView extends SaleRepresentative {
         $this->signature_switch = "sale_representatives.signature_switch";
         $this->time = "sale_representatives.time";
         $this->login_schedule = "sale_representatives.login_schedule";
+        $this->area_id = "sale_representatives.area_id";
+        $this->cluster_id = "sale_representatives.cluster_id";
 
     }
 }

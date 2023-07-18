@@ -640,7 +640,10 @@
             $item_id = (new IdInformation())->number_to_id((new IdInformation())->id_info($branch_item_id,"option"));
             return (new Item())->add_rack($item_id,$rack)->conclusion();
         }
-
+        function add_monitoring_area($name,$type,$parent){
+            $request_instance = new MonitoringArea();
+            return $request_instance->add($name,$type,$parent)->conclusion();
+        }
 
 
 

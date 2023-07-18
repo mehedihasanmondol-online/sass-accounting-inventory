@@ -2440,5 +2440,15 @@
             return $response->conclusion();
         }
 
+        function monitoring_areas($type,$parent=""){
+            $tag_instance = new MonitoringArea();
+            return $tag_instance->get_monitoring_areas($type,$parent)->conclusion();
+        }
+
+        function monitoring_permission_areas($type,$parent="",$include_user_id=""){
+            $tag_instance = new MonitoringArea();
+            return $tag_instance->get_monitoring_permission_areas($type,$parent,$include_user_id)->conclusion();
+        }
+
 
     }

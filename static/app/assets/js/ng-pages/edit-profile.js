@@ -13,6 +13,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                         $scope.distributor_switch = 0;
                         $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
                         $scope.total_payment_method = 0;
+                        $scope.ditribution_switch = Models.software_setting_by_key("distribution",$rootScope);
 
 
                         Models.request_sender($http,"get",'controller_info',function (data) {
@@ -24,6 +25,9 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             if (Models.id_type_name(data.user_id,$rootScope) === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')){
                                 $scope.distributor_switch = 1;
                             }
+                            
+                            
+
 
                             $scope.name = data.name;
                             $scope.member_id = data.member_id;
@@ -56,10 +60,88 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 let options = {
                                     type:"designation",
                                     default_value:data.designation_id,
+                                    class_name:".designation-chooser",
                                 };
-                                Models.tag_chooser($http,$scope,function (element) {
 
-                                },options);
+                                /// monitoring area for distribution switch on
+                                if ($scope.ditribution_switch && ($scope.controller_type === "admin" || $scope.controller_type === "sale_representative")){
+
+                                    Models.script_load("static/app/assets/js/ng-functions/monitoring_area.js",function () {
+
+                                        if ($scope.controller_type === "admin"){
+                                            options = {
+                                                type:"designation",
+                                                default_value:data.designation_id,
+                                                class_name:".designation-chooser",
+                                                onChange:function (value,instance) {
+                                                    let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
+                                                        value:value
+                                                    });
+
+                                                    if (option){
+                                                        let position = Models.basic_info_by_key('monitoring_positions',$rootScope)[option.label] || null;
+                                                        if (position){
+                                                            $('.area-selection-container').html(Models.compiler($(".area-selection-container-template").html() || '',position));
+                                                            Models.monitoring_area_manager($http,{
+                                                                element:".area-filter-selectize",
+                                                                permission_element:".area-permission-selectize",
+                                                                filter_default_value:$scope.user.permission_area_parent,
+                                                                permission_default_value:$scope.user.permission_area_ids,
+                                                                user_id:$scope.user.user_id
+                                                            });
+
+                                                        }
+                                                    }
+
+                                                },
+                                            };
+
+                                            Models.tag_chooser($http,$scope,function (element) {
+                                                element.trigger('change',element.getValue(),true);
+                                            },options);
+
+                                            options.onChange = function () {};
+                                        }
+                                        else{
+
+                                            options = {
+                                                type:"designation",
+                                                default_value:data.designation_id,
+                                                class_name:".designation-chooser",
+                                            };
+
+                                            Models.tag_chooser($http,$scope,function (element) {},options);
+
+                                            if ($scope.controller_type === "sale_representative"){
+                                                let position = Models.basic_info_by_key('monitoring_positions',$rootScope)['ATEO'] || null;
+                                                if (position){
+                                                    $('.area-selection-container').html(Models.compiler($(".area-selection-container-cluster-template").html() || '',position));
+                                                    Models.monitoring_area_manager($http,{
+                                                        element:".area-filter-selectize",
+                                                        permission_element:".area-permission-selectize",
+                                                        permission_multiple:false,
+                                                        permission_create:false,
+                                                        permission_without_exclude:true,
+                                                        // permission_plugin:null,
+                                                        filter_default_value:$scope.user.area_id,
+                                                        permission_default_value:[$scope.user.cluster_id]
+                                                    });
+
+                                                }
+                                            }
+
+                                        }
+
+                                    });
+                                }
+                                else{
+
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+                                }
+
+
 
                                 // assign chamber/institute selector
                                 options = {

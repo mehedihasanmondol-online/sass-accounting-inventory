@@ -57,4 +57,5 @@ class AppRenderRequirementPropertyView{
     public $default_branch_names = true;
     public $invoice_balance_expired_soon = true;
     public $invoice_sms_balance_expired_soon = true;
+    public $monitoring_positions = true;
 }

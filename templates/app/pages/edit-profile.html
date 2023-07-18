@@ -83,7 +83,7 @@
                                         </div>
 
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type !== 'referrer'">
-                                            <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">
+                                            <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
                                                 <select name="designation" required>
                                                     <option value="">Designation</option>
                                                 </select>
@@ -213,6 +213,12 @@
                                 <input ng-if="!user.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
                                 <label for="user_edit_active" class="inline-label">Active</label>
                             </div>
+
+                            <div class="area-selection-container" ng-if="controller_type == 'admin' || controller_type == 'sale_representative'">
+
+                            </div>
+
+
                             <div class="uk-margin-top" ng-if="distributor_switch" data-uk-tooltip="" title="Distributor">
                                 <select class="distributor-selectize" name="reference_id" data-default-value="((user.distributor_id))">
                                     <option value="">Distributor</option>
@@ -361,3 +367,36 @@
         </div>
     </form>
 </div>
+
+<script class="area-selection-container-template" type="area-selection-container-template">
+    <hr class="md-hr">
+    <h5 class="uk-margin-top">{{position_name}}</h5>
+    <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-medium-10-10" data-uk-tooltip="" title="{{filter_field_name}}">
+            <select class="area-filter-selectize double-selectize-height" name="permission_area_parent" data-type="{{filter_field}}">
+                <option value="">{{filter_field_name}}</option>
+            </select>
+        </div>
+        <div class="uk-width-medium-10-10 child-selector" data-uk-tooltip="" title="{{create_field_name}}">
+            <select class="area-permission-selectize" name="permission_area[]" multiple data-type="{{create_field}}">
+                <option value="">{{create_field_name}}</option>
+            </select>
+        </div>
+    </div>
+</script>
+<script class="area-selection-container-cluster-template" type="area-selection-container-template">
+    <hr class="md-hr">
+    <h5 class="uk-margin-top">{{position_name}}</h5>
+    <div class="uk-grid" data-uk-grid-margin="">
+        <div class="uk-width-medium-10-10" data-uk-tooltip="" title="{{filter_field_name}}">
+            <select class="area-filter-selectize double-selectize-height" name="permission_area_parent" data-type="{{filter_field}}">
+                <option value="">{{filter_field_name}}</option>
+            </select>
+        </div>
+        <div class="uk-width-medium-10-10 child-selector" data-uk-tooltip="" title="{{create_field_name}}">
+            <select class="area-permission-selectize" name="permission_area" data-type="{{create_field}}">
+                <option value="">{{create_field_name}}</option>
+            </select>
+        </div>
+    </div>
+</script>
