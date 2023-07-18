@@ -127,6 +127,11 @@ class UserLocationActivity
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assign();
 
+                if($this->assistant->client->logged_user_type() == "admin"){
+                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->assistant->client->logged_user_id());
+
+                }
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_message('Saved');
                     $debugger_instance->status = 1;

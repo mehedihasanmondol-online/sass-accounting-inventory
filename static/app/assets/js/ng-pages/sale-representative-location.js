@@ -31,7 +31,8 @@ app.register.controller("sale_representative_location",['$scope','$http','$rootS
                                             let current_marker = container.add_marker({
                                                 lat:Number(user.last_latitude),
                                                 lng:Number(user.last_longitude),
-                                                icon:'user',
+                                                icon:'custom',
+                                                data:user,
                                                 title:user.name,
                                                 window:Models.compiler($('.marker-window-template').html(),user)
                                             });

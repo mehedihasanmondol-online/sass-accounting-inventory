@@ -195,6 +195,37 @@ class Admin extends Profile
         return $debugger;
     }
 
+    public function online_admins($requirement=array()){
+        $debugger = new Debugger();
+        $parent_admin_id = $requirement['parent_admin_id'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminOnlineView());
+        $sql = " left join profiles on profiles.user_id = admins.user_id 
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+         where admins.active != :delete 
+         and admins.last_active_time > :current_time
+         and admins.last_longitude != :empty
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":empty" => 0,
+            ":current_time" => $this->assistant->time->current_time_stamp(),
+        );
+
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $user_id = $parent_admin_id ? $parent_admin_id : $this->assistant->client->logged_user_id();
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($user_id));
+            $sql .= " and admins.user_id in($join_area_ids) ";
+        }
+
+
+        $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    
     public function get_document_check_admin($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentCheckView());
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
@@ -467,6 +498,18 @@ class Admin extends Profile
 
     }
 
+    public function update_last_location($latitude,$longitude,$user_id){
+        $this->assistant->crud->modifier("admins","where user_id = :user_id",array(
+            "updates" => array(
+                "last_active_time" => $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60),
+                "last_latitude" => $latitude,
+                "last_longitude" => $longitude,
+            ),
+            "condition_data" => array(
+                ":user_id" => $user_id
+            )
+        ));
+    }
     public function save_access_menu(){
 
         $access_instance = new Access($this->assistant->crud->connection);

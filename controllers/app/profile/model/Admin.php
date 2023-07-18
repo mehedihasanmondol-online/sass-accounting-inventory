@@ -26,6 +26,9 @@ trait AdminTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
+    public $last_active_time = "";
+    public $last_latitude = "";
+    public $last_longitude = "";
 }
 class Admin{
     use AdminTrait;
@@ -130,5 +133,19 @@ class AdminDocumentCreatorView {
     public $creator_user_signature = "admins.signature as creator_user_signature";
     public $creator_user_signature_switch = "admins.signature_switch as creator_user_signature_switch";
 
+}
+
+class AdminOnlineView extends Admin {
+    public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
+    public $designation_name = "designation_tag.tag as designation_name";
+    public function __construct()
+    {
+        $this->user_id = "admins.user_id";
+        $this->address = "admins.address";
+        $this->last_longitude = "admins.last_longitude";
+        $this->last_latitude = "admins.last_latitude";
+    }
 }
 

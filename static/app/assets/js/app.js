@@ -37,6 +37,7 @@ var urls = {
     controllers:{"url":"/handlers/:controller_type?/:reference_id?","page":"handlers"},
     add_item:{"url":"/add-item","page":"add-item"},
     sale_representative_location:{"url":"/sale-representative-location","page":"sale-representative-location"},
+    admin_location:{"url":"/admin-location","page":"admin-location"},
     user_location_activity:{"url":"/user-location-activity","page":"user-location-activity"},
 
     item:{"url":"/item/:item_id","page":"item"},

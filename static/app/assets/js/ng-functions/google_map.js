@@ -19,6 +19,7 @@ Models.google_map = {
     add_marker:function(options){
 
         let default_options = {
+            data:{},
             lat:0,
             lng:0,
             icon:'',
@@ -36,6 +37,22 @@ Models.google_map = {
         if (icon){
             Object.assign(default_options,icon);
         }
+
+        if (default_options.icon === 'custom'){
+            icon = {
+                icon:{
+                    path: mapIcons.shapes.SQUARE_PIN,
+                    fillColor: '#1976d2',
+                    fillOpacity: 1,
+                    strokeColor: '',
+                    strokeWeight: 0
+                },
+                map_icon_label: '<div class="map-custom-icon"><img class="" src="'+default_options.data.image+'"></div>',
+                name:'user'
+            };
+
+            Object.assign(default_options,icon);
+        }
         if (default_options.set_center){
             this.map.setCenter(default_options);
         }
@@ -44,6 +61,7 @@ Models.google_map = {
             position: {lat: default_options.lat, lng: default_options.lng},
             map: this.map,
             icon: default_options.icon,
+            data: default_options.data,
             map_icon_label: default_options.map_icon_label,
             title: default_options.title,
 

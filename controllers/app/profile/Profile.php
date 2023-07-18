@@ -15,6 +15,8 @@ class Profile
 
     public $assigned = 0;
 
+    public $settings;
+
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -216,6 +218,15 @@ class Profile
         if ($sale_reference){
             $sale_reference_types = $this->assistant->crud->sql_in_maker(array("admin","doctor"));
             $sql .= " and profiles.type in($sale_reference_types)";
+        }
+
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and profiles.user_id in($join_area_ids) ";
         }
 
         if ($limit){

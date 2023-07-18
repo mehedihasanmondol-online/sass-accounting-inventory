@@ -2105,3 +2105,16 @@ footer li a {
 .item-selectize-image:hover {
 	background: mistyrose;
 }
+
+.map-custom-icon img{
+	height: 35px;
+}
+
+.map-custom-icon {
+	margin-top: -8px;
+	background: white;
+}
+
+.map-icon-label {
+	margin-top: -8px;
+}

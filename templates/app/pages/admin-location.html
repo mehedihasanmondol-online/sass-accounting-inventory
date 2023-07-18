@@ -1,0 +1,69 @@
+    <div id="page_content_inner" data-ng-controller="admin_location">
+        <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
+        <div class="md-card">
+            <div class="md-card-content">
+                <form class="filter-form" data-ng-submit="filter()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-4-10">
+                            <div data-uk-tooltip="" title="Admin">
+                                <select class="admin-selectize" name="parent_admin_id">
+                                    <option value="">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-4-10">
+                            <button class="md-btn md-btn-primary">Filter</button>
+                        </div>
+                    </div>
+                </form>
+
+
+                <hr class="md-hr">
+                <div id="map" style="height: 400px;width: 100%"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script class="marker-window-template" type="marker-window-template" >
+        <table>
+            <tr>
+                <td colspan="3" style="text-align: center">
+                    <img src="{{image}}" alt="{{name}}" style="height:70px"/>
+                </td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td>:</td>
+                <td>
+                    {{name}}
+                </td>
+            </tr>
+            <tr>
+                <td>Mobile</td>
+                <td>:</td>
+                <td>
+                    {{mobile}}
+                </td>
+            </tr>
+            <tr>
+                <td>Designation</td>
+                <td>:</td>
+                <td>
+                    {{designation_name}}
+                </td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>:</td>
+                <td>
+                    {{address}}
+                </td>
+            </tr>
+
+
+
+
+        </table>
+    </script>

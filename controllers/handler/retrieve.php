@@ -1648,6 +1648,15 @@
 
         }
 
+        function online_admins(){
+            $request_instance = new Admin();
+            return $request_instance->online_admins(array(
+                "parent_admin_id" => $_REQUEST['parent_admin_id'] ?? '',
+            ))->conclusion();
+
+        }
+
+
         function user_location_activity(){
             $request_instance = new UserLocationActivity();
             return $request_instance->get_activities(array(
