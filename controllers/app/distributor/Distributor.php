@@ -22,6 +22,7 @@ class Distributor extends Profile
     public $assigned = 0;
 
     public $stocks = array();
+    public $settings;
 
     use CustomerVendorBalanceUpdateTrait;
 
@@ -31,6 +32,9 @@ class Distributor extends Profile
         $this->model = new App\Distributor\Model\Distributor();
         $this->assistant = new CommonAssistant($connection);
         $this->type = "distributor";
+
+        $this->settings = new Setting($connection);
+        $this->settings->update_property();
     }
 
     public function update_properties($user_id){
@@ -168,12 +172,22 @@ class Distributor extends Profile
         }
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
+        $join_sql = "";
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_sql .= " left join sale_representative_distributors on sale_representative_distributors.distributor_id = customers.user_id
+             left join sale_representatives on sale_representatives.user_id = sale_representative_distributors.user_id 
+             ";
+        }
+
         $sql = " left join profiles on profiles.user_id = customers.user_id  
         left join tags as location_tag on location_tag.id = customers.location  
         left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person 
         
         left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
-        left join tags as chamber_tag on chamber_tag.id = customers.doctor_institute    
+        left join tags as chamber_tag on chamber_tag.id = customers.doctor_institute  
+        $join_sql  
         
          where profiles.active = :active and 
         (
@@ -200,6 +214,12 @@ class Distributor extends Profile
         if ($user_ids){
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
             $sql .= " and customers.user_id in($join_user_ids) ";
+        }
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and sale_representatives.cluster_id in($join_area_ids) group by customers.user_id ";
         }
 
 
