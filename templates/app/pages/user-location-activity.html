@@ -1,28 +1,22 @@
     <div id="page_content_inner" data-ng-controller="user_location_activity">
-        <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
-        <div class="md-card">
-            <div class="md-card-content">
-                <form class="filter-form" data-ng-submit="filter()">
-                    <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-4-10">
-                            <div data-uk-tooltip="" title="Profile type">
-                                <select class="profile-type-selectize" name="profile_type">
-                                    <option value="">Profile type</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-4-10">
-                            <button class="md-btn md-btn-primary">Filter</button>
-                        </div>
+        <form class="filter-form" data-ng-submit="filter()">
+            <div class="uk-grid" data-uk-grid-margin="">
+                <div class="uk-width-medium-4-10">
+                    <div data-uk-tooltip="" title="Profile type">
+                        <select class="profile-type-selectize" name="profile_type">
+                            <option value="">Profile type</option>
+                        </select>
                     </div>
-                </form>
-
-
-                <hr class="md-hr">
-                <div id="map" style="height: 400px;width: 100%"></div>
+                </div>
+                <div class="uk-width-medium-4-10">
+                    <button class="md-btn md-btn-primary">Filter</button>
+                </div>
             </div>
+        </form>
 
-        </div>
+
+        <hr class="md-hr">
+        <div id="map" style="height: 400px;width: 100%"></div>
 
     </div>
 

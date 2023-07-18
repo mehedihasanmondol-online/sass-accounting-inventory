@@ -92,6 +92,8 @@ Models.google_map = {
         $.extend(container,this);
         container.current_location = null;
 
+        $("#map").html("Geting map resource...");
+
 
         this.get_current_position(function (la,lo) {
             container.latitude = la;
@@ -114,17 +116,6 @@ Models.google_map = {
             locationButton.classList.add("my-location");
             container.map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(locationButton);
             locationButton.addEventListener("click", (e) => {
-
-                // if (container.current_location){
-                //     container.current_location.setMap(null);
-                // }
-                //
-                // container.current_location = container.add_marker({
-                //     lat:container.latitude,
-                //     lng:container.longitude,
-                //     icon:'current_location',
-                //     set_center:true
-                // });
                 container.map.setCenter({lat:container.latitude,lng:container.longitude})
             });
 

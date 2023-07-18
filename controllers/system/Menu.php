@@ -2002,9 +2002,9 @@ class Menu
             ),
             array(
                 "id" => 235,
-                "menu_name" => "Location",
+                "menu_name" => "Location tracking",
                 "parent_id" => 190,
-                "link" => "user-location-activity",
+                "link" => "location-tracking",
                 "icon" => "<i class='material-icons'>location_searching</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -2029,34 +2029,34 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 216,
-                "menu_name" => "SR location",
-                "parent_id" => 190,
-                "link" => "sale-representative-location",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-            array(
-                "id" => 277,
-                "menu_name" => "Admin location",
-                "parent_id" => 190,
-                "link" => "admin-location",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+//            array(
+//                "id" => 216,
+//                "menu_name" => "SR location",
+//                "parent_id" => 190,
+//                "link" => "sale-representative-location",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
+//            array(
+//                "id" => 277,
+//                "menu_name" => "Admin location",
+//                "parent_id" => 190,
+//                "link" => "admin-location",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
 
 
             array(
