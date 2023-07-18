@@ -126,4 +126,34 @@ class AuthorityUserArea
         return $my_area_ids;
     }
 
+
+
+
+
+
+
+
+    public function permission_user_ids_under_parent_area($parent_area_id){
+        $my_area_ids = array();
+        foreach ($this->authority_user_areas($parent_area_id) as $permission){
+            $my_area_ids[] = $permission['user_id'];
+            $my_area_ids = array_merge($my_area_ids,$this->permission_user_ids_under_parent_area($permission['area_id']));
+
+        }
+
+        return $my_area_ids;
+    }
+
+    public function monitoring_user_ids_under_me($user_id){
+        $my_area_ids = array();
+        foreach ($this->get_permissions($user_id) as $permission){
+            $my_area_ids[] = $permission['user_id'];
+            $my_area_ids = array_merge($my_area_ids,$this->permission_user_ids_under_parent_area($permission['area_id']));
+
+        }
+        return $my_area_ids;
+    }
+
+
+
 }

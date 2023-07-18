@@ -122,6 +122,13 @@ class Admin extends Profile
             ":delete" => 2,
         );
 
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and ".$this->table_name.".user_id in($join_area_ids) ";
+        }
+
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }

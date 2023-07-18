@@ -47,6 +47,7 @@ class AuthorityUserAreaListView extends AuthorityUserArea {
     public $area_parent_name = "parent_area.name as area_parent_name";
     public function __construct()
     {
+        $this->user_id = "authority_user_areas.user_id";
         $this->area_id = "authority_user_areas.area_id";
         $this->parent_id = "authority_user_areas.parent_id";
     }
