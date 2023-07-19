@@ -12,6 +12,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                         $scope.mpo_switch = 0;
                         $scope.distributor_switch = 0;
                         $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
+                        $scope.designation_tag_recommend = Models.designation_tag_recommend($rootScope);
                         $scope.total_payment_method = 0;
                         $scope.ditribution_switch = Models.software_setting_by_key("distribution",$rootScope);
 

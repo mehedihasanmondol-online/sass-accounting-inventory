@@ -6354,6 +6354,16 @@ Models.admin_tag_recommend = function($rootScope){
 
     return profile_tag_types.join(", ");
 };
+
+Models.designation_tag_recommend = function($rootScope){
+    let profile_tag_types = ["Auditor"];
+    for(let key in $rootScope.basic_info.monitoring_positions){
+        profile_tag_types.push(key);
+    }
+
+    return profile_tag_types.join(", ");
+};
+
 Models.inventory_type_tag_recommend = function($rootScope){
     let inventory_types = [];
     for(let key in $rootScope.basic_info.inventory_types){

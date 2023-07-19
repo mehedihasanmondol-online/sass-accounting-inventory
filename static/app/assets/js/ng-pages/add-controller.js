@@ -31,6 +31,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
 
                         $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
+                        $scope.designation_tag_recommend = Models.designation_tag_recommend($rootScope);
                         if ($scope.controller_type) {
 
                             if ($scope.controller_type === "admin") {
