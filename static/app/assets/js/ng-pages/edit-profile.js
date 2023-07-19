@@ -114,7 +114,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                             Models.tag_chooser($http,$scope,function (element) {},options);
 
                                             if ($scope.controller_type === "sale_representative"){
-                                                let position = Models.basic_info_by_key('monitoring_positions',$rootScope)['ATEO'] || null;
+                                                let position = Models.basic_info_by_key('monitoring_positions',$rootScope)[Models.basic_info_by_key("last_monitoring_position",$rootScope)] || null;
                                                 if (position){
                                                     $('.area-selection-container').html(Models.compiler($(".area-selection-container-cluster-template").html() || '',position));
                                                     Models.monitoring_area_manager($http,{

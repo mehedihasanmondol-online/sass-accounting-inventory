@@ -162,7 +162,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                                             console.log($scope.controller_type)
                                             if ($scope.controller_type === "sale_representative") {
-                                                let position = Models.basic_info_by_key('monitoring_positions', $rootScope)['ATEO'] || null;
+                                                let position = Models.basic_info_by_key('monitoring_positions', $rootScope)[Models.basic_info_by_key("last_monitoring_position",$rootScope)] || null;
                                                 if (position) {
                                                     $('.area-selection-container').html(Models.compiler($(".area-selection-container-cluster-template").html() || '', position));
                                                     Models.monitoring_area_manager($http, {

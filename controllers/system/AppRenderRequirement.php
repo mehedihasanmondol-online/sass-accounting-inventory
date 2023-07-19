@@ -50,6 +50,7 @@ class AppRenderRequirement
     public $invoice_balance_expired_soon = 0;
     public $invoice_sms_balance_expired_soon = 0;
     public $monitoring_positions = array();
+    public $last_monitoring_position = "";
 
     public function __construct($connection=null)
     {
@@ -210,6 +211,9 @@ class AppRenderRequirement
 
         if ($setting_instance->distribution){
             $this->monitoring_positions = (new MonitoringPosition($this->assistant->crud->connection))->positions;
+            foreach ($this->monitoring_positions as $key => $value){
+                $this->last_monitoring_position = $key;
+            }
         }
 
         return true;
