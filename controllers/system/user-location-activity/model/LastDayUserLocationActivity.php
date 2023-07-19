@@ -43,14 +43,11 @@ class LastDayUserLocationActivityView extends LastDayUserLocationActivity {
 
 
 class LastDayUserLocationActivityOnlineView extends LastDayUserLocationActivity {
-    public $mobile = "profiles.mobile";
-    public $name = "profiles.name";
-    public $image = "profiles.image";
-    public $profile_type = "profiles.type as profile_type";
     public function __construct()
     {
         $this->user_id = "last_day_user_location_activity.user_id";
         $this->last_longitude = "last_day_user_location_activity.last_longitude";
         $this->last_latitude = "last_day_user_location_activity.last_latitude";
+        $this->last_active_time = "last_day_user_location_activity.last_active_time";
     }
 }

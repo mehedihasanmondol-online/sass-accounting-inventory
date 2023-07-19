@@ -12,10 +12,20 @@ app.register.controller("location_tracking",['$scope','$http','$rootScope','serv
             name:"Admin location",
             type:"admin"
         },
+        // {
+        //     name:"User location",
+        //     type:"user"
+        // },
         {
-            name:"User location",
-            type:"user"
+            name:"Admin location history",
+            type:"admin_history"
         },
+        {
+            name:"SR location history",
+            type:"sale_representative_history"
+        },
+
+
 
 
     ];
@@ -28,6 +38,14 @@ app.register.controller("location_tracking",['$scope','$http','$rootScope','serv
     else if ($scope.type === 'sale_representative'){
         $scope.report_url = "templates/app/pages/sale-representative-location.html?version="+AppVersion;
     }
+    else if ($scope.type === 'admin_history'){
+        $scope.report_url = "templates/app/pages/admin-location-history.html?version="+AppVersion;
+    }
+    else if ($scope.type === 'sale_representative_history'){
+        $scope.report_url = "templates/app/pages/sale-representative-location-history.html?version="+AppVersion;
+    }
+
+
     
     $scope.loading_off = function () {
         $scope.loading = 0;

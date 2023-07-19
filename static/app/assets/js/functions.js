@@ -4937,6 +4937,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
 
         Models.request_sender($http,"get","estimate_controllers",function (response) {
+            console.log(response)
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
                 if (response.limit_action){

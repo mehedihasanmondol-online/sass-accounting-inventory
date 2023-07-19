@@ -1454,15 +1454,28 @@
 
 
         function estimate_controllers($keyword,$skip=0,$controller_type=null){
-            echo $controller_type;
-            $request_instance = new Profile();
+
             $profile_type = $_REQUEST['profile_type'] ?? '';
-            $result = $request_instance->estimate_sale_reference(array(
-                "search_keyword" => $keyword,
-                "user_ids" => $_REQUEST['controller_ids'] ?? '',
-                "sale_reference" => $_REQUEST['sale_reference'] ?? false,
-                "profile_type" => $profile_type ? $profile_type : $controller_type  ,
-            ),100,$skip)->conclusion();
+            $profile_type = $profile_type ? $profile_type : $controller_type;
+
+            if ($profile_type == "sale_representative"){
+                $result = (new SaleRepresentative())->estimate_sale_representatives(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
+                    "sale_reference" => $_REQUEST['sale_reference'] ?? false,
+                    "profile_type" => $profile_type,
+                ),100,$skip)->conclusion();
+            }
+            else{
+                $request_instance = new Profile();
+                $result = $request_instance->estimate_sale_reference(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
+                    "sale_reference" => $_REQUEST['sale_reference'] ?? false,
+                    "profile_type" => $profile_type,
+                ),100,$skip)->conclusion();
+            }
+
 
             return $result;
 
@@ -1656,6 +1669,15 @@
             ))->conclusion();
 
         }
+
+        function last_day_admin_location_history(){
+            $request_instance = new LastDayUserLocationActivity();
+            return $request_instance->get_activities(array(
+                "user_id" => $_REQUEST['user_id'] ?? '',
+            ))->conclusion();
+
+        }
+
 
 
         function user_location_activity(){

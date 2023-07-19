@@ -38,8 +38,9 @@ var urls = {
     add_item:{"url":"/add-item","page":"add-item"},
     sale_representative_location:{"url":"/sale-representative-location","page":"sale-representative-location"},
     admin_location:{"url":"/admin-location","page":"admin-location"},
+    admin_location_history:{"url":"/admin-location-history","page":"admin-location-history"},
     user_location_activity:{"url":"/user-location-activity","page":"user-location-activity"},
-    location_tracking:{"url":"/location-tracking/:type?","page":"location-tracking","controllers":['location-tracking','sale-representative-location','admin-location','user-location-activity']},
+    location_tracking:{"url":"/location-tracking/:type?","page":"location-tracking","controllers":['location-tracking','sale-representative-location','admin-location','user-location-activity','admin-location-history','sale-representative-location-history']},
 
     item:{"url":"/item/:item_id","page":"item"},
     edit_item:{"url":"/edit-item/:item_id","page":"edit-item"},

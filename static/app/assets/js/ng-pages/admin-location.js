@@ -8,7 +8,7 @@ app.register.controller("admin_location",['$scope','$http','$rootScope','service
 
                     Models.controller_finder($http,$rootScope,{
                         key_name:'admin',
-                        user_type:'admin',
+                        controller_type:'admin',
                         element:".admin-selectize",
                     });
 

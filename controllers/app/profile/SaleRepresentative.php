@@ -155,6 +155,12 @@ class SaleRepresentative extends Profile
             $sql .= " and sale_representatives.user_id in($join_user_ids) ";
         }
 
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type == "admin" and $this->settings->distribution){
+            $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
+            $sql .= " and sale_representatives.cluster_id in($join_area_ids) ";
+        }
+
         $sql .= " limit $skip,$limit ";
 
         $columns = $this->assistant->crud->columns_by_model(new \App\SaleRepresentative\Model\sale_representativeselectView());
