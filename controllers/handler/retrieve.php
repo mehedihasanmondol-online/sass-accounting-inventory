@@ -65,6 +65,7 @@
             $setting_instance->update_dbid_property();
             $setting_instance->update_payment_transaction_logo_property();
             $setting_instance->update_sale_sticker_print_property();
+            $setting_instance->update_monitoring_positions_property();
             return $setting_instance->get_all_setting();
         }
 

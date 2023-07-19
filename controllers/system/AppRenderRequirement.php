@@ -81,7 +81,8 @@ class AppRenderRequirement
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
-        $this->monitoring_positions = (new MonitoringPosition())->positions;
+
+
 
         if ((new AppENV())->S_MODE){
 
@@ -206,6 +207,11 @@ class AppRenderRequirement
         $this->main_domain = $this->assistant->client->main_domain();
         $this->site_protocol = (new Server())->site_protocol();
         $this->stock_types = (new ItemStockType())->types;
+
+        if ($setting_instance->distribution){
+            $this->monitoring_positions = (new MonitoringPosition($this->assistant->crud->connection))->positions;
+        }
+
         return true;
     }
 

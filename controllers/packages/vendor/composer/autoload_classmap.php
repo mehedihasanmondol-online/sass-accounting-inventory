@@ -1551,6 +1551,7 @@ return array(
     'System\\Setting\\Model\\EngagementSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\InvoiceInputSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\ItemAdditionalFieldsSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
+    'System\\Setting\\Model\\MonitoringPositionSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PaymentTransactionLogoPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PosPrintSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PosPrintViewSettingPropertyView' => $baseDir . '/../system/model/Setting.php',

@@ -149,6 +149,10 @@ class SaleStickerPrintSettingPropertyView{
     public $sale_sticker_print = true;
 }
 
+class MonitoringPositionSettingPropertyView{
+    public $monitoring_positions = true;
+}
+
 class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_message_templates = true;
     public $customer_bulk_promotion_switches = true;

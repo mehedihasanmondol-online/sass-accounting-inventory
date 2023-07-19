@@ -141,6 +141,27 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                                     other.data = data;
                                 }
+
+                                if (form_type === 'monitoring_positions'){
+                                    other.form_name = this_form;
+                                    let positions = [];
+                                    this_form.find("[name='positions[]']").each(function () {
+                                        positions.push({
+                                            position:$(this).val(),
+                                            name:$(this).closest(".uk-grid").find("[name='names[]']").val(),
+                                        });
+                                    });
+
+                                    let value = JSON.stringify(positions);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                        before_file:$scope.software[form_type].image
+                                    };
+
+                                    other.data = data;
+                                }
+
                                 else if (form_type === 'pos'){
                                     other.form_name = this_form;
                                     let pos_switch = 0;

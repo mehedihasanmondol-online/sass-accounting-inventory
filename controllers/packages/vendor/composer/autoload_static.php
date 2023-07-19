@@ -1966,6 +1966,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'System\\Setting\\Model\\EngagementSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\InvoiceInputSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\ItemAdditionalFieldsSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
+        'System\\Setting\\Model\\MonitoringPositionSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PaymentTransactionLogoPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintViewSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
