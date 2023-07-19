@@ -100,6 +100,18 @@ class UserLocationActivity
         return $result;
     }
 
+    public function last_day_record_save(){
+        $last_day_activity = new LastDayUserLocationActivity($this->assistant->crud->connection);
+
+        $last_day_activity->previous_day_record_clear($this->user_id);
+        $last_day_activity->last_active_time = $this->last_active_time;
+        $last_day_activity->last_longitude = $this->last_longitude;
+        $last_day_activity->last_latitude = $this->last_latitude;
+        $last_day_activity->user_id = $this->user_id;
+
+        $last_day_activity->create();
+    }
+
     public function save(){
         $debugger_instance = new Debugger();
         try{
@@ -126,6 +138,7 @@ class UserLocationActivity
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assign();
+                $this->last_day_record_save();
 
                 if($this->assistant->client->logged_user_type() == "admin"){
                     (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->assistant->client->logged_user_id());
