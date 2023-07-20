@@ -137,6 +137,7 @@ class sale_representativeselectView extends SaleRepresentative {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $user_type = "profiles.type as user_type";
+    public $distributor_name = "distributor_profile.name as distributor_name";
 
     public function __construct()
     {

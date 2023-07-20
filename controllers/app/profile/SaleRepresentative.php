@@ -134,6 +134,8 @@ class SaleRepresentative extends Profile
 
         $sql = " left join profiles on profiles.user_id = sale_representatives.user_id  
         left join tags as designation_tag on designation_tag.id = sale_representatives.designation 
+        left join sale_representative_distributors on sale_representative_distributors.user_id = sale_representatives.user_id 
+        left join profiles as distributor_profile on distributor_profile.user_id = sale_representative_distributors.distributor_id 
                  where profiles.active = :active and 
                 (
                 profiles.name like :name_keyword or 
@@ -165,6 +167,10 @@ class SaleRepresentative extends Profile
 
         $columns = $this->assistant->crud->columns_by_model(new \App\SaleRepresentative\Model\sale_representativeselectView());
         $debugger->data = $this->assistant->crud->retriever("sale_representatives",$columns,$sql,$sql_data,true);
+
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['designation'] = $item['distributor_name'];
+        }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $user_ids ? 0 : 1);

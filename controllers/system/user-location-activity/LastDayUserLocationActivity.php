@@ -68,7 +68,7 @@ class LastDayUserLocationActivity
 
         $debugger->status = 1;
         $report_info = "<h4>SR history</h4>";
-        if ((new IdInformation())->id_type_name($user_id) == "Admin"){
+        if ((new IdInformation())->id_type_name($user_id) == "admin"){
             $report_info = "<h4>Admin history</h4>";
         }
 
@@ -77,6 +77,13 @@ class LastDayUserLocationActivity
 
         $report_info .= "<p>".$profile_instance->name."</p>";
         $report_info .= "<p>".$profile_instance->mobile."</p>";
+        if ((new IdInformation())->id_type_name($user_id) == "sale_representative"){
+            $distributor_instance = new SaleRepresentativeDistributor($this->assistant->crud->connection);
+            $distributor_instance->update_properties($user_id);
+            $d_profile_instance = new Profile($this->assistant->crud->connection);
+            $d_profile_instance->update_properties($distributor_instance->distributor_id);
+            $report_info .= "<p>Distributor: ".$d_profile_instance->name."</p>";
+        }
         $report_info .= "<p>Date: ".$date."</p>";
 
         $debugger->add_property('report_info',$report_info);
