@@ -47,7 +47,7 @@ Models.google_map = {
                     strokeColor: '',
                     strokeWeight: 0
                 },
-                map_icon_label: '<div class="map-custom-icon"><img class="" src="'+default_options.data.image+'"></div>',
+                map_icon_label: '<div class="map-custom-icon"><img class="" src="'+default_options.data.image+'"><p>'+(default_options.data.caption || '' )+'</p></div>',
                 name:'user'
             };
 

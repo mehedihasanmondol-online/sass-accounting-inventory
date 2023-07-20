@@ -1,6 +1,7 @@
 // store
 app.register.controller("admin_location_history",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.page_title = "Admin location history";
+    $scope.report_info = "";
     Models.google_map_resource(function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {
@@ -10,6 +11,22 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                         key_name:'admin',
                         controller_type:'admin',
                         element:".admin-selectize",
+                    });
+                    Models.custom_selectize(".date-type-selectize",{
+                        options:[
+                            {
+                                label:"Today",
+                                value:"current_date"
+                            },
+                            {
+                                label:"Last day",
+                                value:"last_date"
+                            },
+
+                        ],
+                        onInitialize:function () {
+                            this.setValue("current_date")
+                        }
                     });
 
                     Models.google_map.init(function (container) {
@@ -21,7 +38,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                             $scope.filter = function(loading=true){
 
                                 Models.request_sender($http,"get","last_day_admin_location_history",function (response) {
-                                    console.log(response)
+                                    $scope.report_info = response.report_info;
                                     $scope.markers.forEach(function (marker) {
                                         marker.setMap(null);
                                     });
@@ -32,7 +49,8 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                             let current_marker = container.add_marker({
                                                 lat:Number(user.last_latitude),
                                                 lng:Number(user.last_longitude),
-                                                icon:'user',
+                                                icon:'custom',
+                                                data:{image:response.image,caption:user.caption},
                                                 title:user.last_active_time,
 
                                                 window:Models.compiler($('.marker-window-template').html(),user)
@@ -45,33 +63,6 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                     form_name:".filter-form"
                                 },null,loading);
                             };
-                            $scope.filter();
-
-                            let sr_interval = null;
-
-                            let interval_on = function(){
-                                sr_interval = setInterval(function () {
-                                    $scope.filter(false);
-                                },10000);
-
-                                Models.intervals.push({
-                                    key:"sr_location",
-                                    id:sr_interval
-                                });
-                            };
-                            let interval_off = function(){
-                                clearInterval(sr_interval);
-                            };
-
-                            interval_on();
-
-                            container.map.addListener('mouseover',function (event) {
-                                interval_off();
-                            });
-                            container.map.addListener('mouseout',function (event) {
-                                interval_on();
-                            });
-
 
                         });
 

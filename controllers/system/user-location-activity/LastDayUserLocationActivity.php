@@ -27,6 +27,7 @@ class LastDayUserLocationActivity
     public function get_activities($requirement=array()){
         $debugger = new Debugger();
         $user_id = $requirement['user_id'] ?? '';
+        $date_type = $requirement['date_type'] ?? 'current_date';
         $columns = $this->assistant->crud->columns_by_model(new \System\LastDayUserLocationActivity\Model\LastDayUserLocationActivityOnlineView());
         $sql = " left join profiles on profiles.user_id = last_day_user_location_activity.user_id 
         ";
@@ -37,12 +38,50 @@ class LastDayUserLocationActivity
         $sql .= " where last_day_user_location_activity.user_id = :user_id ";
         $data[':user_id'] = $user_id;
 
+        if ($date_type == "current_date"){
+            $sql .= " and date(last_day_user_location_activity.last_active_time) = :date ";
+            $data[':date'] = date("Y-m-d");
+        }
+        else{
+            $sql .= " and date(last_day_user_location_activity.last_active_time) < :date ";
+            $data[':date'] = date("Y-m-d");
+        }
+
+
+
+
 
         $debugger->data = $this->assistant->crud->retriever("last_day_user_location_activity",$columns,$sql,$data,true);
+        if ($debugger->data){
+            $date = $this->assistant->time->text_date_time("j M, Y",$debugger->data[0]['last_active_time']);
+        }
+        else{
+            $date = $this->assistant->time->text_date_time("j M, Y",date("Y-m-d")." 00:00:00");
+
+        }
+
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['last_active_time'] = $this->assistant->time->text_date_time("",$item['last_active_time']);
+            $debugger->data[$index]['caption'] = $this->assistant->time->text_date_time("g:i A",$item['last_active_time']);
         }
+
+
         $debugger->status = 1;
+        $report_info = "<h4>SR history</h4>";
+        if ((new IdInformation())->id_type_name($user_id) == "Admin"){
+            $report_info = "<h4>Admin history</h4>";
+        }
+
+        $profile_instance = new Profile($this->assistant->crud->connection);
+        $profile_instance->update_properties($user_id);
+
+        $report_info .= "<p>".$profile_instance->name."</p>";
+        $report_info .= "<p>".$profile_instance->mobile."</p>";
+        $report_info .= "<p>Date: ".$date."</p>";
+
+        $debugger->add_property('report_info',$report_info);
+        $debugger->add_property('image',$profile_instance->image);
+
         return $debugger;
 
     }
@@ -55,7 +94,7 @@ class LastDayUserLocationActivity
             "where user_id = :user_id and date(last_active_time) < :current_date"
             ,array(
                 ":user_id" => $user_id,
-                ":current_date" => date("Y-m-d")
+                ":current_date" => $this->assistant->time->next_time(-1,0,0,"Y-m-d",date("Y-m-d")." 00:00:00")
             ));
     }
 

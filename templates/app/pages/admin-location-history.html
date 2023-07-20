@@ -1,5 +1,5 @@
     <div id="page_content_inner" data-ng-controller="admin_location_history">
-        <form class="filter-form" data-ng-submit="filter()">
+        <form class="filter-form hidden-print" data-ng-submit="filter()">
             <div class="uk-grid" data-uk-grid-margin="">
                 <div class="uk-width-medium-4-10">
                     <div data-uk-tooltip="" title="Admin">
@@ -8,6 +8,14 @@
                         </select>
                     </div>
                 </div>
+                <div class="uk-width-medium-2-10">
+                    <div data-uk-tooltip="" title="Date type">
+                        <select class="date-type-selectize" name="date_type">
+                            <option value="">Date type</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="uk-width-medium-4-10">
                     <button class="md-btn md-btn-primary">Filter</button>
                 </div>
@@ -15,8 +23,9 @@
         </form>
 
 
-        <hr class="md-hr">
-        <div id="map" style="height: 400px;width: 100%"></div>
+        <hr class="md-hr hidden-print">
+        <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))"></div>
+        <div id="map" style="height: 600px;width: 100%"></div>
 
     </div>
 

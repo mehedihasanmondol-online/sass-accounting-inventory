@@ -2113,8 +2113,18 @@ footer li a {
 .map-custom-icon {
 	margin-top: -8px;
 	background: white;
+	position: relative;
 }
 
 .map-icon-label {
 	margin-top: -8px;
+}
+.map-custom-icon p {
+	position: absolute;
+	bottom: 0px;
+	color: white !important;
+	padding: 0px;
+	margin: 0;
+	white-space: nowrap;
+	background: black !important;
 }

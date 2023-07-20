@@ -1674,6 +1674,7 @@
             $request_instance = new LastDayUserLocationActivity();
             return $request_instance->get_activities(array(
                 "user_id" => $_REQUEST['user_id'] ?? '',
+                "date_type" => $_REQUEST['date_type'] ?? '',
             ))->conclusion();
 
         }

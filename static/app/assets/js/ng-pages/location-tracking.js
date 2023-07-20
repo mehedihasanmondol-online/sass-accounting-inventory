@@ -5,11 +5,15 @@ app.register.controller("location_tracking",['$scope','$http','$rootScope','serv
     $scope.location_types = [
 
         {
-            name:"SR location",
+            name:"SR live",
             type:"sale_representative"
         },
         {
-            name:"Admin location",
+            name:"SR history",
+            type:"sale_representative_history"
+        },
+        {
+            name:"Admin live",
             type:"admin"
         },
         // {
@@ -17,13 +21,10 @@ app.register.controller("location_tracking",['$scope','$http','$rootScope','serv
         //     type:"user"
         // },
         {
-            name:"Admin location history",
+            name:"Admin history",
             type:"admin_history"
         },
-        {
-            name:"SR location history",
-            type:"sale_representative_history"
-        },
+
 
 
 
