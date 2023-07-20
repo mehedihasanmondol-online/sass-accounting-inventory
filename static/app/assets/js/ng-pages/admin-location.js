@@ -52,7 +52,7 @@ app.register.controller("admin_location",['$scope','$http','$rootScope','service
                             let interval_on = function(){
                                 sr_interval = setInterval(function () {
                                     $scope.filter(false);
-                                },10000);
+                                },60000*15);
 
                                 Models.intervals.push({
                                     key:"sr_location",

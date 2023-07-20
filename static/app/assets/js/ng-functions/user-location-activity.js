@@ -22,7 +22,7 @@ Models.user_location_activity = function ($http,$scope,$rootScope) {
 
             let online_interval = setInterval(function () {
                 $scope.set_online();
-            },60000);
+            },60000 * 15);
 
             Models.intervals.push({
                 key:"set_online_user",

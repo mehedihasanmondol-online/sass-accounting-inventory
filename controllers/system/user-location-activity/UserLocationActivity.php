@@ -187,7 +187,7 @@ class UserLocationActivity
     public function form_data_collection(){
         $this->last_longitude = $_REQUEST['longitude'] ?? $this->last_longitude;
         $this->last_latitude = $_REQUEST['latitude'] ?? $this->last_latitude;
-        $this->last_active_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60);
+        $this->last_active_time = $this->assistant->time->next_time(0,0,15,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp());
         $this->user_id = $this->assistant->client->logged_user_id();
         return true;
     }

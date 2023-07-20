@@ -95,7 +95,7 @@ Models.monitoring_area_manager = function ($http,options = {}) {
         render: {
             option: function(data, escape) {
                 if (!data.parent_name && data.type === 'country'){
-                    data.parent_name = "Asia";
+                    data.parent_name = "World";
                 }
                 let template = '<div class="option">';
                 template += escape(data.name);
@@ -110,7 +110,7 @@ Models.monitoring_area_manager = function ($http,options = {}) {
             },
             item: function(data, escape) {
                 if (!data.parent_name && data.type === 'country'){
-                    data.parent_name = "Asia";
+                    data.parent_name = "World";
                 }
 
                 let template = '<div class="item">';
