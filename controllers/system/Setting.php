@@ -508,7 +508,11 @@ class Setting
 
             $current_value = json_decode($this->value,true);
             $default_value = $this->$setting_type;
-            $this->value = json_encode(array_merge($default_value,$current_value));
+            $replaceable_keys = array("monitoring_positions");
+            if(!strlen($array_action->index_number_in_list($replaceable_keys,$setting_type))){
+                $this->value = json_encode(array_merge($default_value,$current_value));
+            }
+
         }
 
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
