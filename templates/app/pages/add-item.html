@@ -159,6 +159,19 @@
                                             <label class="uk-margin-bottom uk-display-block uk-text-muted uk-text-small">Description</label>
                                             <textarea id="description"  name="description" ></textarea>
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="ecommerce">
+                                            <div class="uk-input-group seo-tags-area">
+                                                <div  data-uk-tooltip="" title="Tags">
+                                                    <input class="seo-tags" type="text" name="seo_tags" placeholder="Tags">
+                                                </div>
+
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon tag-copy" data-uk-tooltip="" title="Copy" data-clipboard-text="">content_copy</i>
+                                                </span>
+                                            </div>
+
+
+                                        </div>
 
                                         <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.batch.active">
                                             <label>Expire day</label>

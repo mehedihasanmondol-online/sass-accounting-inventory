@@ -13,289 +13,307 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
 
 
     Models.item_resource(function () {
-        Models.script_load("static/app/assets/js/ng-functions/image_size.js",function () {
-            Models.dropify_resource(function () {
-                Models.fancy_tree_resource(function () {
-                    $scope.$applyAsync(function () {
-                        Models.get_basic_info($http,$rootScope,function () {
-                            $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
-                            $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
-                            $scope.inventory_type_tag_recommend = Models.inventory_type_tag_recommend($rootScope);
-                            $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
+        Models.clip_board_resource(function () {
+            Models.script_load("static/app/assets/js/ng-functions/image_size.js",function () {
+                Models.dropify_resource(function () {
+                    Models.fancy_tree_resource(function () {
+                        $scope.$applyAsync(function () {
+                            Models.get_basic_info($http,$rootScope,function () {
+                                $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+                                $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                                $scope.inventory_type_tag_recommend = Models.inventory_type_tag_recommend($rootScope);
+                                $scope.ecommerce = Models.software_setting_by_key("ecommerce",$rootScope);
 
-                            Models.request_sender($http,"get","branches",function (response) {
-                                if (response.data !== undefined){
-                                    $scope.permission_branches = response.data;
-                                    $timeout(function () {
-                                        let tree = altair_tree.tree_a(".access-permission-branches");
-                                        let node = tree.getNodeByKey('all');
-                                        if (node){
-                                            node.setSelected(true);
-                                        }
-                                    });
-                                }
-                            });
-
-
-                            let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
-                            if (invoice_optional_inputs){
-                                if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
-                                    $scope.vat_switch = 1;
-                                }
-
-
-                            }
-                            $timeout(function () {
-
-
-                                Models.init_requirement();
-                                altair_forms.textarea_autosize();
-                                let upload_image_size = Models.get_upload_image_size("square");
-                                Models.image_size_adjustment();
-                                $(".dropify")
-                                    // .attr("data-min-width",upload_image_size.width)
-                                    // .attr("data-max-width",upload_image_size.width)
-                                    // .attr("data-min-height",upload_image_size.height)
-                                    // .attr("data-max-height",upload_image_size.height);
-                                $(".image-messages .width").text(upload_image_size.width);
-                                $(".image-messages .height").text(upload_image_size.height);
-                                Models.dropify();
-
-                                if ($scope.ecommerce || $scope.item_additional_fields.extra_image.active){
-                                    Models.multiple_image_uploader().init({
-                                        minHeight:upload_image_size.height,
-                                        maxHeight:upload_image_size.height,
-                                        minWidth:upload_image_size.width,
-                                        maxWidth:upload_image_size.width,
-                                        message:"Add more images"
-                                    });
-                                }
-                                if ($scope.ecommerce){
-                                    $("#page_content").on("keyup",".item-video-field",function () {
-                                        let url = "https://www.youtube.com/embed/"+$(this).val();
-                                        $(".item-video").attr("src",url);
-                                    });
-
-
-                                    let editor = Models.ck_editor_init();
-                                    editor.init({
-                                        element:"short_description",
-                                        word_limit:$scope.short_description_word_limit,
-                                        limit_counter:function(instance){
-                                            let message_elem = $("[data-editor-id='"+this.element+"']");
-                                            let value = instance.getData();
-                                            let count_word = Models.word_count(value);
-                                            if (count_word <= this.word_limit){
-                                                message_elem.find(".message").removeClass("uk-text-danger");
+                                Models.request_sender($http,"get","branches",function (response) {
+                                    if (response.data !== undefined){
+                                        $scope.permission_branches = response.data;
+                                        $timeout(function () {
+                                            let tree = altair_tree.tree_a(".access-permission-branches");
+                                            let node = tree.getNodeByKey('all');
+                                            if (node){
+                                                node.setSelected(true);
                                             }
-                                            else{
-                                                message_elem.find(".message").addClass("uk-text-danger");
-                                            }
-                                            let remain = this.word_limit - count_word;
-                                            message_elem.find(".word-remaining").text(remain);
-                                        },
-                                        onInit:function (instance) {
-                                            ck_instance_short_desc = instance;
-                                            $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
-                                        },
-                                        onChange:function (instance) {
-                                            this.limit_counter(instance);
-                                        }
-                                    });
-
-                                    $timeout(function () {
-                                        editor.init({
-                                            element:"description",
-                                            onInit:function (instance) {
-                                                ck_instance_1 = instance;
-                                            },
                                         });
-                                    },1000);
+                                    }
+                                });
+
+
+                                let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
+                                if (invoice_optional_inputs){
+                                    if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
+                                        $scope.vat_switch = 1;
+                                    }
+
+
                                 }
-
-                                altair_forms.dynamic_fields_2();
-                                Models.tags_maker("#item-size-selectize",{
-                                    plugins: {
-                                        'remove_button': {
-                                            label: ''
-                                        }
-                                    },
-                                    onChange:function () {
-                                        Models.selectize_height_reinitialized(this);
-                                    },
-
-                                });
-
-
-
-                                setTimeout(function() {
-                                    // reinitialize uikit margin
-                                    altair_uikit.reinitialize_grid_margin();
-                                },290);
-                                let options = {
-                                    type:"item_brand",
-                                    class_name:".brand-chooser",
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-
-                                options = {
-                                    type:"item_group",
-                                    class_name:".group-chooser",
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-
-                                options = {
-                                    type:"item_rack",
-                                    class_name:".rack-chooser",
-                                    multiple:true
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-                                options = {
-                                    type:"item_size",
-                                    class_name:".size-chooser",
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-                                options = {
-                                    type:"item_inventory_type",
-                                    class_name:".inventory-type-chooser",
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-
-                                options = {
-                                    type:"item_category",
-                                    class_name:".category-chooser",
-                                };
-                                Models.tag_chooser($http,$scope,function (element) {
-
-                                },options);
-
-                                Models.tags_maker(".parts-number-tags",{});
-
-
-                                $(".notification-switch").on('ifChecked', function(event){
-                                    $(".notification-amount-field").removeClass("uk-hidden");
-                                });
-                                $(".notification-switch").on('ifUnchecked', function(event){
-                                    $(".notification-amount-field").addClass("uk-hidden");
-                                });
-                                $("#first_in_first_out").on('change', function(event){
-                                    let status = $(this).prop("checked");
-                                    if (!status){
-                                        $(".average-price-day").removeClass("uk-hidden");
-                                    }
-                                    else{
-                                        $(".average-price-day").addClass("uk-hidden");
-                                    }
-                                });
-
-                                $scope.fields_update = function(option){
-                                    $("[name='item_name']").val(option.name);
-                                    $("[name='item_unit']").val(option.unit_name);
-                                    $("[name='model_number']").val(option.model_number);
-                                    $("[name='delivery_time']").val(option.delivery_time);
-                                    $("[name='selling_price']").val(option.selling_price);
-                                    $("[name='purchase_price']").val(option.purchase_price);
-                                    $("[name='parts_number']").val(option.parts_number);
-                                    $("[name='style']").val(option.style);
-                                    $("[name='expire_day']").val(option.expire_day);
-                                    $("[name='barcode']").val(option.barcode);
-                                    $("[name='code']").val(option.item_code);
-                                    $("[name='country_of_origin']").val(option.country_of_origin);
-
-                                    if ($(".category-chooser select").length){
-                                        Models.get_selectize_instance(".category-chooser select").setValue(option.category_id);
-                                    }
-
-                                    if ($(".group-chooser select").length){
-                                        Models.get_selectize_instance(".group-chooser select").setValue(option.group_id);
-                                    }
-                                    if ($(".brand-chooser select").length){
-                                        Models.get_selectize_instance(".brand-chooser select").setValue(option.brand_id);
-                                    }
-
-                                    if ($(".size-chooser select").length){
-                                        option.sizes.forEach(function (size_item) {
-                                            Models.get_selectize_instance(".size-chooser select").addItem(size_item.size_id);
-                                        });
-
-                                    }
-                                    if ($(".rack-chooser select").length){
-                                        option.racks.forEach(function (rack_item) {
-                                            Models.get_selectize_instance(".rack-chooser select").addItem(rack_item.rack_id);
-                                        });
-
-                                    }
-
-
-
-
+                                $timeout(function () {
 
 
                                     Models.init_requirement();
-                                };
+                                    altair_forms.textarea_autosize();
+                                    let upload_image_size = Models.get_upload_image_size("square");
+                                    Models.image_size_adjustment();
+                                    $(".dropify")
+                                        // .attr("data-min-width",upload_image_size.width)
+                                        // .attr("data-max-width",upload_image_size.width)
+                                        // .attr("data-min-height",upload_image_size.height)
+                                        // .attr("data-max-height",upload_image_size.height);
+                                    $(".image-messages .width").text(upload_image_size.width);
+                                    $(".image-messages .height").text(upload_image_size.height);
+                                    Models.dropify();
+
+                                    if ($scope.ecommerce || $scope.item_additional_fields.extra_image.active){
+                                        Models.multiple_image_uploader().init({
+                                            minHeight:upload_image_size.height,
+                                            maxHeight:upload_image_size.height,
+                                            minWidth:upload_image_size.width,
+                                            maxWidth:upload_image_size.width,
+                                            message:"Add more images"
+                                        });
+                                    }
+                                    if ($scope.ecommerce){
+                                        $("#page_content").on("keyup",".item-video-field",function () {
+                                            let url = "https://www.youtube.com/embed/"+$(this).val();
+                                            $(".item-video").attr("src",url);
+                                        });
 
 
+                                        let editor = Models.ck_editor_init();
+                                        editor.init({
+                                            element:"short_description",
+                                            word_limit:$scope.short_description_word_limit,
+                                            limit_counter:function(instance){
+                                                let message_elem = $("[data-editor-id='"+this.element+"']");
+                                                let value = instance.getData();
+                                                let count_word = Models.word_count(value);
+                                                if (count_word <= this.word_limit){
+                                                    message_elem.find(".message").removeClass("uk-text-danger");
+                                                }
+                                                else{
+                                                    message_elem.find(".message").addClass("uk-text-danger");
+                                                }
+                                                let remain = this.word_limit - count_word;
+                                                message_elem.find(".word-remaining").text(remain);
+                                            },
+                                            onInit:function (instance) {
+                                                ck_instance_short_desc = instance;
+                                                $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                            },
+                                            onChange:function (instance) {
+                                                this.limit_counter(instance);
+                                            }
+                                        });
 
+                                        $timeout(function () {
+                                            editor.init({
+                                                element:"description",
+                                                onInit:function (instance) {
+                                                    ck_instance_1 = instance;
+                                                },
+                                            });
+                                        },1000);
+                                    }
 
-                                if ($scope.item_additional_fields.qrcode.active){
-                                    Models.item_finder($http,$rootScope,{
-                                        key_name:"only_item",
-                                        clone_view:true,
-                                        onInitialize:function(){
-
+                                    altair_forms.dynamic_fields_2();
+                                    Models.tags_maker("#item-size-selectize",{
+                                        plugins: {
+                                            'remove_button': {
+                                                label: ''
+                                            }
                                         },
-                                        onChange:function (value,instance) {
-                                            let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
-                                                value
+                                        onChange:function () {
+                                            Models.selectize_height_reinitialized(this);
+                                        },
+
+                                    });
+
+
+
+                                    setTimeout(function() {
+                                        // reinitialize uikit margin
+                                        altair_uikit.reinitialize_grid_margin();
+                                    },290);
+                                    let options = {
+                                        type:"item_brand",
+                                        class_name:".brand-chooser",
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
+                                    options = {
+                                        type:"item_group",
+                                        class_name:".group-chooser",
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
+                                    options = {
+                                        type:"item_rack",
+                                        class_name:".rack-chooser",
+                                        multiple:true
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+                                    options = {
+                                        type:"item_size",
+                                        class_name:".size-chooser",
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+                                    options = {
+                                        type:"item_inventory_type",
+                                        class_name:".inventory-type-chooser",
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
+                                    options = {
+                                        type:"item_category",
+                                        class_name:".category-chooser",
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
+                                    Models.tags_maker(".parts-number-tags",{});
+                                    Models.tags_maker(".seo-tags",{
+                                        onChange:function (value) {
+                                            $(this.$input).closest(".seo-tags-area").find("[data-clipboard-text]").attr("data-clipboard-text",value);
+                                        }
+                                    });
+                                    let clipboard = new ClipboardJS('.tag-copy');
+                                    clipboard.on('success', function(e) {
+                                        $(e.trigger).attr("title","Tag copied");
+                                        UIkit.tooltip(e.trigger).show();
+                                        setTimeout(function () {
+                                            $(e.trigger).attr("title","Copy to clipboard");
+                                            UIkit.tooltip(e.trigger).hide();
+                                        },1000)
+
+                                    });
+
+
+
+                                    $(".notification-switch").on('ifChecked', function(event){
+                                        $(".notification-amount-field").removeClass("uk-hidden");
+                                    });
+                                    $(".notification-switch").on('ifUnchecked', function(event){
+                                        $(".notification-amount-field").addClass("uk-hidden");
+                                    });
+                                    $("#first_in_first_out").on('change', function(event){
+                                        let status = $(this).prop("checked");
+                                        if (!status){
+                                            $(".average-price-day").removeClass("uk-hidden");
+                                        }
+                                        else{
+                                            $(".average-price-day").addClass("uk-hidden");
+                                        }
+                                    });
+
+                                    $scope.fields_update = function(option){
+                                        $("[name='item_name']").val(option.name);
+                                        $("[name='item_unit']").val(option.unit_name);
+                                        $("[name='model_number']").val(option.model_number);
+                                        $("[name='delivery_time']").val(option.delivery_time);
+                                        $("[name='selling_price']").val(option.selling_price);
+                                        $("[name='purchase_price']").val(option.purchase_price);
+                                        $("[name='parts_number']").val(option.parts_number);
+                                        $("[name='style']").val(option.style);
+                                        $("[name='expire_day']").val(option.expire_day);
+                                        $("[name='barcode']").val(option.barcode);
+                                        $("[name='code']").val(option.item_code);
+                                        $("[name='country_of_origin']").val(option.country_of_origin);
+
+                                        if ($(".category-chooser select").length){
+                                            Models.get_selectize_instance(".category-chooser select").setValue(option.category_id);
+                                        }
+
+                                        if ($(".group-chooser select").length){
+                                            Models.get_selectize_instance(".group-chooser select").setValue(option.group_id);
+                                        }
+                                        if ($(".brand-chooser select").length){
+                                            Models.get_selectize_instance(".brand-chooser select").setValue(option.brand_id);
+                                        }
+
+                                        if ($(".size-chooser select").length){
+                                            option.sizes.forEach(function (size_item) {
+                                                Models.get_selectize_instance(".size-chooser select").addItem(size_item.size_id);
                                             });
 
-                                            if (option){
-                                                $scope.$applyAsync(function () {
-                                                    $scope.fields_update(option);
+                                        }
+                                        if ($(".rack-chooser select").length){
+                                            option.racks.forEach(function (rack_item) {
+                                                Models.get_selectize_instance(".rack-chooser select").addItem(rack_item.rack_id);
+                                            });
+
+                                        }
+
+
+
+
+
+
+                                        Models.init_requirement();
+                                    };
+
+
+
+
+                                    if ($scope.item_additional_fields.qrcode.active){
+                                        Models.item_finder($http,$rootScope,{
+                                            key_name:"only_item",
+                                            clone_view:true,
+                                            onInitialize:function(){
+
+                                            },
+                                            onChange:function (value,instance) {
+                                                let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
+                                                    value
                                                 });
-                                            }
-                                        }
-                                    });
 
-                                    Models.request_sender($http,"get","new_qrcode",function (response) {
-                                        if (response.status) {
-                                            $scope.qrcode = response.data;
-                                            Models.init_requirement();
-
-                                        }
-                                    });
-
-                                    Models.qrcode_scanner($scope,{
-                                        onScan:function (content) {
-                                            // $("input[name='qrcode']").val(content);
-                                            Models.request_sender($http,"get","get_pos_scan_clone_item",function (scan_response) {
-                                                if (scan_response.status){
-                                                    $scope.fields_update(scan_response.data);
+                                                if (option){
+                                                    $scope.$applyAsync(function () {
+                                                        $scope.fields_update(option);
+                                                    });
                                                 }
-                                            },["'"+content+"'"]);
-                                        }
-                                    })
-                                }
+                                            }
+                                        });
+
+                                        Models.request_sender($http,"get","new_qrcode",function (response) {
+                                            if (response.status) {
+                                                $scope.qrcode = response.data;
+                                                Models.init_requirement();
+
+                                            }
+                                        });
+
+                                        Models.qrcode_scanner($scope,{
+                                            onScan:function (content) {
+                                                // $("input[name='qrcode']").val(content);
+                                                Models.request_sender($http,"get","get_pos_scan_clone_item",function (scan_response) {
+                                                    if (scan_response.status){
+                                                        $scope.fields_update(scan_response.data);
+                                                    }
+                                                },["'"+content+"'"]);
+                                            }
+                                        })
+                                    }
 
 
 
-                                // Models.item_vat_adjustment($http,$rootScope);
+                                    // Models.item_vat_adjustment($http,$rootScope);
 
+                                });
                             });
                         });
                     });
-                });
 
+                });
             });
         });
     });

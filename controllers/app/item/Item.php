@@ -1997,6 +1997,7 @@ class Item
         $this->delivery_time = $_REQUEST['delivery_time'] ?? $this->delivery_time;
         $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
         $this->qrcode = $_REQUEST['qrcode'] ?? $this->qrcode;
+        $this->seo_tags = $_REQUEST['seo_tags'] ?? $this->seo_tags;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){

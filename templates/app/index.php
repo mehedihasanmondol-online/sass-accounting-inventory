@@ -142,6 +142,7 @@
                 <meta property="og:type"          content="website" />
                 <meta property="og:title"         content="<?php echo $item_instance->name?>" />
                 <meta property="og:description"   content="<?php echo $item_instance->short_description; ?>" />
+                <meta property="og:keywords"   content="<?php echo $item_instance->seo_tags; ?>" />
                 <meta property="og:image"         content="<?php echo (new FileAction())->file_url($item_instance->image);?>?version=<?php echo $software_info['appVersion'] ?>" />
                 <meta name="description" content="<?php echo $item_instance->short_description?>" />
                 <?php

@@ -60,6 +60,7 @@ trait ItemTrait
     public $last_purchase_rate = "";
     public $last_purchase_extra_cost = "";
     public $bag_size = "";
+    public $seo_tags = "";
 
 }
 
@@ -129,6 +130,7 @@ class ItemView {
         $this->warranty_switch = "items.warranty_switch";
         $this->qrcode = "items.qrcode";
         $this->parts_number = "items.parts_number";
+        $this->seo_tags = "items.seo_tags";
 
     }
 }
@@ -360,6 +362,7 @@ class ItemSEOView {
         $this->name = "items.name";
         $this->short_description = "items.short_description";
         $this->image = "items.image";
+        $this->seo_tags = "items.seo_tags";
 
     }
 }
