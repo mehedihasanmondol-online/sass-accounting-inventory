@@ -204,6 +204,11 @@
             return (new DynamicPage())->update()->conclusion();
 
         }
+        function edit_blog(){
+            return (new Blog())->update()->conclusion();
+
+        }
+
         function edit_footer_section(){
             return (new FooterSection())->update()->conclusion();
 

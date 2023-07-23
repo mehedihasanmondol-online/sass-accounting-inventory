@@ -842,6 +842,18 @@
             return $dynamic_page_instance->get_dynamic_page();
         }
 
+        function blog_info($id,$label = false){
+            $blog_instance = new Blog();
+            if ($label){
+                $blog_instance->update_properties_by_label($id);
+            }
+            else{
+                $blog_instance->update_properties($id);
+            }
+            return $blog_instance->get_blog();
+        }
+        
+
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();
@@ -1326,6 +1338,13 @@
                     $result = $request_instance->data_table_format_list()->data;
                 }
             }
+            elseif ($table_name == "blogs"){
+                if ($data_table_request){
+                    $request_instance = new Blog();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+            }
+
             elseif ($table_name == "footer_sections"){
                 if ($data_table_request){
                     $request_instance = new FooterSection();

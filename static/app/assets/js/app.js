@@ -72,6 +72,7 @@ var urls = {
     accounts_maps:{"url":"/accounts-maps","page":"data-table"},
     accounts_categories:{"url":"/accounts-categories","page":"data-table"},
     dynamic_page_manager:{"url":"/dynamic-page-manager","page":"data-table"},
+    blog_manager:{"url":"/blog-manager","page":"data-table"},
     video_manager:{"url":"/video-manager","page":"data-table"},
     services:{"url":"/services","page":"data-table"},
     item_sets:{"url":"/item-sets","page":"data-table"},
@@ -282,6 +283,11 @@ var urls = {
     shipment:{"url":"/shipment/:id","page":"data-table"},
     shipment_to_invoice:{"url":"/shipment-to-invoice/:id","page":"data-table"},
     edit_shipment:{"url":"/edit-shipment/:id","page":"edit-shipment"},
+
+    add_new_blog:{"url":"/add-new-blog","page":"add-new-blog"},
+    edit_blog:{"url":"/edit-blog/:id","page":"edit-blog"},
+    blog:{"url":"/blog/:id","page":"blog"},
+    blog_public:{"url":"/page/:label","page":"page"},
 
 
 };

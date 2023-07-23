@@ -72,6 +72,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 label:"dynamic-page-manager"
             },
             {
+                link:"add-new-blog",
+                name:"Blog",
+                label:"blog-manager"
+            },
+
+            {
                 link:"add-new-video",
                 name:"Add new video",
                 label:"video-manager"
@@ -2363,6 +2369,67 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "blog-manager"){
+                            $scope.query_data = {};
+                            $scope.page_title = "Blog manager";
+                            $scope.collection_name = "blogs";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".blog-action").html();
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+
+                                {
+                                    targets:-3,
+                                    render:function (data,type,row) {
+                                        let html = $(".blog-status").html();
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                }
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"label",
+                                    name:"Label"
+                                },
+                                {
+                                    label:"title",
+                                    name:"title"
+                                },
+                                {
+                                    label:"description",
+                                    name:"description"
+                                },
+
+                                {
+                                    label:"active",
+                                    name:"Status"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
                         else if (page_name === "video-manager"){
                             $scope.query_data = {};
                             $scope.page_title = "Video manager";

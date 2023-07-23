@@ -1,0 +1,52 @@
+
+<div id="page_content_inner" data-ng-controller="blog">
+    <div class="uk-grid blog_article" data-uk-grid-margin>
+        <div class="uk-width-medium-3-4">
+            <div class="md-card">
+                <div class="md-card-content large-padding">
+                    <div class="uk-article">
+                        <h1 class="uk-article-title">((dynamic_page.title))</h1>
+                        <p class="uk-article-meta">
+                            Written on ((dynamic_page.time_text))
+                        </p>
+                        <p class="uk-article-lead">((dynamic_page.description))</p>
+                        <hr class="uk-article-divider">
+
+                        <div ng-bind-html="((dynamic_page.content))"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="uk-width-medium-1-4">
+            <h5 class="uk-margin-small-bottom uk-text-upper">Others</h5>
+            <ul class="md-list uk-margin-remove">
+                <li>
+                    <div class="md-list-content">
+                        <span class="uk-text-small uk-text-muted">Status</span>
+                        <div class="md-list-heading uk-text-truncate">
+                            <span class="uk-badge uk-badge-success uk-float-none" ng-if="dynamic_page.active == 1">Live</span>
+                            <span class="uk-badge uk-badge-warning uk-float-none" ng-if="dynamic_page.active == 0">Offline</span
+
+                        </div>
+
+                    </div>
+                </li>
+                <li>
+                    <div class="md-list-content">
+                        <div class="md-list-heading uk-text-truncate">
+                            <a href="page/((dynamic_page.label))">((dynamic_page.name))</a>
+                        </div>
+                        <span class="uk-text-small uk-text-muted">Public view</span>
+
+
+                    </div>
+                </li>
+
+
+            </ul>
+
+
+        </div>
+    </div>
+</div>
+

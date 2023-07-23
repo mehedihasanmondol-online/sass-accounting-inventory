@@ -88,6 +88,10 @@
         function add_dynamic_page(){
             return (new DynamicPage())->add()->conclusion();
         }
+        function add_blog(){
+            return (new Blog())->add()->conclusion();
+        }
+
         function add_footer_section(){
             return (new FooterSection())->add()->conclusion();
         }
