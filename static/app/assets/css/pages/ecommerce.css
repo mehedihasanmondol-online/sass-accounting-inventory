@@ -52,7 +52,7 @@
     width: 40px !important;
 }
 
-#ecommerce_category_bar {
+#ecommerce_category_bar,#blog_category_bar {
     z-index: 1111;
     background: #fff;
     height: 55px !important;

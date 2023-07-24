@@ -150,14 +150,19 @@ class Blog
     public function get_blogs($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $category = $requirement['category'] ?? 'All';
         $columns = $this->assistant->crud->columns_by_model(new \System\Blog\Model\BlogListView());
-        $sql = " 
+        $sql = " left join tags as category_tag on category_tag.id = blogs.category_id 
          where  (blogs.title like :title or blogs.name like :name) and blogs.active != :delete";
         $data = array(
             ":title" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
             ":delete" => 2,
         );
+        if ($category and $category != "All"){
+            $sql .= " and category_tag.tag = :category ";
+            $data[':category'] = $category;
+        }
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }

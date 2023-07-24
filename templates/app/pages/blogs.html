@@ -2,18 +2,44 @@
 
     <h3 class="heading_b uk-margin-bottom">Blogs</h3>
 
+    <div id="blog_category_bar" data-uk-sticky="{ top: 48, media: 960 }">
+        <div class="md-top-bar">
+            <div class="uk-padding-left uk-padding-right">
+                <div class="pos-item-category-container">
+                    <section class="splide">
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                <li class="splide__slide" ng-repeat="category in blog_categories">
+                                    <a href="blogs/((category.tag))" class="md-btn category-button uk-margin-right ((category.tag | if : 'uk-active' : category_name : ''))">((category.tag))</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
     <h3 ng-if="!rows.length" class="heading_b uk-text-center grid_no_results">No results found</h3>
 
     <div class="blog_list uk-grid" data-uk-grid-margin="">
         <div  ng-repeat="blog in rows" class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 uk-margin-bottom">
             <div class="md-card">
                 <div class="md-card-content small-padding">
+                    <a href="blog/((blog.label))">
                     <img ng-if="blog.image != ''" ng-src="((blog.image))" alt="((blog.title))" class="blog_list_teaser_image">
+                    </a>
                     <div class="blog_list_teaser">
+                        <a href="blog/((blog.label))">
                         <h2 class="blog_list_teaser_title ">((blog.title))</h2>
+                        </a>
                         <p>((blog.description))</p>
                         <span class="uk-text-muted uk-text-small">((blog.time))</span>
                     </div>
+
                     <div class="blog_list_footer">
                         <div class="blog_list_footer_info">
                             <span><i class="material-icons">&#xE0B9;</i> <small>((blog.total_comment))</small></span>

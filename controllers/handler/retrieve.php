@@ -1346,7 +1346,7 @@
                     $request_instance = new Blog();
                     $result = $request_instance->get_blogs(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
-                        "category_id" => $query_data['category_id'] ?? '',
+                        "category" => $query_data['category'] ?? '',
                     ),$limit,$skip)->conclusion();
                 }
             }
