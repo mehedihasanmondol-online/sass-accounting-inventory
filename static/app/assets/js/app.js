@@ -288,6 +288,7 @@ var urls = {
     edit_blog:{"url":"/edit-blog/:id","page":"edit-blog"},
     blog_page:{"url":"/blog-page/:id","page":"blog-page"},
     blog_public:{"url":"/blog/:label","page":"blog"},
+    blogs:{"url":"/blogs/:category?","page":"blogs"},
 
 
 };

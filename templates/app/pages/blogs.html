@@ -1,0 +1,28 @@
+<div id="page_content_inner" ng-controller="blogs">
+
+    <h3 class="heading_b uk-margin-bottom">Blogs</h3>
+
+    <h3 ng-if="!rows.length" class="heading_b uk-text-center grid_no_results">No results found</h3>
+
+    <div class="blog_list uk-grid" data-uk-grid-margin="">
+        <div  ng-repeat="blog in rows" class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 uk-margin-bottom">
+            <div class="md-card">
+                <div class="md-card-content small-padding">
+                    <img ng-if="blog.image != ''" ng-src="((blog.image))" alt="((blog.title))" class="blog_list_teaser_image">
+                    <div class="blog_list_teaser">
+                        <h2 class="blog_list_teaser_title ">((blog.title))</h2>
+                        <p>((blog.description))</p>
+                        <span class="uk-text-muted uk-text-small">((blog.time))</span>
+                    </div>
+                    <div class="blog_list_footer">
+                        <div class="blog_list_footer_info">
+                            <span><i class="material-icons">&#xE0B9;</i> <small>((blog.total_comment))</small></span>
+                        </div>
+                        <a href="blog/((blog.label))" class="md-btn md-btn-small md-btn-flat md-btn-flat-primary uk-float-right">Read more</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

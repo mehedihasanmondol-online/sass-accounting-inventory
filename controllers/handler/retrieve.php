@@ -875,7 +875,6 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
-
             elseif ($table_name == "documents"){
                 $result = array();
                 $document_type = $query_data['document_type'] ?? '';
@@ -1342,6 +1341,13 @@
                 if ($data_table_request){
                     $request_instance = new Blog();
                     $result = $request_instance->data_table_format_list()->data;
+                }
+                else{
+                    $request_instance = new Blog();
+                    $result = $request_instance->get_blogs(array(
+                        "search_keyword" => $query_data['search_keyword'] ?? '',
+                        "category_id" => $query_data['category_id'] ?? '',
+                    ),$limit,$skip)->conclusion();
                 }
             }
 
@@ -2509,6 +2515,11 @@
             $tag_instance = new Blog();
             return $tag_instance->recent_posts()->conclusion();
         }
+        function get_comments($blog_id){
+            $tag_instance = new BlogComment();
+            return $tag_instance->get_comments($blog_id)->conclusion();
+        }
+
 
 
 

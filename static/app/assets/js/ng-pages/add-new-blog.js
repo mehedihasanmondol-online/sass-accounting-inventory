@@ -69,7 +69,7 @@ app.register.controller("add_blog",['$scope','$http','$rootScope','service','$lo
                         other_data.data.content = ck_instance_1.getData();
                         Models.request_sender($http,'post',"add_blog",function (data) {
                             if (data.status){
-                                $location.path("/blog/"+data.id);
+                                $location.path("/blog-page/"+data.id);
                                 Models.add_action(data,$location);
                             }
 

@@ -784,6 +784,18 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "blogs"){
+            $request_instance = new Blog();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+        elseif ($table_name == "blog_comments"){
+            $request_instance = new BlogComment();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
+
         elseif ($table_name == "footer_sections"){
             $request_instance = new FooterSection();
             $result = $request_instance->delete($id)->conclusion();

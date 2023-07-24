@@ -16,6 +16,33 @@
                     </div>
                 </div>
             </div>
+            <div class="md-card md-card-single">
+                <div class="md-card-toolbar">
+                    <h3 class="md-card-toolbar-heading-text large">
+                        <span class="uk-text-muted">Comments</span>
+                    </h3>
+                </div>
+                <div class="md-card-content padding-reset">
+                    <div class="chat_box_wrapper">
+                        <div class="chat_box touchscroll chat_box_colors_a" id="chat">
+                            <div class="chat_message_wrapper uk-position-relative"  ng-repeat="comment in comments">
+                                <div class="chat_user_avatar">
+                                    <img class="md-user-image" ng-src="((comment.user_image))" alt=""/>
+                                </div>
+                                <ul class="chat_message">
+                                    <li>
+                                        <p> ((comment.comment)) </p>
+                                    </li>
+                                </ul>
+                                <div class="clearfix uk-margin-bottom"></div>
+                                <hr class="md-hr uk-margin-remove " />
+                                <a href="#" class='delete' data-ng-click="delete( ((comment.id)) )"><i class="material-icons md-icon">delete_forever</i></a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="uk-width-medium-1-4">
             <h5 class="uk-margin-small-bottom uk-text-upper">Others</h5>

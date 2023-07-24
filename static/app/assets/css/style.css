@@ -2128,3 +2128,9 @@ footer li a {
 	white-space: nowrap;
 	background: black !important;
 }
+
+.blog_article .delete {
+	position: absolute;
+	right: 12px;
+	top: 0;
+}

@@ -61,18 +61,18 @@ class Blog
         return true;
 
     }
-    public function get_blogs(){
-        $debugger = new Debugger();
-        $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogView());
-        $sql = "where blogs.active = :active";
-        $data = array(
-            ":active" => 1,
-        );
-        $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
-        $debugger->status = 1;
-        return $debugger;
-
-    }
+//    public function get_blogs(){
+//        $debugger = new Debugger();
+//        $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogView());
+//        $sql = "where blogs.active = :active";
+//        $data = array(
+//            ":active" => 1,
+//        );
+//        $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
+//        $debugger->status = 1;
+//        return $debugger;
+//
+//    }
 
     public function get_counting_categories(){
         $debugger = new Debugger();
@@ -147,6 +147,30 @@ class Blog
         return $debugger;
 
     }
+    public function get_blogs($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new \System\Blog\Model\BlogListView());
+        $sql = " 
+         where  (blogs.title like :title or blogs.name like :name) and blogs.active != :delete";
+        $data = array(
+            ":title" => "%".$search_keyword."%",
+            ":name" => "%".$search_keyword."%",
+            ":delete" => 2,
+        );
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("j M, Y",$item['time']);
+            $debugger->data[$index]['total_comment'] = $item['total_comment'] ? $item['total_comment'] : 0;
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
@@ -196,7 +220,7 @@ class Blog
         }
 
         //upload logo image
-        $upload_image = $file_instance->image_uploader("image","blog image",$default_image_switch ? 'no_image' : '');
+        $upload_image = $file_instance->image_uploader("image","blog image",$default_image_switch ? '' : '');
         if ($upload_image->status){
             $upload_data = $upload_image->data;
             $this->image = $upload_data['file_path'];
@@ -204,6 +228,8 @@ class Blog
         else{
             $debugger->merge_issues_from_other($upload_image);
         }
+
+
 
 
         if (!$debugger->issue_found()){
@@ -303,6 +329,7 @@ class Blog
             // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
             // Default value দিয়ে দিলাম
             $this->update_properties($_REQUEST['id'] ?? $this->id);
+            $this->image = "";
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();

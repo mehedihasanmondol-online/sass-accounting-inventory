@@ -91,6 +91,9 @@
         function add_blog(){
             return (new Blog())->add()->conclusion();
         }
+        function add_blog_comment(){
+            return (new BlogComment())->add()->conclusion();
+        }
 
         function add_footer_section(){
             return (new FooterSection())->add()->conclusion();

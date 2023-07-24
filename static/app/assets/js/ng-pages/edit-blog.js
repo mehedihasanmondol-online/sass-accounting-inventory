@@ -82,7 +82,7 @@ app.register.controller("edit_blog",['$scope','$http','$rootScope','service','$l
                         other_data.data.content = ck_instance_1.getData();
                         Models.request_sender($http,'update',"edit_blog",function (data) {
                             if (data.status){
-                                $location.path("/blog/"+data.id);
+                                $location.path("/blog-page/"+data.id);
                                 Models.add_action(data,$location);
                             }
 

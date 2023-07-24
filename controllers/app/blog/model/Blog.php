@@ -73,6 +73,22 @@ class BlogDataTableView extends Blog {
     }
 }
 
+class BlogListView extends Blog {
+    public $total_comment = "(
+        select count(id) as total_comment from blog_comments 
+        where blog_comments.blog_id = blogs.id and blog_comments.active = '1' group by blog_comments.blog_id 
+    ) as total_comment";
+    public function __construct()
+    {
+        $this->id = "blogs.id";
+        $this->title = "blogs.title";
+        $this->label = "blogs.label";
+        $this->description = "blogs.description";
+        $this->time = "blogs.time";
+        $this->image = "blogs.image";
+    }
+}
+
 class BlogCountingCategoryView extends Blog {
     public $category = "category_tag.tag as category";
     public $total_blog = "count(blogs.id) as total_blog";
