@@ -78,9 +78,10 @@ class Blog
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogCountingCategoryView());
         $sql = "left join tags as category_tag on category_tag.id = blogs.category_id 
-        where blogs.active = :active group by blogs.category_id";
+        where blogs.active = :active and blogs.category_id != :zero group by blogs.category_id ";
         $data = array(
             ":active" => 1,
+            ":zero" => 0,
         );
         $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
         $debugger->status = 1;

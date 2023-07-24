@@ -57,9 +57,13 @@
 <div class="uk-navbar-flip">
     <ul class="uk-navbar-nav user_actions">
 
-        <li class="uk-hidden-small" ng-if="ecommerce_mode">
+        <li class="uk-hidden-small" ng-if="ecommerce_mode && basic_info.software_info.blog">
+            <a href="blogs"><i class="material-icons md-light">import_contacts</i> Blogs</a>
+        </li>
+        <li class="uk-hidden-small" ng-if="ecommerce_mode && !basic_info.software_info.blog">
             <a href="mailto:((basic_info.software_info.email))"><i class="material-icons md-light">email</i> ((basic_info.software_info.email))</a>
         </li>
+
 
         <li class="uk-hidden-small"  ng-if="ecommerce_mode"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>
         <li class="uk-visible-small"  ng-if="ecommerce_mode && !logged_user_type"><a href="tel:((basic_info.software_info.phone))"><i class="material-icons md-light">phone_forwarded</i> ((basic_info.software_info.phone))</a> </li>

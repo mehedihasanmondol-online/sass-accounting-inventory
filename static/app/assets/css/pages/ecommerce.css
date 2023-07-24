@@ -157,11 +157,11 @@
     font-size: 30px;
 }
 
-#ecommerce_category_bar.uk-active,.nav-logo-margin {
+#ecommerce_category_bar.uk-active,.nav-logo-margin,#blog_category_bar.uk-active,.nav-logo-margin {
     margin-left: 245px;
 }
 
-#ecommerce_category_bar.uk-active {
+#ecommerce_category_bar.uk-active,#ecommerce_blog_bar.uk-active {
     width: calc(100% - 245px) !important;
 }
 
