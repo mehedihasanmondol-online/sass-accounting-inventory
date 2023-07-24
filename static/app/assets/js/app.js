@@ -271,7 +271,7 @@ var urls = {
 
     item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?/:style?/:size?","page":"shopping"},
-    customer_registration:{"url":"/login-signup/:reference?","page":"customer-login-registration"},
+    customer_registration:{"url":"/login-signup/:reference?/:redirection?","page":"customer-login-registration"},
     order_proceed:{"url":"/order-proceed","page":"order-proceed"},
 
     wallet:{"url":"/wallet","page":"wallet",controllers:["wallet","data-table"]},
@@ -519,6 +519,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "shopping",
         "item-details",
         "page",
+        "blog",
         "login-signup",
         "invoice/sale",
         "invoice/quotation",

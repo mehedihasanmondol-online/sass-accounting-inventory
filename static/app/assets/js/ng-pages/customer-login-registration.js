@@ -2,6 +2,7 @@
 app.register.controller("customer_login_registration",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
 
     $scope.reference = $routeParams.reference || null;
+    $scope.redirection = $routeParams.redirection || null;
     Models.get_basic_info($http,$rootScope,function () {
         $timeout(function () {
             Models.init_requirement();
@@ -9,7 +10,10 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
 
         $scope.submit = function () {
             let other_data = {
-                form_name:".registration-form"
+                form_name:".registration-form",
+                data:{
+                    redirection:$scope.redirection
+                }
             };
 
             Models.request_sender($http,'post',"login_signup",function (data) {
@@ -22,6 +26,11 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
                         Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
                             PushPullNotification.init($http);
                         });
+                    }
+
+                    if (data.redirection !== undefined){
+                        $location.path(data.redirection);
+                        return;
                     }
 
                     if ($scope.reference === 'order'){

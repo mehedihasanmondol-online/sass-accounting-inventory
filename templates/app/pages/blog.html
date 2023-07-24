@@ -41,7 +41,7 @@
                                     <hr class="md-hr uk-margin-remove " />
                                 </div>
                             </div>
-                            <form class="chat_submit_box" id="chat_submit_box" data-ng-submit="comment_submit()">
+                            <form ng-if="basic_info.logged_user_id != ''" class="chat_submit_box" id="chat_submit_box" data-ng-submit="comment_submit()">
                                 <div class="uk-input-group">
                                     <input type="text" class="md-input" name="comment" id="submit_message" placeholder="Leave a comment">
 
@@ -51,6 +51,18 @@
                                     </span>
                                 </div>
                             </form>
+                            <form ng-if="basic_info.logged_user_id == ''" class="disabled chat_submit_box" id="chat_submit_box" data-ng-submit="comment_submit()">
+                                <div class="uk-input-group">
+                                    <input type="text" class="md-input" name="comment" id="submit_message" placeholder="Leave a comment">
+
+                                    <span class="uk-input-group-addon">
+                                        <button class="md-btn transparent-button md-btn-flat"><i class="material-icons md-24">&#xE163;</i></button>
+
+                                    </span>
+                                </div>
+                            </form>
+
+                            <p ng-if="basic_info.logged_user_id == ''" class="uk-text-center"><a href="login-signup/0/?((current_path))">Login for comment</a> </p>
                         </div>
                     </div>
                 </div>

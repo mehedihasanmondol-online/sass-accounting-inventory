@@ -297,6 +297,11 @@ class Login
             $expected_columns = "*";
             $find = $this->assistant->crud->retriever("profiles",$expected_columns,$sql,$data);
 
+            $explode_redirection = (new ArrayAction())->remove_empty_elements(explode("?",$_REQUEST['redirection'] ?? ''));
+            if ($explode_redirection){
+                $debugger_instance->add_property("redirection",$explode_redirection[0]);
+            }
+
             if ($find){
                 if ($find['type'] == "customer"){
                     $debugger_instance = $this->login();

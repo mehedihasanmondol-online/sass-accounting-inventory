@@ -37,6 +37,7 @@ class Page
         "shopping",
         "item-details",
         "page",
+        "blog",
         "login-signup",
         "invoice/sale",
         "invoice/quotation",

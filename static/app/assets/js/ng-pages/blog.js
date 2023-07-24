@@ -3,7 +3,8 @@ app.register.controller("blog",['$scope','$http','$rootScope','service','$locati
     $scope.categories = [];
     $scope.recent_posts = [];
     $scope.comments = [];
-    Models.get_basic_info($http,$rootScope,function () {
+    $scope.current_path = $location.path();
+    Models.get_basic_info($http,$rootScope,function (basic_Info) {
         Models.request_sender($http,"get","blog_info",function (data) {
             data.tag_list = data.tags.split(",").filter(function (v) {
                 return v !== '';
@@ -27,21 +28,24 @@ app.register.controller("blog",['$scope','$http','$rootScope','service','$locati
 
 
         $scope.comment_submit = function () {
-            let other = {
-                form_name:"#chat_submit_box",
-                data:{
-                    blog_id:$scope.dynamic_page.id,
+            if (Models.logged_user_id($rootScope)){
+                let other = {
+                    form_name:"#chat_submit_box",
+                    data:{
+                        blog_id:$scope.dynamic_page.id,
 
-                }
-            };
-            Models.request_sender($http,"post","add_blog_comment",function (data) {
-                if (data.status){
-                    Models.notify("Comment added");
-                    $scope.comments.unshift(data.data);
+                    }
+                };
+                Models.request_sender($http,"post","add_blog_comment",function (data) {
+                    if (data.status){
+                        Models.notify("Comment added");
+                        $scope.comments.unshift(data.data);
 
-                }
-                // console.log(data);
-            },[],other,$scope);
+                    }
+                    // console.log(data);
+                },[],other,$scope);
+            }
+
         };
 
 
