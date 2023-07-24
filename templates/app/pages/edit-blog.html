@@ -65,6 +65,37 @@
                                     <label>Description</label>
                                     <textarea class="md-input" name="description">((page_info.description))</textarea>
                                 </div>
+                                <div class="uk-form-row">
+                                    <div class="uk-input-group seo-tags-area">
+                                        <div  data-uk-tooltip="" title="Tags">
+                                            <input class="seo-tags" type="text" name="seo_tags" placeholder="Tags" value="((page_info.tags))">
+                                        </div>
+
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon tag-copy" data-uk-tooltip="" title="Copy" data-clipboard-text="">content_copy</i>
+                                        </span>
+                                    </div>
+
+
+                                </div>
+                                <div class="uk-form-row" >
+                                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                        <select name="category_id">
+                                            <option value="">Category</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="uk-form-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Feature image</h3>
+                                    <div class="item-image image-by-size">
+                                        <input type="file" accept="image/*" data-default-file="((page_info.image))" class="dropify" name="image">
+                                    </div>
+
+                                </div>
                                 <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
                                     <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
                                         <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>

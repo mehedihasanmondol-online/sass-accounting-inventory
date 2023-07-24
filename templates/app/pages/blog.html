@@ -3,9 +3,9 @@
     <div class="uk-grid blog_article" data-uk-grid-margin>
         <div class="uk-width-medium-3-4">
             <div class="md-card">
-                <div class="md-card-content large-padding">
+                <div class="md-card-content large-padding" style="min-height: 600px">
                     <div class="uk-article">
-                        <h1 class="uk-article-title">((dynamic_page.title))</h1>
+                        <h1 class="uk-article-title">((dynamic_page.category_name))/((dynamic_page.title))</h1>
                         <p class="uk-article-meta">
                             Written on ((dynamic_page.time_text))
                         </p>
@@ -42,8 +42,17 @@
                     </div>
                 </li>
 
-
             </ul>
+
+            <h5 class="uk-margin-small-bottom uk-text-upper  uk-margin-large">Tags</h5>
+            <div class="blog_tags">
+                <a href="#" class="uk-badge" ng-repeat="tag in dynamic_page.tag_list">((tag))</a>
+            </div>
+
+            <h5 class="heading_a uk-margin-bottom">Image</h5>
+            <div>
+                <img ng-src="((dynamic_page.image))" alt="((dynamic_page.title))" style="height: 200px;">
+            </div>
 
 
         </div>

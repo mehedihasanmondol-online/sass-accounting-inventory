@@ -38,6 +38,13 @@ app.register.controller("add_blog",['$scope','$http','$rootScope','service','$lo
                         });
 
                         Models.dropify();
+                        let options = {
+                            type:"blog_category",
+                            class_name:".category-chooser",
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
 
                     });
 

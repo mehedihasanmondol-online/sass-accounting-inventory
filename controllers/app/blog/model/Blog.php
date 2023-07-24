@@ -17,6 +17,9 @@ trait BlogTrait{
     public $title = "";
     public $time = "";
     public $active = "";
+    public $category_id = "";
+    public $tags = "";
+    public $image = "";
 }
 
 class Blog
@@ -39,6 +42,7 @@ class BlogSchema implements \ModelInterface
 }
 
 class BlogView extends Blog {
+    public $category_name = "case when category_tag.id is null then 'Uncategorized' else category_tag.tag end as category_name";
     public function __construct()
     {
         $this->id = "blogs.id";
@@ -49,10 +53,14 @@ class BlogView extends Blog {
         $this->name = "blogs.name";
         $this->time = "blogs.time";
         $this->active = "blogs.active";
+        $this->category_id = "blogs.category_id";
+        $this->tags = "blogs.tags";
+        $this->image = "blogs.image";
     }
 }
 
 class BlogDataTableView extends Blog {
+    public $category = "category_tag.tag as category";
     public function __construct()
     {
         $this->id = "blogs.id";
@@ -67,4 +75,5 @@ class BlogDataTableView extends Blog {
 
 class BlogPropertyView extends BlogView {
     public $time_text = true;
+    public $category_name = true;
 }

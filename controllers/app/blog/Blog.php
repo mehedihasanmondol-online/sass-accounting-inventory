@@ -14,6 +14,7 @@ class Blog
     use \System\Blog\Model\BlogTrait;
 
     public $time_text = "";
+    public $category_name = "";
 
     public function __construct($connection = null)
     {
@@ -25,7 +26,8 @@ class Blog
 
     public function update_properties($id){
         $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogView());
-        $sql = "where id = :id ";
+        $sql = "left join tags as category_tag on category_tag.id = blogs.category_id 
+        where blogs.id = :id ";
         $data = array(
             ":id" => $id,
         );
@@ -42,9 +44,11 @@ class Blog
     public function get_blog(){
         return $this->assistant->crud->object_vars_by_model(new \System\Blog\Model\BlogPropertyView(),$this);
     }
+
     public function update_properties_by_label($label){
         $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogView());
-        $sql = "where label = :label ";
+        $sql = "left join tags as category_tag on category_tag.id = blogs.category_id 
+        where blogs.label = :label ";
         $data = array(
             ":label" => $label,
         );
@@ -60,7 +64,7 @@ class Blog
     public function get_blogs(){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogView());
-        $sql = "where active = :active";
+        $sql = "where blogs.active = :active";
         $data = array(
             ":active" => 1,
         );
@@ -74,7 +78,7 @@ class Blog
         $debugger = new Debugger();
         $data_table = new DataTable("blogs");
         try{
-//            $data_table->column_update("sender_name","profiles.name");
+            $data_table->column_update("category","category_tag.tag");
 //            $data_table->column_update("bank_name","accounts_heads.name");
             $data_table->sql_generate();
 
@@ -85,13 +89,23 @@ class Blog
         $columns = $this->assistant->crud->columns_by_model(new \System\Blog\Model\BlogDataTableView());
 
         $sql = "
-         where  blogs.active != :delete and $data_table->like_sql 
-         $data_table->order_sql
+        left join tags as category_tag on category_tag.id = blogs.category_id 
+         where  blogs.active != :delete 
          ";
+
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql ";
+        }
+
+        $sql .= " $data_table->order_sql ";
         $data = array(
             ":delete" => 2,
         );
         $data = array_merge($data,$data_table->sql_bind_data);
+
+//        echo $sql;
+//        $this->assistant->print_array($data);
+//        $this->assistant->print_array($columns);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
@@ -132,9 +146,38 @@ class Blog
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->content = $_REQUEST['content'] ?? $this->content;
         $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
+        $this->tags = $_REQUEST['seo_tags'] ?? $this->tags;
 
         $this->time = $this->assistant->time->current_time_stamp();
         return true;
+    }
+
+    public function save_image(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->id){
+            $default_image_switch = 0;
+        }
+
+        //upload logo image
+        $upload_image = $file_instance->image_uploader("image","blog image",$default_image_switch ? 'no_image' : '');
+        if ($upload_image->status){
+            $upload_data = $upload_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_image);
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
     }
 
     public function is_label_exist(){
@@ -176,6 +219,12 @@ class Blog
                 $debugger_instance->add_message("Label already exist");
             }
 
+            $image_upload = $this->save_image();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -186,6 +235,7 @@ class Blog
                 //save
                 $this->create();
                 $this->id = $this->assistant->crud->last_insert_id();
+
 
                 $debugger_instance->add_property('id',$this->id);
 
@@ -228,6 +278,11 @@ class Blog
 
             if ($this->is_label_exist()){
                 $debugger_instance->add_message("Label already exist");
+            }
+
+            $image_upload = $this->save_image();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
             }
 
             if ($debugger_instance->issue_found()){

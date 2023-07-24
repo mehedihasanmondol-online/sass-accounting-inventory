@@ -2346,11 +2346,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"title",
-                                    name:"title"
+                                    name:"Title"
                                 },
+
+
                                 {
                                     label:"description",
-                                    name:"description"
+                                    name:"Description"
                                 },
 
                                 {
@@ -2383,6 +2385,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+                                {
+                                    targets:0,
+                                    render:function (data,type,row) {
+                                        let template = Handlebars.compile("<a href='edit-blog/{{id}}'>{{name}}</a>")(row);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+
 
                                 {
                                     targets:-3,
@@ -2406,11 +2417,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"title",
-                                    name:"title"
+                                    name:"Title"
+                                },
+                                {
+                                    label:"category",
+                                    name:"Category"
                                 },
                                 {
                                     label:"description",
-                                    name:"description"
+                                    name:"Description"
                                 },
 
                                 {

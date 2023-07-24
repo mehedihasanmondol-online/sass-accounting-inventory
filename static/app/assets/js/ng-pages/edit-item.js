@@ -471,7 +471,6 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                             });
                                                         })
                                                     }
-                                                    console.log(bonus_rules)
                                                     let multiple_data_list = [];
                                                     for (let item of bonus_rules){
                                                         for(let key in item){
