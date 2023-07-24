@@ -2501,6 +2501,16 @@
             $tag_instance = new MonitoringArea();
             return $tag_instance->get_monitoring_permission_areas($type,$parent,$include_user_id)->conclusion();
         }
+        function get_counting_categories(){
+            $tag_instance = new Blog();
+            return $tag_instance->get_counting_categories()->conclusion();
+        }
+        function recent_posts(){
+            $tag_instance = new Blog();
+            return $tag_instance->recent_posts()->conclusion();
+        }
+
+
 
 
     }

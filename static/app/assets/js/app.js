@@ -286,7 +286,7 @@ var urls = {
 
     add_new_blog:{"url":"/add-new-blog","page":"add-new-blog"},
     edit_blog:{"url":"/edit-blog/:id","page":"edit-blog"},
-    blog:{"url":"/blog-page/:id","page":"blog-page"},
+    blog_page:{"url":"/blog-page/:id","page":"blog-page"},
     blog_public:{"url":"/blog/:label","page":"blog"},
 
 

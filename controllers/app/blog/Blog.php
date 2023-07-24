@@ -74,6 +74,39 @@ class Blog
 
     }
 
+    public function get_counting_categories(){
+        $debugger = new Debugger();
+        $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogCountingCategoryView());
+        $sql = "left join tags as category_tag on category_tag.id = blogs.category_id 
+        where blogs.active = :active group by blogs.category_id";
+        $data = array(
+            ":active" => 1,
+        );
+        $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function recent_posts(){
+        $debugger = new Debugger();
+        $columns = $this->assistant->crud->columns_by_model(new System\Blog\Model\BlogRecentView());
+        $sql = "
+        where blogs.active = :active order by id desc limit 5";
+        $data = array(
+            ":active" => 1,
+        );
+        $debugger->data = $this->assistant->crud->retriever("blogs",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("j M, Y",$item['time']);
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("blogs");

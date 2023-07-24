@@ -73,6 +73,21 @@ class BlogDataTableView extends Blog {
     }
 }
 
+class BlogCountingCategoryView extends Blog {
+    public $category = "category_tag.tag as category";
+    public $total_blog = "count(blogs.id) as total_blog";
+}
+
+class BlogRecentView extends Blog {
+    public function __construct()
+    {
+        $this->id = "blogs.id";
+        $this->title = "blogs.title";
+        $this->label = "blogs.label";
+        $this->time = "blogs.time";
+    }
+}
+
 class BlogPropertyView extends BlogView {
     public $time_text = true;
     public $category_name = true;
