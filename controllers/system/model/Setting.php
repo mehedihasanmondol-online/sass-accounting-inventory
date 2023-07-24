@@ -86,6 +86,7 @@ class SettingPropertyView{
     public $recaptcha = true;
     public $drop_shipping = true;
     public $shipment = true;
+    public $blog = true;
 }
 
 class BranchSettingPropertyView{

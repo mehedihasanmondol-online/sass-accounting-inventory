@@ -6,7 +6,7 @@ app.register.controller("add_blog",['$scope','$http','$rootScope','service','$lo
                 Models.get_basic_info($http,$rootScope,function (basic_info) {
                     let main_domain = Models.main_domain($rootScope);
                     let site_protocol = Models.site_protocol($rootScope);
-                    let page_link = site_protocol + "://" + main_domain+"/";
+                    let page_link = site_protocol + "://" + main_domain+"/blog/";
                     $scope.page_link = page_link;
                     let ck_instance_1 = null;
                     $timeout(function () {

@@ -80,6 +80,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 278,
+                "menu_name" => "Blog",
+                "parent_id" => 100,
+                "link" => "blog-manager",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 51,
@@ -2584,6 +2599,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->blog){
+            $index = $array_instance->index_number_in_array($list,"link","blog-manager");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         if (!$setting_instance->item_set){
             $index = $array_instance->index_number_in_array($list,"link","item-sets");

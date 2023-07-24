@@ -74,6 +74,7 @@ class Setting
     public $cold_storage_report = 0;
     public $drop_shipping = 0;
     public $shipment = 0;
+    public $blog = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     public $monitoring_positions = array();
