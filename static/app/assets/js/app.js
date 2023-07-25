@@ -865,7 +865,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
     $rootScope.footer_sections = [];
     $rootScope.dynamic_page_path = "page/";
-    $scope.shopping_mode_pages = ["shopping","item-details","page","login-signup","order-proceed"];
+    $scope.shopping_mode_pages = ["shopping","item-details","page","login-signup","order-proceed","blogs","blog"];
     $rootScope.footer_init_permission_checker = function(){
         $scope.footer_switch = 0;
         $scope.footer_allow_pages = $scope.shopping_mode_pages;

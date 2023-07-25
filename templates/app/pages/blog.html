@@ -1,23 +1,55 @@
 
 <div id="page_content_inner" data-ng-controller="blog">
+    <div id="blog_category_bar" class="single-blog hidden-print" data-uk-sticky="{ top: 48, media: 960 }">
+        <div class="md-top-bar">
+            <div class="uk-padding-left uk-padding-right">
+                <div class="pos-item-category-container">
+                    <section class="splide">
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                <li class="splide__slide" ng-repeat="category in blog_categories">
+                                    <a href="blogs/((category.tag))" class="md-btn category-button uk-margin-right ((category.tag | if : 'uk-active' : category_name : ''))">((category.tag))</a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
     <div class="padding-like-main-header">
         <div class="uk-grid blog_article" data-uk-grid-margin>
-            <div class="uk-width-medium-3-4">
+            <div class="uk-width-medium-3-4 print-full-width">
                 <div class="md-card">
                     <div class="md-card-content large-padding">
                         <div class="uk-article">
                             <h1 class="uk-article-title">((dynamic_page.title))</h1>
+
                             <p class="uk-article-meta">
                                 Written on ((dynamic_page.time_text))
                             </p>
-                            <p class="uk-article-lead">((dynamic_page.description))</p>
+                            <p class="uk-article-lead">
+                                ((dynamic_page.description))</p>
                             <hr class="uk-article-divider">
-
+                            <img ng-if="dynamic_page.image != ''" class="uk-margin-bottom" data-ng-src="((dynamic_page.image))" alt="((dynamic_page.title))"/>
                             <div ng-bind-html="((dynamic_page.content))"></div>
+                            <hr class="uk-article-divider"/>
+
+                            <span style="vertical-align: top;font-size: 20px" class="uk-text-primary hidden-print">Share on: </span>
+                            <div class="uk-display-inline-block hidden-print">
+                                <a target="_blank" href="https://api.whatsapp.com/send?text=((item_url))" class="social-icon whatsapp"></a>
+                                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=((item_url))" class="social-icon facebook"></a>
+                                <a target="_blank" href="https://twitter.com/intent/tweet?url=((item_url))&text=((item.name))" class="social-icon twitter"></a>
+                                <a href="#" class="link-copy" data-clipboard-text="((item_url))" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">content_paste</i></a>
+                            </div>
+                            <button data-uk-tooltip="" title="Print" class="md-btn md-btn-flat uk-float-right hidden-print" onclick="print()"><i class="material-icons">print</i> </button>
                         </div>
                     </div>
                 </div>
-                <div class="md-card md-card-single">
+                <div class="md-card md-card-single hidden-print">
                     <div class="md-card-toolbar">
                         <h3 class="md-card-toolbar-heading-text large">
                             <span class="uk-text-muted">Comments</span>
@@ -67,7 +99,7 @@
                     </div>
                 </div>
             </div>
-            <div class="uk-width-medium-1-4">
+            <div class="uk-width-medium-1-4 hidden-print">
                 <h5 class="uk-margin-small-bottom uk-text-upper">Recent Posts</h5>
                 <ul class="md-list uk-margin-remove">
                     <li ng-repeat="recent_post in recent_posts">
@@ -79,17 +111,16 @@
 
                 </ul>
 
-                <h5 ng-if="dynamic_page.tag_list.length" class="uk-margin-small-bottom uk-text-upper  uk-margin-large">Tags</h5>
-                <div ng-if="dynamic_page.tag_list.length" class="blog_tags">
-                    <a href="#" class="uk-badge" ng-repeat="tag in dynamic_page.tag_list">((tag))</a>
-                </div>
+                <!--<h5 ng-if="dynamic_page.tag_list.length" class="uk-margin-small-bottom uk-text-upper  uk-margin-large">Tags</h5>-->
+                <!--<div ng-if="dynamic_page.tag_list.length" class="blog_tags">-->
+                    <!--<a href="#" class="uk-badge" ng-repeat="tag in dynamic_page.tag_list">((tag))</a>-->
+                <!--</div>-->
 
-                <h5 ng-if="categories.length" class="uk-margin-small-bottom uk-text-upper uk-margin-large">Categories</h5>
+                <h5 ng-if="categories.length" class="uk-margin-small-bottom uk-text-upper uk-margin-large">Product categories</h5>
                 <ul ng-if="categories.length" class="md-list uk-margin-remove">
-                    <li ng-repeat="category in categories">
+                    <li ng-repeat="category in item_categories">
                         <div class="md-list-content">
-                            <span class="md-list-heading"><a href="#">((category.category))</a></span>
-                            <span class="uk-text-small uk-text-muted">((category.total_blog)) posts</span>
+                            <span class="md-list-heading"><a href="shopping/((category.tag))">((category.tag))</a></span>
                         </div>
                     </li>
                 </ul>

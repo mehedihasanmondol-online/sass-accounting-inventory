@@ -166,6 +166,15 @@
 }
 
 
+#ecommerce_category_bar.single-blog.uk-active {
+    margin-left: inherit;
+}
+
+#ecommerce_category_bar.single-blog.uk-active{
+    width: 100% !important;
+}
+
+
 .xzoom-preview{
     z-index: 99;
 }
