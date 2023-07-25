@@ -660,7 +660,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 },
                                                 onInitialize:function () {
                                                     $(this.$input).closest(".seo-tags-area").find("[data-clipboard-text]").attr("data-clipboard-text",this.getValue());
-
+                                                    $timeout(function () {
+                                                        Models.selectize_height_reinitialized(instance);
+                                                    },500)
                                                 }
                                             });
                                             let clipboard = new ClipboardJS('.tag-copy');

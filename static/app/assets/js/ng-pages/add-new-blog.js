@@ -24,7 +24,7 @@ app.register.controller("add_blog",['$scope','$http','$rootScope','service','$lo
                         Models.tags_maker(".seo-tags",{
                             onChange:function (value) {
                                 $(this.$input).closest(".seo-tags-area").find("[data-clipboard-text]").attr("data-clipboard-text",value);
-                            }
+                            },
                         });
                         let clipboard = new ClipboardJS('.tag-copy');
                         clipboard.on('success', function(e) {

@@ -335,7 +335,7 @@ class Blog
             // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
             // Default value দিয়ে দিলাম
             $this->update_properties($_REQUEST['id'] ?? $this->id);
-            $this->image = "";
+//            $this->image = "";
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();

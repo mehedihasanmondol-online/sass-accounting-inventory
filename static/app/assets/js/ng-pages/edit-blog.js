@@ -26,11 +26,16 @@ app.register.controller("edit_blog",['$scope','$http','$rootScope','service','$l
                                 Models.init_requirement();
                                 Models.tags_maker(".seo-tags",{
                                     onChange:function (value) {
+                                        let instance = this;
                                         $(this.$input).closest(".seo-tags-area").find("[data-clipboard-text]").attr("data-clipboard-text",value);
+
                                     },
                                     onInitialize:function () {
+                                        let instance = this;
                                         $(this.$input).closest(".seo-tags-area").find("[data-clipboard-text]").attr("data-clipboard-text",this.getValue());
-
+                                        $timeout(function () {
+                                            Models.selectize_height_reinitialized(instance);
+                                        },500)
                                     }
                                 });
                                 let clipboard = new ClipboardJS('.tag-copy');

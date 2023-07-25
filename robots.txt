@@ -1,9 +1,4 @@
 User-Agent: *
-Disallow: /api
-Disallow: /controllers
-Disallow: /initializer
-Disallow: /redirects
+Disallow: /*.php
 Disallow: /templates
 Disallow: /static
-Disallow: /auto-transaction-payment.php
-Disallow: /default-pos-print.php
