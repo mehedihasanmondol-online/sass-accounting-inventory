@@ -769,7 +769,7 @@ class DeliveryChallan
         return $debugger_instance;
     }
 
-    public function get_challan_basic_records($sale_document_id,$without_delete=true){
+    public function get_challan_basic_records($sale_document_id,$without_delete=true,$courier_pending=false){
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanView());
         $sql = " left join documents on documents.document_id = invoice_delivery_challans.document_id 
         where invoice_delivery_challans.document_id_of = :sale_document_id";
@@ -781,6 +781,12 @@ class DeliveryChallan
             $sql .= " and documents.active != :delete ";
             $data[':delete'] = 2;
         }
+        if ($courier_pending){
+            $sql .= " and invoice_delivery_challans.courier_api_confirmation = :pending and invoice_delivery_challans.tracking_id != :empty  ";
+            $data[':pending'] = 0;
+            $data[':empty'] = "";
+        }
+
         return $this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data,true);
     }
 

@@ -367,6 +367,8 @@ class CourierReconciliation
                                 $challan_instance->update_challan($challan_instance->document_id,array(
                                     "courier_api_confirmation" => 1
                                 ));
+                                $sale_invoice->assign_delivered_status($challan_instance->document_id_of);
+
 
                                 $transaction->status = 1;
                             }

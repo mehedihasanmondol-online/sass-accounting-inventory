@@ -2170,6 +2170,15 @@ class Sale
             $status = 2;
         }
 
+        if ($this->settings->delivery_api){
+            if(
+                (new DeliveryChallan($this->assistant->crud->connection))->get_challan_basic_records($document_id,true,true)
+            ){
+                $status = 3;
+            }
+
+        }
+
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_delivery_status($document_id,$status);

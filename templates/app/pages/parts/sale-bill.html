@@ -400,6 +400,10 @@
                     {{#ifCond delivery_status '==' 2}}
                     <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
+                    {{#ifCond delivery_status '==' 3}}
+                    <span class="uk-badge uk-badge-info uk-margin-top">Shipped</span>
+                    {{/ifCond}}
+
                 </p>
                 {{/if}}
 
