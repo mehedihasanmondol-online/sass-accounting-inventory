@@ -209,6 +209,28 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
 
                         },options);
 
+                        Models.custom_selectize(".report-type-selectize",{
+                            options:[
+                                {
+                                    label:"Date summery",
+                                    value:"date_summery",
+                                },
+                                {
+                                    label:"Item summery",
+                                    value:"item_summery",
+                                },
+                                {
+                                    label:"Details",
+                                    value:"",
+                                },
+
+
+                            ],
+                            onInitialize:function () {
+                                this.setValue('');
+                            }
+                        });
+
                         $timeout(function () {
                             options = {
                                 type:"item_size",

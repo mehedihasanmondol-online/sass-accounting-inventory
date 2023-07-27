@@ -195,6 +195,7 @@ class SaleItem
         $brand_id = $requirement['brand_id'] ?? '';
         $doctor = $requirement['doctor'] ?? '';
         $institute = $requirement['institute'] ?? '';
+        $report_type = $requirement['report_type'] ?? '';
 
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
@@ -216,7 +217,15 @@ class SaleItem
         }
 
 
-        $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
+        if ($report_type){
+            $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportSummeryView());
+
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
+
+        }
+
         $sql = "left join documents on documents.document_id = invoice_sale_items.document_id 
         left join invoice_sales on invoice_sales.document_id = invoice_sale_items.document_id 
          left join user_sales_records on user_sales_records.document_id = invoice_sale_items.document_id 
@@ -328,6 +337,12 @@ class SaleItem
         }
 
 
+        if ($report_type == "date_summery"){
+            $sql .= " group by invoice_sale_items.branch_item_id, date(documents.time) ";
+        }
+        else if ($report_type == "item_summery"){
+            $sql .= " group by invoice_sale_items.branch_item_id ";
+        }
 
 
         $sql .= " having net_delivered_quantity > 0 ";

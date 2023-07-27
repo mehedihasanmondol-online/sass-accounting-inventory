@@ -24,6 +24,7 @@ class SaleReport
     public $size_id = "";
     public $inventory_type_id = "";
     public $brand_id = "";
+    public $report_type = "";
 
     public function __construct($connection = null)
     {
@@ -69,6 +70,7 @@ class SaleReport
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->doctor_id = $_REQUEST['doctor'] ?? $this->doctor_id;
         $this->institute_id = $_REQUEST['institute'] ?? $this->institute_id;
+        $this->report_type = $_REQUEST['report_type'] ?? $this->report_type;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -138,6 +140,11 @@ class SaleReport
                 $report_info .= "<p>Doctor: ".$profile->name;
                 $report_info_array[] = "Doctor: ".$profile->name;
             }
+            if ($this->report_type){
+                $report_info .= "<p>Report type: ".(new StringAction())->readable_text($this->report_type);
+                $report_info_array[] = "report_type: ".(new StringAction())->readable_text($this->report_type);
+            }
+
 
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
@@ -176,6 +183,7 @@ class SaleReport
                 "brand_id" => $this->brand_id,
                 "doctor" => $this->doctor_id,
                 "institute" => $this->institute_id,
+                "report_type" => $this->report_type,
             ));
 
 
