@@ -382,6 +382,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.item_preview == 0" data-switchery id="item_preview" name="item_preview" value="1">
                                         <label for="item_preview" class="inline-label">Preview on item select</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.manual_delivery_status == 1" checked data-switchery id="manual_delivery_status" name="manual_delivery_status" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.manual_delivery_status == 0" data-switchery id="manual_delivery_status" name="manual_delivery_status" value="1">
+                                        <label for="manual_delivery_status" class="inline-label">Manual delivery status</label>
+                                    </div>
+                                    
                                     
                                     
 

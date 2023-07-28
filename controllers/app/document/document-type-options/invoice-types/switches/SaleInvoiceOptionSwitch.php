@@ -21,6 +21,7 @@ class SaleInvoiceOptionSwitch extends \App\Document\Model\DocumentActionSwitch
         $this->payment = 1;
         $this->sticker_print = 1;
         $this->challan_mode = 1;
+        $this->manual_delivery_status = 1;
     }
 
 }

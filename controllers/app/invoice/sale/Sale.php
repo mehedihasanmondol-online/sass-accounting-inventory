@@ -296,6 +296,11 @@ class Sale
                 $document_action_permissions['sticker_print'] = 0;
             }
 
+            if (!$this->settings->invoice_optional_inputs['manual_delivery_status']){
+                $document_action_permissions['manual_delivery_status'] = 0;
+            }
+
+
 
 
 

@@ -69,6 +69,7 @@
                         <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_id}}><i class="material-icons">done_all</i> Check</a></li>
                         {{/if}}
 
+
                         {{#if stock_customization}}
                         {{#if cancel}}
                         <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
@@ -90,6 +91,10 @@
                             {{#if lc_available}}
                             <li><a href="#" class="uk-text-info document-lc-view not-allow-offline" data-id={{document_id}}><i class="material-icons">info</i> LC</a></li>
                             {{/if}}
+                        {{/if}}
+
+                        {{#if manual_delivery_status}}
+                        <li><a href="#" class="uk-text-info document-delivery-status not-allow-offline" data-id={{document_id}}><i class="material-icons">assignment_turned_in</i> Delivery status</a></li>
                         {{/if}}
 
                     </ul>

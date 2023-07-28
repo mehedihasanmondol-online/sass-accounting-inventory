@@ -195,6 +195,23 @@
 
 </script>
 
+<script id="manual_delivery_status_template" type="delivery-status-template">
+    <form class="document-delivery-status-form">
+        <h3>Document delivery status update</h3>
+        <div>
+            <select class="manual-delivery-status-selectize" name="delivery_status">
+                <option value="0">Undelivered</option>
+                <option value="1">Delivered</option>
+                <option value="2">Partial delivered</option>
+                <option value="3">Shipped</option>
+            </select>
+
+        </div>
+
+    </form>
+
+</script>
+
 <script id="check_status_template" type="check-status-template">
     {{#ifCond check_status '==' 0}}
     <div class="uk-text-center uk-display-inline-block">

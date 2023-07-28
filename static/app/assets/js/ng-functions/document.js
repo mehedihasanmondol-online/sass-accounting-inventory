@@ -1834,6 +1834,22 @@ Models.delivery_status_name = function(status_label){
     return result;
 };
 
+Models.delivery_status_name_by_code = function(status){
+    let result = "Undelivered";
+    if (status == 1 ){
+        result = "Delivered";
+    }
+    else if(status == 2){
+        result = "Partial delivered";
+    }
+    else if(status == 3){
+        result = "Shipped";
+    }
+
+
+    return result;
+};
+
 
 Models.payment_status_class = function(status_label){
     let result = "uk-badge-danger";

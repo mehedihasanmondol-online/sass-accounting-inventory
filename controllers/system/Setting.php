@@ -112,6 +112,7 @@ class Setting
             "last_price_recommendation" => 0,
             "challan_if_paid" => 0,
             "item_preview" => 0,
+            "manual_delivery_status" => 0,
         );
 
         $this->recaptcha = array(

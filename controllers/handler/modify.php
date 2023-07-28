@@ -545,6 +545,17 @@
             return (new ItemSet())->update()->conclusion();
         }
 
+        function document_delivery_status_update($document_id){
+            $debugger = new Debugger();
+            $debugger->data = $_REQUEST['delivery_status'] ?? 0;
+            $document_instance = new Document();
+            $document_instance->update_delivery_status($document_id,$debugger->data);
+            $debugger->status = 1;
+            $debugger->add_message("Delivery status updated");
+            return $debugger->conclusion();
+        }
+
+
 
 
 

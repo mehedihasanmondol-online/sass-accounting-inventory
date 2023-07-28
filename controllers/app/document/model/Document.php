@@ -102,6 +102,7 @@ class DocumentActionSwitch{
     public $sticker_print = 0;
     public $drop_shipping = 0;
     public $challan_mode = 0;
+    public $manual_delivery_status = 0;
 
     public $total_available_action = 0;
     public function get_action_data(){

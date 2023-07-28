@@ -2557,6 +2557,48 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     });
+                                    /// document manual delivery status update
+                                    $("#page_content").on("click",".document-delivery-status",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        let other = {
+                                            data:{
+                                                logged_user_id:logged_user_id
+                                            },
+                                            form_name:".document-delivery-status-form"
+                                        };
+                                        let template = $("#manual_delivery_status_template").html();
+                                        if (template !== undefined){
+                                            Models.confirm_positive(template,function () {
+                                                Models.request_sender($http,"update","document_delivery_status_update",function (data) {
+                                                    if (data.status){
+                                                        // console.log(data);
+                                                        altair_documents.open_document($http,$scope,document_id);
+                                                        let document_element = $("#documents_list").find("[data-document-id='"+document_id+"']");
+                                                        let status_class = Models.delivery_status_class(data.data);
+
+
+                                                        document_element.find(".delivery-status").removeClass("uk-badge-danger uk-badge-warning uk-badge-info uk-badge-success").addClass(status_class).text(Models.delivery_status_name_by_code(data.data));
+                                                    }
+                                                },["'"+document_id+"'"],other);
+                                            },function () {
+                                                /// on cancel action
+                                            },{
+                                                onModalShow:function (modal) {
+                                                    let elem = $(modal.dialog);
+                                                    elem.addClass("content-modal");
+                                                    Models.init_requirement();
+                                                    Models.custom_selectize(".manual-delivery-status-selectize",{
+                                                        onInitialize:function () {
+                                                            this.setValue($("#document_preview").data().delivery_status);
+                                                        }
+                                                    });
+                                                }
+                                            });
+                                        }
+
+
+                                    });
+
                                     /// document clone
                                     $("#page_content").on("click",".document-clone",function () {
                                         let document_id = $(this).attr("data-id");
