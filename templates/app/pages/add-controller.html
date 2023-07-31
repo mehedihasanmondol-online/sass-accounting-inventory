@@ -301,6 +301,28 @@
 
                         <hr class="md-hr">
 
+                        <div ng-if="payroll && controller_type == 'admin' ">
+                            <label class="uk-margin-bottom">Payroll</label>
+                            <div class="uk-form-row" data-uk-tooltip="" title="Branch">
+                                <select class="institute-selectize" name="institute_id">
+                                    <option value="">Branch</option>
+                                    <option value="((institute.branch_id))" ng-repeat="institute in permission_branches">((institute.name))</option>
+                                </select>
+                            </div>
+                            <div class="uk-form-row" data-uk-tooltip="" title="Shift" ng-if="controller_type == 'admin'">
+                                <select class="shift-selectize" name="shift">
+                                    <option value="">Select shift</option>
+                                </select>
+                            </div>
+                            <div class="uk-form-row">
+                                <label for="device_id">Device user id</label>
+                                <input class="md-input" type="text" id="device_id" name="device_user_id" >
+                            </div>
+
+
+                        </div>
+
+
                         <h5 class="uk-margin-top">Nid (image)</h5>
                         <div class="nid-image">
                             <input type="file" class="dropify" name="nid" accept="image/*">

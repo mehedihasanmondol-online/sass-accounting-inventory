@@ -16,6 +16,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     if ($scope.page_title !== ""){
         $scope.controller_type = controller_type;
     }
+
+    $scope.payroll = 0;
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
             Models.fancy_tree_resource(function () {
@@ -28,7 +30,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             $scope.distributor_switch = 0;
                         }
                         $scope.ditribution_switch = Models.software_setting_by_key("distribution", $rootScope);
-
+                        $scope.payroll = Models.software_setting_by_key("payroll",$rootScope);
 
                         $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
                         $scope.designation_tag_recommend = Models.designation_tag_recommend($rootScope);
@@ -272,6 +274,31 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                     }
 
                                 });
+
+                                if ($scope.controller_type === "admin"){
+                                    Models.custom_selectize(".shift-selectize",{
+                                        onInitialize:function () {
+                                            let instance = this;
+                                            Models.request_sender($http,"get","shifts",function (response) {
+                                                if (response.data.length){
+                                                    response.data.forEach(function (item) {
+                                                        item.label = item.name;
+                                                        item.value = item.id;
+                                                        instance.addOption(item);
+                                                    });
+                                                }
+
+                                            },[]);
+                                        }
+                                    });
+
+                                    Models.branch_finder($http,$rootScope,{
+                                        element:".institute-selectize",
+                                        onInitialize:function (instance) {}
+                                    });
+
+
+                                }
 
 
                             });

@@ -93,6 +93,9 @@ class AdminPropertyView extends AdminView {
     public $permission_areas = true;
     public $permission_area_names = true;
     public $permission_area_ids = true;
+    public $device_user_id = true;
+    public $shift_id = true;
+    public $institute_id = true;
 }
 
 

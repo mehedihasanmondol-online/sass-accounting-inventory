@@ -14,6 +14,10 @@ class Admin extends Profile
     use Model\AdminTrait;
     public $designation_id = "";
     public $blood_group_id = "";
+    public $device_user_id = "";
+    public $institute_id = "";
+    public $shift_id = "";
+    public $attendance_start_date = "";
 
     public $access_menus = array();
     public $access_branches = array();
@@ -84,6 +88,14 @@ class Admin extends Profile
                 $this->permission_area_ids[] = $area['area_id'];
             }
             $this->permission_area_names = join(", ",$permission_names);
+        }
+
+        if ($this->settings->payroll){
+            $user_institute = new UserInstitute($this->assistant->crud->connection);
+            $user_institute->update_properties($this->user_id);
+            $this->shift_id = $user_institute->shift_id;
+            $this->institute_id = $user_institute->institute_id;
+            $this->device_user_id = $user_institute->device_user_id;
         }
 
 
@@ -334,6 +346,11 @@ class Admin extends Profile
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
 
+            if ($this->settings->payroll){
+                if ($this->is_device_id_exist()){
+                    $debugger_instance->add_message("Device user id already used");
+                }
+            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -360,6 +377,10 @@ class Admin extends Profile
                 $this->save_access_page_components();
                 if ($this->settings->distribution){
                     $this->save_authority_area();
+                }
+
+                if ($this->settings->payroll){
+                    $this->save_user_institute();
                 }
 
                 /// registration message by message queue
@@ -411,7 +432,13 @@ class Admin extends Profile
                 if (!$this->access_branches){
                     $debugger_instance->add_message("At least 1 Institute required");
                 }
+                if ($this->settings->payroll){
+                    if ($this->is_device_id_exist()){
+                        $debugger_instance->add_message("Device user id already used");
+                    }
+                }
             }
+
 
 
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
@@ -463,6 +490,9 @@ class Admin extends Profile
                         (new AuthorityUserArea($this->assistant->crud->connection))->clear_permissions($this->user_id);
                         $this->save_authority_area();
                     }
+                    if ($this->settings->payroll){
+                        $this->save_user_institute();
+                    }
 
 
                 }
@@ -483,6 +513,46 @@ class Admin extends Profile
         }
 
         return $debugger_instance;
+    }
+    public function save_user_institute(){
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
+        $user_institute->update_properties($this->user_id);
+        $user_institute->user_id = $this->user_id;
+        $user_institute->institute_id = $this->institute_id;
+        $user_institute->shift_id = $this->shift_id;
+        $user_institute->device_user_id = $this->device_user_id;
+        $user_institute->attendance_start_date = $this->attendance_start_date;
+
+        $user_institute->assign();
+
+    }
+    public function is_exist(){
+
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
+        $user_institute->update_properties($this->user_id);
+
+        return $user_institute->assigned;
+
+    }
+
+    public function is_device_id_exist(){
+
+        $sql = " where device_user_id = :device_user_id and institute_id = :institute_id ";
+
+        $sql_data = array(
+            ":device_user_id" => $this->device_user_id,
+            ":institute_id" => $this->institute_id,
+        );
+        /// editable is true device_user_id will be with not self user id
+        if ($this->user_id){
+            $sql .= " and user_id != :user_id";
+            $sql_data[":user_id"] = $this->user_id;
+        }
+        if (!$this->device_user_id){
+            return false;
+        }
+        return $this->assistant->crud->retriever("user_institutes","user_id",$sql,$sql_data);
+
     }
     public function clear_before_accesses(){
         $access_instance = new Access($this->assistant->crud->connection);
@@ -658,6 +728,10 @@ class Admin extends Profile
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
         $this->tag_ids = $_REQUEST['tag'] ?? $this->tag_ids;
 
+        $this->device_user_id = $_REQUEST['device_user_id'] ?? $this->device_user_id;
+        $this->shift_id = $_REQUEST['shift'] ?? $this->shift_id;
+        $this->institute_id = $_REQUEST['institute_id'] ?? $this->institute_id;
+        $this->attendance_start_date = $_REQUEST['attendance_start_date'] ?? $this->attendance_start_date;
         $this->permission_area_parent = $_REQUEST['permission_area_parent'] ?? $this->permission_area_parent;
         $this->permission_area_ids = $_REQUEST['permission_area'] ?? array();
 

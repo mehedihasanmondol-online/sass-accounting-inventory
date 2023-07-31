@@ -1,6 +1,7 @@
 // profile edit
 app.register.controller("edit-profile",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.controller_type = '';
+    $scope.payroll = 0;
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
             Models.fancy_tree_resource(function () {
@@ -15,6 +16,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                         $scope.designation_tag_recommend = Models.designation_tag_recommend($rootScope);
                         $scope.total_payment_method = 0;
                         $scope.ditribution_switch = Models.software_setting_by_key("distribution",$rootScope);
+                        $scope.payroll = Models.software_setting_by_key("payroll",$rootScope);
 
 
                         Models.request_sender($http,"get",'controller_info',function (data) {
@@ -296,6 +298,33 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                                     });
                                 }
+                                if ($scope.controller_type === "admin"){
+                                    Models.custom_selectize(".shift-selectize",{
+                                        onInitialize:function () {
+                                            let instance = this;
+                                            Models.request_sender($http,"get","shifts",function (response) {
+                                                if (response.data.length){
+                                                    response.data.forEach(function (item) {
+                                                        item.label = item.name;
+                                                        item.value = item.id;
+                                                        instance.addOption(item);
+                                                    });
+                                                }
+                                                instance.setValue($scope.user.shift_id);
+
+                                            },[]);
+                                        }
+                                    });
+
+                                    Models.branch_finder($http,$rootScope,{
+                                        element:".institute-selectize",
+                                        onInitialize:function (instance) {}
+                                    });
+
+
+                                }
+
+
 
                                 altair_uikit.reinitialize_grid_margin();
 
@@ -327,6 +356,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 if (!multiple_branch_setting){
                                     $scope.permission_branches_switch = 0;
                                 }
+
+
 
                                 //get initial data for access menus and permission parts
                                 Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
