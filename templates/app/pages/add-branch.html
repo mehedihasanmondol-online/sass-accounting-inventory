@@ -2,7 +2,7 @@
     <h4>((page_title))</h4>
     <form class="add-branch" data-ng-submit="submit()" id="form">
         <div class="uk-grid print-area"  data-uk-grid-margin>
-            <div class="uk-width-medium-10-10">
+            <div class="uk-width-medium-7-10">
                 <!--<button ng-click="submit()" type="button">click</button>-->
                 <div class="md-card">
                     <div class="user_heading company-heading" data-uk-sticky="{ top: 48, media: 960 }">
@@ -78,17 +78,15 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address"/>
                                         </div>
+                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Shift" ng-if="payroll">
+                                            <select class="shift-selectize" name="shifts[]" multiple required>
+                                                <option value="">Select shift</option>
+                                            </select>
+                                        </div>
 
                                         <div class="uk-width-medium-1-2 ">
                                             <div class="uk-grid" data-uk-grid-margin="">
-                                                <div class="uk-width-medium-1-2">
-                                                    <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                                    <label for="user_edit_active" class="inline-label">Active</label>
-                                                </div>
-                                                <div class="uk-width-medium-1-2">
-                                                    <input type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
-                                                    <label for="banner_switch" class="inline-label">Banner switch</label>
-                                                </div>
+
 
                                                 <div class="uk-width-medium-1-2">
                                                     <input type="checkbox" data-switchery id="map_switch" name="map_switch" value="1">
@@ -127,7 +125,61 @@
                     </div>
                 </div>
             </div>
+            <div class="uk-width-medium-3-10">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
+                        <div class="uk-form-row">
+                            <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                            <label for="user_edit_active" class="inline-label">Active</label>
+                        </div>
+                        <div class="uk-form-row">
+                            <input type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
+                            <label for="banner_switch" class="inline-label">Banner switch</label>
+                        </div>
 
+                        <div class="institute-device-schedule" ng-if="payroll">
+                            <div class="uk-margin-top" data-dynamic-fields="field_template_modal"></div>
+                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                    <div class="uk-width-1-1">
+                                        <hr class="md-hr uk-grid-divider">
+                                        <div class="uk-input-group">
+
+                                            <div class="uk-grid " data-uk-grid-margin="">
+                                                <div class="uk-width-1-1">
+                                                    <label>Device name</label>
+                                                    <input name="device_names[]" class="md-input">
+
+                                                </div>
+                                                <div class="uk-width-1-1">
+                                                    <label>Device sn</label>
+                                                    <input name="devices[]" class="md-input">
+
+                                                </div>
+
+                                            </div>
+
+                                            <span class="uk-input-group-addon">
+                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                                        </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </script>
+                        </div>
+
+
+                        <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
+                            <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
+                                <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                <button type="reset" class="md-btn md-btn-flat">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
     </form>

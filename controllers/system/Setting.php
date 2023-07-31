@@ -75,6 +75,7 @@ class Setting
     public $drop_shipping = 0;
     public $shipment = 0;
     public $blog = 0;
+    public $payroll = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     public $monitoring_positions = array();
@@ -209,6 +210,13 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+
+    function update_payroll_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
 
     function update_item_additional_fields_property(){
         $this->item_additional_fields = array(
@@ -488,6 +496,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PaymentTransactionLogoPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\MonitoringPositionSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this)
         );
     }

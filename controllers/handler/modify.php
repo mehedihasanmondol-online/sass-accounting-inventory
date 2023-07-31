@@ -555,6 +555,11 @@
             return $debugger->conclusion();
         }
 
+        function edit_shift(){
+            $request_instance = new Shift();
+            return $request_instance->update()->conclusion();
+
+        }
 
 
 

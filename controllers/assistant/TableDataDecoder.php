@@ -47,6 +47,7 @@ class TableDataDecoder
             "shipment",
             "sms_gateway",
             "blog",
+            "payroll",
         );
         $this->json_params = array(
             "footer_mark",

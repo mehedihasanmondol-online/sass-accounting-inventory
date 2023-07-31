@@ -1,0 +1,75 @@
+
+        <div id="page_content_inner" data-ng-controller="add_shift">
+            <h3 class="heading_a uk-margin-bottom"> Add shift </h3>
+
+            <form method="post" class="add-shift" id="form" data-ng-submit="submit()">
+                <div class="md-card user_content">
+                    <div class="parsley-row uk-margin-bottom">
+                        <label>Shift name</label>
+                        <input class="md-input" type="text" name="name" required >
+                    </div>
+
+                    <div class="" ng-repeat="day in days">
+                        <h3 class="heading_c">((day))</h3>
+                        <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                            <div class="uk-width-large-1-2 parsley-row">
+
+                                <div class="uk-grid "  data-uk-grid-margin>
+                                    <div class="uk-width-medium-1-10 parsley-row">
+                                        <h3 class="heading_c uk-margin-top">In</h3>
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>Time</label>
+                                        <input class="md-input" type="text" name="in_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>From</label>
+                                        <input class="md-input" type="text" name="in_from_scan_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>To</label>
+                                        <input class="md-input" type="text" name="in_to_scan_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>Late</label>
+                                        <input class="md-input" type="text" name="in_late[(($index))]" required >
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="uk-width-large-1-2 parsley-row">
+
+                                <div class="uk-grid "  data-uk-grid-margin>
+                                    <div class="uk-width-medium-1-10 parsley-row">
+                                        <h3 class="heading_c uk-margin-top">Out</h3>
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>Time</label>
+                                        <input class="md-input" type="text" name="out_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>From</label>
+                                        <input class="md-input" type="text" name="out_from_scan_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>To</label>
+                                        <input class="md-input" type="text" name="out_to_scan_time[(($index))]" required  data-uk-timepicker="{format:'12h'}">
+                                    </div>
+                                    <div class="uk-width-medium-2-10 parsley-row">
+                                        <label>Late</label>
+                                        <input class="md-input" type="text" name="out_early[(($index))]" required >
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <hr class="md-hr uk-grid-divider">
+                    </div>
+
+                    <button class="md-btn md-btn-primary uk-margin-large-top" data-button-name="save" >Save</button>
+                </div>
+            </form>
+        </div>

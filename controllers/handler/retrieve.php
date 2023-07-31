@@ -66,6 +66,7 @@
             $setting_instance->update_payment_transaction_logo_property();
             $setting_instance->update_sale_sticker_print_property();
             $setting_instance->update_monitoring_positions_property();
+            $setting_instance->update_payroll_property();
             return $setting_instance->get_all_setting();
         }
 
@@ -1145,6 +1146,7 @@
 
 
             }
+
             elseif ($table_name == "withdrawals"){
                 $result = array();
                 if ($data_table_request){
@@ -1349,6 +1351,13 @@
                         "category" => $query_data['category'] ?? '',
                     ),$limit,$skip)->conclusion();
                 }
+            }
+            elseif ($table_name == "shifts"){
+                if ($data_table_request){
+                    $request_instance = new Shift();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
             }
 
             elseif ($table_name == "footer_sections"){
@@ -2515,11 +2524,24 @@
             $tag_instance = new Blog();
             return $tag_instance->recent_posts()->conclusion();
         }
+
         function get_comments($blog_id){
             $tag_instance = new BlogComment();
             return $tag_instance->get_comments($blog_id)->conclusion();
         }
 
+        function shifts($institute_id=""){
+            $tag_instance = new Shift();
+            return $tag_instance->get_shifts(array(
+                'institute_id' => $institute_id
+            ))->conclusion();
+        }
+
+        function shift_info($id){
+            $shift_instance = new Shift();
+            $shift_instance->update_properties($id,true);
+            return $shift_instance->get_shift();
+        }
 
 
 

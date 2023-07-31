@@ -651,7 +651,10 @@
             $request_instance = new MonitoringArea();
             return $request_instance->add($name,$type,$parent)->conclusion();
         }
-
+        function add_shift(){
+            $request_instance = new Shift();
+            return $request_instance->add()->conclusion();
+        }
 
 
 

@@ -1,0 +1,88 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/11/2021
+ * Time: 1:29 PM
+ */
+
+class InstituteDevice
+{
+    public $model;
+    public $assistant;
+
+    use \App\InstituteDevice\Model\InstituteDeviceTrait;
+
+    public $assigned = 0;
+
+    public function __construct($connection = null)
+    {
+
+        $this->model = new App\InstituteDevice\Model\InstituteDevice();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function get_institute_devices($institute_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\InstituteDevice\Model\InstituteDeviceView());
+        $sql = "where institute_id = :institute_id  ";
+        $data = array(
+            ":institute_id" => $institute_id
+        );
+
+        $list = $this->assistant->crud->retriever("institute_devices",$columns,$sql,$data,true);
+        return $list;
+
+    }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("institute_devices");
+        try{
+            $data_table->column_update("institute_name","institutes.name");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\InstituteDevice\Model\InstituteDataTableView());
+
+        $sql = "left join institutes on institutes.institute_id = institute_devices.institute_id 
+        where  institutes.active != :delete 
+         ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+        if ($data_table->search_keyword){
+            $sql .= "  and $data_table->like_sql  ";
+        }
+
+        $sql .= "
+         $data_table->order_sql ";
+
+        $data = array_merge($data,$data_table->sql_bind_data);
+
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
+    public function clear_institute_devices($institute_id){
+        $sql = "where  institute_id = :institute_id ";
+        return $this->assistant->crud->deleter("institute_devices",$sql,array(
+            ":institute_id" => $institute_id
+        ));
+
+    }
+
+    public function create(){
+       return $this->assistant->crud->creator("institute_devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+
+
+}

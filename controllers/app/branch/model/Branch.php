@@ -100,3 +100,11 @@ class BranchDocumentView extends Branch {
     }
 }
 
+
+class InstituteCustomPropertyView extends BranchView {
+    public $devices = true;
+    public $shift_names = true;
+    public $device_serials = true;
+    public $shifts = true;
+
+}

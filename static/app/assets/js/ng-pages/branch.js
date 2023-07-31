@@ -12,6 +12,7 @@ app.register.controller("branch",['$scope','$http','$rootScope','service','$loca
             $scope.page_title = "Company info";
             $scope.edit_page_name = "edit-my-company";
         }
+        $scope.payroll = Models.software_setting_by_key("payroll",$rootScope);
 
         let member_id = $routeParams.member_id;
         Models.request_sender($http,"get","branch_info",function (data) {

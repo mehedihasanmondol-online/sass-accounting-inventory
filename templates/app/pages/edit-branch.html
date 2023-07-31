@@ -2,7 +2,7 @@
     <h4>((page_title))</h4>
     <form class="edit-branch" data-ng-submit="submit()" id="form">
         <div class="uk-grid print-area"  data-uk-grid-margin>
-            <div class="uk-width-medium-10-10">
+            <div class="uk-width-medium-7-10">
                 <!--<button ng-click="submit()" type="button">click</button>-->
                 <div class="md-card">
                     <div class="user_heading company-heading" data-uk-sticky="{ top: 48, media: 960 }">
@@ -79,19 +79,18 @@
                                             <label for="contact_number">Contact number</label>
                                             <input class="md-input" type="text" id="contact_number" name="contact_number" value="((branch.contact_number))"/>
                                         </div>
+                                        <div class="uk-width-medium-1-2 " ng-if="payroll">
+                                            <div data-uk-tooltip="" title="Shift">
+                                                <select class="shift-selectize" name="shifts[]" multiple required>
+                                                    <option value="">Select shift</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
 
                                         <div class="uk-width-medium-1-2 ">
                                             <div class="uk-grid" data-uk-grid-margin="">
-                                                <div class="uk-width-medium-1-2">
-                                                    <input ng-if="branch.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                                    <input ng-if="!branch.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
-                                                    <label for="user_edit_active" class="inline-label">Active</label>
-                                                </div>
-                                                <div class="uk-width-medium-1-2">
-                                                    <input ng-if="branch.banner_switch" type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
-                                                    <input ng-if="!branch.banner_switch" type="checkbox" data-switchery id="banner_switch" name="banner_switch" value="1">
-                                                    <label for="banner_switch" class="inline-label">Banner switch</label>
-                                                </div>
+
                                                 <div class="uk-width-medium-1-2">
                                                     <input ng-if="branch.map_switch" type="checkbox" checked data-switchery id="map_switch" name="map_switch" value="1">
                                                     <input ng-if="!branch.map_switch" type="checkbox" data-switchery id="map_switch" name="map_switch" value="1">
@@ -135,7 +134,77 @@
                     </div>
                 </div>
             </div>
+            <div class="uk-width-medium-3-10">
+                <div class="md-card">
+                    <div class="md-card-content">
+                        <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
+                        <div class="uk-form-row">
+                            <input ng-if="branch.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                            <input ng-if="!branch.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
+                            <label for="user_edit_active" class="inline-label">Active</label>
+                        </div>
+                        <div class="uk-form-row">
+                            <input ng-if="branch.banner_switch" type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
+                            <input ng-if="!branch.banner_switch" type="checkbox" data-switchery id="banner_switch" name="banner_switch" value="1">
+                            <label for="banner_switch" class="inline-label">Banner switch</label>
+                        </div>
 
+                        <div class="institute-device-schedule" ng-if="payroll">
+
+                            <div class="uk-margin-top" dynamic-fields-counter="((total_device))" data-dynamic-fields="field_template_modal"></div>
+                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                    <div class="uk-width-1-1">
+                                        <hr class="md-hr uk-grid-divider">
+                                        <div class="uk-input-group">
+                                            <div class="uk-grid " data-uk-grid-margin="">
+                                                <div class="uk-width-1-1">
+                                                    <label>Device name</label>
+                                                    <input name="device_names[]" class="md-input" value="{{name}}">
+
+                                                </div>
+                                                <div class="uk-width-1-1">
+                                                    <label>Device sn</label>
+                                                    <input name="devices[]" class="md-input" value="{{serial_number}}">
+
+                                                </div>
+
+                                            </div>
+
+                                            <span class="uk-input-group-addon">
+                                                {{#if delete_button}}
+                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                    {{else}}
+                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                    {{/if}}
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </script>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+                <div class="md-card uk-hidden-medium uk-hidden-large uk-margin-large-top" >
+                    <div class="md-card-content">
+                        <div class="uk-grid " data-uk-grid-margin>
+                            <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
+                                <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                <button type="reset" class="md-btn md-btn-flat">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
         </div>
     </form>
 </div>

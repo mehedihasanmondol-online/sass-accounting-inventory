@@ -14,6 +14,12 @@ class Branch
     use \App\Branch\Model\BranchTrait;
 
     public $incharge_person_id = "";
+
+    public $shift_names = "";
+    public $devices = array();
+    public $device_serials = "";
+    public $shifts = array();
+
     public $branch_types = array(
         array(
             "label" => "delivery_center",
@@ -81,6 +87,27 @@ class Branch
             $this->map_switch = intval($this->map_switch);
         }
 
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_payroll_property();
+        if ($settings->payroll){
+            $this->devices = (new InstituteDevice($this->assistant->crud->connection))->get_institute_devices($this->branch_id);
+            $this->shifts = (new InstituteShift($this->assistant->crud->connection))->get_institute_shifts($this->branch_id);
+
+            $shift_names = array();
+            foreach ($this->shifts as $item){
+                $shift_names[] = $item['shift_name'];
+            }
+            $this->shift_names = join(", ",$shift_names);
+
+            $device_serials = array();
+            foreach ($this->devices as $item){
+                $device_serials[] = $item['serial_number'];
+            }
+            $this->device_serials = join(", ",$device_serials);
+        }
+
+
+
         return true;
 
     }
@@ -103,13 +130,31 @@ class Branch
             $this->map_switch = intval($this->map_switch);
         }
 
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_payroll_property();
+        if ($settings->payroll){
+            $this->devices = (new InstituteDevice($this->assistant->crud->connection))->get_institute_devices($this->branch_id);
+            $this->shifts = (new InstituteShift($this->assistant->crud->connection))->get_institute_shifts($this->branch_id);
+
+            $shift_names = array();
+            foreach ($this->shifts as $item){
+                $shift_names[] = $item['shift_name'];
+            }
+            $this->shift_names = join(", ",$shift_names);
+
+            $device_serials = array();
+            foreach ($this->devices as $item){
+                $device_serials[] = $item['serial_number'];
+            }
+            $this->device_serials = join(", ",$device_serials);
+        }
         return true;
 
     }
 
 
     public function get_branch(){
-        return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\BranchView(),$this);
+        return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\InstituteCustomPropertyView(),$this);
     }
 
     public function branch_document_data($branch_id){
@@ -369,7 +414,45 @@ class Branch
         return true;
     }
 
+    public function is_device_exist($device_sn){
+        $sql = " where serial_number = :serial_number  ";
 
+        $sql_data = array(
+            ":serial_number" => $device_sn
+        );
+
+        /// editable is true device will be with not self instituter id
+        if ($this->branch_id){
+            $sql .= " and institute_id != :branch_id";
+            $sql_data[":branch_id"] = $this->branch_id;
+        }
+
+        return $this->assistant->crud->retriever("institute_devices","id",$sql,$sql_data,false);
+
+    }
+
+    public function save_institute_device_data(){
+        $institute_device_setting_instance = new InstituteDevice($this->assistant->crud->connection);
+        foreach (($_REQUEST['devices'] ?? array()) as $index => $value){
+            if ($this->is_device_exist($value)){
+                throw new Exception($value." device already adjusted");
+            }
+            $institute_device_setting_instance->institute_id = $this->branch_id;
+            $institute_device_setting_instance->serial_number = $value;
+            $institute_device_setting_instance->name = $_REQUEST['device_names'][$index];
+            $institute_device_setting_instance->create();
+        }
+    }
+
+
+    public function save_institute_shift_data(){
+        $institute_shift_setting_instance = new InstituteShift($this->assistant->crud->connection);
+        foreach (($_REQUEST['shifts'] ?? array()) as $index => $value){
+            $institute_shift_setting_instance->institute_id = $this->branch_id;
+            $institute_shift_setting_instance->shift_id = $value;
+            $institute_shift_setting_instance->create();
+        }
+    }
 
     public function add($type){
         $debugger_instance = new Debugger();
@@ -418,6 +501,8 @@ class Branch
                 $this->assistant->crud->creator("branches",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 $this->save_access_if_admin();
+                $this->save_institute_shift_data();
+                $this->save_institute_device_data();
                 //save activity
                 $this->save_activity("add");
 
@@ -481,6 +566,17 @@ class Branch
                         ":branch_id" => $this->branch_id
                     )
                 ));
+
+                $settings = new Setting($this->assistant->crud->connection);
+                $settings->update_payroll_property();
+                if($settings->payroll){
+                    (new InstituteDevice($this->assistant->crud->connection))->clear_institute_devices($this->branch_id);
+                    (new InstituteShift($this->assistant->crud->connection))->clear_institute_shifts($this->branch_id);
+
+                    $this->save_institute_shift_data();
+                    $this->save_institute_device_data();
+                }
+
 
                 //save activity
                 $this->save_activity("edit");

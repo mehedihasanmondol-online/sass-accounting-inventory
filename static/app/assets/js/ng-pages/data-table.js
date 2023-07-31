@@ -76,6 +76,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Blog",
                 label:"blog-manager"
             },
+            {
+                link:"add-shift",
+                name:"Shift",
+                label:"shifts"
+            },
+
 
             {
                 link:"add-new-video",
@@ -2437,6 +2443,40 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"time",
                                     name:"Time"
                                 },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "shifts"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Shifts";
+                            $scope.collection_name = "shifts";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".shift-action").html();
+                                        data.logged_user_type = Models.logged_user_type($rootScope);
+                                        return Handlebars.compile(html)(data);
+                                    },
+                                    orderable:false
+                                }
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
                                 {
                                     label:null,
                                     name:"Action"

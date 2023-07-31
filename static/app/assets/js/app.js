@@ -290,6 +290,9 @@ var urls = {
     blog_public:{"url":"/blog/:label","page":"blog"},
     blogs:{"url":"/blogs/:category?","page":"blogs"},
 
+    shifts:{"url":"/shifts","page":"data-table"},
+    add_shift:{"url":"/add-shift","page":"add-shift"},
+    edit_shift:{"url":"/edit-shift/:id","page":"edit-shift"},
 
 };
 

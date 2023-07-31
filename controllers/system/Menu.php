@@ -94,6 +94,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 279,
+                "menu_name" => "Shift",
+                "parent_id" => 100,
+                "link" => "shifts",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
             array(
@@ -2525,6 +2540,7 @@ class Menu
         $setting_instance->update_required_document_property();
         $setting_instance->update_pos_property();
         $setting_instance->update_app_balance_view_property();
+        $setting_instance->update_payroll_property();
 
         foreach ($setting_instance->branch_types as $branch_type => $value){
             if (!$value){
@@ -2573,6 +2589,17 @@ class Menu
             }
 
         }
+        if (!$setting_instance->payroll){
+            $exclude_links = ["shifts"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
+            }
+
+        }
+
 
         if (!$setting_instance->ecommerce and !$setting_instance->delivery_api){
             $exclude_links = ["courier-pricing-rules","couriers"];

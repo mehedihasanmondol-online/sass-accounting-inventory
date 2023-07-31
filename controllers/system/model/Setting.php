@@ -87,10 +87,15 @@ class SettingPropertyView{
     public $drop_shipping = true;
     public $shipment = true;
     public $blog = true;
+    public $payroll = true;
 }
 
 class BranchSettingPropertyView{
     public $branch_types = true;
+}
+
+class PayrollSettingPropertyView{
+    public $payroll = true;
 }
 
 class DocumentSettingPropertyView{

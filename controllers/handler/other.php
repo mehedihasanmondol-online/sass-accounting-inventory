@@ -789,6 +789,11 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "shifts"){
+            $request_instance = new Shift();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
         elseif ($table_name == "blog_comments"){
             $request_instance = new BlogComment();
             $result = $request_instance->delete($id)->conclusion();
