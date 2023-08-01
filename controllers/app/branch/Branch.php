@@ -55,7 +55,6 @@ class Branch
 
     public $recommended_names = array();
 
-
     public function __construct($connection = null)
     {
 
@@ -157,6 +156,12 @@ class Branch
         return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\InstituteCustomPropertyView(),$this);
     }
 
+    public function is_branch_type_id($long_id){
+        return (new ArrayAction())->query_in_array($this->branch_types,array(
+            "label" => (new IdInformation())->id_type_name($long_id)
+        ));
+
+    }
     public function branch_document_data($branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchDocumentView());
         $sql = "

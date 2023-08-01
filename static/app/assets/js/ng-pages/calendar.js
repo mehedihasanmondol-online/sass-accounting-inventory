@@ -330,16 +330,28 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
 
                 }
 
+                $scope.page_title = Models.readable_text($scope.calendar_type +" calendar");
+
                 if (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer') {
                     $scope.calendar_editable = true;
                 }
-                else if ($scope.calendar_type === "institute" && Models.is_head_teacher($rootScope)){
+                else if ($scope.calendar_type === "institute"){
                     $scope.calendar_editable = true;
+                }
+
+                if ($scope.calendar_type === "institute"){
+                    $scope.calendar_editable = true;
+                    Models.request_sender($http,"get","branch_info",function (institute_data) {
+                        $scope.page_title += " of "+institute_data.name;
+                    },["'"+$scope.source_id+"'"]);
                 }
 
 
 
-                $scope.page_title = Models.readable_text($scope.calendar_type +" calendar");
+
+
+
+
 
                 let calender = Models.calendar_init($rootScope,$http);
                 let options = {
@@ -358,9 +370,6 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                     $scope.institute_id = $scope.source_id;
                 }
 
-                if ($scope.institute_id){
-                    Models.institute_footer($http,$scope.institute_id);
-                }
 
 
 

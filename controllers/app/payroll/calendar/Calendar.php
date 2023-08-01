@@ -101,6 +101,7 @@ class Calendar
         $date = $requirement['date'] ?? '';
         $not_auto_generated = $requirement['not_auto_generated'] ?? '';
 
+
         $columns = $this->assistant->crud->columns_by_model(new App\Calendar\Model\CalendarListView());
         $sql = " where  calendar.active != :delete ";
         $data = array(
@@ -127,7 +128,7 @@ class Calendar
 
                     $type = "";
                 }
-                elseif ($id_type_name == "institute"){
+                elseif ((new Branch($this->assistant->crud->connection))->is_branch_type_id($source_id)){
 
                     $sql .= " and (calendar.source_id = :source_id or calendar.source_id = :default_source_id) ";
                     $data[':source_id'] = $source_id;
@@ -181,9 +182,9 @@ class Calendar
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
+
         $debugger->data = $this->assistant->crud->retriever("calendar",$columns,$sql,$data,true);
         $debugger->status = 1;
-
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", array() ? 0 : 1);
         return $debugger;
