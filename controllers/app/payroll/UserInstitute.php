@@ -55,18 +55,11 @@ class UserInstitute
         }
 
         $join_sql = "";
-        if ($user_type == "teacher"){
-            $join_sql .= "left join teachers on teachers.user_id = user_institutes.user_id 
-            left join profiles on profiles.user_id = teachers.profile_id 
+        $join_sql .= "left join admins on admins.user_id = user_institutes.user_id 
+            left join profiles on profiles.user_id = admins.user_id  
             ";
-        }
-        elseif ($user_type == "student"){
-            $join_sql .= "left join students on students.user_id = user_institutes.user_id 
-            left join profiles on profiles.user_id = students.profile_id 
-            ";
-        }
         
-        $sql = "$join_sql
+        $sql = "$join_sql 
          where user_institutes.id > :initial  ";
         $data = array(
             ":initial" => 0
@@ -85,8 +78,9 @@ class UserInstitute
             $data[':user_id_type'] = (new IdInformation())->id_type($user_type)."%";
         }
 
-        return $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data,true);
+        $result = $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data,true);
 
+return $result;
 
     }
 

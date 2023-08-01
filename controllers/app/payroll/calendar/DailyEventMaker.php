@@ -23,11 +23,14 @@ class DailyEventMaker{
 
     public function institute_event_assign($institute_id){
         $debugger = new Debugger();
-        $id_information_instance = new IdInformation();
+
         try{
             $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes('',$institute_id);
+//            $this->assistant->print_array($institute_users);
             $attendance_instance = (new Attendance($this->assistant->crud->connection));
             $calendar_instance = (new Calendar($this->assistant->crud->connection));
+
+
 
             foreach ($institute_users as $user){
 
@@ -39,39 +42,16 @@ class DailyEventMaker{
                     ));
 
                     foreach ($calendar_events->data as $event){
-                        foreach (get_object_vars((new \App\Calendar\Model\Calendar())) as $key => $value){
-                            $calendar_instance->$key = $value;
-                        }
-
-                        $calendar_instance->update_properties_by_source($user['user_id'],$id_information_instance->id_type_name($user['user_id']),$event['event_type'],$this->date);
-                        if (!$calendar_instance->assigned){
-                            $calendar_instance->title = $event['title'];
-                            $calendar_instance->description = $event['title'];
-                            $calendar_instance->color = $event['color'];
-                            $calendar_instance->active = 1;
-                            $calendar_instance->type = $id_information_instance->id_type_name($user['user_id']);
-                            $calendar_instance->time = $this->current_time;
-                            $calendar_instance->auto_generated = 1;
-                            $calendar_instance->create();
-
-
-                        }
-
-                        foreach (get_object_vars((new \App\Attendance\Model\Attendance())) as $key => $value){
-                            $attendance_instance->$key = $value;
-                        }
 
                         $attendance_instance->shift_id = $user['shift_id'];
                         $attendance_instance->user_id = $user['user_id'];
                         $attendance_instance->entry_date = $this->date;
                         $attendance_instance->time = $this->current_time;
+                        $attendance_instance->event_type = $event['event_type'];
+                        $attendance_instance->check_type = 'auto';
+                        $attendance_instance->institute_id = $institute_id;
                         $attendance_instance->assign();
 
-                        if (!$attendance_instance->is_value_assign($attendance_instance->id,"present_time")){
-                            $attendance_instance->update_attendance_field(array(
-                                "present_time" => $this->current_time
-                            ));
-                        }
                     }
                 }
 
@@ -92,7 +72,7 @@ class DailyEventMaker{
 
         try{
             while (true){
-                $institutes = $this->assistant->crud->retriever("institutes","id,institute_id","where id > :last_id limit $this->limit",array(
+                $institutes = $this->assistant->crud->retriever("branches","id,branch_id","where id > :last_id limit $this->limit",array(
                     ":last_id" => $this->skip
                 ),true);
 
@@ -102,7 +82,7 @@ class DailyEventMaker{
                 else{
                     foreach ($institutes as $institute){
                         $this->skip = $institute['id'];
-                        $assign_absent = $this->institute_event_assign($institute['institute_id']);
+                        $assign_absent = $this->institute_event_assign($institute['branch_id']);
                         if (!$assign_absent->status){
                             $debugger->merge_issues_from_other($assign_absent);
                             break;
