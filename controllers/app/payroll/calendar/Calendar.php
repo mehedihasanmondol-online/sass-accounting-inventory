@@ -117,7 +117,7 @@ class Calendar
             if ($source_id){
                 $id_type_name = (new IdInformation())->id_type_name($source_id);
 
-                if ($id_type_name == "teacher" or $id_type_name == "student"){
+                if ($id_type_name == "admin"){
                     $user_institute_instance = new UserInstitute($this->assistant->crud->connection);
                     $user_institute_instance->update_properties($source_id);
 
