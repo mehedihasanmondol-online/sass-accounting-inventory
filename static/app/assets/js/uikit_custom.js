@@ -2951,7 +2951,7 @@
         return modal.show();
     };
 
-    UI.modal.prompt = function(text, value, onsubmit, options) {
+    UI.modal.prompt = function(text, value, onsubmit, options,onshow=function () {}) {
 
         onsubmit = UI.$.isFunction(onsubmit) ? onsubmit : function(value){};
         options  = UI.$.extend(true, {bgclose:false, keyboard:false, modal:false, labels:UI.modal.labels}, options);
@@ -2967,7 +2967,9 @@
                 modal.element.find('.js-modal-ok').trigger('click');
             }
         });
-
+        modal.on("show.uk.modal",function () {
+            onshow(modal);
+        });
         modal.element.find('.js-modal-ok').on('click', function(){
             if (onsubmit(input.val())!==false){
                 modal.hide();

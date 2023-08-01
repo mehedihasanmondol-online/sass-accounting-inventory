@@ -794,6 +794,11 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "calendar"){
+            $request_instance = new Calendar();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
         elseif ($table_name == "blog_comments"){
             $request_instance = new BlogComment();
             $result = $request_instance->delete($id)->conclusion();

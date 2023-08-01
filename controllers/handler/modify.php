@@ -560,6 +560,11 @@
             return $request_instance->update()->conclusion();
 
         }
+        function edit_calendar_event(){
+            $request_instance = new Calendar();
+            return $request_instance->update()->conclusion();
+
+        }
 
 
 

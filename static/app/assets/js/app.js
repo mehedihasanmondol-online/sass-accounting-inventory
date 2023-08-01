@@ -293,6 +293,7 @@ var urls = {
     shifts:{"url":"/shifts","page":"data-table"},
     add_shift:{"url":"/add-shift","page":"add-shift"},
     edit_shift:{"url":"/edit-shift/:id","page":"edit-shift"},
+    calendar:{"url":"/calendar/:type/:source_id/:institute_id?","page":"calendar"},
 
 };
 

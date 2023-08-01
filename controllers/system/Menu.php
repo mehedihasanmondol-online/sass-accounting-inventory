@@ -94,20 +94,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 279,
-                "menu_name" => "Shift",
-                "parent_id" => 100,
-                "link" => "shifts",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
 
 
 
@@ -1911,6 +1898,48 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 280,
+                "menu_name" => "Payroll",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>payment</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 279,
+                "menu_name" => "Shift",
+                "parent_id" => 280,
+                "link" => "shifts",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 281,
+                "menu_name" => "Calendar",
+                "parent_id" => 280,
+                "link" => "calendar/default/0",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
             array(
                 "id" => 190,
@@ -2150,6 +2179,8 @@ class Menu
                 "referrer" => 1,
                 "side_bar_view" => 1
             ),
+
+
 
         );
 

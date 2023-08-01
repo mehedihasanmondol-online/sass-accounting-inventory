@@ -2177,7 +2177,7 @@ Models.smart_informer = function (switch_type=1,information="",content_hide=true
     // console.log(default_options);
     let element = $(".message-box");
     function box_max_height() {
-        let body_height = $(document).height();
+        let body_height = $(window).height();
         let box_height = body_height-100+"px";
         element.children("div").css({
             "max-height": box_height
@@ -2188,7 +2188,7 @@ Models.smart_informer = function (switch_type=1,information="",content_hide=true
         box_max_height();
     });
 
-    let body_width = $(document).width() + "px";
+    let body_width = $(window).width() + "px";
     let content_element = $("#page_content");
 
     if (switch_type){

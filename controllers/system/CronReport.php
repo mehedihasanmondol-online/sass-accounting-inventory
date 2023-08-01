@@ -31,6 +31,7 @@ class CronReport
                 "icon" => "<i class='material-icons'>add_alert</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
+                    "wday" => "*",
                     "day" => "*",
                     "hour" => 1,
                     "minute" => 1
@@ -43,6 +44,7 @@ class CronReport
                 "icon" => "<i class='material-icons'>add_alert</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/advance-due-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
+                    "wday" => "*",
                     "day" => "*",
                     "hour" => 12,
                     "minute" => 1
@@ -55,6 +57,7 @@ class CronReport
                 "icon" => "<i class='material-icons'>add_alert</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/stock-expire-notification.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
+                    "wday" => "*",
                     "day" => "*",
                     "hour" => 1,
                     "minute" => 1
@@ -69,6 +72,7 @@ class CronReport
                 "icon" => "<i class='material-icons'>add_circle_outline</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/receipt-recurring.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
+                    "wday" => "*",
                     "day" => "*",
                     "hour" => 2,
                     "minute" => 1
@@ -82,6 +86,7 @@ class CronReport
                 "icon" => "<i class='material-icons'>backup</i>",
                 "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/database-backup.php domain='.$this->assistant->client->main_domain(),
                 "time" => array(
+                    "wday" => "*",
                     "day" => "*",
                     "hour" => 3,
                     "minute" => 1
@@ -115,12 +120,29 @@ class CronReport
         }
 
     }
+
     public function create(){
         $result = $this->assistant->crud->creator("cron_reports",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();
         return $result;
     }
+    public function add_cron_type($name,$label,$icon,$command,$time){
 
+        $cron_time = date("Y-m-d ").str_pad($time['hour'],2,0,STR_PAD_LEFT).":".str_pad($time['minute'],2,0,STR_PAD_LEFT).":00";
+        $server_time = $this->assistant->time->time_convert_by_zone($cron_time);
+        $time['hour'] = $this->assistant->time->text_date_time("G",$server_time);
+
+
+        $this->cron_types[] = array(
+            "name" => $name,
+            "label" => $label,
+            "icon" => $icon,
+            "command" => $command,
+            "time" => $time
+        );
+
+        return true;
+    }
     public function update_cron($cron_type,$status){
         $array_instance = new ArrayAction();
         $cron_manager = new ServerManagement();

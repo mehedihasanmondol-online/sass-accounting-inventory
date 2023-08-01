@@ -244,7 +244,7 @@ class Shift
                 //save Shift
                 $this->assistant->crud->creator("shifts",$this->assistant->crud->prepare_insert_data($this->model,$this));
                 $this->id = $this->assistant->crud->last_insert_id();
-//                $this->save_shift_data();
+                $this->save_shift_data();
 
                 //save activity
                 $this->save_activity("add");
@@ -305,7 +305,7 @@ class Shift
                     )
                 ));
                 (new ShiftSetting($this->assistant->crud->connection))->clear_shift_settings($this->id);
-//                $this->save_shift_data();
+                $this->save_shift_data();
                 //save activity
                 $this->save_activity("edit");
 

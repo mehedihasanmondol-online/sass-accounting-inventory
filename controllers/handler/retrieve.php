@@ -2543,6 +2543,19 @@
             return $shift_instance->get_shift();
         }
 
+        function calendar_events($calendar_type,$source_id,$start_date,$end_date,$not_auto_generated=0){
+
+            $request_instance = new Calendar();
+            $result = $request_instance->get_calendar_data(array(
+                "type" => $calendar_type,
+                "source_id" => $source_id,
+                "start_date" => $start_date,
+                "end_date" => $end_date,
+                "not_auto_generated" => $not_auto_generated,
+            ),0,0)->conclusion();
+
+            return $result;
+        }
 
 
 

@@ -59,4 +59,5 @@ class AppRenderRequirementPropertyView{
     public $invoice_sms_balance_expired_soon = true;
     public $monitoring_positions = true;
     public $last_monitoring_position = true;
+    public $event_types = true;
 }

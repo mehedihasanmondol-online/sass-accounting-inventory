@@ -655,7 +655,10 @@
             $request_instance = new Shift();
             return $request_instance->add()->conclusion();
         }
-
+        function add_calendar_event(){
+            $request_instance = new Calendar();
+            return $request_instance->add()->conclusion();
+        }
 
 
 

@@ -51,6 +51,7 @@ class AppRenderRequirement
     public $invoice_sms_balance_expired_soon = 0;
     public $monitoring_positions = array();
     public $last_monitoring_position = "";
+    public $event_types = array();
 
     public function __construct($connection=null)
     {
@@ -82,7 +83,7 @@ class AppRenderRequirement
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
-
+        $this->event_types = (new CalendarEvent())->event_types;
 
 
         if ((new AppENV())->S_MODE){
