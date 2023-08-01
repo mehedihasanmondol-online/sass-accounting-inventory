@@ -582,49 +582,49 @@ class Attendance
     public function send_notification($check_type){/// is in/out/absent
         /// message send not need if the attendance created as migration
         if ($this->entry_date == date("Y-m-d")){
-            $institute_instance = new Institute($this->assistant->crud->connection);
-            $institute_instance->update_properties($this->institute_id);
+//            $institute_instance = new Branch($this->assistant->crud->connection);
+//            $institute_instance->update_properties($this->institute_id);
 
-            if ($institute_instance->sms_balance <= 0){
-                return false;
-            }
-            if (($institute_instance->in_sms_switch and $check_type == "in") or ($institute_instance->out_sms_switch and $check_type == "out") or ($institute_instance->absent_sms_switch and $check_type == "absent")){
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
-                $settings->update_customer_bulk_message_template_property();
-
-                $user_id_type_name = (new IdInformation())->id_type_name($this->user_id);
-                $template = $settings->customer_bulk_message_templates[$user_id_type_name."_".$check_type];
-                $template_params = array(
-                    "company_name" => $settings->company_name,
-                    "institute_name" => $institute_instance->name,
-                    "time" => $this->assistant->time->text_date_time("",$this->time),
-                    "check_type" => $check_type,
-                    "user_name" => '',
-                    "mobile" => '',
-                );
-
-
-                if ($user_id_type_name == "teacher"){
-                    $user_instance = new Teacher($this->assistant->crud->connection);
-                    $user_instance->update_properties($this->user_id);
-                    $template_params['user_name'] = $user_instance->name;
-                    $template_params['mobile'] = $this->assistant->number->accurate_mobile_number($user_instance->mobile);
-                }
-                else if ($user_id_type_name == "student"){
-                    $user_instance = new Student($this->assistant->crud->connection);
-                    $user_instance->update_properties($this->user_id);
-                    $template_params['user_name'] = $user_instance->name;
-                    $template_params['mobile'] = $this->assistant->number->accurate_mobile_number($user_instance->guardian_mobile);
-                }
-
-                $message_instance = new Message();
-                $message_instance->send_message($message_instance->template_render($template,$template_params),$template_params['mobile'],array(
-                    "institute_id" => $institute_instance->institute_id
-                ));
-
-
-            }
+//            if ($institute_instance->sms_balance <= 0){
+//                return false;
+//            }
+//            if (($institute_instance->in_sms_switch and $check_type == "in") or ($institute_instance->out_sms_switch and $check_type == "out") or ($institute_instance->absent_sms_switch and $check_type == "absent")){
+//                $settings = new Setting($this->assistant->crud->connection);
+//                $settings->update_property();
+//                $settings->update_customer_bulk_message_template_property();
+//
+//                $user_id_type_name = (new IdInformation())->id_type_name($this->user_id);
+//                $template = $settings->customer_bulk_message_templates[$user_id_type_name."_".$check_type];
+//                $template_params = array(
+//                    "company_name" => $settings->company_name,
+//                    "institute_name" => $institute_instance->name,
+//                    "time" => $this->assistant->time->text_date_time("",$this->time),
+//                    "check_type" => $check_type,
+//                    "user_name" => '',
+//                    "mobile" => '',
+//                );
+//
+//
+//                if ($user_id_type_name == "teacher"){
+//                    $user_instance = new Teacher($this->assistant->crud->connection);
+//                    $user_instance->update_properties($this->user_id);
+//                    $template_params['user_name'] = $user_instance->name;
+//                    $template_params['mobile'] = $this->assistant->number->accurate_mobile_number($user_instance->mobile);
+//                }
+//                else if ($user_id_type_name == "student"){
+//                    $user_instance = new Student($this->assistant->crud->connection);
+//                    $user_instance->update_properties($this->user_id);
+//                    $template_params['user_name'] = $user_instance->name;
+//                    $template_params['mobile'] = $this->assistant->number->accurate_mobile_number($user_instance->guardian_mobile);
+//                }
+//
+//                $message_instance = new Message();
+//                $message_instance->send_message($message_instance->template_render($template,$template_params),$template_params['mobile'],array(
+//                    "institute_id" => $institute_instance->institute_id
+//                ));
+//
+//
+//            }
         }
 
 

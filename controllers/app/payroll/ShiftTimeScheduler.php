@@ -40,12 +40,11 @@ class ShiftTimeScheduler{
                     $attendance_instance->entry_date = $this->date;
                     $attendance_instance->time = $this->current_time;
                     $attendance_instance->institute_id = $institute_id;
-                    $attendance_instance->assign();
+                    $attendance_instance->event_type = "absent";
+                    $attendance_instance->check_type = "auto";
+                    $response_type = $attendance_instance->assign();
 
-                    if (!$attendance_instance->is_value_assign($attendance_instance->id,"absent_time") and !$attendance_instance->is_value_assign($attendance_instance->id,"present_time")){
-                        $attendance_instance->update_attendance_field(array(
-                            "absent_time" => $this->current_time
-                        ));
+                    if ($response_type == 1){
                         $attendance_instance->send_notification("absent");
                     }
 
