@@ -1,0 +1,312 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/11/2021
+ * Time: 5:15 PM
+ */
+
+class ManualAttendance
+{
+    public $model;
+    public $assistant;
+
+    use \App\ManualAttendance\Model\ManualAttendanceTrait;
+
+    public $institute_device = '';
+    public $assigned = 0;
+
+    public function __construct($connection = null)
+    {
+
+        $this->model = new App\ManualAttendance\Model\ManualAttendance();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($institute_id,$user_id,$date){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManualAttendance\Model\ManualAttendanceView());
+        $sql = "where institute_id = :institute_id and user_id = :user_id and date = :date";
+        $data = array(
+            ":institute_id" => $institute_id,
+            ":user_id" => $user_id,
+            ":date" => $date,
+        );
+        $result = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+        return true;
+
+    }
+
+    public function is_log_assign($user_id,$time){
+        $sql = "where user_id = :user_id and time = :time";
+        $data = array(
+            ":user_id" => $user_id,
+            ":time" => $time,
+        );
+        return $this->assistant->crud->retriever("manual_attendance",'id',$sql,$data);
+
+    }
+
+
+    public function last_log_time($device_sn){
+        $sql = "where device_sn = :device_sn order by id desc";
+        $data = array(
+            ":device_sn" => $device_sn
+        );
+        $result = $this->assistant->crud->retriever("manual_attendance",'time',$sql,$data);
+        return $result['time'] ?? $this->assistant->time->current_time_stamp();
+
+    }
+
+
+
+
+    public function get_attendance_log(){
+        return $this->assistant->crud->object_vars_by_model(new App\ManualAttendance\Model\ManualAttendanceView(),$this);
+    }
+
+    public function get_attendance($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $institute_id = $requirement['institute_id'] ?? '';
+        $date = $requirement['date'] ?? '';
+
+        $columns = $this->assistant->crud->columns_by_model(new App\ManualAttendance\Model\ManualAttendanceView());
+        $sql = " where  manual_attendance.id > :initial ";
+        $data = array(
+            ":initial" => 0,
+        );
+
+        if ($institute_id){
+            $sql .= " and manual_attendance.institute_id = :institute_id ";
+            $data[':institute_id'] = $institute_id;
+        }
+
+        if ($date){
+            $sql .= " and manual_attendance.date = :date ";
+            $data[':date'] = $date;
+        }
+
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", 0);
+        return $debugger;
+
+    }
+
+
+    public function create(){
+        $result = $this->assistant->crud->creator("manual_attendance",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $this->id = $this->assistant->crud->last_insert_id();
+        return $result;
+    }
+
+    public function save_attendance(){
+        foreach (($_REQUEST['users'] ?? array()) as $index => $user_id){
+            $status = $_REQUEST['status_of_'.$user_id];
+            $note = $_REQUEST['notes'][$index];
+            $this->update_properties($this->institute_id,$user_id,$this->date);
+            if ($this->assigned){
+                $this->update_fields($this->id,array(
+                    "event_type" => $status,
+                    "note" => $note,
+                    "creator_id" => $this->creator_id,
+                ));
+            }
+            else{
+                $this->user_id = $user_id;
+                $this->note = $note;
+                $this->event_type = $status;
+                $this->create();
+            }
+        }
+    }
+    public function send_attendance(){
+        $user_institutes = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes("",$this->institute_id,"teacher");
+        $array_instance = new ArrayAction();
+        $shift_instance = new ShiftSetting($this->assistant->crud->connection);
+        $logs = array();
+
+        foreach (($_REQUEST['users'] ?? array()) as $index => $user_id){
+            $status = $_REQUEST['status_of_'.$user_id];
+            $user = $array_instance->query_in_array($user_institutes,array(
+                "user_id" => $user_id,
+            ));
+
+            if ($user){
+                $shift_instance->update_properties($user['shift_id'],$this->assistant->time->text_date_time("w",$this->date." 00:00:00"));
+
+                if ($status == "present"){
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "finger",
+                        "check_time" => $this->date." ".$shift_instance->in_time.":00"
+                    );
+                }
+                elseif ($status == "late"){
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "finger",
+                        "check_time" => $this->assistant->time->next_time(0,0,$shift_instance->in_late + 1,"Y-m-d H:i:s",$this->date." ".$shift_instance->in_time.":00")
+                    );
+                }
+                elseif ($status == "early"){
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "finger",
+                        "check_time" => $this->assistant->time->next_time(0,0,$this->assistant->number->negative_number($shift_instance->out_early + 1),"Y-m-d H:i:s",$this->date." ".$shift_instance->out_time.":00")
+                    );
+                }
+                elseif ($status == "late_and_early"){
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "finger",
+                        "check_time" => $this->assistant->time->next_time(0,0,$shift_instance->in_late + 1,"Y-m-d H:i:s",$this->date." ".$shift_instance->in_time.":00")
+                    );
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "finger",
+                        "check_time" => $this->assistant->time->next_time(0,0,$this->assistant->number->negative_number($shift_instance->out_early + 1),"Y-m-d H:i:s",$this->date." ".$shift_instance->out_time.":00")
+                    );
+
+                }
+
+
+
+            }
+
+        }
+
+        if ($logs){
+            // Prepare POST query
+            $postvars = array_merge(array(
+                'request_type' => 'attendance',
+                'machine_sn' => $this->institute_device,
+                'data' => json_encode($logs)
+            ));
+
+            $postdata = http_build_query($postvars);
+
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, 'http://'.$this->assistant->client->main_domain().'/api/record/setAttendance.php');
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+            if (!$status){
+                throw new Exception($raw_response);
+            }
+        }
+        else{
+            throw new Exception("Change not found");
+        }
+    }
+
+
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->save_attendance();
+                $this->send_attendance();
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'institute_device'                  => 'required',
+            'institute_id'                  => 'required',
+            'date'           => 'required',
+            'users'           => 'array',
+            'users.*'           => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->institute_id = $_REQUEST['institute_id'] ?? $this->institute_id;
+        $this->institute_device = $_REQUEST['institute_device'] ?? $this->institute_device;
+        $this->date = $_REQUEST['date'] ?? $this->date;
+        $this->creator_id = $this->assistant->client->logged_user_id();
+
+        return true;
+    }
+
+
+
+
+    public function update_fields($id,$updates){
+        $result = $this->assistant->crud->modifier("manual_attendance","where id = :id",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":id" => $id
+            )
+        ));
+        return $result;
+    }
+
+
+}

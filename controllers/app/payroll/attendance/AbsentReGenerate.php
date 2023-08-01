@@ -1,0 +1,126 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 9/14/2021
+ * Time: 2:36 PM
+ */
+
+class AbsentReGenerate
+{
+    public $assistant;
+
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+    public function clear_generated_absent(){
+        $debugger = new Debugger();
+        try{
+
+            $this->assistant->print_cli("Auto generated absent attendance clearing...");
+            $sql = "
+            where absent_time != :empty_absent_time ";
+            $this->assistant->crud->deleter("attendance",$sql,array(
+                ":empty_absent_time" => "0000-00-00 00:00:00"
+            ));
+
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger;
+
+    }
+
+    public function clear_generated_absent_from_date($date){
+        $debugger = new Debugger();
+        try{
+
+            $this->assistant->print_cli("Auto generated absent from $date attendance clearing...");
+            $sql = "
+            where absent_time != :empty_absent_time and date(absent_time) >= :date ";
+            $this->assistant->crud->deleter("attendance",$sql,array(
+                ":empty_absent_time" => "0000-00-00 00:00:00",
+                ":date" => $date,
+            ));
+
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger;
+
+    }
+
+    public function execute($start_date=null){
+        $debugger = new Debugger();
+
+        try{
+            global $argv;
+
+            if (isset($argv)){
+                parse_str($argv[1] ?? '',$params);
+                $start_date=$params['start_date'] ?? '';
+            }
+            if (!$start_date){
+                $start_date = (new Setting($this->assistant->crud->connection))->edukit_registration_date;
+            }
+
+            if ($start_date){
+                $this->clear_generated_absent_from_date($start_date);
+                $shift_settings_instance = new ShiftSetting($this->assistant->crud->connection);
+                $shifts = (new Shift($this->assistant->crud->connection))->get_shifts()->data;
+
+                    while ($start_date <= date("Y-m-d")){
+                        $this->assistant->print_cli('start date ' . $start_date);
+                        foreach ($shifts as $shift) {
+
+                            $this->assistant->print_cli('Shift: ' . $shift['name']);
+
+                            $current_day_of_week = $this->assistant->time->text_date_time("w",$start_date." 01:01:01");
+                            $shift_settings_instance->update_properties($shift['id'],$current_day_of_week);
+
+                            if ($shift_settings_instance->assigned){
+
+                                $current_time = $start_date . " " . $shift_settings_instance->out_to_scan_time . ":00";
+                                $this->assistant->print_cli('shift time execute: ' . $current_time);
+                                $absent_maker_instance = new ShiftTimeScheduler($this->assistant->crud->connection, $shift['id'], $current_time);
+                                $absent_make = $absent_maker_instance->execute();
+                                if (!$absent_make->status) {
+                                    $debugger->merge_issues_from_other($absent_make);
+                                    break;
+                                }
+                            }
+
+
+                        }
+
+                        if ($debugger->issue_found()){
+                            break;
+                        }
+
+                        $start_date = $this->assistant->time->next_time(1,0,0,"Y-m-d",$start_date." 00:00:00");
+
+                    }
+
+            }
+            else{
+                $debugger->add_message(" Start date required");
+            }
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
+
+}
