@@ -48,7 +48,7 @@ class DailyEventMaker{
                         $attendance_instance->entry_date = $this->date;
                         $attendance_instance->time = $this->current_time;
                         $attendance_instance->event_type = $event['event_type'];
-                        $attendance_instance->check_type = 'auto';
+                        $attendance_instance->reference = $event['id'];
                         $attendance_instance->institute_id = $institute_id;
                         $attendance_instance->assign();
 

@@ -2484,6 +2484,121 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "attendance-report"){
+
+                            $scope.query_data = {
+                                user_type:$routeParams.user_type || '',
+                                institute_id:$routeParams.institute_id || '',
+                                user_id:$routeParams.user_id || '',
+                                event_type:$routeParams.event_type || '',
+                                date:$('.attendance-date').val() || moment().format("YYYY-MM-DD"),
+                            };
+
+
+                            $scope.page_title = Models.readable_text($routeParams.user_type+" attendance");
+
+
+                            if ($routeParams.event_type !==undefined){
+                                $scope.page_title += " ("+Models.readable_text($routeParams.event_type)+" )";
+                            }
+
+                            $scope.collection_name = "attendance";
+                            $scope.columnDefs = [
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        if (data.status == "Present"){
+                                            return "<span class='uk-badge uk-badge-success'>"+data.status+"</span>"
+                                        }
+                                        else if (data.status == "Leave"){
+                                            return "<span class='uk-badge uk-badge-warning'>"+data.status+"</span>"
+                                        }
+                                        else if (data.status == "Training"){
+                                            return "<span class='uk-badge uk-badge-warning'>"+data.status+"</span>"
+                                        }
+                                        else if (data.status == "Holiday"){
+                                            return "<span class='uk-badge uk-badge-primary'>"+data.status+"</span>"
+                                        }
+
+                                        else{
+                                            return "<span class='uk-badge uk-badge-danger'>"+data.status+"</span>"
+                                        }
+
+                                    },
+                                },
+                                {
+                                    targets:2,
+                                    render:function (data) {
+                                        let html = $(".attendance-method-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            method:data
+                                        });
+                                    },
+                                },
+
+
+                            ];
+
+                            $scope.time_based_event = ["present_time","late_time","early_time","late_and_early_time",""];
+
+                            $scope.columnDefs.push({
+                                targets:3,
+                                render:function (data) {
+                                    let html = $(".attendance-log-time-action").html() || '';
+                                    return Handlebars.compile(html)(data);
+                                },
+                                orderable:false
+                            });
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:null,
+                                    name:"Status"
+                                },
+                                {
+                                    label:"mode",
+                                    name:"Mode"
+                                },
+                            ];
+                            $scope.table_columns_format.push({
+                                label:null,
+                                name:"Log time"
+                            });
+                            $scope.table_columns_format = $scope.table_columns_format.concat([
+                                {
+                                    label:"mobile",
+                                    name:"Mobile"
+                                },
+                                {
+                                    label:"designation",
+                                    name:"Designation"
+                                },
+                                {
+                                    label:"description",
+                                    name:"Description"
+                                },
+                            ]);
+
+
+                            if (!(Number($routeParams.institute_id) || 0)){
+                                $scope.table_columns_format.push({
+                                    label:"institute_name",
+                                    name:"School"
+                                },);
+                            }
+
+                            $scope.table_columns_format = $scope.table_columns_format.concat([
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+                            ])
+
+
+                        }
 
                         else if (page_name === "video-manager"){
                             $scope.query_data = {};

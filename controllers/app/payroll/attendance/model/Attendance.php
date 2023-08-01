@@ -16,7 +16,7 @@ trait AttendanceTrait{
     public $event_type = "";
     public $time = "";
     public $active = "";
-    public $check_type = "";
+    public $reference = "";
 }
 
 class Attendance{
@@ -63,51 +63,20 @@ class AttendanceReportView extends Attendance {
     }
 }
 
-class AttendanceDataTableTeacherView extends Attendance {
-    public $institute_name = "institutes.name as institute_name";
+class AttendanceDataTableView extends Attendance {
+    public $institute_name = "branches.name as institute_name";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
     public $designation = "designation_tag.tag as designation";
     public $mode = "case when attendance_logs.id is null then 'auto' else attendance_logs.method end as mode";
-    public $calendar_event_type = "calendar.event_type as calendar_event_type";
-    public $log_exist = "case when attendance_logs.id is null then 0 else 1 end as log_exist";
-    public $calendar_exist = "case when calendar.id is null then 0 else 1 end as calendar_exist";
-    public $description = "case when calendar.id is null then '' else calendar.description end as description";
+    public $description = "case when calendar.id is null then '' else calendar.title end as description";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
     public function __construct()
     {
-
-        $this->present_time = "attendance.present_time";
-        $this->absent_time = "attendance.absent_time";
-        $this->exit_time = "attendance.exit_time";
-        $this->late_time = "attendance.late_time";
-        $this->late_and_early_time = "attendance.late_and_early_time";
-        $this->early_time = "attendance.early_time";
         $this->time = "attendance.time";
+        $this->event_type = "attendance.event_type";
 
     }
 }
 
-class AttendanceDataTableStudentView extends Attendance {
-    public $institute_name = "institutes.name as institute_name";
-    public $name = "profiles.name";
-    public $mobile = "guardian_profile.mobile";
-    public $class = "class_tag.tag as class";
-    public $guardian = "guardian_profile.name as guardian";
-    public $mode = "case when attendance_logs.id is null then 'auto' else attendance_logs.method end as mode";
-    public $calendar_event_type = "calendar.event_type as calendar_event_type";
-    public $log_exist = "case when attendance_logs.id is null then 0 else 1 end as log_exist";
-    public $calendar_exist = "case when calendar.id is null then 0 else 1 end as calendar_exist";
-    public $description = "case when calendar.id is null then '' else calendar.description end as description";
-    public function __construct()
-    {
-        $this->user_id = "attendance.user_id";
-        $this->present_time = "attendance.present_time";
-        $this->absent_time = "attendance.absent_time";
-        $this->exit_time = "attendance.exit_time";
-        $this->late_time = "attendance.late_time";
-        $this->late_and_early_time = "attendance.late_and_early_time";
-        $this->early_time = "attendance.early_time";
-        $this->time = "attendance.time";
-
-    }
-}

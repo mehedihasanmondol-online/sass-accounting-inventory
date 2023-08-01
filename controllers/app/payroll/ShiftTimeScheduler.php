@@ -41,7 +41,7 @@ class ShiftTimeScheduler{
                     $attendance_instance->time = $this->current_time;
                     $attendance_instance->institute_id = $institute_id;
                     $attendance_instance->event_type = "absent";
-                    $attendance_instance->check_type = "auto";
+                    $attendance_instance->reference = "auto";
                     $response_type = $attendance_instance->assign();
 
                     if ($response_type == 1){

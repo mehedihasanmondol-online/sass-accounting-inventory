@@ -1352,6 +1352,19 @@
                     ),$limit,$skip)->conclusion();
                 }
             }
+            elseif ($table_name == "attendance"){
+                if ($data_table_request){
+                    $request_instance = new Attendance();
+                    $result = $request_instance->data_table_format_list(array(
+                        "institute_id" => $query_data['institute_id'] ?? '',
+                        "user_id" => $query_data['user_id'] ?? '',
+                        "user_type" => $query_data['user_type'] ?? '',
+                        "date" => $query_data['date'] ?? '',
+                        "event_type" => $query_data['event_type'] ?? '',
+                    ))->data;
+
+                }
+            }
             elseif ($table_name == "shifts"){
                 if ($data_table_request){
                     $request_instance = new Shift();

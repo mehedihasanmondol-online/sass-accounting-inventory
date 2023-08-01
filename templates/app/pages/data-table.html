@@ -27,7 +27,27 @@
             </table>
         </div>
     </div>
+    <script class="attendance-log-time-action" type="dataTableData-template">
+        <table class="uk-table">
+            <tr>
+                <td>In</td>
+                <td>Out</td>
+            </tr>
+            <tr>
+                <td>{{in_time}}</td>
+                <td>{{out_time}}</td>
+            </tr>
 
+        </table>
+
+    </script>
+    <script class="attendance-method-action" type="dataTableData-template">
+        {{#ifCond method '==' 'finger'}}<i class="material-icons">fingerprint</i> {{method}}{{/ifCond}}
+        {{#ifCond method '==' 'card'}}<i class="material-icons">sim_card</i> {{method}}{{/ifCond}}
+        {{#ifCond method '==' 'pin'}}<i class="material-icons">fiber_pin</i> {{method}}{{/ifCond}}
+        {{#ifCond method '==' 'auto'}}<i class="material-icons">bookmark</i> {{method}}{{/ifCond}}
+
+    </script>
     <!-- hidden content for data table -->
     <script class="chemist-action" type="dataTableData">
         <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
