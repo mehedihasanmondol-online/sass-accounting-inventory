@@ -90,18 +90,10 @@ class AttendanceLog
 
         $columns = $this->assistant->crud->columns_by_model(new \App\AttendanceLog\Model\AttendanceLogDataTableView());
 
-        if ($user_type == "teacher"){
-            $join_sql = "inner join teachers on teachers.user_id = attendance_logs.user_id 
-            left join profiles on profiles.user_id = teachers.profile_id 
-            left join user_institutes on user_institutes.user_id = teachers.user_id 
-            ";
-        }
-        else{
-            $join_sql = "inner join students on students.user_id = attendance_logs.user_id 
-            left join profiles on profiles.user_id = students.profile_id 
-            left join user_institutes on user_institutes.user_id = students.user_id 
-            ";
-        }
+        $join_sql = "inner join admins on admins.user_id = attendance_logs.user_id 
+            left join profiles on profiles.user_id = admins.user_id 
+            left join user_institutes on user_institutes.user_id = admins.user_id 
+         ";
 
 
 
@@ -121,7 +113,7 @@ class AttendanceLog
             $data[':user_id'] = $user_id;
         }
 
-        if ($data_table->search_keyword){
+        if ($data_table->like_sql){
             $sql .= " and $data_table->like_sql  ";
         }
 
@@ -132,6 +124,9 @@ class AttendanceLog
 
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
 
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
         $debugger->status = 1;
         return $debugger;
 

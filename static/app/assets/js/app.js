@@ -296,7 +296,7 @@ var urls = {
     calendar:{"url":"/calendar/:type/:source_id/:institute_id?","page":"calendar"},
     attendance_report:{"url":"/attendance-report/:user_type/:institute_id?/:user_id?/:event_type?","page":"data-table"},
     monthly_attendance_report:{"url":"/monthly-attendance-report/:user_type/:institute_id/:user_id?/:view_mode?","page":"monthly-attendance-report"},
-
+    attendance_logs:{"url":"/attendance-logs/:user_type/:institute_id?/:user_id?","page":"data-table"},
 
 };
 

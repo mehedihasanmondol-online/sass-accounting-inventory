@@ -195,4 +195,8 @@
     .print-full-width{
         width: 100% !important;
     }
+
+    .export-header{
+        padding-left: 15px;
+    }
 }

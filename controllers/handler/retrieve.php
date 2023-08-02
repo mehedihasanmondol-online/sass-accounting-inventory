@@ -1365,6 +1365,17 @@
 
                 }
             }
+            elseif ($table_name == "attendance_logs"){
+                if ($data_table_request){
+                    $request_instance = new AttendanceLog();
+                    $result = $request_instance->data_table_format_list(array(
+                        "institute_id" => $query_data['institute_id'] ?? '',
+                        "user_id" => $query_data['user_id'] ?? '',
+                        "user_type" => $query_data['user_type'] ?? '',
+                    ))->data;
+
+                }
+            }
             elseif ($table_name == "shifts"){
                 if ($data_table_request){
                     $request_instance = new Shift();
@@ -2570,6 +2581,13 @@
             return $result;
         }
 
+        function monthly_events_of_institute($institute_id,$year,$month){
+            return (new Attendance())->monthly_events_of_institute($institute_id,$year,$month,array(
+                "user_id" => $_REQUEST['user_id'] ?? '',
+                "user_type" => $_REQUEST['user_type'] ?? '',
+                "time_symbol_view" => $_REQUEST['view_mode'] ?? '',
+            ))->conclusion();
+        }
 
 
     }

@@ -83,4 +83,15 @@ class CalendarEvent
         ),false);
 
     }
+
+    function key_value_pairs(){
+        $result = array();
+        foreach ($this->event_types as $event_type){
+            $result[$event_type['label']] = $event_type;
+        }
+        return $result;
+
+
+    }
+
 }

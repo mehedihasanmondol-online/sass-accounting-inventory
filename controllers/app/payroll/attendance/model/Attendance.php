@@ -53,12 +53,15 @@ class AttendanceView extends Attendance {
 
 class AttendanceReportView extends Attendance {
     public $date = "date(attendance.time) as date";
-    public $log_exist = "case when attendance_logs.id is null then 0 else 1 end as log_exist";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
+
     public function __construct()
     {
         $this->id = "attendance.id";
         $this->user_id = "attendance.user_id";
         $this->shift_id = "attendance.shift_id";
+        $this->event_type = "attendance.event_type";
 
     }
 }

@@ -154,6 +154,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
         ];
         return data;
     };
+    Models.get_branch_info = function(branch_id,call_back=function () {}){
+        Models.request_sender($http,"get","branch_info",function (response) {
+            call_back(response)
+        },["'"+branch_id+"'"]);
+    };
+
 
     Models.data_table_resource(function () {
         Models.handlebars_resource(function () {
@@ -2502,6 +2508,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 $scope.page_title += " ("+Models.readable_text($routeParams.event_type)+" )";
                             }
 
+                            Models.get_branch_info($scope.query_data.institute_id,function (branch_info) {
+                                $scope.page_title += " of " + branch_info.name || '';
+                            });
+
                             $scope.collection_name = "attendance";
                             $scope.columnDefs = [
                                 {
@@ -2599,7 +2609,52 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
                         }
+                        else if (page_name === "attendance-logs"){
 
+                            $scope.query_data = {
+                                user_type:$routeParams.user_type || '',
+                                institute_id:$routeParams.institute_id || '',
+                                user_id:$routeParams.user_id || '',
+                            };
+
+                            $scope.page_title = Models.readable_text($routeParams.user_type+" attendance logs");
+                            Models.get_branch_info($scope.query_data.institute_id,function (branch_info) {
+                                $scope.page_title += " of " + branch_info.name || '';
+                            });
+                            $scope.collection_name = "attendance_logs";
+                            $scope.columnDefs = [
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+
+                                {
+                                    label:"device_user_id",
+                                    name:"User id"
+                                },
+                                {
+                                    label:"device_sn",
+                                    name:"Device"
+                                },
+
+                                {
+                                    label:"method",
+                                    name:"Method"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+
+                            ];
+
+                        }
                         else if (page_name === "video-manager"){
                             $scope.query_data = {};
                             $scope.page_title = "Video manager";
@@ -2899,6 +2954,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         })
 
                                     }
+                                    else if(page_name === 'attendance-report' || page_name === 'attendance-logs'){
+                                        $(".buttons-print").remove();
+                                        let button_container = table.buttons().container();
+                                        button_container.append(
+                                            Models.compiler($(".print-button-template").html() || '',{})
+                                        );
+
+                                    }
+
                                     else if(page_name === 'home' || page_name === 'dashboard' || page_name === '' ){
                                         let button_template = $(".full-screen-action").html();
                                         $(".dt_colVis_buttons").append(button_template);

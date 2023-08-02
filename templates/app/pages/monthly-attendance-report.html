@@ -1,0 +1,95 @@
+<div id="page_content_inner" ng-controller="monthly_attendance_report">
+    <div class="export-header">
+        <h2>((institute_info.name))</h2>
+        <span class="uk-display-block">((institute_info.address))</span>
+        <h4 class="heading_a ">((user_name))</h4>
+        <span class="uk-display-block">Month: ((report_date_string))</span>
+        <span>Print time: ((date_string))</span>
+    </div>
+    <h4 class="heading_a uk-margin-bottom ">Monthly attendance report <span ng-if="user_name">Of ((user_name))</span></h4>
+
+    <div class="md-card uk-margin-medium-bottom">
+        <div class="md-card-content">
+            <div class="dt_colVis_buttons"></div>
+            <table id="dt_tableHeeshab" class="uk-table monthly-attendance-table" cellspacing="0" width="100%">
+                <thead>
+                <tr>
+                    <th ng-repeat="item in table_columns_format">((item.name))</th>
+                </tr>
+                </thead>
+
+                <tfoot>
+                <tr>
+                    <th ng-repeat="item in table_columns_format">((item.name))</th>
+                </tr>
+                </tfoot>
+
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="uk-grid uk-margin-large-top" data-uk-grid-margin="">
+        <div class="uk-width-4-10 uk-margin-large-top">
+            <div class="export-footer">
+
+            </div>
+        </div>
+        <div class="uk-width-3-10"></div>
+        <div class="uk-width-2-10 uk-margin-large-top">
+            <div class="signature">
+                <div class='signature-text' >
+
+
+                </div>
+                <p class="uk-text-center uk-text-small">Submitted by</p>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script type="option-select-template" class="option-select-template">
+    <div class="institute-chooser uk-margin-small-top" data-uk-tooltip="" title="Institute">
+        <select class="report-institute-selectize">
+            <option value="">Select institute</option>
+        </select>
+    </div>
+    <div class="year-chooser uk-margin-small-top" data-uk-tooltip="" title="Year">
+        <select class="year-selectize">
+            <option value="">Select year</option>
+        </select>
+    </div>
+    <div class="month-chooser uk-margin-small-top" data-uk-tooltip="" title="Month">
+        <select class="month-selectize">
+            <option value="">Select month</option>
+        </select>
+    </div>
+
+    <a class="uk-display-inline-block uk-margin-large-left" href="attendance-logs/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}{{/ifCond}}">
+        Attendance logs <i class="material-icons md-icon">call_made</i>
+    </a>
+    {{#if view_mode}}
+    <a class="uk-display-inline-block uk-margin-large-left" href="monthly-attendance-report/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}{{/ifCond}}">
+        Monthly attendance <i class="material-icons md-icon">call_made</i>
+    </a>
+    {{else}}
+    <a class="uk-display-inline-block uk-margin-large-left" href="monthly-attendance-report/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}/time{{/ifCond}}{{#ifCond user_id '==' ''}}/0/time{{/ifCond}}">
+        Monthly attendance with time  <i class="material-icons md-icon">call_made</i>
+    </a>
+    {{/if}}
+
+
+</script>
+
+
+<script type="print-button-template" class="print-button-template">
+    <button class="md-btn" href="#" onclick="print()" data-uk-tooltip="" title="Print"><span><i class="uk-icon-print" ></i></span></button>
+
+
+</script>
+
+

@@ -86,10 +86,11 @@ class Attendance
         $user_type = $requirement['user_type'] ?? '';
         $date_view = $requirement['date_view'] ?? '';
         $without_auto_generated = $requirement['without_auto_generated'] ?? '';
+        $exclude_event_types = $requirement['exclude_event_types'] ?? array("exit");
 
         $sql = "left join user_institutes on user_institutes.user_id = attendance.user_id 
-        left join institutes on institutes.institute_id = user_institutes.institute_id 
-        left join attendance_logs on attendance_logs.user_id = attendance.user_id and attendance_logs.time = attendance.present_time 
+        left join branches on branches.branch_id = user_institutes.institute_id 
+        left join attendance_logs on attendance_logs.user_id = attendance.user_id and attendance_logs.time = attendance.time 
          where  attendance.active != :delete ";
         $data = array(
             ":delete" => 2,
@@ -141,13 +142,19 @@ class Attendance
             $data[':end_date'] = $end_date;
         }
 
+        if ($exclude_event_types){
+            $join_exclude_event_types = $this->assistant->crud->sql_in_maker($exclude_event_types);
+            $sql .= " and attendance.event_type not in($join_exclude_event_types) ";
+        }
+
+
         if ($without_auto_generated){
             $sql .= " having log_exist = :log_exist ";
             $data[':log_exist'] = 1;
         }
 
         if ($count){
-            return $this->assistant->crud->data_counter("attendance",$sql,$data,array((new \App\Attendance\Model\AttendanceReportView())->log_exist));
+            return $this->assistant->crud->data_counter("attendance",$sql,$data);
         }
         else{
             $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportView());
@@ -159,9 +166,10 @@ class Attendance
     function monthly_events_of_institute($institute_id,$year,$month,$requirement=array()){
         $debugger = new Debugger();
 
-        $institute_instance = new Institute($this->assistant->crud->connection);
+        $institute_instance = new Branch($this->assistant->crud->connection);
         $institute_instance->update_properties($institute_id);
-        $event_type_instance = new CalendarEvent();
+
+        $event_type_pairs = (new CalendarEvent())->key_value_pairs();
         $array_instance = new ArrayAction();
         $calendar_instance = new Calendar($this->assistant->crud->connection);
 
@@ -176,15 +184,8 @@ class Attendance
         $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes("",$institute_id,$user_type);
 
         if ($user_id){
-            $profile_id = "";
-            if ($user_type == "teacher"){
-                $profile_id = (new Teacher($this->assistant->crud->connection))->teacher_reference_profile_id($user_id);
-            }
-            else{
-                $profile_id = (new Student($this->assistant->crud->connection))->student_reference_profile_id($user_id);
-            }
             $profile_instance = new Profile($this->assistant->crud->connection);
-            $profile_instance->update_properties($profile_id);
+            $profile_instance->update_properties($user_id);
             $institute_users = array(
                 array(
                     "name" => $profile_instance->name,
@@ -196,7 +197,7 @@ class Attendance
         $days_of_month = $this->assistant->time->text_date_time("t",$start_date." 00:00:00");
 
         foreach ($institute_users as $user){
-            $attendance = $this->get_attendance_data(array(
+            $attendance_records = $this->get_attendance_data(array(
                 "start_date" => $start_date,
                 "end_date" => $end_date,
                 "institute_id" => $institute_id,
@@ -204,13 +205,6 @@ class Attendance
                 "user_id" => $user['user_id'],
                 "date_view" => true,
             ));
-            $calendar_events = $calendar_instance->get_calendar_data(array(
-                "start_date" => $start_date,
-                "end_date" => $end_date,
-                "type" => $user_type,
-                "source_id" => $user['user_id'],
-                "force_source_id" => true,
-            ))->data;
 
             $row = array(
                 "name" => $user['name'],
@@ -224,52 +218,40 @@ class Attendance
 
                 $symbols = array();
                 $symbols_with_time = array();
-                $filter_attendance = $array_instance->query_in_array($attendance,array(
+                $filter_attendance = $array_instance->query_in_array($attendance_records,array(
                     "date" => $this_date
-                ));
+                ),true);
+
+
 
                 if ($filter_attendance){
-                    foreach ($this->attendance_keys as $column_name => $event_type){
-                        if ($filter_attendance[$column_name] != '0000-00-00 00:00:00'){
-                            $event_info = $event_type_instance->event_info($event_type);
-                            if ($event_info['label'] == 'present'){
-                                if ($filter_attendance['log_exist']){
-                                    $symbols[] = $event_info['short_name'];
-                                    if ($time_symbol_view){
-                                        $symbol_with_time = "In:".$this->assistant->time->text_date_time("g:iA",$filter_attendance['present_time']);
-                                        if ($filter_attendance['exit_time'] != '0000-00-00 00:00:00'){
-                                            $symbol_with_time .= " Out:".$this->assistant->time->text_date_time("g:iA",$filter_attendance['exit_time']);
+                    foreach ($filter_attendance as $attendance){
+                        $event_info = $event_type_pairs[$attendance['event_type']];
+                        if ($attendance['in_time']){
+                            $symbols[] = $event_info['short_name'];
+                            if ($time_symbol_view){
+                                $symbol_with_time = "In:".$this->assistant->time->text_date_time("g:iA",$attendance['in_time']);
+                                if ($attendance['out_time']){
+                                    $symbol_with_time .= " Out:".$this->assistant->time->text_date_time("g:iA",$attendance['out_time']);
 
-                                        }
-                                        $symbol_with_time .= " ".$event_info['short_name'];
-                                        $symbols_with_time[] = $symbol_with_time;
-
-                                    }
                                 }
+                                $symbol_with_time .= " ".$event_info['short_name'];
+                                $symbols_with_time[] = $symbol_with_time;
 
                             }
-                            else{
-                                $symbols[] = $event_info['short_name'];
-                                if ($time_symbol_view) {
-                                    $symbols_with_time[] = $event_info['short_name'];
-                                }
+
+                        }
+                        else{
+                            $symbols[] = $event_info['short_name'];
+                            if ($time_symbol_view) {
+                                $symbols_with_time[] = $event_info['short_name'];
                             }
                         }
 
                     }
                 }
 
-                $filter_calendar_event = $array_instance->query_in_array($calendar_events,array(
-                    "start_date" => $this_date
-                ),true);
 
-                foreach ($filter_calendar_event as $event){
-                    $event_info = $event_type_instance->event_info($event['event_type']);
-                    $symbols[] = $event_info['short_name'];
-                    if ($time_symbol_view){
-                        $symbols_with_time[] = $event_info['short_name'];
-                    }
-                }
 
                 if ($time_symbol_view) {
                     $row[$i] = join(", ", $symbols_with_time);
@@ -444,43 +426,7 @@ class Attendance
 
             $debugger->data['data'][$index]['mobile'] = $this->assistant->number->accurate_mobile_number($item['mobile']);
             $debugger->data['data'][$index]['status'] = (new StringAction())->readable_text($item['event_type']);
-
-//            if (!$event_type){
-//
-//
-//            }
-//            else{
-//                if ($item['calendar_event_type']){
-//                    $debugger->data['data'][$index]['status'] = (new CalendarEvent())->event_info($item['calendar_event_type'])['name'];
-//                    $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['time']);
-//                    $debugger->data['data'][$index]['out_time'] = '';
-//                }
-//                else{
-//                    $debugger->data['data'][$index]['status'] = (new CalendarEvent())->event_info($this->attendance_keys[$event_type])['name'];
-//
-//                    if($event_type == "present_time"){
-//                        $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['present_time']);
-//                        $debugger->data['data'][$index]['out_time'] = $item['exit_time'] !== '0000-00-00 00:00:00' ? $this->assistant->time->text_date_time("g:i A",$item['exit_time']) : "";
-//
-//                    }
-//                    else if($event_type == "absent_time"){
-//                        $debugger->data['data'][$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['time']);
-//                    }
-//                    else if($event_type == "early_time"){
-//                        $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['present_time']);
-//                        $debugger->data['data'][$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['early_time']);
-//                    }
-//                    else if($event_type == "late_time"){
-//                        $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['late_time']);
-//                    }
-//                    else if($event_type == "late_and_early_time"){
-//                        $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['late_time']);
-//                        $debugger->data['data'][$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['early_time']);
-//                    }
-//                }
-//
-//            }
-
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
 
         }
         $debugger->status = 1;
