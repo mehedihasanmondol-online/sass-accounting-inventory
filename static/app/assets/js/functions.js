@@ -4937,7 +4937,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
 
         Models.request_sender($http,"get","estimate_controllers",function (response) {
-            console.log(response)
+
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
                 if (response.limit_action){
@@ -4993,7 +4993,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     search(that,"",function () {
                         default_options.setDefaultValue(that);
 
-                        default_options.onInitialize();
+                        default_options.onInitialize(that);
                     },default_value);
                 }
                 else{
@@ -5001,7 +5001,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                         if (default_options.set_first){
                             that.setValue(items[0].user_id);
                         }
-                        default_options.onInitialize();
+                        default_options.onInitialize(that);
                     });
                 }
 
@@ -5032,7 +5032,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 else{
                     search(that,"",function () {
                         default_options.setDefaultValue(that);
-                        default_options.onInitialize();
+                        default_options.onInitialize(that);
                     },default_value);
                 }
 
@@ -5040,7 +5040,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 if (default_options.set_first){
                     that.setValue(items[0].user_id);
                 }
-                default_options.onInitialize();
+                default_options.onInitialize(that);
             }
 
             $(that.$wrapper).on("keyup","input",function (e) {

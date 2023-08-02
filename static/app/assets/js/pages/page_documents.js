@@ -621,7 +621,11 @@ altair_documents  = {
                     altair_documents.receipt_recurring_requirement($http,$scope.root);
 
                 }
+                else if ($scope.doc_type === "payroll"){
+                    // user selector
+                    altair_documents.application_form_requirement($scope,$http);
 
+                }
 
 
 
@@ -818,6 +822,18 @@ altair_documents  = {
 
 
                         }
+                        if ($scope.doc_type === 'payroll'){
+                            Models.multiple_image_uploader().init();
+
+                            let options = {
+                                type:"application_tag",
+                            };
+
+                            Models.tag_chooser($http,$scope,function (instance) {
+
+                            },options,$scope.root);
+                        }
+
 
                         /// note and other helper for by key press
                         //note
@@ -839,6 +855,7 @@ altair_documents  = {
 
         }
     },
+
     add_requisition: function($http,$scope) {
         $rootScope = $scope.root;
         let invoice_calculation = null;
@@ -982,7 +999,34 @@ altair_documents  = {
         });
 
     },
+    application_form_requirement:function($scope,$http,edit=false){
 
+        Models.dropify({
+            messages: {
+                'default': 'Support document image',
+            }
+        });
+
+
+        Models.controller_finder($http,$scope.root,{
+            element:".document-teacher-selectize",
+            controller_type:'admin',
+            multiple:true,
+            onInitialize:function (instance) {
+                instance.addOption({
+                    label:"All",
+                    name:"All",
+                    value:"all",
+                    designation:"",
+                    user_type:"",
+                    mobile:"",
+                });
+            }
+        });
+
+
+
+    },
     distribution_requisition_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
         let software_info = Models.software_info($scope.root);

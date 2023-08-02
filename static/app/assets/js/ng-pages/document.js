@@ -389,8 +389,18 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/manufacture.html',
                                             add_button:true,
                                         },
-
-
+                                        {
+                                            type: "payroll",
+                                            option:"leave_application",
+                                            resource_url:'templates/app/pages/parts/application.html',
+                                            add_button:true,
+                                        },
+                                        {
+                                            type: "payroll",
+                                            option:"training_application",
+                                            resource_url:'templates/app/pages/parts/application.html',
+                                            add_button:true,
+                                        },
 
 
 
@@ -1610,6 +1620,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                 },[],other);
                                             }
+                                            else if($scope.doc_type === "payroll"){
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type
+                                                    }
+                                                };
+
+                                                Models.request_sender($http,"post","add_application",function (data) {
+                                                    if (data.status){
+                                                        let new_document_data = data.data;
+                                                        $scope.rows.unshift(new_document_data);
+                                                        $timeout(function () {
+                                                            if (button_name === "save"){
+                                                                altair_documents.open_document($http,$scope);
+                                                            }
+                                                            else{
+                                                                $("#document_add").click();
+                                                            }
+
+                                                        });
+                                                    }
+
+                                                },[],other);
+                                            }
 
                                             // end receipt condition
                                             else if($scope.doc_type === "service"){
@@ -2501,6 +2537,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     document_element.find(".authorize-status").addClass("uk-badge-success").removeClass("uk-badge-danger").text("Authorized");
                                                 }
                                             },["'"+document_row_id+"'"]);
+                                        });
+
+                                    });
+
+                                    /// document authorized
+                                    $("#page_content").on("click","button.application-document-authorize",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        let status = $(this).hasClass('done') ? 1 : 2;
+
+                                        let other = {
+                                            data:{
+                                                status,
+                                                document_id
+                                            }
+                                        };
+                                        Models.confirm(function () {
+                                            Models.request_sender($http,"post","document_authorize",function (data) {
+                                                if (data.status){
+                                                    altair_documents.open_document($http,$scope);
+                                                    let color_class = Models.payment_status_class(status);
+                                                    let status_name = Models.payment_status_name(status);
+                                                    let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
+                                                    Models.remove_badge_class(status_element);
+                                                    status_element.addClass(color_class).text(status_name);
+                                                }
+                                            },[],other);
                                         });
 
                                     });

@@ -124,6 +124,7 @@ class IdInformation
             "recognition" => "10",
             "order" => "11",
             "wallet" => "12",
+            "payroll" => "12",
         );
         if ($type){
             if (isset($data[$type])){

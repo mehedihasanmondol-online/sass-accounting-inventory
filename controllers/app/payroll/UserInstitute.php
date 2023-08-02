@@ -78,9 +78,8 @@ class UserInstitute
             $data[':user_id_type'] = (new IdInformation())->id_type($user_type)."%";
         }
 
-        $result = $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data,true);
+        return $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data,true);
 
-return $result;
 
     }
 

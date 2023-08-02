@@ -104,6 +104,13 @@ class DocumentType
                             $this->document_types[] = $document_type;
                         }
                     }
+                    elseif ($document_key == "payroll"){
+                        $document_type = $this->document_type_by_switch($value,(new PayrollType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
+                    }
+
 
 
                 }

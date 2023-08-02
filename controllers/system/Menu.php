@@ -1913,6 +1913,20 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 281,
+                "menu_name" => "Application",
+                "parent_id" => 280,
+                "link" => "payroll/leave_application",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
                 "id" => 279,
                 "menu_name" => "Shift",
                 "parent_id" => 280,

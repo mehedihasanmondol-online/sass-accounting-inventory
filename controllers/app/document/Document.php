@@ -322,6 +322,10 @@ class Document
         elseif($document_type_id == 8){
             $document_type_info = (new TransferType())->get_meta();
         }
+        elseif($document_type_id == 9){
+            $document_type_info = (new PayrollType())->get_meta();
+        }
+
 
 
 

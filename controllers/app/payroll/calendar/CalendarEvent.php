@@ -19,14 +19,14 @@ class CalendarEvent
         ),
         array(
             "name" => "Leave",
-            "label" => "leave",
+            "label" => "leave_application",
             "color" => "#ffcc66",
             "calendar" => 0,
             "short_name" => "Le"
         ),
         array(
             "name" => "Training",
-            "label" => "training",
+            "label" => "training_application",
             "color" => "#006666",
             "calendar" => 0,
             "short_name" => "T"
