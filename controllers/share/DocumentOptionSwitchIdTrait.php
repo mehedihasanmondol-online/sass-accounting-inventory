@@ -26,6 +26,7 @@ trait DocumentOptionSwitchIdTrait
         $document_action_instance->sticker_print = 12;
         $document_action_instance->drop_shipping = 13;
         $document_action_instance->manual_delivery_status = 14;
+        $document_action_instance->confirm = 15;
         $switches = get_object_vars($document_action_instance);
         unset($switches['total_available_action']);
 

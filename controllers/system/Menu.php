@@ -1941,7 +1941,7 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
-                "id" => 281,
+                "id" => 282,
                 "menu_name" => "Calendar",
                 "parent_id" => 280,
                 "link" => "calendar/default/0",

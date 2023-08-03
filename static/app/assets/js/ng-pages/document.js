@@ -2556,9 +2556,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             Models.request_sender($http,"post","document_authorize",function (data) {
                                                 if (data.status){
                                                     altair_documents.open_document($http,$scope);
-                                                    let color_class = Models.payment_status_class(status);
-                                                    let status_name = Models.payment_status_name(status);
-                                                    let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
+                                                    let color_class = Models.authorize_status_class(status);
+                                                    let status_name = Models.get_authorized_status($rootScope,status);
+                                                    let status_element = $("[data-document-id="+document_id+"]").find(".authorize-status");
                                                     Models.remove_badge_class(status_element);
                                                     status_element.addClass(color_class).text(status_name);
                                                 }

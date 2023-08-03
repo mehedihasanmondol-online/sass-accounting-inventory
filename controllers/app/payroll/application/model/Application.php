@@ -98,6 +98,7 @@ class ApplicationBasicView extends Application {
     public function __construct()
     {
         $this->document_id = "applications.document_id";
+        $this->active = "applications.active";
     }
 }
 

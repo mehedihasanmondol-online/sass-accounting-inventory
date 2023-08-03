@@ -1887,6 +1887,18 @@ Models.delivery_status_class = function(status_code){
 
     return result;
 };
+Models.authorize_status_class = function(status_code){
+    let result = "uk-badge-warning";
+    if (status_code == 1){
+        result = "uk-badge-success";
+    }
+    else if(status_code == 2){
+        result = "uk-badge-danger";
+    }
+
+
+    return result;
+};
 
 Models.receive_status_class = function(status_code){
     let result = "uk-badge-danger";
@@ -1932,6 +1944,11 @@ Models.get_delivery_receive_status = function($rootScope,status_code){
 Models.get_receive_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
     list = list.receive || [];
+    return list[status_code] || '';
+};
+Models.get_authorized_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    list = list.authorize || [];
     return list[status_code] || '';
 };
 

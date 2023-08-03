@@ -76,7 +76,7 @@ class CalendarListView extends Calendar {
         $this->type = "calendar.type";
         $this->source_id = "calendar.source_id";
         $this->auto_generated = "calendar.auto_generated";
-        $this->description = "calendar.description";
+        $this->reference_id = "calendar.reference_id";
 
     }
 }

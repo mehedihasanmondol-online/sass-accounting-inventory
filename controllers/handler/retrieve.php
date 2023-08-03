@@ -2577,6 +2577,13 @@
             $shift_instance->update_properties($id,true);
             return $shift_instance->get_shift();
         }
+        function is_application_confirmation_permitted(){
+            $debugger = new Debugger();
+            $debugger->data = (new Application())->is_application_confirmation_permitted();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function calendar_events($calendar_type,$source_id,$start_date,$end_date,$not_auto_generated=0){
 

@@ -139,6 +139,10 @@ class Application
             $document_action_permissions);
     }
 
+    public function is_application_confirmation_permitted(){
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+        return ($document_action_permissions['confirm'] ?? 0) ? 1 : 0;
+    }
     public function get_list($requirement=array(),$limit=0,$skip=0,$count=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
@@ -159,6 +163,8 @@ class Application
         $sql = "left join documents on documents.document_id = applications.document_id 
         left join tags as application_tag on application_tag.id = applications.application_tag 
         left join branches on branches.branch_id = applications.institute_id 
+        left join application_users on application_users.document_id = applications.document_id 
+        left join profiles on profiles.user_id = application_users.user_id 
         ";
 
         $sql .= "$join_sql
@@ -168,14 +174,15 @@ class Application
         $data = array(
             ":delete" => 2,
         );
+
+        $sql .= ' and applications.institute_id = :institute_id ';
+        $data[':institute_id'] = $this->assistant->client->logged_branch_id();
+
         if ($document_id){
             $sql .= ' and applications.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
-        if ($institute_id){
-            $sql .= ' and applications.institute_id = :institute_id ';
-            $data[':institute_id'] = $institute_id;
-        }
+
 
 
         if ($type_option_id){
@@ -197,14 +204,13 @@ class Application
 
 
         if ($search_keyword){
-            $more_like = "";
 
             $sql .= " and 
             ( 
             branches.name like :institute_keyword or 
             documents.member_id like :member_keyword or 
-            profiles.name like :user_keyword 
-            $more_like 
+            profiles.name like :user_keyword or
+            
             documents.time like :time_keyword 
             )
             ";
@@ -218,7 +224,7 @@ class Application
         }
 
         if ($limit and !$document_id){
-            $sql .= " order by applications.id desc limit $skip,$limit ";
+            $sql .= " group by applications.id order by applications.id desc limit $skip,$limit ";
         }
 
         if ($count){
@@ -231,9 +237,11 @@ class Application
             if ($multiple_result) {
                 foreach ($debugger->data as $index => $item) {
                     $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M", $item['time']);
+                    $debugger->data[$index]['confirm_permission'] = 1;
                 }
             } elseif ($debugger->data) {
                 $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M", $debugger->data['time']);
+                $debugger->data['confirm_permission'] = 1;
             }
         }
 
@@ -264,9 +272,14 @@ class Application
             "user_ids.*" => "required"
         ];
 
+        if (!$this->is_application_confirmation_permitted()){
+            unset($rules['user_ids']);
+            unset($rules['user_ids.*']);
+        }
         $validation = $validation_instance->validate($rules,array(
 
         ));
+
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
         }
@@ -308,6 +321,9 @@ class Application
         $this->message = $_REQUEST['message'] ?? $this->message;
         $this->user_ids = $_REQUEST['user_ids'] ?? $this->user_ids;
 
+        if (!$this->is_application_confirmation_permitted()){
+            $this->user_ids = array($this->assistant->client->logged_user_id());
+        }
         $this->active = 1;
 
         return true;
@@ -371,11 +387,12 @@ class Application
                 $calendar_instance->end_time = $this->end_date." 00:00:00";
                 $calendar_instance->color = $event_info['color'];
                 $calendar_instance->active = 1;
-                $calendar_instance->description = $this->message;
-                if ($this->application_tag){
-                    $calendar_instance->description .=" <br> $tag_instance->tag ";
-                }
-                $calendar_instance->description .= "<br> Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
+//                $calendar_instance->description = $this->message;
+//                if ($this->application_tag){
+//                    $calendar_instance->description .=" <br> $tag_instance->tag ";
+//                }
+//                $calendar_instance->description .= "<br> Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
                 $calendar_instance->reference_id = $this->document_id;
                 $calendar_instance->time = $this->assistant->time->current_time_stamp();
@@ -485,10 +502,10 @@ class Application
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
 
-                $attendance_record = $this->create_attendance_record_for_current_day();
-                if (!$attendance_record->status){
-                    $debugger_instance->merge_issues_from_other($attendance_record);
-                }
+//                $attendance_record = $this->create_attendance_record_for_current_day();
+//                if (!$attendance_record->status){
+//                    $debugger_instance->merge_issues_from_other($attendance_record);
+//                }
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
@@ -566,6 +583,11 @@ class Application
                     (new Calendar($this->assistant->crud->connection))->clear_events($this->document_id);
                     /// save calendar events
                     $this->save_calendar_event();
+
+                    $attendance_record = $this->create_attendance_record_for_current_day();
+                    if (!$attendance_record->status){
+                        $debugger_instance->merge_issues_from_other($attendance_record);
+                    }
                 }
 
                 // save document profs
@@ -620,6 +642,7 @@ class Application
                 $this->user_ids[] = $user['user_id'];
             }
 
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -644,6 +667,10 @@ class Application
                 /// save calendar events
                 if ($this->active == 1){
                     $this->save_calendar_event();
+                    $attendance_record = $this->create_attendance_record_for_current_day();
+                    if (!$attendance_record->status){
+                        $debugger_instance->merge_issues_from_other($attendance_record);
+                    }
                 }
 
 
@@ -661,6 +688,8 @@ class Application
                     $transaction->status = 1;
                     $debugger_instance->add_message("Updated");
                 }
+
+                $debugger_instance->data = $this->active;
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);

@@ -1024,6 +1024,12 @@ altair_documents  = {
             }
         });
 
+        Models.request_sender($http,"get","is_application_confirmation_permitted",function (response) {
+            if (response.data == 1){
+                $(".document-user-selectize-area").removeClass("uk-hidden");
+            }
+        })
+
 
 
     },

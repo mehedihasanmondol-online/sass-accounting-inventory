@@ -25,6 +25,10 @@ class DocumentStatusDefinition
     public $receive_status = array(
         "Pending","Confirmed"
     );
+    public $authorize_status = array(
+        "Pending","Permitted","Canceled"
+    );
+
 
 
 
@@ -34,7 +38,8 @@ class DocumentStatusDefinition
             "requisition" => $this->requisition_status,
             "delivery" => $this->delivery_status,
             "receive" => $this->receive_status,
-            "delivery_receive" => $this->delivery_receive_status
+            "delivery_receive" => $this->delivery_receive_status,
+            "authorize" => $this->authorize_status
         );
     }
 
