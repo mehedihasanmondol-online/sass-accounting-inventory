@@ -276,6 +276,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.bag_size.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','bag_size');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
                             if (!item_additional_fields.style.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','style');
                                 if (index_number !== -1){
@@ -444,6 +451,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.bag_size.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','bag_size');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
                             if (!item_additional_fields.code.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','code');
                                 if (index_number !== -1){

@@ -35,6 +35,13 @@
                                                         <span class="uk-text-small uk-text-muted">((item.model_number)) </span>
                                                     </div>
                                                 </li>
+                                                <li ng-if="item_additional_fields.bag_size.active">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Bag size</span>
+                                                        <span class="uk-text-small uk-text-muted">((item.bag_size)) </span>
+                                                    </div>
+                                                </li>
+
                                                 <li ng-if="item_additional_fields.style.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Style</span>
