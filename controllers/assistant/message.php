@@ -166,9 +166,8 @@ class Message
 
                 if ((new AppENV())->S_MODE){
                     $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message_queue_instance->message) / 160));
+                    $return_data['sms_balance'] = $balance_info['sms_balance'];
                     if ($balance_info['status'] && $balance_info['sms_balance'] > 0){
-                        $return_data['sms_balance'] = $balance_info['sms_balance'];
-
                         $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
                         $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
                         if (!$result['isError']) {
