@@ -2635,7 +2635,7 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["shifts"];
+            $exclude_links = ["shifts","calendar/default/0","payroll/leave_application"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){
