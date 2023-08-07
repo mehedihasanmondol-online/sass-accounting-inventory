@@ -191,7 +191,7 @@ class MonitoringArea
         if ($type == "continent" and !$parent and !$debugger_instance->data){
             $debugger_instance->data = array(
                 array(
-                    "name" => "Asia",
+                    "name" => "World",
                     "id" => 0,
                     "type" => $type,
                     "parent" => '',
@@ -236,7 +236,7 @@ class MonitoringArea
         if ($type == "continent" and !$parent and !$debugger_instance->data){
             $debugger_instance->data = array(
                 array(
-                    "name" => "Asia",
+                    "name" => "World",
                     "id" => 0,
                     "type" => $type,
                     "parent" => '',

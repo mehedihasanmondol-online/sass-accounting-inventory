@@ -136,7 +136,9 @@ class Admin extends Profile
 
 
         $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type == "admin" and $this->settings->distribution){
+        if ($logged_user_type == "admin" and $this->settings->distribution
+            and (new Admin($this->assistant->crud->connection))->is_dependable_admin($this->assistant->client->logged_user_id())
+        ){
             $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($this->assistant->client->logged_user_id()));
             $sql .= " and ".$this->table_name.".user_id in($join_area_ids) ";
         }
@@ -225,7 +227,9 @@ class Admin extends Profile
 
 
         $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type == "admin" and $this->settings->distribution){
+        if ($logged_user_type == "admin" and $this->settings->distribution
+            and (new Admin($this->assistant->crud->connection))->is_dependable_admin($this->assistant->client->logged_user_id())
+        ){
             $user_id = $parent_admin_id ? $parent_admin_id : $this->assistant->client->logged_user_id();
             $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($user_id));
             $sql .= " and admins.user_id in($join_area_ids) ";
@@ -287,6 +291,36 @@ class Admin extends Profile
             $profile_tag_instance->create();
         }
         return true;
+    }
+
+    public function get_designation($user_id){
+
+        $sql = "left join tags on admins.designation = tags.id 
+         where user_id = :user_id ";
+
+        $sql_data = array(
+            ":user_id" => $user_id,
+        );
+
+        $result = $this->assistant->crud->retriever("admins","tags.tag",$sql,$sql_data);
+        return $result['tag'] ?? '';
+    }
+
+    public function is_dependable_admin($user_id){
+        $result = false;
+        $designation = strtolower($this->get_designation($user_id));
+        $this->settings->update_monitoring_positions_property();
+        $positions = array();
+
+        foreach ($this->settings->monitoring_positions as $item){
+            $positions[] = strtolower($item['position']);
+        }
+
+        if (strlen((new ArrayAction())->index_number_in_list($positions,$designation))){
+            $result = true;
+        }
+
+        return $result;
     }
 
     public function send_text_message(){

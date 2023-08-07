@@ -46,7 +46,7 @@ class MonitoringAreaView extends MonitoringArea {
     }
 }
 class MonitoringAreaListView extends MonitoringArea {
-    public $parent_name = "parent_area.name as parent_name";
+    public $parent_name = "case when parent_area.id is null then 'World' else parent_area.name end as parent_name";
     public function __construct()
     {
         $this->name = "monitoring_areas.name";

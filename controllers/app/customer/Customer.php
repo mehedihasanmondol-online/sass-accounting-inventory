@@ -301,7 +301,7 @@ class Customer extends Profile
         $join_sql = "";
 
         $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type == "admin" and $this->settings->distribution){
+        if ($logged_user_type == "admin" and $this->settings->distribution and (new Admin($this->assistant->crud->connection))->is_dependable_admin($this->assistant->client->logged_user_id())){
             $join_sql .= " left join sale_representative_distributors on sale_representative_distributors.distributor_id = customers.user_id
              left join sale_representatives on sale_representatives.user_id = sale_representative_distributors.user_id 
              ";
@@ -319,7 +319,7 @@ class Customer extends Profile
         );
 
         $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type == "admin" and $this->settings->distribution){
+        if ($logged_user_type == "admin" and $this->settings->distribution and (new Admin($this->assistant->crud->connection))->is_dependable_admin($this->assistant->client->logged_user_id())){
             $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_area_ids_under_me($this->assistant->client->logged_user_id()));
             $sql .= " and sale_representatives.cluster_id in($join_area_ids) group by customers.user_id ";
         }
