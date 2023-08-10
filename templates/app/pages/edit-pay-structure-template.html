@@ -117,6 +117,96 @@
                                             </script>
                                         </div>
 
+                                        <div class="uk-width-large-1-1 rule-container" id="late_pay_off_rules">
+                                            <input type="hidden" class="rule-category" name="late_pay_off_rule_category" value="ratio"/>
+                                            <h3 class="uk-accordion-title">Late pay off
+                                                <div class="uk-display-inline-block">
+                                                    <input type="checkbox" ng-if="pay_structure_template.late_pay_off_rule_status == 1" checked data-switchery id="late_pay_off_rule_status" name="late_pay_off_rule_status" value="1">
+                                                    <input type="checkbox" ng-if="pay_structure_template.late_pay_off_rule_status == 0" data-switchery id="late_pay_off_rule_status" name="late_pay_off_rule_status" value="1">
+                                                    <label for="late_pay_off_rule_status" class="inline-label">Active</label>
+                                                </div>
+                                            </h3>
+
+                                            <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_late'}" id="promotion_tabs_late">
+                                                <li><a href="#" data-name="ratio">As ratio</a></li>
+                                                <li><a href="#" data-name="manual">Manual</a></li>
+
+                                            </ul>
+                                            <ul id="promotion_form_late" class="uk-switcher">
+                                                <!--As ratio form-->
+                                                <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2">
+                                                            <label>Sale QTY</label>
+                                                            <input type="tel" name="sale_quantity" class="md-input" value="">
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2">
+                                                            <div class="uk-input-group">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" checked name="bonus_type" id="bonus_type" data-md-icheck />
+                                                                    </span>
+                                                                <label>Bonus QTY</label>
+                                                                <input type="tel" name="bonus_quantity" class="md-input" value="">
+                                                            </div>
+                                                            <div class="uk-input-group uk-margin-top">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" name="bonus_type" id="bonus_type2" data-md-icheck />
+                                                                    </span>
+                                                                <label>Discount amount</label>
+                                                                <input type="tel" name="promotion_discount" class="md-input" value="">
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                <!--Manual form-->
+                                                <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-late">
+                                                    <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_late"></div>
+                                                    <script id="field_template_modal_late" type="text/x-handlebars-template">
+                                                        <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
+                                                            <div class="uk-width-medium-1-1">
+                                                                <div class="uk-input-group">
+                                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                                        <div class="uk-width-medium-1-2">
+                                                                            <label>Min.Sale QTY</label>
+                                                                            <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
+                                                                        </div>
+                                                                        <div class="uk-width-medium-1-2">
+                                                                            <div class="uk-input-group">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                    </span>
+                                                                                <label>Bonus QTY</label>
+                                                                                <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
+                                                                            </div>
+                                                                            <div class="uk-input-group uk-margin-top">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                    </span>
+                                                                                <label>Discount amount</label>
+                                                                                <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <span class="uk-input-group-addon">
+                                                                            {{#if delete_button}}
+                                                                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                                {{else}}
+                                                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                                {{/if}}
+                                                                        </span>
+                                                                </div>
+                                                                <hr class="md-hr">
+                                                            </div>
+
+
+                                                        </div>
+                                                    </script>
+                                                </li>
+                                            </ul>
+                                        </div>
+
 
                                     </div>
                                 </div>

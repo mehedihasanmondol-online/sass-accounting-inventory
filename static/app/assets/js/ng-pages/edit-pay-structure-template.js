@@ -153,6 +153,74 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
 
                                 });
 
+                                $scope.manual_rules_initiate = function(){
+                                    let wraper = $(".manual-rules-late [data-dynamic-fields]");
+                                    let template = $("#field_template_modal_late").html() || '';
+                                    let i = 0;
+                                    for (let rule of ($scope.pay_structure_template.late_pay_off_rule_category === 'manual' ? $scope.pay_structure_template.late_pay_off_rules : [])){
+                                        Object.assign(rule,{
+                                            index:i,
+                                            delete_button:$scope.pay_structure_template.late_pay_off_rules.length - 1 !== i,
+                                        });
+
+                                        let output = Models.compiler(template,rule);
+                                        wraper.append(output);
+                                        i++;
+                                    }
+                                    wraper.attr('dynamic-fields-counter',i);
+
+                                    altair_forms.dynamic_fields($(".manual-rules-late"),null,
+                                        $scope.pay_structure_template.late_pay_off_rule_category === 'manual' ? $scope.pay_structure_template.late_pay_off_rules.length : 0,function (element) {
+                                        altair_uikit.reinitialize_grid_margin();
+                                        Models.init_requirement();
+                                    });
+
+                                };
+                                $("#promotion_tabs_late").on("change.uk.tab",function (event,active) {
+                                    let default_check_id = "bonus_type";
+
+                                    let tab_name = active.find("a").attr("data-name");
+                                    active.closest(".rule-container").find(".rule-category").val(tab_name);
+
+                                    if (tab_name === "ratio" && $scope.pay_structure_template.late_pay_off_rule_category === "ratio"){
+                                        let ratio_tab = active.find("li[data-name='ratio']");
+                                        if ($scope.pay_structure_template.late_pay_off_rules.length){
+                                            let bonus_type = $scope.pay_structure_template.late_pay_off_rules[0].bonus_type;
+                                            if (bonus_type === "amount"){
+                                                default_check_id = "bonus_type2";
+                                            }
+                                        }
+                                        ratio_tab.find("#"+default_check_id).iCheck("check");
+
+                                    }
+
+                                });
+
+                                if (Number($scope.pay_structure_template.late_pay_off_rule_status)){
+                                    $(".promotion .md-card").removeClass("uk-hidden");
+                                }
+
+                                if (Number($scope.pay_structure_template.late_pay_off_rule_category === "manual")){
+                                    $("#promotion_tabs_late li:nth-of-type(2)").click();
+
+                                }
+                                else{
+                                    if ($scope.pay_structure_template.late_pay_off_rules.length){
+                                        let ratio_elem = $("#promotion_form_late [data-name='ratio']");
+                                        ratio_elem.find("[name='sale_quantity']").val($scope.pay_structure_template.late_pay_off_rules[0].sale_quantity);
+                                        if ($scope.pay_structure_template.late_pay_off_rules[0].bonus_type === "quantity"){
+                                            ratio_elem.find('#bonus_type').iCheck('check');
+                                            ratio_elem.find("[name='bonus_quantity']").val($scope.pay_structure_template.late_pay_off_rules[0].amount);
+                                        }
+                                        else{
+                                            ratio_elem.find('#bonus_type2').iCheck('check');
+                                            ratio_elem.find("[name='promotion_discount']").val($scope.pay_structure_template.late_pay_off_rules[0].amount);
+                                        }
+                                        Models.init_requirement();
+                                    }
+                                }
+
+                                $scope.manual_rules_initiate();
 
 
 
@@ -182,6 +250,73 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                 id:$routeParams.id
             }
         };
+
+
+        let active_tab = "ratio";
+        let active_tab_elem = $("#promotion_form_late li.uk-active");
+        if (active_tab_elem.length){
+            active_tab = active_tab_elem.attr("data-name");
+        }
+
+        let bonus_rules = [];
+        if (active_tab === "ratio"){
+            let sale_quantity = active_tab_elem.find("[name='sale_quantity']").val();
+            let bonus_category = "ratio";
+            let bonus_type = "quantity";
+            let amount = 0;
+            if (active_tab_elem.find("#bonus_type2").prop("checked")){
+                bonus_type = "amount";
+                amount = active_tab_elem.find("[name='promotion_discount']").val();
+            }
+            else{
+                amount = active_tab_elem.find("[name='bonus_quantity']").val();
+            }
+            bonus_rules.push({
+                bonus_category:bonus_category,
+                bonus_type:bonus_type,
+                sale_quantity:sale_quantity,
+                rule_amount:amount,
+            });
+
+        }
+        else{
+            $(".manual-rules-late .form_section").each(function () {
+                let line_elem = $(this);
+                let sale_quantity = line_elem.find("[name='minimum_sale_quantity']").val();
+                let bonus_category = "manual";
+                let bonus_type = "quantity";
+                let amount = 0;
+                if (line_elem.find("#bonus_type2").prop("checked")){
+                    bonus_type = "amount";
+                    amount = line_elem.find("[name='promotion_discount']").val();
+                }
+                else{
+                    amount = line_elem.find("[name='bonus_quantity']").val();
+                }
+
+                bonus_rules.push({
+                    bonus_category:bonus_category,
+                    bonus_type:bonus_type,
+                    sale_quantity:sale_quantity,
+                    amount:amount,
+                });
+            })
+        }
+        let multiple_data_list = [];
+        for (let item of bonus_rules){
+            for(let key in item){
+                multiple_data_list.push({
+                    name:key+"[]",
+                    value:item[key]
+                });
+            }
+        }
+        other.data_list = multiple_data_list;
+
+        //
+        // console.log(other)
+        // return;
+
         Models.request_sender($http,"update","edit_pay_structure_template",function (data) {
             if (data.status){
                 let url = "/pay-structure-templates";

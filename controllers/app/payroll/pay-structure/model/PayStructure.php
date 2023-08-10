@@ -18,6 +18,8 @@ trait PayStructureTrait
     public $service_hour = "";
     public $time = "";
     public $active = "";
+    public $late_pay_off_rule_category = "";
+    public $late_pay_off_rule_status = "";
 
 }
 
@@ -49,6 +51,8 @@ class PayStructureView extends PayStructure {
         $this->basic_amount = "pay_structure_templates.basic_amount";
         $this->service_hour = "pay_structure_templates.service_hour";
         $this->active = "pay_structure_templates.active";
+        $this->late_pay_off_rule_category = "pay_structure_templates.late_pay_off_rule_category";
+        $this->late_pay_off_rule_status = "pay_structure_templates.late_pay_off_rule_status";
 
 
     }
@@ -66,11 +70,13 @@ class PayStructureDataTableView extends PayStructure {
         $this->time = "pay_structure_templates.time";
 
 
+
     }
 }
 
 class PayStructurePropertyView extends PayStructureView {
     public $items = true;
+    public $late_pay_off_rules = true;
 
 
 }

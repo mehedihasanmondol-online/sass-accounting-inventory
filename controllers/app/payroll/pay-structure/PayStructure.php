@@ -14,6 +14,7 @@ class PayStructure
     use \App\PayStructure\Model\PayStructureTrait;
 
     public $items = array();
+    public $late_pay_off_rules = array();
     public function __construct($connection = null)
     {
         $this->model = new App\PayStructure\Model\PayStructure();
@@ -36,6 +37,11 @@ class PayStructure
         }
 
         $this->items = (new PayStructureItem($this->assistant->crud->connection))->get_pay_structure_template_items_list($this->id);
+
+        $promotion_rule_instance = new LatePayOffRule($this->assistant->crud->connection);
+        /// promotion rules
+        $this->late_pay_off_rules = $promotion_rule_instance->get_promotion_rules($this->id);
+
 
         return true;
 
@@ -153,6 +159,11 @@ class PayStructure
         return $debugger;
     }
 
+    public function save_dependable_rules(){
+        $_REQUEST['item_id'] = $this->id;
+        return (new LatePayOffRule($this->assistant->crud->connection))->promotion_assign();
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -240,6 +251,13 @@ class PayStructure
                 (new PayStructureItem($this->assistant->crud->connection))->delete_pay_structure_template_items($this->id);
                 $this->save_template_items();
 
+                $save_dependable_rules = $this->save_dependable_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
+
+
+
                 $debugger_instance->data['id'] = $this->id;
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -321,14 +339,17 @@ class PayStructure
     }
 
     public function form_data_collection(){
-
+        $this->late_pay_off_rule_status = 0;
         $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->title = $_REQUEST['title'] ?? $this->title;
         $this->basic_amount = $_REQUEST['basic_amount'] ?? $this->basic_amount;
         $this->service_hour = $_REQUEST['service_hour'] ?? $this->service_hour;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->late_pay_off_rule_status = $_REQUEST['late_pay_off_rule_status'] ?? $this->late_pay_off_rule_status;
+        $this->late_pay_off_rule_category = $_REQUEST['late_pay_off_rule_category'] ?? $this->late_pay_off_rule_category;
         $this->time = $this->assistant->time->current_time_stamp();
+
 
         return true;
     }
