@@ -1,0 +1,94 @@
+
+        <div id="page_content_inner" data-ng-controller="pay_structure_template">
+            <form method="post" class="add-store" id="form" >
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Pay structure <a ng-if="customize_permission" href="edit-pay-structure-template/((pay_structure_template.id))" class="uk-float-right" data-uk-tooltip="" title="Edit"><i class="material-icons md-icon">create</i> </a></h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-large-1-2 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-medium-1-1">
+                                            <ul class="md-list">
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Title</span>
+                                                        <span class="uk-text-small uk-text-muted">((pay_structure_template.title))</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Designation</span>
+                                                        <span class="uk-text-small uk-text-muted">((pay_structure_template.designation_name))</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Service hour</span>
+                                                        <span class="uk-text-small uk-text-muted">((pay_structure_template.service_hour))</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Basic</span>
+                                                        <span class="uk-text-small uk-text-muted">((pay_structure_template.basic_amount))</span>
+                                                    </div>
+                                                </li>
+
+
+
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Items</span>
+                                                        <table class="uk-table">
+                                                            <tr>
+                                                                <th>Calculation type</th>
+                                                                <th>Service title</th>
+                                                                <th>Cost type</th>
+                                                                <th>Amount</th>
+                                                            </tr>
+                                                            <tr ng-repeat="service in pay_structure_template.items">
+                                                                <td ng-if="service.calculation_type == 'positive'"><i class="material-icons">add_circle_outline</i></td>
+                                                                <td ng-if="service.calculation_type == 'negative'"><i class="material-icons">indeterminate_check_box</i></td>
+                                                                <td>((service.service_title))</td>
+                                                                <td>((service.cost_type))</td>
+                                                                <td>((service.amount))</td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+                                                </li>
+
+
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-large-1-2 uk-margin-top">
+
+                                    <div class="uk-form-row" >
+                                        <input disabled type="checkbox" ng-if="pay_structure_template.active" checked data-switchery id="user_edit_active" name="active" value="1">
+                                        <input disabled type="checkbox" ng-if="!pay_structure_template.active" data-switchery id="user_edit_active" name="active" value="1">
+                                        <label for="user_edit_active" class="inline-label">Active</label>
+                                    </div>
+
+                                    <div class="uk-margin-top" ng-if="pay_structure_template.qrcode !== '' && item_additional_fields.qrcode.active">
+                                        <hr class="md-hr uk-grid-divider">
+                                        <h3 class="heading_a uk-margin-bottom">Qrcode</h3>
+                                        <img class="barcode-img" ng-src="((pay_structure_template.qrcode_blob))" alt="((pay_structure_template.name)) qrcode">
+                                        <span class="uk-display-block">((pay_structure_template.qrcode))</span>
+                                    </div>
+                                    
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+

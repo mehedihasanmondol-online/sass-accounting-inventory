@@ -843,10 +843,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "pay_structure_templates"){
+            $request_instance = new PayStructure();
+            $result = $request_instance->delete($id)->conclusion();
 
-
-
-
+        }
+        
         elseif ($table_name == "business_categories"){
             $request_instance = new BusinessType();
             $result = $request_instance->delete($id)->conclusion();

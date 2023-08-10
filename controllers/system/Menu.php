@@ -1954,6 +1954,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 283,
+                "menu_name" => "Pay structure",
+                "parent_id" => 280,
+                "link" => "pay-structure-templates",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 190,
@@ -2635,7 +2650,7 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["shifts","calendar/default/0","payroll/leave_application"];
+            $exclude_links = ["shifts","calendar/default/0","payroll/leave_application","pay-structure-templates"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){

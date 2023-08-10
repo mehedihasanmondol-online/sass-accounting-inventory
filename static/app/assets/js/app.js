@@ -76,6 +76,7 @@ var urls = {
     video_manager:{"url":"/video-manager","page":"data-table"},
     services:{"url":"/services","page":"data-table"},
     item_sets:{"url":"/item-sets","page":"data-table"},
+    pay_structure_templates:{"url":"/pay-structure-templates","page":"data-table"},
     shipments:{"url":"/shipments","page":"data-table"},
     sms_logs:{"url":"/sms-logs","page":"sms-logs"},
     batch_maker:{"url":"/batch-maker","page":"data-table"},
@@ -299,6 +300,9 @@ var urls = {
     monthly_attendance_report:{"url":"/monthly-attendance-report/:user_type/:institute_id/:user_id?/:view_mode?","page":"monthly-attendance-report"},
     attendance_logs:{"url":"/attendance-logs/:user_type/:institute_id?/:user_id?","page":"data-table"},
 
+    add_pay_structure_template:{"url":"/add-pay-structure-template","page":"add-pay-structure-template"},
+    pay_structure_template:{"url":"/pay-structure-template/:id","page":"pay-structure-template"},
+    edit_pay_structure_template:{"url":"/edit-pay-structure-template/:id","page":"edit-pay-structure-template"},
 };
 
 

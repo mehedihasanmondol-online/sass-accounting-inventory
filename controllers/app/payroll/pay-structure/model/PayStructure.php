@@ -1,0 +1,76 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/16/2021
+ * Time: 10:48 AM
+ */
+
+namespace App\PayStructure\Model;
+
+
+trait PayStructureTrait
+{
+    public $id = "";
+    public $title = "";
+    public $designation = "";
+    public $basic_amount = "";
+    public $service_hour = "";
+    public $time = "";
+    public $active = "";
+
+}
+
+class PayStructure{
+    use PayStructureTrait;
+}
+
+class PayStructureSchema implements \ModelInterface{
+    use PayStructureTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class PayStructureView extends PayStructure {
+    public $designation_name = "designation_tag.tag as designation_name";
+    public function __construct()
+    {
+        $this->id = "pay_structure_templates.id";
+        $this->title = "pay_structure_templates.title";
+        $this->designation = "pay_structure_templates.designation";
+        $this->basic_amount = "pay_structure_templates.basic_amount";
+        $this->service_hour = "pay_structure_templates.service_hour";
+        $this->active = "pay_structure_templates.active";
+
+
+    }
+}
+
+class PayStructureDataTableView extends PayStructure {
+    public function __construct()
+    {
+        $this->id = "pay_structure_templates.id";
+        $this->title = "pay_structure_templates.title";
+        $this->designation = "pay_structure_templates.designation";
+        $this->basic_amount = "pay_structure_templates.basic_amount";
+        $this->service_hour = "pay_structure_templates.service_hour";
+        $this->active = "pay_structure_templates.active";
+        $this->time = "pay_structure_templates.time";
+
+
+    }
+}
+
+class PayStructurePropertyView extends PayStructureView {
+    public $items = true;
+
+
+}

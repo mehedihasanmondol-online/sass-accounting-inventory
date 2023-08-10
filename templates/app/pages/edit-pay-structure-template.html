@@ -1,0 +1,156 @@
+
+        <div id="page_content_inner" data-ng-controller="edit_pay_structure_template">
+            <form method="post" class="edit-item-set" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Add new pay structure</h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-7-10 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Title</label>
+                                            <input class="md-input" type="text" name="title" value="((pay_structure_template.title))" required>
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                                <select name="designation" >
+                                                    <option value="">Designation</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                        <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                        <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                    </span>
+                                            </div>
+                                        </div>
+                                        <div class="uk-width-medium-1-2 parsley-row">
+                                            <label>Basic</label>
+                                            <input class="md-input" type="text" name="basic_amount" value="((pay_structure_template.basic_amount))" required>
+                                        </div>
+                                        <div class="uk-width-medium-1-2 parsley-row">
+                                            <label>Service hour</label>
+                                            <input class="md-input" type="text" name="service_hour" value="((pay_structure_template.service_hour))"  required>
+                                        </div>
+
+
+
+                                        <div class="uk-width-large-1-1 parsley-row items">
+                                            <div class="uk-margin-bottom" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal"></div>
+                                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                                    <div class="uk-width-1-1">
+                                                        <div class="uk-input-group">
+                                                            <input type="hidden" name="calculation_type[]" class="md-input" value="positive">
+                                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                                <div class="uk-width-medium-1-10">
+                                                                    <i class="material-icons">add_circle_outline</i>
+                                                                </div>
+                                                                <div class="uk-width-medium-4-10">
+                                                                    <label>Service title</label>
+                                                                    <input name="service_title[]" value="{{service_title}}" class="md-input">
+                                                                </div>
+                                                                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Cost type">
+                                                                    <select class="cost-type-selectize" data-default-value="{{cost_type}}" name="cost_type[]">
+                                                                        <option value="">Cost type</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="uk-width-medium-2-10">
+                                                                    <label>Amount</label>
+                                                                    <input name="amount[]" value="{{amount}}" class="md-input">
+                                                                </div>
+
+                                                            </div>
+                                                            <span class="uk-input-group-addon">
+                                                                {{#if delete_button}}
+                                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                    {{else}}
+                                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                    {{/if}}
+                                                            </span>
+
+                                                        </div>
+                                                        <hr class="md-hr">
+                                                    </div>
+                                                </div>
+                                            </script>
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row items_2">
+                                            <div class="uk-margin-bottom" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_2"></div>
+                                            <script id="field_template_modal_2" type="text/x-handlebars-template">
+                                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                                    <div class="uk-width-1-1">
+                                                        <div class="uk-input-group">
+                                                            <input type="hidden" name="calculation_type[]" class="md-input" value="negative">
+                                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                                <div class="uk-width-medium-1-10">
+                                                                    <i class="material-icons">indeterminate_check_box</i>
+                                                                </div>
+                                                                <div class="uk-width-medium-4-10">
+                                                                    <label>Service title</label>
+                                                                    <input name="service_title[]" value="{{service_title}}" class="md-input">
+                                                                </div>
+                                                                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Cost type">
+                                                                    <select class="cost-type-selectize" data-default-value="{{cost_type}}" name="cost_type[]">
+                                                                        <option value="">Cost type</option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="uk-width-medium-2-10">
+                                                                    <label>Amount</label>
+                                                                    <input name="amount[]" value="{{amount}}" class="md-input">
+                                                                </div>
+
+                                                            </div>
+                                                            <span class="uk-input-group-addon">
+                                                                {{#if delete_button}}
+                                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                    {{else}}
+                                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                    {{/if}}
+                                                            </span>
+
+                                                        </div>
+                                                        <hr class="md-hr">
+                                                    </div>
+                                                </div>
+                                            </script>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-medium-3-10 uk-margin-top">
+
+                                    <div class="uk-grid"  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+
+                                            <div class="uk-form-row">
+                                                <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                <label for="user_edit_active" class="inline-label">Active</label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                    <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>

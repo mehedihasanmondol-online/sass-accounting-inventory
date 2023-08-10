@@ -105,6 +105,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 label:"item-sets"
             },
             {
+                link:"add-pay-structure-template",
+                name:"Add new pay structure template",
+                label:"pay-structure-templates"
+            },
+
+            {
                 link:"add-shipment",
                 name:"Add new shipment",
                 label:"shipments"
@@ -1113,6 +1119,68 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "pay-structure-templates"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Pay structure templates";
+                            $scope.collection_name = "pay_structure_templates";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+
+                                        let html = $(".pay-structure-template-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:3,
+                                    render:function (data) {
+                                        let html = $(".active-status-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            active:data
+                                        });
+                                    },
+                                },
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"title",
+                                    name:"Title"
+                                },
+                                {
+                                    label:"basic_amount",
+                                    name:"Basic"
+                                },
+                                {
+                                    label:"service_hour",
+                                    name:"Service hour"
+                                },
+
+
+                                {
+                                    label:'active',
+                                    name:"Active"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
                         else if (page_name === "shipments"){
 
                             $scope.query_data = {};

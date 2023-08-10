@@ -541,9 +541,15 @@
             }
 
         }
+
         function edit_item_set(){
             return (new ItemSet())->update()->conclusion();
         }
+
+        function edit_pay_structure_template(){
+            return (new PayStructure())->update()->conclusion();
+        }
+
 
         function document_delivery_status_update($document_id){
             $debugger = new Debugger();

@@ -1479,6 +1479,15 @@
 
 
             }
+            elseif ($table_name == "pay_structure_templates"){
+                if ($data_table_request){
+                    $request_instance = new PayStructure();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
             elseif ($table_name == "shipments"){
                 if ($data_table_request){
                     $request_instance = new Shipment();
@@ -2577,6 +2586,12 @@
             $shift_instance->update_properties($id,true);
             return $shift_instance->get_shift();
         }
+        function pay_structure_template_info($id){
+            $shift_instance = new PayStructure();
+            $shift_instance->update_properties($id);
+            return $shift_instance->get_pay_structure_template();
+        }
+
         function is_application_confirmation_permitted(){
             $debugger = new Debugger();
             $debugger->data = (new Application())->is_application_confirmation_permitted();
@@ -2606,6 +2621,7 @@
                 "time_symbol_view" => $_REQUEST['view_mode'] ?? '',
             ))->conclusion();
         }
+
 
 
     }

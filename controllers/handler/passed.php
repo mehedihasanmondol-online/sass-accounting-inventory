@@ -683,6 +683,12 @@
             return $request_instance->document_authorize()->conclusion();
         }
 
+        function add_pay_structure_template(){
+            $request_instance = new PayStructure();
+            return $request_instance->add()->conclusion();
+        }
+
+
 
 
 
