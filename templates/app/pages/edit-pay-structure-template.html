@@ -127,68 +127,69 @@
                                                 </div>
                                             </h3>
 
-                                            <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_late'}" id="promotion_tabs_late">
-                                                <li><a href="#" data-name="ratio">As ratio</a></li>
-                                                <li><a href="#" data-name="manual">Manual</a></li>
+                                            <div class="rule-content uk-hidden">
+                                                <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_late_pay_off'}" id="promotion_tabs_late_pay_off">
+                                                    <li><a href="#" data-name="ratio">As ratio</a></li>
+                                                    <li><a href="#" data-name="manual">Manual</a></li>
 
-                                            </ul>
-                                            <ul id="promotion_form_late" class="uk-switcher">
-                                                <!--As ratio form-->
-                                                <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
-                                                    <div class="uk-grid" data-uk-grid-margin="">
-                                                        <div class="uk-width-medium-1-2">
-                                                            <label>Sale QTY</label>
-                                                            <input type="tel" name="sale_quantity" class="md-input" value="">
-                                                        </div>
-                                                        <div class="uk-width-medium-1-2">
-                                                            <div class="uk-input-group">
+                                                </ul>
+                                                <ul id="promotion_form_late_pay_off" class="uk-switcher">
+                                                    <!--As ratio form-->
+                                                    <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
+                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label>Day late</label>
+                                                                <input type="tel" name="sale_quantity" class="md-input" value="">
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <div class="uk-input-group">
                                                                     <span class="uk-input-group-addon">
                                                                         <input type="radio" checked name="bonus_type" id="bonus_type" data-md-icheck />
                                                                     </span>
-                                                                <label>Bonus QTY</label>
-                                                                <input type="tel" name="bonus_quantity" class="md-input" value="">
-                                                            </div>
-                                                            <div class="uk-input-group uk-margin-top">
+                                                                    <label>Working days</label>
+                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="">
+                                                                </div>
+                                                                <div class="uk-input-group uk-margin-top">
                                                                     <span class="uk-input-group-addon">
                                                                         <input type="radio" name="bonus_type" id="bonus_type2" data-md-icheck />
                                                                     </span>
-                                                                <label>Discount amount</label>
-                                                                <input type="tel" name="promotion_discount" class="md-input" value="">
-                                                            </div>
+                                                                    <label>Amount</label>
+                                                                    <input type="tel" name="promotion_discount" class="md-input" value="">
+                                                                </div>
 
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </li>
-                                                <!--Manual form-->
-                                                <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-late">
-                                                    <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_late"></div>
-                                                    <script id="field_template_modal_late" type="text/x-handlebars-template">
-                                                        <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
-                                                            <div class="uk-width-medium-1-1">
-                                                                <div class="uk-input-group">
-                                                                    <div class="uk-grid" data-uk-grid-margin="">
-                                                                        <div class="uk-width-medium-1-2">
-                                                                            <label>Min.Sale QTY</label>
-                                                                            <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
-                                                                        </div>
-                                                                        <div class="uk-width-medium-1-2">
-                                                                            <div class="uk-input-group">
+                                                    </li>
+                                                    <!--Manual form-->
+                                                    <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-late_pay_off">
+                                                        <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_late_pay_off"></div>
+                                                        <script id="field_template_modal_late_pay_off" type="text/x-handlebars-template">
+                                                            <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
+                                                                <div class="uk-width-medium-1-1">
+                                                                    <div class="uk-input-group">
+                                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <label>Day late</label>
+                                                                                <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
+                                                                            </div>
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <div class="uk-input-group">
                                                                                     <span class="uk-input-group-addon">
                                                                                         <input type="radio" name="bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
                                                                                     </span>
-                                                                                <label>Bonus QTY</label>
-                                                                                <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
-                                                                            </div>
-                                                                            <div class="uk-input-group uk-margin-top">
+                                                                                    <label>Working days</label>
+                                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                                <div class="uk-input-group uk-margin-top">
                                                                                     <span class="uk-input-group-addon">
                                                                                         <input type="radio" name="bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
                                                                                     </span>
-                                                                                <label>Discount amount</label>
-                                                                                <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                                    <label>Amount</label>
+                                                                                    <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <span class="uk-input-group-addon">
+                                                                        <span class="uk-input-group-addon">
                                                                             {{#if delete_button}}
                                                                             <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
                                                                                 {{else}}
@@ -196,15 +197,17 @@
 
                                                                                 {{/if}}
                                                                         </span>
+                                                                    </div>
+                                                                    <hr class="md-hr">
                                                                 </div>
-                                                                <hr class="md-hr">
+
+
                                                             </div>
+                                                        </script>
+                                                    </li>
+                                                </ul>
+                                            </div>
 
-
-                                                        </div>
-                                                    </script>
-                                                </li>
-                                            </ul>
                                         </div>
 
 

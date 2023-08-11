@@ -167,14 +167,14 @@ class LatePayOffRule
         $validation_instance = new DataValidator();
         $rules = [
             'item_id' => 'required',
-            'bonus_category' => 'array',
-            'bonus_category.*' => 'required',
-            'bonus_type' => 'array',
-            'bonus_type.*' => 'required',
-            'sale_quantity' => 'array',
-            'amount' => 'array',
-            'sale_quantity.*' => 'required|numeric|positive_number|greater_than:0',
-            'amount.*' => 'required|numeric|positive_number|greater_than:0',
+            'late_pay_off_bonus_category' => 'array',
+            'late_pay_off_bonus_category.*' => 'required',
+            'late_pay_off_bonus_type' => 'array',
+            'late_pay_off_bonus_type.*' => 'required',
+            'late_pay_off_sale_quantity' => 'array',
+            'late_pay_off_amount' => 'array',
+            'late_pay_off_sale_quantity.*' => 'required|numeric|positive_number|greater_than:0',
+            'late_pay_off_amount.*' => 'required|numeric|positive_number|greater_than:0',
 
         ];
 
@@ -191,10 +191,12 @@ class LatePayOffRule
     }
     public function form_data_collection(){
 
-        $this->bonus_categories = $_REQUEST['bonus_category'] ?? $this->bonus_categories;
-        $this->bonus_types = $_REQUEST['bonus_type'] ?? $this->bonus_types;
-        $this->sale_quantities = $_REQUEST['sale_quantity'] ?? $this->sale_quantities;
-        $this->amounts = $_REQUEST['rule_amount'] ?? $this->amounts;
+        $this->bonus_categories = $_REQUEST['late_pay_off_bonus_category'] ?? $this->bonus_categories;
+        $this->bonus_types = $_REQUEST['late_pay_off_bonus_type'] ?? $this->bonus_types;
+        $this->sale_quantities = $_REQUEST['late_pay_off_sale_quantity'] ?? $this->sale_quantities;
+        $this->amounts = $_REQUEST['late_pay_off_amount'] ?? $this->amounts;
+
+
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->start_time = $_REQUEST['start_time'] ?? $this->start_time;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
