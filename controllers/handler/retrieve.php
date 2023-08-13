@@ -570,6 +570,18 @@
             return $debugger->conclusion();
         }
 
+        function admin_dates(){
+            $debugger = new Debugger();
+            $request_instance = new Admin();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => date("Y-m-d"),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
         function delete_reason_dates(){
             $debugger = new Debugger();
             $request_instance = new DeleteReason();

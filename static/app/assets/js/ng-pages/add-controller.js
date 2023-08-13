@@ -162,7 +162,6 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                             Models.tag_chooser($http, $scope, function (element) {
                                             }, options);
 
-                                            console.log($scope.controller_type)
                                             if ($scope.controller_type === "sale_representative") {
                                                 let position = Models.basic_info_by_key('monitoring_positions', $rootScope)[Models.basic_info_by_key("last_monitoring_position",$rootScope)] || null;
                                                 if (position) {

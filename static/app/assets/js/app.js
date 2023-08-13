@@ -303,6 +303,7 @@ var urls = {
     add_pay_structure_template:{"url":"/add-pay-structure-template","page":"add-pay-structure-template"},
     pay_structure_template:{"url":"/pay-structure-template/:id","page":"pay-structure-template"},
     edit_pay_structure_template:{"url":"/edit-pay-structure-template/:id","page":"edit-pay-structure-template"},
+    salary_generate:{"url":"/salary-generate","page":"salary-generate"},
 };
 
 

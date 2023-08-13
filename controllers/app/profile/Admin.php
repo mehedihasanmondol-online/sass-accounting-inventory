@@ -107,6 +107,11 @@ class Admin extends Profile
     public function get_admin(){
         return $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);
     }
+    public function get_first_entry_date(){
+        $result = $this->assistant->crud->retriever("admins","date(time) as date",
+            " limit 1");
+        return $result['date'] ?? date("Y-m-d");
+    }
     public function is_page_component_permitted($part_name){
         $access_instance = new Access($this->assistant->crud->connection);
         $accesses = $access_instance->get_accesses($this->assistant->client->logged_user_id(),"permission_part","admin");
