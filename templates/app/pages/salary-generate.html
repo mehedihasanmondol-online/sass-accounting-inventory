@@ -19,7 +19,7 @@
                     <div class="uk-grid" data-uk-grid-margin="">
 
                         <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Admin">
-                            <select class="admin-selectize " name="admin">
+                            <select class="admin-selectize " name="receiver_id">
                                 <option value="">Admin</option>
                             </select>
                         </div>
@@ -63,8 +63,9 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-2-10 uk-text-right">
+                        <div class="uk-width-medium-4-10">
                             <button class="md-btn md-btn-primary">Update report</button>
+                            <button type="button" class="md-btn md-btn-warning salary-generate-button">Generate</button>
                         </div>
 
 
@@ -85,12 +86,6 @@
                         </div>
 
                         <div class="uk-width-medium-6-10">
-                            <div class="md-btn-group discount-type" data-uk-button-radio="{target:'.md-discount-btn'}">
-                                <a href="sales-report/customer" class="md-btn md-discount-btn md-btn-wave waves-effect waves-button " data-type="percent" style="min-width: auto;">Customer</a>
-                                <a href="sales-report/overdue" class="md-btn md-discount-btn md-btn-wave waves-effect waves-button" data-type="percent" style="min-width: auto;">Overdue</a>
-                                <a href="sales-report/item"  class="md-btn md-discount-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat" style="min-width:auto">Delivered Item</a>
-                                <a href="sales-report/service" ng-if="service_active"  class="md-btn md-discount-btn md-btn-wave waves-effect waves-button " data-type="service" style="min-width:auto">Service</a>
-                            </div>
                             <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
                                 <button class="md-btn md-btn-small" data-uk-tooltip="" title="Column selector"><i class="material-icons">view_module</i> </button>
                                 <div class="uk-dropdown uk-dropdown-small">
@@ -105,95 +100,30 @@
                         </div>
                     </div>
 
-                    <div class="uk-text-center md-bg-grey-100 uk-margin-top calculation-summery">
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Invoice</span>
-                            <span class="uk-display-block ">((invoice_total | readable_number))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">-</span>
-                        </div>
-
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">COGS</span>
-                            <span class="uk-display-block ">((cogs_total | readable_number))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">=</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Gross profit</span>
-                            <span class="uk-display-block ">((gross_profit_total | readable_number))</span>
-                        </div>
-
-
-                    </div>
-
-                    <div class="uk-overflow-container">
-                        <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
-                            <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Item name</th>
-                                <th>Delivered QTY</th>
-
-                                <th class="uk-text-right">COGS</th>
-                                <th class="uk-text-right">Gross profit</th>
-                                <th class="uk-text-right">Item amount</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr class="footer-row total-row">
-
-                            </tr>
-
-
-
-                            </tbody>
-                        </table>
-
-                       <div class="" ng-if="change_out_data.length">
-                            <h4>Change out</h4>
-                            <!--Change data-->
+                    <form class="salary-generate-form">
+                        <div class="uk-overflow-container">
                             <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                                 <thead>
                                 <tr>
-                                    <th>Date</th>
-                                    <th>Item name</th>
-                                    <th>QTY</th>
-                                    <th class="uk-text-right">COGS</th>
-                                    <th class="uk-text-right">Gross profit</th>
-                                    <th class="uk-text-right">Change amount</th>
+                                    <th>From</th>
+                                    <th>Admin</th>
+                                    <th>Designation</th>
+                                    <th>Status</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr ng-repeat="row in change_out_data">
-                                    <td>((row.time))</td>
-                                    <td>
-                                        <a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">
-                                        ((row.item_name))
-                                        </a>
-                                    </td>
-                                    <td>
-                                        ((row.flat_quantity))
-                                        <span ng-if="!item_additional_fields.size">((row.default_unit_name))
-                                        </span>
+                                <tr class="footer-row total-row">
 
-                                    </td>
-                                    <td class="uk-text-right">((row.cogs | readable_number))((currency))</td>
-                                    <td class="uk-text-right">((row.gross_profit | readable_number))((currency))</td>
-                                    <td class="uk-text-right">((row.line_total | readable_number))((currency))</td>
                                 </tr>
+
 
 
                                 </tbody>
                             </table>
+
                         </div>
+                    </form>
 
-
-                    </div>
 
                     <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
                 </div>
@@ -221,23 +151,26 @@
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr class="data-row">
-        <td>{{time}}</td>
         <td>
-            <a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">
-            {{item_name}}
-            </a>
-        </td>
+            {{date_range}}
+            {{#ifCond salary_generated '==' 0}}
+            <span class="mark-checkbox">
+                <input type="checkbox" class="not-allow-offline" data-md-icheck value="{{user_id}}" name="admin_user_id" />
+            </span>
+            {{/ifCond}}
 
-        <td>{{net_delivered_quantity}}
-            {{#if item_additional_fields.size}}
-            {{else}}
-            {{default_unit_name}}
-            {{/if}}
-        </td>
+            </td>
+        <td>{{user_name}}</td>
+        <td>{{designation}}</td>
+        <td>
+            {{#ifCond salary_generated '==' 1}}
+            <span class="uk-badge uk-badge-success">Done</span>
+            {{/ifCond}}
 
-        <td class="uk-text-right">{{readable_number cogs 1}}{{currency}}</td>
-        <td class="uk-text-right">{{readable_number gross_profit 1}}{{currency}}</td>
-        <td class="uk-text-right">{{readable_number line_total 1}}{{currency}}</td>
+            {{#ifCond salary_generated '==' 0}}
+            <span class="uk-badge uk-badge-default">Pending</span>
+            {{/ifCond}}
+        </td>
     </tr>
     {{/each}}
 </script>

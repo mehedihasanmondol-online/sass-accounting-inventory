@@ -15,17 +15,11 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                     let other = {
                         form_name:".report-form"
                     };
-                    Models.request_sender($http,"get","sale_report",function (response) {
+
+                    Models.request_sender($http,"get","salary_generate_list",function (response) {
                         // console.log(response);
                         $scope.report_switch = 1;
                         $timeout(function () {
-                            $scope.change_in_data = response.change_in_data;
-                            $scope.change_out_data = response.change_out_data;
-
-                            $scope.invoice_total = response.invoice_total;
-                            $scope.cogs_total = response.cogs_total;
-                            $scope.gross_profit_total = response.gross_profit_total;
-
                             $scope.start_date = response.start_date;
                             $scope.end_date = response.end_date;
                             $scope.report_info = response.report_info;
@@ -138,7 +132,12 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                         Models.controller_finder($http,$rootScope,{
                             element:".admin-selectize",
                             controller_type:'admin',
+                            onInitialize:function () {
+                                $scope.update_report();
+                            }
                         });
+
+
 
                     },{
                         // start_date:response.data.start_date,

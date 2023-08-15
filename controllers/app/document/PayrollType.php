@@ -15,6 +15,7 @@ class PayrollType implements DocumentTypeMeta
 
         $this->add_document_option("Leave",61,"leave_application",( new PayrollApplicationOption())->options,(new PayrollApplicationOptionSwitch())->switch_list());
         $this->add_document_option("Training",62,"training_application",( new PayrollApplicationOption())->options,(new PayrollApplicationOptionSwitch())->switch_list());
+        $this->add_document_option("Salary",63,"salary",( new PayrollApplicationOption())->options,(new PayrollApplicationOptionSwitch())->switch_list());
 
     }
 

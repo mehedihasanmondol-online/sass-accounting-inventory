@@ -199,6 +199,7 @@ class Service
 
         return $debugger;
     }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{

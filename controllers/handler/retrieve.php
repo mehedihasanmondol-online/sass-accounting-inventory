@@ -2263,6 +2263,10 @@
         function sale_report($export=false){
             return (new SaleReport())->get_report($export)->conclusion();
         }
+        function salary_generate_list($export=false){
+            return (new SalaryGenerate())->get_report($export)->conclusion();
+        }
+
         function purchase_tracking_report($export=false){
             return (new PurchaseTrackingReport())->get_report($export)->conclusion();
         }
