@@ -248,6 +248,8 @@ class Payment
         try{
             $data_table->column_update("sender_name","profiles.name");
             $data_table->column_update("bank_name","accounts_heads.name");
+            $data_table->column_update("receiver_name","receiver.name");
+            $data_table->column_update("document_type_option","documents.type_option");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -258,6 +260,8 @@ class Payment
 
         $sql = "left join profiles on profiles.user_id = payments.user_id 
          left join accounts_heads on  accounts_heads.id = payments.bank_id 
+         left join documents on documents.document_id = payments.document_id_of 
+         left join profiles as receiver on receiver.user_id = documents.receiver_id 
          where  payments.active = :pending and $data_table->like_sql 
          $data_table->order_sql
          ";
@@ -266,9 +270,11 @@ class Payment
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $document_instance = new DocumentType($this->assistant->crud->connection);
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['amount'] = $this->assistant->number->amount($item['amount']);
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            $debugger->data['data'][$index]['document_type_option'] = $document_instance->document_type_option_name($item['document_type'],$item['document_type_option']);
         }
         $debugger->status = 1;
         return $debugger;

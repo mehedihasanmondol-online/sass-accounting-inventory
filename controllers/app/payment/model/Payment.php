@@ -60,7 +60,13 @@ class PaymentView extends Payment {
 class PaymentDataTableView extends Payment {
     public $sender_name = "profiles.name as sender_name";
     public $sender_image = "profiles.image as sender_image";
+
+    public $receiver_name = "receiver.name as receiver_name";
+    public $receiver_image = "receiver.image as receiver_image";
+
     public $bank_name = "accounts_heads.name as bank_name";
+    public $document_type_option = "documents.type_option as document_type_option";
+    public $document_type = "documents.type as document_type";
     public function __construct()
     {
         $this->user_id = "payments.user_id";

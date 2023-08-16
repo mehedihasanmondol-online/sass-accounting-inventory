@@ -1715,6 +1715,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.collection_name = "payments";
                             $scope.columnDefs = [
                                 {
+                                    targets:2,
+                                    orderable:false,
+                                },
+                                {
                                     targets:-1,
                                     render:function (data) {
                                         if (Models.logged_user_type($rootScope) === "auditor"){
@@ -1760,12 +1764,24 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
 
+
+
                             ];
                             $scope.table_columns_format = [
                                 {
                                     label:"sender_name",
-                                    name:"To"
+                                    name:"Via"
                                 },
+                                {
+                                    label:"receiver_name",
+                                    name:"From"
+                                },
+                                {
+                                    label:"document_type_option",
+                                    name:"Document type"
+                                },
+
+
                                 {
                                     label:"bank_name",
                                     name:"Bank name"
