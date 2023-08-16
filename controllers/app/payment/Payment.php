@@ -275,6 +275,11 @@ class Payment
             $debugger->data['data'][$index]['amount'] = $this->assistant->number->amount($item['amount']);
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             $debugger->data['data'][$index]['document_type_option'] = $document_instance->document_type_option_name($item['document_type'],$item['document_type_option']);
+            if ($item['date'] == "0000-00-00"){
+                $debugger->data['data'][$index]['date'] = "";
+
+            }
+
         }
         $debugger->status = 1;
         return $debugger;

@@ -1755,7 +1755,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     }
                                 },
                                 {
-                                    targets:5,
+                                    targets:7,
                                     render:function (data,type,row) {
                                         return Handlebars.compile($(".payment-note").html() || '')(row);
                                     }
