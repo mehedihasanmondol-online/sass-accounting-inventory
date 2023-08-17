@@ -50,7 +50,7 @@ class ManufactureTemplate
         $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
         $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
         $this->other_cost = $this->assistant->number->amount($this->other_cost);
-        $this->set_number = !$this->set_number ? 1 : $this->set_number;
+        $this->set_number = 1;
 
 
         if ($items){
@@ -200,7 +200,7 @@ class ManufactureTemplate
             "labor_cost" => "numeric|positive_number",
             "transport_cost" => "numeric|positive_number",
             "other_cost" => "numeric|positive_number",
-            "set_number" => "numeric|positive_number|min:1",
+//            "set_number" => "numeric|positive_number|min:1",
             //// raw materials items
             'raw_material_item_id' => 'array|required',
             "raw_material_item_id.*" => "required",
@@ -323,7 +323,7 @@ class ManufactureTemplate
         $this->labor_cost = $_REQUEST['labor_cost'] ?? $this->labor_cost;
         $this->transport_cost = $_REQUEST['transport_cost'] ?? $this->transport_cost;
         $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
-        $this->set_number = $_REQUEST['set_number'] ?? $this->set_number;
+        $this->set_number = 1;
         $this->template_id = $_REQUEST['template_id'] ?? $this->template_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->time = $this->assistant->time->current_time_stamp();

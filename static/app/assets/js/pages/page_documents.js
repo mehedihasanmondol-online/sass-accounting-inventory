@@ -2435,9 +2435,12 @@ altair_documents  = {
 
                         if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline"){
                             $("[name='labor_cost']").val(response.data.labor_cost);
+                            $("[name='labor_cost']").attr("data-original-value",response.data.labor_cost);
                             $("[name='transport_cost']").val(response.data.transport_cost);
+                            $("[name='transport_cost']").attr("data-original-value",response.data.transport_cost);
                             $("[name='other_cost']").val(response.data.other_cost);
-                            $("[name='set_number']").val(response.data.set_number);
+                            $("[name='other_cost']").attr("data-original-value",response.data.other_cost);
+                            // $("[name='set_number']").val(response.data.set_number);
                         }
 
 

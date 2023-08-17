@@ -95,7 +95,7 @@ Models.manufacture_template_calculation = function ($scope=null) {
         let transport_cost = Number($("[name='transport_cost']").val() || 0);
         let labor_cost = Number($("[name='labor_cost']").val() || 0);
         let other_cost = Number($("[name='other_cost']").val() || 0);
-        let set_number = Number($("[name='set_number']").val() || 1);
+        let set_number = 1;
 
         $(".input-value-type").text("Raw material ");
         $(".output-value-type").text("Finish goods ");
@@ -169,6 +169,31 @@ Models.manufacture_template_calculation = function ($scope=null) {
         }
 
     });
+
+    $("#page_content").on("keyup paste","[name='set_number']",function (e) {
+        e.stopImmediatePropagation();
+        let set = $(this).val() || 1;
+        $(".add-document [name='quantity[]']").each(function () {
+            if ($(this).attr("data-original-value") !== undefined){
+                $(this).val( $(this).attr("data-original-value") * set);
+            }
+        });
+
+        if ($("[name='labor_cost']").attr("data-original-value") !== undefined){
+            $("[name='labor_cost']").val( $("[name='labor_cost']").attr("data-original-value") * set);
+        }
+        if ($("[name='transport_cost']").attr("data-original-value") !== undefined){
+            $("[name='transport_cost']").val( $("[name='transport_cost']").attr("data-original-value") * set);
+        }
+        if ($("[name='other_cost']").attr("data-original-value") !== undefined){
+            $("[name='other_cost']").val( $("[name='other_cost']").attr("data-original-value") * set);
+        }
+
+
+        Models.update_inputs();
+
+    });
+
 
 
     return return_object;
