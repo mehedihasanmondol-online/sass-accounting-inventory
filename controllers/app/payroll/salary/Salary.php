@@ -15,10 +15,10 @@ class Salary
     use SupportImageActionTrait;
     use ActivityActionTrait;
 
-    public $document_type_option_id = 15;
-    public $document_type_id = 5;
+    public $document_type_option_id = 63;
+    public $document_type_id = 9;
 
-    public $table_name = "receipts";
+    public $table_name = "salaries";
 
     public $items = array();
     public $account_ids = array();
@@ -26,6 +26,8 @@ class Salary
     public $receiver_id = "";
     public $edit_Salary_info;
     public $assigned = 0;
+    public $start_date = "";
+    public $end_date = "";
 
     public function __construct($connection = null)
     {
@@ -37,12 +39,12 @@ class Salary
     public function update_properties($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Salary\Model\SalaryView());
         $sql = "
-        where receipts.document_id = :document_id";
+        where salaries.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
 
-        $result = $this->assistant->crud->retriever("receipts",$columns,$sql,$data);
+        $result = $this->assistant->crud->retriever("salaries",$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
@@ -57,7 +59,7 @@ class Salary
 
     }
 
-    public function get_receipt(){
+    public function get_salary(){
         return $this->assistant->crud->object_vars_by_model(new App\Salary\Model\SalaryView(),$this);
     }
     public function get_net_payable_amount(){
@@ -78,86 +80,79 @@ class Salary
 
     }
 
-    public function get_receipt_document($document_id){
+    public function get_salary_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Salary\Model\SalaryDocumentView());
-        $sql = " left join documents on documents.document_id = receipts.document_id 
-        left join checked_documents on checked_documents.document_id = receipts.document_id 
-        where receipts.document_id = :document_id";
+        $sql = " left join documents on documents.document_id = salaries.document_id 
+        left join checked_documents on checked_documents.document_id = salaries.document_id 
+        left join salary_sheets on salaries.reference_document_id = salary_sheets.id 
+        where salaries.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
 
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
-        $receipt_document = new \App\Salary\Model\SalaryDocumentView();
+        $salary_document = new \App\Salary\Model\SalaryDocumentView();
 
-        foreach ($this->assistant->crud->retriever("receipts",$columns,$sql,$data) as $key => $value){
-            $receipt_document->$key = $value;
+        foreach ($this->assistant->crud->retriever("salaries",$columns,$sql,$data) as $key => $value){
+            $salary_document->$key = $value;
         }
         $this->update_properties($document_id);
-        $receipt_document->net_payable_amount = $this->assistant->number->amount($receipt_document->net_payable_amount);
-        $receipt_document->grand_total = $this->assistant->number->amount($receipt_document->grand_total,2);
+        $salary_document->net_payable_amount = $this->assistant->number->amount($salary_document->net_payable_amount);
+        $salary_document->grand_total = $this->assistant->number->amount($salary_document->grand_total,2);
 
 
-        $receipt_document_custom_property_view = new \App\Salary\Model\SalaryDocumentCustomPropertyView();
+        $salary_document_custom_property_view = new \App\Salary\Model\SalaryDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
         $number_instance = new NumberAction();
-        $receipt_instance = new ReceiptType();
-        $receipt_item_instance = new ReceiptCollectionItem($this->assistant->crud->connection);
+        $salary_instance = new PayrollType();
+        $salary_item_instance = new SalaryItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
-        $filter = $array_instance->query_in_array($receipt_instance->options,array(
+        $filter = $array_instance->query_in_array($salary_instance->options,array(
             "id" => $this->document_type_option_id ///
         ));
 
         if ($filter){
-            $receipt_document_custom_property_view->document_type_option_name = $filter['name'];
+            $salary_document_custom_property_view->document_type_option_name = $filter['name'];
         }
-        if ($receipt_document->document_id){
-            $receipt_document_custom_property_view->different_date = 0;
-            $receipt_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$receipt_document->time);
-            $receipt_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$receipt_document->issue_date);
-            if ($this->assistant->time->text_date_time("Y-m-d",$receipt_document->time) != $this->assistant->time->text_date_time("Y-m-d",$receipt_document->issue_date)){
-                $receipt_document_custom_property_view->different_date = 1;
-                $receipt_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$receipt_document->time);
+        if ($salary_document->document_id){
+            $salary_document_custom_property_view->different_date = 0;
+            $salary_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$salary_document->time);
+            $salary_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$salary_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$salary_document->time) != $this->assistant->time->text_date_time("Y-m-d",$salary_document->issue_date)){
+                $salary_document_custom_property_view->different_date = 1;
+                $salary_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$salary_document->time);
 
             }
-            $receipt_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
-            $receipt_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$receipt_document->issue_date);
+            $salary_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $salary_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$salary_document->issue_date);
+            $salary_document_custom_property_view->start_date = $this->assistant->time->text_date_time(TIME_FORMAT,$salary_document->start_date);
+            $salary_document_custom_property_view->end_date = $this->assistant->time->text_date_time(TIME_FORMAT,$salary_document->end_date);
 
-            if ($receipt_document->check_status_text){
-                $receipt_document->check_status_text = $string_instance->readable_text($receipt_document->check_status_text);
+            if ($salary_document->check_status_text){
+                $salary_document->check_status_text = $string_instance->readable_text($salary_document->check_status_text);
             }
-            $receipt_document_custom_property_view->items = $receipt_item_instance->get_receipt_items($document_id);
-            $receipt_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($receipt_document->net_payable_amount);
-            $receipt_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
-            if ($receipt_document_custom_property_view->support_images){
-                $receipt_document_custom_property_view->support_image_available = 1;
+            $salary_document_custom_property_view->items = $salary_item_instance->get_salary_items($document_id);
+            $salary_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($salary_document->net_payable_amount);
+            $salary_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+            if ($salary_document_custom_property_view->support_images){
+                $salary_document_custom_property_view->support_image_available = 1;
             }
 
-            $receipt_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
-            $receipt_document_custom_property_view->payment_switch = 1;
-            if ($receipt_document_custom_property_view->payment_amount <= 0){
-                $receipt_document_custom_property_view->payment_switch = 0;
+            $salary_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
+            $salary_document_custom_property_view->payment_switch = 1;
+            if ($salary_document_custom_property_view->payment_amount <= 0){
+                $salary_document_custom_property_view->payment_switch = 0;
             }
-            if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30 or $this->document_type_option_id == 54){
-                $receipt_document_custom_property_view->payment_button_text = "Payment";
-            }
-            if ($this->document_type_option_id == 29){
-                $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
-            }
+
+            $salary_document_custom_property_view->payment_button_text = "Payment";
+
+            $salary_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($salary_document->document_id);
+
             if ($this->assistant->client->logged_user_id()) {
-                $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
+                $salary_document_custom_property_view->activities = $this->get_activities($document_id);
             }
 
-
-            $remain_adjustments = (new AdvancePaymentAdjustment($this->assistant->crud->connection))->get_remain_adjustments($document_id);
-
-            $net_remain = 0;
-            foreach ($remain_adjustments as $item){
-                $net_remain += $item['remain_amount'];
-            }
-            $receipt_document_custom_property_view->remain_adjustment_amount = $net_remain;
-            
 
         }
 
@@ -179,14 +174,14 @@ class Salary
         */
 
         if (!($document_action_permissions['payment'] ?? 0)){
-            $receipt_document_custom_property_view->payment_switch = 0;
+            $salary_document_custom_property_view->payment_switch = 0;
         }
 
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,$receipt_document->reference_profile_id,$receipt_document->branch_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($salary_document->receiver_id,$salary_document->creator_id,$salary_document->check_user_id,"",$salary_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Salary\Model\SalaryDocumentView(),
-            $receipt_document),
-            get_object_vars($receipt_document_custom_property_view),
+            $salary_document),
+            get_object_vars($salary_document_custom_property_view),
             $maintainer_info,
             $document_action_instance->get_action_data(),
             array(
@@ -207,7 +202,7 @@ class Salary
 
         $columns = $this->assistant->crud->columns_by_model(new App\Salary\Model\SalaryBasicView());
 
-        $sql = "left join documents on documents.document_id = receipts.document_id ";
+        $sql = "left join documents on documents.document_id = salaries.document_id ";
         $sql .= "left join profiles on profiles.user_id = documents.receiver_id 
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  ";
         $sql .= " where documents.active != :delete  and documents.type_option = :type_option ";
@@ -217,7 +212,7 @@ class Salary
             ":type_option" => $this->document_type_option_id,
         );
         if ($document_id){
-            $sql .= ' and (receipts.document_id = :document_id or documents.member_id = :member_id)';
+            $sql .= ' and (salaries.document_id = :document_id or documents.member_id = :member_id)';
             $data[':document_id'] = $document_id;
             $data[':member_id'] = $document_id;
         }
@@ -233,7 +228,7 @@ class Salary
             creator_profile.mobile like :creator_mobile_keyword or 
             profiles.name like :receiver_keyword or 
             profiles.mobile like :receiver_mobile_keyword or 
-            receipts.memo_number like :memo_keyword or 
+            salaries.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
             )
@@ -251,9 +246,9 @@ class Salary
 
 
         if ($limit and !$document_id){
-            $sql .= " order by receipts.id desc limit $skip,$limit ";
+            $sql .= " order by salaries.id desc limit $skip,$limit ";
         }
-        $debugger->data = $this->assistant->crud->retriever("receipts",$columns,$sql,$data,$multiple_result);
+        $debugger->data = $this->assistant->crud->retriever("salaries",$columns,$sql,$data,$multiple_result);
 
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
@@ -277,10 +272,10 @@ class Salary
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
-    public function get_reference_receipts($reference_document_id){
-        $sql = "left join documents on receipts.document_id = documents.document_id 
-        where receipts.reference_document_id = :document_id and documents.active != :delete  ";
-        return $this->assistant->crud->retriever("receipts","receipts.document_id,documents.member_id",$sql,array(
+    public function get_reference_salaries($reference_document_id){
+        $sql = "left join documents on salaries.document_id = documents.document_id 
+        where salaries.reference_document_id = :document_id and documents.active != :delete  ";
+        return $this->assistant->crud->retriever("salaries","salaries.document_id,documents.member_id",$sql,array(
             ":document_id" => $reference_document_id,
             ":delete" => 2,
         ),true);
@@ -289,7 +284,7 @@ class Salary
 
     public function create(){
         //save bill Salary
-        $this->assistant->crud->creator("receipts",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $this->assistant->crud->creator("salaries",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
 
@@ -297,13 +292,6 @@ class Salary
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'issue_date' => 'required|date',
-
-            //// Salary items
-            'account_id' => 'array|required',
-            "account_id.*" => "required",
-            "amount" => "array",
-            "amount.*" => "required|numeric|positive_number",
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -403,26 +391,15 @@ class Salary
 
 
     public function form_data_collection(){
-        $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
-        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         $this->reference_document_id = $_REQUEST['reference_document_id'] ?? $this->reference_document_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
+        $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
 
-        $extra_data = array();
-
-        if (isset($_REQUEST['online_image_url'])){
-            $extra_data['online_image_url'] = $_REQUEST['online_image_url'];
-        }
-
-        if (isset($_REQUEST['response_url'])){
-            $extra_data['response_url'] = $_REQUEST['response_url'];
-        }
-
-        $this->extra_data = json_encode($extra_data);
-
+        $this->issue_date = date("Y-m-d");
 
         return true;
     }
@@ -451,16 +428,24 @@ class Salary
 
 
 
-    public function save_receipt_items(){
-        $receipt_item_instance = new ReceiptCollectionItem($this->assistant->crud->connection);
-        $receipt_item_instance->document_id = $this->document_id;
-        foreach ($this->items as $item){
-            $receipt_item_instance->account_id = $item['account_id'];
-            $receipt_item_instance->amount = $item['amount'];
-            $receipt_item_instance->create();
-        }
+    public function save_salary_items(){
+//        $salary_item_instance = new salaryCollectionItem($this->assistant->crud->connection);
+//        $salary_item_instance->document_id = $this->document_id;
+//        foreach ($this->items as $item){
+//            $salary_item_instance->account_id = $item['account_id'];
+//            $salary_item_instance->amount = $item['amount'];
+//            $salary_item_instance->create();
+//        }
         return true;
     }
+
+    public function save_salary_sheet(){
+        $_REQUEST['admin'] = $this->receiver_id;
+        $_REQUEST['designation'] = 0;
+        $_REQUEST['active'] = 1;
+        return (new SalarySheet($this->assistant->crud->connection))->add();
+    }
+
 
 
     public function add(){
@@ -474,7 +459,6 @@ class Salary
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->form_item_data_collection();
 
             $this->calculation();
 
@@ -486,6 +470,14 @@ class Salary
 
                 $this->assistant->crud->connection = $transaction->connection;
 
+                $save_salary_sheet = $this->save_salary_sheet();
+                if (!$save_salary_sheet->status){
+                    $debugger_instance->merge_issues_from_other($save_salary_sheet);
+                }
+                else{
+                    $this->reference_document_id = $save_salary_sheet->data['id'];
+                }
+
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
@@ -493,10 +485,9 @@ class Salary
 
                 /// save bill Salary information
                 $this->create();
-                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save Salary items information
-                $this->save_receipt_items();
+                $this->save_salary_items();
 
                 // save document profs
                 $image_upload = $this->save_images();
@@ -505,10 +496,10 @@ class Salary
                 }
 
                 /// save financial accounts entries
-                $generate_accounts = $this->generate_financial_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
+//                $generate_accounts = $this->generate_financial_accounts();
+//                if (!$generate_accounts->status){
+//                    $debugger_instance->merge_issues_from_other($generate_accounts);
+//                }
 
                 $this->save_activity($this->document_id,"add");
 
@@ -567,7 +558,7 @@ class Salary
 
 
     public function edit_basic(){
-        return $this->assistant->crud->modifier("receipts","where document_id = :document_id",array(
+        return $this->assistant->crud->modifier("salaries","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
                 "reference_profile_id" => $this->reference_profile_id,
@@ -632,10 +623,10 @@ class Salary
     }
 
 
-    public function reverse_sale_payment($receipt_document_id){
+    public function reverse_sale_payment($salary_document_id){
         $payment_instance = new Payment($this->assistant->crud->connection);
         $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
-        $payments = $auto_payment_instance->get_payments($receipt_document_id);
+        $payments = $auto_payment_instance->get_payments($salary_document_id);
         $sale_instance = new Sale($this->assistant->crud->connection);
         foreach ($payments as $item){
             $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
@@ -645,14 +636,14 @@ class Salary
 
         }
 
-        return $auto_payment_instance->delete_by_receipt_id($receipt_document_id);
+        return $auto_payment_instance->delete_by_salary_id($salary_document_id);
 
     }
 
-    public function reverse_purchase_payment($receipt_document_id){
+    public function reverse_purchase_payment($salary_document_id){
         $payment_instance = new Payment($this->assistant->crud->connection);
         $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
-        $payments = $auto_payment_instance->get_payments($receipt_document_id);
+        $payments = $auto_payment_instance->get_payments($salary_document_id);
         $sale_instance = new Purchase($this->assistant->crud->connection);
         foreach ($payments as $item){
             $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
@@ -662,7 +653,7 @@ class Salary
 
         }
 
-        return $auto_payment_instance->delete_by_receipt_id($receipt_document_id);
+        return $auto_payment_instance->delete_by_salary_id($salary_document_id);
 
     }
 
@@ -720,7 +711,7 @@ class Salary
     }
 
     public function paid_amount_increment($amount,$document_id){
-        return $this->assistant->crud->modifier("receipts","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+        return $this->assistant->crud->modifier("salaries","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
             ":amount" => $amount,
             ":document_id" => $document_id
         ));
@@ -747,7 +738,7 @@ class Salary
     }
 
     public function update_reconciliation_status($document_id,$status){
-        return $this->assistant->crud->modifier("receipts","where document_id = :document_id",array(
+        return $this->assistant->crud->modifier("salaries","where document_id = :document_id",array(
             "updates" => array(
                 "bank_reconciliation" => $status
             ),

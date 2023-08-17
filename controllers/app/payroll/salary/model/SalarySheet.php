@@ -12,10 +12,16 @@ namespace App\SalarySheet\Model;
 trait SalarySheetTrait
 {
     public $id = "";
-    public $name = "";
-    public $cost = "";
+    public $member_id = "";
+    public $start_date = "";
+    public $end_date = "";
+    public $total_profiles = "";
+    public $time_frame = "";
+    public $admin = "";
+    public $designation = "";
     public $time = "";
     public $active = "";
+    public $process_status = "";
 
 }
 
@@ -40,10 +46,16 @@ class SalarySheetSchema implements \ModelInterface{
 class SalarySheetView extends SalarySheet {
     public function __construct()
     {
-        $this->id = "SalarySheets.id";
-        $this->name = "SalarySheets.name";
-        $this->cost = "SalarySheets.cost";
-        $this->active = "SalarySheets.active";
+        $this->id = "salary_sheets.id";
+        $this->member_id = "salary_sheets.name";
+        $this->start_date = "salary_sheets.start_date";
+        $this->end_date = "salary_sheets.end_date";
+        $this->admin = "salary_sheets.admin";
+        $this->designation = "salary_sheets.designation";
+        $this->total_profiles = "salary_sheets.total_profiles";
+        $this->time_frame = "salary_sheets.time_frame";
+        $this->time = "salary_sheets.time";
+        $this->process_status = "salary_sheets.process_status";
 
 
     }
@@ -52,19 +64,10 @@ class SalarySheetView extends SalarySheet {
 class SalarySheetDataTableView extends SalarySheet {
     public function __construct()
     {
-        $this->name = "SalarySheets.name";
-        $this->id = "SalarySheets.id";
-        $this->cost = "SalarySheets.cost";
-        $this->active = "SalarySheets.active";
-        $this->time = "SalarySheets.time";
-
-
+        $this->name = "salary_sheets.name";
+        $this->id = "salary_sheets.id";
+        $this->cost = "salary_sheets.cost";
+        $this->active = "salary_sheets.active";
+        $this->time = "salary_sheets.time";
     }
-}
-
-class SalarySheetPropertyView extends SalarySheetView {
-    public $process_status_names = true;
-    public $process_status_ids = true;
-
-
 }

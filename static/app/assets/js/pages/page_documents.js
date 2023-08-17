@@ -621,11 +621,17 @@ altair_documents  = {
                     altair_documents.receipt_recurring_requirement($http,$scope.root);
 
                 }
+                else if ($scope.doc_type === "payroll" && $scope.document_sub_type === 'salary'){
+                    // user selector
+                    altair_documents.salary_form_requirement($scope,$http);
+
+                }
                 else if ($scope.doc_type === "payroll"){
                     // user selector
                     altair_documents.application_form_requirement($scope,$http);
 
                 }
+
 
 
 
@@ -1033,6 +1039,44 @@ altair_documents  = {
 
 
     },
+    salary_form_requirement:function($scope,$http,edit=false){
+
+        Models.dropify({
+            messages: {
+                'default': 'Support document image',
+            }
+        });
+
+
+        Models.controller_finder($http,$scope.root,{
+            element:".document-teacher-selectize",
+            controller_type:'admin',
+            multiple:true,
+            onInitialize:function (instance) {
+
+            }
+        });
+
+        Models.request_sender($http,"get","admin_dates",function (response) {
+            if (response.status) {
+                $scope.date_range_start_date = response.data.start_date;
+                $scope.date_range_end_date = response.data.end_date;
+            }
+
+            Models.date_type_selectize();
+
+            Models.date_shortcut_of_report(function () {
+            },{
+                start_date:response.data.start_date,
+                end_date:response.data.end_date,
+                default_value:'This month'
+            });
+
+        });
+
+
+    },
+
     distribution_requisition_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
         let software_info = Models.software_info($scope.root);

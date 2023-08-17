@@ -401,6 +401,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/application.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "payroll",
+                                            option:"salary",
+                                            resource_url:'templates/app/pages/parts/salary.html',
+                                            add_button:true,
+                                        },
+
 
 
 
@@ -1620,6 +1627,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                 },[],other);
                                             }
+                                            else if($scope.doc_type === "payroll" && $scope.document_sub_type === 'salary'){
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type
+                                                    }
+                                                };
+
+                                                Models.request_sender($http,"post","add_salary",function (data) {
+                                                    if (data.status){
+                                                        let new_document_data = data.data;
+                                                        $scope.rows.unshift(new_document_data);
+                                                        $timeout(function () {
+                                                            if (button_name === "save"){
+                                                                altair_documents.open_document($http,$scope);
+                                                            }
+                                                            else{
+                                                                $("#document_add").click();
+                                                            }
+
+                                                        });
+                                                    }
+
+                                                },[],other);
+                                            }
                                             else if($scope.doc_type === "payroll"){
                                                 let other = {
                                                     form_name:$(this).closest("form"),
@@ -1646,6 +1679,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                 },[],other);
                                             }
+
 
                                             // end receipt condition
                                             else if($scope.doc_type === "service"){

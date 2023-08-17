@@ -13,8 +13,6 @@ class SalarySheet
 
     use \App\SalarySheet\Model\SalarySheetTrait;
 
-    public $process_status_names = "";
-    public $process_status_ids = array();
     public function __construct($connection = null)
     {
         $this->model = new App\SalarySheet\Model\SalarySheet();
@@ -39,31 +37,6 @@ class SalarySheet
 
         return true;
 
-    }
-
-
-
-    public function get_SalarySheet(){
-        $this->cost = $this->assistant->number->amount($this->cost,2);
-        return $this->assistant->crud->object_vars_by_model(new App\SalarySheet\Model\SalarySheetPropertyView(),$this);
-
-    }
-
-    public function get_multiple_item_salary_sheets($ids){
-        if (gettype($ids) != 'array'){
-            $ids = explode(",",$ids);
-        }
-        $join_ids = $this->assistant->crud->sql_in_maker($ids);
-        $columns = $this->assistant->crud->columns_by_model(new \App\SalarySheet\Model\SalarySheetView());
-        $sql = "
-        where salary_sheets.id in($join_ids) and salary_sheets.active = :active ";
-        $data = array(
-            ":active" => 1,
-        );
-        if (!$ids){
-            return array();
-        }
-        return $this->assistant->crud->retriever("salary_sheets",$columns,$sql,$data,true);
     }
 
     public function data_table_format_list($requirement=array()){
@@ -129,69 +102,6 @@ class SalarySheet
 
     }
 
-    public function estimate_salary_sheets($requirement=array(),$limit=0,$skip=0){
-        $debugger = new Debugger();
-        $array_instance = new ArrayAction();
-        $search_keyword = $requirement['search_keyword'] ?? '';
-        $search_keyword = trim($search_keyword);
-        $SalarySheet_ids = $requirement['SalarySheet_ids'] ?? '';
-        if (gettype($SalarySheet_ids) != 'array'){
-            $SalarySheet_ids = explode(",",$SalarySheet_ids);
-        }
-
-        $SalarySheet_ids = $array_instance->remove_empty_elements($SalarySheet_ids);
-
-        $sql = " 
-       
-         where salary_sheets.active = :active and 
-        (
-        salary_sheets.name like :name_keyword
-        
-        ) 
-        ";
-
-
-        $sql_data = array(
-            ":active" => 1,
-            ":name_keyword" => "%".$search_keyword."%",
-        );
-
-        if ($SalarySheet_ids){
-            $join_SalarySheet_ids = $this->assistant->crud->sql_in_maker($SalarySheet_ids);
-            $sql .= " and salary_sheets.id in($join_SalarySheet_ids) ";
-        }
-
-
-        $sql .= "  limit $skip,$limit ";
-
-        $columns = $this->assistant->crud->columns_by_model(new App\SalarySheet\Model\SalarySheetView());
-        $debugger->data = $this->assistant->crud->retriever("salary_sheets",$columns,$sql,$sql_data,true);
-
-
-        $search_SalarySheet_ids = array();
-        foreach ($debugger->data as $SalarySheet) {
-            $search_SalarySheet_ids[] = $SalarySheet['id'];
-
-        }
-
-        $process_status_list = (new SalarySheetProcessStatus($this->assistant->crud->connection))->get_multiple_SalarySheet_process_status($search_SalarySheet_ids);
-
-        foreach ($debugger->data as $index => $SalarySheet){
-            $debugger->data[$index]['cost'] = $this->assistant->number->amount($SalarySheet['cost'],2);
-            $debugger->data[$index]['process_status'] = $filter = $array_instance->query_in_array($process_status_list, array(
-                "SalarySheet_id" => $SalarySheet['id']
-            ), true);
-
-
-        }
-
-        $debugger->status = 1;
-        $debugger->add_property("limit", $limit);
-        $debugger->add_property("limit_action", $SalarySheet_ids ? 0 : 1);
-
-        return $debugger;
-    }
-
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -204,24 +114,22 @@ class SalarySheet
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-            if ($this->is_name_exist()){
-                $debugger_instance->add_message("Name exist");
-            }
-
-
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+                // make member id
+                $member_id_maker_instance->create('salary_sheet',$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+                $this->member_id = $member_id_maker_instance->generated_id;
 
                 //save SalarySheet
                 $this->assistant->crud->creator("salary_sheets",$this->assistant->crud->prepare_insert_data($this->model,$this));
-                $this->id = $this->assistant->crud->last_insert_id();
-
-                $this->save_process_status();
-                $debugger_instance->data['id'] = $this->id;
+                $debugger_instance->data['member_id'] = $this->member_id;
+                $debugger_instance->data['id'] = $this->assistant->crud->last_insert_id();
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -238,83 +146,17 @@ class SalarySheet
         }
 
         return $debugger_instance;
-    }
-    public function update(){
-        $debugger_instance = new Debugger();
-        try{
-            //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->form_data_validation();
-            if (!$validation_result->status){
-                $debugger_instance->merge_issues_from_other($validation_result);
-                return $debugger_instance;
-            }
-
-            // যেহেতু edit request তাই Form data এর মধ্যে SalarySheet_id field আছে
-            // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['id'] ?? $this->id);
-
-            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->form_data_collection();
-
-            if ($this->is_name_exist()){
-                $debugger_instance->add_message("Name exist");
-            }
-
-            if ($debugger_instance->issue_found()){
-                return $debugger_instance;
-            }
-
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-                $this->assistant->crud->connection = $transaction->connection;
-                //update SalarySheet
-                $sql = "where id = :id ";
-                $this->assistant->crud->modifier("salary_sheets",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
-                    "condition_data" => array(
-                        ":id" => $this->id
-                    )
-                ));
-
-                (new SalarySheetProcessStatus($this->assistant->crud->connection))->delete_SalarySheet_process_status($this->id);
-                $this->save_process_status();
-
-                $debugger_instance->data['id'] = $this->id;
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
-                }
-
-            },function ($transaction) use(&$debugger_instance){/// on error call back
-                $debugger_instance->add_error($transaction->error);
-            },$this->assistant->crud->connection);
-
-
-        }catch (Exception $exception){
-            $debugger_instance->add_error($exception->getMessage());
-        }
-
-        return $debugger_instance;
-    }
-    public function save_process_status(){
-        $process_status_instance =  new SalarySheetProcessStatus($this->assistant->crud->connection);
-        //save process_status
-        $process_status_instance->SalarySheet_id = $this->id;
-        foreach ($this->process_status_ids as $process_status_id){
-            $process_status_instance->status_id = $process_status_id;
-            $process_status_instance->create();
-        }
-
-        return true;
     }
 
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'name' => 'required',
-            'cost' => 'required|numeric|min:1|positive_number',
-//            'process_status' => 'array|required',
-//            'process_status.*' => 'required',
+            'admin' => 'required',
+            'designation' => 'required',
+            'time_frame' => 'required',
+            'start_date' => 'required|date',
+            'end_date' => 'required|date',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -331,32 +173,15 @@ class SalarySheet
         return $debugger_instance;
     }
 
-    public function is_name_exist(){
-   
-        $sql = " where name = :name and active != :active ";
-
-        $sql_data = array(
-            ":name" => $this->name,
-            ":active" => 2,
-        );
-
-        /// editable is true code will be with not self SalarySheet id
-        if ($this->id){
-            $sql .= " and id != :id";
-            $sql_data[":id"] = $this->id;
-        }
-        return $this->assistant->crud->retriever("salary_sheets","id",$sql,$sql_data,false);
-
-    }
-
     public function form_data_collection(){
 
-        $this->active = 0;
+        $this->active = 1;
         $this->active = $_REQUEST['active'] ?? $this->active;
-
-        $this->name = $_REQUEST['name'] ?? $this->name;
-        $this->cost = $_REQUEST['cost'] ?? $this->cost;
-        $this->process_status_ids = $_REQUEST['process_status'] ?? array();
+        $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->admin = $_REQUEST['admin'] ?? $this->admin;
+        $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
+        $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
+        $this->time_frame = $_REQUEST['time_frame'] ?? $this->time_frame;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

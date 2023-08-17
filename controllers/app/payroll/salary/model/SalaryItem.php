@@ -11,7 +11,7 @@ namespace App\SalaryItem\Model;
 trait SalaryItemTrait{
     public $id = "";
     public $document_id = "";
-    public $account_id = "";
+    public $description = "";
     public $amount = "";
 }
 
@@ -37,18 +37,17 @@ class SalaryItemSchema implements \ModelInterface {
 class SalaryItemView extends SalaryItem {
     public function __construct()
     {
-        $this->account_id = "receipt_items.account_id";
-        $this->amount = "receipt_items.amount";
+        $this->description = "salary_items.description";
+        $this->amount = "salary_items.amount";
     }
 }
 
 class SalaryItemDocumentView extends SalaryItem {
-    public $account_name = "account_info.name as account_name";
     public function __construct()
     {
-        $this->document_id = "receipt_items.document_id";
-        $this->account_id = "receipt_items.account_id";
-        $this->amount = "receipt_items.amount";
+        $this->document_id = "salary_items.document_id";
+        $this->amount = "salary_items.amount";
+        $this->description = "salary_items.description";
 
     }
 }

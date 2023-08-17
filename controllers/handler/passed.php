@@ -659,6 +659,11 @@
             $request_instance = new Calendar();
             return $request_instance->add()->conclusion();
         }
+        function add_salary(){
+            $request_instance = new Salary();
+            return $request_instance->add()->conclusion();
+        }
+
 
         function add_application(){
             $result = array();

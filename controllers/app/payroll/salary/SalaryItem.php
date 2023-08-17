@@ -21,17 +21,17 @@ class SalaryItem
     }
 
     public function create(){
-        return $this->assistant->crud->creator("receipt_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        return $this->assistant->crud->creator("salary_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
-    public function get_receipt_items($document_id){
+    public function get_salary_items($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\SalaryItem\Model\SalaryItemDocumentView());
-        $sql = "left join accounts_heads as account_info on account_info.id = receipt_items.account_id 
-        where receipt_items.document_id = :document_id";
+        $sql = "
+        where salary_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
-        $result = $this->assistant->crud->retriever("receipt_items",$columns,$sql,$data,true);
+        $result = $this->assistant->crud->retriever("salary_items",$columns,$sql,$data,true);
 
         foreach ($result as $index => $item){
             $damage_document_item = new \App\SalaryItem\Model\SalaryItemDocumentView();
@@ -51,7 +51,7 @@ class SalaryItem
 
     public function accounts_payment_description($document_id){
         $heads = array();
-        foreach ($this->get_receipt_items($document_id) as $item){
+        foreach ($this->get_salary_items($document_id) as $item){
             $heads[] = $item['account_name'];
         }
         return join(", ",$heads);

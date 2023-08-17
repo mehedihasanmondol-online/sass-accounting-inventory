@@ -47,15 +47,15 @@ class SalarySchema implements \ModelInterface {
 class SalaryView extends Salary {
     public function __construct()
     {
-        $this->document_id = "receipts.document_id";
+        $this->document_id = "salaries.document_id";
 
-        $this->issue_date = "receipts.issue_date";
-        $this->memo_number = "receipts.memo_number";
-        $this->net_payable_amount = "receipts.net_payable_amount";
-        $this->bank_reconciliation = "receipts.bank_reconciliation";
-        $this->grand_total = "receipts.grand_total";
-        $this->total_paid_amount = "receipts.total_paid_amount";
-        $this->note = "receipts.note";
+        $this->issue_date = "salaries.issue_date";
+        $this->memo_number = "salaries.memo_number";
+        $this->net_payable_amount = "salaries.net_payable_amount";
+        $this->bank_reconciliation = "salaries.bank_reconciliation";
+        $this->grand_total = "salaries.grand_total";
+        $this->total_paid_amount = "salaries.total_paid_amount";
+        $this->note = "salaries.note";
 
 
     }
@@ -73,6 +73,8 @@ class SalaryDocumentView extends SalaryView {
     public $receiver_id = "documents.receiver_id";
     public $branch_id = "documents.branch_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
+    public $start_date = "salary_sheets.start_date";
+    public $end_date = "salary_sheets.end_date";
 
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
@@ -89,6 +91,8 @@ class SalaryDocumentCustomPropertyView{
     public $document_time = "";
     public $different_date = "";
     public $issue_date = "";
+    public $start_date = "";
+    public $end_date = "";
     public $items = array();
     public $amount_as_words = "";
     public $support_images = "";
@@ -113,8 +117,8 @@ class SalaryBasicView extends Salary {
     public $type_option = "documents.type_option";
     public function __construct()
     {
-        $this->document_id = "receipts.document_id";
-        $this->memo_number = "receipts.memo_number";
+        $this->document_id = "salaries.document_id";
+        $this->memo_number = "salaries.memo_number";
     }
 }
 
@@ -122,7 +126,7 @@ class SalaryDashboardView extends Salary {
     public $date = "HOUR(documents.time) as date";
     public function __construct()
     {
-        $this->net_payable_amount = "receipts.net_payable_amount as amount";
+        $this->net_payable_amount = "salaries.net_payable_amount as amount";
     }
 }
 
