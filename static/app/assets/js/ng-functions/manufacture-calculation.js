@@ -188,7 +188,7 @@ Models.manufacture_template_calculation = function ($scope=null) {
         if ($("[name='other_cost']").attr("data-original-value") !== undefined){
             $("[name='other_cost']").val( $("[name='other_cost']").attr("data-original-value") * set);
         }
-
+        return_object.calculation();
 
         Models.update_inputs();
 

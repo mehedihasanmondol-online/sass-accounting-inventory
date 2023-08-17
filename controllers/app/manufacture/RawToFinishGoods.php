@@ -360,7 +360,7 @@ class RawToFinishGoods
 
             $item = array(
                 "branch_item_id" => $branch_item_id,
-                "quantity" => $item_quantities[$index] * $this->set_number,
+                "quantity" => $item_quantities[$index],
                 "flat_quantity" => 0,
                 "flat_rate" => 0,
                 "rate" => $item_rates[$index],
@@ -608,7 +608,7 @@ class RawToFinishGoods
         $this->labor_cost = $_REQUEST['labor_cost'] ?? $this->labor_cost;
         $this->transport_cost = $_REQUEST['transport_cost'] ?? $this->transport_cost;
         $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
-        $this->set_number = $_REQUEST['set_number'] ?? $this->set_number;
+        $this->set_number = 1;
 
         $this->labor_cost *= $this->set_number;
         $this->transport_cost *= $this->set_number;
