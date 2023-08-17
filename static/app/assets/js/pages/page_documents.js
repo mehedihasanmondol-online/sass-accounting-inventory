@@ -2437,6 +2437,7 @@ altair_documents  = {
                             $("[name='labor_cost']").val(response.data.labor_cost);
                             $("[name='transport_cost']").val(response.data.transport_cost);
                             $("[name='other_cost']").val(response.data.other_cost);
+                            $("[name='set_number']").val(response.data.set_number);
                         }
 
 

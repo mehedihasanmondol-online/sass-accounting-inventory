@@ -50,6 +50,7 @@ class ManufactureTemplate
         $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
         $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
         $this->other_cost = $this->assistant->number->amount($this->other_cost);
+        $this->set_number = !$this->set_number ? 1 : $this->set_number;
 
 
         if ($items){
@@ -143,6 +144,7 @@ class ManufactureTemplate
             "labor_cost" => $template->labor_cost,
             "transport_cost" => $template->transport_cost,
             "other_cost" => $template->other_cost,
+            "set_number" => $template->set_number,
         );
 
         foreach ($debugger->data['finish_goods'] as $index => $item){
