@@ -24,6 +24,13 @@
                                                 </li>
                                                 <li>
                                                     <div class="md-list-content">
+                                                        <span class="md-list-heading">Set number</span>
+                                                        <span class="uk-text-small uk-text-muted">((template.set_number)) </span>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="md-list-content">
                                                         <span class="md-list-heading">Finish goods</span>
                                                         <div>
                                                             <table class="uk-table">
@@ -124,9 +131,9 @@
                                                     </tr>
                                                     <tr>
                                                         <td>((template.calculation.actual_total_price))</td>
-                                                        <td>((template.labor_cost))</td>
-                                                        <td>((template.transport_cost))</td>
-                                                        <td>((template.other_cost))</td>
+                                                        <td>((template.labor_cost * template.set_number))</td>
+                                                        <td>((template.transport_cost * template.set_number))</td>
+                                                        <td>((template.other_cost * template.set_number))</td>
                                                     </tr>
                                                     <tr>
                                                         <th colspan="3">Total cost</th>
@@ -145,6 +152,7 @@
                                                 </table>
 
                                             </div>
+                                            <span class="uk-text-muted uk-text-italic uk-text-small uk-display-block uk-margin-bottom">All calculation is multiplication by ((template.set_number)) set</span>
 
                                             <div class="md-list-content">
                                                 <span class="md-list-heading">Note</span>

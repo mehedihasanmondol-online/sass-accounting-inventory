@@ -21,6 +21,7 @@ trait ManufactureTemplateTrait
     public $labor_cost = "";
     public $transport_cost = "";
     public $other_cost = "";
+    public $set_number = "";
 
 }
 
@@ -58,6 +59,7 @@ class ManufactureTemplateView extends ManufactureTemplate {
         $this->labor_cost = "manufacture_templates.labor_cost";
         $this->transport_cost = "manufacture_templates.transport_cost";
         $this->other_cost = "manufacture_templates.other_cost";
+        $this->set_number = "manufacture_templates.set_number";
 
     }
 }

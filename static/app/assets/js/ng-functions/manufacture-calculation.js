@@ -95,6 +95,7 @@ Models.manufacture_template_calculation = function ($scope=null) {
         let transport_cost = Number($("[name='transport_cost']").val() || 0);
         let labor_cost = Number($("[name='labor_cost']").val() || 0);
         let other_cost = Number($("[name='other_cost']").val() || 0);
+        let set_number = Number($("[name='set_number']").val() || 1);
 
         $(".input-value-type").text("Raw material ");
         $(".output-value-type").text("Finish goods ");
@@ -115,6 +116,15 @@ Models.manufacture_template_calculation = function ($scope=null) {
             }
 
         }
+
+        //// multiplication by set number
+        total_raw_material_price *= set_number;
+        total_pipeline_price *= set_number;
+        total_finish_goods_price *= set_number;
+        total_refurbished_price *= set_number;
+        transport_cost *= set_number;
+        labor_cost *= set_number;
+        other_cost *= set_number;
 
         // grand total
         grand_total = total_raw_material_price + transport_cost + labor_cost + other_cost;
