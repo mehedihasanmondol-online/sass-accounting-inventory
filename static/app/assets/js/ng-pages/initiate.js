@@ -124,6 +124,16 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
         });
 
     };
+    $scope.bangladesh_geocode_import = function () {
+        Models.request_sender($http,'other','bangladesh_geocode_import',function (data,status) {
+            if (data.status){
+                Models.add_action(data,$location);
+            }
+
+        });
+
+    };
+
 
 
 

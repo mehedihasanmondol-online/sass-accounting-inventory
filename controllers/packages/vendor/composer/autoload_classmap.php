@@ -1296,6 +1296,7 @@ return array(
     'IdInformation' => $baseDir . '/../assistant/idInformation.php',
     'IdMaker' => $baseDir . '/../system/IdMaker.php',
     'ImportAccountsRequirement' => $baseDir . '/../app/chart-of-accounts/migration/ImportAccountsRequirement.php',
+    'ImportBDGeoCodes' => $baseDir . '/../system/migration/ImportBDGeoCodes.php',
     'ImportBankCash' => $baseDir . '/../app/bank-cash/ImportBankCash.php',
     'ImportCustomer' => $baseDir . '/../app/customer/ImportCustomer.php',
     'ImportItem' => $baseDir . '/../app/item/ImportItem.php',

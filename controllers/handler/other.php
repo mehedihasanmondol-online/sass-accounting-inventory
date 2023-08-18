@@ -505,6 +505,11 @@ class other{
         return (new GenerateSystemdFiles())->generate()->conclusion();
     }
 
+    function bangladesh_geocode_import(){
+        return (new ImportBDGeoCodes())->import()->conclusion();
+    }
+
+
     function remove_default_map($map_id){
         return (new AccountsDefaultMap())->remove_default_map($map_id)->conclusion();
     }

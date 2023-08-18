@@ -1711,6 +1711,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'IdInformation' => __DIR__ . '/../..' . '/../assistant/idInformation.php',
         'IdMaker' => __DIR__ . '/../..' . '/../system/IdMaker.php',
         'ImportAccountsRequirement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/ImportAccountsRequirement.php',
+        'ImportBDGeoCodes' => __DIR__ . '/../..' . '/../system/migration/ImportBDGeoCodes.php',
         'ImportBankCash' => __DIR__ . '/../..' . '/../app/bank-cash/ImportBankCash.php',
         'ImportCustomer' => __DIR__ . '/../..' . '/../app/customer/ImportCustomer.php',
         'ImportItem' => __DIR__ . '/../..' . '/../app/item/ImportItem.php',
