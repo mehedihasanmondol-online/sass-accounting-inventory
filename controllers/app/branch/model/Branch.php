@@ -34,6 +34,8 @@ trait BranchTrait{
     public $map_switch = "";
     public $latitude = "";
     public $longitude = "";
+    public $division = "";
+    public $district = "";
 }
 
 class Branch{
@@ -71,6 +73,8 @@ class BranchView extends Branch {
        $this->map_switch = "branches.map_switch";
        $this->longitude = "branches.longitude";
        $this->latitude = "branches.latitude";
+       $this->division = "branches.division";
+       $this->district = "branches.district";
 
     }
 }
@@ -89,6 +93,12 @@ class BranchListView extends Branch {
 
     }
 }
+class BranchListWithGeoView extends BranchListView {
+    public $district_name = "districts.name as district_name";
+    public $division_name = "divisions.name as division_name";
+
+}
+
 
 class BranchDocumentView extends Branch {
     public $banner_image = "branches.banner as banner_image";
@@ -106,5 +116,7 @@ class InstituteCustomPropertyView extends BranchView {
     public $shift_names = true;
     public $device_serials = true;
     public $shifts = true;
+    public $division_name = true;
+    public $district_name = true;
 
 }

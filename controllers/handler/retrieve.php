@@ -1679,6 +1679,19 @@
             ),100,$skip)->conclusion();
 
         }
+        function divisions(){
+            $request_instance = new Division();
+            return $request_instance->divisions()->conclusion();
+
+        }
+        function districts($division){
+            $request_instance = new District();
+            return $request_instance->districts($division)->conclusion();
+
+        }
+
+
+
 
         function estimate_stores($keyword,$skip=0){
             $request_instance = new Store();
@@ -2196,6 +2209,13 @@
             return $result;
         }
 
+        function district_info($id){
+            $request_instance = new District();
+            $request_instance->update_properties($id);
+            return $request_instance->get_district();
+        }
+
+
         function store_info($store_id,$member_id = false){
             $request_instance = new Store();
             $result = array();
@@ -2231,6 +2251,7 @@
             $request_instance->update_properties($id);
             return $request_instance->get_secondary_account();
         }
+
         function transactions_report($export=false){
             return (new TransactionReport())->get_report($export)->conclusion();
         }

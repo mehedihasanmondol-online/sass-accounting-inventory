@@ -163,7 +163,7 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                                                 item.label = item.name;
                                                 item.value = item.id;
                                                 instance.addOption(item);
-                                            })
+                                            });
                                             if ($scope.branch.shifts.length){
                                                 $scope.branch.shifts.forEach(function (shift) {
                                                     instance.addItem(shift.shift_id);
@@ -176,6 +176,57 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                                 });
 
                             });
+                            Models.request_sender($http,"get",'divisions',function (response) {
+                                Models.custom_selectize('.division-selectize',{
+                                    plugins: {
+                                        'remove_button': {
+                                            label: ''
+                                        }
+                                    },
+                                    onInitialize:function () {
+                                        if (response.data.length){
+                                            let instance = this;
+                                            response.data.forEach(function (item) {
+                                                item.label = item.name;
+                                                item.value = item.id;
+                                                instance.addOption(item);
+                                            });
+                                        }
+
+                                        this.setValue($(this.$input).attr("data-default-value"));
+
+
+                                    },
+                                    onChange:function (value) {
+                                        Models.request_sender($http,"get",'districts',function (response) {
+
+                                            let district_instance = Models.get_selectize_instance('.district-selectize');
+                                            response.data.forEach(function (item) {
+                                                item.label = item.name;
+                                                item.value = item.id;
+                                                district_instance.addOption(item);
+                                            });
+
+                                            district_instance.setValue($(district_instance.$input).attr("data-default-value") || 0);
+
+
+                                        },["'"+value+"'"]);
+                                    }
+                                });
+
+                            });
+
+                            Models.custom_selectize('.district-selectize',{
+                                plugins: {
+                                    'remove_button': {
+                                        label: ''
+                                    }
+                                },
+                            });
+
+
+
+
 
                             let wraper = $("[data-dynamic-fields]");
                             let template = $("#field_template_modal").html() || '';

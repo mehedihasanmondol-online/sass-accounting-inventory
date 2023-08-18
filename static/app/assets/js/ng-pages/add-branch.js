@@ -75,6 +75,51 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
 
 
                         });
+                        Models.request_sender($http,"get",'divisions',function (response) {
+                            Models.custom_selectize('.division-selectize',{
+                                plugins: {
+                                    'remove_button': {
+                                        label: ''
+                                    }
+                                },
+                                onInitialize:function () {
+                                    if (response.data.length){
+                                        let instance = this;
+                                        response.data.forEach(function (item) {
+                                            item.label = item.name;
+                                            item.value = item.id;
+                                            instance.addOption(item);
+                                        });
+                                    }
+
+                                    this.setValue($(this.$input).attr("data-default-value"));
+
+
+                                },
+                                onChange:function (value) {
+                                    Models.request_sender($http,"get",'districts',function (response) {
+
+                                        let district_instance = Models.get_selectize_instance('.district-selectize');
+                                        response.data.forEach(function (item) {
+                                            item.label = item.name;
+                                            item.value = item.id;
+                                            district_instance.addOption(item);
+                                        });
+
+
+                                    },["'"+value+"'"]);
+                                }
+                            });
+
+                        });
+
+                        Models.custom_selectize('.district-selectize',{
+                            plugins: {
+                                'remove_button': {
+                                    label: ''
+                                }
+                            },
+                        });
 
                         Models.init_requirement();
                         Models.dropify({

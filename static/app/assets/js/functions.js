@@ -5466,7 +5466,7 @@ Models.profile_finder = function ($http,$rootScope,options = {}) {
         }
 
         Models.request_sender($http,"get","estimate_profiles",function (response) {
-            console.log(response);
+
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
                 if (response.limit_action){
@@ -5631,7 +5631,19 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                 item.label = item.name;
                 item.value = item.branch_id;
                 instance.addOption(item);
-                groups.push(item.type);
+                item.group_name = item.type;
+
+                if (item.district_name !== undefined && item.district_name){
+                    item.group_name += " , "+item.district_name;
+                }
+
+                if (item.division_name !== undefined && item.division_name){
+                    item.group_name += " , "+item.division_name;
+                }
+
+
+                groups.push(item.group_name);
+
             }
             groups = Models.unique_array(groups);
             for (let group_name of groups){
@@ -5708,8 +5720,8 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
         create: create,
         plugins,
-        searchField:["label",'name','type'],
-        optgroupField:"type",
+        searchField:["label",'name','type','group_name'],
+        optgroupField:"group_name",
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -5747,20 +5759,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
 
                     let groups = [];
 
-                    for (let item of items){
-                        item.label = item.name;
-                        item.value = item.branch_id;
-                        that.addOption(item);
-                        branch_ids.push(item.branch_id);
-                        groups.push(item.type);
-                    }
+                    default_options.add_options(that,items);
 
-                    groups = Models.unique_array(groups);
-                    for (let group_name of groups){
-                        that.addOptionGroup(group_name,{
-                            value:group_name,
-                            label:Models.readable_text(group_name),
-                        });
+                    for (let item of items){
+                        branch_ids.push(item.branch_id);
                     }
 
 

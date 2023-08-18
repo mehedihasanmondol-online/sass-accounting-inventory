@@ -16,6 +16,8 @@ class Branch
     public $incharge_person_id = "";
 
     public $shift_names = "";
+    public $division_name = "";
+    public $district_name = "";
     public $devices = array();
     public $device_serials = "";
     public $shifts = array();
@@ -103,6 +105,18 @@ class Branch
                 $device_serials[] = $item['serial_number'];
             }
             $this->device_serials = join(", ",$device_serials);
+
+            if ((new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import")){
+                $division_instance = new Division($this->assistant->crud->connection);
+                $division_instance->update_properties($this->division);
+                $this->division_name = $division_instance->name;
+
+                $district_instance = new District($this->assistant->crud->connection);
+                $district_instance->update_properties($this->district);
+                $this->district_name = $district_instance->name;
+            }
+            
+            
         }
 
 
@@ -146,6 +160,17 @@ class Branch
                 $device_serials[] = $item['serial_number'];
             }
             $this->device_serials = join(", ",$device_serials);
+
+            if ((new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import")){
+                $division_instance = new Division($this->assistant->crud->connection);
+                $division_instance->update_properties($this->division);
+                $this->division_name = $division_instance->name;
+
+                $district_instance = new District($this->assistant->crud->connection);
+                $district_instance->update_properties($this->district);
+                $this->district_name = $district_instance->name;
+            }
+
         }
         return true;
 
@@ -203,7 +228,16 @@ class Branch
         $client_instance = $this->assistant->client;
 
         try{
+            $bd_geo_initiated = (new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import");
+            $join_sql = "";
+            if ($bd_geo_initiated){
+                $join_sql = "
+                left join divisions on divisions.id = branches.division 
+                left join districts on districts.id = branches.district 
+                ";
+            }
             $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+            $join_sql 
                  where branches.active != :active";
             $sql_data = array(
                 ":active" => 2,
@@ -239,9 +273,11 @@ class Branch
             }
 
             $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
-            $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
+            if ($bd_geo_initiated){
+                $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListWithGeoView());
+            }
+            $debugger_instance->data = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
 
-            $debugger_instance->data = $branches;
             $debugger_instance->status = 1;
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
@@ -256,7 +292,16 @@ class Branch
         $client_instance = $this->assistant->client;
 
         try{
-            $sql = " where branches.active != :active";
+            $bd_geo_initiated = (new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import");
+            $join_sql = "";
+            if ($bd_geo_initiated){
+                $join_sql = "
+                left join divisions on divisions.id = branches.division 
+                left join districts on districts.id = branches.district 
+                ";
+            }
+
+            $sql = "$join_sql where branches.active != :active";
             $sql_data = array(
                 ":active" => 2,
             );
@@ -290,6 +335,9 @@ class Branch
                 $sql .= " and branches.type in($join_branch_types)";
             }
             $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
+            if ($bd_geo_initiated){
+                $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListWithGeoView());
+            }
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
 
             $debugger_instance->data = $branches;
@@ -315,8 +363,20 @@ class Branch
 
         $branch_ids = $array_instance->remove_empty_elements($branch_ids);
 
+        $bd_geo_initiated = (new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import");
+        $join_sql = "";
+        if ($bd_geo_initiated){
+            $join_sql = "
+                left join divisions on divisions.id = branches.division 
+                left join districts on districts.id = branches.district 
+                ";
+        }
+
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
-        $sql = " where  branches.active != :delete ";
+        if ($bd_geo_initiated){
+            $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListWithGeoView());
+        }
+        $sql = " $join_sql where  branches.active != :delete ";
         $data = array(
             ":delete" => 2,
         );
@@ -677,6 +737,8 @@ class Branch
         $this->longitude = $_REQUEST['longitude'] ?? $this->longitude;
         $this->contact_number = $_REQUEST['contact_number'] ?? $this->contact_number;
         $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->incharge_person;
+        $this->division = $_REQUEST['division'] ?? $this->division;
+        $this->district = $_REQUEST['district'] ?? $this->district;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

@@ -38,6 +38,13 @@ class ImportBDGeoCodes extends Connection
 
             new Import($dump);
         }
+
+        $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+        $last_update_instance->update_properties("bd_geo_code","import");
+        $last_update_instance->value = 1;
+        $last_update_instance->assign();
+
+
     }
     function clear_database($ConnectionClassObject=null){
         $connection = $ConnectionClassObject ? $ConnectionClassObject : new Connection();
