@@ -2397,10 +2397,10 @@ altair_documents  = {
         let $rootScope = $scope.root;
         Models.manufacture_template_finder($http,$rootScope,{
             onChange:function (value,instance) {
+                $(".set-number-field").addClass("uk-hidden");
                 Models.request_sender($http,"get","manufacture_template_data",function (response) {
 
                     if (response.status){
-
                         let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
                         $("#form_document_services[data-type='finish_goods']").html(Models.compiler(default_finish_goods_items_template,{
                             finish_goods:response.data.finish_goods,
@@ -2443,6 +2443,11 @@ altair_documents  = {
                             // $("[name='set_number']").val(response.data.set_number);
                         }
 
+
+                        if (response.data.finish_goods.length || response.data.raw_materials.length || response.data.pipeline_items.length || response.data.refurbished_items.length) {
+                            $(".set-number-field").removeClass("uk-hidden");
+                            $("[name='set_number']").val(1);
+                        }
 
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
