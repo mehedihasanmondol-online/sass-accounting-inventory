@@ -571,6 +571,12 @@
             return $request_instance->update()->conclusion();
 
         }
+        function update_system_accessible_menu(){
+            $request_instance = new SystemAccessibleMenu();
+            return $request_instance->update_system_accessible_menu()->conclusion();
+
+        }
+
 
 
 

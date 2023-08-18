@@ -805,4 +805,14 @@ class Setting
         return true;
     }
 
+    public function enrol_system_accessible_menu_requirement(){
+        $debugger = new Debugger();
+        $menu_instance = new Menu($this->assistant->crud->connection,false);
+        $estimate_access_menus = $menu_instance->estimated_access_menus("admin");
+        $debugger->data['estimate_access_menus'] = $estimate_access_menus;
+        $debugger->data['access_menus'] = (new SystemAccessibleMenu($this->assistant->crud->connection))->get_system_accessible_menus($this->user_id,"access_menu","admin");
+        $debugger->status = 1;
+        return $debugger;
+    }
+
 }

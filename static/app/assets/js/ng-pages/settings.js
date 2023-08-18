@@ -64,6 +64,41 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         });
                                     });
 
+                                    Models.fancy_tree_resource(function () {
+                                        Models.request_sender($http,"get","enrol_system_accessible_menu_requirement_basic_info",function (data) {
+                                            // console.log(data);
+                                            if (data.status){
+                                                $scope.estimate_access_menus = Models.tree_maker(data.data.estimate_access_menus);
+
+                                                $timeout(function () {
+                                                    altair_tree.tree_a(".tree-checkbox",{
+                                                        expand:function () {
+                                                            overlay.rearrange();
+                                                        },
+                                                        collapse:function () {
+                                                            overlay.rearrange();
+                                                        },
+
+                                                    });
+
+                                                    // initial checked items for access menus
+
+                                                    let tree = $(".tree-checkbox").fancytree("getTree");
+                                                    for (let x of data.data.access_menus) {
+                                                        let node = tree.getNodeByKey(x.value);
+                                                        if (node && !node.children){
+                                                            node.setSelected(true);
+                                                        }
+
+                                                    }
+
+                                                });
+                                            }
+
+                                        },[]);
+                                    });
+
+
 
 
 
@@ -721,6 +756,27 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     Models.small_loading(target_elem, 0, "Failed");
                                 }
                             },[],other);
+                        };
+                        $scope.accessible_menu_submit = function () {
+                            let others = {
+                                form_name:".accessible-menu",
+                                data: {
+                                },
+                                fancy_tree:[
+                                    {
+                                        element_name: ".tree-checkbox",
+                                        selected_name: "menu_ids[]",
+                                        active_name: "parent"
+                                    },
+                                ]
+                            };
+
+                            Models.request_sender($http,"update","update_system_accessible_menu",function (data) {
+                                // console.log(data);
+                                if (data.status){
+                                    Models.add_action(data,null,null);
+                                }
+                            },[],others);
                         };
                     });
                 });

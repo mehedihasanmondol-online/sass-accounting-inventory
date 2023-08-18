@@ -545,6 +545,11 @@
             $profile_instance = new Profile();
             return $profile_instance->enrol_requirement($controller_type)->conclusion();
         }
+        function enrol_system_accessible_menu_requirement_basic_info(){
+            $profile_instance = new Setting();
+            return $profile_instance->enrol_system_accessible_menu_requirement()->conclusion();
+        }
+
 
         function login(){
             $request_instance = new Login();

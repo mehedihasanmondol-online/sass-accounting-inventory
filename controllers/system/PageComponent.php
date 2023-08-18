@@ -43,16 +43,23 @@ class PageComponent
                 "parent_id" => 0,
                 "label" => "chart_of_accounts_settings"
             ),
-            array(
-                "name" => "Shipping advance ",
-                "id" => 4,
-                "parent_id" => 0,
-                "label" => "shipping_advance_fields"
-            ),
+
 
 
 
         );
+
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+        if ($settings->drop_shipping){
+            $data[] = array(
+                "name" => "Shipping advance ",
+                "id" => 4,
+                "parent_id" => 0,
+                "label" => "shipping_advance_fields"
+            );
+        }
+
 
         $document_component_start_id = $this->document_component_start_id;
         $document_types = (new DocumentType($this->assistant->crud->connection,true))->document_types;

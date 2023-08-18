@@ -32,6 +32,48 @@
 
     <h3 class="heading_b uk-text-center grid_no_results" style="display:none">No results found</h3>
     <div class="uk-grid-width-medium-1-3" id="contact_list" data-show-delay="280">
+        <!--- System accessible menus -->
+        <div  data-uk-filter="extra,accessible menu" ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Accessible menu
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Accessible menu
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="accessible-menu">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <div class="tree-checkbox">
+                                            <ul style="">
+                                                <li class="folder" id="all">
+                                                    All
+                                                    <ul>
+                                                        <li ng-repeat="item in estimate_access_menus" id="((item.id))">
+                                                            ((item.menu_name))
+                                                            <!-- directive: sub-tree -->
+                                                        </li>
+
+                                                    </ul>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <button data-ng-click="accessible_menu_submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--- Title settings -->
         <div  data-uk-filter="must,title,software title">
             <div class="md-card md-card-hover md-card-overlay">
@@ -1944,6 +1986,9 @@
                 </div>
             </div>
         </div>
+
+
+
         
         
 

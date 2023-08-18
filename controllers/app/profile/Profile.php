@@ -459,6 +459,8 @@ class Profile
         $debugger->status = 1;
         return $debugger;
     }
+    
+
 
     public function user_info($user_id){
         $user_info = array();

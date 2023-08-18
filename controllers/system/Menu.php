@@ -11,9 +11,11 @@ class Menu
     public $assistant;
     public $first_stage_ids = array(95,42,93,99,100,105,157,172,179,190);
     public $second_stage_ids = array(263,264,265,266,267,271,272);
-    public function __construct($connection = null)
+    public $filter_by_system_accessible = true;
+    public function __construct($connection = null,$filter_by_system_accessible=true)
     {
         $this->assistant = new CommonAssistant($connection);
+        $this->filter_by_system_accessible = $filter_by_system_accessible;
 
     }
 
@@ -2632,6 +2634,23 @@ class Menu
         $setting_instance->update_app_balance_view_property();
         $setting_instance->update_payroll_property();
 
+
+
+
+        //// menu visible by system accessible menus permissions
+        if ($this->filter_by_system_accessible and ($this->assistant->client->logged_user_type() == "admin" or $this->assistant->client->logged_user_type() == "system_designer")){
+            $accessible_menus = (new SystemAccessibleMenu($this->assistant->crud->connection))->get_system_accessible_menus("","access_menu","admin");
+            if ($accessible_menus){
+                foreach ($list as $index => $item){
+                    if (!$array_instance->query_in_array($accessible_menus,array(
+                        "value" => $item['id']
+                    )) and ($item['id'] != 1 and $item['parent_id'] != 1)){
+                        unset($list[$index]);
+                    }
+                }
+            }
+        }
+
         foreach ($setting_instance->branch_types as $branch_type => $value){
             if (!$value){
                 $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
@@ -2892,6 +2911,7 @@ class Menu
         }
         return $result;
     }
+
     function estimated_access_menus($type){
         if ($type == "auditor"){
             $type = "admin";
