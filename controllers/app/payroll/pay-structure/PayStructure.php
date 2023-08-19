@@ -15,6 +15,7 @@ class PayStructure
 
     public $items = array();
     public $late_pay_off_rules = array();
+    public $early_out_pay_off_rules = array();
     public function __construct($connection = null)
     {
         $this->model = new App\PayStructure\Model\PayStructure();
@@ -38,9 +39,11 @@ class PayStructure
 
         $this->items = (new PayStructureItem($this->assistant->crud->connection))->get_pay_structure_template_items_list($this->id);
 
-        $promotion_rule_instance = new LatePayOffRule($this->assistant->crud->connection);
+        $late_pay_rule_instance = new LatePayOffRule($this->assistant->crud->connection);
+        $early_out_pay_rule_instance = new EarlyOutPayOffRule($this->assistant->crud->connection);
         /// promotion rules
-        $this->late_pay_off_rules = $promotion_rule_instance->get_promotion_rules($this->id);
+        $this->late_pay_off_rules = $late_pay_rule_instance->get_promotion_rules($this->id);
+        $this->early_out_pay_off_rules = $early_out_pay_rule_instance->get_promotion_rules($this->id);
 
 
         return true;
@@ -175,10 +178,16 @@ class PayStructure
         return $debugger;
     }
 
-    public function save_dependable_rules(){
+    public function save_dependable_late_pay_off_rules(){
         $_REQUEST['item_id'] = $this->id;
         return (new LatePayOffRule($this->assistant->crud->connection))->promotion_assign();
     }
+    public function save_dependable_early_out_pay_off_rules(){
+        $_REQUEST['item_id'] = $this->id;
+        return (new EarlyOutPayOffRule($this->assistant->crud->connection))->promotion_assign();
+    }
+    
+
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -267,10 +276,16 @@ class PayStructure
                 (new PayStructureItem($this->assistant->crud->connection))->delete_pay_structure_template_items($this->id);
                 $this->save_template_items();
 
-                $save_dependable_rules = $this->save_dependable_rules();
+                $save_dependable_rules = $this->save_dependable_late_pay_off_rules();
                 if (!$save_dependable_rules->status){
                     $debugger_instance->merge_issues_from_other($save_dependable_rules);
                 }
+
+                $save_dependable_rules = $this->save_dependable_early_out_pay_off_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
+
 
 
 
@@ -309,7 +324,6 @@ class PayStructure
 
         }
 
-        return true;
     }
 
     public function form_data_validation(){
@@ -364,6 +378,8 @@ class PayStructure
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
         $this->late_pay_off_rule_status = $_REQUEST['late_pay_off_rule_status'] ?? $this->late_pay_off_rule_status;
         $this->late_pay_off_rule_category = $_REQUEST['late_pay_off_rule_category'] ?? $this->late_pay_off_rule_category;
+        $this->early_out_pay_off_rule_status = $_REQUEST['early_out_pay_off_rule_status'] ?? $this->early_out_pay_off_rule_status;
+        $this->early_out_pay_off_rule_category = $_REQUEST['early_out_pay_off_rule_category'] ?? $this->early_out_pay_off_rule_category;
         $this->time = $this->assistant->time->current_time_stamp();
 
 

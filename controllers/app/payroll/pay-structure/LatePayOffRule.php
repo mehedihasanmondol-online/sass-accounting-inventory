@@ -124,17 +124,6 @@ class LatePayOffRule
                     $debugger->add_error($exception->getMessage());
                 }
             }
-            else{
-                try{
-                    $item_instance = new Item($this->assistant->crud->connection);
-                    $item_instance->promotion_update($this->item_id,0);
-                    $debugger->status = 1;
-                    $debugger->add_message("Promotion off");
-                }catch (Exception $exception){
-                    $debugger->add_error($exception->getMessage());
-                }
-
-            }
         }
         else{
             $debugger->merge_issues_from_other($status_validator);
