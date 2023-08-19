@@ -47,6 +47,7 @@ class PayStructure
 
     }
 
+
     public function get_structure_id_by_designation($designation_id){
         $sql = "
          where designation = :designation and active = :active ";
@@ -126,6 +127,8 @@ class PayStructure
         return $debugger;
 
     }
+
+
 
     public function estimate_pay_structure_templates($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

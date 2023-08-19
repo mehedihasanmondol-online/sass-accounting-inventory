@@ -35,8 +35,6 @@
                                                     </div>
                                                 </li>
 
-
-
                                                 <li>
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Items</span>
@@ -52,7 +50,8 @@
                                                                 <td ng-if="service.calculation_type == 'negative'"><i class="material-icons">indeterminate_check_box</i></td>
                                                                 <td>((service.service_title))</td>
                                                                 <td>((service.cost_type))</td>
-                                                                <td>((service.amount))</td>
+                                                                <td>((service.amount))<span ng-if="service.cost_type == 'gross' || service.cost_type == 'basic' ">%</span>
+                                                                </td>
                                                             </tr>
                                                         </table>
                                                     </div>

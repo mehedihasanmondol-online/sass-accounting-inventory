@@ -22,6 +22,9 @@ trait SalaryTrait{
     public $note = "";
     public $memo_number = "";
     public $reference_document_id = "";
+    public $late_pay = "";
+    public $early_out_pay = "";
+    public $overtime = "";
 }
 
 class Salary
@@ -55,6 +58,9 @@ class SalaryView extends Salary {
         $this->bank_reconciliation = "salaries.bank_reconciliation";
         $this->grand_total = "salaries.grand_total";
         $this->total_paid_amount = "salaries.total_paid_amount";
+        $this->late_pay = "salaries.late_pay";
+        $this->early_out_pay = "salaries.early_out_pay";
+        $this->overtime = "salaries.overtime";
         $this->note = "salaries.note";
 
 

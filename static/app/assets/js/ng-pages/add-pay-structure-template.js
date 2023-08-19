@@ -37,6 +37,14 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                     ],
                                     onInitialize:function () {
                                         this.setValue('manual')
+                                    },
+                                    onChange:function (value) {
+                                        $(this.$input).closest(".uk-grid").find(".discount-type").addClass("uk-hidden");
+                                        if (value !== 'manual'){
+                                            $(this.$input).closest(".uk-grid").find(".discount-type").removeClass("uk-hidden");
+
+                                        }
+
                                     }
                                 });
                                 altair_uikit.reinitialize_grid_margin();

@@ -2,7 +2,7 @@
 app.register.controller("edit_pay_structure_template",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
 
     $scope.name = "";
-    Models.get_basic_info($http,$rootScope,function () {
+    Models.get_basic_info($http,$rootScope,function (basic_info) {
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/item.js",
         ],function () {
@@ -38,6 +38,7 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                     let output = Models.compiler(template,{
                                         index:i,
                                         id:set_unit.id,
+                                        currency:basic_info.software_info.currency,
                                         service_title:set_unit.service_title,
                                         cost_type:set_unit.cost_type,
                                         amount:set_unit.amount,
@@ -82,6 +83,14 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                             if (!brand_new){
                                                 this.setValue($(this.$input).attr("data-default-value"))
                                             }
+                                        },
+                                        onChange:function (value) {
+                                            $(this.$input).closest(".uk-grid").find(".discount-type").addClass("uk-hidden");
+                                            if (value !== 'manual'){
+                                                $(this.$input).closest(".uk-grid").find(".discount-type").removeClass("uk-hidden");
+
+                                            }
+
                                         }
                                     });
 
@@ -145,6 +154,14 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                             if (!brand_new){
                                                 this.setValue($(this.$input).attr("data-default-value"))
                                             }
+                                        },
+                                        onChange:function (value) {
+                                            $(this.$input).closest(".uk-grid").find(".discount-type").addClass("uk-hidden");
+                                            if (value !== 'manual'){
+                                                $(this.$input).closest(".uk-grid").find(".discount-type").removeClass("uk-hidden");
+
+                                            }
+
                                         }
                                     });
 

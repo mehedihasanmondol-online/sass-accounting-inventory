@@ -80,7 +80,7 @@ class Attendance
         $user_id = $requirement['user_id'] ?? '';
         $start_date = $requirement['start_date'] ?? '';
         $end_date = $requirement['end_date'] ?? '';
-        $column = $requirement['column'] ?? '';
+        $event_type = $requirement['event_type'] ?? '';
         $institute_id = $requirement['institute_id'] ?? '';
         $area_ids = $requirement['area_ids'] ?? '';
         $user_type = $requirement['user_type'] ?? '';
@@ -102,9 +102,9 @@ class Attendance
 
         }
 
-        if ($column){
-            $sql .= " and attendance.$column != :undefined_value  ";
-            $data[':undefined_value'] = "0000-00-00 00:00:00";
+        if ($event_type){
+            $sql .= " and attendance.event_type = :event_type  ";
+            $data[':event_type'] = $event_type;
         }
 
 

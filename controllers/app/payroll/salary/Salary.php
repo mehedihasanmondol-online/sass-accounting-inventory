@@ -346,21 +346,152 @@ class Salary
 
         return true;
     }
+    public function late_pay_off_calculation($rules,$rule_category,$basic_salary){
+        $result = array(
+            'bonus_id' => 0,
+            'bonus_quantity' => 0,
+            'bonus_amount' => 0,
+            'total_late' => 0,
+        );
+        $array_instance = new ArrayAction();
+        $number_instance = $this->assistant->number;
+        /// bonus calculation
+        $current_time = $this->assistant->time->current_time_stamp();
+        $rule_of_bonus = array();
 
+        $total_late = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
+            "start_date" => $this->start_date,
+            "end_date" => $this->end_date,
+            "event_type" => "late",
+            "user_id" => $this->receiver_id,
+        ),true);
+        $result['total_late'] = $total_late;
+
+
+
+
+
+        if ($rules){
+            if ($rule_category == "manual"){
+                $rules = $array_instance->aasort_by_order($rules,"sale_quantity","desc");
+
+                foreach ($rules as $rule){
+                    if ($rule['sale_quantity'] <= $total_late){
+                        $rule_of_bonus = $rule;
+                        break;
+                    }
+                }
+            }
+            else{
+                $rule_of_bonus = $rules[0];
+            }
+        }
+
+        if ($rule_of_bonus){
+            $result['bonus_id'] = $rule_of_bonus['id'];
+
+            if ($rule_of_bonus['bonus_category'] == "ratio"){
+                $number_of_stage = 0;
+                $depend_on_amount = $rule_of_bonus['sale_quantity'];
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($number_instance->is_divisional($total_late,$depend_on_amount)){
+                    $number_of_stage = floor($total_late / $depend_on_amount);
+                }
+
+                if ($bonus_type == "quantity"){
+
+                    $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($basic_salary / 30));
+                }
+                else{
+                    $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
+                }
+
+            }
+            else{
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($bonus_type == "quantity"){
+                    $result['bonus_quantity'] = $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($basic_salary / 30));
+                }
+                else{
+                    $result['bonus_amount'] = $rule_of_bonus['amount'];
+                }
+            }
+        }
+        return $result;
+    }
     public function form_item_data_collection(){
         $pay_structure = new PayStructure($this->assistant->crud->connection);
         $pay_structure->update_properties($this->pay_structure_id);
+
+        $rules = (new LatePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+        $late_pay_off_calculation = $this->late_pay_off_calculation($rules,$pay_structure->late_pay_off_rule_category,$pay_structure->basic_amount);
+
+        $gross_total = 0;
+        $manual_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
+            "cost_type" => "manual"
+        ),true);
+
+        $basic_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
+            "cost_type" => "basic"
+        ),true);
+        $gross_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
+            "cost_type" => "gross"
+        ),true);
+
+
         $this->items[] = array(
             "description" => "Basic",
             "amount" => $pay_structure->basic_amount
         );
 
-        foreach ($pay_structure->items as $item){
+        $gross_total += $pay_structure->basic_amount;
+
+        foreach ($manual_items as $item){
+            $amount = $item['calculation_type'] == 'positive' ?  $item['amount'] : $this->assistant->number->negative_number($item['amount']);
             $this->items[] = array(
                 "description" => $item['service_title'],
-                "amount" => $item['calculation_type'] == 'positive' ?  $item['amount'] : $this->assistant->number->negative_number($item['amount'])
+                "amount" => $amount
             );
+            $gross_total += $amount;
         }
+
+        foreach ($basic_items as $item){
+            $amount = $this->assistant->number->amount(($pay_structure->basic_amount * $item['amount'])/100);
+            $amount = $item['calculation_type'] == 'positive' ? $amount   : $this->assistant->number->negative_number($amount);
+            $this->items[] = array(
+                "description" => $item['service_title']." basic ".$item['amount']."%",
+                "amount" => $amount
+            );
+            $gross_total += $amount;
+        }
+
+        // late pay off
+        $late_pay_off = $this->assistant->number->negative_number($late_pay_off_calculation['bonus_amount']);
+        $this->items[] = array(
+            "description" => "Late pay off - ".$late_pay_off_calculation['total_late']." day ",
+            "amount" => $late_pay_off
+        );
+        $gross_total += $late_pay_off;
+
+
+
+
+        foreach ($gross_items as $item){
+            $amount = $this->assistant->number->amount(($gross_total * $item['amount'])/100);
+            $amount = $item['calculation_type'] == 'positive' ? $amount   : $this->assistant->number->negative_number($amount);
+            $this->items[] = array(
+                "description" => $item['service_title']." gross ".$item['amount']."%",
+                "amount" => $amount
+            );
+
+        }
+
+
+
 
 
 
@@ -622,44 +753,6 @@ class Salary
 
         return $debugger_instance;
     }
-
-
-    public function reverse_sale_payment($salary_document_id){
-        $payment_instance = new Payment($this->assistant->crud->connection);
-        $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
-        $payments = $auto_payment_instance->get_payments($salary_document_id);
-        $sale_instance = new Sale($this->assistant->crud->connection);
-        foreach ($payments as $item){
-            $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
-            $sale_instance->assign_payment_status($item['document_id']);
-            $sale_instance->update_reconciliation_status($item['document_id'],0);
-            $payment_instance->delete($item['payment_document_id']);
-
-        }
-
-        return $auto_payment_instance->delete_by_salary_id($salary_document_id);
-
-    }
-
-    public function reverse_purchase_payment($salary_document_id){
-        $payment_instance = new Payment($this->assistant->crud->connection);
-        $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
-        $payments = $auto_payment_instance->get_payments($salary_document_id);
-        $sale_instance = new Purchase($this->assistant->crud->connection);
-        foreach ($payments as $item){
-            $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
-            $sale_instance->assign_payment_status($item['document_id']);
-            $sale_instance->update_reconciliation_status($item['document_id'],0);
-            $payment_instance->delete($item['payment_document_id']);
-
-        }
-
-        return $auto_payment_instance->delete_by_salary_id($salary_document_id);
-
-    }
-
-
-
 
     public function delete($document_id){
         $debugger = new Debugger();
