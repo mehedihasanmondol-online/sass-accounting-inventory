@@ -226,6 +226,21 @@ class PayStructure
                 $this->id = $this->assistant->crud->last_insert_id();
 
                 $this->save_template_items();
+                
+                $save_dependable_rules = $this->save_dependable_late_pay_off_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
+
+                $save_dependable_rules = $this->save_dependable_early_out_pay_off_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
+
+                $save_dependable_rules = $this->save_dependable_over_time_pay_off_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
 
                 $debugger_instance->data['id'] = $this->id;
 

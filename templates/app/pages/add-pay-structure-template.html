@@ -124,6 +124,283 @@
                                         </div>
 
 
+                                        <div class="uk-width-large-1-1 rule-container" id="late_pay_off_rules">
+                                            <input type="hidden" class="rule-category" name="late_pay_off_rule_category" value="ratio"/>
+                                            <h3 class="uk-accordion-title">Late pay off
+                                                <div class="uk-display-inline-block">
+                                                    <input type="checkbox" data-switchery id="late_pay_off_rule_status" name="late_pay_off_rule_status" value="1">
+                                                    <label for="late_pay_off_rule_status" class="inline-label">Active</label>
+                                                </div>
+                                            </h3>
+
+                                            <div class="rule-content uk-hidden">
+                                                <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_late_pay_off'}" id="promotion_tabs_late_pay_off">
+                                                    <li><a href="#" data-name="ratio">As ratio</a></li>
+                                                    <li><a href="#" data-name="manual">Manual</a></li>
+
+                                                </ul>
+                                                <ul id="promotion_form_late_pay_off" class="uk-switcher">
+                                                    <!--As ratio form-->
+                                                    <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
+                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label>Day late</label>
+                                                                <input type="tel" name="sale_quantity" class="md-input" value="">
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <div class="uk-input-group">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" checked name="bonus_type" id="late_pay_bonus_type" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Working days</label>
+                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="">
+                                                                </div>
+                                                                <div class="uk-input-group uk-margin-top">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" name="bonus_type" id="late_pay_bonus_type2" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Amount</label>
+                                                                    <input type="tel" name="promotion_discount" class="md-input" value="">
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    <!--Manual form-->
+                                                    <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-late_pay_off">
+                                                        <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_late_pay_off"></div>
+                                                        <script id="field_template_modal_late_pay_off" type="text/x-handlebars-template">
+                                                            <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
+                                                                <div class="uk-width-medium-1-1">
+                                                                    <div class="uk-input-group">
+                                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <label>Day late</label>
+                                                                                <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
+                                                                            </div>
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <div class="uk-input-group">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Working days</label>
+                                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                                <div class="uk-input-group uk-margin-top">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Amount</label>
+                                                                                    <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <span class="uk-input-group-addon">
+                                                                            {{#if delete_button}}
+                                                                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                                {{else}}
+                                                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                                {{/if}}
+                                                                        </span>
+                                                                    </div>
+                                                                    <hr class="md-hr">
+                                                                </div>
+
+
+                                                            </div>
+                                                        </script>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="uk-width-large-1-1 rule-container" id="early_out_pay_off_rules">
+                                            <input type="hidden" class="rule-category" name="early_out_pay_off_rule_category" value="ratio"/>
+                                            <h3 class="uk-accordion-title">Early out pay off
+                                                <div class="uk-display-inline-block">
+                                                    <input type="checkbox" data-switchery id="early_out_pay_off_rule_status" name="early_out_pay_off_rule_status" value="1">
+                                                    <label for="early_out_pay_off_rule_status" class="inline-label">Active</label>
+                                                </div>
+                                            </h3>
+
+                                            <div class="rule-content uk-hidden">
+                                                <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_early_out_pay_off'}" id="promotion_tabs_early_out_pay_off">
+                                                    <li><a href="#" data-name="ratio">As ratio</a></li>
+                                                    <li><a href="#" data-name="manual">Manual</a></li>
+
+                                                </ul>
+                                                <ul id="promotion_form_early_out_pay_off" class="uk-switcher">
+                                                    <!--As ratio form-->
+                                                    <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
+                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label>Day early out</label>
+                                                                <input type="tel" name="sale_quantity" class="md-input" value="">
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <div class="uk-input-group">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" checked name="bonus_type" id="early_out_bonus_type" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Working days</label>
+                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="">
+                                                                </div>
+                                                                <div class="uk-input-group uk-margin-top">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" name="bonus_type" id="early_out_bonus_type2" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Amount</label>
+                                                                    <input type="tel" name="promotion_discount" class="md-input" value="">
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    <!--Manual form-->
+                                                    <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-early_out_pay_off">
+                                                        <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_early_out_pay_off"></div>
+                                                        <script id="field_template_modal_early_out_pay_off" type="text/x-handlebars-template">
+                                                            <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
+                                                                <div class="uk-width-medium-1-1">
+                                                                    <div class="uk-input-group">
+                                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <label>Day early out</label>
+                                                                                <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
+                                                                            </div>
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <div class="uk-input-group">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Working days</label>
+                                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                                <div class="uk-input-group uk-margin-top">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Amount</label>
+                                                                                    <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <span class="uk-input-group-addon">
+                                                                            {{#if delete_button}}
+                                                                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                                {{else}}
+                                                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                                {{/if}}
+                                                                        </span>
+                                                                    </div>
+                                                                    <hr class="md-hr">
+                                                                </div>
+
+
+                                                            </div>
+                                                        </script>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="uk-width-large-1-1 rule-container" id="over_time_pay_off_rules">
+                                            <input type="hidden" class="rule-category" name="over_time_pay_off_rule_category" value="ratio"/>
+                                            <h3 class="uk-accordion-title">Over time
+                                                <div class="uk-display-inline-block">
+                                                    <input type="checkbox" data-switchery id="over_time_pay_off_rule_status" name="over_time_pay_off_rule_status" value="1">
+                                                    <label for="over_time_pay_off_rule_status" class="inline-label">Active</label>
+                                                </div>
+                                            </h3>
+
+                                            <div class="rule-content uk-hidden">
+                                                <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form_over_time_pay_off'}" id="promotion_tabs_over_time_pay_off">
+                                                    <li><a href="#" data-name="ratio">As ratio</a></li>
+                                                    <li><a href="#" data-name="manual">Manual</a></li>
+
+                                                </ul>
+                                                <ul id="promotion_form_over_time_pay_off" class="uk-switcher">
+                                                    <!--As ratio form-->
+                                                    <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
+                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                            <div class="uk-width-medium-1-2">
+                                                                <label>Over time hours</label>
+                                                                <input type="tel" name="sale_quantity" class="md-input" value="">
+                                                            </div>
+                                                            <div class="uk-width-medium-1-2">
+                                                                <div class="uk-input-group">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" checked name="bonus_type" id="early_out_bonus_type" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Working hours</label>
+                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="">
+                                                                </div>
+                                                                <div class="uk-input-group uk-margin-top">
+                                                                    <span class="uk-input-group-addon">
+                                                                        <input type="radio" name="bonus_type" id="early_out_bonus_type2" data-md-icheck />
+                                                                    </span>
+                                                                    <label>Amount</label>
+                                                                    <input type="tel" name="promotion_discount" class="md-input" value="">
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    <!--Manual form-->
+                                                    <li data-name="manual" class="uk-margin-top uk-margin-bottom manual-rules-over_time_pay_off">
+                                                        <div class="uk-margin-top" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal_over_time_pay_off"></div>
+                                                        <script id="field_template_modal_over_time_pay_off" type="text/x-handlebars-template">
+                                                            <div class="uk-grid form_section" id="d_form_row" data-id="{{id}}">
+                                                                <div class="uk-width-medium-1-1">
+                                                                    <div class="uk-input-group">
+                                                                        <div class="uk-grid" data-uk-grid-margin="">
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <label>Over time hours</label>
+                                                                                <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
+                                                                            </div>
+                                                                            <div class="uk-width-medium-1-2">
+                                                                                <div class="uk-input-group">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Working hours</label>
+                                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                                <div class="uk-input-group uk-margin-top">
+                                                                                    <span class="uk-input-group-addon">
+                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                    </span>
+                                                                                    <label>Amount</label>
+                                                                                    <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <span class="uk-input-group-addon">
+                                                                            {{#if delete_button}}
+                                                                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                                                {{else}}
+                                                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                                                {{/if}}
+                                                                        </span>
+                                                                    </div>
+                                                                    <hr class="md-hr">
+                                                                </div>
+
+
+                                                            </div>
+                                                        </script>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                        </div>
+
+
                                     </div>
                                 </div>
 
