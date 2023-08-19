@@ -158,3 +158,10 @@ class AdminOnlineView extends Admin {
     }
 }
 
+class AdminDocumentView {
+    public $receiver_company_name = "profiles.name as receiver_company_name";
+    public $receiver_contact_person = "admins.second_contact as receiver_contact_person";
+    public $receiver_mobile_number = "profiles.mobile as receiver_mobile_number";
+    public $receiver_address = "admins.address as receiver_address";
+
+}

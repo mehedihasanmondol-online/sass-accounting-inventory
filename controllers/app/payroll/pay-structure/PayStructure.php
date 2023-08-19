@@ -47,6 +47,19 @@ class PayStructure
 
     }
 
+    public function get_structure_id_by_designation($designation_id){
+        $sql = "
+         where designation = :designation and active = :active ";
+
+        $sql_data = array(
+            ":designation" => $designation_id,
+            ":active" => 1,
+        );
+
+        $result = $this->assistant->crud->retriever("pay_structure_templates","id",$sql,$sql_data);
+        return $result['id'] ?? '';
+    }
+
 
 
     public function get_pay_structure_template(){

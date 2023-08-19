@@ -56,6 +56,7 @@ class Payment
             "payment_of_recharge_money_receipt" => 50,
             "withdrawal_expense_money_receipt" => 47,
             "payment_to_customer_money_receipt" => 54,
+            "salary_money_receipt" => 63,
         );
 
         return true;
@@ -480,6 +481,7 @@ class Payment
         }
 
 
+
         elseif ($this->payment_document_info->type_option == 4){/// delivery change
             $information_instance = new SaleChange($this->assistant->crud->connection);
             $information_instance->update_properties($this->document_id_of);
@@ -496,6 +498,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 63){/// salary payment
+            $information_instance = new Salary($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
 
 
         if ($net_payable_amount < $this->amount ){
@@ -584,6 +596,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 63){/// salary payment
+            $sale_instance = new Salary($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
 
 
 
@@ -688,6 +706,12 @@ class Payment
             $document_element_id = 124;
             $this->bank_balance_validation();
         }
+        elseif ($this->payment_document_info->type_option == 63){ // salary payment
+            $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
+            $document_element_id = 161;
+            $this->bank_balance_validation();
+        }
+
 
 
         elseif ($this->payment_document_info->type_option == 4){ // delivery change
@@ -808,6 +832,11 @@ class Payment
             $information_instance = new Withdrawal($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 63){// salary payment
+            $information_instance = new Salary($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
 
 
 
@@ -881,6 +910,11 @@ class Payment
             $information_instance = new Withdrawal($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
+        elseif ($this->payment_document_info->type_option == 63){// salary
+            $information_instance = new Salary($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+
 
 
 
@@ -1081,6 +1115,18 @@ class Payment
                 }
 
             }
+            elseif ($this->payment_document_info->type_option == 63){/// salary
+                $information_instance = new Salary($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                $total_amount = abs($this->assistant->number->amount($information_instance->net_payable_amount));
+                $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/payroll/salary_money_receipt/".$this->document_id;
+
+                $noticeable = 1;
+
+            }
+
 
 
             if ($noticeable){
@@ -1320,6 +1366,11 @@ class Payment
             $sale_instance = new Withdrawal($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 63){// salary
+            $sale_instance = new Salary($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
 
 
 

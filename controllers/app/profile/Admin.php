@@ -116,6 +116,31 @@ class Admin extends Profile
 
         return true;
     }
+    public function basic_update_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
+        $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
+        where profiles.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+    }
+    public function admin_document_data($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\Admin\Model\AdminDocumentView());
+        $sql = "left join profiles on profiles.user_id = admins.user_id 
+        where admins.user_id = :user_id ";
+        return $this->assistant->crud->retriever("admins",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
 
     public function get_admin(){
         return $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);

@@ -28,6 +28,7 @@ class Salary
     public $assigned = 0;
     public $start_date = "";
     public $end_date = "";
+    public $pay_structure_id = "";
 
     public function __construct($connection = null)
     {
@@ -132,7 +133,9 @@ class Salary
             if ($salary_document->check_status_text){
                 $salary_document->check_status_text = $string_instance->readable_text($salary_document->check_status_text);
             }
+
             $salary_document_custom_property_view->items = $salary_item_instance->get_salary_items($document_id);
+
             $salary_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($salary_document->net_payable_amount);
             $salary_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($salary_document_custom_property_view->support_images){
@@ -345,29 +348,20 @@ class Salary
     }
 
     public function form_item_data_collection(){
-        $array_instance = new ArrayAction();
-        $account_head_instance = new AccountHead($this->assistant->crud->connection);
-        $this->account_ids = $_REQUEST['account_id'] ?? array();
-        $accounts = $account_head_instance->get_selected_accounts_heads($this->account_ids);
+        $pay_structure = new PayStructure($this->assistant->crud->connection);
+        $pay_structure->update_properties($this->pay_structure_id);
+        $this->items[] = array(
+            "description" => "Basic",
+            "amount" => $pay_structure->basic_amount
+        );
 
-        $item_amounts = $_REQUEST['amount'] ?? array();
-        foreach ($this->account_ids as $index => $account_id){
-
-            $filter = $array_instance->query_in_array($accounts,array(
-                "id" => $account_id
-            ));
-            if (!$filter){
-                throw new Exception("Account info not found");
-            }
+        foreach ($pay_structure->items as $item){
             $this->items[] = array(
-                "account_id" => $account_id,
-                "amount" => $item_amounts[$index],
-                "name" => $filter['name'],
-
+                "description" => $item['service_title'],
+                "amount" => $item['calculation_type'] == 'positive' ?  $item['amount'] : $this->assistant->number->negative_number($item['amount'])
             );
-
-
         }
+
 
 
     }
@@ -386,6 +380,10 @@ class Salary
         $this->grand_total = $calculated_data['grand_total'];
         $this->net_payable_amount = $calculated_data['grand_total'];
 
+        if ($this->net_payable_amount < 0){
+            throw new Exception("Insufficient salary");
+        }
+
         return $calculated_data;
     }
 
@@ -401,6 +399,13 @@ class Salary
 
         $this->issue_date = date("Y-m-d");
 
+        $profile_instance = new Admin($this->assistant->crud->connection);
+        $profile_instance->basic_update_properties($this->receiver_id);
+        $this->pay_structure_id = (new PayStructure($this->assistant->crud->connection))->get_structure_id_by_designation($profile_instance->designation_id);
+
+        if (!$this->pay_structure_id){
+            throw new Exception("Pay structure not assign for this admin");
+        }
         return true;
     }
 
@@ -414,11 +419,8 @@ class Salary
 
         foreach ($this->items as $item){
             // item account entry
-            $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));
-            if ($filter){
-                $accounts_manager_instance->add_registry($this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,'',$item['amount'],"Salary item ".$item['name'],'',$this->reference_profile_id,0,$item['account_id']);
+            $accounts_manager_instance->add_registry(160,$this->receiver_id,'',$item['amount'],"Salary item ".$item['description'],'','',0);
 
-            }
 
         }
 
@@ -429,13 +431,15 @@ class Salary
 
 
     public function save_salary_items(){
-//        $salary_item_instance = new salaryCollectionItem($this->assistant->crud->connection);
-//        $salary_item_instance->document_id = $this->document_id;
-//        foreach ($this->items as $item){
-//            $salary_item_instance->account_id = $item['account_id'];
-//            $salary_item_instance->amount = $item['amount'];
-//            $salary_item_instance->create();
-//        }
+
+        $salary_item_instance = new SalaryItem($this->assistant->crud->connection);
+        $salary_item_instance->document_id = $this->document_id;
+        foreach ($this->items as $item){
+            $salary_item_instance->description = $item['description'];
+            $salary_item_instance->amount = $item['amount'];
+            $salary_item_instance->create();
+        }
+
         return true;
     }
 
@@ -459,7 +463,7 @@ class Salary
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-
+            $this->form_item_data_collection();
             $this->calculation();
 
             if ($debugger_instance->issue_found()){
@@ -496,10 +500,10 @@ class Salary
                 }
 
                 /// save financial accounts entries
-//                $generate_accounts = $this->generate_financial_accounts();
-//                if (!$generate_accounts->status){
-//                    $debugger_instance->merge_issues_from_other($generate_accounts);
-//                }
+                $generate_accounts = $this->generate_financial_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
 
                 $this->save_activity($this->document_id,"add");
 
@@ -552,7 +556,6 @@ class Salary
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
-        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         return true;
     }
 
@@ -561,8 +564,6 @@ class Salary
         return $this->assistant->crud->modifier("salaries","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
-                "reference_profile_id" => $this->reference_profile_id,
-                "memo_number" => $this->memo_number
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id

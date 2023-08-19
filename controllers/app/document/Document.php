@@ -481,9 +481,14 @@ class Document
             elseif ($id_type_name == "referrer"){
                 $data = array_merge($data,(new Referrer($this->assistant->crud->connection))->referrer_document_data($receiver_id));
             }
+            elseif ($id_type_name == "admin"){
+                $data = array_merge($data,(new Admin($this->assistant->crud->connection))->admin_document_data($receiver_id));
+            }
+
             else{
                 $data = array_merge($data,(new Vendor($this->assistant->crud->connection))->vendor_document_data($receiver_id));
             }
+
 
         }
 

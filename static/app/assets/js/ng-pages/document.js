@@ -407,6 +407,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/salary.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "payroll",
+                                            option:"salary_money_receipt",
+                                            resource_url:'templates/app/pages/parts/cash-memo.html',
+                                            add_button:false,
+                                        },
 
 
 
@@ -2316,6 +2322,35 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
 
                                             /// end receipt out condition
+
+                                            /// edit salary
+                                            else if ($scope.doc_type === "payroll"  && $scope.document_sub_type === "salary"){
+                                                let document_info = $("#document_edit_form").data();
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:document_info.document_id,
+                                                    }
+                                                };
+
+                                                $scope.rootScope = $rootScope;
+                                                Models.request_sender($http,"update","edit_salary",function (data) {
+                                                    if (data.status){
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http,$scope,document_info.document_id);
+                                                        });
+
+                                                    }
+                                                    // console.log(data);
+
+                                                },[],other,$scope);
+
+                                            }
+
+                                            /// end receipt out condition
+
 
 
 

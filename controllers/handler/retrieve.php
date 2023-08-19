@@ -1004,6 +1004,7 @@
                         or $document_type_option == "payment_of_recharge_money_receipt"
                         or $document_type_option == "payment_to_supplier_money_receipt"
                         or $document_type_option == "withdrawal_expense_money_receipt"
+                        or $document_type_option == "salary_money_receipt"
                     ){
                         $request_instance = new Payment();
                         $result = $request_instance->get_list(array(
@@ -1974,6 +1975,7 @@
                 or $document_type_option == "payment_of_recharge_money_receipt"
                 or $document_type_option == "payment_to_supplier_money_receipt"
                 or $document_type_option == "withdrawal_expense_money_receipt"
+                or $document_type_option == "salary_money_receipt"
             ){
                 $request_instance = new Payment();
                 $result = $request_instance->get_payment_document($document_id);

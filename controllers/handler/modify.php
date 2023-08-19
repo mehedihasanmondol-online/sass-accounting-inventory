@@ -445,6 +445,11 @@
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
         }
+        function edit_salary(){
+            $request_instance = new Salary();
+            return $request_instance->edit()->conclusion();
+        }
+
         function edit_quotation_draft(){
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
