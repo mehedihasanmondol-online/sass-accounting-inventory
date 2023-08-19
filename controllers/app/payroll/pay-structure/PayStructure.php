@@ -16,6 +16,7 @@ class PayStructure
     public $items = array();
     public $late_pay_off_rules = array();
     public $early_out_pay_off_rules = array();
+    public $over_time_pay_off_rules = array();
     public function __construct($connection = null)
     {
         $this->model = new App\PayStructure\Model\PayStructure();
@@ -41,9 +42,11 @@ class PayStructure
 
         $late_pay_rule_instance = new LatePayOffRule($this->assistant->crud->connection);
         $early_out_pay_rule_instance = new EarlyOutPayOffRule($this->assistant->crud->connection);
+        $over_time_pay_rule_instance = new OverTimePayOffRule($this->assistant->crud->connection);
         /// promotion rules
         $this->late_pay_off_rules = $late_pay_rule_instance->get_promotion_rules($this->id);
         $this->early_out_pay_off_rules = $early_out_pay_rule_instance->get_promotion_rules($this->id);
+        $this->over_time_pay_off_rules = $over_time_pay_rule_instance->get_promotion_rules($this->id);
 
 
         return true;
@@ -186,6 +189,11 @@ class PayStructure
         $_REQUEST['item_id'] = $this->id;
         return (new EarlyOutPayOffRule($this->assistant->crud->connection))->promotion_assign();
     }
+    public function save_dependable_over_time_pay_off_rules(){
+        $_REQUEST['item_id'] = $this->id;
+        return (new OverTimePayOffRule($this->assistant->crud->connection))->promotion_assign();
+    }
+    
     
 
 
@@ -285,9 +293,11 @@ class PayStructure
                 if (!$save_dependable_rules->status){
                     $debugger_instance->merge_issues_from_other($save_dependable_rules);
                 }
-
-
-
+                
+                $save_dependable_rules = $this->save_dependable_over_time_pay_off_rules();
+                if (!$save_dependable_rules->status){
+                    $debugger_instance->merge_issues_from_other($save_dependable_rules);
+                }
 
                 $debugger_instance->data['id'] = $this->id;
                 if (!$debugger_instance->issue_found()){
@@ -370,6 +380,8 @@ class PayStructure
 
     public function form_data_collection(){
         $this->late_pay_off_rule_status = 0;
+        $this->early_out_pay_off_rule_status = 0;
+        $this->over_time_pay_off_rule_status = 0;
         $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->title = $_REQUEST['title'] ?? $this->title;
@@ -380,6 +392,8 @@ class PayStructure
         $this->late_pay_off_rule_category = $_REQUEST['late_pay_off_rule_category'] ?? $this->late_pay_off_rule_category;
         $this->early_out_pay_off_rule_status = $_REQUEST['early_out_pay_off_rule_status'] ?? $this->early_out_pay_off_rule_status;
         $this->early_out_pay_off_rule_category = $_REQUEST['early_out_pay_off_rule_category'] ?? $this->early_out_pay_off_rule_category;
+        $this->over_time_pay_off_rule_category = $_REQUEST['over_time_pay_off_rule_category'] ?? $this->over_time_pay_off_rule_category;
+        $this->over_time_pay_off_rule_status = $_REQUEST['over_time_pay_off_rule_status'] ?? $this->over_time_pay_off_rule_status;
         $this->time = $this->assistant->time->current_time_stamp();
 
 

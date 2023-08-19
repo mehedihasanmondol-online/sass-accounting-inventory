@@ -249,8 +249,6 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
 
 
                                 };
-
-
                                 $scope.late_pay_off_initiate();
                                 
                                 $scope.early_out_pay_off_initiate = function(){
@@ -332,9 +330,90 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
 
 
                                 };
-
-
                                 $scope.early_out_pay_off_initiate();
+                                
+                                $scope.over_time_pay_off_initiate = function(){
+
+                                    $("#promotion_tabs_over_time_pay_off").on("change.uk.tab",function (event,active) {
+                                        let default_check_id = "early_out_bonus_type";
+
+                                        let tab_name = active.find("a").attr("data-name");
+                                        active.closest(".rule-container").find(".rule-category").val(tab_name);
+
+                                        if (tab_name === "ratio" && $scope.pay_structure_template.over_time_pay_off_rule_category === "ratio"){
+                                            let ratio_tab = active.find("li[data-name='ratio']");
+                                            if ($scope.pay_structure_template.over_time_pay_off_rules.length){
+                                                let bonus_type = $scope.pay_structure_template.over_time_pay_off_rules[0].bonus_type;
+                                                if (bonus_type === "amount"){
+                                                    default_check_id = "early_out_bonus_type2";
+                                                }
+                                            }
+                                            ratio_tab.find("#"+default_check_id).iCheck("check");
+
+                                        }
+
+                                    });
+
+                                    $("#over_time_pay_off_rule_status").on("change",function () {
+                                        let status = $(this).prop("checked");
+                                        if (status){
+                                            $("#over_time_pay_off_rules .rule-content").removeClass("uk-hidden");
+                                        }
+                                        else{
+                                            $("#over_time_pay_off_rules .rule-content").addClass("uk-hidden");
+                                        }
+                                    });
+
+                                    if (Number($scope.pay_structure_template.over_time_pay_off_rule_status)){
+                                        $("#over_time_pay_off_rules .rule-content").removeClass("uk-hidden");
+                                    }
+
+                                    if (Number($scope.pay_structure_template.over_time_pay_off_rule_category === "manual")){
+                                        $("#promotion_tabs_over_time_pay_off li:nth-of-type(2)").click();
+
+                                    }
+                                    else{
+                                        if ($scope.pay_structure_template.over_time_pay_off_rules.length){
+                                            let ratio_elem = $("#promotion_form_over_time_pay_off [data-name='ratio']");
+                                            ratio_elem.find("[name='sale_quantity']").val($scope.pay_structure_template.over_time_pay_off_rules[0].sale_quantity);
+                                            if ($scope.pay_structure_template.over_time_pay_off_rules[0].bonus_type === "quantity"){
+                                                ratio_elem.find('#early_out_bonus_type').iCheck('check');
+                                                ratio_elem.find("[name='bonus_quantity']").val($scope.pay_structure_template.over_time_pay_off_rules[0].amount);
+                                            }
+                                            else{
+                                                ratio_elem.find('#early_out_bonus_type2').iCheck('check');
+                                                ratio_elem.find("[name='promotion_discount']").val($scope.pay_structure_template.over_time_pay_off_rules[0].amount);
+                                            }
+                                            Models.init_requirement();
+                                        }
+                                    }
+
+                                    let wraper = $(".manual-rules-over_time_pay_off [data-dynamic-fields]");
+                                    let template = $("#field_template_modal_over_time_pay_off").html() || '';
+                                    let i = 0;
+                                    for (let rule of ($scope.pay_structure_template.over_time_pay_off_rule_category === 'manual' ? $scope.pay_structure_template.over_time_pay_off_rules : [])){
+                                        Object.assign(rule,{
+                                            index:i,
+                                            delete_button:$scope.pay_structure_template.over_time_pay_off_rules.length - 1 !== i,
+                                        });
+
+                                        let output = Models.compiler(template,rule);
+                                        wraper.append(output);
+                                        i++;
+                                    }
+                                    wraper.attr('dynamic-fields-counter',i);
+
+                                    altair_forms.dynamic_fields($(".manual-rules-over_time_pay_off"),null,
+                                        $scope.pay_structure_template.over_time_pay_off_rule_category === 'manual' ? $scope.pay_structure_template.over_time_pay_off_rules.length : 0,function (element) {
+                                        altair_uikit.reinitialize_grid_margin();
+                                        Models.init_requirement();
+                                    });
+
+
+                                };
+                                $scope.over_time_pay_off_initiate();
+                                
+                                
                                 
                                 
 
@@ -475,6 +554,62 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
             }
         };
         $scope.early_out_pay_off_data_collection();
+        
+        $scope.over_time_pay_off_data_collection = function () {
+            let active_tab = "ratio";
+            let active_tab_elem = $("#promotion_form_over_time_pay_off li.uk-active");
+            if (active_tab_elem.length){
+                active_tab = active_tab_elem.attr("data-name");
+            }
+
+
+            if (active_tab === "ratio"){
+                let sale_quantity = active_tab_elem.find("[name='sale_quantity']").val();
+                let bonus_category = "ratio";
+                let bonus_type = "quantity";
+                let amount = 0;
+                if (active_tab_elem.find("#over_time_pay_bonus_type2").prop("checked")){
+                    bonus_type = "amount";
+                    amount = active_tab_elem.find("[name='promotion_discount']").val();
+                }
+                else{
+                    amount = active_tab_elem.find("[name='bonus_quantity']").val();
+                }
+                bonus_rules.push({
+                    over_time_pay_off_bonus_category:bonus_category,
+                    over_time_pay_off_bonus_type:bonus_type,
+                    over_time_pay_off_sale_quantity:sale_quantity,
+                    over_time_pay_off_amount:amount,
+                });
+
+            }
+            else{
+                $(".manual-rules-over_time_pay_off .form_section").each(function () {
+                    let line_elem = $(this);
+                    let sale_quantity = line_elem.find("[name='minimum_sale_quantity']").val();
+                    let bonus_category = "manual";
+                    let bonus_type = "quantity";
+                    let amount = 0;
+                    if (line_elem.find("#over_time_pay_bonus_type2").prop("checked")){
+                        bonus_type = "amount";
+                        amount = line_elem.find("[name='promotion_discount']").val();
+                    }
+                    else{
+                        amount = line_elem.find("[name='bonus_quantity']").val();
+                    }
+
+                    bonus_rules.push({
+                        over_time_pay_off_bonus_category:bonus_category,
+                        over_time_pay_off_bonus_type:bonus_type,
+                        over_time_pay_off_sale_quantity:sale_quantity,
+                        over_time_pay_off_amount:amount,
+                    });
+                })
+            }
+        };
+        $scope.over_time_pay_off_data_collection();
+        
+        
         
         
 

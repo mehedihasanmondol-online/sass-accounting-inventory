@@ -22,6 +22,8 @@ trait PayStructureTrait
     public $late_pay_off_rule_status = "";
     public $early_out_pay_off_rule_status = "";
     public $early_out_pay_off_rule_category = "";
+    public $over_time_pay_off_rule_category = "";
+    public $over_time_pay_off_rule_status = "";
 
 }
 
@@ -57,6 +59,8 @@ class PayStructureView extends PayStructure {
         $this->late_pay_off_rule_status = "pay_structure_templates.late_pay_off_rule_status";
         $this->early_out_pay_off_rule_category = "pay_structure_templates.early_out_pay_off_rule_category";
         $this->early_out_pay_off_rule_status = "pay_structure_templates.early_out_pay_off_rule_status";
+        $this->over_time_pay_off_rule_status = "pay_structure_templates.over_time_pay_off_rule_status";
+        $this->over_time_pay_off_rule_category = "pay_structure_templates.over_time_pay_off_rule_category";
 
 
     }
@@ -82,6 +86,7 @@ class PayStructurePropertyView extends PayStructureView {
     public $items = true;
     public $late_pay_off_rules = true;
     public $early_out_pay_off_rules = true;
+    public $over_time_pay_off_rules = true;
 
 
 }
