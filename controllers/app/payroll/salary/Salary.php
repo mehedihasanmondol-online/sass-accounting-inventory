@@ -423,13 +423,95 @@ class Salary
         }
         return $result;
     }
+    public function early_out_pay_off_calculation($rules,$rule_category,$basic_salary){
+        $result = array(
+            'bonus_id' => 0,
+            'bonus_quantity' => 0,
+            'bonus_amount' => 0,
+            'total_early_out' => 0,
+        );
+        $array_instance = new ArrayAction();
+        $number_instance = $this->assistant->number;
+        /// bonus calculation
+        $current_time = $this->assistant->time->current_time_stamp();
+        $rule_of_bonus = array();
+
+        $total_early = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
+            "start_date" => $this->start_date,
+            "end_date" => $this->end_date,
+            "event_type" => "early",
+            "user_id" => $this->receiver_id,
+        ),true);
+        $result['total_early_out'] = $total_early;
+
+
+
+
+
+        if ($rules){
+            if ($rule_category == "manual"){
+                $rules = $array_instance->aasort_by_order($rules,"sale_quantity","desc");
+
+                foreach ($rules as $rule){
+                    if ($rule['sale_quantity'] <= $total_early){
+                        $rule_of_bonus = $rule;
+                        break;
+                    }
+                }
+            }
+            else{
+                $rule_of_bonus = $rules[0];
+            }
+        }
+
+        if ($rule_of_bonus){
+            $result['bonus_id'] = $rule_of_bonus['id'];
+
+            if ($rule_of_bonus['bonus_category'] == "ratio"){
+                $number_of_stage = 0;
+                $depend_on_amount = $rule_of_bonus['sale_quantity'];
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($number_instance->is_divisional($total_early,$depend_on_amount)){
+                    $number_of_stage = floor($total_early / $depend_on_amount);
+                }
+
+                if ($bonus_type == "quantity"){
+
+                    $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($basic_salary / 30));
+                }
+                else{
+                    $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
+                }
+
+            }
+            else{
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($bonus_type == "quantity"){
+                    $result['bonus_quantity'] = $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($basic_salary / 30));
+                }
+                else{
+                    $result['bonus_amount'] = $rule_of_bonus['amount'];
+                }
+            }
+        }
+        return $result;
+    }
+
     public function form_item_data_collection(){
         $pay_structure = new PayStructure($this->assistant->crud->connection);
         $pay_structure->update_properties($this->pay_structure_id);
 
-        $rules = (new LatePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
-        $late_pay_off_calculation = $this->late_pay_off_calculation($rules,$pay_structure->late_pay_off_rule_category,$pay_structure->basic_amount);
+        $late_pay_off_rules = (new LatePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+        $late_pay_off_calculation = $this->late_pay_off_calculation($late_pay_off_rules,$pay_structure->late_pay_off_rule_category,$pay_structure->basic_amount);
 
+        $early_out_pay_off_rules = (new EarlyOutPayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+        $early_out_pay_off_calculation = $this->early_out_pay_off_calculation($early_out_pay_off_rules,$pay_structure->early_out_pay_off_rule_category,$pay_structure->basic_amount);
+
+        
         $gross_total = 0;
         $manual_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
             "cost_type" => "manual"
@@ -476,6 +558,15 @@ class Salary
             "amount" => $late_pay_off
         );
         $gross_total += $late_pay_off;
+        
+        // early out pay off
+        $early_out_pay_off = $this->assistant->number->negative_number($early_out_pay_off_calculation['bonus_amount']);
+        $this->items[] = array(
+            "description" => "Early out pay off - ".$early_out_pay_off_calculation['total_early_out']." day ",
+            "amount" => $early_out_pay_off
+        );
+        $gross_total += $early_out_pay_off;
+        
 
 
 
