@@ -237,6 +237,21 @@
 
                         </div>
 
+                        <div class="uk-form-row uk-margin-top" ng-if="basic_info.bd_geo_code_imported && controller_type == 'admin'">
+                            <div data-uk-tooltip="" title="Division">
+                                <select class="division-selectize" name="division" data-default-value="((user.division))">
+                                    <option value="">Division</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="uk-form-row " ng-if="basic_info.bd_geo_code_imported && controller_type == 'admin'">
+                            <div data-uk-tooltip="" title="District">
+                                <select class="district-selectize" name="district" data-default-value="((user.district))">
+                                    <option value="">District</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div class="permission-branches" ng-if="permission_branches_switch">
                             <h5 class="uk-margin-top">Permission to branch</h5>
                             <div class="access-permission-branches">

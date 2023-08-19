@@ -51,6 +51,60 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             }
 
 
+                            $scope.branch_access_init = function(estimate_branches,permitted_branches,call_back=function () {}){
+                                $scope.permission_branches = estimate_branches;
+                                $timeout(function () {
+                                    let tree = $(".access-permission-branches");
+                                    if (tree.find(".ui-fancytree").length){
+                                        tree = tree.fancytree("getTree");
+                                        tree.widget.destroy();
+
+                                    }
+                                    altair_tree.tree_a(".access-permission-branches");
+                                    //// initial checked items for access menus
+                                    tree = $(".access-permission-branches").fancytree("getTree");
+
+                                    for (let x of permitted_branches) {
+                                        let node = tree.getNodeByKey(x.value);
+                                        if (node && !node.children){
+                                            node.setSelected(true);
+                                        }
+
+                                    }
+                                    call_back();
+
+                                });
+                            };
+
+                            $scope.estimate_branch_collection = function(){
+                                Models.request_sender($http,"get","estimated_access_branch_enrolment_data",function (data) {
+                                    // console.log(data);
+                                    if (data.status){
+                                        $scope.branch_access_init(data.data.access_branches,[],function () {
+                                            let tree = $(".access-permission-branches").fancytree("getTree");
+                                            let branches = [];
+                                            for (let f_item of data.data.access_branches){
+                                                for (let s_item of f_item.childes){
+                                                    branches.push(s_item);
+                                                }
+                                            }
+
+                                            let institute_selectize = Models.get_selectize_instance(".institute-selectize");
+                                            institute_selectize.setValue();
+                                            institute_selectize.clearOptions();
+                                            institute_selectize.custom_options.add_options(institute_selectize,branches);
+
+                                            institute_selectize.setValue($(institute_selectize.$input).attr("data-default-value"));
+
+                                        });
+
+                                    }
+
+                                },["'"+Models.get_selectize_instance(".division-selectize").getValue()+"'","'"+Models.get_selectize_instance(".district-selectize").getValue()+"'"]);
+
+
+                            };
+
                             // if multiple branch switch off . the branch selector hidden
                             let multiple_branch_setting = Models.software_setting_by_key("multiple_branch", $rootScope);
                             if (!multiple_branch_setting) {
@@ -62,19 +116,17 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                 if (data.status) {
                                     $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
                                     $scope.permission_parts = Models.tree_maker(data.data.access_page_components);
-                                    $scope.permission_branches = data.data.access_branches;
+
 
                                     if ($scope.controller_type === "admin") {
                                         $timeout(function () {
                                             altair_tree.tree_a();
                                             altair_tree.tree_a(".access-permission-parts");
-                                            altair_tree.tree_a(".access-permission-branches");
                                         });
                                     }
                                     else if ($scope.controller_type === "auditor") {
                                         $timeout(function () {
                                             altair_tree.tree_a();
-                                            altair_tree.tree_a(".access-permission-branches");
                                         });
                                     }
                                     else if ($scope.controller_type === "worker") {
@@ -83,6 +135,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                         });
                                     }
 
+                                    $scope.branch_access_init(data.data.access_branches,[]);
                                     Models.init_requirement();
 
 
@@ -277,7 +330,17 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                 if ($scope.controller_type === "admin"){
                                     Models.custom_selectize(".shift-selectize",{
                                         onInitialize:function () {
-                                            let instance = this;
+
+                                        }
+                                    });
+
+                                    Models.branch_finder($http,$rootScope,{
+                                        element:".institute-selectize",
+                                        onInitialize:function (instance) {},
+                                        onChange:function (value) {
+                                            let instance = Models.get_selectize_instance(".shift-selectize");
+                                            instance.setValue("");
+                                            instance.clearOptions();
                                             Models.request_sender($http,"get","shifts",function (response) {
                                                 if (response.data.length){
                                                     response.data.forEach(function (item) {
@@ -287,13 +350,69 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                                     });
                                                 }
 
-                                            },[]);
+                                            },["'"+value+"'"]);
                                         }
                                     });
 
-                                    Models.branch_finder($http,$rootScope,{
-                                        element:".institute-selectize",
-                                        onInitialize:function (instance) {}
+                                    Models.request_sender($http,"get",'divisions',function (response) {
+                                        Models.custom_selectize('.division-selectize',{
+                                            plugins: {
+                                                'remove_button': {
+                                                    label: ''
+                                                }
+                                            },
+                                            onInitialize:function () {
+                                                if (response.data.length){
+                                                    let instance = this;
+                                                    response.data.forEach(function (item) {
+                                                        item.label = item.name;
+                                                        item.value = item.id;
+                                                        instance.addOption(item);
+                                                    });
+                                                }
+
+                                                this.setValue($(this.$input).attr("data-default-value"));
+
+
+                                            },
+                                            onChange:function (value) {
+                                                let district_instance = Models.get_selectize_instance('.district-selectize');
+                                                district_instance.setValue("");
+                                                district_instance.clearOptions();
+
+                                                Models.request_sender($http,"get",'districts',function (response) {
+
+
+                                                    response.data.forEach(function (item) {
+                                                        item.label = item.name;
+                                                        item.value = item.id;
+                                                        district_instance.addOption(item);
+                                                    });
+
+                                                    district_instance.setValue($(district_instance.$input).attr("data-default-value") || 0);
+
+
+                                                },["'"+value+"'"]);
+                                                $scope.estimate_branch_collection();
+                                            }
+                                        });
+
+                                    });
+
+                                    Models.custom_selectize('.district-selectize',{
+                                        plugins: {
+                                            'remove_button': {
+                                                label: ''
+                                            }
+                                        },
+                                        onChange:function (value) {
+
+                                            if (value !== ""){
+                                                $scope.branch_access_init($scope.permission_branches,[]);
+                                            }
+                                            $scope.estimate_branch_collection();
+
+                                        }
                                     });
 
 
