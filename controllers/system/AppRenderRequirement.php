@@ -49,6 +49,7 @@ class AppRenderRequirement
     public $default_branch_names = array();
     public $invoice_balance_expired_soon = 0;
     public $invoice_sms_balance_expired_soon = 0;
+    public $bd_geo_code_imported = 0;
     public $monitoring_positions = array();
     public $last_monitoring_position = "";
     public $event_types = array();
@@ -85,7 +86,8 @@ class AppRenderRequirement
         $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
         $this->event_types = (new CalendarEvent())->event_types;
 
-
+        $this->bd_geo_code_imported = $bd_geo_initiated = (new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import");
+        $this->bd_geo_code_imported = intval($this->bd_geo_code_imported);
         if ((new AppENV())->S_MODE){
 
             $balance_info = (new WebSiteHandShack())->app_balance()['data'];

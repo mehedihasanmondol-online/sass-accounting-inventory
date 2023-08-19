@@ -459,6 +459,34 @@ class Profile
         $debugger->status = 1;
         return $debugger;
     }
+
+    public function estimated_access_branch_enrolment_data($division=0,$district=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $branch_instance = new Branch();
+
+
+        $branch_tree = array();
+        $branches = $branch_instance->all_type_branches(array(
+            "division" => $division,
+            "district" => $district
+        ))->data;
+        foreach ($branch_instance->branch_types as $branch_type){
+            $filter = $array_instance->query_in_array($branches,array("type" => $branch_type['label']),true);
+            if ($filter){
+                $branch_tree[] = array(
+                    "id" => $branch_type['label'],
+                    "name" => $branch_type['name'],
+                    "childes" => $filter
+                );
+            }
+        }
+
+        $debugger->data['access_branches'] = $branch_tree;
+        $debugger->status = 1;
+        return $debugger;
+    }
+
     
 
 

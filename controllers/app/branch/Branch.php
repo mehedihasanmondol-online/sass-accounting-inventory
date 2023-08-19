@@ -287,10 +287,12 @@ class Branch
 
     }
 
-    function all_type_branches(){
+    function all_type_branches($requirement=array()){
         $debugger_instance = new Debugger();
         $client_instance = $this->assistant->client;
 
+        $division = $requirement['division'] ?? 0;
+        $district = $requirement['district'] ?? 0;
         try{
             $bd_geo_initiated = (new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import");
             $join_sql = "";
@@ -305,6 +307,17 @@ class Branch
             $sql_data = array(
                 ":active" => 2,
             );
+
+            if ($district){
+                $sql .= " and branches.district = :district ";
+                $sql_data[':district'] = $district;
+            }
+
+            if ($division){
+                $sql .= " and branches.division = :division ";
+                $sql_data[':division'] = $division;
+            }
+
 
             $logged_user_type = $client_instance->logged_user_type();
 

@@ -18,6 +18,8 @@ class Admin extends Profile
     public $institute_id = "";
     public $shift_id = "";
     public $attendance_start_date = "";
+    public $division_name = "";
+    public $district_name = "";
 
     public $access_menus = array();
     public $access_branches = array();
@@ -96,6 +98,17 @@ class Admin extends Profile
             $this->shift_id = $user_institute->shift_id;
             $this->institute_id = $user_institute->institute_id;
             $this->device_user_id = $user_institute->device_user_id;
+
+            if ((new LastUpdate($this->assistant->crud->connection))->get_value("bd_geo_code","import")){
+                $division_instance = new Division($this->assistant->crud->connection);
+                $division_instance->update_properties($this->division);
+                $this->division_name = $division_instance->name;
+
+                $district_instance = new District($this->assistant->crud->connection);
+                $district_instance->update_properties($this->district);
+                $this->district_name = $district_instance->name;
+            }
+
         }
 
 
@@ -766,6 +779,8 @@ class Admin extends Profile
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
         $this->tag_ids = $_REQUEST['tag'] ?? $this->tag_ids;
+        $this->division = $_REQUEST['division'] ?? $this->division;
+        $this->district = $_REQUEST['district'] ?? $this->district;
 
         $this->device_user_id = $_REQUEST['device_user_id'] ?? $this->device_user_id;
         $this->shift_id = $_REQUEST['shift'] ?? $this->shift_id;
@@ -899,7 +914,10 @@ class Admin extends Profile
         if (isset($_REQUEST['permission_branches'])){
             $part_ids = $_REQUEST['permission_branches'];
             $data_for_entry = array();
-            $estimate_branches = $branch_instance->all_type_branches()->data;
+            $estimate_branches = $branch_instance->all_type_branches(array(
+                "division" => $this->division,
+                "district" => $this->district
+            ))->data;
             $user_id = "";
             $type = "permission_branch";
             $type_option = "admin";

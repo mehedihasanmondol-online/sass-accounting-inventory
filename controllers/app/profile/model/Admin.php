@@ -29,6 +29,8 @@ trait AdminTrait{
     public $last_active_time = "";
     public $last_latitude = "";
     public $last_longitude = "";
+    public $division = "";
+    public $district = "";
 }
 class Admin{
     use AdminTrait;
@@ -76,6 +78,8 @@ class AdminView extends Admin {
         $this->signature_switch = "$table_name.signature_switch";
         $this->time = "$table_name.time";
         $this->login_schedule = "$table_name.login_schedule";
+        $this->division = "$table_name.division";
+        $this->district = "$table_name.district";
 
 
     }
@@ -96,6 +100,8 @@ class AdminPropertyView extends AdminView {
     public $device_user_id = true;
     public $shift_id = true;
     public $institute_id = true;
+    public $division_name = true;
+    public $district_name = true;
 }
 
 

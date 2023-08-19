@@ -60,4 +60,5 @@ class AppRenderRequirementPropertyView{
     public $monitoring_positions = true;
     public $last_monitoring_position = true;
     public $event_types = true;
+    public $bd_geo_code_imported = true;
 }

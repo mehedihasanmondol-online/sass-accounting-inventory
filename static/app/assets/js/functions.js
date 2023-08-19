@@ -5600,6 +5600,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         element:".branch-finder",
         type:"",
         create:false,
+        branch_ids:null,
         set_first:false,
         multiple:false,
         initial_load:true,
@@ -5676,6 +5677,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         if (default_branch_id){
             other.data.branch_ids = default_branch_id;
         }
+        if (default_options.branch_ids){
+            other.data.branch_ids = default_options.branch_ids;
+        }
+
 
         Models.request_sender($http,"get","estimate_branches",function (response) {
             if (response.data !== undefined){
@@ -5727,6 +5732,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             Models.selectize_height_reinitialized(this);
         },
         onInitialize:function () {
+            this.custom_options = default_options;
             let that = this;
             if (default_options.initial_load){
                 let default_value = $(that.$input).attr("data-default-value");

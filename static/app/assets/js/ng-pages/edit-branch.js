@@ -198,9 +198,11 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
 
                                     },
                                     onChange:function (value) {
+                                        let district_instance = Models.get_selectize_instance('.district-selectize');
+                                        district_instance.setValue("");
+                                        district_instance.clearOptions();
                                         Models.request_sender($http,"get",'districts',function (response) {
 
-                                            let district_instance = Models.get_selectize_instance('.district-selectize');
                                             response.data.forEach(function (item) {
                                                 item.label = item.name;
                                                 item.value = item.id;
