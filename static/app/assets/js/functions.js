@@ -584,7 +584,7 @@ Models.request = function (form_name,call_back,loading=true,extra_data=[],extra_
     });
 };
 
-Models.form_data_maker = function (form_element_name,extra_data={},extra_images=[],fancy_tree=[],data_list=[]) {
+Models.form_data_maker = function (form_element_name,extra_data={},extra_images=[],fancy_tree=[],data_list=[],form_data_objects=[]) {
     // form name format like ("element")/ like jquery selector
     var form_data=Models.get_form_data(form_element_name);
 
@@ -638,6 +638,15 @@ Models.form_data_maker = function (form_element_name,extra_data={},extra_images=
         }
         else{
             form_data.append(name,value,file)
+        }
+
+    }
+
+    if (form_data_objects.length){
+        for (let o_form_data of form_data_objects){
+            for (var pair of o_form_data.entries()) {
+                form_data.append(pair[0], pair[1]);
+            }
         }
 
     }
@@ -1736,6 +1745,7 @@ Models.request_sender = function ($http,type,function_name,call_back,parameteres
     // let query = JSON.stringify(hidden_data);
     let options = {
         form_name:"",
+        form_data_objects:[],
         data:{},
         images: [],
         fancy_tree:[],
@@ -1763,7 +1773,7 @@ Models.request_sender = function ($http,type,function_name,call_back,parameteres
 
     // extra_data['hidden_data'] = query;
     Object.assign(extra_data,options.data);
-    let form_data = Models.form_data_maker(options.form_name, extra_data,options.images,options.fancy_tree,options.data_list);
+    let form_data = Models.form_data_maker(options.form_name, extra_data,options.images,options.fancy_tree,options.data_list,options.form_data_objects);
     if ($(".multiple-file-uploader[name='image[]']").length){
         let file_input = $(".multiple-file-uploader[name='image[]']")[0];
         let total_files = file_input.totalFiles;

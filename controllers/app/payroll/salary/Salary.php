@@ -600,7 +600,7 @@ class Salary
         }
 
         $this->grand_total = $calculated_data['grand_total'];
-        $this->net_payable_amount = $calculated_data['grand_total'];
+        $this->net_payable_amount = floor($calculated_data['grand_total']);
 
         if ($this->net_payable_amount < 0){
             throw new Exception("Insufficient salary");
@@ -626,7 +626,7 @@ class Salary
         $this->pay_structure_id = (new PayStructure($this->assistant->crud->connection))->get_structure_id_by_designation($profile_instance->designation_id);
 
         if (!$this->pay_structure_id){
-            throw new Exception("Pay structure not assign for this admin");
+            throw new Exception("Pay structure not assign for this admin - ".$profile_instance->name);
         }
         return true;
     }
@@ -657,9 +657,12 @@ class Salary
         $salary_item_instance = new SalaryItem($this->assistant->crud->connection);
         $salary_item_instance->document_id = $this->document_id;
         foreach ($this->items as $item){
-            $salary_item_instance->description = $item['description'];
-            $salary_item_instance->amount = $item['amount'];
-            $salary_item_instance->create();
+            if ($item['amount']){
+                $salary_item_instance->description = $item['description'];
+                $salary_item_instance->amount = $item['amount'];
+                $salary_item_instance->create();
+            }
+
         }
 
         return true;

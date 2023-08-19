@@ -692,6 +692,11 @@
             $request_instance = new PayStructure();
             return $request_instance->add()->conclusion();
         }
+        function bulk_salary_generate(){
+            $request_instance = new SalaryGenerate();
+            return $request_instance->bulk_salary_generate()->conclusion();
+        }
+
 
 
 

@@ -44,7 +44,7 @@
                         <div class="uk-width-medium-1-1"></div>
 
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize " >
+                            <select class="date-shortcut-selectize " name="time_frame" >
                                 <option value="">Shortcut</option>
                             </select>
                         </div>
@@ -65,7 +65,7 @@
 
                         <div class="uk-width-medium-4-10">
                             <button class="md-btn md-btn-primary">Update report</button>
-                            <button type="button" class="md-btn md-btn-warning salary-generate-button">Generate</button>
+                            <button type="button" class="md-btn md-btn-warning salary-generate-button" data-ng-click="salary_generate()">Generate</button>
                         </div>
 
 
@@ -155,7 +155,7 @@
             {{date_range}}
             {{#ifCond salary_generated '==' 0}}
             <span class="mark-checkbox">
-                <input type="checkbox" class="not-allow-offline" data-md-icheck value="{{user_id}}" name="admin_user_id" />
+                <input type="checkbox" class="not-allow-offline" data-md-icheck value="{{user_id}}" name="admin_user_id[]" />
             </span>
             {{/ifCond}}
 

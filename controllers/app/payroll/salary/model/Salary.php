@@ -139,8 +139,8 @@ class SalaryDashboardView extends Salary {
 class SalaryGenerateListView extends Salary {
     public $designation_id = "designation_tag.tag as designation";
     public $name = "profiles.name as user_name";
-    public $image = "profiles.image";
-    public $mobile = "profiles.mobile";
+//    public $image = "profiles.image";
+//    public $mobile = "profiles.mobile";
     public $user_id = "profiles.user_id";
     public $start_date = "salary_sheets.start_date";
     public $end_date = "salary_sheets.end_date";

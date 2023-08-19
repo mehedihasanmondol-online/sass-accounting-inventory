@@ -15,6 +15,8 @@ class SalaryGenerate
     public $receiver_id = "";
     public $designation_id = "";
     public $status = "";
+    public $user_ids = array();
+    public $salary_sheet_id = 0;
 
     public function __construct($connection = null)
     {
@@ -51,6 +53,7 @@ class SalaryGenerate
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->designation_id = $_REQUEST['designation'] ?? $this->designation_id;
         $this->status = $_REQUEST['status'] ?? $this->status;
+        $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
 
         return true;
     }
@@ -141,6 +144,9 @@ class SalaryGenerate
                 $sql .= " and admins.user_id = :user_id";
                 $sql_data[':user_id'] = $this->receiver_id;
             }
+
+            $sql .= " group by admins.id ";
+
             if ($this->status == "done"){
                 $sql .= " having salary_generated = :done ";
                 $sql_data[':done'] = 1;
@@ -149,10 +155,6 @@ class SalaryGenerate
                 $sql .= " having salary_generated = :done ";
                 $sql_data[':done'] = 0;
             }
-
-
-
-
 
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
@@ -164,6 +166,33 @@ class SalaryGenerate
                 }
 
             }
+
+            if ($export){
+                $excel_rows = array();
+                if ($debugger->data){
+                    $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
+                    $excel_rows[] = array("simple_row" => "Salary generate report");
+                    foreach ($report_info_array as $line){
+                        $excel_rows[] = array("simple_row" => $line);
+                    }
+                    $excel_rows[] = $debugger->data;
+
+                    try{
+                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,"Salary generate report");
+                        if ($result->status){
+                            $debugger = $result;
+
+                        }
+
+                    }catch (Exception $exception){
+                        $debugger->add_error($exception->getMessage());
+                    }
+                }
+                else{
+                    $debugger->add_message("Data not found");
+                }
+            }
+
             if (!$debugger->issue_found()){
                 $debugger->status = 1;
             }
@@ -174,5 +203,93 @@ class SalaryGenerate
 
 
         return $debugger;
+    }
+
+    public function save_salary_sheet(){
+        $_REQUEST['active'] = 1;
+        if (!$this->designation_id){
+            $_REQUEST['designation'] = 0;
+        }
+        if (!$this->receiver_id){
+            $_REQUEST['admin'] = 0;
+        }
+
+
+        return (new SalarySheet($this->assistant->crud->connection))->add();
+    }
+
+    public function generate_salaries(){
+        $debugger =  new Debugger();
+        $_REQUEST['active'] = 1;
+        $_REQUEST['reference_document_id'] = $this->salary_sheet_id;
+
+        foreach ($this->user_ids as $user_id){
+            $_REQUEST['receiver_id'] = $user_id;
+            $add_salary = (new Salary($this->assistant->crud->connection))->add();
+            if (!$add_salary->status){
+                $debugger->merge_issues_from_other($add_salary);
+            }
+        }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+
+    }
+
+
+    public function bulk_salary_generate(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if (!$this->user_ids){
+                $debugger_instance->add_message("At least 1 admin required");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $save_salary_sheet = $this->save_salary_sheet();
+                if (!$save_salary_sheet->status){
+                    $debugger_instance->merge_issues_from_other($save_salary_sheet);
+                }
+                else{
+                    $this->salary_sheet_id = $save_salary_sheet->data['id'];
+                }
+
+                $save_salary = $this->generate_salaries();
+                if (!$save_salary->status){
+                    $debugger_instance->merge_issues_from_other($save_salary);
+                }
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message("Salary generated");
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
     }
 }

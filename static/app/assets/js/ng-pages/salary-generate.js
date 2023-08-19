@@ -110,7 +110,7 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                     let other = {
                         form_name:".report-form"
                     };
-                    Models.request_sender($http,"get","sale_report",function (response) {
+                    Models.request_sender($http,"get","salary_generate_list",function (response) {
                         if (response.status){
                             Models.file_downloader($http,response,function () {
 
@@ -119,6 +119,23 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                     },[true],other);
 
                 };
+
+                $scope.salary_generate = function(){
+                    let other = {
+                        form_name:".report-form",
+                        form_data_objects:[
+                            new FormData($(".salary-generate-form")[0])
+                        ]
+                    };
+                    Models.request_sender($http,"post","bulk_salary_generate",function (response) {
+                        if (response.status){
+                            Models.add_action(response);
+                            $scope.update_report();
+                        }
+                    },[true],other);
+
+                };
+
 
                 Models.request_sender($http,"get","admin_dates",function (response) {
                     if (response.status) {
@@ -140,9 +157,9 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
 
 
                     },{
-                        // start_date:response.data.start_date,
-                        // end_date:response.data.end_date,
-                        default_value:'Today'
+                        start_date:response.data.start_date,
+                        end_date:response.data.end_date,
+                        default_value:'This month'
                     });
 
                     let options = {
@@ -166,7 +183,7 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
 
                         ],
                         onInitialize:function () {
-                            this.setValue('pending');
+                            // this.setValue('pending');
                         }
                     });
 
