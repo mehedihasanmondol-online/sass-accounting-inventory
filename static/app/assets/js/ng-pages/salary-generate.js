@@ -146,6 +146,20 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                     Models.date_type_selectize();
 
                     Models.date_shortcut_of_report(function () {
+                        Models.branch_finder($http,$rootScope,{
+                            element:".report-branch-selectize",
+                            onInitialize:function (instance) {
+                                instance.addOption({
+                                    label:"All branch",
+                                    name:"All branch",
+                                    address:"",
+                                    value:"",
+                                });
+
+                                instance.setValue(Models.logged_branch_id($rootScope));
+                            }
+                        });
+
                         Models.controller_finder($http,$rootScope,{
                             element:".admin-selectize",
                             controller_type:'admin',

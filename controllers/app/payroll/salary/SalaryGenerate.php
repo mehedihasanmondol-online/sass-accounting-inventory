@@ -14,6 +14,7 @@ class SalaryGenerate
     public $end_date = "";
     public $receiver_id = "";
     public $designation_id = "";
+    public $branch_id = "";
     public $status = "";
     public $user_ids = array();
     public $salary_sheet_id = 0;
@@ -54,6 +55,7 @@ class SalaryGenerate
         $this->designation_id = $_REQUEST['designation'] ?? $this->designation_id;
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
+        $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
 
         return true;
     }
@@ -78,7 +80,16 @@ class SalaryGenerate
             $company_name = $setting_instance->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
-
+            if ($this->branch_id){
+                $branch_instance = new Branch($this->assistant->crud->connection);
+                $branch_instance->update_properties($this->branch_id);
+                $report_info .= "<p>".$string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+                $report_info_array[] = $string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+            }
+            else{
+                $report_info .= "<p>Branch: All";
+                $report_info_array[] = "Branch: All";
+            }
             $profile = new Profile($this->assistant->crud->connection);
             if ($this->receiver_id){
                 $profile->update_properties($this->receiver_id);
@@ -123,7 +134,7 @@ class SalaryGenerate
             
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
-            
+            left join user_institutes on user_institutes.user_id = admins.user_id 
             where admins.id > :initial
             ";
 
@@ -138,6 +149,12 @@ class SalaryGenerate
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
             }
+
+            if ($this->branch_id){
+                $sql .= " and user_institutes.institute_id = :branch_id";
+                $sql_data[':branch_id'] = $this->branch_id;
+            }
+
 
 
             if ($this->receiver_id){

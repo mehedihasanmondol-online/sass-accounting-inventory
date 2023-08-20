@@ -66,7 +66,7 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
     Models.handlebars_resource(function () {
         Models.data_table_resource(function () {
             $scope.$applyAsync(function () {
-                Models.get_basic_info($http,$rootScope,function () {
+                Models.get_basic_info($http,$rootScope,function (basic_info) {
 
                     $scope.institute_id = $routeParams.institute_id || 0;
                     $scope.user_type = $routeParams.user_type || 0;
@@ -263,7 +263,6 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
                                         Models.branch_finder($http,$rootScope,{
                                             element:".report-institute-selectize",
                                             onChange:function (value,instance) {
-                                                console.log(instance);
                                                 table_instance.clear().draw();
                                                 if (value !== ""){
                                                     $scope.table_load();
@@ -284,6 +283,9 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
 
                                     }
 
+                                    button_container.find("button").after(
+                                        Models.compiler($(".attendance-event-details-info").html() || '',basic_info.event_types)
+                                    );
                                 }
                             });
 
