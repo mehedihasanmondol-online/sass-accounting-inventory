@@ -56,11 +56,12 @@ class PayStructure
 
     public function get_structure_id_by_designation($designation_id){
         $sql = "
-         where designation = :designation and active = :active ";
+         where designation = :designation and active = :active and user_id = :user_id ";
 
         $sql_data = array(
             ":designation" => $designation_id,
             ":active" => 1,
+            ":user_id" => '',
         );
 
         $result = $this->assistant->crud->retriever("pay_structure_templates","id",$sql,$sql_data);
@@ -106,18 +107,14 @@ class PayStructure
 
         $columns = $this->assistant->crud->columns_by_model(new App\PayStructure\Model\PayStructureDataTableView());
 
-
-        $sql = " 
-    
-        ";
-
-        $sql .= "where  pay_structure_templates.active != :delete ";
+        $sql = "where  pay_structure_templates.active != :delete and pay_structure_templates.visibility = :visibility  ";
         if ($data_table->like_sql){
             $sql .= " and $data_table->like_sql";
         }
         $sql .= " $data_table->order_sql ";
         $data = array(
             ":delete" => 2,
+            ":visibility" => 1,
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
@@ -287,6 +284,24 @@ class PayStructure
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                if ($this->user_id){
+                    $admin_instance = new Admin($transaction->connection);
+                    $admin_instance->basic_update_properties($this->user_id);
+                    if (!$admin_instance->pay_structure_template_id){
+                        $this->title .= " - ". $admin_instance->name." - ".$admin_instance->designation;
+                        $this->visibility = 0;
+                        //save PayStructure
+                        $this->assistant->crud->creator("pay_structure_templates",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                        $this->id = $this->assistant->crud->last_insert_id();
+
+
+                        $admin_instance->pay_structure_update($this->id,$this->user_id);
+
+                    }
+                    $debugger_instance->data['profile_id'] = $admin_instance->member_id;
+                }
+
                 //update PayStructure
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("pay_structure_templates",$sql,array(
@@ -389,6 +404,11 @@ class PayStructure
             $sql .= " and id != :id";
             $sql_data[":id"] = $this->id;
         }
+
+        $sql .= " and user_id = :user_id";
+        $sql_data[":user_id"] = $this->user_id;
+
+
         return $this->assistant->crud->retriever("pay_structure_templates","id",$sql,$sql_data,false);
 
     }
@@ -398,6 +418,7 @@ class PayStructure
         $this->early_out_pay_off_rule_status = 0;
         $this->over_time_pay_off_rule_status = 0;
         $this->active = 0;
+        $this->visibility = 1;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->title = $_REQUEST['title'] ?? $this->title;
         $this->basic_amount = $_REQUEST['basic_amount'] ?? $this->basic_amount;
@@ -409,12 +430,13 @@ class PayStructure
         $this->early_out_pay_off_rule_category = $_REQUEST['early_out_pay_off_rule_category'] ?? $this->early_out_pay_off_rule_category;
         $this->over_time_pay_off_rule_category = $_REQUEST['over_time_pay_off_rule_category'] ?? $this->over_time_pay_off_rule_category;
         $this->over_time_pay_off_rule_status = $_REQUEST['over_time_pay_off_rule_status'] ?? $this->over_time_pay_off_rule_status;
+        $this->user_id = $_REQUEST['user_id'] ?? $this->user_id;
         $this->time = $this->assistant->time->current_time_stamp();
 
 
         return true;
     }
-   public function delete($PayStructure_id){
+    public function delete($PayStructure_id){
         $debugger = new Debugger();
         try{
             new MysqlTransaction(function ($transaction) use($PayStructure_id){

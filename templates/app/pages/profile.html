@@ -30,8 +30,10 @@
                             </ul>
                             <ul id="user_edit_tabs_content" class="uk-switcher uk-margin">
                                 <li>
-                                    <div class="">
+                                    <div class="" ng-if="user_type == 'admin'">
                                         <a class="md-btn" ng-if="payroll" href="calendar/admin/((user.user_id))">Calendar</a>
+                                        <a class="md-btn" ng-if="payroll && user.pay_structure_template_id != 0" href="admin-pay-structure/((user.user_id))/((user.pay_structure_template_id))">Pay structure</a>
+                                        <a class="md-btn" ng-if="payroll && user.pay_structure_template_id == 0" href="admin-pay-structure/((user.user_id))/((user.default_pay_structure))">Pay structure</a>
                                     </div>
 
 

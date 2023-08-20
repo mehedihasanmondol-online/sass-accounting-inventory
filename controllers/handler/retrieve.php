@@ -21,6 +21,12 @@
             }
             return $result;
         }
+        function admin_basic_info($user_id){
+            $request_instance = new Admin();
+            $request_instance->basic_update_properties($user_id);
+            return $request_instance->get_admin();
+        }
+
 
         function recaptcha_info(){
             $return_object = array(

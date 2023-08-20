@@ -31,6 +31,7 @@ trait AdminTrait{
     public $last_longitude = "";
     public $division = "";
     public $district = "";
+    public $pay_structure_template_id = "";
 }
 class Admin{
     use AdminTrait;
@@ -51,6 +52,7 @@ class AdminSchema implements \ModelInterface
 class AdminView extends Admin {
     public $designation_id = "designation_tag.tag as designation";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
+    public $default_pay_structure = "pay_structure_templates.id as default_pay_structure";
 
     public $name = "profiles.name";
     public $image = "profiles.image";
@@ -80,10 +82,12 @@ class AdminView extends Admin {
         $this->login_schedule = "$table_name.login_schedule";
         $this->division = "$table_name.division";
         $this->district = "$table_name.district";
+        $this->pay_structure_template_id = "$table_name.pay_structure_template_id";
 
 
     }
 }
+
 
 class AdminPropertyView extends AdminView {
     public $access_menus = true;

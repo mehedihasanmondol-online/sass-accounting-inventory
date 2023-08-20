@@ -24,6 +24,8 @@ trait PayStructureTrait
     public $early_out_pay_off_rule_category = "";
     public $over_time_pay_off_rule_category = "";
     public $over_time_pay_off_rule_status = "";
+    public $user_id = "";
+    public $visibility = "";
 
 }
 
@@ -61,6 +63,7 @@ class PayStructureView extends PayStructure {
         $this->early_out_pay_off_rule_status = "pay_structure_templates.early_out_pay_off_rule_status";
         $this->over_time_pay_off_rule_status = "pay_structure_templates.over_time_pay_off_rule_status";
         $this->over_time_pay_off_rule_category = "pay_structure_templates.over_time_pay_off_rule_category";
+        $this->user_id = "pay_structure_templates.user_id";
 
 
     }

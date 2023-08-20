@@ -53,6 +53,8 @@ class Admin extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join pay_structure_templates on pay_structure_templates.designation = $this->table_name.designation and pay_structure_templates.user_id = ''
+        
         left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
@@ -116,10 +118,12 @@ class Admin extends Profile
 
         return true;
     }
+
     public function basic_update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join pay_structure_templates on pay_structure_templates.designation = $this->table_name.designation and pay_structure_templates.user_id = ''
         left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
@@ -1117,5 +1121,13 @@ class Admin extends Profile
         ));
 
     }
+    public function pay_structure_update($pay_structure,$user_id){
+        return $this->assistant->crud->modifier($this->table_name,"pay_structure_template_id = :pay_structure_template_id where user_id = :user_id",array(
+            ":pay_structure_template_id" => $pay_structure,
+            ":user_id" => $user_id,
+        ));
+
+    }
+
 
 }

@@ -2,10 +2,18 @@
 app.register.controller("edit_pay_structure_template",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
 
     $scope.name = "";
+    $scope.user_id = $routeParams.user_id || "";
+    $scope.title = "Edit pay structure ";
     Models.get_basic_info($http,$rootScope,function (basic_info) {
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/item.js",
         ],function () {
+
+            if ($scope.user_id !== ""){
+                Models.request_sender($http,"get","admin_basic_info",function (admin_info) {
+                    $scope.title += admin_info.name;
+                },["'"+$scope.user_id+"'"]);
+            }
             Models.item_resource(function () {
                 Models.handlebars_resource(function () {
                     $scope.$applyAsync(function () {
@@ -442,7 +450,8 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
         let other = {
             form_name:".edit-item-set",
             data:{
-                id:$routeParams.id
+                id:$routeParams.id,
+                user_id:$scope.user_id,
             }
         };
 
@@ -632,6 +641,9 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
         Models.request_sender($http,"update","edit_pay_structure_template",function (data) {
             if (data.status){
                 let url = "/pay-structure-templates";
+                if ($scope.user_id !== ""){
+                    url = "/profile/"+data.data.profile_id
+                }
                 Models.add_action(data,$location,url);
 
             }

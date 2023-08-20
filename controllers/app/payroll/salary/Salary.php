@@ -505,13 +505,7 @@ class Salary
         $pay_structure = new PayStructure($this->assistant->crud->connection);
         $pay_structure->update_properties($this->pay_structure_id);
 
-        $late_pay_off_rules = (new LatePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
-        $late_pay_off_calculation = $this->late_pay_off_calculation($late_pay_off_rules,$pay_structure->late_pay_off_rule_category,$pay_structure->basic_amount);
 
-        $early_out_pay_off_rules = (new EarlyOutPayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
-        $early_out_pay_off_calculation = $this->early_out_pay_off_calculation($early_out_pay_off_rules,$pay_structure->early_out_pay_off_rule_category,$pay_structure->basic_amount);
-
-        
         $gross_total = 0;
         $manual_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
             "cost_type" => "manual"
@@ -551,22 +545,31 @@ class Salary
             $gross_total += $amount;
         }
 
-        // late pay off
-        $late_pay_off = $this->assistant->number->negative_number($late_pay_off_calculation['bonus_amount']);
-        $this->items[] = array(
-            "description" => "Late pay off - ".$late_pay_off_calculation['total_late']." day ",
-            "amount" => $late_pay_off
-        );
-        $gross_total += $late_pay_off;
-        
-        // early out pay off
-        $early_out_pay_off = $this->assistant->number->negative_number($early_out_pay_off_calculation['bonus_amount']);
-        $this->items[] = array(
-            "description" => "Early out pay off - ".$early_out_pay_off_calculation['total_early_out']." day ",
-            "amount" => $early_out_pay_off
-        );
-        $gross_total += $early_out_pay_off;
-        
+        if ($pay_structure->late_pay_off_rule_status){
+            // late pay off
+            $late_pay_off_rules = (new LatePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+            $late_pay_off_calculation = $this->late_pay_off_calculation($late_pay_off_rules,$pay_structure->late_pay_off_rule_category,$pay_structure->basic_amount);
+
+            $late_pay_off = $this->assistant->number->negative_number($late_pay_off_calculation['bonus_amount']);
+            $this->items[] = array(
+                "description" => "Late pay off - ".$late_pay_off_calculation['total_late']." day ",
+                "amount" => $late_pay_off
+            );
+            $gross_total += $late_pay_off;
+        }
+
+        if ($pay_structure->early_out_pay_off_rule_status) {
+            // early out pay off
+            $early_out_pay_off_rules = (new EarlyOutPayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+            $early_out_pay_off_calculation = $this->early_out_pay_off_calculation($early_out_pay_off_rules, $pay_structure->early_out_pay_off_rule_category, $pay_structure->basic_amount);
+
+            $early_out_pay_off = $this->assistant->number->negative_number($early_out_pay_off_calculation['bonus_amount']);
+            $this->items[] = array(
+                "description" => "Early out pay off - " . $early_out_pay_off_calculation['total_early_out'] . " day ",
+                "amount" => $early_out_pay_off
+            );
+            $gross_total += $early_out_pay_off;
+        }
 
 
 
@@ -623,7 +626,13 @@ class Salary
 
         $profile_instance = new Admin($this->assistant->crud->connection);
         $profile_instance->basic_update_properties($this->receiver_id);
-        $this->pay_structure_id = (new PayStructure($this->assistant->crud->connection))->get_structure_id_by_designation($profile_instance->designation_id);
+        if ($profile_instance->pay_structure_template_id){
+            $this->pay_structure_id = $profile_instance->pay_structure_template_id;
+        }
+        else{
+            $this->pay_structure_id = (new PayStructure($this->assistant->crud->connection))->get_structure_id_by_designation($profile_instance->designation_id);
+
+        }
 
         if (!$this->pay_structure_id){
             throw new Exception("Pay structure not assign for this admin - ".$profile_instance->name);
