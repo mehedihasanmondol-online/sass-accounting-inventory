@@ -285,6 +285,35 @@ class Salary
         ),true);
     }
 
+    public function is_exist($start_date,$end_date,$user_id){
+        $exist = false;
+        $columns = $this->assistant->crud->columns_by_model(new App\Salary\Model\SalaryExistView());
+        $sql = "left join salaries on salaries.reference_document_id = salary_sheets.id  
+        left join documents on documents.document_id = salaries.document_id 
+        left join admins on admins.user_id = documents.receiver_id 
+        left join profiles on profiles.user_id = admins.user_id 
+        where salary_sheets.start_date >= :start_date 
+        and salary_sheets.end_date <= :end_date and documents.active != :delete 
+        and documents.receiver_id = :receiver_id 
+        ";
+
+        $data = array(
+            ":start_date" => $start_date,
+            ":end_date" => $end_date,
+            ":receiver_id" => $user_id,
+            ":delete" => 2,
+        );
+        $result = $this->assistant->crud->retriever("salary_sheets",$columns,$sql,$data);
+
+        if ($result){
+            $exist = true;
+            throw new Exception("Salary of " .$result['name']." - ".$result['start_date']." to ".$result['end_date'].' exist ');
+
+        }
+
+        return $exist;
+
+    }
 
     public function create(){
         //save bill Salary
@@ -811,6 +840,9 @@ class Salary
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+
+            $this->is_exist($this->start_date,$this->end_date,$this->receiver_id);
+
             $this->form_item_data_collection();
             $this->calculation();
 
@@ -1029,6 +1061,8 @@ class Salary
         return $debugger;
     }
 
+
+
     public function delete($document_id){
         $debugger = new Debugger();
         try{
@@ -1039,14 +1073,6 @@ class Salary
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->update_properties($document_id);
-
-                if ($document_instance->type_option == 29){
-                    $this->reverse_sale_payment($document_id);
-                }
-                elseif ($document_instance->type_option == 30){
-                    $this->reverse_purchase_payment($document_id);
-                }
-
 
                 $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 

@@ -1046,6 +1046,10 @@ class other{
             $request_instance = new Application();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "salary" and $document_type == "payroll"){
+            $request_instance = new Salary();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
 
         elseif ($document_sub_type == "raw_to_finish_goods" and $document_type == "manufacture"){
             $request_instance = new RawToFinishGoods();

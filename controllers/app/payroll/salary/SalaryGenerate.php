@@ -127,7 +127,7 @@ class SalaryGenerate
 
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Salary\Model\SalaryGenerateListView());
-            $sql = "left join documents on documents.receiver_id = admins.user_id and documents.type_option = :salary_type_option
+            $sql = "left join documents on documents.receiver_id = admins.user_id and documents.type_option = :salary_type_option and documents.active = '1' 
             left join salaries on salaries.document_id = documents.document_id 
             
             left join salary_sheets on salary_sheets.id = salaries.reference_document_id and salary_sheets.start_date >= :start_date and salary_sheets.end_date <= :end_date
@@ -135,11 +135,11 @@ class SalaryGenerate
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
             left join user_institutes on user_institutes.user_id = admins.user_id 
-            where admins.id > :initial
+            where admins.active = :active
             ";
 
             $sql_data = array(
-                ":initial" => 0,
+                ":active" => 1,
                 ":salary_type_option" => 63,
                 ":start_date" => $this->start_date,
                 ":end_date" => $this->end_date,

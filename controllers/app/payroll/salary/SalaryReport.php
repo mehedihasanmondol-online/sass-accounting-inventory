@@ -141,11 +141,11 @@ class SalaryReport
             left join tags as designation_tag on designation_tag.id = admins.designation 
             
             left join profiles on profiles.user_id = admins.user_id 
-            where admins.id > :initial
+            where documents.active != :delete
             ";
 
             $sql_data = array(
-                ":initial" => 0,
+                ":delete" => 2,
             );
 
             if ($this->designation_id){

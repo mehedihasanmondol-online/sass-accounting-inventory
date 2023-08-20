@@ -165,3 +165,11 @@ class SalaryReportListView extends Salary {
 }
 
 
+class SalaryExistView extends Salary {
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $start_date = "salary_sheets.start_date";
+    public $end_date = "salary_sheets.end_date";
+
+}
+
