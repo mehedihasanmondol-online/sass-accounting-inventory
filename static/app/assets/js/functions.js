@@ -5735,7 +5735,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
         create: create,
         plugins,
-        searchField:["label",'name','type','group_name'],
+        searchField:["label",'name','type','group_name','code'],
         optgroupField:"group_name",
         onChange:function(value){
             default_options.onChange(value,this);

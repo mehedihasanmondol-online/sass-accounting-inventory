@@ -36,6 +36,7 @@ trait BranchTrait{
     public $longitude = "";
     public $division = "";
     public $district = "";
+    public $code = "";
 }
 
 class Branch{
@@ -75,6 +76,7 @@ class BranchView extends Branch {
        $this->latitude = "branches.latitude";
        $this->division = "branches.division";
        $this->district = "branches.district";
+       $this->code = "branches.code";
 
     }
 }
@@ -90,6 +92,7 @@ class BranchListView extends Branch {
        $this->type = "branches.type";
        $this->active = "branches.active";
        $this->address = "branches.address";
+       $this->code = "branches.code";
 
     }
 }

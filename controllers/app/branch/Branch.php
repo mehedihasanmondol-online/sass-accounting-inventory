@@ -400,8 +400,18 @@ class Branch
         }
 
         if ($search_keyword){
-            $sql .= " and (branches.name like :name) ";
+            $more_like = "";
+            if ($bd_geo_initiated){
+                $more_like .= " or divisions.name like :division_name ";
+                $more_like .= " or districts.name like :district_name ";
+                $data[':division_name'] = "%".$search_keyword."%";
+                $data[':district_name'] = "%".$search_keyword."%";
+            }
+            $sql .= " and (branches.name like :name  or branches.code like :code $more_like ) ";
             $data[':name'] = "%".$search_keyword."%";
+            $data[':code'] = "%".$search_keyword."%";
+
+
         }
 
         if ($branch_ids){
@@ -752,6 +762,7 @@ class Branch
         $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->incharge_person;
         $this->division = $_REQUEST['division'] ?? $this->division;
         $this->district = $_REQUEST['district'] ?? $this->district;
+        $this->code = $_REQUEST['code'] ?? $this->code;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

@@ -41,7 +41,9 @@
                         <img class="md-card-head-avatar" data-ng-src="((branch.logo))" alt="((branch.name))"/>
                     </div>
                     <h3 class="md-card-head-text uk-text-center">
-                        ((branch.name))   <span class="uk-text-truncate">((branch.member_id))</span>
+                        ((branch.name))
+                        <span class="uk-text-truncate" ng-if="!basic_info.software_info.payroll">((branch.member_id))</span>
+                        <span class="uk-text-truncate" ng-if="basic_info.software_info.payroll">((branch.code))</span>
                     </h3>
                     </a>
                 </div>
