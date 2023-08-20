@@ -708,13 +708,16 @@ class Salary
 
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $save_salary_sheet = $this->save_salary_sheet();
-                if (!$save_salary_sheet->status){
-                    $debugger_instance->merge_issues_from_other($save_salary_sheet);
+                if (!$this->reference_document_id){
+                    $save_salary_sheet = $this->save_salary_sheet();
+                    if (!$save_salary_sheet->status){
+                        $debugger_instance->merge_issues_from_other($save_salary_sheet);
+                    }
+                    else{
+                        $this->reference_document_id = $save_salary_sheet->data['id'];
+                    }
                 }
-                else{
-                    $this->reference_document_id = $save_salary_sheet->data['id'];
-                }
+
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);

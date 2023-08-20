@@ -232,7 +232,7 @@ class SalaryGenerate
         }
 
 
-        return (new SalarySheet($this->assistant->crud->connection))->add();
+        return (new SalarySheet($this->assistant->crud->connection))->add(count($this->user_ids));
     }
 
     public function generate_salaries(){

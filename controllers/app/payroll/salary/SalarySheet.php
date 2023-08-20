@@ -102,7 +102,7 @@ class SalarySheet
 
     }
 
-    public function add(){
+    public function add($total_profile=1){
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
@@ -114,6 +114,7 @@ class SalarySheet
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+            $this->total_profiles = $total_profile;
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }

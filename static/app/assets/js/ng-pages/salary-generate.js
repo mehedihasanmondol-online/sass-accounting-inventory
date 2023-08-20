@@ -24,7 +24,43 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                             $scope.end_date = response.end_date;
                             $scope.report_info = response.report_info;
                             $scope.print_time = response.print_time;
+
+                            $(".mark-all [data-md-icheck]").on('ifChecked', function(event){
+
+                                $('.mark-checkbox [data-md-icheck]').each(function () {
+                                    $(this).iCheck("check");
+                                })
+
+                            });
+                            $(".mark-all [data-md-icheck]").on('ifUnchecked', function(event){
+                                $('.mark-checkbox [data-md-icheck]').each(function () {
+                                    $(this).iCheck("uncheck");
+                                })
+                            });
+
+
                             Models.load_data_by_scroll(response.data,$rootScope,function () {
+                                $('.mark-checkbox [data-md-icheck]').each(function () {
+                                    $(this).on('ifChanged', function(event){
+                                        let total_checked = 0;
+
+                                        $(".salary-generate-table tr").each(function () {
+                                            if ($(this).find('.mark-checkbox [data-md-icheck]').prop("checked")) {
+                                                total_checked++;
+                                            }
+                                        });
+
+                                        if ($('.mark-checkbox [data-md-icheck]').length === total_checked){
+                                            if (!$(".mark-all [data-md-icheck]").prop("checked")){
+                                                $(".mark-all [data-md-icheck]").iCheck('check');
+                                            }
+                                        }
+                                        else if(!total_checked){
+                                            $(".mark-all [data-md-icheck]").iCheck('uncheck');
+                                        }
+
+                                    });
+                                });
 
                             });
 
@@ -201,11 +237,20 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                         }
                     });
 
-                    $timeout(function () {
-                        altair_uikit.reinitialize_grid_margin();
-                    });
+
+
+
 
                     Models.init_requirement();
+
+                    $timeout(function () {
+                        altair_uikit.reinitialize_grid_margin();
+
+
+                    });
+
+
+
 
                 });
 
