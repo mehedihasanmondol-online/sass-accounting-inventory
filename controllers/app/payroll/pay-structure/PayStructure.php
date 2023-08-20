@@ -433,6 +433,10 @@ class PayStructure
         $this->user_id = $_REQUEST['user_id'] ?? $this->user_id;
         $this->time = $this->assistant->time->current_time_stamp();
 
+        if ($this->user_id){
+            $this->visibility = 0;
+        }
+
 
         return true;
     }

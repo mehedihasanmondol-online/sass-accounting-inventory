@@ -53,9 +53,6 @@ class AttendanceView extends Attendance {
 
 class AttendanceReportView extends Attendance {
     public $date = "date(attendance.time) as date";
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
-
     public function __construct()
     {
         $this->id = "attendance.id";
@@ -64,6 +61,11 @@ class AttendanceReportView extends Attendance {
         $this->event_type = "attendance.event_type";
 
     }
+}
+class AttendanceReportWithInOutTimeView extends AttendanceReportView {
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
+
 }
 
 class AttendanceDataTableView extends Attendance {

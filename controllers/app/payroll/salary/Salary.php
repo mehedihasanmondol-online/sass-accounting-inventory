@@ -29,6 +29,7 @@ class Salary
     public $start_date = "";
     public $end_date = "";
     public $pay_structure_id = "";
+    public $service_hour = 0;
 
     public function __construct($connection = null)
     {
@@ -356,7 +357,6 @@ class Salary
         $array_instance = new ArrayAction();
         $number_instance = $this->assistant->number;
         /// bonus calculation
-        $current_time = $this->assistant->time->current_time_stamp();
         $rule_of_bonus = array();
 
         $total_late = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
@@ -364,6 +364,7 @@ class Salary
             "end_date" => $this->end_date,
             "event_type" => "late",
             "user_id" => $this->receiver_id,
+            "in_out_time" => 0,
         ),true);
         $result['total_late'] = $total_late;
 
@@ -433,7 +434,6 @@ class Salary
         $array_instance = new ArrayAction();
         $number_instance = $this->assistant->number;
         /// bonus calculation
-        $current_time = $this->assistant->time->current_time_stamp();
         $rule_of_bonus = array();
 
         $total_early = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
@@ -441,6 +441,7 @@ class Salary
             "end_date" => $this->end_date,
             "event_type" => "early",
             "user_id" => $this->receiver_id,
+            "in_out_time" => 0,
         ),true);
         $result['total_early_out'] = $total_early;
 
@@ -500,11 +501,110 @@ class Salary
         }
         return $result;
     }
+    public function over_time_calculation($rules,$rule_category,$basic_salary){
+        $result = array(
+            'bonus_id' => 0,
+            'bonus_quantity' => 0,
+            'bonus_amount' => 0,
+            'total_over_time' => 0,
+        );
+        $array_instance = new ArrayAction();
+        $number_instance = $this->assistant->number;
+        /// bonus calculation
+        $rule_of_bonus = array();
+
+        $over_times = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
+            "start_date" => $this->start_date,
+            "end_date" => $this->end_date,
+            "event_type" => "present",
+            "user_id" => $this->receiver_id,
+        ));
+
+
+
+        $total_over_time = 0;
+        foreach ($over_times as $over_time){
+            if ($over_time['in_time'] and $over_time['out_time']){
+                $hours = $this->assistant->time->date_difference($over_time['in_time'],$over_time['out_time'],"%H");
+                $minutes = $this->assistant->time->date_difference($over_time['in_time'],$over_time['out_time'],"%i");
+                if($this->assistant->number->is_divisional($minutes,60)){
+                    $hours += round($minutes / 60);
+                }
+
+                if ($hours > $this->service_hour){
+                    $over_time_hour = $hours - $this->service_hour;
+                    if ($over_time_hour > 0){
+                        $total_over_time += $over_time_hour;
+                    }
+                }
+
+
+            }
+        }
+
+
+        $result['total_over_time'] = $total_over_time;
+
+        if ($rules){
+            if ($rule_category == "manual"){
+                $rules = $array_instance->aasort_by_order($rules,"sale_quantity","desc");
+
+                foreach ($rules as $rule){
+                    if ($rule['sale_quantity'] <= $total_over_time){
+                        $rule_of_bonus = $rule;
+                        break;
+                    }
+                }
+            }
+            else{
+                $rule_of_bonus = $rules[0];
+            }
+        }
+
+        $salary_per_hour = ($basic_salary / 30) / 24;
+
+        if ($rule_of_bonus){
+            $result['bonus_id'] = $rule_of_bonus['id'];
+
+            if ($rule_of_bonus['bonus_category'] == "ratio"){
+                $number_of_stage = 0;
+                $depend_on_amount = $rule_of_bonus['sale_quantity'];
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($number_instance->is_divisional($total_over_time,$depend_on_amount)){
+                    $number_of_stage = floor($total_over_time / $depend_on_amount);
+                }
+
+                if ($bonus_type == "quantity"){
+
+                    $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($salary_per_hour));
+                }
+                else{
+                    $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
+                }
+
+            }
+            else{
+                $bonus_type = $rule_of_bonus['bonus_type'];
+
+                if ($bonus_type == "quantity"){
+                    $result['bonus_quantity'] = $rule_of_bonus['amount'];
+                    $result['bonus_amount'] = $result['bonus_quantity'] * ($this->assistant->number->amount($salary_per_hour));
+                }
+                else{
+                    $result['bonus_amount'] = $rule_of_bonus['amount'];
+                }
+            }
+        }
+        return $result;
+    }
 
     public function form_item_data_collection(){
         $pay_structure = new PayStructure($this->assistant->crud->connection);
         $pay_structure->update_properties($this->pay_structure_id);
 
+        $this->service_hour = $pay_structure->service_hour;
 
         $gross_total = 0;
         $manual_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
@@ -570,6 +670,20 @@ class Salary
             );
             $gross_total += $early_out_pay_off;
         }
+
+        if ($pay_structure->over_time_pay_off_rule_status) {
+            // early out pay off
+            $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
+            $over_time_pay_off_calculation = $this->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
+
+            $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
+            $this->items[] = array(
+                "description" => "Over time - " . $over_time_pay_off_calculation['total_over_time'] . " hour ",
+                "amount" => $over_time_pay_off
+            );
+            $gross_total += $over_time_pay_off;
+        }
+
 
 
 

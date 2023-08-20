@@ -81,6 +81,7 @@ class Attendance
         $start_date = $requirement['start_date'] ?? '';
         $end_date = $requirement['end_date'] ?? '';
         $event_type = $requirement['event_type'] ?? '';
+        $in_out_time = $requirement['in_out_time'] ?? 1;
         $institute_id = $requirement['institute_id'] ?? '';
         $area_ids = $requirement['area_ids'] ?? '';
         $user_type = $requirement['user_type'] ?? '';
@@ -157,7 +158,13 @@ class Attendance
             return $this->assistant->crud->data_counter("attendance",$sql,$data);
         }
         else{
-            $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportView());
+            if ($in_out_time){
+                $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportWithInOutTimeView());
+            }
+            else{
+                $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportView());
+
+            }
 
             return $this->assistant->crud->retriever("attendance",$columns,$sql,$data,true);
         }
