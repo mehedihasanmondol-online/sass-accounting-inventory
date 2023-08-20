@@ -22,6 +22,7 @@ trait SalarySheetTrait
     public $time = "";
     public $active = "";
     public $process_status = "";
+    public $branch_id = "";
 
 }
 
@@ -70,4 +71,18 @@ class SalarySheetDataTableView extends SalarySheet {
         $this->active = "salary_sheets.active";
         $this->time = "salary_sheets.time";
     }
+}
+
+class SalarySheetReportView extends SalarySheet {
+
+    public function __construct()
+    {
+        $this->start_date = "salary_sheets.start_date";
+        $this->end_date = "salary_sheets.end_date";
+        $this->time = "salary_sheets.time";
+        $this->time_frame = "salary_sheets.time_frame";
+        $this->total_profiles = "salary_sheets.total_profiles";
+        $this->member_id = "salary_sheets.member_id";
+    }
+
 }

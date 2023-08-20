@@ -2316,6 +2316,10 @@
         function salary_generate_list($export=false){
             return (new SalaryGenerate())->get_report($export)->conclusion();
         }
+        function salary_sheet_report($export=false){
+            return (new SalarySheet())->get_report($export)->conclusion();
+        }
+
 
         function purchase_tracking_report($export=false){
             return (new PurchaseTrackingReport())->get_report($export)->conclusion();

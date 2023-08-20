@@ -193,6 +193,7 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                                 });
 
                                 instance.setValue(Models.logged_branch_id($rootScope));
+                                $scope.update_report();
                             }
                         });
 
@@ -200,7 +201,7 @@ app.register.controller("salary_generate",['$scope','$http','$rootScope','servic
                             element:".admin-selectize",
                             controller_type:'admin',
                             onInitialize:function () {
-                                $scope.update_report();
+
                             }
                         });
 
