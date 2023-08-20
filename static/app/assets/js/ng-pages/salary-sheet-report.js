@@ -114,7 +114,7 @@ app.register.controller("salary_sheet_report",['$scope','$http','$rootScope','se
                     let other = {
                         form_name:".report-form"
                     };
-                    Models.request_sender($http,"get","salary_generate_list",function (response) {
+                    Models.request_sender($http,"get","salary_sheet_report",function (response) {
                         if (response.status){
                             Models.file_downloader($http,response,function () {
 
@@ -124,21 +124,6 @@ app.register.controller("salary_sheet_report",['$scope','$http','$rootScope','se
 
                 };
 
-                $scope.salary_generate = function(){
-                    let other = {
-                        form_name:".report-form",
-                        form_data_objects:[
-                            new FormData($(".salary-generate-form")[0])
-                        ]
-                    };
-                    Models.request_sender($http,"post","bulk_salary_generate",function (response) {
-                        if (response.status){
-                            Models.add_action(response);
-                            $scope.update_report();
-                        }
-                    },[true],other);
-
-                };
 
 
                 Models.request_sender($http,"get","admin_dates",function (response) {

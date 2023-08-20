@@ -147,3 +147,21 @@ class SalaryGenerateListView extends Salary {
     public $salary_generated = "case when salaries.id is null then 0 else 1 end as salary_generated";
 
 }
+
+
+class SalaryReportListView extends Salary {
+    public $designation_id = "designation_tag.tag as designation";
+    public $name = "profiles.name as user_name";
+    public $user_id = "profiles.user_id";
+    public $start_date = "salary_sheets.start_date";
+    public $end_date = "salary_sheets.end_date";
+    public $salary_sheet_id = "salary_sheets.member_id as salary_sheet_id";
+    public $payment_status = "documents.payment_status";
+    public $time = "documents.time";
+    public function __construct()
+    {
+        $this->document_id = "salaries.document_id";
+    }
+}
+
+

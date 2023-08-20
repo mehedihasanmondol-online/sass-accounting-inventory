@@ -306,6 +306,7 @@ var urls = {
     admin_pay_structure:{"url":"/admin-pay-structure/:user_id/:id","page":"admin-pay-structure","controllers":["edit-pay-structure-template","admin-pay-structure"]},
     salary_generate:{"url":"/salary-generate","page":"salary-generate"},
     salary_sheet_report:{"url":"/salary-sheet-report","page":"salary-sheet-report"},
+    salary_report:{"url":"/salary-report/:salary_sheet_id?","page":"salary-report"},
 };
 
 

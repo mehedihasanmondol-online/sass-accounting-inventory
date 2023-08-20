@@ -860,6 +860,61 @@ class Salary
         return $debugger_instance;
     }
 
+    public function salary_payment($document_id){
+        $debugger = new Debugger();
+        try{
+            $this->update_properties($document_id);
+
+            $document_instance = new Document($this->assistant->crud->connection);
+            $document_instance->update_properties($document_id);
+            $_REQUEST['amount'] = $this->get_net_payable_amount();
+            $payment = (new Payment())->add();
+            if (!$payment->status){
+                $debugger->merge_issues_from_other($payment);
+            }
+            else{
+                $debugger->status = 1;
+                $debugger->add_message("Payment done");
+            }
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+    public function bulk_salary_payment(){
+        $debugger = new Debugger();
+        try{
+            $document_ids = $_REQUEST['document_ids'] ?? array();
+
+            foreach ($document_ids as $document_id){
+                $this->update_properties($document_id);
+                $_REQUEST['amount'] = $this->get_net_payable_amount();
+                $_REQUEST['document_id'] = $document_id;
+                $payment = (new Payment())->add();
+                if (!$payment->status){
+                    $debugger->merge_issues_from_other($payment);
+                    return $debugger;
+                }
+
+            }
+
+            if (!$debugger->issue_found()){
+                $debugger->add_message("All payment done");
+                $debugger->status = 1;
+
+            }
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
     public function delete($document_id){
         $debugger = new Debugger();
         try{

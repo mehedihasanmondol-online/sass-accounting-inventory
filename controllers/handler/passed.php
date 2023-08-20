@@ -330,6 +330,14 @@
         public function payment(){
             return (new Payment())->add()->conclusion();
         }
+        public function salary_payment($document_id){
+            return (new Salary())->salary_payment($document_id)->conclusion();
+        }
+        public function bulk_salary_payment(){
+            return (new Salary())->bulk_salary_payment()->conclusion();
+        }
+
+
         public function bank_balance_increment(){
             return (new BankCashBalanceIncrement())->balance_increment()->conclusion();
         }
