@@ -1008,12 +1008,15 @@ class Salary
 
     public function salary_payment($document_id){
         $debugger = new Debugger();
+        $original_branch_id = $this->assistant->client->logged_branch_id();
         try{
             $this->update_properties($document_id);
 
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($document_id);
             $_REQUEST['amount'] = $this->get_net_payable_amount();
+
+            $this->assistant->client->set_logged_branch($document_instance->branch_id);
             $payment = (new Payment())->add();
             if (!$payment->status){
                 $debugger->merge_issues_from_other($payment);
@@ -1027,18 +1030,27 @@ class Salary
             $debugger->add_error($exception->getMessage());
         }
 
+        $this->assistant->client->set_logged_branch($original_branch_id);
+
         return $debugger;
     }
 
     public function bulk_salary_payment(){
         $debugger = new Debugger();
+        $original_branch_id = $this->assistant->client->logged_branch_id();
         try{
             $document_ids = $_REQUEST['document_ids'] ?? array();
 
+            $document_instance = new Document($this->assistant->crud->connection);
+
             foreach ($document_ids as $document_id){
                 $this->update_properties($document_id);
+
+                $document_instance->update_properties($document_id);
                 $_REQUEST['amount'] = $this->get_net_payable_amount();
                 $_REQUEST['document_id'] = $document_id;
+
+                $this->assistant->client->set_logged_branch($document_instance->branch_id);
                 $payment = (new Payment())->add();
                 if (!$payment->status){
                     $debugger->merge_issues_from_other($payment);
@@ -1057,6 +1069,7 @@ class Salary
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
         }
+        $this->assistant->client->set_logged_branch($original_branch_id);
 
         return $debugger;
     }
