@@ -2,11 +2,12 @@
 app.register.controller("salary_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
-    $scope.page_title = "Salary generate";
+    $scope.page_title = "Salary report";
     let visible_columns = [];
 
     let loaded = 0;
     $scope.default_bank_id = "";
+    $scope.salary_sheet_id = $routeParams.salary_sheet_id || "";
     Models.script_load("static/app/assets/js/ng-functions/sale-calculation.js",function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {
@@ -230,7 +231,13 @@ app.register.controller("salary_report",['$scope','$http','$rootScope','service'
                                         value:"",
                                     });
 
-                                    instance.setValue(Models.logged_branch_id($rootScope));
+                                    if (!$scope.salary_sheet_id){
+                                        instance.setValue(Models.logged_branch_id($rootScope));
+                                    }
+                                    else{
+                                        instance.setValue("");
+                                    }
+
                                     $scope.update_report();
                                 }
                             });

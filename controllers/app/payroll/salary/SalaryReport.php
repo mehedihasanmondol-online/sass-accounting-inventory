@@ -17,7 +17,7 @@ class SalaryReport
     public $branch_id = "";
     public $status = "";
     public $user_ids = array();
-    public $salary_sheet_id = 0;
+    public $salary_sheet_id = "";
 
     public function __construct($connection = null)
     {
@@ -56,6 +56,7 @@ class SalaryReport
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
 
         return true;
     }
@@ -103,6 +104,11 @@ class SalaryReport
                 $report_info .= "<p>Status: ".(new StringAction())->readable_text($this->status);
                 $report_info_array[] = "status: ".(new StringAction())->readable_text($this->status);
             }
+            if ($this->salary_sheet_id){
+                $report_info .= "<p>SS ID: ".$this->salary_sheet_id."</p>";
+                $report_info_array[] = "SS ID: ".$this->salary_sheet_id;
+            }
+
 
 
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
@@ -146,6 +152,11 @@ class SalaryReport
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
             }
+            if ($this->salary_sheet_id){
+                $sql .= " and salary_sheets.member_id = :salary_sheet_id";
+                $sql_data[':salary_sheet_id'] = $this->salary_sheet_id;
+            }
+
 
             if ($this->branch_id){
                 $sql .= " and documents.branch_id = :branch_id";
