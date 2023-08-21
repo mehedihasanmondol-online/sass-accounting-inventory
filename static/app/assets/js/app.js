@@ -307,6 +307,7 @@ var urls = {
     salary_generate:{"url":"/salary-generate","page":"salary-generate"},
     salary_sheet_report:{"url":"/salary-sheet-report","page":"salary-sheet-report"},
     salary_report:{"url":"/salary-report/:salary_sheet_id?","page":"salary-report"},
+    download_zkt_middleware:{"url":"/zkt-middleware-download","page":"zkt-middleware-download"},
 };
 
 

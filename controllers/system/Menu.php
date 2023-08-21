@@ -346,7 +346,6 @@ class Menu
 
 
 
-
         // settings wise menu
         $setting_instance->update_property();
         $setting_instance->update_engagement_property();
@@ -2681,6 +2680,23 @@ class Menu
             );
 
         }
+
+
+        if ($setting_instance->payroll){
+            $list[] = array(
+                "id" => 290,
+                "menu_name" => "Download ZKT Middleware",
+                "parent_id" => 1,
+                "link" => "zkt-middleware-download",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            );
+
+        }
+
 
 
 
