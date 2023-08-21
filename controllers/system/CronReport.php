@@ -93,6 +93,19 @@ class CronReport
                 )
 
             ),
+            array(
+                "name" => 'Calendar event maker',
+                "label" => 'event_maker',
+                "icon" => "<i class='material-icons'>add_alarm</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/event-maker.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "wday" => "*",
+                    "hour" => 1,
+                    "minute" => 1
+                )
+
+            ),
 //
 //            array(
 //                "name" => 'Cron test',
@@ -126,6 +139,28 @@ class CronReport
         $this->id = $this->assistant->crud->last_insert_id();
         return $result;
     }
+    public function generate_shift_time_cron_type(){
+        $server_domain = $this->assistant->client->main_domain();
+        $shift_times = (new ShiftSetting($this->assistant->crud->connection))->shift_times_for_cron();
+
+        foreach ($shift_times as $shift_time){
+            $cron_type_label = "shift_time_".$shift_time['day_of_week']."_".$shift_time['out_to_scan_time'];
+            $this->add_cron_type("Shift time - ".$shift_time['day_string']." - ".date("h:i A", strtotime($shift_time['out_to_scan_time'])),$cron_type_label,"<i class='material-icons'>access_time</i>",
+                'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/shift-time-scheduler.php domain='.$this->assistant->client->main_domain().' shift_id='.$shift_time['shift_id'].' day_of_week='.$shift_time['day_of_week'],
+                array(
+                    "day" => "*",
+                    "wday" => $shift_time['day_of_week'],
+                    "hour" => date("H", strtotime($shift_time['out_to_scan_time'])),
+                    "minute" => date("i", strtotime($shift_time['out_to_scan_time']))
+                )
+            );
+
+        }
+
+
+
+
+    }
     public function add_cron_type($name,$label,$icon,$command,$time){
 
         $cron_time = date("Y-m-d ").str_pad($time['hour'],2,0,STR_PAD_LEFT).":".str_pad($time['minute'],2,0,STR_PAD_LEFT).":00";
@@ -150,6 +185,12 @@ class CronReport
             "label" => $cron_type
         ));
 
+        if (!$cron_info){
+            $this->generate_shift_time_cron_type();
+            $cron_info = $array_instance->query_in_array($this->cron_types,array(
+                "label" => $cron_type
+            ));
+        }
         if ($cron_info and (new Server())->is_online_host()){
             $cron_list = $cron_manager->cron_list();
             if ($array_instance->query_in_array($cron_list,array("CMD" => $cron_info['command']))){
@@ -259,6 +300,13 @@ class CronReport
             $cron_info = $array_instance->query_in_array($this->cron_types,array(
                 "label" => $type
             ));
+
+            if (!$cron_info){
+                $this->generate_shift_time_cron_type();
+                $cron_info = $array_instance->query_in_array($this->cron_types,array(
+                    "label" => $type
+                ));
+            }
 
             if ($cron_info){
                 $cron_manager = new ServerManagement();

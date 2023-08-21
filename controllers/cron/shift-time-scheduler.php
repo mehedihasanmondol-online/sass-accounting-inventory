@@ -15,7 +15,7 @@ $debugger = new Debugger();
 
 $shift_id = 0;
 if (isset($argv)){
-    parse_str($argv[1] ?? '',$params);
+    parse_str($argv[2] ?? '',$params);
     $shift_id=$params['shift_id'] ?? 0;
 }
 

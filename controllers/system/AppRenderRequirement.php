@@ -204,7 +204,12 @@ class AppRenderRequirement
 
         $this->last_activate_branch = $this->logged_branch_id;
         $this->document_status_list = (new DocumentStatusDefinition())->get_status_list();
-        $this->cron_types = (new CronReport($this->assistant->crud->connection))->cron_types;
+        $cron_instance = new CronReport($this->assistant->crud->connection);
+        if ($setting_instance->payroll){
+            $cron_instance->generate_shift_time_cron_type();
+        }
+
+        $this->cron_types = $cron_instance->cron_types;
 
         $this->access_page_components = (new PageComponent($this->assistant->crud->connection))->get_components();
 
