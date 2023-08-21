@@ -89,7 +89,7 @@
         Monthly attendance <i class="material-icons md-icon">call_made</i>
     </a>
     {{else}}
-    <a class="uk-display-inline-block uk-margin-large-left" href="monthly-attendance-report/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}/time{{/ifCond}}{{#ifCond user_id '==' ''}}/0/time{{/ifCond}}">
+    <a class="uk-display-inline-block uk-margin-large-left uk-float-right" href="monthly-attendance-report/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}/time{{/ifCond}}{{#ifCond user_id '==' ''}}/0/time{{/ifCond}}">
         Monthly attendance with time  <i class="material-icons md-icon">call_made</i>
     </a>
     {{/if}}

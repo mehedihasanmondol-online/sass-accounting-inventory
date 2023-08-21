@@ -2145,7 +2145,7 @@ footer li a {
 	min-width: 150px;
 }
 .month-chooser {
-	min-width: 200px;
+	min-width: 100px;
 }
 .monthly-attendance-table td, .monthly-attendance-table th {
 	border: 1px solid #ddd;

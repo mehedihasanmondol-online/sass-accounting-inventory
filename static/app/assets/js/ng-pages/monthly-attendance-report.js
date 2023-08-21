@@ -274,9 +274,9 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
                                             }
                                         });
 
-                                        if ($scope.institute_id){
-                                            $(".institute-chooser").addClass("uk-hidden");
-                                        }
+                                        // if ($scope.institute_id){
+                                        //     $(".institute-chooser").addClass("uk-hidden");
+                                        // }
 
 
 
