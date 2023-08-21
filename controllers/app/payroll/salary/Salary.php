@@ -635,6 +635,8 @@ class Salary
 
         $this->service_hour = $pay_structure->service_hour;
 
+        $salary_per_day = $pay_structure->basic_amount / 30;
+
         $gross_total = 0;
         $manual_items = (new ArrayAction())->query_in_array($pay_structure->items,array(
             "cost_type" => "manual"
@@ -647,15 +649,39 @@ class Salary
             "cost_type" => "gross"
         ),true);
 
+        $date_difference = $this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") + 1;
 
-        $this->items[] = array(
-            "description" => "Basic",
-            "amount" => $pay_structure->basic_amount
-        );
+        if ($date_difference > 31){
+            throw new Exception("Salary not allow upto 31 days at a time!");
+        }
+
+        $monthly_salary = 0;
+        if ($date_difference >= 28){
+            $monthly_salary = 1;
+        }
+
+        if ($monthly_salary){
+            $this->items[] = array(
+                "description" => "Basic",
+                "amount" => $pay_structure->basic_amount
+            );
+        }
+        else{
+            $this->items[] = array(
+                "description" => "Basic",
+                "amount" => $date_difference * $salary_per_day
+            );
+        }
+
 
         $gross_total += $pay_structure->basic_amount;
 
         foreach ($manual_items as $item){
+
+            if (!$monthly_salary){
+                $item['amount'] = $item['amount'] / 30 * $date_difference;
+            }
+
             $amount = $item['calculation_type'] == 'positive' ?  $item['amount'] : $this->assistant->number->negative_number($item['amount']);
             $this->items[] = array(
                 "description" => $item['service_title'],
@@ -665,7 +691,7 @@ class Salary
         }
 
         foreach ($basic_items as $item){
-            $amount = $this->assistant->number->amount(($pay_structure->basic_amount * $item['amount'])/100);
+            $amount = $this->assistant->number->amount((($monthly_salary ? $pay_structure->basic_amount : $salary_per_day * $date_difference) * $item['amount'])/100);
             $amount = $item['calculation_type'] == 'positive' ? $amount   : $this->assistant->number->negative_number($amount);
             $this->items[] = array(
                 "description" => $item['service_title']." basic ".$item['amount']."%",
