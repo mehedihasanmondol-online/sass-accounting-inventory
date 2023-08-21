@@ -30,7 +30,7 @@ class ImportBDGeoCodes extends Connection
         foreach ($this->tables as $table){
 
             $dump
-                ->file(PROJECT_ROOT."controllers/packages/other/bangladesh-geocode/".$table."/".$table.".sql")
+                ->file(PROJECT_ROOT."controllers/packages/other/bangladesh-geocodes/".$table."/".$table.".sql")
                 ->dsn("$this->db_engine:dbname=$this->name_of_db;host=$this->host_of_db")
                 ->user($this->name_of_db_user)
                 ->pass($this->password_of_user)
