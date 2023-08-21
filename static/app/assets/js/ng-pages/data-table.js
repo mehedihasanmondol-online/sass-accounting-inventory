@@ -3093,6 +3093,50 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     }
 
 
+                                    if (page_name === 'attendance-report'){
+                                        let button_container = table.buttons().container();
+                                        let institute_select_element = $(".attendance-date-option-template").html();
+                                        if (institute_select_element !== undefined){
+                                            button_container.append( Models.compiler(institute_select_element,{
+                                                date:moment().format("YYYY-MM-DD"),
+                                                institute_id:$routeParams.institute_id || '',
+                                                user_id:$routeParams.user_id || '',
+                                                user_type:$routeParams.user_type || '',
+                                            }) );
+
+                                            $('.attendance-date').change(function () {
+                                                let that = this;
+                                                $scope.$applyAsync(function () {
+                                                    $scope.query_data.date = $(that).val();
+                                                    table.draw();
+
+                                                });
+                                            });
+
+                                            $(".report-institute-selectize-area").removeClass("uk-hidden");
+
+                                            Models.branch_finder($http,$rootScope,{
+                                                element:".report-institute-selectize",
+                                                onInitialize:function(instance){
+                                                    instance.setValue($routeParams.institute_id,"silent");
+                                                },
+                                                onChange:function (value) {
+                                                    $scope.$applyAsync(function () {
+                                                        $location.path("attendance-report/"+$routeParams.user_type+"/"+(value || 0 ));
+
+                                                    });
+
+                                                }
+                                            });
+
+
+
+
+
+                                        }
+                                    }
+
+
                                     if (page_name === "product-sections"){
                                         let button_template = $(".sorting-link").html();
                                         if (button_template !== undefined) {

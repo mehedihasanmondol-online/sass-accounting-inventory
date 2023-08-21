@@ -2150,3 +2150,10 @@ footer li a {
 .monthly-attendance-table td, .monthly-attendance-table th {
 	border: 1px solid #ddd;
 }
+
+
+
+.report-institute-selectize-area {
+	min-width: 200px;
+	vertical-align: top;
+}

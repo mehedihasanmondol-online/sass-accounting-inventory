@@ -5842,6 +5842,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
                 }
 
+                if (data.code !== ""){
+                    template += " - "+data.code+" ";
+                }
+
 
                 template += '</span>';
                 template += '</div>';
@@ -5854,7 +5858,9 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                 if (default_options.address_view){
                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
                 }
-
+                if (data.code !== ""){
+                    template += " - "+data.code+" ";
+                }
 
                 template += '</span>';
                 template += '</div>';

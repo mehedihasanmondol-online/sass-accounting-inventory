@@ -1901,6 +1901,37 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 288,
+                "menu_name" => "Attendance",
+                "parent_id" => 105,
+                "link" => "attendance-report/admin/".$this->assistant->client->logged_branch_id(),
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 289,
+                "menu_name" => "Monthly attendance",
+                "parent_id" => 105,
+                "link" => "monthly-attendance-report/admin/".$this->assistant->client->logged_branch_id(),
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+
+
+            array(
                 "id" => 280,
                 "menu_name" => "Payroll",
                 "parent_id" => 0,

@@ -47,6 +47,11 @@ class Branch
             "label" => "project",
             "name" => "Project",
         ),
+        array(
+            "label" => "outlet",
+            "name" => "Outlet",
+        ),
+
 
 
     );

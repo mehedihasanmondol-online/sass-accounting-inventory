@@ -94,6 +94,7 @@ class IdInformation
             "referrer" =>"035",
             "project" =>"036",
             "salary_sheet" =>"037",
+            "outlet" =>"038",
         );
         if ($type){
             if (isset($data[$type])){
@@ -215,6 +216,7 @@ class IdInformation
             "auditor" =>"ADR",
             "referrer" =>"REF",
             "salary_sheet" =>"SS",
+            "outlet" =>"OT",
 
         );
 

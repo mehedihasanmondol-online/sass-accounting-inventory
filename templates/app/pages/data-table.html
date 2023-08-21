@@ -797,6 +797,28 @@
     </script>
 
 
+    <script type="attendance-date-option-template" class="attendance-date-option-template">
+        <div class="uk-display-inline-block uk-margin-large-left report-institute-selectize-area uk-hidden">
+            <select class="report-institute-selectize">
+                <option value="">Branch</option>
+            </select>
+        </div>
+
+        <div class="uk-display-inline-block uk-margin-large-left">
+            <label>Date</label>
+            <input type="text" class="md-input attendance-date" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{date}}">
+        </div>
+
+
+        {{#ifCond institute_id '!==' '0'}}
+        <a class="uk-display-inline-block uk-margin-large-left" href="monthly-attendance-report/{{user_type}}/{{institute_id}}{{#ifCond user_id '!==' ''}}/{{user_id}}{{/ifCond}}">
+            Monthly attendance report <i class="material-icons md-icon">call_made</i>
+        </a>
+        {{/ifCond}}
+
+
+
+    </script>
 
     <script class="item-add-action-template" type="dataTableData">
         {{#if stock}}
