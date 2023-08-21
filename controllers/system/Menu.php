@@ -1054,6 +1054,20 @@ class Menu
                 "side_bar_view" => 1
             ),
 
+            array(
+                "id" => 280,
+                "menu_name" => "Payroll",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>payment</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
             array(
                 "id" => 179,
@@ -1945,20 +1959,7 @@ class Menu
 
 
 
-            array(
-                "id" => 280,
-                "menu_name" => "Payroll",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>payment</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
             array(
                 "id" => 281,
                 "menu_name" => "Application",
