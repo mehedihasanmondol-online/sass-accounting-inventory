@@ -34,4 +34,19 @@ app.register.controller("add_shift",['$scope','$http','$rootScope','service','$l
             }
         },[],other,$scope);
     };
+    $scope.copy_line = function (e) {
+        let current_line = $(e.target).closest(".time-line");
+        let next_line = current_line.next();
+
+        next_line.find(".in-time").val(current_line.find(".in-time").val());
+        next_line.find(".late-time").val(current_line.find(".late-time").val());
+        next_line.find(".in-from").val(current_line.find(".in-from").val());
+        next_line.find(".in-to").val(current_line.find(".in-to").val());
+        next_line.find(".out-time").val(current_line.find(".out-time").val());
+        next_line.find(".early-time").val(current_line.find(".early-time").val());
+        next_line.find(".out-from").val(current_line.find(".out-from").val());
+        next_line.find(".out-to").val(current_line.find(".out-to").val());
+        Models.update_inputs();
+
+    };
 }]);

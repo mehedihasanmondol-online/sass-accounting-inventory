@@ -1991,7 +1991,7 @@ class Menu
 
             array(
                 "id" => 279,
-                "menu_name" => "Shift",
+                "menu_name" => "Shift enrolment",
                 "parent_id" => 280,
                 "link" => "shifts",
                 "icon" => "",

@@ -5,67 +5,77 @@
             <form method="post" class="edit-shift" id="form" data-ng-submit="submit()">
                 <div class="md-card user_content">
                     <div class="parsley-row uk-margin-bottom">
-                        <label>Shift name</label>
+                        <label>Shift title</label>
                         <input class="md-input" type="text" name="name" required value="((shift.name))">
                     </div>
 
-                    <div class="" ng-repeat="time in shift.times">
+                    <div class="time-line" ng-repeat="time in shift.times">
                         <h3 class="heading_c">((time.day_string))</h3>
-                        <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
-                            <div class="uk-width-large-1-2 parsley-row">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-9-10">
+                                <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                                    <div class="uk-width-large-1-1 parsley-row">
 
-                                <div class="uk-grid "  data-uk-grid-margin>
-                                    <div class="uk-width-medium-1-10 parsley-row">
-                                        <h3 class="heading_c uk-margin-top">In</h3>
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>Time</label>
-                                        <input class="md-input" type="text" name="in_time[((time.day_of_week))]" value="((time.in_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>From</label>
-                                        <input class="md-input" type="text" name="in_from_scan_time[((time.day_of_week))]" value="((time.in_from_scan_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>To</label>
-                                        <input class="md-input" type="text" name="in_to_scan_time[((time.day_of_week))]" value="((time.in_to_scan_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>Late</label>
-                                        <input class="md-input" type="text" name="in_late[((time.day_of_week))]" value="((time.in_late))" required >
-                                    </div>
+                                        <div class="uk-grid "  data-uk-grid-margin>
+                                            <div class="uk-width-medium-1-10 parsley-row">
+                                                <h3 class="heading_c uk-margin-top">In</h3>
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Reporting time</label>
+                                                <input class="md-input in-time" type="text" name="in_time[((time.day_of_week))]" value="((time.in_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Late margin (minutes)</label>
+                                                <input class="md-input late-time" type="text" name="in_late[((time.day_of_week))]" value="((time.in_late))" required >
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Screening start</label>
+                                                <input class="md-input in-from" type="text" name="in_from_scan_time[((time.day_of_week))]" value="((time.in_from_scan_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Screening end</label>
+                                                <input class="md-input in-to" type="text" name="in_to_scan_time[((time.day_of_week))]" value="((time.in_to_scan_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
 
+
+
+                                        </div>
+                                    </div>
+                                    <div class="uk-width-large-1-1 parsley-row">
+
+                                        <div class="uk-grid "  data-uk-grid-margin>
+                                            <div class="uk-width-medium-1-10 parsley-row">
+                                                <h3 class="heading_c uk-margin-top">Out</h3>
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Reporting time</label>
+                                                <input class="md-input out-time" type="text" name="out_time[((time.day_of_week))]" value="((time.out_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Early margin (minutes)</label>
+                                                <input class="md-input early-time" type="text" name="out_early[((time.day_of_week))]" value="((time.out_early))" required >
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Screening start</label>
+                                                <input class="md-input out-from" type="text" name="out_from_scan_time[((time.day_of_week))]" value="((time.out_from_scan_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
+                                            <div class="uk-width-medium-2-10 parsley-row">
+                                                <label>Screening end</label>
+                                                <input class="md-input out-to" type="text" name="out_to_scan_time[((time.day_of_week))]" value="((time.out_to_scan_time))" required  data-uk-timepicker="{format:'12h'}">
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
 
                                 </div>
                             </div>
-                            <div class="uk-width-large-1-2 parsley-row">
-
-                                <div class="uk-grid "  data-uk-grid-margin>
-                                    <div class="uk-width-medium-1-10 parsley-row">
-                                        <h3 class="heading_c uk-margin-top">Out</h3>
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>Time</label>
-                                        <input class="md-input" type="text" name="out_time[((time.day_of_week))]" value="((time.out_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>From</label>
-                                        <input class="md-input" type="text" name="out_from_scan_time[((time.day_of_week))]" value="((time.out_from_scan_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>To</label>
-                                        <input class="md-input" type="text" name="out_to_scan_time[((time.day_of_week))]" value="((time.out_to_scan_time))" required  data-uk-timepicker="{format:'12h'}">
-                                    </div>
-                                    <div class="uk-width-medium-2-10 parsley-row">
-                                        <label>Late</label>
-                                        <input class="md-input" type="text" name="out_early[((time.day_of_week))]" value="((time.out_early))" required >
-                                    </div>
-
-
-                                </div>
+                            <div class="uk-width-medium-1-10">
+                                <span ng-if="!$last" data-ng-click="copy_line($event)" data-uk-tooltip="" title="Copy line"><i class="material-icons md-icon">content_copy</i> </span>
                             </div>
-
                         </div>
+
                         <hr class="md-hr uk-grid-divider">
                     </div>
 
