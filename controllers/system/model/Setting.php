@@ -88,10 +88,14 @@ class SettingPropertyView{
     public $shipment = true;
     public $blog = true;
     public $payroll = true;
+    public $dashboard_sections = true;
 }
 
 class BranchSettingPropertyView{
     public $branch_types = true;
+}
+class DashboardSectionsSettingPropertyView{
+    public $dashboard_sections = true;
 }
 
 class PayrollSettingPropertyView{

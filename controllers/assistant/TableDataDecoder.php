@@ -84,6 +84,7 @@ class TableDataDecoder
             "ecommerce_assurance",
             "dbid",
             "monitoring_positions",
+            "dashboard_sections",
         );
 
     }

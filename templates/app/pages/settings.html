@@ -1210,6 +1210,38 @@
                 </div>
             </div>
         </div>
+        <!--- dashboard sections settings -->
+        <div  data-uk-filter="report,dashboard,dashboard sections">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Dashboard sections
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Dashboard sections
+                        </h3>
+                    </div>
+
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="dashboard_sections">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row" ng-repeat="(key,value) in software.dashboard_sections">
+                                        <input type="checkbox" ng-if="value == 1" checked data-switchery id="((key))" name="((key))" value="1">
+                                        <input type="checkbox" ng-if="value == 0" data-switchery id="((key))" name="((key))" value="1">
+                                        <label for="vat" class="inline-label">((key | readable_text))</label>
+                                    </div>
+
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!--- doctor and patient feature -->
         <div  data-uk-filter="report,doctor and patient feature" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">

@@ -4479,54 +4479,43 @@ Models.chartist_init = function () {
         },
         init:function (options,call_back = function () {}) {
             let default_options = {
-                labels: ['Quarter 1', 'Quarter 2', 'Quarter 3', 'Quarter 4'],
-                series: [
-                    [5, 4, 3, 7],
-                    [3, 2, 9, 5],
-                    [1, 5, 8, 4],
-                    [2, 3, 4, 6],
-                    [4, 1, 2, 1]
-                ]
+                element:"#c3_chart_donut",
+                columns: [
+                    ['Absent', 30],
+                    ['Present', 100],
+                    ['Training', 10],
+                    ['Leave', 30],
+                ],
+
             };
             this.script_load(function () {
                 Object.assign(default_options,options);
-                new Chartist.Bar('#ct-chart', default_options, {
-                    // Default mobile configuration
-                    stackBars: true,
-                    axisX: {
-                        labelInterpolationFnc: function(value) {
-                            return value.split(/\s+/).map(function(word) {
-                                return word[0];
-                            }).join('');
-                        }
-                    },
-                    axisY: {
-                        offset: 20
-                    }
-                }, [
-                    // Options override for media > 400px
-                    ['screen and (min-width: 400px)', {
-                        reverseData: true,
-                        horizontalBars: true,
-                        axisX: {
-                            labelInterpolationFnc: Chartist.noop
+                // donut chart
+                var c3chart_donut_id = default_options.element;
+
+                if ( $(c3chart_donut_id).length ) {
+
+                    var c3chart_donut = c3.generate({
+                        bindto: c3chart_donut_id,
+                        data: {
+                            columns: default_options.columns,
+                            type : 'donut',
+                            onclick: function (d, i) {  },
+                            onmouseover: function (d, i) { },
+                            onmouseout: function (d, i) {  }
                         },
-                        axisY: {
-                            offset: 60
+                        donut: {
+                            title: "Attendance",
+                            width: 40
+                        },
+                        color: {
+                            pattern: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf']
                         }
-                    }],
-                    // Options override for media > 800px
-                    ['screen and (min-width: 800px)', {
-                        stackBars: false,
-                        seriesBarDistance: 10
-                    }],
-                    // Options override for media > 1000px
-                    ['screen and (min-width: 1000px)', {
-                        reverseData: false,
-                        horizontalBars: false,
-                        seriesBarDistance: 15
-                    }]
-                ]);
+                    });
+                    call_back(c3chart_donut);
+
+
+                }
 
             });
             return default_options;

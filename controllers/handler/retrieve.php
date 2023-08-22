@@ -73,6 +73,7 @@
             $setting_instance->update_sale_sticker_print_property();
             $setting_instance->update_monitoring_positions_property();
             $setting_instance->update_payroll_property();
+            $setting_instance->update_dashboard_sections_property();
             return $setting_instance->get_all_setting();
         }
 
@@ -2695,7 +2696,9 @@
                 "time_symbol_view" => $_REQUEST['view_mode'] ?? '',
             ))->conclusion();
         }
-
+        function institute_dashboard_data(){
+            return (new PayrollDashboard())->get_report()->conclusion();
+        }
 
 
     }

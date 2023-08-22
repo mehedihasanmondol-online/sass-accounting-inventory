@@ -308,6 +308,52 @@ class Admin extends Profile
         ));
 
     }
+
+    public function get_dashboard_card($requirement=array()){
+        $debugger = new Debugger();
+        $institute_ids = $requirement['institute_ids'] ?? array();
+        $area_ids = $requirement['area_ids'] ?? array();
+        $time_range = $requirement['time_range'] ?? "";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDashboardCardView());
+
+        $sql = " left join user_institutes on user_institutes.user_id = admins.user_id 
+        left join branches on branches.branch_id = user_institutes.institute_id 
+         where admins.active != :delete  ";
+        $data = array(
+            ":delete" => 2,
+
+        );
+
+        if ($time_range == "month"){
+            $sql .= ' and DATE(admins.time)>=:start_date and DATE(admins.time)<=:end_date ';
+            $data[':start_date'] = $this->assistant->time->first_date_of_date(date('Y-m-d'));
+            $data[':end_date'] = $this->assistant->time->last_date_of_date(date('Y-m-d'));
+        }
+        elseif ($time_range == "today"){
+            $sql .= ' and DATE(admins.time)=:date ';
+            $data[':date'] = date("Y-m-d");
+        }
+
+        if ($institute_ids){
+            $join_institute_ids = $this->assistant->crud->sql_in_maker($institute_ids);
+            $sql .= " and user_institutes.institute_id in($join_institute_ids) ";
+        }
+
+        if ($area_ids){
+            $join_area_ids = $this->assistant->crud->sql_in_maker($area_ids);
+            $sql .= " and branches.cluster_id in($join_area_ids) ";
+        }
+
+
+        $admins = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+
+        $card_pitty_visitor_data = (new ReportAction())->make_peity_visitor_data($admins);
+        $debugger->data = (new DashboardCardMeta("Total employee",$card_pitty_visitor_data->data,$card_pitty_visitor_data->total,"peity_visitors","admins".(count($institute_ids) == 1 ? "/".$institute_ids[0] : "")))->get_meta();
+        $debugger->status = 1;
+        return $debugger;
+
+    }
     public function save_authority_area(){
         $authority_user_area_instance = new AuthorityUserArea($this->assistant->crud->connection);
         foreach ($this->permission_area_ids as $permission_area){

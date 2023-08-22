@@ -34,6 +34,7 @@ class Setting
     public $business_type_id = 0;
     public $stock_business_type_id = 0;
     public $branch_types = array();
+    public $dashboard_sections = array();
     public $item_additional_fields = array();
     public $required_documents = array();
     public $assigned = 0;
@@ -200,6 +201,17 @@ class Setting
         
         return $this->property_updater($default_setting);
     }
+
+    function update_dashboard_sections_property(){
+        $this->dashboard_sections = array(
+            "default" => 1,
+            "payroll" => 0
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DashboardSectionsSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
     function update_sms_expiration_minute_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this);
 

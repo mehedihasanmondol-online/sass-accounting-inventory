@@ -175,8 +175,18 @@ class Application
             ":delete" => 2,
         );
 
-        $sql .= ' and applications.institute_id = :institute_id ';
-        $data[':institute_id'] = $this->assistant->client->logged_branch_id();
+        if ($institute_id){
+            if ($institute_id != 'all'){
+                $sql .= ' and applications.institute_id = :institute_id ';
+                $data[':institute_id'] = $institute_id;
+            }
+
+        }
+        else{
+            $sql .= ' and applications.institute_id = :institute_id ';
+            $data[':institute_id'] = $this->assistant->client->logged_branch_id();
+        }
+
 
         if ($document_id){
             $sql .= ' and applications.document_id = :document_id ';

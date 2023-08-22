@@ -10,17 +10,19 @@ class DashboardCardMeta
 {
     public $data = array();
     public $name = "";
-    public $total = "";
+    public $total = 0;
     public $link = "#";
     public $card_type = "";
+    public $current = 0;
 
-    public function __construct($name,$data,$total,$card_type='peity_visitors',$link='#')
+    public function __construct($name,$data,$total,$card_type='peity_visitors',$link='#',$current=0)
     {
         $this->data = $data;
         $this->card_type = $card_type;
         $this->total = $total;
         $this->name = $name;
         $this->link = $link;
+        $this->current = $current;
 
     }
 

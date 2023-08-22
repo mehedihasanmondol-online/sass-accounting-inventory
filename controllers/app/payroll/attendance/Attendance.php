@@ -149,10 +149,10 @@ class Attendance
         }
 
 
-        if ($without_auto_generated){
-            $sql .= " having log_exist = :log_exist ";
-            $data[':log_exist'] = 1;
-        }
+//        if ($without_auto_generated){
+//            $sql .= " having log_exist = :log_exist ";
+//            $data[':log_exist'] = 1;
+//        }
 
         if ($count){
             return $this->assistant->crud->data_counter("attendance",$sql,$data);

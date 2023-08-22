@@ -7,10 +7,10 @@ var app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 
 /// url key for find location / keyword like /home and page is html file for which is content of this page
 var urls = {
-    home:{"url":"/","page":"home","controllers":["home","data-table"]},
+    home:{"url":"/","page":"home","controllers":["home","data-table","payroll-home"]},
     test:{"url":"/test","page":"test"},
-    home2:{"url":"/home","page":"home","controllers":["home","data-table"]},
-    home3:{"url":"/index","page":"home","controllers":["home","data-table"]},
+    home2:{"url":"/home","page":"home","controllers":["home","data-table","payroll-home"]},
+    home3:{"url":"/index","page":"home","controllers":["home","data-table","payroll-home"]},
     customer_support:{"url":"/customer-support","page":"customer-support","controllers":['customer-support','customer-home']},
     customer_bulk_push_pull:{"url":"/customer-bulk-push-pull","page":"customer-bulk-push-pull","controllers":["customer-bulk-push-pull","data-table"]},
     system_notification_settings:{"url":"/system-notification-settings","page":"system-notification-settings"},

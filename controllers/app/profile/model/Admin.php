@@ -169,3 +169,8 @@ class AdminDocumentView {
     public $receiver_address = "admins.address as receiver_address";
 
 }
+class AdminDashboardCardView extends Admin {
+    public $date = "date(admins.time) as date";
+    public $amount = "1 as amount";
+
+}
