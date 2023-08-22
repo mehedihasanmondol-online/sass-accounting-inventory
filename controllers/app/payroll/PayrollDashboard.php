@@ -25,6 +25,11 @@ class PayrollDashboard
             $current_date = date("Y-m-d");
             $institute_id = $_REQUEST['institute_id'] ?? '';
 
+            $settings = new Setting($this->assistant->crud->connection);
+            $settings->update_property();
+            if ($settings->dashboard_only_logged_branch){
+                $institute_id = $this->assistant->client->logged_branch_id();
+            }
 
 
             $area_ids = array();
@@ -40,11 +45,11 @@ class PayrollDashboard
                 $institute_ids[] = $institute_id;
             }
 
-            $debugger->data['pending_application'] = (new Application($this->assistant->crud->connection))->get_list(array(
-                "institute_id" => 'all',
-                "type_option_id" => '',
-                "pending_count" => true,
-            ),0,0,true)->data;
+//            $debugger->data['pending_application'] = (new Application($this->assistant->crud->connection))->get_list(array(
+//                "institute_id" => $institute_ids,
+//                "type_option_id" => '',
+//                "pending_count" => true,
+//            ),0,0,true)->data;
 
 
             $teacher_card_data = (new Admin($this->assistant->crud->connection))->get_dashboard_card(array(
@@ -62,14 +67,14 @@ class PayrollDashboard
                 "present" => "Present",
                 "absent" => "Absent",
                 "late" => "Late",
-                "early" => "Early",
-                "late_and_early" => "Late & Early",
-                "leave" => "Leave",
-                "holiday" => "Holiday",
-                "training" => "Training",
+//                "early" => "Early",
+//                "late_and_early" => "Late & Early",
+//                "leave" => "Leave",
+//                "holiday" => "Holiday",
+//                "training" => "Training",
             );
             foreach ($attendance_cards as $column => $name){
-                $debugger->data['admin'][] = (new DashboardCardMeta($name,array(),$total_teacher,"peity_orders","attendance-report/teacher/$institute_id//".$column,
+                $debugger->data['admin'][] = (new DashboardCardMeta($name,array(),$total_teacher,"peity_orders","attendance-report/admin/$institute_id//".$column,
                     $attendance_instance->get_attendance_count_data(array(
                         "event_type" => $column,
                         "start_date" => $current_date,

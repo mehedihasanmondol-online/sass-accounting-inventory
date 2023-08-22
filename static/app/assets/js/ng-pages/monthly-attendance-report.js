@@ -271,6 +271,15 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
                                                 $scope.$applyAsync(function () {
                                                     $scope.institute_info = Models.filter_in_array(Models.get_list_from_selectize(instance),{branch_id:value});
                                                 })
+                                            },
+                                            onInitialize:function (instance) {
+                                                instance.addOption({
+                                                    label:"All branch",
+                                                    name:"All branch",
+                                                    address:"",
+                                                    value:"",
+                                                    code:"",
+                                                });
                                             }
                                         });
 

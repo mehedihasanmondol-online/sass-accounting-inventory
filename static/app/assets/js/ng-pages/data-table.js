@@ -2607,7 +2607,9 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             }
 
                             Models.get_branch_info($scope.query_data.institute_id,function (branch_info) {
-                                $scope.page_title += " of " + branch_info.name || '';
+                                if (branch_info.name !== ""){
+                                    $scope.page_title += " of " + branch_info.name;
+                                }
                             });
 
                             $scope.collection_name = "attendance";
@@ -3118,7 +3120,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             Models.branch_finder($http,$rootScope,{
                                                 element:".report-institute-selectize",
                                                 onInitialize:function(instance){
-                                                    instance.setValue($routeParams.institute_id,"silent");
+                                                    instance.addOption({
+                                                        label:"All branch",
+                                                        name:"All branch",
+                                                        address:"",
+                                                        value:"",
+                                                        code:"",
+                                                    });
+
+                                                    instance.setValue($routeParams.institute_id || '',"silent");
                                                 },
                                                 onChange:function (value) {
                                                     $scope.$applyAsync(function () {

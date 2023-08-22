@@ -1,69 +1,75 @@
 <div class="dashboard" id="page_content_inner" ng-controller="payroll_home">
     <h3 class="uk-text-center" ng-if="loading && !load_status">Loading...</h3>
     <div ng-if="!loading && load_status ">
-        <h3 ng-if="page_permission">Payroll dashboard</h3>
+        <h3 ng-if="page_permission">Attendance dashboard
+            <span class="">
+                <input ng-if="basic_info.software_info.dashboard_only_logged_branch" type="checkbox" checked data-switchery id="payroll_dashboard_branch" name="active" value="1">
+                <input ng-if="!basic_info.software_info.dashboard_only_logged_branch" type="checkbox" data-switchery id="payroll_dashboard_branch" name="active" value="1">
+                <label for="payroll_dashboard_branch" class="inline-label">Same branch</label>
+            </span>
+        </h3>
         <div class="" ng-if="page_permission">
-            <div class="uk-grid" data-uk-grid-margin="">
-                <div class="uk-width-medium-7-10">
-                    <div class="uk-grid uk-grid-width-large-1-3 uk-grid-width-medium-1-2 uk-grid-medium uk-sortable sortable-handler">
-                        <div ng-if="pending_application > 0">
-                            <a href="payroll/leave_application">
-                                <div class="md-card md-card-primary">
-                                    <div class="md-card-content">
-                                        <span class="uk-badge uk-badge-warning heading_b uk-badge-notification">((pending_application))</span> <span>Application pending</span>
-                                    </div>
-                                </div>
-                            </a>
+            <!--<div class="uk-grid" data-uk-grid-margin="">-->
+                <!--<div class="uk-width-medium-7-10">-->
+                    <!--<div class="uk-grid uk-grid-width-large-1-3 uk-grid-width-medium-1-2 uk-grid-medium uk-sortable sortable-handler">-->
+                        <!--<div ng-if="pending_application > 0">-->
+                            <!--<a href="payroll/leave_application">-->
+                                <!--<div class="md-card md-card-primary">-->
+                                    <!--<div class="md-card-content">-->
+                                        <!--<span class="uk-badge uk-badge-warning heading_b uk-badge-notification">((pending_application))</span> <span>Application pending</span>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</a>-->
 
-                        </div>
-                        <div ng-if="notice > 0">
-                            <a href="#">
-                                <div class="md-card md-card-primary">
-                                    <div class="md-card-content">
-                                        <span class="uk-badge uk-badge-warning heading_b uk-badge-notification">((notice))</span> <span>Notice</span>
-                                    </div>
-                                </div>
-                            </a>
+                        <!--</div>-->
+                        <!--<div ng-if="notice > 0">-->
+                            <!--<a href="#">-->
+                                <!--<div class="md-card md-card-primary">-->
+                                    <!--<div class="md-card-content">-->
+                                        <!--<span class="uk-badge uk-badge-warning heading_b uk-badge-notification">((notice))</span> <span>Notice</span>-->
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</a>-->
 
-                        </div>
+                        <!--</div>-->
 
 
-                    </div>
-                </div>
-            </div>
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</div>-->
 
             <div class="uncategorized-card-container">
                 <hr class="md-hr" >
                 <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-7-10">
-                        <div class="uk-grid uk-grid-width-large-1-3 uk-grid-width-medium-1-2 uk-grid-medium uk-sortable sortable-handler hidden-print payroll-top-cards">
+                    <div class="uk-width-medium-10-10">
+                        <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-3 uk-grid-medium uk-sortable sortable-handler hidden-print payroll-top-cards">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="teacher-container">
-                <hr class="md-hr" >
-                <h3> Employees</h3>
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-7-10">
-                        <div class="uk-grid uk-grid-width-large-1-3 uk-grid-width-medium-1-2 uk-grid-medium uk-sortable sortable-handler  hidden-print payroll-top-cards">
-                        </div>
-                    </div>
-                    <!--<div class="uk-width-medium-3-10">-->
-                        <!--&lt;!&ndash; Attendense Card Pie Chart Menu Start &ndash;&gt;-->
-                        <!--<div class="uk-width-small-1-1 uk-sortable sortable-handler hierarchical_show">-->
-                            <!--<div class="md-card">-->
-                                <!--<div class="md-card-content">-->
-                                    <!--<h4 class="heading_c uk-margin-bottom">Employees CHART</h4>-->
-                                    <!--<div id="c3_chart_donut" class="c3chart"></div>-->
-                                <!--</div>-->
-                            <!--</div>-->
+            <!--<div class="teacher-container">-->
+                <!--<hr class="md-hr" >-->
+                <!--<h3> Employees</h3>-->
+                <!--<div class="uk-grid" data-uk-grid-margin="">-->
+                    <!--<div class="uk-width-medium-7-10">-->
+                        <!--<div class="uk-grid uk-grid-width-large-1-3 uk-grid-width-medium-1-2 uk-grid-medium uk-sortable sortable-handler  hidden-print payroll-top-cards">-->
                         <!--</div>-->
-                        <!--&lt;!&ndash; Attendense Card Pie Chart Menu End &ndash;&gt;-->
                     <!--</div>-->
-                </div>
-            </div>
+                    <!--&lt;!&ndash;<div class="uk-width-medium-3-10">&ndash;&gt;-->
+                        <!--&lt;!&ndash;&lt;!&ndash; Attendense Card Pie Chart Menu Start &ndash;&gt;&ndash;&gt;-->
+                        <!--&lt;!&ndash;<div class="uk-width-small-1-1 uk-sortable sortable-handler hierarchical_show">&ndash;&gt;-->
+                            <!--&lt;!&ndash;<div class="md-card">&ndash;&gt;-->
+                                <!--&lt;!&ndash;<div class="md-card-content">&ndash;&gt;-->
+                                    <!--&lt;!&ndash;<h4 class="heading_c uk-margin-bottom">Employees CHART</h4>&ndash;&gt;-->
+                                    <!--&lt;!&ndash;<div id="c3_chart_donut" class="c3chart"></div>&ndash;&gt;-->
+                                <!--&lt;!&ndash;</div>&ndash;&gt;-->
+                            <!--&lt;!&ndash;</div>&ndash;&gt;-->
+                        <!--&lt;!&ndash;</div>&ndash;&gt;-->
+                        <!--&lt;!&ndash;&lt;!&ndash; Attendense Card Pie Chart Menu End &ndash;&gt;&ndash;&gt;-->
+                    <!--&lt;!&ndash;</div>&ndash;&gt;-->
+                <!--</div>-->
+            <!--</div>-->
 
         </div>
         <div class="" ng-if="!page_permission">

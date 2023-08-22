@@ -340,7 +340,7 @@ class Attendance
             $data_table->column_update("name","profiles.name");
             $data_table->column_update("mode","attendance_logs.method");
             if ($data_table->is_column_exist('institute_name')){
-                $data_table->column_update("institute_name","institutes.name");
+                $data_table->column_update("institute_name","branches.name");
             }
             if ($data_table->is_column_exist('designation')){
                 $data_table->column_update("designation","designation_tag.tag");

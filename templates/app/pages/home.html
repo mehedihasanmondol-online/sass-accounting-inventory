@@ -3,7 +3,13 @@
         <div ng-if="basic_info.software_info.dashboard_sections.default">
             <h3 class="uk-text-center" ng-if="loading && !load_status">Loading...</h3>
             <div ng-if="!loading && load_status ">
-                <h3 ng-if="page_permission">Dashboard</h3>
+                <h3 ng-if="page_permission">Sales/Cash dashboard
+                    <span class="">
+                        <input ng-if="basic_info.software_info.dashboard_only_logged_branch" type="checkbox" checked data-switchery id="dashbload_branch" name="active" value="1">
+                        <input ng-if="!basic_info.software_info.dashboard_only_logged_branch" type="checkbox" data-switchery id="dashbload_branch" name="active" value="1">
+                        <label for="dashbload_branch" class="inline-label">Same branch</label>
+                    </span>
+                </h3>
 
                 <div ng-if="basic_info.software_info.dashboard_sections.default">
                     <div ng-if="admin_home">

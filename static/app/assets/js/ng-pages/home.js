@@ -11,6 +11,26 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
 
+                $scope.dashboard_branch_switch_change = function () {
+                    Models.init_requirement();
+                    $("#dashbload_branch").change(function () {
+
+                        let other = {
+                            data:{
+                                type: "software_dashboard_only_logged_branch",
+                                value: $("#dashbload_branch").prop("checked") ? 1 : 0,
+                            }
+                        };
+
+                        Models.request_sender($http,"update",'software_info_update',function (data) {
+                            if (data.status){
+                                $rootScope.basic_info.software_info.dashboard_only_logged_branch = other.data.value;
+                                $route.reload();
+                            }
+                        },[],other);
+                    });
+                };
+
                 if (Models.logged_user_type($rootScope) === 'distributor' || Models.logged_user_type($rootScope) === 'sale_representative'){
                     $scope.distributor_home = 1;
 
@@ -109,7 +129,11 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                     };
 
 
-                    $scope.load_dashboard();
+                    $scope.load_dashboard({},function () {
+                        $timeout(function () {
+                            $scope.dashboard_branch_switch_change();
+                        })
+                    });
 
                 }
                 else if (Models.logged_user_type($rootScope) === 'referrer'){
@@ -195,7 +219,11 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                     };
 
 
-                    $scope.load_dashboard();
+                    $scope.load_dashboard({},function () {
+                        $timeout(function () {
+                            $scope.dashboard_branch_switch_change();
+                        })
+                    });
 
                 }
 
@@ -296,7 +324,12 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                                 });
                             };
 
-                            $scope.load_dashboard();
+                            $scope.load_dashboard({},function () {
+
+                                $timeout(function () {
+                                    $scope.dashboard_branch_switch_change();
+                                })
+                            });
 
                         }
                         else{
@@ -321,6 +354,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
 
                     }
                 }
+
 
             });
         });

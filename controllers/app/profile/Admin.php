@@ -349,7 +349,7 @@ class Admin extends Profile
         $admins = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
 
         $card_pitty_visitor_data = (new ReportAction())->make_peity_visitor_data($admins);
-        $debugger->data = (new DashboardCardMeta("Total employee",$card_pitty_visitor_data->data,$card_pitty_visitor_data->total,"peity_visitors","admins".(count($institute_ids) == 1 ? "/".$institute_ids[0] : "")))->get_meta();
+        $debugger->data = (new DashboardCardMeta("Total employee",$card_pitty_visitor_data->data,$card_pitty_visitor_data->total,"peity_visitors","handlers/admin"))->get_meta();
         $debugger->status = 1;
         return $debugger;
 
