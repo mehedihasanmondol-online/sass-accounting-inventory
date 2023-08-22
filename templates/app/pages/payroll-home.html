@@ -5,7 +5,7 @@
             <span class="">
                 <input ng-if="basic_info.software_info.dashboard_only_logged_branch" type="checkbox" checked data-switchery id="payroll_dashboard_branch" name="active" value="1">
                 <input ng-if="!basic_info.software_info.dashboard_only_logged_branch" type="checkbox" data-switchery id="payroll_dashboard_branch" name="active" value="1">
-                <label for="payroll_dashboard_branch" class="inline-label">Same branch</label>
+                <label for="payroll_dashboard_branch" class="inline-label">This branch</label>
             </span>
         </h3>
         <div class="" ng-if="page_permission">
@@ -91,13 +91,13 @@
                 {{#ifCond this.card_type '==' 'peity_orders'}}
                 <div class="uk-float-right uk-margin-top uk-margin-small-right"><span class="peity_orders peity_data">{{current}}/{{total}}</span></div>
                 <span class="uk-text-muted uk-text-small">{{readable_text name}} (out of <span class="total-teacher">{{total}}</span>)</span>
-                <h2 class="uk-margin-remove"><span class="countUpMe">0<noscript>{{current}}</noscript></span></h2>
+                <h2 class="uk-margin-remove">{{current}}</span></h2>
                 {{/ifCond}}
 
                 {{#ifCond this.card_type '==' 'peity_visitors'}}
                 <div class="uk-float-right uk-margin-top uk-margin-small-right"><span class="peity_visitors peity_data">{{data}}</span></div>
                 <span class="uk-text-muted uk-text-large">{{readable_text name}}</span>
-                <h2 class="uk-margin-remove"><span class="countUpMe">0<noscript>{{total}}</noscript></span></h2>
+                <h2 class="uk-margin-remove">{{total}}</span></h2>
                 {{/ifCond}}
 
             </div>

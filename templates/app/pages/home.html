@@ -7,7 +7,7 @@
                     <span class="">
                         <input ng-if="basic_info.software_info.dashboard_only_logged_branch" type="checkbox" checked data-switchery id="dashbload_branch" name="active" value="1">
                         <input ng-if="!basic_info.software_info.dashboard_only_logged_branch" type="checkbox" data-switchery id="dashbload_branch" name="active" value="1">
-                        <label for="dashbload_branch" class="inline-label">Same branch</label>
+                        <label for="dashbload_branch" class="inline-label">This branch</label>
                     </span>
                 </h3>
 
@@ -16,12 +16,7 @@
                         <div class="" ng-if="page_permission">
                             <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
                             </div>
-                            <div class="uk-grid" data-uk-grid-margin="">
-                                <div class="uk-width-medium-1-1 documents-flow-table">
-                                    <div ng-include="'templates/app/pages/data-table.html?version=((AppVersion))'"></div>
-                                </div>
 
-                            </div>
                         </div>
                     </div>
                     <div ng-if="distributor_home">
@@ -34,23 +29,11 @@
                         <div class="" ng-if="page_permission">
                             <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
                             </div>
-                            <div class="uk-grid" data-uk-grid-margin="">
-                                <div class="uk-width-medium-1-1 documents-flow-table">
-                                    <div ng-include="'templates/app/pages/data-table.html?version=((AppVersion))'"></div>
-                                </div>
 
-                            </div>
                         </div>
 
                     </div>
                 </div>
-
-
-
-
-                <!--<div ng-if="customer_home">-->
-                <!--<div ng-include="'templates/app/pages/customer-home.html?version=((AppVersion))'"></div>-->
-                <!--</div>-->
 
                 <div class="" ng-if="!page_permission">
                     <p class="uk-text-center">You are not permitted for this page!</p>
@@ -67,11 +50,16 @@
 
     </div>
 
+    <div ng-include="'templates/app/pages/document-flow.html?version=((AppVersion))'">
+
+    </div>
+
+
 
 </div>
 
 
-<script type="info-card" class="info-card">
+<script type="info-card-template" class="info-card">
     {{#each this}}
     <div class="uk-margin-bottom" id="{{name}}">
         <a href="{{link}}">

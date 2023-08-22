@@ -49,7 +49,7 @@ app.register.controller("payroll_home",['$scope','$http','$rootScope','service',
                 }
                 else{
                     let peity_chart = Models.peity_charts_init();
-                    // let chartist = Models.chartist_init();
+                    // // let chartist = Models.chartist_init();
 
                     $scope.load_dashboard = function(other_data={},call_back=function () {}){
                         Models.request_sender($http,"get","institute_dashboard_data",function (response) {
