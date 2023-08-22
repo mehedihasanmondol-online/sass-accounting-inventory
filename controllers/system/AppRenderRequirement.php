@@ -128,6 +128,7 @@ class AppRenderRequirement
         $setting_instance->update_pos_property();
         $setting_instance->update_engagement_property();
         $setting_instance->update_sms_expiration_minute_property();
+        $setting_instance->update_dashboard_sections_property();
         $setting_instance->set_manufacture_item_additional_field();
 
         $this->software_info = $setting_instance->get_setting();
