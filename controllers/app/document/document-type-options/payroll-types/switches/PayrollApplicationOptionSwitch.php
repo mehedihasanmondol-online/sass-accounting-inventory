@@ -14,5 +14,7 @@ class PayrollApplicationOptionSwitch extends \App\Document\Model\DocumentActionS
     {
         $this->delete = 1;
         $this->confirm = 1;
+        $this->check = 1;
+        $this->edit = 1;
     }
 }

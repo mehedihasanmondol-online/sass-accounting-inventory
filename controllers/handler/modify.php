@@ -449,6 +449,11 @@
             $request_instance = new Salary();
             return $request_instance->edit()->conclusion();
         }
+        function edit_application(){
+            $request_instance = new Application();
+            return $request_instance->edit()->conclusion();
+        }
+
 
         function edit_quotation_draft(){
             $request_instance = new SaleDraftEdit();

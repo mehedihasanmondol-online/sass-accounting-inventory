@@ -148,6 +148,14 @@ class AdminDocumentCreatorView {
 
 }
 
+class AdminDocumentVerifierView {
+    public $creator_user_name = "profiles.name as verifier_user_name";
+    public $creator_user_mobile = "profiles.mobile as verifier_user_mobile";
+    public $creator_user_signature = "admins.signature as verifier_user_signature";
+    public $creator_user_signature_switch = "admins.signature_switch as verifier_user_signature_switch";
+
+}
+
 class AdminOnlineView extends Admin {
     public $mobile = "profiles.mobile";
     public $name = "profiles.name";

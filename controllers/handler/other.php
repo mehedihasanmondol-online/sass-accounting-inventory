@@ -1042,7 +1042,7 @@ class other{
             $request_instance = new EarningTransfer();
             $result = $request_instance->delete($document_id)->conclusion();
         }
-        elseif (($document_sub_type == "leave_application" or $document_sub_type == "training_application") and $document_type == "payroll"){
+        elseif (($document_sub_type == "leave_application" or $document_sub_type == "training_application" or $document_sub_type == "application") and $document_type == "payroll"){
             $request_instance = new Application();
             $result = $request_instance->delete($document_id)->conclusion();
         }

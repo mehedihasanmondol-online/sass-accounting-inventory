@@ -33,6 +33,11 @@
                             <span ng-if="document.check_status==1" class="uk-badge uk-badge-info uk-display-inline check-status">Verified</span>
                             <span ng-if="document.check_status==2" class="uk-badge uk-badge-warning uk-display-inline check-status">Doubtful</span>
                         </div>
+                        <div class="uk-display-inline" ng-if="document.recommended_permission">
+                            <span ng-if="document.check_status==0" class="uk-badge uk-badge-danger uk-display-inline check-status">Recommendable</span>
+                            <span ng-if="document.check_status==1" class="uk-badge uk-badge-info uk-display-inline check-status">Recommended</span>
+                        </div>
+
                     </span>
 
                     <div class="uk-text-small uk-text-muted uk-display-inline" >
@@ -84,9 +89,9 @@
 
                     </div>
                     <div class="uk-display-inline" ng-if="document.confirm_permission">
-                        <span ng-if="document.active == 1" class="uk-badge uk-badge-success authorize-status">Permitted</span>
+                        <span ng-if="document.active == 1" class="uk-badge uk-badge-success authorize-status">Verified</span>
                         <span ng-if="document.active == 0" class="uk-badge uk-badge-warning authorize-status">Pending</span>
-                        <span ng-if="document.active == 2" class="uk-badge uk-badge-danger authorize-status">Canceled</span>
+                        <span ng-if="document.active == 2" class="uk-badge uk-badge-danger authorize-status">Rejected</span>
 
                     </div>
 

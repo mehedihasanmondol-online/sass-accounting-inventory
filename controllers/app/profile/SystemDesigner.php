@@ -88,7 +88,15 @@ class SystemDesigner extends Profile
         ));
 
     }
+    public function get_document_verifier_system_designer($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerDocumentVerifierView());
+        $sql = "left join profiles on system_designers.user_id = profiles.user_id 
+        where system_designers.user_id = :user_id ";
+        return $this->assistant->crud->retriever('system_designers',$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
 
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{

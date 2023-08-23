@@ -1964,7 +1964,7 @@ class Menu
                 "id" => 281,
                 "menu_name" => "Application",
                 "parent_id" => 280,
-                "link" => "payroll/leave_application",
+                "link" => "payroll/application",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -2792,7 +2792,7 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["shifts","calendar/default/0","payroll/leave_application","pay-structure-templates"];
+            $exclude_links = ["shifts","calendar/default/0","payroll/application","pay-structure-templates"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){

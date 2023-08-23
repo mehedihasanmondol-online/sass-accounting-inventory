@@ -308,6 +308,16 @@ class Admin extends Profile
         ));
 
     }
+    public function get_document_verifier_admin($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentVerifierView());
+        $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
+        where $this->table_name.user_id = :user_id ";
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
 
     public function get_dashboard_card($requirement=array()){
         $debugger = new Debugger();

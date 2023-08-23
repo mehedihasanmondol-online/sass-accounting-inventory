@@ -15,7 +15,7 @@ class Application
     use SupportImageActionTrait;
     use ActivityActionTrait;
 
-    public $document_type_option_id = 61;
+    public $document_type_option_id = 65;
     public $document_type_id = 9;
 
     public $table_name = "applications";
@@ -60,6 +60,8 @@ class Application
         $columns = $this->assistant->crud->columns_by_model(new App\Application\Model\ApplicationDocumentView());
         $sql = " left join documents on documents.document_id = applications.document_id 
         left join tags as application_tag_info on application_tag_info.id = applications.application_tag 
+        left join checked_documents on checked_documents.document_id = applications.document_id 
+        left join profiles as admin on admin.user_id = applications.admin 
         where applications.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -124,17 +126,28 @@ class Application
 
         $document_action_instance->payment = 0;
 
+        if ($application_document->check_user_id){
+            $document_action_instance->check = 0;
+            $document_action_permissions['check'] = 0;
+        }
+
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
         আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
         document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
          যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
         */
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info("",$application_document->creator_id,"","",$this->institute_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info("",$application_document->creator_id,$application_document->check_user_id,"",$this->institute_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Application\Model\ApplicationDocumentView(),
             $application_document),
             get_object_vars($application_document_custom_property_view),
             $maintainer_info,
+            array_merge(array(
+                "verifier_user_name" => "",
+                "verifier_user_signature" => "",
+                "verifier_user_signature_switch" => 0,
+            ),$this->assistant->client->logged_user_type() == "system_designer" ? (new SystemDesigner($this->assistant->crud->connection))->get_document_verifier_system_designer($application_document->verifier) :
+                (new Admin($this->assistant->crud->connection))->get_document_verifier_admin($application_document->verifier)),
             $document_action_instance->get_action_data(),
             $document_action_permissions);
     }
@@ -248,10 +261,30 @@ class Application
                 foreach ($debugger->data as $index => $item) {
                     $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M", $item['time']);
                     $debugger->data[$index]['confirm_permission'] = 1;
+                    $debugger->data[$index]['recommended_permission'] = 1;
+                    if (!$item['flag']){
+                        $debugger->data[$index]['flag'] = "All";
+                    }
+                    else{
+                        $names = explode(",",$item['flag']);
+                        if (count($names) > 1){
+                            $debugger->data[$index]['flag'] = $names[0]."...";
+                        }
+                    }
                 }
             } elseif ($debugger->data) {
                 $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M", $debugger->data['time']);
                 $debugger->data['confirm_permission'] = 1;
+                $debugger->data['recommended_permission'] = 1;
+                if (! $debugger->data['flag']){
+                    $debugger->data['flag'] = "All";
+                }
+                else{
+                    $names = explode(",",$debugger->data['flag']);
+                    if (count($names) > 1){
+                        $debugger->data['flag'] = $names[0]."...";
+                    }
+                }
             }
         }
 
@@ -279,7 +312,10 @@ class Application
             'message' => 'required',
             //// Application users
             'user_ids' => 'array|required',
-            "user_ids.*" => "required"
+            "user_ids.*" => "required",
+            "admin" => "required",
+            "type" => "required",
+            "application_tag" => "required",
         ];
 
         if (!$this->is_application_confirmation_permitted()){
@@ -287,7 +323,7 @@ class Application
             unset($rules['user_ids.*']);
         }
         $validation = $validation_instance->validate($rules,array(
-
+            "application_tag" => 'Subject required'
         ));
 
         if (!$validation->status){
@@ -330,6 +366,9 @@ class Application
         $this->application_tag = $_REQUEST['application_tag'] ?? $this->application_tag;
         $this->message = $_REQUEST['message'] ?? $this->message;
         $this->user_ids = $_REQUEST['user_ids'] ?? $this->user_ids;
+        $this->admin = $_REQUEST['admin'] ?? $this->admin;
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->type = $_REQUEST['type'] ?? $this->type;
 
         if (!$this->is_application_confirmation_permitted()){
             $this->user_ids = array($this->assistant->client->logged_user_id());
@@ -376,13 +415,7 @@ class Application
 //        }
 
         $calendar_instance = new Calendar($this->assistant->crud->connection);
-        $event_type = "";
-        if ($this->document_type_option_id == 61){
-            $event_type = "leave_application";
-        }
-        elseif ($this->document_type_option_id == 62){
-            $event_type = "training_application";
-        }
+        $event_type = strtolower($this->type."_application");
 
         $tag_instance = new Tag($this->assistant->crud->connection);
         $tag_instance->update_properties($this->application_tag);
@@ -549,24 +582,56 @@ class Application
         return $debugger_instance;
     }
 
+    public function edit_form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'document_id' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function edit_form_data_collection(){
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        return true;
+    }
+
+
+    public function edit_basic(){
+        return $this->assistant->crud->modifier("applications","where document_id = :document_id",array(
+            "updates" => array(
+                "note" => $this->note,
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+
     public function edit(){
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->form_data_validation();
+            $validation_result = $this->edit_form_data_validation();
             if (!$validation_result->status){
                 $debugger_instance->merge_issues_from_other($validation_result);
                 return $debugger_instance;
             }
-
-            // যেহেতু edit request তাই Form data এর মধ্যে document_id field আছে
-            // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['document_id'] ?? $this->document_id);
-
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->form_data_collection();
+            $this->edit_form_data_collection();
 
-            (new ApplicationUser($this->assistant->crud->connection))->is_exist($this->start_date,$this->end_date,$this->institute_id,$this->document_id);
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -575,37 +640,17 @@ class Application
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
-                
-                //update document 
-                $sql = "where document_id = :document_id ";
-                $this->assistant->crud->modifier("applications",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
-                    "condition_data" => array(
-                        ":document_id" => $this->document_id
-                    )
-                ));
 
-                (new ApplicationUser($this->assistant->crud->connection))->clear_users($this->document_id);
-                //save Application users information
-                $this->save_application_users();
 
-                if($this->active){
-                    (new Calendar($this->assistant->crud->connection))->clear_events($this->document_id);
-                    /// save calendar events
-                    $this->save_calendar_event();
-
-                    $attendance_record = $this->create_attendance_record_for_current_day();
-                    if (!$attendance_record->status){
-                        $debugger_instance->merge_issues_from_other($attendance_record);
-                    }
-                }
-
+                /// update invoice sale information
+                $this->edit_basic();
                 // save document profs
                 $image_upload = $this->save_images();
                 if (!$image_upload->status){
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
 
+                $this->save_activity($this->document_id,"edit");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
@@ -637,7 +682,6 @@ class Application
 
             $this->document_id = $_REQUEST['document_id'] ?? '';
 
-
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
             $this->document_type_option_id = $document_instance->type_option;
@@ -665,7 +709,8 @@ class Application
                 $sql = "where document_id = :document_id ";
                 $this->assistant->crud->modifier("applications",$sql,array(
                     "updates" => array(
-                        "active" => $this->active
+                        "active" => $this->active,
+                        "verifier" => $this->assistant->client->logged_user_id(),
                     ),
                     "condition_data" => array(
                         ":document_id" => $this->document_id

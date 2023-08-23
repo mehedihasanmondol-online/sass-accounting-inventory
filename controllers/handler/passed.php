@@ -678,14 +678,16 @@
             $document_type = $_REQUEST['document_type'] ?? '';
             $document_type_option = $_REQUEST['type_option'] ?? '';
 
-            if ($document_type_option == "leave_application"){
-                $request_instance = new Application();
-                $result = $request_instance->add()->conclusion();
-            }
-            elseif ($document_type_option == "training_application"){
-                $request_instance = new ApplicationTraining();
-                $result = $request_instance->add()->conclusion();
-            }
+//            if ($document_type_option == "leave_application"){
+//                $request_instance = new Application();
+//                $result = $request_instance->add()->conclusion();
+//            }
+//            elseif ($document_type_option == "training_application"){
+//                $request_instance = new ApplicationTraining();
+//                $result = $request_instance->add()->conclusion();
+//            }
+            $request_instance = new Application();
+            $result = $request_instance->add()->conclusion();
 
 
             return $result;

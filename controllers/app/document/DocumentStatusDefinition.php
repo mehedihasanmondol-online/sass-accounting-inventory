@@ -28,6 +28,10 @@ class DocumentStatusDefinition
     public $authorize_status = array(
         "Pending","Permitted","Canceled"
     );
+    public $verified_status = array(
+        "Pending","Verified","Rejected"
+    );
+
 
 
 
@@ -39,7 +43,8 @@ class DocumentStatusDefinition
             "delivery" => $this->delivery_status,
             "receive" => $this->receive_status,
             "delivery_receive" => $this->delivery_receive_status,
-            "authorize" => $this->authorize_status
+            "authorize" => $this->authorize_status,
+            "verified" => $this->verified_status
         );
     }
 

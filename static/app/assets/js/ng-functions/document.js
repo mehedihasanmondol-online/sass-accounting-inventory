@@ -1951,6 +1951,11 @@ Models.get_authorized_status = function($rootScope,status_code){
     list = list.authorize || [];
     return list[status_code] || '';
 };
+Models.get_verified_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    list = list.verified || [];
+    return list[status_code] || '';
+};
 
 
 

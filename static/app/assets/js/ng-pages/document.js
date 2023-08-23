@@ -403,6 +403,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         },
                                         {
                                             type: "payroll",
+                                            option:"application",
+                                            resource_url:'templates/app/pages/parts/application.html',
+                                            add_button:true,
+                                        },
+
+                                        {
+                                            type: "payroll",
                                             option:"salary",
                                             resource_url:'templates/app/pages/parts/salary.html',
                                             add_button:true,
@@ -1664,7 +1671,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     form_name:$(this).closest("form"),
                                                     data:{
                                                         type_option:$scope.document_sub_type,
-                                                        document_type:$scope.doc_type
+                                                        document_type:$scope.doc_type,
+                                                        type:$("#application_type_tab .uk-active:visible a").text()
                                                     }
                                                 };
 
@@ -2349,7 +2357,33 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                             }
 
-                                            /// end receipt out condition
+                                            /// edit application
+                                            else if ($scope.doc_type === "payroll"  && $scope.document_sub_type === "application"){
+                                                let document_info = $("#document_edit_form").data();
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:document_info.document_id,
+                                                    }
+                                                };
+
+                                                $scope.rootScope = $rootScope;
+                                                Models.request_sender($http,"update","edit_application",function (data) {
+                                                    if (data.status){
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http,$scope,document_info.document_id);
+                                                        });
+
+                                                    }
+                                                    // console.log(data);
+
+                                                },[],other,$scope);
+
+                                            }
+
+
 
 
 
@@ -2626,7 +2660,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 if (data.status){
                                                     altair_documents.open_document($http,$scope);
                                                     let color_class = Models.authorize_status_class(status);
-                                                    let status_name = Models.get_authorized_status($rootScope,status);
+                                                    let status_name = Models.get_verified_status($rootScope,status);
                                                     let status_element = $("[data-document-id="+document_id+"]").find(".authorize-status");
                                                     Models.remove_badge_class(status_element);
                                                     status_element.addClass(color_class).text(status_name);
@@ -2688,6 +2722,39 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     });
+                                    /// application document checked
+                                    $("#page_content").on("click",".application-document-check",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        let other = {
+                                            data:{
+                                                logged_user_id:logged_user_id,
+                                                status_type:"verified",
+                                                other_status:"",
+                                            },
+                                            form_name:".document-check-form"
+                                        };
+                                        Models.confirm_positive('Are you sure?',function () {
+                                            Models.request_sender($http,"post","document_check",function (data) {
+                                                if (data.status){
+                                                    // console.log(data);
+                                                    altair_documents.open_document($http,$scope,document_id);
+                                                    let document_element = $("#documents_list").find("[data-document-id='"+document_id+"']");
+                                                    let status_class = "uk-badge-danger";
+                                                    if (data.check_status === 'Verified'){
+                                                        status_class = "uk-badge-info";
+                                                    }
+                                                    else{
+                                                        status_class = "uk-badge-warning";
+                                                    }
+
+                                                    document_element.find(".check-status").removeClass("uk-badge-danger uk-badge-warning uk-badge-info").addClass(status_class).text("Recommended");
+                                                }
+                                            },["'"+document_id+"'"],other);
+                                        });
+
+
+                                    });
+
                                     /// document manual delivery status update
                                     $("#page_content").on("click",".document-delivery-status",function () {
                                         let document_id = $(this).attr("data-id");

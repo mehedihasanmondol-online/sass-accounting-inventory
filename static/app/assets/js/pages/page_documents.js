@@ -1027,8 +1027,20 @@ altair_documents  = {
                     user_type:"",
                     mobile:"",
                 });
+
+                instance.setValue(Models.logged_user_id($scope.root));
             }
         });
+
+        Models.controller_finder($http,$scope.root,{
+            element:".document-to-selectize",
+            controller_type:'admin',
+            multiple:true,
+            key_name:"application_to",
+            onInitialize:function (instance) {
+            }
+        });
+
 
         Models.request_sender($http,"get","is_application_confirmation_permitted",function (response) {
             if (response.data == 1){
@@ -5744,6 +5756,7 @@ altair_documents  = {
                 // set active class
                 $(this).closest('li').siblings('li').removeClass('md-list-item-active').end().addClass('md-list-item-active');
             });
+
 
 
         if($(document_list_class).find('a').length) {

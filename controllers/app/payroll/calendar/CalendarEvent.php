@@ -32,6 +32,14 @@ class CalendarEvent
             "short_name" => "T"
         ),
         array(
+            "name" => "Tour",
+            "label" => "tour_application",
+            "color" => "#006666",
+            "calendar" => 0,
+            "short_name" => "TR"
+        ),
+
+        array(
             "name" => "Present",
             "label" => "present",
             "color" => "#339966",

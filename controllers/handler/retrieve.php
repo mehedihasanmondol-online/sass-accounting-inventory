@@ -1166,7 +1166,7 @@
                         $request_instance = new RefurbishedToFinishGoods();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
-                    elseif ($document_type == "payroll" and ($document_type_option == "leave_application" or $document_type_option == "training_application")){
+                    elseif ($document_type == "payroll" and ($document_type_option == "leave_application" or $document_type_option == "training_application" or $document_type_option == "application")){
                         $request_instance = new Application();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
@@ -2119,7 +2119,7 @@
                 $request_instance = new EarningTransfer();
                 $result = $request_instance->get_earning_transfer_document($document_id);
             }
-            elseif (($document_type_option == "leave_application" or $document_type_option == "training_application") and $document_type == "payroll"){
+            elseif (($document_type_option == "leave_application" or $document_type_option == "training_application" or $document_type_option == "application") and $document_type == "payroll"){
 
                 $request_instance = new Application();
                 $result = $request_instance->get_application_document($document_id);

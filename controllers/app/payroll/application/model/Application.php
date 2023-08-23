@@ -18,6 +18,10 @@ trait ApplicationTrait{
     public $message = "";
     public $application_tag = "";
     public $active = "";
+    public $admin = "";
+    public $note = "";
+    public $type = "";
+    public $verifier = "";
 }
 
 class Application
@@ -50,6 +54,10 @@ class ApplicationView extends Application {
         $this->message = "applications.message";
         $this->application_tag = "applications.application_tag";
         $this->active = "applications.active";
+        $this->admin = "applications.admin";
+        $this->note = "applications.note";
+        $this->type = "applications.type";
+        $this->verifier = "applications.verifier";
     }
 }
 
@@ -63,6 +71,8 @@ class ApplicationDocumentView extends ApplicationView {
 
     public $creator_id = "documents.creator_id";
     public $authorization_status = "applications.active as authorization_status";
+    public $check_user_id = "checked_documents.user_id as check_user_id";
+    public $admin_name = "admin.name as admin_name";
 
     public function __construct()
     {
@@ -90,11 +100,17 @@ class ApplicationDocumentCustomPropertyView{
 class ApplicationBasicView extends Application {
     public $member_id = "documents.member_id";
     public $receiver_name = "branches.name as receiver_name";
-    public $flag = "application_tag.tag as flag";
     public $time = "documents.time";
     public $type_option = "documents.type_option";
     public $authorization_status = "applications.active as authorization_status";
+    public $check_status = "documents.check_status";
     public $day_difference = "DATEDIFF(applications.start_date, applications.end_date) AS day_difference";
+
+    public $user_names = "(
+    select GROUP_CONCAT(profiles.name) as names from application_users 
+    left join profiles on profiles.user_id = application_users.user_id 
+    where application_users.document_id = applications.document_id 
+    ) as flag";
     public function __construct()
     {
         $this->document_id = "applications.document_id";
