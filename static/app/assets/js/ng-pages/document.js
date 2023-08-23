@@ -3,6 +3,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
     $scope.timeout = $timeout;
     $rootScope.document_switch = 1;
     $scope.document_resource_url = 'templates/app/pages/parts/loading.html?version='+$rootScope.AppVersion;
+    $scope.document_list_url = 'templates/app/pages/parts/document-list.html?version='+$rootScope.AppVersion;
     HeaderNoteEditor = null;
     Models.handlebars_resource(function () {
         Models.multiple_script_loader([

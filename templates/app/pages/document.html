@@ -30,7 +30,7 @@
                     <div id="document_edit_form"></div>
                 </div>
             </div>
-            <div class="uk-width-large-3-10 hidden-print uk-visible-large" ng-include="'templates/app/pages/parts/document-list.html?version=((AppVersion))'">
+            <div class="uk-width-large-3-10 hidden-print uk-visible-large" ng-include="((document_list_url))">
 
             </div>
         </div>
@@ -46,7 +46,7 @@
 
 
     <div id="sidebar_secondary">
-        <div class="sidebar_secondary_wrapper uk-margin-remove" ng-include="'templates/app/pages/parts/document-list.html?version=((AppVersion))'">
+        <div class="sidebar_secondary_wrapper uk-margin-remove" ng-include="((document_list_url))">
 
         </div>
     </div>
