@@ -115,6 +115,7 @@ class ApplicationBasicView extends Application {
     {
         $this->document_id = "applications.document_id";
         $this->active = "applications.active";
+        $this->type = "applications.type";
     }
 }
 

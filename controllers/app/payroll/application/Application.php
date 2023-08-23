@@ -233,6 +233,7 @@ class Application
             branches.name like :institute_keyword or 
             documents.member_id like :member_keyword or 
             profiles.name like :user_keyword or
+            applications.type like :type_keyword or
             
             documents.time like :time_keyword 
             )
@@ -242,6 +243,7 @@ class Application
                 ":institute_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",
                 ":user_keyword" => "%$search_keyword%",
+                ":type_keyword" => "%$search_keyword%",
             ));
 
         }
@@ -262,6 +264,7 @@ class Application
                     $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M", $item['time']);
                     $debugger->data[$index]['confirm_permission'] = 1;
                     $debugger->data[$index]['recommended_permission'] = 1;
+                    $debugger->data[$index]['document_type'] = 1;
                     if (!$item['flag']){
                         $debugger->data[$index]['flag'] = "All";
                     }
@@ -276,6 +279,7 @@ class Application
                 $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M", $debugger->data['time']);
                 $debugger->data['confirm_permission'] = 1;
                 $debugger->data['recommended_permission'] = 1;
+                $debugger->data['document_type'] = 1;
                 if (! $debugger->data['flag']){
                     $debugger->data['flag'] = "All";
                 }

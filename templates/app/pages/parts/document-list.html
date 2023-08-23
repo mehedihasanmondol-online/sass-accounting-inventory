@@ -94,6 +94,13 @@
                         <span ng-if="document.active == 2" class="uk-badge uk-badge-danger authorize-status">Rejected</span>
 
                     </div>
+                    <div class="uk-display-inline-block uk-margin-right" ng-if="document.document_type">
+                        <span ng-if="document.type == 'Leave'" class="uk-badge uk-badge-success payment-status">Leave</span>
+                        <span ng-if="document.type == 'Training'" class="uk-badge uk-badge-warning payment-status">Training</span>
+                        <span ng-if="document.type == 'Tour'" class="uk-badge uk-badge-danger payment-status">Tour</span>
+
+                    </div>
+
 
 
 

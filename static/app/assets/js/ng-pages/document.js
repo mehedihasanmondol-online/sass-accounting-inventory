@@ -2658,7 +2658,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         Models.confirm(function () {
                                             Models.request_sender($http,"post","document_authorize",function (data) {
                                                 if (data.status){
-                                                    altair_documents.open_document($http,$scope);
+                                                    altair_documents.open_document($http,$scope,document_id);
                                                     let color_class = Models.authorize_status_class(status);
                                                     let status_name = Models.get_verified_status($rootScope,status);
                                                     let status_element = $("[data-document-id="+document_id+"]").find(".authorize-status");
