@@ -35,13 +35,14 @@
                 <div class="uk-margin-medium-bottom">
                     <address>
                         <p><strong>{{branch_name}}</strong></p>
+                        {{branch_address}}
                     </address>
                 </div>
             </div>
             <div class="uk-width-small-1-5 uk-padding-remove">
                 <h3 class="document-type-heading uk-text-center uk-margin-remove">
                     <span class="">
-                        {{document_type_option_name}}
+                       {{type}} {{document_type_option_name}}
                     </span>
                     <br>
 
@@ -71,7 +72,7 @@
 
         <div class="uk-text-center uk-margin-top">
             {{#ifCond authorization_status '==' 1}}
-            <span class="uk-badge uk-badge-success uk-display-inline authorize-status">Verified</span>
+            <span class="uk-badge uk-badge-success uk-display-inline authorize-status">Approved</span>
             {{/ifCond}}
             {{#ifCond authorization_status '==' 0}}
             <span class="uk-badge uk-badge-warning uk-display-inline authorize-status">Pending</span>
@@ -84,7 +85,7 @@
             {{#if confirm}}
                 {{#ifCond authorization_status '==' 0}}
                 <div class="md-btn-group">
-                    <button href="#" class="uk-text-info application-document-authorize md-btn md-btn-flat md-btn-flat-primary md-btn-wave waves-effect waves-button  done" data-id={{document_id}}><i class="material-icons">done_outline</i> Verified</button>
+                    <button href="#" class="uk-text-info application-document-authorize md-btn md-btn-flat md-btn-flat-primary md-btn-wave waves-effect waves-button  done" data-id={{document_id}}><i class="material-icons">done_outline</i> Approved</button>
                     <button href="#" class="uk-text-info application-document-authorize md-btn md-btn-flat md-btn-flat-warning md-btn-wave waves-effect waves-button cancel" data-id={{document_id}}><i class="material-icons">block</i> Rejected</button>
                 </div>
 
@@ -160,7 +161,7 @@
                             </div>
                             <p class="uk-text-center uk-text-small">
                                 {{#ifCond active '==' '1'}}
-                                Verified
+                                Approved
                                 {{/ifCond}}
                                 {{#ifCond active '==' '2'}}
                                 Rejected

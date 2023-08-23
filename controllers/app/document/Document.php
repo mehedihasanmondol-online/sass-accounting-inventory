@@ -453,6 +453,7 @@ class Document
             "creator_user_signature_switch" => 0,
 
             "branch_name" => "",
+            "branch_address" => "",
             "branch_banner_switch" => 0,
 
         );

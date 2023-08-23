@@ -29,7 +29,7 @@ class DocumentStatusDefinition
         "Pending","Permitted","Canceled"
     );
     public $verified_status = array(
-        "Pending","Verified","Rejected"
+        "Pending","Approved","Rejected"
     );
 
 

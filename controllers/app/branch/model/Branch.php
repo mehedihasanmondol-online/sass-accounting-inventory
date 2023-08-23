@@ -109,6 +109,7 @@ class BranchDocumentView extends Branch {
     {
        $this->name = "branches.name as branch_name";
        $this->banner_switch = "branches.banner_switch as branch_banner_switch";
+       $this->address = "branches.address as branch_address";
 
     }
 }
