@@ -45,6 +45,7 @@ class InstituteDeviceView extends InstituteDevice {
 
 class InstituteDataTableView extends InstituteDevice {
     public $institute_name = "institutes.name as institute_name";
+    public $member_id = "institutes.member_id";
     public function __construct()
     {
         $this->institute_id = "institute_devices.institute_id";

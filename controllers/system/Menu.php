@@ -1956,6 +1956,34 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 286,
+                "menu_name" => "Salary sheet",
+                "parent_id" => 105,
+                "link" => "salary-sheet-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 287,
+                "menu_name" => "Salary report",
+                "parent_id" => 105,
+                "link" => "salary-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
 
 
@@ -1985,6 +2013,20 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 292,
+                "menu_name" => "Devices",
+                "parent_id" => 280,
+                "link" => "devices",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
@@ -2045,34 +2087,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 286,
-                "menu_name" => "Salary sheet",
-                "parent_id" => 280,
-                "link" => "salary-sheet-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-            array(
-                "id" => 287,
-                "menu_name" => "Salary report",
-                "parent_id" => 280,
-                "link" => "salary-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
 
 
 
@@ -2792,7 +2807,7 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["shifts","calendar/default/0","payroll/application","pay-structure-templates"];
+            $exclude_links = ["shifts","calendar/default/0","payroll/application","pay-structure-templates","devices","salary-report","salary-sheet-report","salary-generate"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){

@@ -48,14 +48,14 @@ class InstituteDevice
 
         $columns = $this->assistant->crud->columns_by_model(new \App\InstituteDevice\Model\InstituteDataTableView());
 
-        $sql = "left join institutes on institutes.institute_id = institute_devices.institute_id 
+        $sql = "left join branches as institutes on institutes.branch_id = institute_devices.institute_id 
         where  institutes.active != :delete 
          ";
         $data = array(
             ":delete" => 2,
         );
 
-        if ($data_table->search_keyword){
+        if ($data_table->search_fields){
             $sql .= "  and $data_table->like_sql  ";
         }
 
@@ -65,6 +65,10 @@ class InstituteDevice
         $data = array_merge($data,$data_table->sql_bind_data);
 
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $id_type_instance = new IdInformation();
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['type'] = $id_type_instance->id_type_name($item['institute_id']);
+        }
         $debugger->status = 1;
         return $debugger;
 

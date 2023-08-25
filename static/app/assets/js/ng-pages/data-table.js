@@ -2755,6 +2755,41 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
 
                         }
+                        else if (page_name === "devices"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Devices";
+                            $scope.collection_name = "institute_devices";
+
+                            $scope.columnDefs = [
+                                {
+                                    targets:0,
+                                    render:function (name,type,data) {
+                                        return "<a href='branch/"+data.type+"/"+data.member_id+"'>"+name+"</a>"
+                                    },
+                                },
+
+
+
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"institute_name",
+                                    name:"Institute name"
+                                },
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+
+                                {
+                                    label:"serial_number",
+                                    name:"Device sn"
+                                },
+
+                            ];
+                        }
                         else if (page_name === "video-manager"){
                             $scope.query_data = {};
                             $scope.page_title = "Video manager";

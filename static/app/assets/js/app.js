@@ -299,6 +299,7 @@ var urls = {
     attendance_report:{"url":"/attendance-report/:user_type/:institute_id?/:user_id?/:event_type?","page":"data-table"},
     monthly_attendance_report:{"url":"/monthly-attendance-report/:user_type/:institute_id/:user_id?/:view_mode?","page":"monthly-attendance-report"},
     attendance_logs:{"url":"/attendance-logs/:user_type/:institute_id?/:user_id?","page":"data-table"},
+    devices:{"url":"/devices","page":"data-table"},
 
     add_pay_structure_template:{"url":"/add-pay-structure-template","page":"add-pay-structure-template"},
     pay_structure_template:{"url":"/pay-structure-template/:id","page":"pay-structure-template"},

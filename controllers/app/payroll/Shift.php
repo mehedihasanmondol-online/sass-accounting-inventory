@@ -372,7 +372,9 @@ class Shift
     public function form_data_collection(){
 
         $this->active = 1;
+        $this->with_next_day = 0;
         $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->with_next_day = $_REQUEST['with_next_day'] ?? $this->with_next_day;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

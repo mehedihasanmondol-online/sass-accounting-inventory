@@ -13,6 +13,7 @@ trait ShiftTrait{
     public $name = "";
     public $time = "";
     public $active = "";
+    public $with_next_day = "";
 }
 
 class Shift{
@@ -38,6 +39,7 @@ class ShiftView extends Shift {
     {
        $this->name = "shifts.name";
        $this->id = "shifts.id";
+       $this->with_next_day = "shifts.with_next_day";
 
     }
 }
