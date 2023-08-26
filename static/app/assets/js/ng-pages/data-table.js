@@ -2696,7 +2696,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             if (!(Number($routeParams.institute_id) || 0)){
                                 $scope.table_columns_format.push({
                                     label:"institute_name",
-                                    name:"School"
+                                    name:"Institute"
                                 },);
                             }
 
@@ -2758,7 +2758,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         else if (page_name === "devices"){
 
                             $scope.query_data = {};
-                            $scope.page_title = "Devices";
+                            $scope.page_title = "Device list";
                             $scope.collection_name = "institute_devices";
 
                             $scope.columnDefs = [
