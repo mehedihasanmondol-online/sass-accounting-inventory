@@ -1640,7 +1640,8 @@
             return $request_instance->estimate_profiles(array(
                 "search_keyword" => $keyword,
                 "user_ids" => $_REQUEST['user_ids'] ?? '',
-                "profile_type" => $user_type
+                "profile_type" => $user_type,
+                "depended_id" => $_REQUEST['depended_id'] ?? '',
             ),100,$skip)->conclusion();
 
         }
@@ -2706,6 +2707,20 @@
         function institute_dashboard_data(){
             return (new PayrollDashboard())->get_report()->conclusion();
         }
+        function institute_devices($institute_id){
+            $response = new Debugger();
 
+            $response->data = (new InstituteDevice())->get_institute_devices($institute_id);
+            $response->status = 1;
+            return $response->conclusion();
+
+        }
+        function manual_attendance($institute_id,$date){
+            return (new ManualAttendance())->get_attendance(array(
+                "institute_id" => $institute_id,
+                "date" => $date,
+            ))->conclusion();
+
+        }
 
     }

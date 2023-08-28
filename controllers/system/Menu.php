@@ -2046,6 +2046,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 293,
+                "menu_name" => "Attendance",
+                "parent_id" => 280,
+                "link" => "attendance",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 282,
                 "menu_name" => "Calendar",
                 "parent_id" => 280,

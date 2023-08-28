@@ -85,14 +85,24 @@ class Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $profile_type = $requirement['profile_type'] ?? '';
         $search_keyword = trim($search_keyword);
+        $depended_id = $requirement['depended_id'] ?? '';
         $user_ids = $requirement['user_ids'] ?? '';
         if (gettype($user_ids) != 'array'){
             $user_ids = explode(",",$user_ids);
         }
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
-        $sql = " 
-        left join admins on admins.user_id = profiles.user_id 
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
+        $join_sql = " left join admins on admins.user_id = profiles.user_id ";
+        if ($profile_type == "admin"){
+            $join_sql = " inner join admins on admins.user_id = profiles.user_id 
+            left join user_institutes on user_institutes.user_id = profiles.user_id 
+            ";
+            $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListWithImageSelectizeView());
+        }
+
+        $sql = " $join_sql 
+        
         left join tags as admin_tag on admin_tag.id = admins.designation 
         
         left join auditors on auditors.user_id = profiles.user_id 
@@ -134,13 +144,17 @@ class Profile
             $sql_data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
         }
 
+        if ($profile_type == "admin"){
+            $sql .= " and  user_institutes.institute_id = :institute_id ";
+            $sql_data[':institute_id'] = $depended_id;
+        }
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
 
 
-        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
+
         $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
 
         foreach ($debugger->data as $index => $item){

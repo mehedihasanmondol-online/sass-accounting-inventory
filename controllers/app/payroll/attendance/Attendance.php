@@ -428,8 +428,14 @@ class Attendance
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
 
         foreach ($debugger->data['data'] as $index => $item){
-            $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['in_time']);
-            $debugger->data['data'][$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['out_time']);
+            if ($item['in_time']){
+                $debugger->data['data'][$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['in_time']);
+            }
+
+            if ($item['out_time']){
+                $debugger->data['data'][$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['out_time']);
+
+            }
 
             $debugger->data['data'][$index]['mobile'] = $this->assistant->number->accurate_mobile_number($item['mobile']);
             $debugger->data['data'][$index]['status'] = (new StringAction())->readable_text($item['event_type']);

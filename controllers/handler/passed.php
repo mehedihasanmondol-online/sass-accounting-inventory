@@ -708,7 +708,10 @@
         }
 
 
-
+        function manual_attendance(){
+            $request_instance = new ManualAttendance();
+            return $request_instance->add()->conclusion();
+        }
 
 
 

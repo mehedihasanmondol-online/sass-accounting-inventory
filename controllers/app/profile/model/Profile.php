@@ -69,6 +69,15 @@ class ProfileListSelectizeView extends Profile {
     }
 }
 
+class ProfileListWithImageSelectizeView extends ProfileListSelectizeView {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->image = "profiles.image";
+
+    }
+}
+
 class ProfileListSaleReferenceSelectizeView extends Profile {
 
     public $user_type = "profiles.type as user_type";
