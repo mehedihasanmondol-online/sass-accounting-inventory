@@ -232,18 +232,27 @@ class Attendance
 
 
                 if ($filter_attendance){
+                    $time_string = "";
                     foreach ($filter_attendance as $attendance){
                         $event_info = $event_type_pairs[$attendance['event_type']];
                         if ($attendance['in_time']){
                             $symbols[] = $event_info['short_name'];
-                            if ($time_symbol_view){
-                                $symbol_with_time = "In:".$this->assistant->time->text_date_time("g:iA",$attendance['in_time']);
-                                if ($attendance['out_time']){
-                                    $symbol_with_time .= " Out:".$this->assistant->time->text_date_time("g:iA",$attendance['out_time']);
 
+                            if ($time_symbol_view){
+
+                                if (!$time_string){
+                                    $symbol_with_time = "In:".$this->assistant->time->text_date_time("g:iA",$attendance['in_time']);
+                                    if ($attendance['out_time']){
+                                        $symbol_with_time .= " Out:".$this->assistant->time->text_date_time("g:iA",$attendance['out_time']);
+
+                                    }
+                                    $symbol_with_time .= " ".$event_info['short_name'];
+                                    $symbols_with_time[] = $symbol_with_time;
+                                    $time_string = $symbol_with_time;
                                 }
-                                $symbol_with_time .= " ".$event_info['short_name'];
-                                $symbols_with_time[] = $symbol_with_time;
+                                else{
+                                    $symbols_with_time[] = $event_info['short_name'];
+                                }
 
                             }
 
