@@ -16,6 +16,7 @@ trait ManualAttendanceTrait{
     public $institute_id = "";
     public $creator_id = "";
     public $note = "";
+    public $document_id = "";
 }
 
 class ManualAttendance{
@@ -37,6 +38,21 @@ class ManualAttendanceSchema implements \ModelInterface
 }
 
 class ManualAttendanceView extends ManualAttendance {
+    public function __construct()
+    {
+        $this->id = "manual_attendance.id";
+        $this->user_id = "manual_attendance.user_id";
+        $this->event_type = "manual_attendance.event_type";
+        $this->note = "manual_attendance.note";
+        $this->date = "manual_attendance.date";
+
+    }
+}
+
+class ManualAttendanceDocumentView extends ManualAttendance {
+    public $designation_id = "designation_tag.tag as designation";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
     public function __construct()
     {
         $this->id = "manual_attendance.id";

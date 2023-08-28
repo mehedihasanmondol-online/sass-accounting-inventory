@@ -108,6 +108,26 @@ class ManualAttendance
         return $debugger;
 
     }
+    public function get_attendance_data($document_id){
+        $debugger = new Debugger();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\ManualAttendance\Model\ManualAttendanceDocumentView());
+        $sql = "left join admins on admins.user_id = manual_attendance.user_id 
+        left join profiles on manual_attendance.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+        
+         where  manual_attendance.document_id = :document_id and manual_attendance.event_type != :none ";
+        $data = array(
+            ":document_id" => $document_id,
+            ":none" => 'none',
+        );
+
+        $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
+        $debugger->status = 1;
+
+        return $debugger;
+
+    }
 
 
     public function create(){
@@ -126,6 +146,7 @@ class ManualAttendance
                     "event_type" => $status,
                     "note" => $note,
                     "creator_id" => $this->creator_id,
+                    "document_id" => $this->document_id,
                 ));
             }
             else{
@@ -137,7 +158,7 @@ class ManualAttendance
         }
     }
     public function send_attendance(){
-        $user_institutes = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes("",$this->institute_id,"teacher");
+        $user_institutes = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes("",$this->institute_id,"admin");
         $array_instance = new ArrayAction();
         $shift_instance = new ShiftSetting($this->assistant->crud->connection);
         $logs = array();
@@ -222,6 +243,33 @@ class ManualAttendance
         }
     }
 
+    public function set_document_id(){
+        $result = new Debugger();
+        $manual_attendance_request = new ManualAttendanceRequest($this->assistant->crud->connection);
+        $manual_attendance_request->update_properties_by_date($this->institute_id,$this->date);
+
+        if ($manual_attendance_request->assigned){
+            $this->document_id = $manual_attendance_request->document_id;
+            $manual_attendance_request->update_fields($this->document_id,array(
+                "active" => 0,
+                "device_sn" => $this->institute_device
+            ));
+        }
+        else{
+            $add = $manual_attendance_request->add();
+            if (!$add->status){
+                $result->merge_issues_from_other($add);
+            }
+            $this->document_id = $manual_attendance_request->document_id;
+        }
+
+        if (!$result->issue_found()){
+            $result->status = 1;
+        }
+
+        return $result;
+
+    }
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -241,8 +289,13 @@ class ManualAttendance
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+                $set_document = $this->set_document_id();
+                if (!$set_document->status){
+                    $debugger_instance->merge_issues_from_other($set_document);
+                    return $debugger_instance;
+                }
                 $this->save_attendance();
-                $this->send_attendance();
+//                $this->send_attendance();
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;

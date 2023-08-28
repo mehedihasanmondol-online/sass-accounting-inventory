@@ -698,6 +698,12 @@
             return $request_instance->document_authorize()->conclusion();
         }
 
+        function attendance_document_authorize(){
+            $request_instance = new ManualAttendanceRequest();
+            return $request_instance->document_authorize()->conclusion();
+        }
+
+
         function add_pay_structure_template(){
             $request_instance = new PayStructure();
             return $request_instance->add()->conclusion();

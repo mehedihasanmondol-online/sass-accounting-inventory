@@ -1174,6 +1174,11 @@
                         $request_instance = new Salary();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "payroll" and $document_type_option == "attendance_request"){
+                        $request_instance = new ManualAttendanceRequest();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
 
 
@@ -2137,6 +2142,12 @@
                 $request_instance = new Salary();
                 $result = $request_instance->get_salary_document($document_id);
             }
+            elseif ($document_type_option == "attendance_request" and $document_type == "payroll"){
+
+                $request_instance = new ManualAttendanceRequest();
+                $result = $request_instance->get_ManualAttendanceRequest_document($document_id);
+            }
+
 
 
             elseif ($document_type_option == "raw_to_finish_goods" and $document_type == "manufacture"){

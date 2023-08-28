@@ -588,7 +588,7 @@ class other{
             "receipts","receipts_contra","receipt_items","receipt_recurring_records","receipt_recurring_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services",
             "sms_recharges","sms_reports","transfer_earnings","user_sales_records","shipments","shipment_items",
 
-            "salaries","salary_items","salary_sheets","attendance","attendance_logs","applications","application_users","manual_attendance"
+            "salaries","salary_items","salary_sheets","attendance","attendance_logs","applications","application_users","manual_attendance","manual_attendance_requests"
 
 
         );

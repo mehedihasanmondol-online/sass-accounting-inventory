@@ -408,6 +408,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/application.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "payroll",
+                                            option:"attendance_request",
+                                            resource_url:'templates/app/pages/parts/attendance-request.html',
+                                            add_button:false,
+                                        },
+
 
                                         {
                                             type: "payroll",
@@ -2670,6 +2677,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         });
 
                                     });
+                                    /// attendance request document authorized
+                                    $("#page_content").on("click","button.attendance-document-authorize",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        let status = $(this).hasClass('done') ? 1 : 2;
+
+                                        let other = {
+                                            data:{
+                                                status,
+                                                document_id
+                                            }
+                                        };
+                                        Models.confirm(function () {
+                                            Models.request_sender($http,"post","attendance_document_authorize",function (data) {
+                                                if (data.status){
+                                                    altair_documents.open_document($http,$scope,document_id);
+                                                    let color_class = Models.authorize_status_class(status);
+                                                    let status_name = Models.get_verified_status($rootScope,status);
+                                                    let status_element = $("[data-document-id="+document_id+"]").find(".authorize-status");
+                                                    Models.remove_badge_class(status_element);
+                                                    status_element.addClass(color_class).text(status_name);
+                                                }
+                                            },[],other);
+                                        });
+
+                                    });
+
 
                                     /// document checked
                                     $("#page_content").on("click",".document-check",function () {
