@@ -26,6 +26,9 @@ class ShiftTimeScheduler{
     public function institute_absent_assign($institute_id){
         $debugger = new Debugger();
         try{
+            $shift_instance = new Shift($this->assistant->crud->connection);
+            $shift_instance->update_basic_properties($this->shift_id);
+
             $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes($this->shift_id,$institute_id);
             $attendance_instance = (new Attendance($this->assistant->crud->connection));
             foreach ($institute_users as $user){
@@ -37,7 +40,7 @@ class ShiftTimeScheduler{
 
                     $attendance_instance->shift_id = $this->shift_id;
                     $attendance_instance->user_id = $user['user_id'];
-                    $attendance_instance->entry_date = $this->date;
+                    $attendance_instance->entry_date = $shift_instance->with_next_day ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->date." 00:00:00") : $this->date;
                     $attendance_instance->time = $this->current_time;
                     $attendance_instance->institute_id = $institute_id;
                     $attendance_instance->event_type = "absent";

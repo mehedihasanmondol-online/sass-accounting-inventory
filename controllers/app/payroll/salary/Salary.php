@@ -579,7 +579,7 @@ class Salary
 
             }
         }
-     
+
         $result['total_over_time'] = $total_over_time;
 
         if ($rules){
