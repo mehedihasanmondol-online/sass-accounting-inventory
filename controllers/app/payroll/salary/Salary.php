@@ -551,27 +551,35 @@ class Salary
 
 
 
+
         $total_over_time = 0;
         foreach ($over_times as $over_time){
-            if ($over_time['in_time'] and $over_time['out_time']){
-                $hours = $this->assistant->time->date_difference($over_time['in_time'],$over_time['out_time'],"%H");
-                $minutes = $this->assistant->time->date_difference($over_time['in_time'],$over_time['out_time'],"%i");
-                if($this->assistant->number->is_divisional($minutes,60)){
-                    $hours += round($minutes / 60);
-                }
+            $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
+            $user_institute = new UserInstitute($this->assistant->crud->connection);
+            $user_institute->update_properties($this->receiver_id);
 
-                if ($hours > $this->service_hour){
-                    $over_time_hour = $hours - $this->service_hour;
-                    if ($over_time_hour > 0){
-                        $total_over_time += $over_time_hour;
+            if ($over_time['in_time'] and $over_time['out_time']){
+                $shift_setting_instance->update_properties($user_institute->shift_id,$this->assistant->time->text_date_time("w",$over_time['out_time']));
+                $shift_out_time = $this->assistant->time->text_date_time("Y-m-d",$over_time['out_time'])." ".$shift_setting_instance->out_time.":00";
+
+
+                if ($shift_out_time < $over_time['out_time']){
+                    $hours = $this->assistant->time->date_difference($shift_out_time,$over_time['out_time'],"%H");
+                    $minutes = $this->assistant->time->date_difference($shift_out_time,$over_time['out_time'],"%i");
+                    if($this->assistant->number->is_divisional($minutes,60)){
+                        $hours += round($minutes / 60);
+                    }
+
+                    if ($hours){
+                        $total_over_time += $hours;
                     }
                 }
 
 
+
             }
         }
-
-
+     
         $result['total_over_time'] = $total_over_time;
 
         if ($rules){
