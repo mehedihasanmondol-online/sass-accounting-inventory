@@ -174,10 +174,12 @@ class Admin extends Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
         $sql = " left join profiles on profiles.user_id = $this->table_name.user_id 
-         where  (profiles.mobile like :mobile or profiles.name like :name) and $this->table_name.active != :delete";
+        left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+         where  (profiles.mobile like :mobile or profiles.name like :name or designation_tag.tag like :designation) and $this->table_name.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
+            ":designation" => "%".$search_keyword."%",
             ":delete" => 2,
         );
 

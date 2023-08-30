@@ -115,6 +115,7 @@ class AdminListView extends Admin {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
+    public $designation_name = "designation_tag.tag as designation_name";
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
