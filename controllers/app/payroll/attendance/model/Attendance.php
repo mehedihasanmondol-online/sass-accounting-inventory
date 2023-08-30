@@ -17,6 +17,7 @@ trait AttendanceTrait{
     public $time = "";
     public $active = "";
     public $reference = "";
+    public $event_date = "";
 }
 
 class Attendance{
@@ -38,7 +39,7 @@ class AttendanceSchema implements \ModelInterface
 }
 
 class AttendanceView extends Attendance {
-    public $date = "date(attendance.time) as date";
+    public $date = "attendance.event_date as date";
     public function __construct()
     {
         $this->id = "attendance.id";
@@ -47,12 +48,13 @@ class AttendanceView extends Attendance {
         $this->institute_id = "attendance.institute_id";
         $this->time = "attendance.time";
         $this->event_type = "attendance.event_type";
+        $this->event_date = "attendance.event_date";
 
     }
 }
 
 class AttendanceReportView extends Attendance {
-    public $date = "date(attendance.time) as date";
+    public $date = "attendance.event_date as date";
     public function __construct()
     {
         $this->id = "attendance.id";
@@ -63,8 +65,8 @@ class AttendanceReportView extends Attendance {
     }
 }
 class AttendanceReportWithInOutTimeView extends AttendanceReportView {
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
 
 }
 
@@ -75,8 +77,8 @@ class AttendanceDataTableView extends Attendance {
     public $designation = "designation_tag.tag as designation";
     public $mode = "case when attendance_logs.id is null then 'auto' else attendance_logs.method end as mode";
     public $description = "case when calendar.id is null then '' else calendar.title end as description";
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and date(s_att.time) = date(attendance.time) and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
     public function __construct()
     {
         $this->time = "attendance.time";

@@ -47,7 +47,7 @@ class Attendance
     public function update_properties($user_id,$shift_id,$date,$event_type){
         $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceView());
         $sql = "
-        where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  DATE(attendance.time) = :date and event_type = :event_type ";
+        where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and event_type = :event_type ";
         $data = array(
             ":user_id" => $user_id,
             ":shift_id" => $shift_id,
@@ -134,12 +134,12 @@ class Attendance
 
 
         if ($start_date){
-            $sql .= ' and DATE(attendance.time)>=:start_date ';
+            $sql .= ' and attendance.event_date>=:start_date ';
             $data[':start_date'] = $start_date;
         }
 
         if ($end_date){
-            $sql .= ' and DATE(attendance.time)<=:end_date ';
+            $sql .= ' and attendance.event_date<=:end_date ';
             $data[':end_date'] = $end_date;
         }
 
@@ -418,7 +418,7 @@ class Attendance
         }
 
         if ($date){
-            $sql .= " and date(attendance.time) = :date ";
+            $sql .= " and attendance.event_date = :date ";
             $data[':date'] = $date;
         }
 
@@ -467,7 +467,7 @@ class Attendance
 
     public function assign(){
         $response_type = 2;
-        $this->update_properties($this->user_id,$this->shift_id,$this->entry_date,$this->event_type);
+        $this->update_properties($this->user_id,$this->shift_id,$this->event_date,$this->event_type);
 
         if (!$this->assigned){
             $this->create();
@@ -532,6 +532,8 @@ class Attendance
         if (!$this->user_id){
             return true;
         }
+        $shift_instance = new Shift($this->assistant->crud->connection);
+        $shift_instance->update_basic_properties($this->shift_id);
 
         $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
         $shift_setting_instance->update_properties($this->shift_id,$this->assistant->time->text_date_time("w",$this->time));
@@ -542,6 +544,11 @@ class Attendance
 
         elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"){
             $check_type = "out";
+
+            if ($shift_instance->with_next_day){
+                $this->event_date = $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->entry_date." 01:01:01");
+
+            }
         }
 
         $this->reference = $check_type;
@@ -740,6 +747,7 @@ class Attendance
         $this->time = $_REQUEST['time'] ?? $this->time;
         $this->entry_time = $this->time;
         $this->entry_date = $this->assistant->time->text_date_time("Y-m-d",$this->time);
+        $this->event_date = $this->entry_date;
 
         $user_institute = (new UserInstitute($this->assistant->crud->connection))->user_institute($this->device_sn,$this->device_user_id);
 
@@ -753,7 +761,7 @@ class Attendance
 
 
     public function delete_attendance_by_reference($user_id,$shift_id,$entry_date,$reference){
-        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  DATE(attendance.time) = :date and reference = :reference "
+        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and reference = :reference "
         ,array(
             ":user_id" => $user_id,
             ":shift_id" => $shift_id,

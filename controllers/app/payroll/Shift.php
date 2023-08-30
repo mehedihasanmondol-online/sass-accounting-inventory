@@ -58,6 +58,27 @@ class Shift
         return true;
 
     }
+
+    public function update_basic_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Shift\Model\ShiftView());
+        $sql = "  
+        where shifts.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("shifts",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
+
+
     
 
     public function get_shift(){
@@ -165,6 +186,8 @@ class Shift
         return $this->assistant->crud->retriever("shifts","id",$sql,$sql_data);
 
     }
+
+
 
     public function save_activity($action){
         $activity_instance = new Activity($this->assistant->crud->connection);

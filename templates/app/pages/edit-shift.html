@@ -5,15 +5,15 @@
             <form method="post" class="edit-shift" id="form" data-ng-submit="submit()">
                 <div class="md-card user_content">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-10-10">
+                        <div class="uk-width-medium-7-10">
                             <label>Shift title</label>
                             <input class="md-input" type="text" name="name" required value="((shift.name))">
                         </div>
-                        <!--<div class="uk-width-medium-3-10">-->
-                            <!--<input type="checkbox" ng-if="shift.with_next_day == 1" checked data-switchery id="user_edit_active" name="with_next_day" value="1">-->
-                            <!--<input type="checkbox" ng-if="shift.with_next_day == 0" data-switchery id="user_edit_active" name="with_next_day" value="1">-->
-                            <!--<label for="user_edit_active" class="inline-label">With next day</label>-->
-                        <!--</div>-->
+                        <div class="uk-width-medium-3-10">
+                            <input type="checkbox" ng-if="shift.with_next_day == 1" checked data-switchery id="user_edit_active" name="with_next_day" value="1">
+                            <input type="checkbox" ng-if="shift.with_next_day == 0" data-switchery id="user_edit_active" name="with_next_day" value="1">
+                            <label for="user_edit_active" class="inline-label">With next day</label>
+                        </div>
                     </div>
 
                     <div class="time-line uk-margin-top" ng-repeat="time in shift.times">

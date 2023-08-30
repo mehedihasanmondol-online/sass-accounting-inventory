@@ -4,10 +4,17 @@
 
             <form method="post" class="add-shift" id="form" data-ng-submit="submit()">
                 <div class="md-card user_content">
-                    <div class="parsley-row uk-margin-bottom">
-                        <label>Shift title</label>
-                        <input class="md-input" type="text" name="name" required >
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-7-10">
+                            <label>Shift title</label>
+                            <input class="md-input" type="text" name="name" required>
+                        </div>
+                        <div class="uk-width-medium-3-10">
+                            <input type="checkbox" data-switchery id="user_edit_active" name="with_next_day" value="1">
+                            <label for="user_edit_active" class="inline-label">With next day</label>
+                        </div>
                     </div>
+
 
                     <div class="time-line" ng-repeat="day in days">
                         <h3 class="heading_c">((day))</h3>
