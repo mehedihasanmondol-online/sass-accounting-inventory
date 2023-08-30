@@ -34,22 +34,29 @@ class ShiftTimeScheduler{
             foreach ($institute_users as $user){
                 if ($user['attendance_start_date'] <= $this->date){
 
+
                     foreach (get_object_vars((new \App\Attendance\Model\Attendance())) as $key => $value){
                         $attendance_instance->$key = $value;
                     }
 
-                    $attendance_instance->shift_id = $this->shift_id;
-                    $attendance_instance->user_id = $user['user_id'];
-                    $attendance_instance->entry_date = $shift_instance->with_next_day ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->date." 00:00:00") : $this->date;
-                    $attendance_instance->time = $this->current_time;
-                    $attendance_instance->institute_id = $institute_id;
-                    $attendance_instance->event_type = "absent";
-                    $attendance_instance->reference = "auto";
-                    $response_type = $attendance_instance->assign();
+                    $attendance_instance->event_date = $shift_instance->with_next_day ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->date." 00:00:00") : $this->date;
+                    $attendance_instance->update_properties($user['user_id'],$this->shift_id,$attendance_instance->event_date,"present");
 
-                    if ($response_type == 1){
-                        $attendance_instance->send_notification("absent");
+                    if (!$attendance_instance->assigned){
+                        $attendance_instance->shift_id = $this->shift_id;
+                        $attendance_instance->user_id = $user['user_id'];
+                        $attendance_instance->time = $this->current_time;
+                        $attendance_instance->institute_id = $institute_id;
+                        $attendance_instance->event_type = "absent";
+                        $attendance_instance->reference = "auto";
+                        $response_type = $attendance_instance->assign();
+
+                        if ($response_type == 1){
+                            $attendance_instance->send_notification("absent");
+                        }
                     }
+
+
 
 
                 }

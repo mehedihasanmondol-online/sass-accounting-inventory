@@ -567,7 +567,7 @@ class Attendance
             elseif ($check_type == "out"){
 
                 /// delete before out attendance entry
-                $this->delete_attendance_by_reference($this->user_id,$this->shift_id,$this->entry_date,"out");
+                $this->delete_attendance_by_reference($this->user_id,$this->shift_id,$this->event_date,"out");
 
                 $this->event_type = "present";
                 $this->time = $this->entry_time;
@@ -587,10 +587,10 @@ class Attendance
 
                 $this->assign_early_field($this->entry_date." ".$shift_setting_instance->out_time.":00",$shift_setting_instance->out_early);
 
-                $this->update_properties($this->user_id,$this->shift_id,$this->entry_date,"late");
+                $this->update_properties($this->user_id,$this->shift_id,$this->event_date,"late");
                 $late_available = $this->assigned ? 1 : 0;
 
-                $this->update_properties($this->user_id,$this->shift_id,$this->entry_date,"early");
+                $this->update_properties($this->user_id,$this->shift_id,$this->event_date,"early");
                 $early_available = $this->assigned ? 1 : 0;
 
                 if ($late_available and $early_available){
