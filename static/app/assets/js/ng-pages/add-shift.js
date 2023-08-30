@@ -10,6 +10,15 @@ app.register.controller("add_shift",['$scope','$http','$rootScope','service','$l
         $timeout(function () {
             Models.init_requirement();
 
+            $("#with_next_day_switch").change(function () {
+                if ($(this).prop("checked")){
+                    $('.with-next-day-explain').removeClass("uk-hidden");
+                }
+                else{
+                    $('.with-next-day-explain').addClass("uk-hidden");
+                }
+
+            });
             setTimeout(function() {
                 // reinitialize uikit margin
                 altair_uikit.reinitialize_grid_margin();

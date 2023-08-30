@@ -7,6 +7,18 @@ app.register.controller("edit_shift",['$scope','$http','$rootScope','service','$
             $timeout(function () {
                 Models.init_requirement();
                 altair_uikit.reinitialize_grid_margin();
+                $("#with_next_day_switch").change(function () {
+                    if ($(this).prop("checked")){
+                        $('.with-next-day-explain').removeClass("uk-hidden");
+                    }
+                    else{
+                        $('.with-next-day-explain').addClass("uk-hidden");
+                    }
+
+                });
+                if (data.with_next_day == 1){
+                    $('.with-next-day-explain').removeClass("uk-hidden");
+                }
             });
 
         },["'"+$routeParams.id+"'"]);
