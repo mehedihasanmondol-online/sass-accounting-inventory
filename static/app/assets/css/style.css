@@ -2150,7 +2150,10 @@ footer li a {
 .monthly-attendance-table td, .monthly-attendance-table th {
 	border: 1px solid #ddd;
 }
-
+.monthly-attendance-table.uk-table td, .monthly-attendance-table.uk-table th {
+	padding: 4px;
+	border-width: 1px;
+}
 
 
 .report-institute-selectize-area {

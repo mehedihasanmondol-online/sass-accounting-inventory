@@ -241,27 +241,32 @@ class Attendance
                             if ($time_symbol_view){
 
                                 if (!$time_string){
-                                    $symbol_with_time = "In:".$this->assistant->time->text_date_time("g:iA",$attendance['in_time']);
+                                    $symbol_with_time = $this->assistant->time->text_date_time("g:iA",$attendance['in_time']);
                                     if ($attendance['out_time']){
-                                        $symbol_with_time .= " Out:".$this->assistant->time->text_date_time("g:iA",$attendance['out_time']);
-
+                                        $symbol_with_time .= "<br>".$this->assistant->time->text_date_time("g:iA",$attendance['out_time']);
                                     }
-                                    $symbol_with_time .= " ".$event_info['short_name'];
+                                    else{
+                                        $symbol_with_time .= "<br>N/A";
+                                    }
+
+                                    $symbol_with_time = str_replace("AM","",$symbol_with_time);
+                                    $symbol_with_time = str_replace("PM","p",$symbol_with_time);
+
                                     $symbols_with_time[] = $symbol_with_time;
                                     $time_string = $symbol_with_time;
                                 }
-                                else{
-                                    $symbols_with_time[] = $event_info['short_name'];
-                                }
+//                                else{
+//                                    $symbols_with_time[] = '';
+//                                }
 
                             }
 
                         }
                         else{
                             $symbols[] = $event_info['short_name'];
-                            if ($time_symbol_view) {
-                                $symbols_with_time[] = $event_info['short_name'];
-                            }
+//                            if ($time_symbol_view) {
+//                                $symbols_with_time[] = $event_info['short_name'];
+//                            }
                         }
 
                     }

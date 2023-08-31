@@ -87,6 +87,22 @@ app.register.controller("monthly_attendance_report",['$scope','$http','$rootScop
 
 
                     ];
+                    if ($scope.view_mode === 'time'){
+                        $scope.table_columns_format.push(
+                            {
+                                label:null,
+                                name:""
+                            },
+                        );
+                        $scope.columnDefs.push({
+                            targets:1,
+                            orderable:false,
+                            render: function (data) {
+                                return "IN<br>OUT";
+                            },
+                        });
+
+                    }
                     let manual_column_length = $scope.table_columns_format.length;
 
                     for (let i = 1;i<=31;i++){
