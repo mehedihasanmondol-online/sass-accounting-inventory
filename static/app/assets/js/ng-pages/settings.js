@@ -522,6 +522,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let challan_if_paid = 0;
                                     let item_preview = 0;
                                     let manual_delivery_status = 0;
+                                    let customer_total_due = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -556,6 +557,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#manual_delivery_status").prop("checked")){
                                         manual_delivery_status = 1;
                                     }
+                                    if (this_form.find("input#customer_total_due").prop("checked")){
+                                        customer_total_due = 1;
+                                    }
+
                                     
 
 
@@ -577,7 +582,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         challan_if_paid:challan_if_paid,
                                         item_preview:item_preview,
                                         challan_mode:challan_mode,
-                                        manual_delivery_status:manual_delivery_status
+                                        manual_delivery_status:manual_delivery_status,
+                                        customer_total_due:customer_total_due
                                     };
 
                                     let data = {

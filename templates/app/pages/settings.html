@@ -429,6 +429,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.manual_delivery_status == 0" data-switchery id="manual_delivery_status" name="manual_delivery_status" value="1">
                                         <label for="manual_delivery_status" class="inline-label">Manual delivery status</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due == 1" checked data-switchery id="customer_total_due" name="customer_total_due" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due == 0" data-switchery id="customer_total_due" name="customer_total_due" value="1">
+                                        <label for="customer_total_due" class="inline-label">Customer total due</label>
+                                    </div>
+
                                     
                                     
                                     

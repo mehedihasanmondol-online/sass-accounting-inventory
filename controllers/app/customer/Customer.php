@@ -112,6 +112,27 @@ class Customer extends Profile
 
         return true;
     }
+    public function update_balance_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerBalanceView());
+        $sql = "
+        left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
+        balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+        balance_update.additional_service_id = '' and balance_update.connector_id = ''   
+        
+        
+        where customers.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
+            ":user_id" => $user_id,
+            ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account()
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
+
+        return true;
+    }
 
 
 

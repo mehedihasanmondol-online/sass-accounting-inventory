@@ -431,6 +431,14 @@ class Sale
                 (new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id))
                 );
             }
+            if ($this->settings->invoice_optional_inputs['customer_total_due']){
+                $customer_instance = new Customer($this->assistant->crud->connection);
+                $customer_instance->update_balance_properties($sale_document->receiver_id);
+                $maintainer_info = array_merge($maintainer_info,array(
+                    "customer_balance_due" => $customer_instance->balance,
+                ));
+            }
+
 
             if ($sale_document->courier_id){
                 $maintainer_info = array_merge($maintainer_info,$this->courier_info($sale_document->document_id));

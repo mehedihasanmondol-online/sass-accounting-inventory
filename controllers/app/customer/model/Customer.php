@@ -80,6 +80,12 @@ class CustomerView extends Customer {
 
     }
 }
+class CustomerBalanceView extends Customer {
+    public function __construct()
+    {
+        $this->balance = "balance_update.accural_balance as balance";
+    }
+}
 
 class CustomerPropertyView extends CustomerView {
     public $therapy_schedule_date_string = true;
