@@ -909,6 +909,7 @@ class Admin extends Profile
 
             $time = $this->assistant->time->current_time_stamp();
 
+
             foreach ($estimate_menu_ids as $item){
                 $menu_id = $item['id'];
                 if ($menus_ids[0] != "all"){
@@ -927,7 +928,10 @@ class Admin extends Profile
                     else{
                         if (in_array($menu_id,$menus_ids)){
                             $selected_first_stage_ids[] = $menu_id;
+
                         }
+
+
                     }
                     
                     if (!in_array($menu_id,$second_stage_ids)){
@@ -941,6 +945,8 @@ class Admin extends Profile
                         else{
                             $active = 0;
                         }
+
+
                     }
                     else{
                         if (in_array($menu_id,$menus_ids)){
@@ -956,7 +962,11 @@ class Admin extends Profile
                     "active" => $active
                 );
             }
+
+
+
             foreach ($selected_first_stage_ids as $id){
+
                 $filter_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
                     "parent_id" => $id
                 ));
@@ -965,7 +975,20 @@ class Admin extends Profile
                         "id" => $menu['id'],
                         "active" => 1
                     );
+                    $filter_grand_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
+                        "parent_id" => $menu['id']
+                    ));
+
+                    foreach ($filter_grand_childes as $g_menu) {
+                        $this->access_menus[] = array(
+                            "id" => $g_menu['id'],
+                            "active" => 1
+                        );
+                    }
+
                 }
+
+
             }
             
             foreach ($selected_second_stage_ids as $id){
@@ -978,6 +1001,7 @@ class Admin extends Profile
                         "active" => 1
                     );
                 }
+
             }
 
             $parent_ids = array_merge($selected_first_stage_ids,$selected_second_stage_ids,array_unique($partial_first_stage_ids),array_unique($partial_second_stage_ids));
@@ -989,6 +1013,9 @@ class Admin extends Profile
                     "active" => 1
                 );
             }
+
+
+//            throw new Exception("dfdf");
 
         }
 

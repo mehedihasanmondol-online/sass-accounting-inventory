@@ -230,6 +230,16 @@ class SystemAccessibleMenu
                         "id" => $menu['id'],
                         "active" => 1
                     );
+                    $filter_grand_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
+                        "parent_id" => $menu['id']
+                    ));
+
+                    foreach ($filter_grand_childes as $g_menu) {
+                        $this->access_menus[] = array(
+                            "id" => $g_menu['id'],
+                            "active" => 1
+                        );
+                    }
                 }
             }
 

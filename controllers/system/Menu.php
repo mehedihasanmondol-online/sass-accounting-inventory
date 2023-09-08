@@ -1058,7 +1058,7 @@ class Menu
                 "id" => 280,
                 "menu_name" => "Payroll",
                 "parent_id" => 0,
-                "link" => "#",
+                "link" => "payroll",
                 "icon" => "<i class='material-icons'>payment</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
@@ -2837,7 +2837,7 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["shifts","calendar/default/0","payroll/application","pay-structure-templates","devices","salary-report","salary-sheet-report","salary-generate"];
+            $exclude_links = ["payroll","shifts","calendar/default/0","payroll/application","pay-structure-templates","devices","salary-report","salary-sheet-report","salary-generate"];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){
