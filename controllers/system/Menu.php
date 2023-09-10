@@ -3016,7 +3016,7 @@ class Menu
                 $remove_list[] = $index;
             }
         }
-        elseif ($setting_instance->service['active'] && !$setting_instance->service['item']){
+        elseif ($setting_instance->service['active'] && $setting_instance->service['item']){
             $index = $array_instance->index_number_in_array($list,"link","services");
             if (strlen($index)){
                 $remove_list[] = $index;
