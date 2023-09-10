@@ -288,6 +288,11 @@
                                         <input type="checkbox" ng-if="!item.active" data-switchery id="user_edit_active" name="active" value="1">
                                         <label for="user_edit_active" class="inline-label">Active</label>
                                     </div>
+                                    <div class="uk-form-row uk-margin-top" ng-if="basic_info.software_info.service.item && basic_info.software_info.service.active">
+                                        <input type="checkbox" ng-if="item.service == 1" checked data-switchery id="service_edit_active" name="service" value="1">
+                                        <input type="checkbox" ng-if="item.service == 0" data-switchery id="service_edit_active" name="service" value="1">
+                                        <label for="service_edit_active" class="inline-label">Service</label>
+                                    </div>
 
                                 </div>
 
@@ -600,11 +605,7 @@
 
 
                             </div>
-                            <div class="uk-form-row uk-margin-top" ng-if="basic_info.software_info.service.item && basic_info.software_info.service.active">
-                                <input type="checkbox" ng-if="item.service == 1" checked data-switchery id="service_edit_active" name="service" value="1">
-                                <input type="checkbox" ng-if="item.service == 0" data-switchery id="service_edit_active" name="service" value="1">
-                                <label for="service_edit_active" class="inline-label">Service</label>
-                            </div>
+                            
 
                         </div>
 

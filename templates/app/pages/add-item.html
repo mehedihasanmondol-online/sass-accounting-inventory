@@ -271,6 +271,10 @@
                                                 <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
                                                 <label for="user_edit_active" class="inline-label">Active</label>
                                             </div>
+                                            <div class="uk-form-row uk-margin-top" ng-if="basic_info.software_info.service.item && basic_info.software_info.service.active">
+                                                <input type="checkbox" data-switchery id="service_edit_active" name="service" value="1">
+                                                <label for="service_edit_active" class="inline-label">Service</label>
+                                            </div>
 
                                         </div>
                                         <div class="uk-width-medium-5-10 parsley-row">
@@ -350,10 +354,7 @@
                                         </div>
 
                                     </div>
-                                    <div class="uk-form-row uk-margin-top" ng-if="basic_info.software_info.service.item && basic_info.software_info.service.active">
-                                        <input type="checkbox" data-switchery id="service_edit_active" name="service" value="1">
-                                        <label for="service_edit_active" class="inline-label">Service</label>
-                                    </div>
+                                    
                                 </div>
 
                             </div>

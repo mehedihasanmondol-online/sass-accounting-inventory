@@ -3010,7 +3010,7 @@ class Menu
                 $remove_list[] = $index;
             }
         }
-        
+
         if (!$setting_instance->service['active']){
             $index = $array_instance->index_number_in_array($list,"link","services");
             if (strlen($index)){
