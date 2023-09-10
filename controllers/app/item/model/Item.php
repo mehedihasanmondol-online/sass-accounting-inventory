@@ -34,6 +34,7 @@ trait ItemTrait
     public $time = "";
     public $for_sale = "";
     public $for_purchase = "";
+    public $service = "";
     public $tax_account_id = "";
     public $model_number = "";
     public $brand_id = "";
@@ -131,6 +132,7 @@ class ItemView {
         $this->qrcode = "items.qrcode";
         $this->parts_number = "items.parts_number";
         $this->seo_tags = "items.seo_tags";
+        $this->service = "items.service";
 
     }
 }

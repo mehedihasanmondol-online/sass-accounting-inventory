@@ -5039,10 +5039,10 @@ altair_documents  = {
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
-                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.receive-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view,.review-form").addClass("uk-hidden");
+                                    $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.receive-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view,.review-form,.service-content").addClass("uk-hidden");
                                 }
                                 function common_show() {
-                                    $(".details-view").removeClass("uk-hidden");
+                                    $(".details-view,.service-content").removeClass("uk-hidden");
                                 }
 
                                 function disabled_save_button() {
@@ -5151,7 +5151,7 @@ altair_documents  = {
                                 }
                                 if (type === "summary" || type === "details"){
                                     $(".item-row").removeClass("uk-hidden");
-                                    $(".details-view-content").removeClass("uk-hidden");
+                                    $(".details-view-content,.service-content").removeClass("uk-hidden");
                                 }
 
                                 if (type === "review"){

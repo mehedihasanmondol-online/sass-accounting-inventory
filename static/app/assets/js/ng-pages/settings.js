@@ -297,12 +297,18 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 else if (form_type === 'service'){
                                     other.form_name = this_form;
                                     let active = 0;
+                                    let item = 0;
                                     let process = 0;
                                     let default_process_status = [];
                                     let status = this_form.find("[name='active']").prop("checked");
                                     if (status){
                                         active = 1;
                                     }
+                                    item = this_form.find("[name='item']").prop("checked");
+                                    if (item){
+                                        item = 1;
+                                    }
+                                    
 
                                     status = this_form.find("[name='process']").prop("checked");
                                     if (status){
@@ -316,7 +322,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let obj = {
                                         default_process_status,
                                         active,
-                                        process
+                                        process,
+                                        item
                                     };
 
                                     let value = JSON.stringify(obj);

@@ -583,6 +583,12 @@
                                         <input type="checkbox" ng-if="!software.service.active" data-switchery id="service_active" name="active" value="1">
                                         <label for="service_active" class="inline-label">Active</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.service.item" checked data-switchery id="service_item" name="item" value="1">
+                                        <input type="checkbox" ng-if="!software.service.item" data-switchery id="service_item" name="item" value="1">
+                                        <label for="service_item" class="inline-label">item</label>
+                                    </div>
+
                                 </div>
                                 <div class="uk-width-medium-10-10 parsley-row">
                                     <div class="uk-form-row">

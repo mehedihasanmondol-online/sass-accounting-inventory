@@ -1960,6 +1960,7 @@ class Item
     public function form_data_collection(){
 
         $this->active = 0;
+        $this->service = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->warranty_switch = 0;
         $this->warranty_switch = $_REQUEST['warranty_switch'] ?? $this->warranty_switch;
@@ -1999,6 +2000,11 @@ class Item
         $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
         $this->qrcode = $_REQUEST['qrcode'] ?? $this->qrcode;
         $this->seo_tags = $_REQUEST['seo_tags'] ?? $this->seo_tags;
+
+
+
+
+        $this->service = $_REQUEST['service'] ?? $this->service;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){

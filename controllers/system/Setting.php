@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 22.1;
+    public $appVersion = 22.2;
 
 
     public $title = "digitCare ERP";
@@ -93,6 +93,7 @@ class Setting
         );
         $this->service = array(
             "active" => 0,
+            "item" => 0,
             "process" => 0,
             "default_process_status" => array(),
         );

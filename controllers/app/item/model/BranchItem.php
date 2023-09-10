@@ -127,6 +127,7 @@ class BranchItemStockView {
     public $weight_per_unit = "items.weight_per_unit";
     public $last_purchase_rate = "items.last_purchase_rate";
     public $last_purchase_extra_cost = "items.last_purchase_extra_cost";
+    public $service = "items.service";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -273,6 +274,7 @@ class BranchItemStockSaleView {
     public $warranty_switch = "items.warranty_switch";
     public $last_purchase_rate = "items.last_purchase_rate";
     public $last_purchase_extra_cost = "items.last_purchase_extra_cost";
+    public $service = "items.service";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -306,6 +308,7 @@ class BranchItemSelectizeView {
     public $parts_number = "items.parts_number";
     public $last_purchase_rate = "items.last_purchase_rate";
     public $last_purchase_extra_cost = "items.last_purchase_extra_cost";
+    public $service = "items.service";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -336,6 +339,7 @@ class BranchItemPosView {
     public $parts_number = "items.parts_number";
     public $last_purchase_rate = "items.last_purchase_rate";
     public $last_purchase_extra_cost = "items.last_purchase_extra_cost";
+    public $service = "items.service";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

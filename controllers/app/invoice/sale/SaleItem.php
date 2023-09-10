@@ -58,7 +58,7 @@ class SaleItem
         return $result = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
     }
 
-    public function get_sale_items($document_id){
+    public function get_sale_items($document_id,$service = 0){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
@@ -83,9 +83,10 @@ class SaleItem
         left join item_reviews on item_reviews.branch_item_id = invoice_sale_items.branch_item_id and invoice_sale_items.document_id = item_reviews.document_id
         
         
-        where invoice_sale_items.document_id = :document_id";
+        where invoice_sale_items.document_id = :document_id and items.service = :service";
         $data = array(
             ":document_id" => $document_id,
+            ":service" => $service,
         );
         $result = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
 

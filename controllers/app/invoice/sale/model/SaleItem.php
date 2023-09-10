@@ -113,6 +113,7 @@ class SaleItemDocumentView extends SaleItem {
     public $rating = "case when item_reviews.id is null then 0 else item_reviews.rating end as rating";
     public $review = "item_reviews.review";
     public $warranty_switch = "items.warranty_switch";
+    public $service = "items.service";
     public function __construct()
     {
         $this->id = "invoice_sale_items.id";

@@ -278,8 +278,17 @@ class Sale
             $sale_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
             $sale_document_custom_property_view->items = $sale_item_instance->get_sale_items($document_id);
             if ($this->settings->service['active']){
-                $sale_document_custom_property_view->services = $sale_service_instance->get_sale_services($document_id);
+                if ($this->settings->service['item']){
+                    $sale_document_custom_property_view->services = $sale_item_instance->get_sale_items($document_id,1);
+
+                }
+                else{
+                    $sale_document_custom_property_view->services = $sale_service_instance->get_sale_services($document_id);
+
+                }
+
             }
+
             $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
             $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($sale_document_custom_property_view->support_images){
@@ -1213,6 +1222,7 @@ class Sale
                 "weight_per_unit" => $filter['weight_per_unit'],
                 "vat" => $filter['vat_amount'],
                 "vat_type" => $filter['vat_type'],
+                "service" => $filter['service'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
@@ -1302,7 +1312,13 @@ class Sale
 
         foreach ($this->items as $index => $item){
             $line_calculation = $this->line_calculation($item);
-            $calculated_data['actual_total'] += $line_calculation['line_total'];
+            if (!$item['service']){
+                $calculated_data['actual_total'] += $line_calculation['line_total'];
+            }
+            else{
+                $calculated_data['service_total'] += $line_calculation['line_total'];
+            }
+
             $calculated_data['grand_total'] += $line_calculation['grand_total'];
             $calculated_data['total_bonus_amount'] += $line_calculation['bonus_amount'];
             $calculated_data['total_vat'] += $line_calculation['flat_vat'];

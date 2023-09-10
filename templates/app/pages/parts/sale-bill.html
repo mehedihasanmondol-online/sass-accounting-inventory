@@ -1157,13 +1157,13 @@
             {{#ifCond software_info.service.active '==' 1}}
             {{#if items.length}}
             {{#if services.length}}
-            <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
+            <!--<div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>-->
             {{/if}}
             {{/if}}
 
             {{#if services.length}}
 
-            <div class="uk-width-1-1 hidden-print">
+            <div class="uk-width-1-1 hidden-print service-content">
                 <div class="uk-grid" data-uk-grid-margin="">
                     <div class="uk-width-medium-4-10 hr-line">
                         <hr class="uk-grid-divider">
@@ -1186,10 +1186,11 @@
 
 
 
-            <div class="uk-width-medium-1-1">
+            <div class="uk-width-medium-1-1 service-content">
 
                 <table class="uk-table">
                     <thead>
+                    {{#ifCond software_info.service.item '==' 0}}
                     <tr class="uk-text-upper uk-text-bold">
                         <th>Sl</th>
                         <th>Service name</th>
@@ -1198,8 +1199,83 @@
                         <th>Status</th>
                         {{/ifCond}}
                     </tr>
+                    {{/ifCond}}
+
+                    {{#ifCond software_info.service.item '==' 1}}
+                    <tr class="uk-text-upper uk-text-bold">
+                        <th>Sl</th>
+                        {{#if software_info.item_additional_fields.code.document_view}}
+                        <th>Code</th>
+                        {{/if}}
+                        <th>Item name</th>
+
+                        {{#if software_info.item_additional_fields.size.document_view}}
+                        <th>Size</th>
+                        {{/if}}
+                        {{#if software_info.item_additional_fields.inventory_type.document_view}}
+                        <th>Inventory type</th>
+                        {{/if}}
+
+
+
+                        {{#if software_info.item_additional_fields.brand.document_view}}
+                        <th>Brand</th>
+                        {{/if}}
+
+                        {{#if software_info.item_additional_fields.model_number.document_view}}
+                        <th>Model number</th>
+                        {{/if}}
+
+                        {{#if software_info.item_additional_fields.bag_size.document_view}}
+                        <th>Bag size</th>
+                        {{/if}}
+
+
+
+
+                        {{#if software_info.purchase_stock_reconciliation}}
+                        {{else}}
+
+                        {{#ifCond document_type '==' '2'}}
+                        {{#if software_info.item_additional_fields.batch.document_view}}
+                        <th>Expire</th>
+                        {{/if}}
+                        {{/ifCond}}
+                        {{/if}}
+
+
+
+
+                        <th class="hidden-for-challan-mode">Rate</th>
+                        {{#ifCond document_type '==' '1'}}
+                        <th class="">QTY
+                            {{#ifCond bonus_total '>' 0}}
+                            +Bonus
+                            {{/ifCond}}
+                        </th>
+                        {{/ifCond}}
+                        {{#ifCond document_type '==' '2'}}
+                        <th class="">QTY</th>
+                        {{/ifCond}}
+
+                        {{#ifCond document_type '==' '1'}}
+                        {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                        {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                        <th class="hidden-for-challan-mode">Vat</th>
+                        {{/ifCond}}
+                        {{/ifCond}}
+                        {{/ifCond}}
+                        {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
+                        <th class="hidden-for-challan-mode">Commission</th>
+                        {{/ifCond}}
+                        <th class="uk-text-right hidden-for-challan-mode">Total</th>
+                    </tr>
+
+                    {{/ifCond}}
                     </thead>
                     <tbody>
+
+                    {{#ifCond software_info.service.item '==' 0}}
                     {{#each services}}
                     <tr class="">
                         <td>{{calc @index '+' 1}}. </td>
@@ -1237,6 +1313,135 @@
 
                     </tr>
                     {{/each}}
+
+                    {{/ifCond}}
+
+                    {{#ifCond software_info.service.item '==' 1}}
+                    {{#each services}}
+                    <tr class="uk-table-middle">
+                        <td>
+                            {{calc @index '+' 1}}.
+                        </td>
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}} </td>
+                        {{/if}}
+                        <td>
+                            {{#ifCond set_id '!==' "0"}}
+                            <span class="sale-item-set-space uk-display-inline-block" style="width:10px"></span>
+                            {{/ifCond}}
+
+                            <div class="uk-display-inline-block">
+                                {{#if ../software_info.item_additional_fields.parts_number.active}}
+                                <span class="uk-display-block">
+                                        {{#if ../software_info.item_additional_fields.qrcode.active}} {{qrcode}} {{/if}}
+                                        {{parts_number}}
+                                    </span>
+                                {{/if}}
+
+                                <span class="uk-text-bold">{{name}}</span>
+                                {{#if ../software_info.item_additional_fields.rack.document_view}}
+
+                                <span class="uk-display-block hidden-print">
+                                         Rack: {{rack}}
+                                    </span>
+                                {{/if}}
+
+                                {{#ifCond ../document_type '==' 1}}
+                                {{#if ../software_info.item_additional_fields.delivery_time.document_view}}
+                                {{#ifCond delivery_time '>' 0}}
+
+                                <span class="uk-display-block hidden-print">
+                                            Delivered in {{delivery_time}} days
+                                        </span>
+                                {{/ifCond}}
+                                {{/if}}
+                                {{/ifCond}}
+                            </div>
+
+
+
+                        </td>
+
+                        {{#if ../software_info.item_additional_fields.size.document_view}}
+                        <td>{{size}} </td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
+                        <td>{{inventory_type}} </td>
+                        {{/if}}
+
+
+                        {{#if ../software_info.item_additional_fields.brand.document_view}}
+                        <td>{{brand}} </td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                        <td>{{model_number}} </td>
+                        {{/if}}
+
+                        {{#if ../software_info.item_additional_fields.bag_size.document_view}}
+                        <td>{{bag_size}} </td>
+                        {{/if}}
+
+
+
+                        {{#if ../software_info.purchase_stock_reconciliation}}
+                        {{else}}
+                        {{#ifCond ../document_type '==' '2'}}
+                        {{#if ../software_info.item_additional_fields.batch.document_view}}
+                        <td>{{formatted_date expire_date}} </td>
+                        {{/if}}
+
+                        {{/ifCond}}
+                        {{/if}}
+
+
+
+                        <td class="hidden-for-challan-mode">{{readable_number rate 1}} </td>
+                        {{#ifCond ../document_type '==' '1'}}
+                        <td>{{quantity}}
+                            {{#ifCond selected_unit_bonus_quantity '>' '0'}}
+                            + {{selected_unit_bonus_quantity}}
+                            {{/ifCond}}
+                            {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
+                            <span class="visible-for-challan-mode uk-float-right uk-hidden line-item-hidden hidden-print">
+                                        <i class="material-icons md-icon">remove_red_eye</i>
+                                    </span>
+                        </td>
+                        {{/ifCond}}
+
+                        {{#ifCond ../document_type '==' '2'}}
+                        <td>
+                            {{quantity}}
+                            {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
+
+                        </td>
+
+
+                        {{/ifCond}}
+
+                        {{#ifCond ../document_type '==' '1'}}
+                        {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
+                        {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                        <td class="hidden-for-challan-mode">{{readable_number flat_vat 1}}</td>
+                        {{/ifCond}}
+                        {{/ifCond}}
+                        {{/ifCond}}
+
+                        {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
+                        <td class="hidden-for-challan-mode">{{commission}}</td>
+                        {{/ifCond}}
+                        <td class="uk-text-right hidden-for-challan-mode">
+                            {{#ifCond bonus_quantity '===' '0'}}
+                            {{#ifCond bonus_amount '>' 0}}
+                            ({{readable_number bonus_amount 1}})
+                            {{/ifCond}}
+                            {{/ifCond}}
+                            {{readable_number grand_line_total 1}}
+                        </td>
+                    </tr>
+                    {{/each}}
+
+                    {{/ifCond}}
+
                     </tbody>
 
                 </table>
@@ -2826,7 +3031,10 @@
                         {{/ifCond}}
 
                         {{#ifCond software_info.service.active '==' 1}}
+                        {{#ifCond software_info.service.item '==' 0}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
+
+                        {{/ifCond}}
                         {{/ifCond}}
 
 

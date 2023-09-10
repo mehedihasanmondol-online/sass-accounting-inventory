@@ -350,7 +350,10 @@
                                         </div>
 
                                     </div>
-
+                                    <div class="uk-form-row uk-margin-top" ng-if="basic_info.software_info.service.item && basic_info.software_info.service.active">
+                                        <input type="checkbox" data-switchery id="service_edit_active" name="service" value="1">
+                                        <label for="service_edit_active" class="inline-label">Service</label>
+                                    </div>
                                 </div>
 
                             </div>
