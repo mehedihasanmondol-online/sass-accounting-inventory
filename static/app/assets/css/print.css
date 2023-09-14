@@ -214,4 +214,7 @@
     .monthly-attendance-content .uk-overflow-container{
         overflow: hidden;
     }
+    .document_banner_header img {
+        width: 842px !important;
+    }
 }

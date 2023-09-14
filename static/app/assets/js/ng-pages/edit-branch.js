@@ -71,7 +71,7 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                             Models.init_requirement();
                             Models.dropify({
                                 messages: {
-                                    'default': 'Upload banner (1650 x 290)',
+                                    'default': 'Upload banner',
                                 }
                             });
                             Models.dropify({
