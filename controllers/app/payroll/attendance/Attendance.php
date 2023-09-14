@@ -561,6 +561,9 @@ class Attendance
         if ($check_type){
 
             if ($check_type == "in"){
+                /// delete before holiday attendance entry
+                $this->delete_holiday_attendance($this->user_id,$this->shift_id,$this->event_date);
+
                 $this->event_type = "present";
                 $this->time = $this->entry_time;
                 if ($this->assign() == 1){
@@ -570,6 +573,9 @@ class Attendance
 
             }
             elseif ($check_type == "out"){
+
+                /// delete before holiday attendance entry
+                $this->delete_holiday_attendance($this->user_id,$this->shift_id,$this->event_date);
 
                 /// delete before out attendance entry
                 $this->delete_attendance_by_reference($this->user_id,$this->shift_id,$this->event_date,"out");
@@ -774,4 +780,14 @@ class Attendance
             ":reference" => $reference,
         ));
     }
+    public function delete_holiday_attendance($user_id,$shift_id,$entry_date){
+        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type = :event_type "
+        ,array(
+            ":user_id" => $user_id,
+            ":shift_id" => $shift_id,
+            ":date" => $entry_date,
+            ":event_type" => 'holiday',
+        ));
+    }
+
 }

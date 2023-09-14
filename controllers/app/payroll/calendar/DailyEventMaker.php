@@ -46,6 +46,7 @@ class DailyEventMaker{
                         $attendance_instance->shift_id = $user['shift_id'];
                         $attendance_instance->user_id = $user['user_id'];
                         $attendance_instance->entry_date = $this->date;
+                        $attendance_instance->event_date = $this->date;
                         $attendance_instance->time = $this->current_time;
                         $attendance_instance->event_type = $event['event_type'];
                         $attendance_instance->reference = $event['reference_id'] ? $event['reference_id'] : $event['id'];
