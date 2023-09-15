@@ -26,6 +26,9 @@ trait PayStructureTrait
     public $over_time_pay_off_rule_status = "";
     public $user_id = "";
     public $visibility = "";
+    public $attendance_bonus_status = "";
+    public $attendance_bonus_day = "";
+    public $attendance_bonus_amount = "";
 
 }
 
@@ -64,6 +67,9 @@ class PayStructureView extends PayStructure {
         $this->over_time_pay_off_rule_status = "pay_structure_templates.over_time_pay_off_rule_status";
         $this->over_time_pay_off_rule_category = "pay_structure_templates.over_time_pay_off_rule_category";
         $this->user_id = "pay_structure_templates.user_id";
+        $this->attendance_bonus_status = "pay_structure_templates.attendance_bonus_status";
+        $this->attendance_bonus_day = "pay_structure_templates.attendance_bonus_day";
+        $this->attendance_bonus_amount = "pay_structure_templates.attendance_bonus_amount";
 
 
     }

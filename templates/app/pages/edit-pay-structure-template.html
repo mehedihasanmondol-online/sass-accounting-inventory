@@ -402,7 +402,30 @@
                                             </div>
 
                                         </div>
-                                        
+                                        <div class="uk-width-large-1-1 rule-container " id="attendance_bonus_rules">
+                                            <h3 class="uk-accordion-title">Attendance bonus
+                                                <div class="uk-display-inline-block">
+                                                    <input type="checkbox" ng-if="pay_structure_template.attendance_bonus_status == 0" data-switchery id="attendance_bonus_status" name="attendance_bonus_status" value="1">
+                                                    <input type="checkbox" ng-if="pay_structure_template.attendance_bonus_status == 1" checked data-switchery id="attendance_bonus_status" name="attendance_bonus_status" value="1">
+                                                    <label for="attendance_bonus_status" class="inline-label">Active</label>
+                                                </div>
+                                            </h3>
+
+                                            <div class="rule-content uk-hidden">
+                                                <div class="uk-grid"  data-uk-grid-margin>
+                                                    <div class="uk-width-medium-1-2 parsley-row">
+                                                        <label>Attendance day</label>
+                                                        <input type="text" class="md-input" name="attendance_bonus_day" value="((pay_structure_template.attendance_bonus_day))" />
+                                                    </div>
+                                                    <div class="uk-width-medium-1-2 parsley-row">
+                                                        <label>Bonus amount</label>
+                                                        <input type="text" class="md-input" name="attendance_bonus_amount" value="((pay_structure_template.attendance_bonus_amount))" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
                                         
 
 

@@ -420,8 +420,19 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
 
                                 };
                                 $scope.over_time_pay_off_initiate();
-                                
-                                
+
+                                $("#attendance_bonus_status").on("change",function () {
+                                    let status = $(this).prop("checked");
+                                    if (status){
+                                        $("#attendance_bonus_rules .rule-content").removeClass("uk-hidden");
+                                    }
+                                    else{
+                                        $("#attendance_bonus_rules .rule-content").addClass("uk-hidden");
+                                    }
+                                });
+                                if (Number($scope.pay_structure_template.attendance_bonus_status)){
+                                    $("#attendance_bonus_rules .rule-content").removeClass("uk-hidden");
+                                }
                                 
                                 
 

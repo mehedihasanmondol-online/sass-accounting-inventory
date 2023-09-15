@@ -35,6 +35,7 @@
                                                     </div>
                                                 </li>
 
+
                                                 <li>
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Items</span>
@@ -56,6 +57,15 @@
                                                         </table>
                                                     </div>
                                                 </li>
+
+
+                                                <li>
+                                                    <div class="md-list-content" ng-if="pay_structure_template.attendance_bonus_status == 1">
+                                                        <span class="md-list-heading">Attendance bonus</span>
+                                                        <span class="uk-text-small uk-text-muted">((pay_structure_template.attendance_bonus_amount)) for ((pay_structure_template.attendance_bonus_day)) day</span>
+                                                    </div>
+                                                </li>
+
 
 
                                             </ul>

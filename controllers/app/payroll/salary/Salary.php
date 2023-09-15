@@ -747,10 +747,6 @@ class Salary
             $gross_total += $over_time_pay_off;
         }
 
-
-
-
-
         foreach ($gross_items as $item){
             $amount = $this->assistant->number->amount(($gross_total * $item['amount'])/100);
             $amount = $item['calculation_type'] == 'positive' ? $amount   : $this->assistant->number->negative_number($amount);
@@ -759,6 +755,32 @@ class Salary
                 "amount" => $amount
             );
 
+        }
+
+
+        /// attendance bonus calculation
+        if ($pay_structure->attendance_bonus_status){
+            $expected_attendance_bonus_day = $pay_structure->attendance_bonus_day;
+
+            if ($expected_attendance_bonus_day > 28 and $date_difference >= 28){
+                $expected_attendance_bonus_day =  $date_difference;
+            }
+
+            $total_present = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
+                "start_date" => $this->start_date,
+                "end_date" => $this->end_date,
+                "include_event_type" => array("present","holiday"),
+                "user_id" => $this->receiver_id,
+                "in_out_time" => 0,
+            ),true);
+
+            if ($total_present >= $expected_attendance_bonus_day){
+                $this->items[] = array(
+                    "description" => "Attendance bonus"  ,
+                    "amount" => $pay_structure->attendance_bonus_amount
+                );
+                $gross_total += $pay_structure->attendance_bonus_amount;
+            }
         }
 
 

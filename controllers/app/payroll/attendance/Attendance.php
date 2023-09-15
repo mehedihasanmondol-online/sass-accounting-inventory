@@ -88,6 +88,7 @@ class Attendance
         $date_view = $requirement['date_view'] ?? '';
         $without_auto_generated = $requirement['without_auto_generated'] ?? '';
         $exclude_event_types = $requirement['exclude_event_types'] ?? array("exit");
+        $include_event_types = $requirement['include_event_types'] ?? array();
 
         $sql = "left join user_institutes on user_institutes.user_id = attendance.user_id 
         left join branches on branches.branch_id = user_institutes.institute_id 
@@ -147,6 +148,12 @@ class Attendance
             $join_exclude_event_types = $this->assistant->crud->sql_in_maker($exclude_event_types);
             $sql .= " and attendance.event_type not in($join_exclude_event_types) ";
         }
+
+        if ($include_event_types){
+            $join_include_event_types = $this->assistant->crud->sql_in_maker($include_event_types);
+            $sql .= " and attendance.event_type in($join_include_event_types) ";
+        }
+
 
 
 //        if ($without_auto_generated){

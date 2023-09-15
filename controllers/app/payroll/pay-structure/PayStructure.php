@@ -417,6 +417,7 @@ class PayStructure
         $this->late_pay_off_rule_status = 0;
         $this->early_out_pay_off_rule_status = 0;
         $this->over_time_pay_off_rule_status = 0;
+        $this->attendance_bonus_status = 0;
         $this->active = 0;
         $this->visibility = 1;
         $this->active = $_REQUEST['active'] ?? $this->active;
@@ -431,6 +432,9 @@ class PayStructure
         $this->over_time_pay_off_rule_category = $_REQUEST['over_time_pay_off_rule_category'] ?? $this->over_time_pay_off_rule_category;
         $this->over_time_pay_off_rule_status = $_REQUEST['over_time_pay_off_rule_status'] ?? $this->over_time_pay_off_rule_status;
         $this->user_id = $_REQUEST['user_id'] ?? $this->user_id;
+        $this->attendance_bonus_amount = $_REQUEST['attendance_bonus_amount'] ?? $this->attendance_bonus_amount;
+        $this->attendance_bonus_day = $_REQUEST['attendance_bonus_day'] ?? $this->attendance_bonus_day;
+        $this->attendance_bonus_status = $_REQUEST['attendance_bonus_status'] ?? $this->attendance_bonus_status;
         $this->time = $this->assistant->time->current_time_stamp();
 
         if ($this->user_id){
