@@ -254,6 +254,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
 
                                         }
 
+
                                         Models.request_sender($http,"get","item_info",function (item_info) {
                                             if (ck_instance_short_desc){
                                                 ck_instance_short_desc.setData(item_info.short_description);
@@ -274,6 +275,21 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
 
 
                                             }
+
+                                            if ($(".size-chooser select").length){
+                                                option.sizes.forEach(function (size_item) {
+                                                    Models.get_selectize_instance(".size-chooser select").addItem(size_item.size_id);
+                                                });
+
+                                            }
+
+                                            if ($(".inventory-type-chooser select").length){
+                                                option.inventory_types.forEach(function (inventory_type_item) {
+                                                    Models.get_selectize_instance(".inventory-type-chooser select").addItem(inventory_type_item.inventory_type_id);
+                                                });
+
+                                            }
+
 
                                         },["'"+option.item_id+"'"]);
 
