@@ -171,6 +171,7 @@ class ItemSelectizeCloneView extends ItemSelectizeView{
         $this->group_id = "items.group_id";
         $this->expire_day = "items.expire_day";
         $this->country_of_origin = "items.country_of_origin";
+        $this->weight_per_unit = "items.weight_per_unit";
     }
 }
 

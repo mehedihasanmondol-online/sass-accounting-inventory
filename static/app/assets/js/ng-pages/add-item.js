@@ -228,6 +228,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                         $("[name='barcode']").val("Copy of "+option.barcode);
                                         $("[name='code']").val("Copy of "+option.item_code);
                                         $("[name='country_of_origin']").val(option.country_of_origin);
+                                        $("[name='weight_per_unit']").val(option.weight_per_unit);
 
                                         if ($(".category-chooser select").length){
                                             Models.get_selectize_instance(".category-chooser select").setValue(option.category_id);
@@ -252,6 +253,29 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                             });
 
                                         }
+
+                                        Models.request_sender($http,"get","item_info",function (item_info) {
+                                            if (ck_instance_short_desc){
+                                                ck_instance_short_desc.setData(item_info.short_description);
+                                            }
+                                            if (ck_instance_1){
+                                                ck_instance_1.setData(item_info.description);
+                                            }
+
+                                            if ($(".seo-tags").length){
+                                                let tag_selectize = Models.get_selectize_instance(".seo-tags");
+                                                item_info.seo_tags.split(",").forEach(function (tag) {
+                                                    tag_selectize.addOption({
+                                                        label:tag,
+                                                        value:tag
+                                                    });
+                                                    tag_selectize.addItem(tag);
+                                                });
+
+
+                                            }
+
+                                        },["'"+option.item_id+"'"]);
 
 
 
