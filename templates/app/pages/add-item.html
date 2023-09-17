@@ -35,6 +35,16 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div ng-if="!item_additional_fields.qrcode.active" class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'bottom-right'}">
+                                    <button class="md-btn" type="button"><i class="material-icons">content_copy</i></button>
+                                    <div class="uk-dropdown" style="min-width: 300px !important;">
+                                        <label>Clone item</label>
+                                        <select class="item-finder">
+                                            <option value="">Clone item</option>
+                                        </select>
+                                    </div>
+                                </div>
+
                             </h4>
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-large-1-2 parsley-row">

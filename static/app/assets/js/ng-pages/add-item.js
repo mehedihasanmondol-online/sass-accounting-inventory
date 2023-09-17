@@ -216,17 +216,17 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     });
 
                                     $scope.fields_update = function(option){
-                                        $("[name='item_name']").val(option.name);
+                                        $("[name='item_name']").val("Copy of "+option.name);
                                         $("[name='item_unit']").val(option.unit_name);
-                                        $("[name='model_number']").val(option.model_number);
+                                        $("[name='model_number']").val("Copy of "+option.model_number);
                                         $("[name='delivery_time']").val(option.delivery_time);
                                         $("[name='selling_price']").val(option.selling_price);
                                         $("[name='purchase_price']").val(option.purchase_price);
                                         $("[name='parts_number']").val(option.parts_number);
                                         $("[name='style']").val(option.style);
                                         $("[name='expire_day']").val(option.expire_day);
-                                        $("[name='barcode']").val(option.barcode);
-                                        $("[name='code']").val(option.item_code);
+                                        $("[name='barcode']").val("Copy of "+option.barcode);
+                                        $("[name='code']").val("Copy of "+option.item_code);
                                         $("[name='country_of_origin']").val(option.country_of_origin);
 
                                         if ($(".category-chooser select").length){
@@ -262,27 +262,27 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                     };
 
 
+                                    Models.item_finder($http,$rootScope,{
+                                        key_name:"only_item",
+                                        clone_view:true,
+                                        onInitialize:function(){
 
+                                        },
+                                        onChange:function (value,instance) {
+                                            let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
+                                                value
+                                            });
+
+                                            if (option){
+                                                $scope.$applyAsync(function () {
+                                                    $scope.fields_update(option);
+                                                });
+                                            }
+                                        }
+                                    });
 
                                     if ($scope.item_additional_fields.qrcode.active){
-                                        Models.item_finder($http,$rootScope,{
-                                            key_name:"only_item",
-                                            clone_view:true,
-                                            onInitialize:function(){
 
-                                            },
-                                            onChange:function (value,instance) {
-                                                let option = Models.filter_in_array(Models.get_list_from_selectize(instance),{
-                                                    value
-                                                });
-
-                                                if (option){
-                                                    $scope.$applyAsync(function () {
-                                                        $scope.fields_update(option);
-                                                    });
-                                                }
-                                            }
-                                        });
 
                                         Models.request_sender($http,"get","new_qrcode",function (response) {
                                             if (response.status) {
