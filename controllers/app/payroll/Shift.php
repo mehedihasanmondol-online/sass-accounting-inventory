@@ -227,7 +227,7 @@ class Shift
 
             $cron_type_label = "shift_time_".$index."_".$shift_setting_instance->out_to_scan_time;
             $cron_instance->add_cron_type("Shift time",$cron_type_label,"",
-                'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/shift-time-scheduler.php shift_id='.$this->id.' day_of_week='.$shift_setting_instance->day_of_week,
+                'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/shift-time-scheduler.php domain='.$this->assistant->client->main_domain().' shift_id='.$this->id.' day_of_week='.$shift_setting_instance->day_of_week,
                 array(
                     "day" => "*",
                     "wday" => $shift_setting_instance->day_of_week,
