@@ -202,6 +202,117 @@ Models.transfer_item_line_total_calculation = function(item_info,$rootScope=null
     }
     return return_object;
 };
+Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_fields=null,stock_types=[],stock_out_message=false){
+    let current_stock = 0;
+    if (Models.stock_additional_filed_switch($rootScope)){
+        if (!stock_types.length){
+            stock_types = Models.basic_info_by_key('stock_types',$rootScope);
+        }
+        if (!item_additional_fields){
+            item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+        }
+        if (item_additional_fields['size']['active'] && Models.is_manufacture_switch_on($rootScope)){
+
+            let size_info = Models.filter_in_array(item_info.sizes,{
+                branch_item_size_id:stock_ids.branch_item_size_id
+            });
+
+            let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
+                branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
+            });
+            if (size_info && inventory_type_info){
+                let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
+                    size_id:size_info.item_size_id || '',
+                    inventory_type_id:inventory_type_info.item_inventory_type_id || '',
+                });
+
+                if (combined_stock && combined_stock.stock > 0){
+                    current_stock = combined_stock.stock;
+                }
+                else{
+                    if (stock_out_message){
+                        Models.notify(item_info.name + " - " + size_info.size + " - " + inventory_type_info.inventory_type + " out of stock");
+                    }
+                }
+            }
+
+        }
+        else{
+
+            stock_types.forEach(function (item,index) {
+                if (item_additional_fields[item['additional_field_key']]['active']) {
+                    let stocks = item_info[item['data_list_key']] || [];
+                    let filter_obj = {};
+                    filter_obj[item['column_name']] = stock_ids[item['column_name']];
+                    let expected_stock = Models.filter_in_array(stocks,filter_obj);
+                    if (expected_stock && expected_stock.stock > 0){
+                        current_stock = expected_stock.stock;
+                    }
+                    else{
+                        if (stock_out_message){
+                            Models.notify(item_info.name + " - " + (expected_stock[item.name_column] || '') + " out of stock");
+                        }
+                    }
+
+
+
+                }
+            });
+        }
+
+    }
+    else{
+        if (item_info && item_info.stock > 0) {
+            current_stock = item_info.stock;
+        }
+        else{
+            if (stock_out_message){
+                Models.notify(item_info.name + " out of stock");
+            }
+        }
+    }
+
+    return Number(current_stock);
+
+};
+
+
+Models.courier_charge_calculation = function($rootScope){
+    /// courier charge calculation
+    let total_transport_cost = 0;
+    let courier_unit = 0;
+    let courier_instance = Models.get_selectize_instance(".courier-selectize");
+    if (courier_instance){
+        let rules = $(courier_instance.$input).data("rules");
+        if (rules !== undefined && rules.length){
+
+            for (let item of $rootScope.cart){
+                courier_unit += item.weight_per_unit * (item.flat_quantity + Number(item.bonus_quantity));
+
+            }
+
+            let rule_found = false;
+
+            for(let rule_item of rules){
+                if (courier_unit <= rule_item.unit){
+                    total_transport_cost += Number(rule_item.rate);
+                    rule_found = true;
+                    break;
+                }
+
+            }
+
+            if(!rule_found){
+                let last_rule = rules[rules.length - 1];
+                total_transport_cost += Number(last_rule.rate);
+            }
+
+
+        }
+    }
+    return total_transport_cost;
+};
+
 Models.item_line_total_calculation = function(item_info,$rootScope=null,service_item=null,with_offer_price=true){
     let return_object = {
         line_total: 0,
@@ -337,33 +448,35 @@ Models.item_line_total_calculation = function(item_info,$rootScope=null,service_
         }
 
 
+        let grand_total = line_total ;
 
         // vat
-        let vat_amount = item_info.vat_amount;
-        return_object.vat_amount = vat_amount;
-        let vat_type = item_info.vat_type;
+        if ($rootScope.doc_type === "invoice"){
+            let vat_amount = item_info.vat_amount;
+            return_object.vat_amount = vat_amount;
+            let vat_type = item_info.vat_type;
 
-        let vat_settings = Models.software_setting_by_key('invoice_optional_inputs',$rootScope);
-        if (vat_settings.vat == 1 && vat_settings.vat_type === 'item'){
-            if (vat_type === "percent"){
-                vat_amount = (line_total*vat_amount)/100;
+            let vat_settings = Models.software_setting_by_key('invoice_optional_inputs',$rootScope);
+            if (vat_settings.vat == 1 && vat_settings.vat_type === 'item'){
+                if (vat_type === "percent"){
+                    vat_amount = (line_total*vat_amount)/100;
+                }
+
             }
+            else{
+                vat_amount = 0;
+            }
+            vat_amount = Models.amount(vat_amount);
 
+            return_object.vat = vat_amount;
+            return_object.vat_type = vat_type;
+
+            if (service_item){
+                service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
+            }
+            grand_total += vat_amount;
         }
-        else{
-            vat_amount = 0;
-        }
-        vat_amount = Models.amount(vat_amount);
 
-        return_object.vat = vat_amount;
-        return_object.vat_type = vat_type;
-
-
-
-        if (service_item){
-            service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
-        }
-        let grand_total = (line_total  + vat_amount) ;
         return_object.grand_total = grand_total;
         return_object.grand_line_total = grand_total;
         if (Models.is_divisional(grand_total,quantity)){
@@ -374,117 +487,6 @@ Models.item_line_total_calculation = function(item_info,$rootScope=null,service_
     }
     return return_object;
 };
-Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_fields=null,stock_types=[],stock_out_message=false){
-    let current_stock = 0;
-    if (Models.stock_additional_filed_switch($rootScope)){
-        if (!stock_types.length){
-            stock_types = Models.basic_info_by_key('stock_types',$rootScope);
-        }
-        if (!item_additional_fields){
-            item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
-        }
-        if (item_additional_fields['size']['active'] && Models.is_manufacture_switch_on($rootScope)){
-
-            let size_info = Models.filter_in_array(item_info.sizes,{
-                branch_item_size_id:stock_ids.branch_item_size_id
-            });
-
-            let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
-                branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
-            });
-            if (size_info && inventory_type_info){
-                let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
-                    size_id:size_info.item_size_id || '',
-                    inventory_type_id:inventory_type_info.item_inventory_type_id || '',
-                });
-
-                if (combined_stock && combined_stock.stock > 0){
-                    current_stock = combined_stock.stock;
-                }
-                else{
-                    if (stock_out_message){
-                        Models.notify(item_info.name + " - " + size_info.size + " - " + inventory_type_info.inventory_type + " out of stock");
-                    }
-                }
-            }
-
-        }
-        else{
-
-            stock_types.forEach(function (item,index) {
-                if (item_additional_fields[item['additional_field_key']]['active']) {
-                    let stocks = item_info[item['data_list_key']] || [];
-                    let filter_obj = {};
-                    filter_obj[item['column_name']] = stock_ids[item['column_name']];
-                    let expected_stock = Models.filter_in_array(stocks,filter_obj);
-                    if (expected_stock && expected_stock.stock > 0){
-                        current_stock = expected_stock.stock;
-                    }
-                    else{
-                        if (stock_out_message){
-                            Models.notify(item_info.name + " - " + (expected_stock[item.name_column] || '') + " out of stock");
-                        }
-                    }
-
-
-
-                }
-            });
-        }
-
-    }
-    else{
-        if (item_info && item_info.stock > 0) {
-            current_stock = item_info.stock;
-        }
-        else{
-            if (stock_out_message){
-                Models.notify(item_info.name + " out of stock");
-            }
-        }
-    }
-
-    return Number(current_stock);
-
-};
-
-
-Models.courier_charge_calculation = function($rootScope){
-    /// courier charge calculation
-    let total_transport_cost = 0;
-    let courier_unit = 0;
-    let courier_instance = Models.get_selectize_instance(".courier-selectize");
-    if (courier_instance){
-        let rules = $(courier_instance.$input).data("rules");
-        if (rules !== undefined && rules.length){
-
-            for (let item of $rootScope.cart){
-                courier_unit += item.weight_per_unit * (item.flat_quantity + Number(item.bonus_quantity));
-
-            }
-
-            let rule_found = false;
-
-            for(let rule_item of rules){
-                if (courier_unit <= rule_item.unit){
-                    total_transport_cost += Number(rule_item.rate);
-                    rule_found = true;
-                    break;
-                }
-
-            }
-
-            if(!rule_found){
-                let last_rule = rules[rules.length - 1];
-                total_transport_cost += Number(last_rule.rate);
-            }
-
-
-        }
-    }
-    return total_transport_cost;
-};
-
 
 Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_data=false) {
     let return_object = {};
@@ -516,7 +518,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
         if(pos){
             for (let item_info of items){
                 if (item_info.item_id !== "demo_item"){
-                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,null);
+                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,null,true,$scope);
                     if (full_data){
                         items_for_offline.push(line_total_calculation);
 
@@ -549,7 +551,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
                 let item_info = service_item.data();
                 if (item_info.item_id !== "demo_item"){
 
-                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,service_item);
+                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,service_item,true);
                     if (full_data){
                         items_for_offline.push(line_total_calculation);
                     }
@@ -707,6 +709,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
 
     return return_object;
 };
+
 Models.estimate_bonus_quantity = function (bonus_quantities,amount) {
     /// get all number in array of bonus minimum quantities
     amount = Number(amount);
