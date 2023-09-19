@@ -123,6 +123,7 @@ class LCShipmentItemDraftView extends LCShipmentItem {
 class LCShipmentItemDataTableView extends LCShipmentItem {
     public $item_name = "items.name as item_name";
     public $customer_name = "profiles.name as customer_name";
+    public $unit_name = "item_units.unit_name";
     public function __construct()
     {
         $this->id = "lc_shipment_items.id";

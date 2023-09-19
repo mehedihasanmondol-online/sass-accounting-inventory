@@ -94,10 +94,9 @@ class LCShipmentItem
         left join lc_shipments on lc_shipments.id = lc_shipment_items.shipment_id 
         ";
 
-        $sql .= "where  lc_shipment_items.active != :delete and lc_shipments.transfer = :pending and lc_shipment_items.shipment_id = :shipment_id ";
+        $sql .= "where  lc_shipment_items.active != :delete and lc_shipment_items.shipment_id = :shipment_id ";
         $data = array(
             ":delete" => 2,
-            ":pending" => 0,
             ":shipment_id" => $shipment_id,
         );
 

@@ -53,7 +53,8 @@ class lc_shipment_chema implements \ModelInterface {
 }
 
 class LCShipmentView extends LCShipment {
-    public $branch_name = "branches.name as branch_name";
+    public $member_id = "documents.member_id";
+    public $document_id = "documents.document_id";
     public function __construct()
     {
         $this->id = "lc_shipments.id";

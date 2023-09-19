@@ -401,6 +401,33 @@
 
 
     </script>
+    <script class="lc-shipment-calculation-template" type="template">
+        <hr class=""/>
+        {{#ifCond transfer '===' '1'}}
+            <h3 class="uk-text-center">
+                Shipment has been confirmed by purchase
+                <a href="bill/purchase/{{document_id}}" target="_blank">{{member_id}}</a>
+            </h3>
+
+        {{/ifCond}}
+
+        {{#ifCond transfer '===' '0'}}
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-4-10"></div>
+            <div class="uk-width-medium-5-10">
+                <form class="shipment-transfer-form uk-margin-large-bottom" data-uk-tooltip="" title="Transfer">
+                    <input type="hidden" value="{{id}}" name="shipment_id">
+                    <button class="md-btn shipment-transfer uk-margin-top " type="button">Confirm</button>
+                </form>
+            </div>
+
+
+        </div>
+        {{/ifCond}}
+
+
+    </script>
+
     <script class="shipment-profit-calculation-template" type="template">
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-5-10">

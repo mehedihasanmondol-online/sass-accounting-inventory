@@ -10,7 +10,7 @@ class LCShipmentTransfer
 {
     public $assistant;
 
-    public $lCShipment_id;
+    public $shipment_id;
     public $branch_id;
 
     public function __construct($connection = null)
@@ -20,7 +20,7 @@ class LCShipmentTransfer
 
     public function is_transfer_assigned(){
         $lCShipment = new LCShipment($this->assistant->crud->connection);
-        $lCShipment->update_properties($this->lCShipment_id,true);
+        $lCShipment->update_properties($this->shipment_id,true);
         return $lCShipment->transfer;
     }
 
@@ -38,7 +38,7 @@ class LCShipmentTransfer
             $this->form_data_collection();
 
             if ($this->is_transfer_assigned()){
-                $debugger_instance->add_message("Transfer assigned");
+                $debugger_instance->add_message("LC Shipment already confirmed");
             }
 
             if ($debugger_instance->issue_found()){
@@ -47,19 +47,25 @@ class LCShipmentTransfer
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $save_bill = $this->lCShipment_to_bill_save();
+                if (!$save_bill->status){
+                    $debugger_instance->merge_issues_from_other($save_bill);
+                }
+
                 //update lCShipment
                 $sql = "where id = :id ";
-                $this->assistant->crud->modifier("lCShipments",$sql,array(
+                $this->assistant->crud->modifier("lc_shipments",$sql,array(
                     "updates" => array(
                         "branch_id" => $this->branch_id,
                         "transfer" => 1,
                     ),
                     "condition_data" => array(
-                        ":id" => $this->lCShipment_id
+                        ":id" => $this->shipment_id
                     )
                 ));
 
-                $debugger_instance->data['lCShipment_id'] = $this->lCShipment_id;
+                $debugger_instance->data['shipment_id'] = $this->shipment_id;
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -77,37 +83,38 @@ class LCShipmentTransfer
         return $debugger_instance;
     }
 
-    public function lCShipment_to_invoice_id_save(){
+    public function lCShipment_to_bill_save(){
         $debugger_instance = new Debugger();
         try{
-            $items = (new LCShipmentItem($this->assistant->crud->connection))->get_lCShipment_items_by_ids($_REQUEST['lCShipment_item_row_id'] ?? array());
+            $shipment_instance = new LCShipment($this->assistant->crud->connection);
+            $shipment_instance->update_properties($this->shipment_id,true);
+            $items = (new LCShipmentItem($this->assistant->crud->connection))->get_lc_shipment_items($this->shipment_id);
             if ($items){
                 $_REQUEST['issue_date'] = date("Y-m-d");
-                $_REQUEST['receiver_id'] = "0";
-                $_REQUEST['document_type'] = "invoice";
-                $_REQUEST['document_type'] = "invoice";
-                $_REQUEST['type_option'] = "draft";
+                $_REQUEST['receiver_id'] = $shipment_instance->supplier_id;
+                $_REQUEST['document_type'] = "bill";
+                $_REQUEST['type_option'] = "purchase";
 
                 $_REQUEST['branch_item_id'] = array();
                 $_REQUEST['rate'] = array();
                 $_REQUEST['quantity'] = array();
                 $_REQUEST['item_unit'] = array();
-                $_REQUEST['lCShipment_item_row_id'] = array();
 
                 foreach ($items as $item){
                     $_REQUEST['branch_item_id'][] = $item['branch_item_id'];
-                    $_REQUEST['lCShipment_item_row_id'][] = $item['id'];
-                    $_REQUEST['rate'][] = 0;
+                    $_REQUEST['rate'][] = $item['lc_price'];
                     $_REQUEST['quantity'][] = $this->assistant->number->amount($item['quantity']);
                     $_REQUEST['item_unit'][] = $this->assistant->number->amount($item['unit_id']);
+                    $_REQUEST['shipment_item_row_id'][] = $item['id'];
                 }
 
 
-                $sale_draft = (new SaleDraft($this->assistant->crud->connection))->add();
+                $sale_draft = (new Purchase($this->assistant->crud->connection))->add();
                 if (!$sale_draft->status){
                     $debugger_instance->merge_issues_from_other($sale_draft);
                 }
                 else{
+                    (new Purchase($this->assistant->crud->connection))->update_drop_shipping_sale_id($sale_draft->data['document_id'],$shipment_instance->id);
                     $debugger_instance->status = 1;
                 }
             }
@@ -120,12 +127,12 @@ class LCShipmentTransfer
     }
 
 
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'branch_id' => 'required',
-            'lCShipment_id' => 'required',
+            'shipment_id' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -144,7 +151,7 @@ class LCShipmentTransfer
 
     public function form_data_collection(){
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
-        $this->lCShipment_id = $_REQUEST['lCShipment_id'] ?? $this->lCShipment_id;
+        $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
 
         return true;
     }

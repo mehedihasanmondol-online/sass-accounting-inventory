@@ -28,7 +28,8 @@ class LCShipment
 
     public function update_properties($id,$basic=false){
         $columns = $this->assistant->crud->columns_by_model(new \App\LCShipment\Model\LCShipmentView());
-        $sql = "left join branches on branches.branch_id = lc_shipments.branch_id 
+        $sql = "left join bill_purchases on bill_purchases.drop_shipping_sale_id = lc_shipments.id
+        left join documents on documents.document_id =  bill_purchases.document_id 
         where lc_shipments.id = :id";
         $data = array(
             ":id" => $id,

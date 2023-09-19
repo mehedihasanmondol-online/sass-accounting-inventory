@@ -1505,7 +1505,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.collection_name = "lc_shipment_items";
 
                             $scope.columnDefs = [
-
+                                {
+                                    targets:2,
+                                    render:function (data,m,row_data) {
+                                        return row_data.quantity + " " + row_data.unit_name;
+                                    },
+                                },
                             ];
 
                             $scope.table_columns_format = [
@@ -1517,6 +1522,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"item_name",
                                     name:"Item"
                                 },
+                                {
+                                    label:"quantity",
+                                    name:"Quantity"
+                                },
+
 
                                 {
                                     label:"container_number",
@@ -3390,18 +3400,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                 return;
                                             }
                                             response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
-                                            $("#dt_tableHeeshab_processing").after(Models.compiler($(".shipment-calculation-template").html(),response.data));
+                                            $("#dt_tableHeeshab_processing").after(Models.compiler($(".lc-shipment-calculation-template").html(),response.data));
 
-                                            Models.branch_finder($http,$rootScope,{
-                                                element:".branch-selectize",
-                                                onInitialize:function (instance) {
-                                                    instance.removeOption(Models.logged_branch_id($rootScope));
-                                                }
-                                            });
                                             $(".shipment-transfer").click(function () {
-                                                Models.request_sender($http,"post","shipment_transfer",function (response) {
+                                                Models.request_sender($http,"post","lc_shipment_transfer",function (response) {
                                                     if (response.status){
-                                                        Models.notify("Shipment transfer done.");
+                                                        Models.notify("LC Shipment confirmed.");
                                                         $route.reload();
                                                     }
                                                 },[],{

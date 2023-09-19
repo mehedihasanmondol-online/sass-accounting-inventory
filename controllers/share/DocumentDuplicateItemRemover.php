@@ -54,9 +54,9 @@ trait DocumentDuplicateItemRemover
 
             $search = $array_instance->query_in_array($data_list,array(
                 "branch_item_id" => $item['branch_item_id'],
-//                "item_unit" => $item['item_unit'],
                 "item_size" => $item['item_size'],
                 "item_inventory_type" => $item['item_inventory_type'],
+                "shipment_item_row_id" => $item['shipment_item_row_id'],
                 "batch" => $item['batch'],
             ));
             if (!$search){
