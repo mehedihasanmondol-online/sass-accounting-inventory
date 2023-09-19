@@ -6,11 +6,21 @@
                         <div class="md-card user_content">
                             <h4 class="heading_c uk-margin-bottom ">Edit LC shipment</h4>
                             <div class="uk-grid" data-uk-grid-margin>
-                                <div class="uk-width-medium-6-10 parsley-row">
+                                <div class="uk-width-medium-3-10 parsley-row">
                                     <label>LC Shipment name</label>
                                     <input class="md-input item-name-field" type="text" name="name" required  value="((shipment.name))">
                                 </div>
-                                <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Supplier">
+                                <div class="uk-width-medium-2-10 parsley-row">
+                                    <label>Exchange currency</label>
+                                    <input class="md-input" type="text" name="exchange_currency" required  value="((shipment.exchange_currency))">
+                                </div>
+                                <div class="uk-width-medium-2-10 parsley-row">
+                                    <label>Exchange rate</label>
+                                    <input class="md-input" type="text" name="exchange_rate" required  value="((shipment.exchange_rate))">
+                                </div>
+
+
+                                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Supplier">
                                     <select data-default-value="((shipment.supplier_id))" class="supplier-finder double-selectize-height" name="supplier_id">
                                         <option value="">Supplier</option>
                                     </select>

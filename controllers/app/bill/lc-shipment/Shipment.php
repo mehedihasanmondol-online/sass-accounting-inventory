@@ -55,6 +55,7 @@ class LCShipment
             $this->local_labor_cost = $this->assistant->number->amount($this->local_labor_cost, 2);
             $this->other_cost = $this->assistant->number->amount($this->other_cost, 2);
             $this->total_sale = $this->assistant->number->amount($this->total_sale, 2);
+            $this->exchange_rate = $this->assistant->number->amount($this->exchange_rate, 2);
             if ($this->transfer){
                 $this->sale = $this->total_sale;
                 $this->total_cost += $this->cnf_cost + $this->customs_duty_cost + $this->air_freight_cost + $this->lc_charge + $this->lc_value + $this->international_transport_cost + $this->international_warehouse_cost + $this->local_transport_cost + $this->local_office_cost + $this->local_labor_cost + $this->other_cost;
@@ -329,6 +330,8 @@ class LCShipment
         $validation_instance = new DataValidator();
         $rules = [
             'name' => 'required',
+            'exchange_rate' => "required|numeric|min:1|positive_number",
+            'exchange_currency' => 'required',
             'branch_item_id' => 'array|required',
             "branch_item_id.*" => "required",
             "quantity" => "array",
@@ -392,6 +395,8 @@ class LCShipment
         $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
         $this->status_text = $_REQUEST['status_text'] ?? $this->status_text;
         $this->supplier_id = $_REQUEST['supplier_id'] ?? $this->supplier_id;
+        $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
+        $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
 
 
         //// default value 0 assign

@@ -1434,12 +1434,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:0,
                                     render:function (data,d,row_data) {
-                                        if (Number(row_data.transfer)){
-                                            return "<a href='shipment-to-invoice/"+row_data.id+"'>" + row_data.name +"<a/>";
-                                        }
-                                        else{
-                                            return "<a href='lc-shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
-                                        }
+                                        return "<a href='lc-shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
+
                                     },
                                     orderable:false
                                 },
@@ -3395,10 +3391,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         Models.request_sender($http,"get","get_lc_shipment_basic",function (response) {
                                             $scope.page_title = "LC Shipment items of "+response.data.name;
 
-                                            if (Models.logged_branch_id($rootScope) === response.data.branch_id && Number(response.data.transfer)){
-                                                $location.path("/shipment-to-invoice/"+$routeParams.id);
-                                                return;
-                                            }
                                             response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".lc-shipment-calculation-template").html(),response.data));
 

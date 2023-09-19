@@ -57,7 +57,6 @@ class LCShipmentTransfer
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("lc_shipments",$sql,array(
                     "updates" => array(
-                        "branch_id" => $this->branch_id,
                         "transfer" => 1,
                     ),
                     "condition_data" => array(
@@ -92,6 +91,11 @@ class LCShipmentTransfer
             if ($items){
                 $_REQUEST['issue_date'] = date("Y-m-d");
                 $_REQUEST['receiver_id'] = $shipment_instance->supplier_id;
+                $_REQUEST['lc_number'] = $shipment_instance->name;
+                $_REQUEST['lc'] = 1;
+                $_REQUEST['exchange_rate'] = $shipment_instance->exchange_rate;
+                $_REQUEST['exchange_currency'] = $shipment_instance->exchange_currency;
+                $_REQUEST['lc_date'] = $_REQUEST['issue_date'];
                 $_REQUEST['document_type'] = "bill";
                 $_REQUEST['type_option'] = "purchase";
 
