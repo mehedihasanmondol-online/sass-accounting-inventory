@@ -642,6 +642,17 @@
             return (new ShipmentTransfer())->shipment_to_invoice_id_save()->conclusion();
         }
 
+        function add_lc_shipment(){
+            return (new LCShipment())->add()->conclusion();
+        }
+        function lc_shipment_transfer(){
+            return (new LCShipmentTransfer())->transfer()->conclusion();
+        }
+        function lc_shipment_to_invoice(){
+            return (new LCShipmentTransfer())->lCShipment_to_invoice_id_save()->conclusion();
+        }
+
+        
 
 
         function import_courier(){

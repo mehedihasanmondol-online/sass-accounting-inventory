@@ -115,6 +115,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add new shipment",
                 label:"shipments"
             },
+            {
+                link:"add-lc-shipment",
+                name:"Add new LC shipment",
+                label:"lc-shipments"
+            },
+
 
 
 
@@ -1407,8 +1413,144 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "lc-shipments"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "LC Shipments";
+                            $scope.collection_name = "lc_shipments";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+
+                                        let html = $(".lc-shipment-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,d,row_data) {
+                                        if (Number(row_data.transfer)){
+                                            return "<a href='shipment-to-invoice/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                        }
+                                        else{
+                                            return "<a href='lc-shipment/"+row_data.id+"'>" + row_data.name +"<a/>";
+                                        }
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data,d,row_data) {
+                                        if (data === "Booked"){
+                                            return "<span class='uk-badge uk-badge-primary'>"+data+"</span>";
+                                        }
+                                        else if (data === "Forwarded"){
+                                            return "<span class='uk-badge uk-badge-success'>"+data+"</span>";
+                                        }
+                                        else if (data === "Flight done"){
+                                            return "<span class='uk-badge uk-badge-danger'>"+data+"</span>";
+                                        }
+                                        else if (data === "Released"){
+                                            return "<span class='uk-badge'>"+data+"</span>";
+                                        }
+                                        else if (data === "Ready for D/L"){
+                                            return "<span class='uk-badge uk-badge-warning'>"+data+"</span>";
+                                        }
 
 
+
+
+
+                                    },
+                                },
+
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"status_text",
+                                    name:"Status"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+                        else if (page_name === "lc-shipment"){
+
+
+
+                            $scope.query_data = {
+                                shipment_id:$routeParams.id,
+                            };
+                            $scope.page_title = "LC Shipment items";
+                            $scope.collection_name = "lc_shipment_items";
+
+                            $scope.columnDefs = [
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"ctn_number",
+                                    name:"CTN"
+                                },
+                                {
+                                    label:"shipping_mark",
+                                    name:"Shipping mark"
+                                },
+                                {
+                                    label:"item_name",
+                                    name:"Item"
+                                },
+                                {
+                                    label:"china_name",
+                                    name:"China name"
+                                },
+
+                                {
+                                    label:"quantity",
+                                    name:"Quantity"
+                                },
+                                {
+                                    label:"weight",
+                                    name:"Weight"
+                                },
+                                {
+                                    label:"cmb",
+                                    name:"CMB"
+                                },
+                                {
+                                    label:"tracking_number",
+                                    name:"Tracking number"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+
+                            ];
+                        }
 
 
                         else if (page_name === "manufacture-templates"){
@@ -3234,6 +3376,37 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         },["'"+$routeParams.id+"'"]);
 
                                     }
+                                    else if (page_name === "lc-shipment"){
+                                        Models.request_sender($http,"get","get_lc_shipment_basic",function (response) {
+                                            $scope.page_title = "LC Shipment items of "+response.data.name;
+
+                                            if (Models.logged_branch_id($rootScope) === response.data.branch_id && Number(response.data.transfer)){
+                                                $location.path("/shipment-to-invoice/"+$routeParams.id);
+                                                return;
+                                            }
+                                            response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
+                                            $("#dt_tableHeeshab_processing").after(Models.compiler($(".shipment-calculation-template").html(),response.data));
+
+                                            Models.branch_finder($http,$rootScope,{
+                                                element:".branch-selectize",
+                                                onInitialize:function (instance) {
+                                                    instance.removeOption(Models.logged_branch_id($rootScope));
+                                                }
+                                            });
+                                            $(".shipment-transfer").click(function () {
+                                                Models.request_sender($http,"post","shipment_transfer",function (response) {
+                                                    if (response.status){
+                                                        Models.notify("Shipment transfer done.");
+                                                        $route.reload();
+                                                    }
+                                                },[],{
+                                                    form_name:$(this).closest("form")
+                                                })
+                                            });
+                                        },["'"+$routeParams.id+"'"]);
+
+                                    }
+
                                     else if (page_name === "shipment-to-invoice"){
                                         Models.request_sender($http,"get","get_shipment_basic",function (response) {
                                             $scope.page_title = "Shipment items of "+response.data.name;

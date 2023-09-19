@@ -168,6 +168,10 @@ class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_promotion_switches = true;
 }
 
+class PurchaseSettingPropertyView{
+    public $lc_shipment = true;
+}
+
 
 class EcommercePageSettingPropertyView{
     public $ecommerce_seo = true;

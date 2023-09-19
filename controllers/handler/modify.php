@@ -256,6 +256,11 @@
             $request_instance = new Shipment();
             return $request_instance->update()->conclusion();
         }
+        function edit_lc_shipment(){
+            $request_instance = new LCShipment();
+            return $request_instance->update()->conclusion();
+        }
+
 
 
 

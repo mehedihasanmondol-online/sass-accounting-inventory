@@ -1,0 +1,158 @@
+
+        <div id="page_content_inner" data-ng-controller="edit_lc_shipment">
+            <form method="post" class="edit-item-set" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Edit LC shipment</h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-10-10 parsley-row">
+                                    <label>LC Shipment name</label>
+                                    <input class="md-input item-name-field" type="text" name="name" required  value="((shipment.name))">
+                                </div>
+                                <!--<div class="uk-width-1-10 parsley-row">-->
+                                    <!--<label>Copy amount</label>-->
+                                    <!--<input class="md-input copy-amount" type="text" value="1">-->
+                                <!--</div>-->
+
+                                <div class="uk-width-large-1-1 parsley-row items">
+                                    <div class="uk-margin-bottom" dynamic-fields-counter="((total_items))" data-dynamic-fields="field_template_modal"></div>
+                                    <script id="field_template_modal" type="text/x-handlebars-template">
+                                        <div class="uk-grid form_section {{disabled}}" data-uk-grid-margin="">
+                                            <div class="uk-width-1-1">
+                                                <div class="uk-input-group">
+                                                    <input type="hidden" value="{{unit_id}}" name="unit_id[]"/>
+                                                    <input type="hidden" value="{{time}}" name="time[]"/>
+
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+
+                                                        <div class="uk-width-medium-2-10">
+                                                            <label>CTN</label>
+                                                            <input name="ctn_number[]" class="md-input" value="{{ctn_number}}">
+                                                        </div>
+                                                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Item" >
+                                                            <select class="item-finder double-selectize-height" name="item_id[]" data-default-value="{{item_id}}">
+                                                                <option value="">Item</option>
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="uk-width-medium-4-10">
+                                                            <label>China name</label>
+                                                            <input name="china_name[]" class="md-input" value="{{china_name}}">
+                                                        </div>
+                                                        <div class="uk-width-medium-2-10">
+                                                            <label>Shipping mark</label>
+                                                            <input name="shipping_mark[]" class="md-input" value="{{shipping_mark}}">
+                                                        </div>
+
+
+
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>Quantity</label>
+                                                            <input name="quantity[]" class="md-input" value="{{quantity}}">
+                                                        </div>
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>Weight</label>
+                                                            <input name="weight[]" class="md-input" value="{{weight}}">
+                                                        </div>
+                                                        <div class="uk-width-medium-1-10">
+                                                            <label>CMB</label>
+                                                            <input name="cmb[]" class="md-input" value="{{cmb}}">
+                                                        </div>
+                                                        <div class="uk-width-medium-2-10">
+                                                            <label>Tracking number</label>
+                                                            <input name="tracking_number[]" class="md-input" value="{{tracking_number}}">
+                                                        </div>
+
+
+
+
+                                                    </div>
+                                                    <span class="uk-input-group-addon">
+                                                        {{#if delete_button}}
+                                                        <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                            {{else}}
+                                                        <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                            {{/if}}
+                                                        <br>
+                                                        <br>
+                                                        <a href="#" data-uk-tooltip="" title="Copy line" class="btnSectionCopy"><i class="material-icons md-24">content_copy</i></a>
+
+                                                    </span>
+
+                                                </div>
+                                                <hr class="md-hr">
+                                            </div>
+                                        </div>
+                                    </script>
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>CNF cost</label>
+                                    <input type="text" class="md-input" name="cnf_cost" value="((shipment.cnf_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Customs duty</label>
+                                    <input type="text" class="md-input" name="customs_duty_cost"  value="((shipment.customs_duty_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Sea/Air freight</label>
+                                    <input type="text" class="md-input" name="air_freight_cost"  value="((shipment.air_freight_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>LC Charge</label>
+                                    <input type="text" class="md-input" name="lc_charge"  value="((shipment.lc_charge))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>LC Value</label>
+                                    <input type="text" class="md-input" name="lc_value"  value="((shipment.lc_value))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Int. Transport</label>
+                                    <input type="text" class="md-input" name="international_transport_cost"  value="((shipment.international_transport_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Int. Warehouse cost</label>
+                                    <input type="text" class="md-input" name="international_warehouse_cost"  value="((shipment.international_warehouse_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Local Transport</label>
+                                    <input type="text" class="md-input" name="local_transport_cost"  value="((shipment.local_transport_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Local office cost</label>
+                                    <input type="text" class="md-input" name="local_office_cost"  value="((shipment.local_office_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Local labour cost</label>
+                                    <input type="text" class="md-input" name="local_labor_cost"  value="((shipment.local_labor_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission">
+                                    <label>Others cost</label>
+                                    <input type="text" class="md-input" name="other_cost"  value="((shipment.other_cost))">
+                                </div>
+                                <div class="uk-width-medium-1-1"></div>
+                                <div class="uk-width-medium-1-4 drop-shipping-customer" ng-if="shipping_advance_permission" data-uk-tooltip="" title="Shipment status">
+                                    <select class="shipment-status-selectize" name="status_text">
+                                        <option value="">Status</option>
+                                    </select>
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                    <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>

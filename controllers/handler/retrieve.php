@@ -74,6 +74,7 @@
             $setting_instance->update_monitoring_positions_property();
             $setting_instance->update_payroll_property();
             $setting_instance->update_dashboard_sections_property();
+            $setting_instance->update_lc_shipment_property();
             return $setting_instance->get_all_setting();
         }
 
@@ -1547,6 +1548,33 @@
 
 
             }
+            elseif ($table_name == "lc_shipments"){
+                if ($data_table_request){
+                    $request_instance = new LCShipment();
+                    $result = $request_instance->data_table_format_list(
+                        array(
+                            "shipment_id" => $query_data['shipment_id'] ?? '',
+                        )
+                    )->data;
+                }
+
+
+            }
+            elseif ($table_name == "lc_shipment_items"){
+                if ($data_table_request){
+                    $request_instance = new LCShipmentItem();
+                    $result = $request_instance->data_table_format_list(
+                        array(
+                            "shipment_id" => $query_data['shipment_id'] ?? '',
+                            "include_ids" => $query_data['include_ids'] ?? '',
+                            "shipment_to_invoice" => $query_data['shipment_to_invoice'] ?? false,
+                        )
+                    )->data;
+                }
+
+
+            }
+
             elseif ($table_name == "shipment_items"){
                 if ($data_table_request){
                     $request_instance = new ShipmentItem();
@@ -2531,6 +2559,10 @@
         function new_shipment_name(){
             return (new Shipment())->new_shipment_name()->conclusion();
         }
+        function new_lc_shipment_name(){
+            return (new LCShipment())->new_lCShipment_name()->conclusion();
+        }
+
 
         function new_qrcode(){
             return (new Item())->new_qrcode()->conclusion();
@@ -2549,6 +2581,15 @@
             $response->status = 1;
             return $response->conclusion();
         }
+        function lc_shipment_info($id){
+            $instance = new LCShipment();
+            $instance->update_properties($id);
+            $response = new Debugger();
+            $response->data = $instance->get_lCShipment();
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
 
         function generate_challan_id(){
             $document_instance = new Document();
@@ -2609,6 +2650,16 @@
             $response->status = 1;
             return $response->conclusion();
         }
+
+        function get_lc_shipment_basic($id){
+            $response = new Debugger();
+            $shipment = new LCShipment();
+            $shipment->update_properties($id,true);
+            $response->data = $shipment->get_lCShipment();
+            $response->status = 1;
+            return $response->conclusion();
+        }
+
 
 
 

@@ -1329,6 +1329,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 295,
+                "menu_name" => "LC Shipment",
+                "parent_id" => 100,
+                "link" => "lc-shipments",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 1,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
 
@@ -2771,6 +2786,7 @@ class Menu
         $setting_instance->update_pos_property();
         $setting_instance->update_app_balance_view_property();
         $setting_instance->update_payroll_property();
+        $setting_instance->update_lc_shipment_property();
 
 
 
@@ -2874,6 +2890,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->lc_shipment){
+            $index = $array_instance->index_number_in_array($list,"link","lc-shipments");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
         if (!$setting_instance->blog){
             $index = $array_instance->index_number_in_array($list,"link","blog-manager");
             if (strlen($index)){

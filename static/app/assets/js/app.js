@@ -78,6 +78,7 @@ var urls = {
     item_sets:{"url":"/item-sets","page":"data-table"},
     pay_structure_templates:{"url":"/pay-structure-templates","page":"data-table"},
     shipments:{"url":"/shipments","page":"data-table"},
+    lc_shipments:{"url":"/lc-shipments","page":"data-table"},
     sms_logs:{"url":"/sms-logs","page":"sms-logs"},
     batch_maker:{"url":"/batch-maker","page":"data-table"},
     forgot_password:{"url":"/forgot-password","page":"forgot-password"},
@@ -285,6 +286,13 @@ var urls = {
     shipment:{"url":"/shipment/:id","page":"data-table"},
     shipment_to_invoice:{"url":"/shipment-to-invoice/:id","page":"data-table"},
     edit_shipment:{"url":"/edit-shipment/:id","page":"edit-shipment"},
+    
+    add_lc_shipment:{"url":"/add-lc-shipment","page":"add-lc-shipment"},
+    lc_shipment:{"url":"/lc-shipment/:id","page":"data-table"},
+    lc_shipment_to_invoice:{"url":"/lc-shipment-to-invoice/:id","page":"data-table"},
+    edit_lc_shipment:{"url":"/edit-lc-shipment/:id","page":"edit-lc-shipment"},
+    
+    
 
     add_new_blog:{"url":"/add-new-blog","page":"add-new-blog"},
     edit_blog:{"url":"/edit-blog/:id","page":"edit-blog"},
