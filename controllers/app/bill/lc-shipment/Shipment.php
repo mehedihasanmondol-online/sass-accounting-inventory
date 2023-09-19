@@ -291,17 +291,29 @@ class LCShipment
         $item_set_unit_instance =  new LCShipmentItem($this->assistant->crud->connection);
         //save process_status
         $item_set_unit_instance->shipment_id = $this->id;
-        foreach (($_REQUEST['item_id'] ?? array()) as $index => $item_id){
-            $item_set_unit_instance->item_id = $item_id;
+        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $branch_item_id){
+            $item_set_unit_instance->branch_item_id = $branch_item_id;
+            if (isset($_REQUEST['item_size'])){
+                $item_set_unit_instance->branch_item_size_id = $_REQUEST['item_size'][$index];
+
+            }
+            if (isset($_REQUEST['item_inventory_type'])){
+                $item_set_unit_instance->branch_item_inventory_type_id = $_REQUEST['item_inventory_type'][$index];
+
+            }
             $item_set_unit_instance->quantity = $_REQUEST['quantity'][$index];
-            $item_set_unit_instance->unit_id = $_REQUEST['unit_id'][$index];
-            $item_set_unit_instance->ctn_number = $_REQUEST['ctn_number'][$index];
-            $item_set_unit_instance->shipping_mark = $_REQUEST['shipping_mark'][$index];
-            $item_set_unit_instance->weight = $_REQUEST['weight'][$index];
-            $item_set_unit_instance->cmb = $_REQUEST['cmb'][$index];
+            $item_set_unit_instance->unit_id = $_REQUEST['item_unit'][$index];
+
             $item_set_unit_instance->time = $_REQUEST['time'][$index] ?? '';
-            $item_set_unit_instance->china_name = $_REQUEST['china_name'][$index] ?? '';
-            $item_set_unit_instance->tracking_number = $_REQUEST['tracking_number'][$index] ?? '';
+
+            $item_set_unit_instance->lc_price = $_REQUEST['lc_price'][$index] ?? '';
+            $item_set_unit_instance->container_number = $_REQUEST['container_number'][$index] ?? '';
+            $item_set_unit_instance->variety = $_REQUEST['variety'][$index] ?? '';
+            $item_set_unit_instance->bl_number = $_REQUEST['bl_number'][$index] ?? '';
+            $item_set_unit_instance->arrival_date = $_REQUEST['arrival_date'][$index] ?? '';
+            $item_set_unit_instance->cnf = $_REQUEST['cnf'][$index] ?? '';
+            $item_set_unit_instance->dhl = $_REQUEST['dhl'][$index] ?? '';
+            $item_set_unit_instance->customer_id = $_REQUEST['customer_id'][$index] ?? '';
             if (!$item_set_unit_instance->time){
                 $item_set_unit_instance->time = $this->assistant->time->current_time_stamp();
             }
@@ -316,10 +328,13 @@ class LCShipment
         $validation_instance = new DataValidator();
         $rules = [
             'name' => 'required',
-            'item_id' => 'array|required',
-            "item_id.*" => "required",
+            'branch_item_id' => 'array|required',
+            "branch_item_id.*" => "required",
             "quantity" => "array",
             "quantity.*" => "required|numeric|min:1|positive_number",
+            "lc_price" => "array",
+            "lc_price.*" => "required|numeric|min:1|positive_number",
+
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -375,6 +390,7 @@ class LCShipment
         $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
         $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
         $this->status_text = $_REQUEST['status_text'] ?? $this->status_text;
+        $this->supplier_id = $_REQUEST['supplier_id'] ?? $this->supplier_id;
 
 
         //// default value 0 assign

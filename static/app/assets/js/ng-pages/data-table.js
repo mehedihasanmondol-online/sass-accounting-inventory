@@ -1510,37 +1510,42 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             $scope.table_columns_format = [
                                 {
-                                    label:"ctn_number",
-                                    name:"CTN"
-                                },
-                                {
-                                    label:"shipping_mark",
-                                    name:"Shipping mark"
+                                    label:"lc_price",
+                                    name:"LC price"
                                 },
                                 {
                                     label:"item_name",
                                     name:"Item"
                                 },
+
                                 {
-                                    label:"china_name",
-                                    name:"China name"
+                                    label:"container_number",
+                                    name:"Container no."
+                                },
+                                {
+                                    label:"variety",
+                                    name:"Variety"
+                                },
+                                {
+                                    label:"bl_number",
+                                    name:"BL no."
                                 },
 
                                 {
-                                    label:"quantity",
-                                    name:"Quantity"
+                                    label:"arrival_date",
+                                    name:"Arrival date"
                                 },
                                 {
-                                    label:"weight",
-                                    name:"Weight"
+                                    label:"cnf",
+                                    name:"CNF"
                                 },
                                 {
-                                    label:"cmb",
-                                    name:"CMB"
+                                    label:"dhl",
+                                    name:"DHL"
                                 },
                                 {
-                                    label:"tracking_number",
-                                    name:"Tracking number"
+                                    label:"customer_name",
+                                    name:"Customer"
                                 },
 
                                 {

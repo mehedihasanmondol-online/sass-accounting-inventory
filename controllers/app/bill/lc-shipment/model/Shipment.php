@@ -30,6 +30,7 @@ trait LCShipmentTrait{
     public $transfer  = "";
     public $total_sale  = "";
     public $status_text  = "";
+    public $supplier_id  = "";
 }
 
 class LCShipment
@@ -76,6 +77,7 @@ class LCShipmentView extends LCShipment {
         $this->total_sale = "lc_shipments.total_sale";
         $this->status = "lc_shipments.status";
         $this->status_text = "lc_shipments.status_text";
+        $this->supplier_id = "lc_shipments.supplier_id";
     }
 }
 

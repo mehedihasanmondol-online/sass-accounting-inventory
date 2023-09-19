@@ -1202,7 +1202,15 @@ altair_documents  = {
 
     },
     items_loaded:false,
-    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false,inventory_type_tooltip=true,rate_field_update=true){
+    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false,inventory_type_tooltip=true,rate_field_update=true,options = {}){
+        let default_options = {
+            itemOnInitialize:function () {
+
+            }
+        };
+
+        Object.assign(default_options,options);
+
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         Models.custom_selectize("#form_document_services .document-service-unit",{
@@ -1525,6 +1533,7 @@ altair_documents  = {
 
             },
             onInitialize:function (instance) {
+                default_options.itemOnInitialize(instance);
                 $(instance.$input).closest('.service-item').find(".new-item-save-button").click(function () {
                     let value = instance.getValue();
                     let this_service = $(instance.$input).closest('.service-item');

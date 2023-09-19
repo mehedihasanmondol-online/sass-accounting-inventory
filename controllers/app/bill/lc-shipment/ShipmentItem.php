@@ -77,6 +77,7 @@ class LCShipmentItem
         $data_table = new DataTable("lc_shipment_items");
         try{
             $data_table->column_update("item_name", "items.name");
+            $data_table->column_update("customer_name", "profiles.name");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -85,9 +86,12 @@ class LCShipmentItem
 
         $columns = $this->assistant->crud->columns_by_model(new \App\LCShipmentItem\Model\LCShipmentItemDataTableView());
 
-
-        $sql = " left join lc_shipments on lc_shipments.id = lc_shipment_items.shipment_id 
-        left join items on items.item_id = lc_shipment_items.item_id 
+        $sql = "
+        left join branch_items on branch_items.branch_item_id = lc_shipment_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        left join item_units on item_units.id = lc_shipment_items.unit_id  
+        left join profiles on profiles.user_id = lc_shipment_items.customer_id 
+        left join lc_shipments on lc_shipments.id = lc_shipment_items.shipment_id 
         ";
 
         $sql .= "where  lc_shipment_items.active != :delete and lc_shipments.transfer = :pending and lc_shipment_items.shipment_id = :shipment_id ";

@@ -287,6 +287,7 @@ class Shipment
 
         return $debugger_instance;
     }
+
     public function save_shipment_items(){
         $item_set_unit_instance =  new ShipmentItem($this->assistant->crud->connection);
         //save process_status
