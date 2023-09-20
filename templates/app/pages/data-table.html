@@ -402,10 +402,12 @@
 
     </script>
     <script class="shipment-purchase-info-template" type="template">
+        {{#ifCond transfer '===' '1'}}
         <h5 class="uk-text-center">
             Shipment has been confirmed by purchase
             <a href="bill/purchase/{{document_id}}" target="_blank">{{member_id}}</a>
         </h5>
+        {{/ifCond}}
     </script>
     <script class="lc-shipment-calculation-template" type="template">
         <hr class=""/>

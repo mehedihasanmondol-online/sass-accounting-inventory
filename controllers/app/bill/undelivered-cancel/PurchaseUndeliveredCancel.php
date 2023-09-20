@@ -444,6 +444,35 @@ class PurchaseUndeliveredCancel
         return $accounts_manager_instance->execute();
     }
 
+    public function update_lc_shipment_status(){
+        $this->settings->update_lc_shipment_property();
+        if ($this->settings->lc_shipment){
+            $sale_instance = new Purchase($this->assistant->crud->connection);
+            $sale_instance->update_properties($this->purchase_document_id);
+            if($sale_instance->drop_shipping_sale_id){
+
+                $total_item = 0;
+                $total_canceled = 0;
+
+                $sale_item_instance = new PurchaseItem($this->assistant->crud->connection);
+                $sale_items = $sale_item_instance->get_purchase_items($this->purchase_document_id);
+
+                foreach ($sale_items as $item){
+                    $total_item += $item['flat_quantity'];
+                    $total_canceled += $item['canceled_quantity'];
+                }
+                if ($total_canceled == $total_item){
+                    (new LCShipment($this->assistant->crud->connection))->update_fields($sale_instance->drop_shipping_sale_id,array(
+                        "status_text" => "Canceled"
+                    ));
+                }
+
+
+            }
+
+
+        }
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -484,6 +513,8 @@ class PurchaseUndeliveredCancel
 
                 $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property('delivery_status',$purchase_instance->assign_delivered_status($this->purchase_document_id));
+
+                $this->update_lc_shipment_status();
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

@@ -551,8 +551,19 @@ class PurchaseReceive
                 $this->save_activity($this->document_id,"add");
 
                 $sale_instance = new Purchase($this->assistant->crud->connection);
-                $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->document_id_of));
 
+                $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->document_id_of));
+                $this->settings->update_lc_shipment_property();
+                if ($this->settings->lc_shipment and $debugger_instance->delivery_status == 1){
+                    $sale_instance->update_properties($this->document_id_of);
+                    if($sale_instance->drop_shipping_sale_id){
+                        (new LCShipment($this->assistant->crud->connection))->update_fields($sale_instance->drop_shipping_sale_id,array(
+                            "status_text" => "Completed"
+                        ));
+                    }
+
+
+                }
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
