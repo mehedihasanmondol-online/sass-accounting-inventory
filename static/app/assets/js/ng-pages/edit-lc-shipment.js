@@ -24,39 +24,7 @@ app.register.controller("edit_lc_shipment",['$scope','$http','$rootScope','servi
                         Models.request_sender($http,"get","lc_shipment_info",function (data) {
                             $scope.shipment = data.data;
                             $scope.total_items = 0;
-                            Models.custom_selectize(".shipment-status-selectize",{
-                                options:[
-                                    {
-                                        "name":"Booked",
-                                        "label":"Booked",
-                                        "value":"Booked",
-                                    },
-                                    {
-                                        "name":"Forwarded",
-                                        "label":"Forwarded",
-                                        "value":"Forwarded",
-                                    },
-                                    {
-                                        "name":"Flight done",
-                                        "label":"Flight done",
-                                        "value":"Flight done",
-                                    },
-                                    {
-                                        "name":"Released",
-                                        "label":"Released",
-                                        "value":"Released",
-                                    },
-                                    {
-                                        "name":"Ready for D/L",
-                                        "label":"Ready for D/L",
-                                        "value":"Ready for D/L",
-                                    },
 
-                                ],
-                                onInitialize:function () {
-                                    this.setValue($scope.shipment.status_text);
-                                }
-                            });
                             $timeout(function () {
                                 Models.init_requirement();
                                 Models.customer_vendor_finder($http,$rootScope,{
@@ -74,7 +42,7 @@ app.register.controller("edit_lc_shipment",['$scope','$http','$rootScope','servi
                                 for (let shipment_item of $scope.shipment.items){
                                     let output = Models.compiler(template,Object.assign(shipment_item,{
                                         index:i,
-                                        disabled:$scope.shipment.status_text !== 'Booked' ? 'disabled' : '',
+                                        // disabled:$scope.shipment.status_text !== 'Booked' ? 'disabled' : '',
                                         delete_button:$scope.shipment.items.length - 1 !== i,
                                     }));
                                     wraper.append(output);

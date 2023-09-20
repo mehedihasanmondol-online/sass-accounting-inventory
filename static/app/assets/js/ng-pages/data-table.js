@@ -172,6 +172,28 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
         },["'"+branch_id+"'"]);
     };
 
+    Models.shipment_status_html = function(status){
+        if (status === "Running"){
+            return "<span class='uk-badge uk-badge-default' style='background: white;color:red;border: 1px solid;'>"+status+"</span>";
+        }
+        else if (status === "Completed"){
+            return "<span class='uk-badge uk-badge-default' style='background: green;color:white;border: 1px solid;'>"+status+"</span>";
+        }
+        else if (status === "Canceled"){
+            return "<span class='uk-badge uk-badge-default' style='background: purple;color:white;border: 1px solid;'>"+status+"</span>";
+        }
+        else if (status === "Important"){
+            return "<span class='uk-badge uk-badge-default' style='background: red;color:white;border: 1px solid;'>"+status+"</span>";
+        }
+        else if (status === "Emergency"){
+            return "<span class='uk-badge uk-badge-default' style='background: yellow;color:black;border: 1px solid;'>"+status+"</span>";
+        }
+        else{
+            return "";
+        }
+
+    };
+
 
     Models.data_table_resource(function () {
         Models.handlebars_resource(function () {
@@ -1442,25 +1464,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:1,
                                     render:function (data,d,row_data) {
-                                        if (data === "Booked"){
-                                            return "<span class='uk-badge uk-badge-primary'>"+data+"</span>";
-                                        }
-                                        else if (data === "Forwarded"){
-                                            return "<span class='uk-badge uk-badge-success'>"+data+"</span>";
-                                        }
-                                        else if (data === "Flight done"){
-                                            return "<span class='uk-badge uk-badge-danger'>"+data+"</span>";
-                                        }
-                                        else if (data === "Released"){
-                                            return "<span class='uk-badge'>"+data+"</span>";
-                                        }
-                                        else if (data === "Ready for D/L"){
-                                            return "<span class='uk-badge uk-badge-warning'>"+data+"</span>";
-                                        }
-
-
-
-
+                                        return Models.shipment_status_html(data);
 
                                     },
                                 },
@@ -1476,6 +1480,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     label:"status_text",
                                     name:"Status"
+                                },
+                                {
+                                    label:"supplier_name",
+                                    name:"Exporter"
                                 },
 
                                 {
@@ -3405,6 +3413,49 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                                             response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".lc-shipment-calculation-template").html(),response.data));
+                                            Models.custom_selectize(".shipment-status-selectize",{
+                                                options:[
+                                                    {
+                                                        "label":"Running",
+                                                        "value":"Running",
+                                                    },
+                                                    {
+                                                        "label":"Completed",
+                                                        "value":"Completed",
+                                                    },
+                                                    {
+                                                        "label":"Canceled",
+                                                        "value":"Canceled",
+                                                    },
+                                                    {
+                                                        "label":"Emergency",
+                                                        "value":"Emergency",
+                                                    },
+                                                    {
+                                                        "label":"Important",
+                                                        "value":"Important",
+                                                    },
+                                                ],
+                                                onInitialize:function () {
+                                                    this.setValue(response.data.status_text);
+                                                }
+                                            });
+
+                                            $(".shipment-status-form").submit(function (e) {
+                                                e.preventDefault();
+                                                Models.request_sender($http,"update","lc_shipment_status_update",function (response) {
+                                                    if (response.status){
+                                                        Models.notify("LC Shipment status updated.");
+                                                        $route.reload();
+                                                    }
+                                                },[],{
+                                                    form_name:$(this)
+                                                })
+                                            });
+                                            $(".dt_colVis_buttons .btn-group").append("<div class='uk-display-inline-block uk-margin-large-left' style='min-width:300px;vertical-align: top'>"+
+                                                Models.shipment_status_html(response.data.status_text)
+                                                + Models.compiler($(".shipment-purchase-info-template").html(),response.data)
+                                                +"</div>");
 
                                             $(".shipment-transfer").click(function () {
                                                 Models.request_sender($http,"post","lc_shipment_transfer",function (response) {
@@ -3416,6 +3467,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                     form_name:$(this).closest("form")
                                                 })
                                             });
+
                                         },["'"+$routeParams.id+"'"]);
 
                                     }

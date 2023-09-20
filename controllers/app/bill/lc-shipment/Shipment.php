@@ -72,7 +72,7 @@ class LCShipment
         }
 
         if (!$this->status_text){
-            $this->status_text = "Booked";
+            $this->status_text = "Running";
         }
 
         return true;
@@ -126,6 +126,7 @@ class LCShipment
 
         $data_table = new DataTable("lc_shipments");
         try{
+            $data_table->column_update("supplier_name", "profiles.name");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -135,7 +136,7 @@ class LCShipment
         $columns = $this->assistant->crud->columns_by_model(new \App\LCShipment\Model\LCShipmentDataTableView());
 
 
-        $sql = " 
+        $sql = " left join profiles on profiles.user_id = lc_shipments.supplier_id 
     
         ";
 
@@ -153,7 +154,7 @@ class LCShipment
 
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
-            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Booked' : $item['status_text'];
+            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Running' : $item['status_text'];
         }
         $debugger->status = 1;
         return $debugger;
@@ -173,7 +174,7 @@ class LCShipment
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->status_text = "Booked";
+            $this->status_text = "Running";
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
@@ -225,11 +226,18 @@ class LCShipment
             // Default value দিয়ে দিলাম
             $this->update_properties($_REQUEST['id'] ?? $this->id,true);
 
+
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
+            }
+
+            $purchase = new Purchase($this->assistant->crud->connection);
+            $purchase->update_properties_by_lc_shipment($this->id);
+            if ($purchase->assigned){
+                $debugger_instance->add_message("Not allow for edit for purchase created by confirm");
             }
 
             if ($debugger_instance->issue_found()){
@@ -265,7 +273,7 @@ class LCShipment
                     )
                 ));
 
-                if($this->status_text == "Booked"){
+                if($this->status_text == "Running"){
                     (new LCShipmentItem($this->assistant->crud->connection))->remove_lc_shipment_items($this->id);
                     $this->save_lc_shipment_items();
                 }
@@ -332,6 +340,7 @@ class LCShipment
             'name' => 'required',
             'exchange_rate' => "required|numeric|min:1|positive_number",
             'exchange_currency' => 'required',
+            'supplier_id' => 'required',
             'branch_item_id' => 'array|required',
             "branch_item_id.*" => "required",
             "quantity" => "array",
@@ -498,6 +507,24 @@ class LCShipment
             ),
         ));
     }
+
+    public function manual_status_text_update(){
+        $debugger = new Debugger();
+        try{
+//            $this->assistant->print_array($_REQUEST);
+            $this->update_fields($_REQUEST['shipment_id'],array(
+                "status_text" => $_REQUEST['status_text']
+            ));
+            $debugger->status = 1;
+            $debugger->add_message("LC shipment status updated");
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+
 
 
 }

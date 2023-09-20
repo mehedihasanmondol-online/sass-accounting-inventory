@@ -401,24 +401,36 @@
 
 
     </script>
+    <script class="shipment-purchase-info-template" type="template">
+        <h5 class="uk-text-center">
+            Shipment has been confirmed by purchase
+            <a href="bill/purchase/{{document_id}}" target="_blank">{{member_id}}</a>
+        </h5>
+    </script>
     <script class="lc-shipment-calculation-template" type="template">
         <hr class=""/>
         {{#ifCond transfer '===' '1'}}
-            <h3 class="uk-text-center">
-                Shipment has been confirmed by purchase
-                <a href="bill/purchase/{{document_id}}" target="_blank">{{member_id}}</a>
-            </h3>
+        <form class="shipment-status-form uk-margin-left uk-margin-bottom uk-display-inline-block uk-margin-right">
+            <input type="hidden" name="shipment_id" value="{{id}}">
+            <select style="width: 300px;" class="shipment-status-selectize uk-margi-right uk-margin-bottom" name="status_text">
+                <option value="">Status</option>
+            </select>
+            <button class="md-btn uk-margin-large-bottom">Update</button>
+        </form>
+
 
         {{/ifCond}}
 
         {{#ifCond transfer '===' '0'}}
         <div class="uk-grid" data-uk-grid-margin="">
-            <div class="uk-width-medium-4-10"></div>
+            <!--<div class="uk-width-medium-4-10"></div>-->
             <div class="uk-width-medium-5-10">
-                <form class="shipment-transfer-form uk-margin-large-bottom" data-uk-tooltip="" title="Transfer">
+                <form class="shipment-transfer-form uk-margin-large-bottom uk-margin-left">
                     <input type="hidden" value="{{id}}" name="shipment_id">
-                    <button class="md-btn shipment-transfer uk-margin-top " type="button">Confirm</button>
+                    <button class="md-btn shipment-transfer uk-margin-top md-btn-primary " type="button">Confirm</button>
+                    <a href="lc-shipments" class="md-btn uk-margin-top md-btn-flat ">Cancel</a>
                 </form>
+
             </div>
 
 

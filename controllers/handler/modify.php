@@ -261,6 +261,12 @@
             return $request_instance->update()->conclusion();
         }
 
+        function lc_shipment_status_update(){
+            $request_instance = new LCShipment();
+            return $request_instance->manual_status_text_update()->conclusion();
+        }
+
+
 
 
 

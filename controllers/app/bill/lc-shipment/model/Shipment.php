@@ -87,6 +87,7 @@ class LCShipmentView extends LCShipment {
 }
 
 class LCShipmentDataTableView extends LCShipment {
+    public $supplier_name = "profiles.name as supplier_name";
     public function __construct()
     {
         $this->name = "lc_shipments.name";
