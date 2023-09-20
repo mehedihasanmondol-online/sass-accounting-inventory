@@ -421,18 +421,33 @@ class LCShipment
 
         return true;
     }
-    public function delete($ItemSet_id){
+
+    public function delete($shipment_id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($ItemSet_id){
+            new MysqlTransaction(function ($transaction) use($shipment_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $purchase = new Purchase($this->assistant->crud->connection);
+                $purchase->update_properties_by_lc_shipment($shipment_id);
+
+                if ($purchase->assigned){
+                    $document_instance = new Document($this->assistant->crud->connection);
+                    $document_instance->update_properties($purchase->document_id);
+                    if ($document_instance->active != 2){
+                        $debugger->add_message('Not allow for delete because, Purchase exist');
+                        return $debugger;
+                    }
+                }
+
+
 
                 $this->assistant->crud->modifier("lc_shipments","where id = :id",array(
                     "updates" => array(
                         "active" => 2
                     ),
                     "condition_data" => array(
-                        ":id" => $ItemSet_id
+                        ":id" => $shipment_id
                     )
                 ));
                 $transaction->status = 1;

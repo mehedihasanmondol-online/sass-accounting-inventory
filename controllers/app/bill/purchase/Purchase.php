@@ -35,6 +35,7 @@ class Purchase
     public $ind_raw_date = "";
     public $lc_raw_date = "";
 
+    public $assigned = 0;
 
     public function __construct($connection = null)
     {
@@ -63,9 +64,33 @@ class Purchase
             $this->$key = $value;
         }
 
+        if ($result){
+            $this->assigned = 1;
+        }
         return true;
 
     }
+
+    public function update_properties_by_lc_shipment($shipment_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseView());
+        $sql = "
+        where bill_purchases.drop_shipping_sale_id = :drop_shipping_sale_id";
+        $data = array(
+            ":drop_shipping_sale_id" => $shipment_row_id,
+        );
+
+        $result = $this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+
+        return true;
+
+    }
+
 
     public function get_purchase(){
         return $this->assistant->crud->object_vars_by_model(new App\Purchase\Model\PurchaseView(),$this);
@@ -160,6 +185,8 @@ class Purchase
 
         $this->update_properties($document_id);
         $this->settings->update_sale_sticker_print_property();
+
+        $this->settings->update_lc_shipment_property();
 
         foreach ($this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data) as $key => $value){
             $purchase_document->$key = $value;
@@ -339,6 +366,11 @@ class Purchase
             $document_action_instance->drop_shipping = 0;
             $document_action_permissions['drop_shipping'] = 0;
         }
+        if ($purchase_document->drop_shipping_sale_id and $this->settings->lc_shipment){
+            $purchase_document_custom_property_view->lc_shipment_view = 1;
+        }
+
+
 
         $purchase_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
         $purchase_document_custom_property_view->payment_switch = 1;
@@ -763,6 +795,7 @@ class Purchase
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $item_extra_costs = $_REQUEST['extra_cost'] ?? array();
+        $shipment_item_row_ids = $_REQUEST['shipment_item_row_id'] ?? array();
 
 
         $warranty_days = $_REQUEST['warranty_day'] ?? array();
@@ -823,6 +856,7 @@ class Purchase
                 "warranty_day" => $warranty_days[$index] ?? 0,
                 "unit_id" => $item_units[$index],
                 "extra_cost" => $item_extra_costs[$index],
+                "shipment_item_row_id" => $shipment_item_row_ids[$index],
 
                 "warranty_switch" => $filter['warranty_switch'],
                 "default_unit_id" => $filter['default_unit_id'],
@@ -1208,6 +1242,7 @@ class Purchase
             $purchase_item_instance->expire_date = $item['expire_date'];
             $purchase_item_instance->batch = $this->batch;
             $purchase_item_instance->warranty_day = $item['warranty_day'];
+            $purchase_item_instance->shipment_item_row_id = $item['shipment_item_row_id'];
             if (!$this->settings->purchase_stock_reconciliation){
                 $purchase_item_instance->delivered_quantity = $purchase_item_instance->flat_quantity;
             }

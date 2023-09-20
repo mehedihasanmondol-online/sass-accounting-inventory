@@ -407,6 +407,7 @@ class PurchaseReceive
             $purchase_receive_item_instance->line_total = $item['line_total'];
             $purchase_receive_item_instance->remark = $item['remark'];
             $purchase_receive_item_instance->expire_date = $item['expire_date'];
+            $purchase_receive_item_instance->shipment_item_row_id = $item['shipment_item_row_id'];
             $purchase_receive_item_instance->batch = $this->batch;
             $purchase_receive_item_instance->create();
 

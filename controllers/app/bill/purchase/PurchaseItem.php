@@ -60,6 +60,8 @@ class PurchaseItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join lc_shipment_items on lc_shipment_items.id = bill_purchase_items.shipment_item_row_id 
+        
        
         
         where bill_purchase_items.document_id = :document_id";

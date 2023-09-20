@@ -147,6 +147,7 @@ class PurchaseStockReceive
                         "rate" => $purchase_item['rate'],
                         "default_unit_id" => $stock_item['default_unit_id'],
                         "name" => $purchase_item['name'],
+                        "shipment_item_row_id" => $purchase_item['shipment_item_row_id'],
                         "size" => '',
                         "inventory_type" => '',
                         "combined_stock_id" => '',

@@ -152,6 +152,7 @@ class PurchaseDocumentCustomPropertyView{
     public $drop_shipping_sale_id = "";
     public $due_date_viewable = 0;
     public $due_date_string = '';
+    public $lc_shipment_view = 0;
 }
 
 class PurchaseBasicView extends Purchase {

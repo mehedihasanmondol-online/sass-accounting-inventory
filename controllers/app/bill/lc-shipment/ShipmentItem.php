@@ -92,6 +92,8 @@ class LCShipmentItem
         left join item_units on item_units.id = lc_shipment_items.unit_id  
         left join profiles on profiles.user_id = lc_shipment_items.customer_id 
         left join lc_shipments on lc_shipments.id = lc_shipment_items.shipment_id 
+        
+        left join bill_purchase_receive_items on lc_shipment_items.id = bill_purchase_receive_items.shipment_item_row_id 
         ";
 
         $sql .= "where  lc_shipment_items.active != :delete and lc_shipment_items.shipment_id = :shipment_id ";
@@ -122,7 +124,7 @@ class LCShipmentItem
         }
 
 
-        $sql .= " $data_table->order_sql ";
+        $sql .= " group by lc_shipment_items.id $data_table->order_sql ";
 
         $include_data = $data;
         $data = array_merge($data,$data_table->sql_bind_data);

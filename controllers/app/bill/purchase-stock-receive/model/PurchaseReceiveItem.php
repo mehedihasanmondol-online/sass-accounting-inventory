@@ -26,6 +26,7 @@ trait PurchaseReceiveItemTrait{
     public $warranty_serial = "";
     public $warranty_expire = "";
     public $return_quantity = "";
+    public $shipment_item_row_id = "";
 
 }
 
@@ -89,6 +90,7 @@ class PurchaseReceiveItemDocumentView extends PurchaseReceiveItem {
         $this->expire_date = "bill_purchase_receive_items.expire_date";
         $this->batch = "bill_purchase_receive_items.batch";
         $this->warranty_serial = "bill_purchase_receive_items.warranty_serial";
+        $this->shipment_item_row_id = "bill_purchase_receive_items.shipment_item_row_id";
 
     }
 }

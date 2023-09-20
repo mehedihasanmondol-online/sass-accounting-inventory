@@ -31,6 +31,7 @@ trait PurchaseItemTrait{
     public $warranty_day = "";
     public $delivered_quantity = "";
     public $canceled_quantity = "";
+    public $shipment_item_row_id = "";
 }
 
 class PurchaseItem
@@ -97,6 +98,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $flat_vat = "bill_purchase_items.vat_amount as flat_vat";
+    public $container_number = "lc_shipment_items.container_number";
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";
@@ -117,6 +119,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
         $this->warranty_serial = "bill_purchase_items.warranty_serial";
         $this->delivered_quantity = "bill_purchase_items.delivered_quantity";
         $this->canceled_quantity = "bill_purchase_items.canceled_quantity";
+        $this->shipment_item_row_id = "bill_purchase_items.shipment_item_row_id";
     }
 }
 

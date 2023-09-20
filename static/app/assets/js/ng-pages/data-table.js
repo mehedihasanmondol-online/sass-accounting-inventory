@@ -1507,6 +1507,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return row_data.quantity + " " + row_data.unit_name;
                                     },
                                 },
+                                {
+                                    targets:9,
+                                    render:function (data,m,row_data) {
+                                        return row_data.delivery_remarks
+                                    },
+                                },
+
                             ];
 
                             $scope.table_columns_format = [
@@ -1549,6 +1556,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"dhl",
                                     name:"DHL"
                                 },
+                                {
+                                    label:null,
+                                    name:"Delivery note"
+                                },
+
                                 {
                                     label:"customer_name",
                                     name:"Customer"
