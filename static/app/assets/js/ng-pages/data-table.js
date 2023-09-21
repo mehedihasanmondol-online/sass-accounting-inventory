@@ -173,7 +173,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
     };
 
     Models.shipment_status_html = function(status){
-        if (status === "Pending"){
+        if (status === "Draft"){
             return "<span class='uk-badge uk-badge-default' style='background: blue;color:white;border: 1px solid;'>"+status+"</span>";
         }
         if (status === "Running"){

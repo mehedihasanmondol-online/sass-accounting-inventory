@@ -213,9 +213,14 @@ app.register.controller("lc_shipment_report",['$scope','$http','$rootScope','ser
                             Models.custom_selectize(".status-selectize",{
                                 options:[
                                     {
+                                        label:"Draft",
+                                        value:'Draft',
+                                    },
+                                    {
                                         label:"Running",
                                         value:'Running',
                                     },
+
                                     {
                                         label:"Completed",
                                         value:'Completed',

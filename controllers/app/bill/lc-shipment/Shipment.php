@@ -72,7 +72,7 @@ class LCShipment
         }
 
         if (!$this->status_text){
-            $this->status_text = "Pending";
+            $this->status_text = "Draft";
         }
 
         return true;
@@ -174,7 +174,7 @@ class LCShipment
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
             $debugger->data['data'][$index]['exchange_rate'] = $this->assistant->number->amount($item['exchange_rate'],2);
-            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Pending' : $item['status_text'];
+            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Draft' : $item['status_text'];
         }
         $debugger->status = 1;
         return $debugger;
@@ -309,7 +309,7 @@ class LCShipment
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->status_text = "Pending";
+            $this->status_text = "Draft";
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
@@ -408,7 +408,7 @@ class LCShipment
                     )
                 ));
 
-                if($this->status_text == "Pending"){
+                if($this->status_text == "Draft"){
                     (new LCShipmentItem($this->assistant->crud->connection))->remove_lc_shipment_items($this->id);
                     $this->save_lc_shipment_items();
                 }
