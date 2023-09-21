@@ -72,7 +72,7 @@ class LCShipment
         }
 
         if (!$this->status_text){
-            $this->status_text = "Running";
+            $this->status_text = "Pending";
         }
 
         return true;
@@ -154,7 +154,7 @@ class LCShipment
 
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
-            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Running' : $item['status_text'];
+            $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Pending' : $item['status_text'];
         }
         $debugger->status = 1;
         return $debugger;
@@ -174,7 +174,7 @@ class LCShipment
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-            $this->status_text = "Running";
+            $this->status_text = "Pending";
 
             if ($this->is_name_exist()){
                 $debugger_instance->add_message("Name exist");
@@ -273,7 +273,7 @@ class LCShipment
                     )
                 ));
 
-                if($this->status_text == "Running"){
+                if($this->status_text == "Pending"){
                     (new LCShipmentItem($this->assistant->crud->connection))->remove_lc_shipment_items($this->id);
                     $this->save_lc_shipment_items();
                 }
@@ -511,7 +511,23 @@ class LCShipment
     public function manual_status_text_update(){
         $debugger = new Debugger();
         try{
-//            $this->assistant->print_array($_REQUEST);
+            $validation_instance = new DataValidator();
+            $rules = [
+                'shipment_id' => 'required',
+                'status_text' => 'required',
+            ];
+
+            $validation = $validation_instance->validate($rules,array(
+                "status_text" => "Status required"
+            ));
+
+            if (!$validation->status){
+                $debugger->messages = $validation->messages;
+            }
+            else{
+                $debugger->status = 1;
+            }
+
             $this->update_fields($_REQUEST['shipment_id'],array(
                 "status_text" => $_REQUEST['status_text']
             ));

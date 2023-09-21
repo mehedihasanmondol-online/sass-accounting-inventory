@@ -173,9 +173,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
     };
 
     Models.shipment_status_html = function(status){
+        if (status === "Pending"){
+            return "<span class='uk-badge uk-badge-default' style='background: blue;color:white;border: 1px solid;'>"+status+"</span>";
+        }
         if (status === "Running"){
             return "<span class='uk-badge uk-badge-default' style='background: white;color:red;border: 1px solid;'>"+status+"</span>";
         }
+
         else if (status === "Completed"){
             return "<span class='uk-badge uk-badge-default' style='background: green;color:white;border: 1px solid;'>"+status+"</span>";
         }
@@ -3415,18 +3419,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".lc-shipment-calculation-template").html(),response.data));
                                             Models.custom_selectize(".shipment-status-selectize",{
                                                 options:[
-                                                    {
-                                                        "label":"Running",
-                                                        "value":"Running",
-                                                    },
-                                                    {
-                                                        "label":"Completed",
-                                                        "value":"Completed",
-                                                    },
-                                                    {
-                                                        "label":"Canceled",
-                                                        "value":"Canceled",
-                                                    },
                                                     {
                                                         "label":"Emergency",
                                                         "value":"Emergency",

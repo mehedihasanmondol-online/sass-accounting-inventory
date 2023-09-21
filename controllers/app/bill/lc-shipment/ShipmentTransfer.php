@@ -119,6 +119,9 @@ class LCShipmentTransfer
                 }
                 else{
                     (new Purchase($this->assistant->crud->connection))->update_drop_shipping_sale_id($sale_draft->data['document_id'],$shipment_instance->id);
+                    $shipment_instance->update_fields($this->shipment_id,array(
+                        "status_text" => "Running"
+                    ));
                     $debugger_instance->status = 1;
                 }
             }
