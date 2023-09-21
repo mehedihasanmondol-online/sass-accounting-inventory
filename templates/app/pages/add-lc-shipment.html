@@ -7,16 +7,22 @@
                             <h4 class="heading_c uk-margin-bottom ">Add new LC</h4>
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-3-10 parsley-row">
-                                    <label>LC name</label>
+                                    <label>LC no.</label>
                                     <input class="md-input item-name-field" type="text" name="name" required  value="((name))">
                                 </div>
                                 <div class="uk-width-medium-2-10 parsley-row">
                                     <label>Exchange currency</label>
                                     <input class="md-input" type="text" name="exchange_currency" required  value="$">
                                 </div>
-                                <div class="uk-width-medium-2-10 parsley-row">
+
+
+                                <div class="uk-width-medium-1-10 parsley-row">
                                     <label>Exchange rate</label>
                                     <input class="md-input" type="text" name="exchange_rate" required  value="0">
+                                </div>
+                                <div class="uk-width-medium-1-10 parsley-row">
+                                    <label>Issue date</label>
+                                    <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="issue_date" required value="((issue_date))" >
                                 </div>
 
                                 <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Supplier">

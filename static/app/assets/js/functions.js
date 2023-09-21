@@ -4771,9 +4771,12 @@ Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}
 
             let loadable_rows = Models.array_range(rows,skip,limit,$rootScope);
             loaded = loaded + loadable_rows.length;
+            let i = 1;
             for (let item of loadable_rows){
                 item.item_additional_fields = item_additional_fields;
+                item.sl = skip + i;
                 Object.assign(item,extra_item_values);
+                i++;
             }
             let output = Models.compiler(template,loadable_rows);
 

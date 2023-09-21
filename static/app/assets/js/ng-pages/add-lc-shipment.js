@@ -3,6 +3,7 @@ app.register.controller("add_lc_shipment",['$scope','$http','$rootScope','servic
 
     $scope.name = "";
     $scope.shipping_advance_permission = 0;
+    $scope.issue_date = moment().format("YYYY-MM-DD");
     Models.get_basic_info($http,$rootScope,function () {
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/document.js",

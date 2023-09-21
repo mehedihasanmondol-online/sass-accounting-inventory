@@ -656,6 +656,17 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function lc_shipment_dates(){
+            $debugger = new Debugger();
+            $request_instance = new LCShipment();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
         function stock_receive_dates(){
             $debugger = new Debugger();
             $request_instance = new Receive();
@@ -2376,6 +2387,10 @@
         function purchase_tracking_report($export=false){
             return (new PurchaseTrackingReport())->get_report($export)->conclusion();
         }
+        function lc_shipment_report($export=false){
+            return (new LCShipmentReport())->get_report($export)->conclusion();
+        }
+
         function cold_storage_report($export=false){
             return (new ColdStorageReport())->get_report($export)->conclusion();
         }

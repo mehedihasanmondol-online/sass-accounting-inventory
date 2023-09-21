@@ -2165,3 +2165,32 @@ footer li a {
 	min-width: 200px;
 	vertical-align: top;
 }
+
+.Pending{
+	background: blue;
+	color:white;
+}
+.Running{
+	background: white;
+	color:red
+}
+.Completed{
+	background: green;
+	color:white
+}
+.Canceled{
+	background: purple;
+	color:white
+}
+.Important{
+	background: red;
+	color:white
+}
+.Emergency{
+	background: yellow;
+	color:black
+}
+.lc-report .uk-table-hover tbody tr:hover {
+	background: #e3f2fd;
+	color: black;
+}

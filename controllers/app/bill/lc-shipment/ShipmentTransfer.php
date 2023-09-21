@@ -89,7 +89,7 @@ class LCShipmentTransfer
             $shipment_instance->update_properties($this->shipment_id,true);
             $items = (new LCShipmentItem($this->assistant->crud->connection))->get_lc_shipment_items($this->shipment_id);
             if ($items){
-                $_REQUEST['issue_date'] = date("Y-m-d");
+                $_REQUEST['issue_date'] = $shipment_instance->issue_date;
                 $_REQUEST['receiver_id'] = $shipment_instance->supplier_id;
                 $_REQUEST['lc_number'] = $shipment_instance->name;
                 $_REQUEST['lc'] = 1;

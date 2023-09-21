@@ -188,6 +188,7 @@ var urls = {
     customer_balance_report:{"url":"/customer-balance-report","page":"customer-balance-report"},
     supplier_balance_report:{"url":"/supplier-balance-report","page":"supplier-balance-report"},
     purchase_report:{"url":"/purchase-report","page":"purchase-report"},
+    lc_shipment_report:{"url":"/lc-shipment-report","page":"lc-shipment-report"},
     sale_delete_report:{"url":"/sales-delete-report","page":"sales-delete-report"},
     customer_report:{"url":"/customer-report","page":"customer-report"},
     vendor_report:{"url":"/vendor-report","page":"vendor-report"},

@@ -205,7 +205,7 @@ class PurchaseTrackingReport
                 $excel_rows = array();
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
-                    $excel_rows[] = array("simple_row" => "Sale report");
+                    $excel_rows[] = array("simple_row" => "Purchase tracking report");
                     $excel_rows[] = array("general_row" => array(
                         "Date range",$debugger->date_range_string
                     ));

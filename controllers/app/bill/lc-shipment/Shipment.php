@@ -78,6 +78,25 @@ class LCShipment
         return true;
 
     }
+
+    public function get_first_entry_date(){
+        $sql = " order by issue_date asc 
+         limit 1";
+        $result = $this->assistant->crud->retriever("lc_shipments","issue_date as date",$sql,array(
+
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+
+    public function get_last_entry_date(){
+        $sql = "
+         order by issue_date desc limit 1";
+        $result = $this->assistant->crud->retriever("lc_shipments","issue_date as date",$sql,array(
+
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
     public function lCShipment_name($id){
         $sql = "
         where lc_shipments.id = :id";
@@ -338,6 +357,7 @@ class LCShipment
         $validation_instance = new DataValidator();
         $rules = [
             'name' => 'required',
+            'issue_date' => 'required:date',
             'exchange_rate' => "required|numeric|min:1|positive_number",
             'exchange_currency' => 'required',
             'supplier_id' => 'required',
@@ -406,6 +426,7 @@ class LCShipment
         $this->supplier_id = $_REQUEST['supplier_id'] ?? $this->supplier_id;
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
+        $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
 
 
         //// default value 0 assign

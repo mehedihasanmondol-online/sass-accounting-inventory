@@ -1842,6 +1842,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 296,
+                "menu_name" => "LC report",
+                "parent_id" => 105,
+                "link" => "lc-shipment-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
 
@@ -2895,6 +2910,11 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","lc-shipment-report");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
         }
 
         if (!$setting_instance->blog){

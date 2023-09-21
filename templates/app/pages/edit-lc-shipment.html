@@ -14,9 +14,13 @@
                                     <label>Exchange currency</label>
                                     <input class="md-input" type="text" name="exchange_currency" required  value="((shipment.exchange_currency))">
                                 </div>
-                                <div class="uk-width-medium-2-10 parsley-row">
+                                <div class="uk-width-medium-1-10 parsley-row">
                                     <label>Exchange rate</label>
                                     <input class="md-input" type="text" name="exchange_rate" required  value="((shipment.exchange_rate))">
+                                </div>
+                                <div class="uk-width-medium-1-10 parsley-row">
+                                    <label>Issue date</label>
+                                    <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="issue_date" required value="((shipment.issue_date))" >
                                 </div>
 
 

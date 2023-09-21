@@ -33,6 +33,7 @@ trait LCShipmentTrait{
     public $supplier_id  = "";
     public $exchange_currency  = "";
     public $exchange_rate  = "";
+    public $issue_date  = "";
 }
 
 class LCShipment
@@ -83,6 +84,7 @@ class LCShipmentView extends LCShipment {
         $this->supplier_id = "lc_shipments.supplier_id";
         $this->exchange_currency = "lc_shipments.exchange_currency";
         $this->exchange_rate = "lc_shipments.exchange_rate";
+        $this->issue_date = "lc_shipments.issue_date";
     }
 }
 

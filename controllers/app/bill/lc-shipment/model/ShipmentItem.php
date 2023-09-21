@@ -119,6 +119,47 @@ class LCShipmentItemDraftView extends LCShipmentItem {
     }
 }
 
+class LCShipmentItemReportView extends LCShipmentItem {
+    public $item_name = "items.name as item_name";
+    public $customer_name = "customer_profile.name as customer_name";
+    public $supplier_name = "supplier_profile.name as supplier_name";
+    public $default_unit_name = "item_units.unit_name as unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
+    public $issue_date = "bill_purchases.issue_date";
+    public $document_member_id = "documents.member_id as document_member_id ";
+    public $model_number = "items.model_number";
+    public $bag_size = "items.bag_size";
+    public $parts_number = "items.parts_number";
+    public $style = "items.style";
+    public $memo_number = "bill_purchases.memo_number";
+    public $rate = "bill_purchase_items.rate";
+    public $line_total = "bill_purchase_items.line_total";
+    public $document_id = "bill_purchase_items.document_id";
+    public $delivered_quantity = "bill_purchase_items.delivered_quantity";
+    public $flat_quantity = "bill_purchase_items.flat_quantity";
+    public $exchange_currency = "lc_shipments.exchange_currency";
+    public $lc_number = "lc_shipments.name as lc_number";
+    public $status_text = "lc_shipments.status_text";
+    public $delivery_remarks = "GROUP_CONCAT(bill_purchase_receive_items.remark SEPARATOR ', ') as delivery_remarks";
+    public $bank_names = "(select GROUP_CONCAT(accounts_heads.name SEPARATOR ', ') as bank_names
+     from payments
+     left join bill_purchases as sub_bp on sub_bp.document_id = payments.document_id_of 
+     left join accounts_heads on accounts_heads.id = payments.bank_id 
+     where payments.document_id_of = bill_purchases.document_id group by payments.document_id_of 
+     ) as bank_names";
+
+
+    public function __construct()
+    {
+        $this->time = "documents.time";
+        $this->quantity = "bill_purchase_items.quantity";
+        $this->lc_price = "lc_shipment_items.lc_price";
+
+    }
+}
 
 class LCShipmentItemDataTableView extends LCShipmentItem {
     public $item_name = "items.name as item_name";
