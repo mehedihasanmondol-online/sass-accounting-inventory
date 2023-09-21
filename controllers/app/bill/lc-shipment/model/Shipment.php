@@ -66,9 +66,11 @@ class LCShipmentView extends LCShipment {
         $this->dhl = "lc_shipments.dhl";
     }
 }
+
 class LCShipmentReportView extends LCShipment {
     public $supplier_name = "supplier_profile.name as supplier_name";
     public $document_member_id = "documents.member_id as document_member_id ";
+    public $document_id = "documents.document_id ";
     public $total_quantity = "(select sum(quantity) as total_quantity 
      from lc_shipment_items 
      where lc_shipment_items.shipment_id = lc_shipments.id  

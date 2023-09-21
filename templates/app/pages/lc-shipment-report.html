@@ -131,9 +131,9 @@
                                 <th>Exporter</th>
                                 <th class="">Price</th>
                                 <th class="">Quantity</th>
-                                <th class="">Container</th>
+                                <th class="">Con. No.</th>
                                 <th class="">DHL</th>
-                                <th class="">Claim</th>
+                                <th class="">Claim No.</th>
 
                             </tr>
                             </thead>
@@ -178,8 +178,12 @@
     <tr class="data-row {{#if mark}} marked-row{{/if}} {{status_text}}" >
         <td>{{sl}}.</td>
         <td>{{time}}</td>
-        <td><a href="lc-shipment/{{id}}" target="_blank">{{lc_number}}</a></td>
-        <td><a href="bill/purchase/{{document_id}}" target="_blank">{{document_member_id}}</a></td>
+        <td><a class="md-btn md-btn-small" href="lc-shipment/{{id}}" target="_blank">{{lc_number}}</a></td>
+        <td>
+            {{#if document_id}}
+            <a class="md-btn md-btn-small" href="bill/purchase/{{document_id}}" target="_blank">{{document_member_id}}</a>
+            {{/if}}
+        </td>
 
         <td>{{supplier_name}}</td>
         <td>{{readable_number total_price 1}}{{exchange_currency}}</td>
