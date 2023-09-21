@@ -43,22 +43,10 @@ class LCShipment
         if ($result){
             $this->assigned = 1;
 
-            $this->cnf_cost = $this->assistant->number->amount($this->cnf_cost, 2);
-            $this->customs_duty_cost = $this->assistant->number->amount($this->customs_duty_cost, 2);
-            $this->air_freight_cost = $this->assistant->number->amount($this->air_freight_cost, 2);
-            $this->lc_charge = $this->assistant->number->amount($this->lc_charge, 2);
-            $this->lc_value = $this->assistant->number->amount($this->lc_value, 2);
-            $this->international_transport_cost = $this->assistant->number->amount($this->international_transport_cost, 2);
-            $this->international_warehouse_cost = $this->assistant->number->amount($this->international_warehouse_cost, 2);
-            $this->local_transport_cost = $this->assistant->number->amount($this->local_transport_cost, 2);
-            $this->local_office_cost = $this->assistant->number->amount($this->local_office_cost, 2);
-            $this->local_labor_cost = $this->assistant->number->amount($this->local_labor_cost, 2);
-            $this->other_cost = $this->assistant->number->amount($this->other_cost, 2);
             $this->total_sale = $this->assistant->number->amount($this->total_sale, 2);
             $this->exchange_rate = $this->assistant->number->amount($this->exchange_rate, 2);
             if ($this->transfer){
                 $this->sale = $this->total_sale;
-                $this->total_cost += $this->cnf_cost + $this->customs_duty_cost + $this->air_freight_cost + $this->lc_charge + $this->lc_value + $this->international_transport_cost + $this->international_warehouse_cost + $this->local_transport_cost + $this->local_office_cost + $this->local_labor_cost + $this->other_cost;
                 $this->profit = $this->assistant->number->amount($this->sale - $this->total_cost);
             }
 
@@ -125,7 +113,7 @@ class LCShipment
     public function new_lCShipment_name(){
         $debugger = new Debugger();
         try{
-            $name = "LC Shipment";
+            $name = "LC ";
             $last_update_instance = new LastUpdate($this->assistant->crud->connection);
             $last_update_instance->update_properties('lCShipment_name',$name);
             $next_amount = intval($last_update_instance->value) + 1;
@@ -529,18 +517,6 @@ class LCShipment
         $this->time = $this->assistant->time->current_time_stamp();
         $this->branch_id = $this->assistant->client->logged_branch_id();
 
-
-        $this->cnf_cost = $_REQUEST['cnf_cost'] ?? $this->cnf_cost;
-        $this->customs_duty_cost = $_REQUEST['customs_duty_cost'] ?? $this->customs_duty_cost;
-        $this->air_freight_cost = $_REQUEST['air_freight_cost'] ?? $this->air_freight_cost;
-        $this->lc_charge = $_REQUEST['lc_charge'] ?? $this->lc_charge;
-        $this->lc_value = $_REQUEST['lc_value'] ?? $this->lc_value;
-        $this->international_transport_cost = $_REQUEST['international_transport_cost'] ?? $this->international_transport_cost;
-        $this->international_warehouse_cost = $_REQUEST['international_warehouse_cost'] ?? $this->international_warehouse_cost;
-        $this->local_transport_cost = $_REQUEST['local_transport_cost'] ?? $this->local_transport_cost;
-        $this->local_office_cost = $_REQUEST['local_office_cost'] ?? $this->local_office_cost;
-        $this->local_labor_cost = $_REQUEST['local_labor_cost'] ?? $this->local_labor_cost;
-        $this->other_cost = $_REQUEST['other_cost'] ?? $this->other_cost;
         $this->status_text = $_REQUEST['status_text'] ?? $this->status_text;
         $this->supplier_id = $_REQUEST['supplier_id'] ?? $this->supplier_id;
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
@@ -548,25 +524,6 @@ class LCShipment
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->dhl = $_REQUEST['dhl'] ?? $this->dhl;
 
-
-        //// default value 0 assign
-        foreach (array("cnf_cost"
-                 ,"customs_duty_cost"
-                 ,"air_freight_cost"
-                 ,"lc_charge"
-                 ,"lc_value"
-                 ,"international_transport_cost"
-                 ,"international_warehouse_cost"
-                 ,"local_transport_cost"
-                 ,"local_office_cost"
-                 ,"local_labor_cost"
-                 ,"other_cost"
-                 ) as $key){
-
-            if (!$this->$key){
-                $this->$key = 0;
-            }
-        }
 
 
         return true;

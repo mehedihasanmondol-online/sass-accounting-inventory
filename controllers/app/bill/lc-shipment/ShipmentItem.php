@@ -26,7 +26,8 @@ class LCShipmentItem
     public function get_lc_shipment_items($lCShipment_row_id){
         $columns = $this->assistant->crud->columns_by_model(new App\LCShipmentItem\Model\LCShipmentItemView());
         $sql = " 
-        left join items on items.item_id = lc_shipment_items.item_id 
+        left join branch_items on branch_items.branch_item_id = lc_shipment_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
         where lc_shipment_items.shipment_id = :shipment_id";
         $data = array(
             ":shipment_id" => $lCShipment_row_id,
@@ -53,8 +54,9 @@ class LCShipmentItem
         $columns = $this->assistant->crud->columns_by_model(new App\LCShipmentItem\Model\LCShipmentItemDraftView());
         $join_ids = $this->assistant->crud->sql_in_maker($lCShipment_item_row_ids);
         $sql = " 
-        left join items on items.item_id = lc_shipment_items.item_id 
-        left join branch_items on branch_items.item_id = lc_shipment_items.item_id 
+        left join branch_items on branch_items.branch_item_id = lc_shipment_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        
         where lc_shipment_items.id in($join_ids) and branch_items.branch_id = :branch_id ";
         $data = array(
             ":branch_id" => $this->assistant->client->logged_branch_id(),
