@@ -4262,6 +4262,28 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
     });
 
 
+    /// previous month shortcut
+    date_options.push({
+        label:'Previous month',
+        value:'Previous month',
+        start_date:moment().subtract(1, 'months').startOf('month').format("YYYY-MM-DD"),
+        end_date:moment().subtract(1, 'months').endOf('month').format("YYYY-MM-DD"),
+    });
+
+    for (let i = 2; i <= 5; i++){
+        /// previous -1 month shortcut
+        date_options.push({
+            label:moment().subtract(i, 'months').format("MMMM"),
+            value:moment().subtract(i, 'months').format("MMMM"),
+            start_date:moment().subtract(i, 'months').startOf('month').format("YYYY-MM-DD"),
+            end_date:moment().subtract(i, 'months').endOf('month').format("YYYY-MM-DD"),
+        });
+    }
+
+
+
+
+
     /// today shortcut
     date_options.push({
         label:'Last data',
@@ -4281,6 +4303,7 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
 
     Models.custom_selectize(".date-shortcut-selectize",{
         options:date_options,
+        sortField:null,
         onChange:function (value) {
             let start_field = $("[name='start_date']");
             let end_field = $("[name='end_date']");

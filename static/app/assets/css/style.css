@@ -2208,3 +2208,7 @@ footer li a {
 .claim-content-area:hover .claim-button{
 	visibility: visible;
 }
+
+.lc-report td {
+	border-bottom-width: 5px;
+}
