@@ -1491,9 +1491,31 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
 
                                 {
+                                    label:"exchange_currency",
+                                    name:"Currency"
+                                },
+
+                                {
+                                    label:"exchange_rate",
+                                    name:"Exchange rate"
+                                },
+                                {
+                                    label:"dhl",
+                                    name:"DHL"
+                                },
+
+
+
+                                {
+                                    label:"issue_date",
+                                    name:"Issue date"
+                                },
+
+                                {
                                     label:"time",
                                     name:"Time"
                                 },
+
 
                                 {
                                     label:null,
@@ -1520,11 +1542,18 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                 },
                                 {
-                                    targets:9,
+                                    targets:7,
                                     render:function (data,m,row_data) {
                                         return row_data.delivery_remarks
                                     },
                                 },
+                                {
+                                    targets:8,
+                                    render:function (data,m,row_data) {
+                                        return Models.compiler($(".lc-claim-template").html(),row_data)
+                                    },
+                                },
+
 
                             ];
 
@@ -1547,10 +1576,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"container_number",
                                     name:"Container no."
                                 },
-                                {
-                                    label:"variety",
-                                    name:"Variety"
-                                },
+
                                 {
                                     label:"bl_number",
                                     name:"BL no."
@@ -1564,14 +1590,16 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"cnf",
                                     name:"CNF"
                                 },
-                                {
-                                    label:"dhl",
-                                    name:"DHL"
-                                },
+
                                 {
                                     label:null,
                                     name:"Delivery note"
                                 },
+                                {
+                                    label:'claim',
+                                    name:"Claim"
+                                },
+
 
                                 {
                                     label:"customer_name",
@@ -3433,6 +3461,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                 }
                                             });
 
+
                                             $(".shipment-status-form").submit(function (e) {
                                                 e.preventDefault();
                                                 Models.request_sender($http,"update","lc_shipment_status_update",function (response) {
@@ -3444,6 +3473,33 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                     form_name:$(this)
                                                 })
                                             });
+
+                                            $("#page_content").on("submit",".claim-form",function (e) {
+                                                e.stopImmediatePropagation();
+                                                e.preventDefault();
+
+                                                let that = this;
+                                                Models.request_sender($http,"update","lc_shipment_claim_update",function (response) {
+                                                    if (response.status){
+                                                        Models.notify("Claim has been saved.");
+                                                        $(that).addClass("uk-hidden");
+                                                        $(that).closest(".claim-content-area").find(".claim-content").text(response.data);
+                                                        $(that).closest(".claim-content-area").find(".claim-button").removeClass("uk-hidden");
+                                                    }
+                                                },[],{
+                                                    form_name:$(this)
+                                                })
+                                            });
+
+                                            $("#page_content").on("click",".claim-button",function (e) {
+                                                e.stopImmediatePropagation();
+                                                e.preventDefault();
+
+                                                $(this).addClass("uk-hidden");
+                                                $(this).closest(".claim-content-area").find(".claim-form").removeClass("uk-hidden");
+                                            });
+
+
                                             $(".dt_colVis_buttons .btn-group").append("<div class='uk-display-inline-block uk-margin-large-left' style='min-width:300px;vertical-align: top'>"+
                                                 Models.shipment_status_html(response.data.status_text)
                                                 + Models.compiler($(".shipment-purchase-info-template").html(),response.data)

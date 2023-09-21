@@ -7,7 +7,7 @@
                             <h4 class="heading_c uk-margin-bottom ">Edit LC shipment</h4>
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-3-10 parsley-row">
-                                    <label>LC Shipment name</label>
+                                    <label>LC No.</label>
                                     <input class="md-input item-name-field" type="text" name="name" required  value="((shipment.name))">
                                 </div>
                                 <div class="uk-width-medium-2-10 parsley-row">
@@ -21,6 +21,11 @@
                                 <div class="uk-width-medium-1-10 parsley-row">
                                     <label>Issue date</label>
                                     <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="issue_date" required value="((shipment.issue_date))" >
+                                </div>
+
+                                <div class="uk-width-medium-2-10 parsley-row">
+                                    <label>DHL</label>
+                                    <input class="md-input" type="text" name="dhl" required  value="((shipment.dhl))">
                                 </div>
 
 
@@ -86,7 +91,7 @@
                                                         </div>
                                                         {{/if}}
 
-                                                        <div class="uk-width-medium-1-10 {{#if item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                                                        <div class="uk-width-medium-2-10 {{#if item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                                                             <select  data-default-value="{{unit_id}}" type="text" class="document-service-unit" name="item_unit[]" >
                                                                 <option value="">Unit</option>
                                                             </select>
@@ -105,11 +110,8 @@
                                                             <label>Container number</label>
                                                             <input name="container_number[]" class="md-input" value="{{container_number}}">
                                                         </div>
+
                                                         <div class="uk-width-medium-2-10">
-                                                            <label>Variety</label>
-                                                            <input name="variety[]" class="md-input" value="{{variety}}">
-                                                        </div>
-                                                        <div class="uk-width-medium-1-10">
                                                             <label>BL number</label>
                                                             <input name="bl_number[]" class="md-input" value="{{bl_number}}">
                                                         </div>
@@ -120,10 +122,6 @@
                                                         <div class="uk-width-medium-2-10">
                                                             <label>CNF</label>
                                                             <input name="cnf[]" class="md-input" value="{{cnf}}">
-                                                        </div>
-                                                        <div class="uk-width-medium-2-10">
-                                                            <label>DHL</label>
-                                                            <input name="dhl[]" class="md-input" value="{{dhl}}">
                                                         </div>
 
                                                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Customer">

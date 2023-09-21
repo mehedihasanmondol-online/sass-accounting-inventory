@@ -2166,31 +2166,45 @@ footer li a {
 	vertical-align: top;
 }
 
-.Pending{
+.Pending,.Pending a,.Draft,.Draft a{
 	background: blue;
 	color:white;
 }
-.Running{
+
+
+.Running,.Running a{
 	background: white;
-	color:red
+	color:black
 }
-.Completed{
+.Completed, .Completed a{
 	background: green;
 	color:white
 }
-.Canceled{
+.Canceled,.Canceled a{
 	background: purple;
 	color:white
 }
-.Important{
+.Important,.Important a{
 	background: red;
 	color:white
 }
-.Emergency{
+.Emergency,.Emergency a{
 	background: yellow;
 	color:black
 }
 .lc-report .uk-table-hover tbody tr:hover {
 	background: #e3f2fd;
 	color: black;
+}
+
+
+.material-icons.md-icon.claim-button {
+	position: absolute;
+	top: -8px;
+	right: 0px;
+	background: white;
+	visibility: hidden;
+}
+.claim-content-area:hover .claim-button{
+	visibility: visible;
 }

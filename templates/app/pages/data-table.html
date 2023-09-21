@@ -408,19 +408,47 @@
             <a href="bill/purchase/{{document_id}}" target="_blank">{{member_id}}</a>
         </h5>
         {{/ifCond}}
+
+
     </script>
+
+    <script class="lc-claim-template" type="template">
+        <div class="claim-content-area uk-position-relative" style="min-height: 20px;">
+            <div class="claim-content">{{claim}}</div>
+            <i class="material-icons md-icon claim-button">create</i>
+            <form class="claim-form uk-hidden uk-margin-top" style="min-width:300px">
+                <input type="hidden" name="id" value="{{id}}">
+                <label>Claim</label>
+                <input type="text" value="{{claim}}" class="md-input" name="claim">
+                <button class="md-btn md-btn-primary md-btn-small">Save</button>
+
+            </form>
+        </div>
+
+
+    </script>
+
     <script class="lc-shipment-calculation-template" type="template">
         <hr class=""/>
         {{#ifCond transfer '===' '1'}}
 
         <form class="shipment-status-form uk-margin-left uk-margin-bottom uk-display-inline-block uk-margin-right">
-            <label>Additional status</label>
+            <label>LC status</label>
             <br/>
             <input type="hidden" name="shipment_id" value="{{id}}">
-            <select required style="width: 300px;" class="shipment-status-selectize uk-margi-right uk-margin-bottom" name="status_text">
-                <option value="">Status</option>
-            </select>
-            <span class="uk-text-small uk-text-muted">(Running, Completed, Canceled) status will be generated automatically. <br/> Depend on purchase actions.</span>
+            <div class="uk-display-inline-block uk-margi-right uk-margin-bottom " style="width: 300px;" >
+                <select required class="shipment-status-selectize" name="status_text">
+                    <option value="">Status</option>
+                </select>
+            </div>
+
+            <div class="uk-button-dropdown uk-display-inline-block uk-margin-left" style="vertical-align: top" data-uk-dropdown="{mode:'click',pos:'right-top'}">
+                <i class="material-icons md-icon">help_outline</i>
+                <div class="uk-dropdown">
+                    <span class="uk-text-small uk-text-muted">(Running, Completed, Canceled) status will be generated automatically. <br/> Depend on purchase actions.</span>
+
+                </div>
+            </div>
             <br/>
             <button class="md-btn uk-margin-large-bottom uk-margin-top">Update</button>
         </form>

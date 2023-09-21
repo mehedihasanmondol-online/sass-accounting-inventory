@@ -24,6 +24,10 @@
                                     <label>Issue date</label>
                                     <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="issue_date" required value="((issue_date))" >
                                 </div>
+                                <div class="uk-width-medium-2-10 parsley-row">
+                                    <label>DHL</label>
+                                    <input class="md-input" type="text" name="dhl" required  value="((shipment.dhl))">
+                                </div>
 
                                 <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Supplier">
                                     <select class="supplier-finder double-selectize-height" name="supplier_id">
@@ -85,7 +89,7 @@
                                                         </div>
                                                         {{/if}}
 
-                                                        <div class="uk-width-medium-1-10 {{#if item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                                                        <div class="uk-width-medium-2-10 {{#if item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                                                             <select type="text" class="document-service-unit" name="item_unit[]" >
                                                                 <option value="">Unit</option>
                                                             </select>
@@ -104,11 +108,8 @@
                                                             <label>Container number</label>
                                                             <input name="container_number[]" class="md-input">
                                                         </div>
+
                                                         <div class="uk-width-medium-2-10">
-                                                            <label>Variety</label>
-                                                            <input name="variety[]" class="md-input">
-                                                        </div>
-                                                        <div class="uk-width-medium-1-10">
                                                             <label>BL number</label>
                                                             <input name="bl_number[]" class="md-input">
                                                         </div>
@@ -120,10 +121,7 @@
                                                             <label>CNF</label>
                                                             <input name="cnf[]" class="md-input">
                                                         </div>
-                                                        <div class="uk-width-medium-2-10">
-                                                            <label>DHL</label>
-                                                            <input name="dhl[]" class="md-input">
-                                                        </div>
+
 
                                                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Customer">
                                                             <select class="end-user-finder double-selectize-height" name="customer_id[]">

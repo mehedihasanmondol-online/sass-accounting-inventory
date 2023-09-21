@@ -192,7 +192,7 @@ class LCShipmentReport
 
 
 
-            $purchase_data = (new LCShipmentItem($this->assistant->crud->connection))->get_shipment_report_data(array(
+            $purchase_data = (new LCShipment($this->assistant->crud->connection))->get_shipment_report_data(array(
                 "branch_id" => $this->branch_id,
                 "item_id" => $this->item_id,
                 "sale_person_id" => $this->sale_person_id,

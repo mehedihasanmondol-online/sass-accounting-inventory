@@ -34,6 +34,7 @@ trait LCShipmentTrait{
     public $exchange_currency  = "";
     public $exchange_rate  = "";
     public $issue_date  = "";
+    public $dhl  = "";
 }
 
 class LCShipment
@@ -85,6 +86,44 @@ class LCShipmentView extends LCShipment {
         $this->exchange_currency = "lc_shipments.exchange_currency";
         $this->exchange_rate = "lc_shipments.exchange_rate";
         $this->issue_date = "lc_shipments.issue_date";
+        $this->dhl = "lc_shipments.dhl";
+    }
+}
+class LCShipmentReportView extends LCShipment {
+    public $supplier_name = "supplier_profile.name as supplier_name";
+    public $document_member_id = "documents.member_id as document_member_id ";
+    public $total_quantity = "(select sum(quantity) as total_quantity 
+     from lc_shipment_items 
+     where lc_shipment_items.shipment_id = lc_shipments.id  
+     ) as total_quantity";
+
+    public $total_price = "(select sum(lc_price) as total_price 
+     from lc_shipment_items 
+     where lc_shipment_items.shipment_id = lc_shipments.id  
+     ) as total_price";
+
+    public $total_container = "(select count(id) as total_container 
+     from lc_shipment_items 
+     where lc_shipment_items.shipment_id = lc_shipments.id  
+     ) as total_container";
+
+    public $total_claim = "(select count(id) as total_claim 
+     from lc_shipment_items 
+     where lc_shipment_items.shipment_id = lc_shipments.id  and claim != ''
+     ) as total_claim";
+
+
+    public function __construct()
+    {
+        $this->time = "documents.time";
+        $this->name = "lc_shipments.name as lc_number";
+        $this->exchange_rate = "lc_shipments.exchange_rate";
+        $this->exchange_currency = "lc_shipments.exchange_currency";
+        $this->status_text = "lc_shipments.status_text";
+        $this->issue_date = "lc_shipments.issue_date";
+        $this->dhl = "lc_shipments.dhl";
+        $this->id = "lc_shipments.id";
+
     }
 }
 
@@ -99,6 +138,10 @@ class LCShipmentDataTableView extends LCShipment {
         $this->transfer = "lc_shipments.transfer";
         $this->status = "lc_shipments.status";
         $this->status_text = "lc_shipments.status_text";
+        $this->exchange_currency = "lc_shipments.exchange_currency";
+        $this->exchange_rate = "lc_shipments.exchange_rate";
+        $this->issue_date = "lc_shipments.issue_date";
+        $this->dhl = "lc_shipments.dhl";
 
 
     }

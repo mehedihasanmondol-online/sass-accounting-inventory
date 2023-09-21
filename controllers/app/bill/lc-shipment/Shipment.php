@@ -173,9 +173,125 @@ class LCShipment
 
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+            $debugger->data['data'][$index]['exchange_rate'] = $this->assistant->number->amount($item['exchange_rate'],2);
             $debugger->data['data'][$index]['status_text'] = !$item['status_text'] ? 'Pending' : $item['status_text'];
         }
         $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function get_shipment_report_data($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+
+        $supplier_id = $requirement['supplier_id'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+        $date_type = $requirement['date_type'] ?? '';
+
+        $dhl = $requirement['dhl'] ?? '';
+
+        $status = $requirement['status'] ?? 'all';
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+        $settings->update_property();
+        $settings->update_item_additional_fields_property();
+        $settings->update_required_document_property();
+        $settings->set_manufacture_item_additional_field();
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\LCShipment\Model\LCShipmentReportView());
+        $sql = "left join bill_purchases on bill_purchases.drop_shipping_sale_id = lc_shipments.id  
+        left join documents on documents.document_id = bill_purchases.document_id 
+        
+        left join profiles as supplier_profile on supplier_profile.user_id = lc_shipments.supplier_id  
+        
+      
+        where  lc_shipments.active != :delete ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+        if ($date_type == 'issue_date'){
+            if ($start_date){
+                $sql .= " and DATE(lc_shipments.issue_date)>=:start_date ";
+                $data[':start_date'] = $start_date;
+
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(lc_shipments.issue_date)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
+        }
+        else{
+            if ($start_date){
+                $sql .= " and DATE(lc_shipments.time)>=:start_date ";
+                $data[':start_date'] = $start_date;
+
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(lc_shipments.time)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
+        }
+
+
+
+
+        if ($supplier_id){
+            $sql .= " and lc_shipments.supplier_id = :supplier_id ";
+            $data[':supplier_id'] = $supplier_id;
+
+        }
+
+        if ($branch_id){
+            $sql .= " and lc_shipments.branch_id = :branch_id ";
+            $data[':branch_id'] = $branch_id;
+
+        }
+
+        if ($dhl){
+            $sql .= " and lc_shipments.dhl like :dhl ";
+            $data[':dhl'] = "%".$dhl."%";
+
+        }
+
+        if ($status != 'all' and $status != '' ){
+            $sql .= " and lc_shipments.status_text = :status_text ";
+            $data[':status_text'] = $status;
+
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("lc_shipments",$columns,$sql,$data,true);
+
+        $invoice_total = 0;
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['mark'] = 0;
+            if ($date_type == 'issue_date'){
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['issue_date']);
+            }
+            else{
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            }
+
+        }
+
+        $debugger->add_property('bill_total',$invoice_total);
+
+
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", 0 ? 0 : 1);
         return $debugger;
 
     }
@@ -367,6 +483,9 @@ class LCShipment
             "quantity.*" => "required|numeric|min:1|positive_number",
             "lc_price" => "array",
             "lc_price.*" => "required|numeric|min:1|positive_number",
+            "container_number" => "array",
+            "container_number.*" => "required",
+
 
         ];
 
@@ -427,6 +546,7 @@ class LCShipment
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+        $this->dhl = $_REQUEST['dhl'] ?? $this->dhl;
 
 
         //// default value 0 assign
@@ -544,6 +664,7 @@ class LCShipment
 
             if (!$validation->status){
                 $debugger->messages = $validation->messages;
+                return $debugger;
             }
             else{
                 $debugger->status = 1;
@@ -560,6 +681,8 @@ class LCShipment
 
         return $debugger;
     }
+
+
 
 
 
