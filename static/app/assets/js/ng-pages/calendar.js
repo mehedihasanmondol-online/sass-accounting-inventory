@@ -330,8 +330,12 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
 
                 }
 
-                $scope.page_title = Models.readable_text($scope.calendar_type +" calendar");
 
+                $scope.page_title = Models.readable_text($scope.calendar_type +" calendar");
+                if ($scope.calendar_type === 'institute'){
+                    $scope.page_title = "Calendar";
+
+                }
                 if (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer') {
                     $scope.calendar_editable = true;
                 }

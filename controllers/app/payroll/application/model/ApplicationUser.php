@@ -42,6 +42,7 @@ class ApplicationUserView extends ApplicationUser {
 }
 
 class ApplicationUserDocumentView extends ApplicationUser {
+    public $designation = "admin_designation_tag.tag as designation";
     public $name = "
     
     case when application_users.user_id = 'all' then 'All teacher' else profiles.name end as name

@@ -28,6 +28,8 @@ class ApplicationUser
         $columns = $this->assistant->crud->columns_by_model(new App\ApplicationUser\Model\ApplicationUserDocumentView());
         $sql = "left join admins on admins.user_id = application_users.user_id 
         left join profiles on profiles.user_id = admins.user_id 
+        left join tags as admin_designation_tag on admin_designation_tag.id = admins.designation 
+        
         where application_users.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

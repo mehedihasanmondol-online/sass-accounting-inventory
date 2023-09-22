@@ -55,14 +55,14 @@
                 </div>
 
                 <div>
-                    <span class="uk-text-muted  uk-text-bold">Issue time:</span> {{document_time}}
+                    <span class="uk-text-muted  uk-text-bold">Issue date:</span> {{document_time}}
                 </div>
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Date range:</span> {{start_date}} to {{end_date}}
                 </div>
 
                 <div class="uk-text-bold">
-                    <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
+                    <span class="uk-text-muted ">{{document_type_option_name}} ID:</span> {{member_id}}
                 </div>
 
 
@@ -104,14 +104,14 @@
 
             {{#ifCond application_tag_name '!==' ''}}
             <div class="uk-width-medium-1-1">
-                <strong>Subject:</strong>{{application_tag_name}}
+                <strong>Subject: {{application_tag_name}}</strong>
             </div>
             {{/ifCond}}
         </div>
 
 
         <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
-            <div class="uk-width-medium-1-1">{{message}}</div>
+            <div class="uk-width-9-10 uk-container-center">{{message}}</div>
 
 
         </div>

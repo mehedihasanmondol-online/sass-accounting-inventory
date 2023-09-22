@@ -4,7 +4,7 @@
         <span class="uk-display-block">((institute_info.address))</span>
         <h4 class="heading_a ">((user_name))</h4>
         <span class="uk-display-block">Month: ((report_date_string))</span>
-        <span>Print time: ((date_string))</span>
+        <span class="visible-print uk-hidden">Print time: ((date_string))</span>
     </div>
     <h4 class="heading_a uk-margin-bottom ">Monthly attendance report <span ng-if="user_name">Of ((user_name))</span></h4>
 
@@ -38,15 +38,15 @@
             </div>
         </div>
         <div class="uk-width-3-10"></div>
-        <div class="uk-width-2-10 uk-margin-large-top">
-            <div class="signature">
-                <div class='signature-text' >
+        <!--<div class="uk-width-2-10 uk-margin-large-top">-->
+            <!--<div class="signature">-->
+                <!--<div class='signature-text' >-->
 
 
-                </div>
-                <p class="uk-text-center uk-text-small">Submitted by</p>
-            </div>
-        </div>
+                <!--</div>-->
+                <!--<p class="uk-text-center uk-text-small">Submitted by</p>-->
+            <!--</div>-->
+        <!--</div>-->
     </div>
 
 
@@ -65,19 +65,19 @@
 
 </script>
 <script type="option-select-template" class="option-select-template">
-    <div class="institute-chooser uk-margin-small-top" data-uk-tooltip="" title="Institute">
+    <div class="institute-chooser uk-margin-small-top" data-uk-tooltip="" title="Branch">
         <select class="report-institute-selectize">
-            <option value="">Select institute</option>
+            <option value="">Branch</option>
         </select>
     </div>
     <div class="year-chooser uk-margin-small-top" data-uk-tooltip="" title="Year">
         <select class="year-selectize">
-            <option value="">Select year</option>
+            <option value="">Year</option>
         </select>
     </div>
     <div class="month-chooser uk-margin-small-top" data-uk-tooltip="" title="Month">
         <select class="month-selectize">
-            <option value="">Select month</option>
+            <option value="">Month</option>
         </select>
     </div>
 

@@ -102,7 +102,12 @@ class Application
 
             $user_names = array();
             foreach ($application_document_custom_property_view->users as $user){
-                $user_names[] = $user['name'];
+                $name = $user['name'];
+                if ($user['designation']){
+                    $name .= " (".$user['designation'].")";
+                }
+
+                $user_names[] = $name;
                 $application_document_custom_property_view->user_ids[] = $user['user_id'];
             }
             $application_document_custom_property_view->user_names = join(", ",$user_names);

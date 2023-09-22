@@ -2981,11 +2981,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"institute_name",
-                                    name:"Institute name"
+                                    name:"Branch name"
                                 },
                                 {
                                     label:"name",
-                                    name:"Name"
+                                    name:"Name/Model"
                                 },
 
                                 {
