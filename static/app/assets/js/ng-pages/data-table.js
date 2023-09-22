@@ -1550,6 +1550,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:8,
                                     render:function (data,m,row_data) {
+                                        row_data.lc_status_update_permission = Models.permission_of_part("lc_status_update",$rootScope);
+
                                         return Models.compiler($(".lc-claim-template").html(),row_data)
                                     },
                                 },
@@ -3444,6 +3446,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             $scope.page_title = "LC Shipment items of "+response.data.name;
 
                                             response.data.shipping_advance_fields = Models.permission_of_part("shipping_advance_fields",$rootScope);
+                                            response.data.lc_status_update_permission = Models.permission_of_part("lc_status_update",$rootScope);
                                             $("#dt_tableHeeshab_processing").after(Models.compiler($(".lc-shipment-calculation-template").html(),response.data));
                                             Models.custom_selectize(".shipment-status-selectize",{
                                                 options:[

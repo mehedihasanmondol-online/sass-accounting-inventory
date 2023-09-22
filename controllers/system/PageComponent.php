@@ -59,6 +59,16 @@ class PageComponent
                 "label" => "shipping_advance_fields"
             );
         }
+        $settings->update_lc_shipment_property();
+        if ($settings->lc_shipment){
+            $data[] = array(
+                "name" => "LC status update ",
+                "id" => 5,
+                "parent_id" => 0,
+                "label" => "lc_status_update"
+            );
+        }
+
 
 
         $document_component_start_id = $this->document_component_start_id;

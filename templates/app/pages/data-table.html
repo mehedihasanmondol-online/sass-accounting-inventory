@@ -415,6 +415,7 @@
     <script class="lc-claim-template" type="template">
         <div class="claim-content-area uk-position-relative" style="min-height: 20px;">
             <div class="claim-content">{{claim}}</div>
+            {{#if lc_status_update_permission}}
             <i class="material-icons md-icon claim-button">create</i>
             <form class="claim-form uk-hidden uk-margin-top" style="min-width:300px">
                 <input type="hidden" name="id" value="{{id}}">
@@ -423,6 +424,7 @@
                 <button class="md-btn md-btn-primary md-btn-small">Save</button>
 
             </form>
+            {{/if}}
         </div>
 
 
@@ -432,6 +434,7 @@
         <hr class=""/>
         {{#ifCond transfer '===' '1'}}
 
+        {{#if lc_status_update_permission}}
         <form class="shipment-status-form uk-margin-left uk-margin-bottom uk-display-inline-block uk-margin-right">
             <label>LC status</label>
             <br/>
@@ -454,9 +457,11 @@
         </form>
 
 
+        {{/if}}
         {{/ifCond}}
 
         {{#ifCond transfer '===' '0'}}
+        {{#if lc_status_update_permission}}
         <div class="uk-grid" data-uk-grid-margin="">
             <!--<div class="uk-width-medium-4-10"></div>-->
             <div class="uk-width-medium-5-10">
@@ -470,6 +475,7 @@
 
 
         </div>
+        {{/if}}
         {{/ifCond}}
 
 
