@@ -304,11 +304,11 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                             let ratio_elem = $("#promotion_form_early_out_pay_off [data-name='ratio']");
                                             ratio_elem.find("[name='sale_quantity']").val($scope.pay_structure_template.early_out_pay_off_rules[0].sale_quantity);
                                             if ($scope.pay_structure_template.early_out_pay_off_rules[0].bonus_type === "quantity"){
-                                                ratio_elem.find('#early_out_bonus_type').iCheck('check');
+                                                ratio_elem.find('#early_out_pay_bonus_type').iCheck('check');
                                                 ratio_elem.find("[name='bonus_quantity']").val($scope.pay_structure_template.early_out_pay_off_rules[0].amount);
                                             }
                                             else{
-                                                ratio_elem.find('#early_out_bonus_type2').iCheck('check');
+                                                ratio_elem.find('#early_out_pay_bonus_type2').iCheck('check');
                                                 ratio_elem.find("[name='promotion_discount']").val($scope.pay_structure_template.early_out_pay_off_rules[0].amount);
                                             }
                                             Models.init_requirement();
@@ -385,11 +385,11 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                             let ratio_elem = $("#promotion_form_over_time_pay_off [data-name='ratio']");
                                             ratio_elem.find("[name='sale_quantity']").val($scope.pay_structure_template.over_time_pay_off_rules[0].sale_quantity);
                                             if ($scope.pay_structure_template.over_time_pay_off_rules[0].bonus_type === "quantity"){
-                                                ratio_elem.find('#early_out_bonus_type').iCheck('check');
+                                                ratio_elem.find('#over_time_pay_bonus_type').iCheck('check');
                                                 ratio_elem.find("[name='bonus_quantity']").val($scope.pay_structure_template.over_time_pay_off_rules[0].amount);
                                             }
                                             else{
-                                                ratio_elem.find('#early_out_bonus_type2').iCheck('check');
+                                                ratio_elem.find('#over_time_pay_bonus_type2').iCheck('check');
                                                 ratio_elem.find("[name='promotion_discount']").val($scope.pay_structure_template.over_time_pay_off_rules[0].amount);
                                             }
                                             Models.init_requirement();
@@ -505,10 +505,13 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                     if (line_elem.find("#late_pay_bonus_type2").prop("checked")){
                         bonus_type = "amount";
                         amount = line_elem.find("[name='promotion_discount']").val();
+
                     }
                     else{
                         amount = line_elem.find("[name='bonus_quantity']").val();
+
                     }
+
 
                     bonus_rules.push({
                         late_pay_off_bonus_category:bonus_category,
@@ -520,6 +523,7 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
             }
         };
         $scope.late_pay_off_data_collection();
+
         
         $scope.early_out_pay_off_data_collection = function () {
             let active_tab = "ratio";

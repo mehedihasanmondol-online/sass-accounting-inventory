@@ -150,14 +150,14 @@
                                                             <div class="uk-width-medium-1-2">
                                                                 <div class="uk-input-group">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" checked name="bonus_type" id="late_pay_bonus_type" data-md-icheck />
+                                                                        <input type="radio" checked name="late_pay_bonus_type" id="late_pay_bonus_type" data-md-icheck />
                                                                     </span>
                                                                     <label>Working days</label>
                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="">
                                                                 </div>
                                                                 <div class="uk-input-group uk-margin-top">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" name="bonus_type" id="late_pay_bonus_type2" data-md-icheck />
+                                                                        <input type="radio" name="late_pay_bonus_type" id="late_pay_bonus_type2" data-md-icheck />
                                                                     </span>
                                                                     <label>Amount</label>
                                                                     <input type="tel" name="promotion_discount" class="md-input" value="">
@@ -181,14 +181,14 @@
                                                                             <div class="uk-width-medium-1-2">
                                                                                 <div class="uk-input-group">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} {{#if bonus_type}} {{else}} checked {{/if}} id="late_pay_bonus_type" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Working days</label>
                                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
                                                                                 </div>
                                                                                 <div class="uk-input-group uk-margin-top">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                        <input type="radio" name="late_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="late_pay_bonus_type2" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Amount</label>
                                                                                     <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
@@ -242,14 +242,14 @@
                                                             <div class="uk-width-medium-1-2">
                                                                 <div class="uk-input-group">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" checked name="bonus_type" id="early_out_bonus_type" data-md-icheck />
+                                                                        <input type="radio" checked name="early_out_bonus_type" id="early_out_pay_bonus_type" data-md-icheck />
                                                                     </span>
                                                                     <label>Working days</label>
                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="">
                                                                 </div>
                                                                 <div class="uk-input-group uk-margin-top">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" name="bonus_type" id="early_out_bonus_type2" data-md-icheck />
+                                                                        <input type="radio" name="early_out_bonus_type" id="early_out_pay_bonus_type2" data-md-icheck />
                                                                     </span>
                                                                     <label>Amount</label>
                                                                     <input type="tel" name="promotion_discount" class="md-input" value="">
@@ -273,14 +273,14 @@
                                                                             <div class="uk-width-medium-1-2">
                                                                                 <div class="uk-input-group">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                        <input type="radio" name="early_out_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} {{#if bonus_type}} {{else}} checked {{/if}} id="early_out_pay_bonus_type" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Working days</label>
                                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
                                                                                 </div>
                                                                                 <div class="uk-input-group uk-margin-top">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                        <input type="radio" name="early_out_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="early_out_pay_bonus_type2" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Amount</label>
                                                                                     <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">
@@ -334,14 +334,14 @@
                                                             <div class="uk-width-medium-1-2">
                                                                 <div class="uk-input-group">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" checked name="bonus_type" id="early_out_bonus_type" data-md-icheck />
+                                                                        <input type="radio" checked name="over_time_pay_bonus_type" id="over_time_pay_bonus_type" data-md-icheck />
                                                                     </span>
                                                                     <label>Working hours</label>
                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="">
                                                                 </div>
                                                                 <div class="uk-input-group uk-margin-top">
                                                                     <span class="uk-input-group-addon">
-                                                                        <input type="radio" name="bonus_type" id="early_out_bonus_type2" data-md-icheck />
+                                                                        <input type="radio" name="over_time_pay_bonus_type" id="over_time_pay_bonus_type2" data-md-icheck />
                                                                     </span>
                                                                     <label>Amount</label>
                                                                     <input type="tel" name="promotion_discount" class="md-input" value="">
@@ -365,14 +365,14 @@
                                                                             <div class="uk-width-medium-1-2">
                                                                                 <div class="uk-input-group">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
+                                                                                        <input type="radio" name="over_time_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} {{#if bonus_type}} {{else}} checked {{/if}} id="over_time_pay_bonus_type" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Working hours</label>
                                                                                     <input type="tel" name="bonus_quantity" class="md-input" value="{{#ifCond bonus_type '==' 'quantity'}}{{amount}}{{/ifCond}}">
                                                                                 </div>
                                                                                 <div class="uk-input-group uk-margin-top">
                                                                                     <span class="uk-input-group-addon">
-                                                                                        <input type="radio" name="early_out_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="bonus_type2" data-md-icheck />
+                                                                                        <input type="radio" name="over_time_pay_bonus_type_{{index}}" {{#ifCond bonus_type '==' 'amount'}} checked {{/ifCond}} id="over_time_pay_bonus_type2" data-md-icheck />
                                                                                     </span>
                                                                                     <label>Amount</label>
                                                                                     <input type="tel" name="promotion_discount" class="md-input" value="{{#ifCond bonus_type '==' 'amount'}}{{amount}}{{/ifCond}}">

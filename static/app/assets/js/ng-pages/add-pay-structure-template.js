@@ -72,10 +72,10 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                     }
                                 });
 
-                                altair_forms.dynamic_fields($(".manual-rules-late_pay_off"),null,0,function (element) {
-                                        altair_uikit.reinitialize_grid_margin();
-                                        Models.init_requirement();
-                                    });
+                                // altair_forms.dynamic_fields($(".manual-rules-late_pay_off"),null,0,function (element) {
+                                //         altair_uikit.reinitialize_grid_margin();
+                                //         Models.init_requirement();
+                                //     });
 
 
                             };
@@ -103,10 +103,10 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                 });
 
 
-                                altair_forms.dynamic_fields($(".manual-rules-early_out_pay_off"),null,0,function (element) {
-                                        altair_uikit.reinitialize_grid_margin();
-                                        Models.init_requirement();
-                                    });
+                                // altair_forms.dynamic_fields($(".manual-rules-early_out_pay_off"),null,0,function (element) {
+                                //         altair_uikit.reinitialize_grid_margin();
+                                //         Models.init_requirement();
+                                //     });
 
 
                             };
@@ -133,10 +133,10 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                 });
 
 
-                                altair_forms.dynamic_fields($(".manual-rules-over_time_pay_off"),null,0,function (element) {
-                                        altair_uikit.reinitialize_grid_margin();
-                                        Models.init_requirement();
-                                    });
+                                // altair_forms.dynamic_fields($(".manual-rules-over_time_pay_off"),null,0,function (element) {
+                                //         altair_uikit.reinitialize_grid_margin();
+                                //         Models.init_requirement();
+                                //     });
 
 
                             };
