@@ -89,6 +89,7 @@ class SettingPropertyView{
     public $blog = true;
     public $payroll = true;
     public $dashboard_sections = true;
+    public $document_action_reminder = true;
 }
 
 class BranchSettingPropertyView{

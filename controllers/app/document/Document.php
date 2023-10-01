@@ -162,6 +162,17 @@ class Document
         $result = $this->assistant->crud->retriever("documents","date(documents.time) as date",$sql);
         return $result['date'] ?? date("Y-m-d");
     }
+    public function get_reminder_data($document_id){
+        $sql = " where document_id = :document_id";
+
+        return $this->assistant->crud->retriever("documents",
+            $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentReminderView())
+            ,$sql,array(
+                ":document_id" => $document_id
+            ));
+
+    }
+
 
 
 

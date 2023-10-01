@@ -69,6 +69,15 @@ class DocumentUnpaidView extends Document {
         $this->payment_status = "documents.payment_status";
     }
 }
+
+class DocumentReminderView extends Document {
+    public function __construct()
+    {
+        $this->reminder_date = "documents.reminder_date";
+        $this->reminder_status = "documents.reminder_status";
+    }
+}
+
 class DocumentSuggestView extends Document {
     public function __construct()
     {

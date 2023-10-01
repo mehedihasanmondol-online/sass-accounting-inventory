@@ -69,8 +69,9 @@ altair_documents  = {
         // search invoices
         // altair_documents.search_invoices();
     },
-    action_reminder_fields:function(){
-        $(".multiple-file-uploader").before(Models.compiler($("#action_reminder_template").html() || '',{}));
+    action_reminder_fields:function(default_data={}){
+        default_data.action_reminder_switch = (default_data.reminder_date || '0000-00-00') != '0000-00-00' ? 1 : 0;
+        $(".multiple-file-uploader").before(Models.compiler($("#action_reminder_template").html() || '',default_data));
         Models.custom_selectize(".action-reminder-status",{
             options:[
                 {
@@ -89,7 +90,10 @@ altair_documents  = {
 
             ],
             onInitialize:function () {
-                this.setValue("Pending")
+                this.setValue("Pending");
+                if (default_data.action_reminder_switch){
+                    this.setValue(default_data.reminder_status);
+                }
             }
         });
         Models.init_requirement();
@@ -709,9 +713,7 @@ altair_documents  = {
                                     $(".document-fixed-total-amount").addClass("uk-hidden");
                                 }
                             });
-                            Models.multiple_image_uploader().init({},function () {
-                                altair_documents.action_reminder_fields();
-                            });
+
                             $("[name='row_number']").focus().select();
                             if ($scope.document_sub_type === 'purchase'){
 
@@ -738,7 +740,6 @@ altair_documents  = {
                                     $(".document-fixed-total-amount").addClass("uk-hidden");
                                 }
                             });
-                            Models.multiple_image_uploader().init();
 
                         }
                         else if($scope.doc_type === "manufacture" ){
@@ -751,7 +752,7 @@ altair_documents  = {
                                     $(".document-fixed-total-amount").addClass("uk-hidden");
                                 }
                             });
-                            Models.multiple_image_uploader().init();
+
 
                         }
 
@@ -780,10 +781,6 @@ altair_documents  = {
                                 }
                             });
 
-                            Models.multiple_image_uploader().init();
-
-
-
 
                         }
 
@@ -797,23 +794,16 @@ altair_documents  = {
                                     $(".document-fixed-total-amount").addClass("uk-hidden");
                                 }
                             });
-                            Models.multiple_image_uploader().init();
-
-                        }
-
-                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"){
-
-                            Models.multiple_image_uploader().init();
 
 
                         }
+
 
                         else if($scope.document_sub_type === "damage"){
                             Models.branch_finder($http,$scope.root,{
                                 element:".from-branch-chooser"
                             });
 
-                            Models.multiple_image_uploader().init();
 
                             $('#document_form_append_service_btn').on('click', function (e) {
                                 e.stopImmediatePropagation();
@@ -840,7 +830,7 @@ altair_documents  = {
                             });
 
                             invoice_calculation = Models.receipt_calculation($scope);
-                            Models.multiple_image_uploader().init();
+
 
                             $('#document_form_append_service_btn').on('click', function (e) {
                                 e.stopImmediatePropagation();
@@ -865,7 +855,6 @@ altair_documents  = {
 
                         }
                         if ($scope.doc_type === 'payroll'){
-                            Models.multiple_image_uploader().init();
 
                             let options = {
                                 type:"application_tag",
@@ -876,6 +865,12 @@ altair_documents  = {
                             },options,$scope.root);
                         }
 
+                        Models.multiple_image_uploader().init({},function () {
+                            if (Models.software_setting_by_key("document_action_reminder",$scope.root)){
+                                altair_documents.action_reminder_fields();
+                            }
+
+                        });
 
                         /// note and other helper for by key press
                         //note
@@ -3708,6 +3703,8 @@ altair_documents  = {
         else{
             Models.get_document($http,$scope,document_id,function (response) {
                 call_back(response);
+            },{
+                reminder_data:Models.software_setting_by_key("document_action_reminder",$scope.root)
             })
         }
         return true;
@@ -3825,7 +3822,9 @@ altair_documents  = {
                         altair_documents.document_enable();
                         if ($scope.document_sub_type !== "transferred_bill"){
                             Models.multiple_image_uploader().init({},function () {
-                                altair_documents.action_reminder_fields();
+                                if (Models.software_setting_by_key("document_action_reminder",$scope.root)) {
+                                    altair_documents.action_reminder_fields(document_data);
+                                }
                             });
 
                         }
@@ -4161,7 +4160,7 @@ altair_documents  = {
             e.stopImmediatePropagation();
             let document_id = $(this).attr('data-id');
             Models.get_document($http,$scope,document_id,function (document_data) {
-                console.log(document_data);
+
                 document_data.software_info = Models.software_info($scope.root);
                 /// line total customize
                 let j = 0;
@@ -4479,6 +4478,7 @@ altair_documents  = {
             if ($scope.requisition_mode){
                 extra_data.requisition_mode = true;
             }
+            extra_data.reminder_data = Models.software_setting_by_key("document_action_reminder",$scope.root);
 
 
 

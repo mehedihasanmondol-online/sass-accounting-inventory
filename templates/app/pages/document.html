@@ -69,13 +69,13 @@
 <!---------------------------------------------------------Empty form------------------------------------------------>
 <script id="action_reminder_template" type="document-template">
     <div class="uk-form-row uk-margin-bottom">
-        <input type="checkbox" data-switchery id="action_reminder_switch" name="action_reminder_switch" value="1">
+        <input type="checkbox" {{#if action_reminder_switch}} checked {{/if}} data-switchery id="action_reminder_switch" name="action_reminder_switch" value="1">
         <label for="action_reminder_switch" class="inline-label">Action reminder</label>
     </div>
-    <div class="uk-grid uk-grid-small uk-margin-bottom action-reminder-content uk-hidden" data-uk-grid-margin="">
+    <div class="uk-grid uk-grid-small uk-margin-bottom action-reminder-content {{#if action_reminder_switch}} {{else}} uk-hidden {{/if}}" data-uk-grid-margin="">
         <div class="uk-width-medium-4-10">
             <label>Remind date</label>
-            <input class="md-input" name="reminder_date" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+            <input class="md-input" name="reminder_date" {{#if action_reminder_switch}} value="{{reminder_date}}" {{/if}} type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}">
         </div>
         <div class="uk-width-medium-6-10">
             <select class="action-reminder-status" name="reminder_status">

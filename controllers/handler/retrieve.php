@@ -2207,6 +2207,11 @@
                 $result = $request_instance->get_document($document_id);
             }
 
+            if ($result and ($_REQUEST['reminder_data'] ?? 0)){
+
+                $result = array_merge($result,(new Document())->get_reminder_data($document_id));
+            }
+
 
 
 
