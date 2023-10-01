@@ -69,6 +69,40 @@ altair_documents  = {
         // search invoices
         // altair_documents.search_invoices();
     },
+    action_reminder_fields:function(){
+        $(".multiple-file-uploader").before(Models.compiler($("#action_reminder_template").html() || '',{}));
+        Models.custom_selectize(".action-reminder-status",{
+            options:[
+                {
+                    label:"Pending",
+                    value:"Pending",
+                },
+                {
+                    label:"Overdue",
+                    value:"Overdue",
+                },
+                {
+                    label:"Done",
+                    value:"Done",
+                },
+
+
+            ],
+            onInitialize:function () {
+                this.setValue("Pending")
+            }
+        });
+        Models.init_requirement();
+        $("#action_reminder_switch").change(function () {
+            if ($(this).prop("checked")){
+                $(".action-reminder-content").removeClass("uk-hidden");
+            }
+            else{
+                $(".action-reminder-content").addClass("uk-hidden");
+            }
+
+        })
+    },
     get_document_item:function($http,$scope,document_id,call_back,with_delete=false){
         $rootScope = $scope.root;
         let other = {
@@ -675,7 +709,9 @@ altair_documents  = {
                                     $(".document-fixed-total-amount").addClass("uk-hidden");
                                 }
                             });
-                            Models.multiple_image_uploader().init();
+                            Models.multiple_image_uploader().init({},function () {
+                                altair_documents.action_reminder_fields();
+                            });
                             $("[name='row_number']").focus().select();
                             if ($scope.document_sub_type === 'purchase'){
 
@@ -3788,7 +3824,9 @@ altair_documents  = {
                     show_form(function () {
                         altair_documents.document_enable();
                         if ($scope.document_sub_type !== "transferred_bill"){
-                            Models.multiple_image_uploader().init();
+                            Models.multiple_image_uploader().init({},function () {
+                                altair_documents.action_reminder_fields();
+                            });
 
                         }
 

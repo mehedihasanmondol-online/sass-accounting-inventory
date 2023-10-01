@@ -23,6 +23,8 @@ trait DocumentTrait{
     public $check_status = "";
     public $active = "";
     public $time = "";
+    public $reminder_date = "";
+    public $reminder_status = "";
 }
 
 class Document

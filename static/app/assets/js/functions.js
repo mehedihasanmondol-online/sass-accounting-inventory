@@ -4621,7 +4621,7 @@ Models.multiple_image_uploader = function () {
             this.script_load(function () {
                 $(default_options.element).imageuploadify();
                 $(default_options.element).next("div").find(".imageuploadify-message").html(default_options.message);
-
+                call_back();
             });
             return default_options;
 

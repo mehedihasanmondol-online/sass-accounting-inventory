@@ -286,6 +286,23 @@ class Document
         $this->type_option = $document_type_option_id;
         $this->time = $this->assistant->time->current_time_stamp();
 
+        if (isset($_REQUEST['action_reminder_switch'])){
+            $validation_instance = new DataValidator();
+            $rules = [
+                'reminder_date' => 'required|date',
+                'reminder_status' => 'required',
+            ];
+
+            $validation = $validation_instance->validate($rules,array());
+            if (!$validation->status){
+                throw new Exception(implode("<br>",$validation->messages));
+            }
+
+            $this->reminder_date = $_REQUEST['reminder_date'];
+            $this->reminder_status = $_REQUEST['reminder_status'];
+        }
+
+
         if ($settings->form_issue_date_is_current_date and isset($_REQUEST['issue_date'])){
             $this->time = $_REQUEST['issue_date']." ".date("H:i:s");
         }
@@ -404,6 +421,16 @@ class Document
             )
         ));
     }
+
+    public function update_fields($document_id,$fields){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => $fields,
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
 
 
     public function delete($document_id){

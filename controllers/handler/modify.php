@@ -1,6 +1,31 @@
 <?php
     class modify{
 
+        public function __construct()
+        {
+            /// action reminder data update shortcut
+            if (isset($_REQUEST['action_reminder_switch'])){
+                $validation_instance = new DataValidator();
+                $rules = [
+                    'reminder_date' => 'required|date',
+                    'reminder_status' => 'required',
+                    'document_id' => 'required',
+                ];
+
+                $validation = $validation_instance->validate($rules,array());
+                if (!$validation->status){
+                    echo implode("<br>",$validation->messages);
+                    echo "<br>";
+                }
+                else{
+                    (new Document())->update_fields($_REQUEST['document_id'],array(
+                        "reminder_date" => $_REQUEST['reminder_date'],
+                        "reminder_status" => $_REQUEST['reminder_status'],
+                    ));
+                }
+            }
+        }
+
         function edit_profile($sub_domain=null){
             $result = array();
             $id_information_instance = new IdInformation();
