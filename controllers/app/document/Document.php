@@ -250,7 +250,89 @@ class Document
         return $debugger;
 
     }
+    public function get_action_reminders($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+        $status_type = $requirement['status_type'] ?? '';
+        $document_type_id = $requirement['document_type_id'] ?? '';
+        $document_type_option_id = $requirement['document_type_option_id'] ?? '';
 
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\Document\Model\DocumentActionReminderReportView());
+        $sql = " 
+        where  documents.active != :delete and documents.reminder_date != :blank_date ";
+        $data = array(
+            ":delete" => 2,
+            ":blank_date" => "0000-00-00",
+        );
+
+        if ($start_date){
+            $sql .= " and DATE(documents.time)>=:start_date ";
+            $data[':start_date'] = $start_date;
+
+        }
+
+        if ($end_date){
+            $sql .= " and DATE(documents.time)<=:end_date ";
+            $data[':end_date'] = $end_date;
+
+        }
+
+        if ($branch_id){
+            $sql .= " and documents.branch_id = :branch_id ";
+            $data[':branch_id'] = $branch_id;
+
+        }
+
+        if ($document_type_id){
+            $sql .= " and documents.type = :type ";
+            $data[':type'] = $document_type_id;
+
+        }
+
+        if ($document_type_option_id){
+            $sql .= " and documents.type_option = :type_option ";
+            $data[':type_option'] = $document_type_option_id;
+
+        }
+
+        $sql .= " order by documents.time desc ";
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("documents",$columns,$sql,$data,true);
+        $document_types = (new DocumentType($this->assistant->crud->connection))->document_types;
+        $array_instance = new ArrayAction();
+        foreach ($debugger->data as $index => $item){
+            $type_label = "";
+            $type_option_label = "";
+            $document_type = $array_instance->query_in_array($document_types,array(
+                "id" => $item['type']
+            ));
+            if ($document_type){
+                $type_label = $document_type['label'];
+                $option = $array_instance->query_in_array($document_type['options'],array(
+                    "id" => $item['type_option']
+                ));
+                if ($option){
+                    $type_option_label = $option['label'];
+                }
+            }
+            $debugger->data[$index]['type'] = $type_label;
+            $debugger->data[$index]['type_option'] = $type_option_label;
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            $debugger->data[$index]['reminder_date'] = $this->assistant->time->text_date_time('j M, Y ',$item['reminder_date']." 00:00:00");
+        }
+
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        return $debugger;
+
+    }
 
     public function create(){
         //save document

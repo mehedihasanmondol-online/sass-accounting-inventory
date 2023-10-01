@@ -81,6 +81,7 @@ var urls = {
     lc_shipments:{"url":"/lc-shipments","page":"data-table"},
     sms_logs:{"url":"/sms-logs","page":"sms-logs"},
     batch_maker:{"url":"/batch-maker","page":"data-table"},
+    document_action_reminder:{"url":"/document-action-reminder","page":"document-action-reminder"},
     forgot_password:{"url":"/forgot-password","page":"forgot-password"},
     construction_mode:{"url":"/construction-mode","page":"construction-mode"},
     account_source:{"url":"/account-source/:id?","page":"account-source"},

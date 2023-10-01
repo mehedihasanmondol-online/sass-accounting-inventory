@@ -2387,6 +2387,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        
 
                         else if ((page_name === "home" || page_name === "dashboard" || page_name === "" ) && Models.logged_user_type($rootScope) === "referrer"){
 

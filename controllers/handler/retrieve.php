@@ -2437,6 +2437,10 @@
         function document_note_report($export=false){
             return (new DocumentNoteReport())->get_report($export)->conclusion();
         }
+        function document_reminder_report($export=false){
+            return (new DocumentActionReminderReport())->get_report($export)->conclusion();
+        }
+
 
 
         function get_lc_last_update(){

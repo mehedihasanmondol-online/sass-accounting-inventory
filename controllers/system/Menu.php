@@ -2028,6 +2028,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 297,
+                "menu_name" => "Action reminder",
+                "parent_id" => 105,
+                "link" => "document-action-reminder",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
 
 
@@ -3053,6 +3068,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->document_action_reminder){
+            $index = $array_instance->index_number_in_array($list,"link","document-action-reminder");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         if (!$setting_instance->service['active']){
             $index = $array_instance->index_number_in_array($list,"link","services");

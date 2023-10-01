@@ -140,3 +140,16 @@ class DocumentDashboardView extends Document {
         $this->time = "documents.time";
     }
 }
+
+class DocumentActionReminderReportView extends Document {
+    public function __construct()
+    {
+        $this->member_id = "documents.member_id";
+        $this->document_id = "documents.document_id";
+        $this->type = "documents.type";
+        $this->type_option = "documents.type_option";
+        $this->time = "documents.time";
+        $this->reminder_status = "documents.reminder_status";
+        $this->reminder_date = "documents.reminder_date";
+    }
+}
