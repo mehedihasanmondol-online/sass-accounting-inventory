@@ -78,6 +78,10 @@
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
                 </div>
+                <div class="uk-text-bold">
+                    <span class="uk-text-muted ">Purchase:</span> {{purchase_member_id}}
+                </div>
+
                 {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch_name}}

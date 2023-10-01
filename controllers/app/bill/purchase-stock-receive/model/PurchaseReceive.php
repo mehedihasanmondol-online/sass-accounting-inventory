@@ -63,8 +63,10 @@ class PurchaseReceiveView extends PurchaseReceive {
         $this->bank_reconciliation = "bill_purchase_receives.bank_reconciliation";
     }
 }
+
 class PurchaseReceiveDocumentView extends PurchaseReceiveView {
     public $member_id = "documents.member_id";
+    public $purchase_member_id = "purchase_document.member_id as purchase_member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";

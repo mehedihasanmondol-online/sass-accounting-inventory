@@ -195,6 +195,7 @@ class PurchaseReceive
         $sql = " left join documents on documents.document_id = bill_purchase_receives.document_id 
         left join item_batches on item_batches.id = bill_purchase_receives.batch 
         left join checked_documents on checked_documents.document_id = bill_purchase_receives.document_id 
+        left join documents as purchase_document on bill_purchase_receives.document_id_of = purchase_document.document_id 
         where bill_purchase_receives.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
