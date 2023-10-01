@@ -12,6 +12,7 @@ class DocumentActionReminderReport
 
     public $start_date = "";
     public $end_date = "";
+    public $status = "";
     public $document_type_id = 0;
     public $branch_id = "";
     public $document_type_option_id = 0;
@@ -53,6 +54,7 @@ class DocumentActionReminderReport
         $this->document_type_id = $_REQUEST['document_type'] ?? $this->document_type_id;
         $this->document_type_option_id = $_REQUEST['document_type_option'] ?? $this->document_type_option_id;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->status = $_REQUEST['status'] ?? $this->status;
         if ($this->branch_id == 'all'){
             $this->branch_id = "";
         }
@@ -92,6 +94,12 @@ class DocumentActionReminderReport
                 $report_info .= "<p>Branch: All";
                 $report_info_array[] = "Branch: All";
             }
+
+            if ($this->status){
+                $report_info .= "<p> Status ".$this->status."</p>";
+                $report_info_array[] = "Status: ".$this->status;
+            }
+
             if ($this->document_type_id){
                 $document_type = $array_instance->query_in_array((new DocumentType($this->assistant->crud->connection))->document_types,array(
                     "id" => $this->document_type_id
@@ -132,6 +140,7 @@ class DocumentActionReminderReport
                 "branch_id" => $this->branch_id,
                 "document_type_id" => $this->document_type_id,
                 "document_type_option_id" => $this->document_type_option_id,
+                "status" => $this->status,
             ))->data;
 
             if ($export){

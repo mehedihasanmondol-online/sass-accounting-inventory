@@ -255,7 +255,7 @@ class Document
         $start_date = $requirement['start_date'] ?? '';
         $end_date = $requirement['end_date'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
-        $status_type = $requirement['status_type'] ?? '';
+        $status = $requirement['status'] ?? '';
         $document_type_id = $requirement['document_type_id'] ?? '';
         $document_type_option_id = $requirement['document_type_option_id'] ?? '';
 
@@ -291,6 +291,12 @@ class Document
             $data[':type'] = $document_type_id;
 
         }
+        if ($status){
+            $sql .= " and documents.reminder_status = :reminder_status ";
+            $data[':reminder_status'] = $status;
+
+        }
+
 
         if ($document_type_option_id){
             $sql .= " and documents.type_option = :type_option ";

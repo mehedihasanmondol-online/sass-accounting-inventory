@@ -149,7 +149,24 @@ app.register.controller("document_action_reminder",['$scope','$http','$rootScope
                         }
 
 
+                        Models.custom_selectize(".status-selectize",{
+                            options:[
+                                {
+                                    label:"Pending",
+                                    value:"Pending",
+                                },
+                                {
+                                    label:"Overdue",
+                                    value:"Overdue",
+                                },
+                                {
+                                    label:"Done",
+                                    value:"Done",
+                                },
 
+                            ],
+
+                        });
 
                         Models.date_shortcut_of_report(function () {
                             Models.controller_finder($http,$rootScope,{
