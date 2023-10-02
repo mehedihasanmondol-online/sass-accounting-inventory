@@ -306,12 +306,12 @@ class Document
 
         }
 
-        if ($status and $status != 'Overdue'){
+        if ($status and $status != 'Expired'){
             $sql .= " and documents.reminder_status = :reminder_status ";
             $data[':reminder_status'] = $status;
         }
 
-        if ($status == 'Overdue'){
+        if ($status == 'Expired'){
             $sql .= " and documents.reminder_date < :current_date and documents.reminder_status = :pending";
             $data[':current_date'] = date("Y-m-d");
             $data[':pending'] = "Pending";
@@ -354,7 +354,7 @@ class Document
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             $debugger->data[$index]['reminder_date'] = $this->assistant->time->text_date_time('j M, Y ',$item['reminder_date']." 00:00:00");
             if ($item['reminder_date'] < $current_date and $item['reminder_status'] == "Pending"){
-                $debugger->data[$index]['reminder_status'] = "Overdue";
+                $debugger->data[$index]['reminder_status'] = "Expired";
             }
         }
 

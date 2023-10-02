@@ -156,8 +156,8 @@ app.register.controller("document_action_reminder",['$scope','$http','$rootScope
                                     value:"Pending",
                                 },
                                 {
-                                    label:"Overdue",
-                                    value:"Overdue",
+                                    label:"Expired",
+                                    value:"Expired",
                                 },
                                 {
                                     label:"Done",
