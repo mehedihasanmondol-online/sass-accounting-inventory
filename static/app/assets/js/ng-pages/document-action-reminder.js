@@ -141,7 +141,7 @@ app.register.controller("document_action_reminder",['$scope','$http','$rootScope
                     };
                     let first_time_load = 0;
 
-                    Models.request_sender($http,"get","audit_dates",function (response) {
+                    Models.request_sender($http,"get","action_reminder_dates",function (response) {
 
                         if (response.status) {
                             $scope.date_range_start_date = response.data.start_date;

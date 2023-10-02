@@ -1680,7 +1680,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     data:{
                                                         type_option:$scope.document_sub_type,
                                                         document_type:$scope.doc_type,
-                                                        type:$("#application_type_tab .uk-active:visible a").text()
                                                     }
                                                 };
 

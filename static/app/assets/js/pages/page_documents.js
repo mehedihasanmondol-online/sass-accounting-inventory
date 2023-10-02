@@ -79,10 +79,6 @@ altair_documents  = {
                     value:"Pending",
                 },
                 {
-                    label:"Overdue",
-                    value:"Overdue",
-                },
-                {
                     label:"Done",
                     value:"Done",
                 },
@@ -1077,7 +1073,16 @@ altair_documents  = {
             if (response.data == 1){
                 $(".document-user-selectize-area").removeClass("uk-hidden");
             }
-        })
+        });
+
+        $("#application_type_tab").on("change.uk.tab",function (event,active) {
+            let tab_name = active.find("a").text();
+            if (!$("#application_type_input").length){
+                $("#document_form .add-document").prepend("<input id='application_type_input' type='hidden' name='type'/>");
+            }
+            $("#application_type_input").val(tab_name);
+
+        });
 
 
 

@@ -735,6 +735,17 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function action_reminder_dates(){
+            $debugger = new Debugger();
+            $request_instance = new Document();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_action_reminder_first_entry_date(),
+                'end_date' => $request_instance->get_action_reminder_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
 

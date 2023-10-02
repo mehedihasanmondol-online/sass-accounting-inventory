@@ -162,6 +162,20 @@ class Document
         $result = $this->assistant->crud->retriever("documents","date(documents.time) as date",$sql);
         return $result['date'] ?? date("Y-m-d");
     }
+
+    public function get_action_reminder_first_entry_date(){
+        $sql = " order by reminder_date asc limit 1 ";
+        $result = $this->assistant->crud->retriever("documents","documents.reminder_date as date",$sql);
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_action_reminder_last_entry_date(){
+        $sql = "  order by documents.reminder_date desc limit 1";
+
+        $result = $this->assistant->crud->retriever("documents","documents.reminder_date as date",$sql);
+        return $result['date'] ?? date("Y-m-d");
+    }
+
     public function get_reminder_data($document_id){
         $sql = " where document_id = :document_id";
 
@@ -269,13 +283,13 @@ class Document
         );
 
         if ($start_date){
-            $sql .= " and DATE(documents.time)>=:start_date ";
+            $sql .= " and documents.reminder_date>=:start_date ";
             $data[':start_date'] = $start_date;
 
         }
 
         if ($end_date){
-            $sql .= " and DATE(documents.time)<=:end_date ";
+            $sql .= " and documents.reminder_date<=:end_date ";
             $data[':end_date'] = $end_date;
 
         }
@@ -291,11 +305,18 @@ class Document
             $data[':type'] = $document_type_id;
 
         }
-        if ($status){
+
+        if ($status and $status != 'Overdue'){
             $sql .= " and documents.reminder_status = :reminder_status ";
             $data[':reminder_status'] = $status;
-
         }
+
+        if ($status == 'Overdue'){
+            $sql .= " and documents.reminder_date < :current_date and documents.reminder_status = :pending";
+            $data[':current_date'] = date("Y-m-d");
+            $data[':pending'] = "Pending";
+        }
+
 
 
         if ($document_type_option_id){
@@ -312,6 +333,7 @@ class Document
         $debugger->data = $this->assistant->crud->retriever("documents",$columns,$sql,$data,true);
         $document_types = (new DocumentType($this->assistant->crud->connection))->document_types;
         $array_instance = new ArrayAction();
+        $current_date = date("Y-m-d");
         foreach ($debugger->data as $index => $item){
             $type_label = "";
             $type_option_label = "";
@@ -331,6 +353,9 @@ class Document
             $debugger->data[$index]['type_option'] = $type_option_label;
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             $debugger->data[$index]['reminder_date'] = $this->assistant->time->text_date_time('j M, Y ',$item['reminder_date']." 00:00:00");
+            if ($item['reminder_date'] < $current_date and $item['reminder_status'] == "Pending"){
+                $debugger->data[$index]['reminder_status'] = "Overdue";
+            }
         }
 
         $debugger->status = 1;
