@@ -15,8 +15,11 @@
 
                 $validation = $validation_instance->validate($rules,array());
                 if (!$validation->status){
-                    echo implode("<br>",$validation->messages);
-                    echo "<br>";
+                    $debugger = new Debugger();
+                    $debugger->messages = $validation->messages;
+                    echo json_encode($debugger->conclusion());
+                    die();
+
                 }
                 else{
                     (new Document())->update_fields($_REQUEST['document_id'],array(
