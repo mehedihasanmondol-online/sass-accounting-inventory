@@ -71,7 +71,7 @@ altair_documents  = {
     },
     action_reminder_fields:function(default_data={}){
         default_data.action_reminder_switch = (default_data.reminder_date || '0000-00-00') != '0000-00-00' ? 1 : 0;
-        $(".multiple-file-uploader").before(Models.compiler($("#action_reminder_template").html() || '',default_data));
+        $(".document [name='note']").closest("div").before(Models.compiler($("#action_reminder_template").html() || '',default_data));
         Models.custom_selectize(".action-reminder-status",{
             options:[
                 {
