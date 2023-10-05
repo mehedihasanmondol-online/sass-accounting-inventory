@@ -142,6 +142,7 @@ class DocumentDashboardView extends Document {
 }
 
 class DocumentActionReminderReportView extends Document {
+    public $note = "document_notes.note";
     public function __construct()
     {
         $this->member_id = "documents.member_id";

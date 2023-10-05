@@ -68,6 +68,7 @@
 </script>
 <!---------------------------------------------------------Empty form------------------------------------------------>
 <script id="action_reminder_template" type="document-template">
+    <input type="hidden" name="action_reminder_processing" value="1">
     <div class="uk-form-row uk-margin-bottom">
         <input type="checkbox" {{#if action_reminder_switch}} checked {{/if}} data-switchery id="action_reminder_switch" name="action_reminder_switch" value="1">
         <label for="action_reminder_switch" class="inline-label">Action reminder</label>

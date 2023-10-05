@@ -10,6 +10,7 @@
                     'reminder_date' => 'required|date',
                     'reminder_status' => 'required',
                     'document_id' => 'required',
+                    'note' => 'required',
                 ];
 
                 $validation = $validation_instance->validate($rules,array());
@@ -23,6 +24,12 @@
                         "reminder_status" => $_REQUEST['reminder_status'],
                     ));
                 }
+            }
+            elseif (isset($_REQUEST['action_reminder_processing'])){
+                (new Document())->update_fields($_REQUEST['document_id'],array(
+                    "reminder_date" => '',
+                    "reminder_status" => '',
+                ));
             }
         }
 

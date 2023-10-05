@@ -275,7 +275,7 @@ class Document
 
 
         $columns = $this->assistant->crud->columns_by_model(new \App\Document\Model\DocumentActionReminderReportView());
-        $sql = " 
+        $sql = " left join document_notes on document_notes.document_id = documents.document_id 
         where  documents.active != :delete and documents.reminder_date != :blank_date ";
         $data = array(
             ":delete" => 2,
@@ -415,6 +415,7 @@ class Document
             $rules = [
                 'reminder_date' => 'required|date',
                 'reminder_status' => 'required',
+                'note' => 'required',
             ];
 
             $validation = $validation_instance->validate($rules,array());
