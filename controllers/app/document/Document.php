@@ -420,7 +420,10 @@ class Document
 
             $validation = $validation_instance->validate($rules,array());
             if (!$validation->status){
-                throw new Exception(implode("<br>",$validation->messages));
+                $debugger = new Debugger();
+                $debugger->messages = $validation->messages;
+                $debugger->create_server_response();
+
             }
 
             $this->reminder_date = $_REQUEST['reminder_date'];

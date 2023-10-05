@@ -22,6 +22,10 @@ class Debugger
     function conclusion(){
         return get_object_vars($this);
     }
+    function create_server_response(){
+        echo json_encode($this->conclusion());
+        die();
+    }
     function add_error($error){
         $this->errors[] = $error;
     }

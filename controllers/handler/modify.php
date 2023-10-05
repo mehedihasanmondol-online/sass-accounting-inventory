@@ -17,8 +17,7 @@
                 if (!$validation->status){
                     $debugger = new Debugger();
                     $debugger->messages = $validation->messages;
-                    echo json_encode($debugger->conclusion());
-                    die();
+                    $debugger->create_server_response();
 
                 }
                 else{
