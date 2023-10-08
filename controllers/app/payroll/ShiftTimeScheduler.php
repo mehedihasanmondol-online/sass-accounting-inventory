@@ -39,7 +39,9 @@ class ShiftTimeScheduler{
                         $attendance_instance->$key = $value;
                     }
 
+
                     $attendance_instance->event_date = $shift_instance->with_next_day ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->date." 00:00:00") : $this->date;
+                    $searchable_date = $attendance_instance->event_date;
                     $attendance_instance->update_properties($user['user_id'],$this->shift_id,$attendance_instance->event_date,"present");
 
                     if (!$attendance_instance->assigned){
@@ -48,6 +50,7 @@ class ShiftTimeScheduler{
                         $attendance_instance->time = $this->current_time;
                         $attendance_instance->institute_id = $institute_id;
                         $attendance_instance->event_type = "absent";
+                        $attendance_instance->event_date = $searchable_date;
                         $attendance_instance->reference = "auto";
                         $response_type = $attendance_instance->assign();
 
