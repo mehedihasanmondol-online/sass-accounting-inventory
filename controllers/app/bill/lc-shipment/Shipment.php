@@ -19,6 +19,8 @@ class LCShipment
     public $profit = 0;
     public $total_cost = 0;
     public $items = array();
+    public $member_id = "";
+    public $document_id = "";
 
     public function __construct($connection = null)
     {

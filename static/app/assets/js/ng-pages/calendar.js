@@ -142,7 +142,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
 
                                     let delete_permission = false;
                                     
-                                    if (event.type === "institute" && $scope.calendar_type === "institute" && event.source_id === Models.logged_institute_id($rootScope) && event.event_type === "holiday"){
+                                    if (event.type === "institute" && $scope.calendar_type === "institute" && event.source_id === Models.logged_branch_id($rootScope) && event.event_type === "holiday"){
                                         delete_permission = true;
                                     }
                                     if (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer' || delete_permission) {
