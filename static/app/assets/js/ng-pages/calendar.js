@@ -279,10 +279,10 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                             });
                             cal.on("click",".event-delete",function () {
 
-                                let element = $(this).closest(".fc-event");
+                                let event_id = $(this).closest(".fc-event").data().fcSeg.event.id;
+                                let calendar_event_info = $(this).closest(".fc-event").data().fcSeg.event;
+
                                 Models.confirm(function () {
-                                    let data = element.data().fcSeg;
-                                    let calendar_event_info = data.event;
                                     Models.request_sender($http,"other","deleter",function (data) {
                                         if (data.status){
                                             $calendar_selectable.fullCalendar('removeEvents', calendar_event_info.id);
@@ -291,7 +291,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                         else{
                                             Models.notify("Delete failed");
                                         }
-                                    },["'calendar'","'"+calendar_event_info.id+"'"]);
+                                    },["'calendar'","'"+event_id+"'"]);
 
                                 });
 
