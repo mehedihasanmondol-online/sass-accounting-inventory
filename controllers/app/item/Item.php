@@ -1780,7 +1780,9 @@ class Item
             'style' => 'required',
             'rack_id' => 'required',
             'sizes' => 'required',
+            'sizes.*' => 'integer|positive_number|min:1',
             'inventory_types' => 'required',
+            'inventory_types.*' => 'integer|positive_number|min:1',
             'expire_day' => 'required|numeric|positive_number',
             'warranty_day' => 'required|integer|positive_number|min:1',
         ];
@@ -1842,7 +1844,8 @@ class Item
 
 
         $validation = $validation_instance->validate($rules,array(
-
+            "inventory_types.*" => "Please save the inventory type new tag and try again",
+            "sizes.*" => "Please save the size new tag and try again",
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
