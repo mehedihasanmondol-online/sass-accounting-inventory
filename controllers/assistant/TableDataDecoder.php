@@ -49,6 +49,7 @@ class TableDataDecoder
             "blog",
             "payroll",
             "document_action_reminder",
+            "manufacture_workflow",
         );
         $this->json_params = array(
             "footer_mark",

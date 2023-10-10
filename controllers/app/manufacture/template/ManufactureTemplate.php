@@ -50,7 +50,10 @@ class ManufactureTemplate
         $this->labor_cost = $this->assistant->number->amount($this->labor_cost);
         $this->transport_cost = $this->assistant->number->amount($this->transport_cost);
         $this->other_cost = $this->assistant->number->amount($this->other_cost);
+        $this->workflow_end_date = $this->workflow_end_date == "0000-00-00" ? '' : $this->workflow_end_date;
+        $this->workflow_start_date = $this->workflow_start_date == "0000-00-00" ? '' : $this->workflow_start_date;
         $this->set_number = 1;
+
 
 
         if ($items){
@@ -164,6 +167,26 @@ class ManufactureTemplate
         $debugger->status = 1;
         return $debugger;
     }
+
+    public function get_operations_data($template_row_id){
+        $debugger = new Debugger();
+
+        $operations = (new ManufactureWorkflowOperation($this->assistant->crud->connection))->get_operations($template_row_id);
+
+
+        foreach ($operations as $index => $item){
+            $operation_instance = new ManufactureWorkflowOperation($this->assistant->crud->connection);
+            $operation_instance->update_properties($item['id'],true);
+            $debugger->data[] = $operation_instance->get_template();
+
+        }
+
+
+
+        $debugger->status = 1;
+        return $debugger;
+    }
+
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
@@ -329,6 +352,9 @@ class ManufactureTemplate
         $this->time = $this->assistant->time->current_time_stamp();
         $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
+        $this->workflow_start_date = $_REQUEST['workflow_start_date'] ?? $this->workflow_start_date;
+        $this->workflow_end_date = $_REQUEST['workflow_end_date'] ?? $this->workflow_end_date;
 
 
         return true;
@@ -477,7 +503,7 @@ class ManufactureTemplate
                 //update template
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("manufacture_templates",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array("workflow_id")),
                     "condition_data" => array(
                         ":id" => $this->id
                     )

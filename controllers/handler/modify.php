@@ -638,6 +638,23 @@
 
         }
 
+        function update_workflow_action(){
+            $debugger = new Debugger();
+            try{
+                $request_instance = new ManufactureWorkflowOperationAction();
+                $request_instance->update($_REQUEST['id'],array(
+                    "start_date" => $_REQUEST['start_date'],
+                    "end_date" => $_REQUEST['end_date'],
+                ));
+            }catch (Exception $exception){
+                $debugger->add_error($exception->getMessage());
+            }
+
+            return $debugger->conclusion();
+
+        }
+
+
 
 
 

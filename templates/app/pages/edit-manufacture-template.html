@@ -12,10 +12,30 @@
                                     <label>Job title</label>
                                     <input class="md-input" name="template_name" value="((template.job_title))">
                                 </div>
-                                <div class="uk-width-medium-1-1 ">
+                                <div class="uk-width-medium-5-10">
                                     <label>Template id</label>
                                     <input class="md-input" name="template_id" value="((template.template_id))">
                                 </div>
+                                <div class="uk-width-medium-10-10">
+                                    <div class="uk-grid" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Customer" ng-if="manufacture_workflow">
+                                            <select class="end-user-finder double-selectize-height" name="customer_id" data-default-value="((template.customer_id))">
+                                                <option value="">Customer</option>
+                                            </select>
+                                        </div>
+                                        <div class="uk-width-medium-2-10 parsley-row">
+                                            <label>Workflow start date</label>
+                                            <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_start_date" value="((template.workflow_start_date))" >
+                                        </div>
+                                        <div class="uk-width-medium-2-10 parsley-row">
+                                            <label>Workflow end date</label>
+                                            <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_end_date" value="((template.workflow_end_date))" >
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
                             </div>
 
                             <h3 class="">Finished goods </h3>
@@ -44,6 +64,8 @@
                                 </div>
                             </div>
                             <hr>
+
+
                             
 
                             
@@ -62,19 +84,12 @@
                                     <input type="text" name="other_cost" class="md-input" value="((template.other_cost))">
                                 </div>
 
-
-
-
-
                                 <div class="uk-width-medium-7-10 uk-margin-large-top">
                                     <label>Note</label>
                                     <input type="text" name="note" class="md-input" value="((template.note))">
                                 </div>
 
-                                <!--<div class="uk-width-medium-2-10 uk-margin-large-top">-->
-                                    <!--<label>How many set</label>-->
-                                    <!--<input type="text" name="set_number" class="md-input" value="((template.set_number))">-->
-                                <!--</div>-->
+
 
                                 <div class="uk-width-medium-3-10 uk-margin-large-top">
                                     <div class="total uk-margin-small-right">

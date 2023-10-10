@@ -4,6 +4,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
     Models.get_basic_info($http,$rootScope,function () {
         $scope.software_info = Models.software_info($rootScope);
         $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+        $scope.manufacture_workflow = Models.software_setting_by_key("manufacture_workflow",$rootScope);
 
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/document.js",
@@ -61,6 +62,13 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
 
                             });
 
+                            Models.customer_vendor_finder($http,$rootScope,{
+                                key_name:'customer',
+                                user_type:'customer',
+                                element:".user-selector,.end-user-finder",
+                                onInitialize:function (instance) {
+                                }
+                            },$scope);
 
                             Models.init_requirement();
                         });

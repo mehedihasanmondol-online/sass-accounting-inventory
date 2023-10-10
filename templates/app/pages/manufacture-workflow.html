@@ -1,0 +1,73 @@
+
+<div id="page_content_inner" data-ng-controller="manufacture_workflow">
+
+    <div class="md-card">
+        <div class="md-card-content">
+            <h4 class="heading_c uk-margin-bottom ">Workflow
+                <button class="md-btn md-btn-flat-primary md-btn-small uk-margin-large-left" data-ng-click="add_operation()">Operation <i class="material-icons">add</i></button>
+            </h4>
+            <div id="gantt_chart"></div>
+        </div>
+    </div>
+
+</div>
+
+<script type="operation-template" class="operation-template">
+    <form class="operation-form">
+        <div class="uk-grid "  data-uk-grid-margin>
+            <div class="uk-width-large-1-1 parsley-row">
+                <label>Operation name</label>
+                <input class="md-input item-name-field" type="text" name="operation_name" required >
+            </div>
+            <div class="uk-width-large-1-1 parsley-row items">
+                <div class="uk-margin-bottom" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal" data-json-string="{{json_string}}"></div>
+
+            </div>
+
+        </div>
+    </form>
+
+</script>
+
+
+
+<script id="field_template_modal" type="text/x-handlebars-template">
+    <div class="uk-grid form_section" data-uk-grid-margin="">
+        <div class="uk-width-1-1">
+            <div class="uk-input-group">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-10-10" data-uk-tooltip="" title="Operator">
+                        <select class="controller-finder" name="admin_id[]">
+                            <option value="">Operator</option>
+                        </select>
+                    </div>
+
+                    <div class="uk-width-medium-4-10">
+                        <label>Task name</label>
+                        <input name="action_name[]" class="md-input">
+                    </div>
+                    <div class="uk-width-medium-3-10 parsley-row">
+                        <label>Start date</label>
+                        <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="start_date[]" required>
+                    </div>
+
+                    <div class="uk-width-medium-3-10 parsley-row">
+                        <label>End date</label>
+                        <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="end_date[]" required>
+                    </div>
+
+                </div>
+                <span class="uk-input-group-addon">
+                            {{#if delete_button}}
+                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                {{else}}
+                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                {{/if}}
+                        </span>
+
+            </div>
+            <hr class="md-hr">
+        </div>
+    </div>
+</script>

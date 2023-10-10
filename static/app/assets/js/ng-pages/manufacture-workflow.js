@@ -1,0 +1,143 @@
+// add item_set
+app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+
+    $scope.name = "";
+    $scope.shipping_advance_permission = 0;
+    $scope.issue_date = moment().format("YYYY-MM-DD");
+    $scope.template_id = $routeParams.template_id || 0;
+    Models.get_basic_info($http,$rootScope,function () {
+        Models.multiple_script_loader([
+            "static/app/assets/js/custom/gantt_chart.min.js",
+            "static/app/assets/js/pages/plugins_gantt_chart.js",
+        ],function () {
+            Models.handlebars_resource(function () {
+                $scope.$applyAsync(function () {
+                    Models.request_sender($http,"get","manufacture_template",function (template_data) {
+                        $scope.template = template_data;
+                        Models.request_sender($http,"get","manufacture_workflow_operations_data",function (operation_data) {
+
+
+
+                            $timeout(function () {
+                                ganttData = [
+
+                                ];
+                                
+                                operation_data.data.forEach(function (operation) {
+                                    let gant_item = {
+                                        name:operation.operation_name,
+                                        series:[]
+                                    };
+                                    
+                                    operation.actions.forEach(function (action) {
+                                        gant_item.series.push({
+                                            name:action.action_name,
+                                            sub_series:[
+                                                {
+                                                    id: action.id,
+                                                    start: moment(action.start_date).format("MM/DD/YYYY"),
+                                                    end: moment(action.end_date).format("MM/DD/YYYY"),
+                                                    color: "#039BE5",
+                                                    user_name: action.admin_name,
+                                                    user_avatar: action.admin_image
+                                                },
+                                            ]
+                                        });
+                                    });
+
+                                    ganttData.push(gant_item);
+
+                                });
+
+                                $scope.update_action = function(action_id,start_date,end_date){
+                                    Models.request_sender($http,"update","update_workflow_action",function (response) {
+                                        
+                                    },[],{
+                                        data:{
+                                            id:action_id,
+                                            start_date,
+                                            end_date
+                                        }
+                                    })
+                                };
+                                altair_gantt.init({
+                                    startDate: moment($scope.template.workflow_start_date).format("MM/DD/YYYY"),
+                                    endDate: moment($scope.template.workflow_end_date).format("MM/DD/YYYY"),
+                                    behavior: {
+                                        onClick: function (data) {
+                                            console.log("You clicked on an event: "+"\n", data);
+                                        },
+                                        onResize: function (data) {
+                                            $scope.update_action(data.id,moment(data.start._d).format("YYYY-MM-DD"),moment(data.end._d).format("YYYY-MM-DD"));
+
+                                        },
+                                        onDrag: function (data) {
+                                            $scope.update_action(data.id,moment(data.start._d).format("YYYY-MM-DD"),moment(data.end._d).format("YYYY-MM-DD"));
+                                        }
+                                    }
+                                });
+
+                            });
+                        },["'"+$scope.template_id+"'"]);
+
+                    },["'"+$scope.template_id+"'"]);
+                })
+            });
+
+        });
+
+    });
+
+    $scope.add_operation = function(){
+
+        let output = Models.compiler($(".operation-template").html(),{
+            json_string:JSON.stringify({
+                start_date:$scope.template.workflow_start_date,
+                end_date:$scope.template.workflow_end_date,
+            })
+        });
+
+
+        Models.confirm_positive(output,function (modal) {
+            let other = {
+                data:{
+                    template_id:$scope.template_id,
+                },
+                form_name:$(modal.dialog).find("form")
+            };
+
+            Models.request_sender($http,"post","add_workflow_operation",function (data) {
+                if (data.status){
+                    Models.notify("Operation added");
+                    $route.reload();
+
+                }
+            },[],other);
+        },function () {
+
+        },{
+            onModalShow:function (modal) {
+                $(modal.dialog).addClass('content-modal');
+                altair_forms.dynamic_fields(null,null,null,function (element,brand_new) {
+
+                    Models.controller_finder($http,$rootScope,{
+                        key_name:"operators",
+                        dropDownAnimation:true,
+                        controller_type:"admin",
+                    });
+
+                    setTimeout(function () {
+                        altair_uikit.reinitialize_grid_margin();
+                    },300);
+                    Models.init_requirement();
+
+                });
+
+
+
+
+            }
+        });
+    };
+
+}]);

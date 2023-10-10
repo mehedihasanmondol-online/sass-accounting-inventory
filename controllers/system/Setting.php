@@ -79,6 +79,7 @@ class Setting
     public $payroll = 0;
     public $document_action_reminder = 0;
     public $lc_shipment = 0;
+    public $manufacture_workflow = 0;
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     public $monitoring_positions = array();

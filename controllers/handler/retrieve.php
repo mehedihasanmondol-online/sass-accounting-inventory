@@ -1969,6 +1969,11 @@
             return $request_instance->get_template();
         }
 
+        function manufacture_workflow_operations_data($id){
+            return (new ManufactureTemplate())->get_operations_data($id)->conclusion();
+        }
+
+
 
         function stock_info($item_id,$branch_id){
 

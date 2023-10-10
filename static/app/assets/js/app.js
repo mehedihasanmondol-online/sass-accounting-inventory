@@ -294,7 +294,8 @@ var urls = {
     lc_shipment_to_invoice:{"url":"/lc-shipment-to-invoice/:id","page":"data-table"},
     edit_lc_shipment:{"url":"/edit-lc-shipment/:id","page":"edit-lc-shipment"},
     
-    
+    manufacture_workflow:{"url":"/manufacture-workflow/:template_id","page":"manufacture-workflow"},
+
 
     add_new_blog:{"url":"/add-new-blog","page":"add-new-blog"},
     edit_blog:{"url":"/edit-blog/:id","page":"edit-blog"},

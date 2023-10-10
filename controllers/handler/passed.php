@@ -730,6 +730,11 @@
             $request_instance = new ManualAttendance();
             return $request_instance->add()->conclusion();
         }
+        function add_workflow_operation(){
+            $request_instance = new ManufactureWorkflowOperation();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
 
