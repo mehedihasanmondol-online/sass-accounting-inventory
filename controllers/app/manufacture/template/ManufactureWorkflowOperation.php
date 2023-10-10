@@ -50,9 +50,10 @@ class ManufactureWorkflowOperation
     public function get_operations($template_id){
         $columns = $this->assistant->crud->columns_by_model(new \App\ManufactureWorkflowOperation\Model\ManufactureWorkflowOperationView());
         $sql = "
-        where manufacture_workflow_operations.template_id = :template_id";
+        where manufacture_workflow_operations.template_id = :template_id and active != :delete";
         $data = array(
             ":template_id" => $template_id,
+            ":delete" => 2,
         );
 
         return $this->assistant->crud->retriever("manufacture_workflow_operations",$columns,$sql,$data,true);
@@ -99,12 +100,14 @@ class ManufactureWorkflowOperation
 
     public function form_item_data_collection(){
 
+        $status_list = $_REQUEST['status'] ?? array();
         foreach (($_REQUEST['admin_id'] ?? array()) as $index => $admin_id){
             $item = array(
                 "admin_id" => $admin_id,
                 "action_name" => $_REQUEST['action_name'][$index],
                 "start_date" => $_REQUEST['start_date'][$index],
                 "end_date" => $_REQUEST['end_date'][$index],
+                "status" => $status_list[$index] ?? 0,
             );
 
             $this->actions[] = $item;
@@ -132,6 +135,7 @@ class ManufactureWorkflowOperation
             $action_instance->action_name = $item['action_name'];
             $action_instance->start_date = $item['start_date'];
             $action_instance->end_date = $item['end_date'];
+            $action_instance->status = $item['status'];
             $action_instance->create();
         }
 
@@ -227,14 +231,14 @@ class ManufactureWorkflowOperation
                 //update template
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("manufacture_workflow_operations",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array("workflow_id")),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array("template_id")),
                     "condition_data" => array(
                         ":id" => $this->id
                     )
                 ));
 
-                ///remove before raw material,finish goods
-                $this->remove_before_items();
+                ///remove before actions
+                (new ManufactureWorkflowOperationAction($this->assistant->crud->connection))->remove_manufacture_workflow_operation_actions($this->id);
 
                 //save items
                 $this->save_items();
@@ -261,10 +265,11 @@ class ManufactureWorkflowOperation
         if (!$this->operation_name){
             return false;
         }
-        $sql = " where operation_name = :operation_name ";
+        $sql = " where operation_name = :operation_name and active != :delete ";
 
         $sql_data = array(
             ":operation_name" => $this->operation_name,
+            ":delete" => 2,
         );
 
         /// editable is true code will be with not self item id

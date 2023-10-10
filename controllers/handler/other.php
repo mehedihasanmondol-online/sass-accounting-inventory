@@ -889,6 +889,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "manufacture_workflow_operations"){
+            $request_instance = new ManufactureWorkflowOperation();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
         elseif ($table_name == "shipments"){
             $request_instance = new Shipment();
             $result = $request_instance->delete($id)->conclusion();

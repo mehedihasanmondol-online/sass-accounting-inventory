@@ -16,6 +16,7 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                         $scope.template = template_data;
                         Models.request_sender($http,"get","manufacture_workflow_operations_data",function (operation_data) {
 
+                            $scope.operation_data = operation_data.data;
 
 
                             $timeout(function () {
@@ -25,7 +26,9 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                                 
                                 operation_data.data.forEach(function (operation) {
                                     let gant_item = {
-                                        name:operation.operation_name,
+                                        name:operation.operation_name+Models.compiler($(".operation-toolbar-template").html(),{
+                                            id:operation.id
+                                        }),
                                         series:[]
                                     };
                                     
@@ -139,5 +142,97 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
             }
         });
     };
+
+    $("#page_content").on("click",".operation-delete",function (e) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        Models.deleter($http,$rootScope,"manufacture_workflow_operations",$(e.target).attr("data-id"),function (response) {
+            if (response.status){
+                Models.notify("Operation deleted");
+                $route.reload();
+            }
+        })
+    });
+
+    $("#page_content").on("click",".operation-edit",function (e) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+
+        let operation_id = $(e.target).attr("data-id");
+        let operation_info = Models.filter_in_array($scope.operation_data,{id:operation_id});
+        let output = Models.compiler($(".operation-template").html(),{
+            json_string:JSON.stringify({
+                start_date:$scope.template.workflow_start_date,
+                end_date:$scope.template.workflow_end_date,
+            }),
+            operation_name:operation_info.operation_name
+        });
+
+        Models.confirm_positive(output,function (modal) {
+            let other = {
+                data:{
+                    id:operation_id,
+                    template_id:$scope.template_id,
+                },
+                form_name:$(modal.dialog).find("form")
+            };
+
+            Models.request_sender($http,"update","edit_workflow_operation",function (data) {
+                if (data.status){
+                    Models.notify("Operation updated");
+                    $route.reload();
+
+                }
+            },[],other);
+        },function () {
+
+        },{
+            onModalShow:function (modal) {
+                $(modal.dialog).addClass('content-modal');
+
+                let wraper = $("[data-dynamic-fields]");
+                let template = $("#field_template_modal").html() || '';
+                let i = 0;
+
+
+                let actions = operation_info.actions;
+
+                for (let action of actions){
+                    Object.assign(action,{
+                        index:i,
+                        workflow_start_date:action.start_date,
+                        workflow_end_date:action.end_date,
+                        delete_button:actions.length - 1 !== i,
+                    });
+
+                    let output = Models.compiler(template,action);
+                    wraper.append(output);
+                    i++;
+                }
+                wraper.attr('dynamic-fields-counter',i);
+
+                altair_forms.dynamic_fields($(".items"),null,actions.length,function (element,brand_new) {
+
+                    if (brand_new){
+                        // $(element).find(".item-finder").removeAttr("data-default-value");
+                        // $(element).find("input[name='quantity[]']").val(1);
+                    }
+                    Models.controller_finder($http,$rootScope,{
+                        key_name:"operators",
+                        dropDownAnimation:true,
+                        controller_type:"admin",
+                    });
+
+                    setTimeout(function () {
+                        altair_uikit.reinitialize_grid_margin();
+                    },300);
+                    Models.init_requirement();
+
+                });
+            }
+        });
+
+    });
+
 
 }]);

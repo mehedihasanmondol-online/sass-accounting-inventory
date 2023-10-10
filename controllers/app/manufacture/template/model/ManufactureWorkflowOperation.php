@@ -15,6 +15,7 @@ trait ManufactureWorkflowOperationTrait
     public $template_id = "";
     public $operation_name = "";
     public $time = "";
+    public $active = "";
 
 }
 

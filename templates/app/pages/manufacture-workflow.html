@@ -17,7 +17,7 @@
         <div class="uk-grid "  data-uk-grid-margin>
             <div class="uk-width-large-1-1 parsley-row">
                 <label>Operation name</label>
-                <input class="md-input item-name-field" type="text" name="operation_name" required >
+                <input class="md-input item-name-field" type="text" name="operation_name" value="{{operation_name}}" required >
             </div>
             <div class="uk-width-large-1-1 parsley-row items">
                 <div class="uk-margin-bottom" dynamic-fields-counter="0" data-dynamic-fields="field_template_modal" data-json-string="{{json_string}}"></div>
@@ -30,30 +30,41 @@
 </script>
 
 
+<script type="operation-toolbar-template" class="operation-toolbar-template">
+    <div class="uk-display-inline-block operation-toolbar uk-float-right" style="margin-right: 20px">
+        <i class="material-icons operation-edit" data-id="{{id}}">create</i>
+        <i class="material-icons operation-delete uk-margin-right" data-id="{{id}}">delete</i>
+
+    </div>
+
+</script>
+
+
 
 <script id="field_template_modal" type="text/x-handlebars-template">
     <div class="uk-grid form_section" data-uk-grid-margin="">
         <div class="uk-width-1-1">
             <div class="uk-input-group">
+                <input type="hidden" name="status[]" value="{{status}}">
                 <div class="uk-grid" data-uk-grid-margin="">
                     <div class="uk-width-medium-10-10" data-uk-tooltip="" title="Operator">
-                        <select class="controller-finder" name="admin_id[]">
+                        <select class="controller-finder" name="admin_id[]" data-default-value="{{admin_id}}">
                             <option value="">Operator</option>
                         </select>
                     </div>
 
                     <div class="uk-width-medium-4-10">
                         <label>Task name</label>
-                        <input name="action_name[]" class="md-input">
+                        <input name="action_name[]" class="md-input"  value="{{action_name}}">
                     </div>
                     <div class="uk-width-medium-3-10 parsley-row">
                         <label>Start date</label>
-                        <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="start_date[]" required>
+                        <input class="md-input" value="{{workflow_start_date}}" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="start_date[]" required>
                     </div>
 
                     <div class="uk-width-medium-3-10 parsley-row">
                         <label>End date</label>
-                        <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="end_date[]" required>
+                        <input class="md-input" value="{{workflow_end_date}}" type="text" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'{{start_date}}',maxDate:'{{end_date}}'}" name="end_date[]" required>
                     </div>
 
                 </div>

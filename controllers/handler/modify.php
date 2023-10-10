@@ -637,6 +637,12 @@
             return $request_instance->update_system_accessible_menu()->conclusion();
 
         }
+        function edit_workflow_operation(){
+            $request_instance = new ManufactureWorkflowOperation();
+            return $request_instance->update()->conclusion();
+
+        }
+
 
         function update_workflow_action(){
             $debugger = new Debugger();
