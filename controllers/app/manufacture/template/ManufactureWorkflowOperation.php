@@ -59,6 +59,16 @@ class ManufactureWorkflowOperation
         return $this->assistant->crud->retriever("manufacture_workflow_operations",$columns,$sql,$data,true);
     }
 
+    public function get_copy_operations($template_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManufactureWorkflowOperation\Model\ManufactureWorkflowOperationCopyView());
+        $sql = " 
+        where manufacture_workflow_operations.template_id = :template_row_id";
+        $data = array(
+            ":template_row_id" => $template_row_id,
+        );
+        return $result = $this->assistant->crud->retriever("manufacture_workflow_operations",$columns,$sql,$data,true);
+    }
+
 
     public function get_template(){
       return $this->assistant->crud->object_vars_by_model(new \App\ManufactureWorkflowOperation\Model\ManufactureWorkflowOperationPropertyView(),$this);
@@ -148,6 +158,7 @@ class ManufactureWorkflowOperation
         //save
         $this->assistant->crud->creator("manufacture_workflow_operations",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
+        $this->id = $this->assistant->crud->last_insert_id();
     }
 
     public function add(){
@@ -177,7 +188,6 @@ class ManufactureWorkflowOperation
 
                 /// save invoice draft information
                 $this->create();
-                $this->id = $this->assistant->crud->last_insert_id();
 
 
                 //save items

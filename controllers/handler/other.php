@@ -582,6 +582,7 @@ class other{
             "manufacture_raw_to_finish_goods_material_items","manufacture_raw_to_pipelines","manufacture_raw_to_pipeline_items","manufacture_raw_to_pipeline_material_items",
 
             "manufacture_refurbished_to_finish_goods","manufacture_refurbished_to_finish_goods_items","manufacture_refurbished_to_finish_goods_material_items",
+            "manufacture_templates","manufacture_template_finish_goods","manufacture_template_pipeline_items","manufacture_template_raw_materials","manufacture_workflow_operations","manufacture_workflow_operation_actions",
 
             "notifications",
             "payments","push_pull_notifications","push_pull_subscriptions",

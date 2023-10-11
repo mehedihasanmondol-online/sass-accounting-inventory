@@ -47,6 +47,20 @@ class ManufactureTemplateRawMaterialView extends ManufactureTemplateRawMaterial 
     }
 }
 
+class ManufactureTemplateRawMaterialCopyView extends ManufactureTemplateRawMaterial {
+    public function __construct()
+    {
+        $this->template_row_id = "manufacture_template_raw_materials.template_row_id";
+        $this->item_id = "manufacture_template_raw_materials.item_id";
+        $this->quantity = "manufacture_template_raw_materials.quantity";
+        $this->size_id = "manufacture_template_raw_materials.size_id";
+        $this->unit_id = "manufacture_template_raw_materials.unit_id";
+        $this->rate = "manufacture_template_raw_materials.rate";
+        $this->active = "manufacture_template_raw_materials.active";
+    }
+}
+
+
 class ManufactureTemplateRawMaterialBranchItemView extends ManufactureTemplateRawMaterial {
     public $branch_item_id = "branch_items.branch_item_id";
     public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";

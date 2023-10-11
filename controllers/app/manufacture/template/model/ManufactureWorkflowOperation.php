@@ -50,7 +50,19 @@ class ManufactureWorkflowOperationView extends ManufactureWorkflowOperation {
     }
 }
 
+
 class ManufactureWorkflowOperationPropertyView extends ManufactureWorkflowOperationView {
     public $actions = true;
 
+}
+
+class ManufactureWorkflowOperationCopyView extends ManufactureWorkflowOperation {
+    public function __construct()
+    {
+        $this->id = "manufacture_workflow_operations.id";
+        $this->template_id = "manufacture_workflow_operations.template_id";
+        $this->operation_name = "manufacture_workflow_operations.operation_name";
+        $this->time = "manufacture_workflow_operations.time";
+        $this->active = "manufacture_workflow_operations.active";
+    }
 }

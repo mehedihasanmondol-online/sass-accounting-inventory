@@ -53,6 +53,16 @@ class ManufactureTemplateFinishGoodsItem
 
     }
 
+    public function get_copy_manufacture_template_finish_goods($template_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManufactureTemplateFinishGoods\Model\ManufactureTemplateFinishGoodsCopyView());
+        $sql = " 
+        where manufacture_template_finish_goods.template_row_id = :template_row_id";
+        $data = array(
+            ":template_row_id" => $template_row_id,
+        );
+        return $result = $this->assistant->crud->retriever("manufacture_template_finish_goods",$columns,$sql,$data,true);
+    }
+
 
     public function remove_manufacture_template_finish_goods($template_row_id){
         return $this->assistant->crud->deleter("manufacture_template_finish_goods","where template_row_id = :template_row_id",array(

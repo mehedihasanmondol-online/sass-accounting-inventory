@@ -423,7 +423,8 @@ class ManufactureTemplate
     public function create(){
         //save
         $this->assistant->crud->creator("manufacture_templates",$this->assistant->crud->prepare_insert_data($this->model,$this));
-
+        $this->template_row_id = $this->assistant->crud->last_insert_id();
+        $this->id = $this->template_row_id;
     }
     public function add(){
         $debugger_instance = new Debugger();
@@ -452,7 +453,7 @@ class ManufactureTemplate
 
                 /// save invoice draft information
                 $this->create();
-                $this->template_row_id = $this->assistant->crud->last_insert_id();
+
 
                 //save items
                 $this->save_items();

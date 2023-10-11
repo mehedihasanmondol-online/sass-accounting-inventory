@@ -41,6 +41,15 @@ class ManufactureWorkflowOperationAction
             ":operation_id" => $operation_id
         ));
     }
+    public function get_copy_operation_actions($operation_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManufactureWorkflowOperationAction\Model\ManufactureWorkflowOperationActionCopyView());
+        $sql = " 
+        where manufacture_workflow_operation_actions.operation_id = :operation_id";
+        $data = array(
+            ":operation_id" => $operation_id,
+        );
+        return $result = $this->assistant->crud->retriever("manufacture_workflow_operation_actions",$columns,$sql,$data,true);
+    }
 
     public function update($id,$fields){
         $sql = "where id = :id ";

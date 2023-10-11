@@ -54,6 +54,16 @@ class ManufactureTemplatePipeLineItem
 
     }
 
+    public function get_copy_manufacture_template_pipeline_items($template_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManufactureTemplatePipeLineItem\Model\ManufactureTemplatePipelineItemCopyView());
+        $sql = " 
+        where manufacture_template_pipeline_items.template_row_id = :template_row_id";
+        $data = array(
+            ":template_row_id" => $template_row_id,
+        );
+        return $result = $this->assistant->crud->retriever("manufacture_template_pipeline_items",$columns,$sql,$data,true);
+    }
+
     public function remove_manufacture_template_pipeline_items($template_row_id){
         return $this->assistant->crud->deleter("manufacture_template_pipeline_items","where template_row_id = :template_row_id",array(
             ":template_row_id" => $template_row_id

@@ -190,6 +190,13 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
         });
     };
 
+    $scope.copy = function(){
+        Models.request_sender($http,"post","manufacture_template_copy",function (response) {
+            Models.notify("Copied");
+            $location.path("manufacture-workflow/"+response.data.id);
+
+        },["'"+$scope.template_id+"'"]);
+    };
     $("#page_content").on("click",".operation-delete",function (e) {
         e.stopImmediatePropagation();
         e.preventDefault();

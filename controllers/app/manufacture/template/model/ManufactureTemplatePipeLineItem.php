@@ -58,3 +58,17 @@ class ManufactureTemplatePipeLineItemBranchItemView extends ManufactureTemplateP
         $this->rate = "manufacture_template_pipeline_items.rate";
     }
 }
+
+class ManufactureTemplatePipelineItemCopyView extends ManufactureTemplatePipeLineItem {
+    public function __construct()
+    {
+        $this->template_row_id = "manufacture_template_pipeline_items.template_row_id";
+        $this->item_id = "manufacture_template_pipeline_items.item_id";
+        $this->quantity = "manufacture_template_pipeline_items.quantity";
+        $this->size_id = "manufacture_template_pipeline_items.size_id";
+        $this->unit_id = "manufacture_template_pipeline_items.unit_id";
+        $this->rate = "manufacture_template_pipeline_items.rate";
+        $this->active = "manufacture_template_pipeline_items.active";
+    }
+}
+

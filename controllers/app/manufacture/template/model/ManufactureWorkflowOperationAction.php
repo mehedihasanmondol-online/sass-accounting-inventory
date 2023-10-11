@@ -54,3 +54,17 @@ class ManufactureWorkflowOperationActionView extends ManufactureWorkflowOperatio
     }
 }
 
+
+class ManufactureWorkflowOperationActionCopyView extends ManufactureWorkflowOperationAction {
+    public function __construct()
+    {
+        $this->id = "manufacture_workflow_operation_actions.id";
+        $this->operation_id = "manufacture_workflow_operation_actions.operation_id";
+        $this->action_name = "manufacture_workflow_operation_actions.action_name";
+        $this->admin_id = "manufacture_workflow_operation_actions.admin_id";
+        $this->start_date = "manufacture_workflow_operation_actions.start_date";
+        $this->end_date = "manufacture_workflow_operation_actions.end_date";
+    }
+}
+
+
