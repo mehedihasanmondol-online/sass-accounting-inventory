@@ -15,6 +15,23 @@
                                     <label>Template id</label>
                                     <input class="md-input" name="template_id" value="((template_id))">
                                 </div>
+                                <div class="uk-width-medium-10-10"  ng-if="basic_info.software_info.manufacture_workflow">
+                                    <div class="uk-grid" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Customer">
+                                            <select class="end-user-finder double-selectize-height" name="customer_id">
+                                                <option value="">Customer</option>
+                                            </select>
+                                        </div>
+                                        <div class="uk-width-medium-2-10 parsley-row">
+                                            <label>Workflow start date</label>
+                                            <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_start_date" >
+                                        </div>
+                                        <div class="uk-width-medium-2-10 parsley-row">
+                                            <label>Workflow end date</label>
+                                            <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_end_date">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <h3 class="">Finished goods </h3>

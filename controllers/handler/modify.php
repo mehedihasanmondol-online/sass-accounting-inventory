@@ -652,6 +652,25 @@
                     "start_date" => $_REQUEST['start_date'],
                     "end_date" => $_REQUEST['end_date'],
                 ));
+                $debugger->status = 1;
+            }catch (Exception $exception){
+                $debugger->add_error($exception->getMessage());
+            }
+
+
+            return $debugger->conclusion();
+
+        }
+
+        function update_workflow_action_status(){
+            $debugger = new Debugger();
+            try{
+                $request_instance = new ManufactureWorkflowOperationAction();
+                $request_instance->update($_REQUEST['id'],array(
+                    "status" => $_REQUEST['status'],
+                    "comment" => $_REQUEST['comment'],
+                ));
+                $debugger->status = 1;
             }catch (Exception $exception){
                 $debugger->add_error($exception->getMessage());
             }
@@ -659,6 +678,7 @@
             return $debugger->conclusion();
 
         }
+
 
 
 

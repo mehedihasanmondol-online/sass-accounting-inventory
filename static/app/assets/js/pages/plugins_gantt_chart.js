@@ -30,6 +30,10 @@ altair_gantt = {
 
             $gantt_chart.find('[title]').each(function() {
                 $(this).attr('data-uk-tooltip',"{offset:4}");
+                if ($(this).data('blockData').comment !== ''){
+                    // $(this).append("<span> ("+$(this).data('blockData').comment+")</span>");
+
+                }
             })
 
         }

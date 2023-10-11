@@ -1641,6 +1641,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                             ];
 
+
+
                             $scope.table_columns_format = [
                                 {
                                     label:"job_title",
@@ -1651,6 +1653,24 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Template id"
                                 },
 
+
+
+                            ];
+                            if (Models.software_setting_by_key("manufacture_workflow",$rootScope)){
+                                $scope.table_columns_format.push({
+                                    label:"workflow",
+                                    name:"Workflow"
+                                });
+                                $scope.columnDefs.push({
+                                    targets:2,
+                                    render:function (data,m,row_data) {
+
+                                        return Number(data) ? "<a href='manufacture-workflow/"+row_data.id+"'>Manage</a>" : "<a href='edit-manufacture-template/"+row_data.id+"'>N/A</a>";
+                                    },
+                                    orderable:false
+                                },);
+                            }
+                            $scope.table_columns_format = $scope.table_columns_format.concat([
                                 {
                                     label:"time",
                                     name:"Time"
@@ -1660,8 +1680,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:null,
                                     name:"Action"
                                 },
+                            ]);
 
-                            ];
                         }
                         else if (page_name === "courier-reconciliation"){
 

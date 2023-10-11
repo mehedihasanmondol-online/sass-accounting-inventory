@@ -23,7 +23,7 @@ trait ManufactureTemplateTrait
     public $other_cost = "";
     public $set_number = "";
     public $customer_id = "";
-    public $workflow_id = "";
+    public $workflow = "";
     public $workflow_start_date = "";
     public $workflow_end_date = "";
 
@@ -65,7 +65,7 @@ class ManufactureTemplateView extends ManufactureTemplate {
         $this->other_cost = "manufacture_templates.other_cost";
         $this->set_number = "manufacture_templates.set_number";
         $this->customer_id = "manufacture_templates.customer_id";
-        $this->workflow_id = "manufacture_templates.workflow_id";
+        $this->workflow = "manufacture_templates.workflow";
         $this->workflow_start_date = "manufacture_templates.workflow_start_date";
         $this->workflow_end_date = "manufacture_templates.workflow_end_date";
 

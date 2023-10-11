@@ -5,7 +5,10 @@
         <div class="md-card-content">
             <h4 class="heading_c uk-margin-bottom ">Workflow
                 <button class="md-btn md-btn-flat-primary md-btn-small uk-margin-large-left" data-ng-click="add_operation()">Operation <i class="material-icons">add</i></button>
+                <a href="manufacture-template/((template.id))" class="md-btn md-btn-flat-success md-btn-small"><i class="material-icons">arrow_back</i> BOM</a>
+                <span class="uk-margin-large-left"> ((template.job_title)) </span>
             </h4>
+
             <div id="gantt_chart"></div>
         </div>
     </div>
@@ -39,6 +42,26 @@
 
 </script>
 
+<script type="operation-action-status-template" class="operation-action-status-template">
+    <h3>Action status</h3>
+    <form>
+        <div class="uk-form-row uk-margin-bottom">
+            <select class="action-status-selectize" name="status" data-default-value="{{status}}" data-id="{{id}}">
+                <option value="">Status</option>
+            </select>
+        </div>
+        <div class="uk-form-row">
+            <label>Comment</label>
+            <input type="text" class="md-input" name="comment" value="{{comment}}"/>
+        </div>
+
+
+    </form>
+
+
+
+</script>
+
 
 
 <script id="field_template_modal" type="text/x-handlebars-template">
@@ -47,7 +70,7 @@
             <div class="uk-input-group">
                 <input type="hidden" name="status[]" value="{{status}}">
                 <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-10-10" data-uk-tooltip="" title="Operator">
+                    <div class="uk-width-medium-10-10 uk-margin-bottom" data-uk-tooltip="" title="Operator">
                         <select class="controller-finder" name="admin_id[]" data-default-value="{{admin_id}}">
                             <option value="">Operator</option>
                         </select>

@@ -480,7 +480,7 @@
         }
 
         function bindBlockClick(div, callback) {
-            jQuery("div.ganttview-block", div).on("click", function () {
+            jQuery("div.ganttview-block", div).on("dblclick", function () {
                 if (callback) { callback(jQuery(this).data("block-data")); }
             });
         }

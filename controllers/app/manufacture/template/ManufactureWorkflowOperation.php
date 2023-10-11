@@ -163,7 +163,7 @@ class ManufactureWorkflowOperation
             $this->form_data_collection();
             $this->form_item_data_collection();
 
-            if($this->is_operation_exist()){
+            if($this->is_operation_name_exist()){
                 $debugger_instance->add_message('Operation name exist');
             }
 
@@ -179,9 +179,13 @@ class ManufactureWorkflowOperation
                 $this->create();
                 $this->id = $this->assistant->crud->last_insert_id();
 
+
                 //save items
                 $this->save_items();
 
+//                (new ManufactureTemplate($this->assistant->crud->connection))->update_fields($this->template_id,array(
+//                    "workflow" => 1
+//                ));
                 $debugger_instance->add_property("operation_id",$this->id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -217,7 +221,7 @@ class ManufactureWorkflowOperation
             $this->form_data_collection();
             $this->form_item_data_collection();
 
-            if($this->is_operation_exist()){
+            if($this->is_operation_name_exist()){
                 $debugger_instance->add_message('Operation name exist');
             }
 
@@ -261,14 +265,15 @@ class ManufactureWorkflowOperation
         return $debugger_instance;
     }
 
-    public function is_operation_exist(){
+    public function is_operation_name_exist(){
         if (!$this->operation_name){
             return false;
         }
-        $sql = " where operation_name = :operation_name and active != :delete ";
+        $sql = " where operation_name = :operation_name and template_id = :template_id and active != :delete ";
 
         $sql_data = array(
             ":operation_name" => $this->operation_name,
+            ":template_id" => $this->template_id,
             ":delete" => 2,
         );
 
@@ -280,6 +285,20 @@ class ManufactureWorkflowOperation
         return $this->assistant->crud->retriever("manufacture_workflow_operations","id",$sql,$sql_data,false);
 
     }
+
+    public function is_operation_exist($template_id){
+
+        $sql = " where template_id = :template_id and active != :delete ";
+
+        $sql_data = array(
+            ":template_id" => $template_id,
+            ":delete" => 2,
+        );
+
+        return $this->assistant->crud->retriever("manufacture_workflow_operations","id",$sql,$sql_data,false);
+
+    }
+
 
     public function delete($id){
         $debugger = new Debugger();

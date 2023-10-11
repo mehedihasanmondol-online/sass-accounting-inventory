@@ -16,9 +16,9 @@
                                     <label>Template id</label>
                                     <input class="md-input" name="template_id" value="((template.template_id))">
                                 </div>
-                                <div class="uk-width-medium-10-10">
+                                <div class="uk-width-medium-10-10"  ng-if="manufacture_workflow">
                                     <div class="uk-grid" data-uk-grid-margin="">
-                                        <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Customer" ng-if="manufacture_workflow">
+                                        <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Customer">
                                             <select class="end-user-finder double-selectize-height" name="customer_id" data-default-value="((template.customer_id))">
                                                 <option value="">Customer</option>
                                             </select>

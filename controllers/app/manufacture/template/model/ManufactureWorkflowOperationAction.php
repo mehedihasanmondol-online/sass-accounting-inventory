@@ -17,6 +17,7 @@ trait ManufactureWorkflowOperationActionTrait{
     public $start_date = "";
     public $end_date = "";
     public $status = "";
+    public $comment = "";
 }
 
 class ManufactureWorkflowOperationAction
@@ -49,6 +50,7 @@ class ManufactureWorkflowOperationActionView extends ManufactureWorkflowOperatio
         $this->start_date = "manufacture_workflow_operation_actions.start_date";
         $this->end_date = "manufacture_workflow_operation_actions.end_date";
         $this->status = "manufacture_workflow_operation_actions.status";
+        $this->comment = "manufacture_workflow_operation_actions.comment";
     }
 }
 

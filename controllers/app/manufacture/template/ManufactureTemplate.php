@@ -356,6 +356,9 @@ class ManufactureTemplate
         $this->workflow_start_date = $_REQUEST['workflow_start_date'] ?? $this->workflow_start_date;
         $this->workflow_end_date = $_REQUEST['workflow_end_date'] ?? $this->workflow_end_date;
 
+        if ($this->customer_id){
+            $this->workflow = 1;
+        }
 
         return true;
     }
@@ -503,11 +506,12 @@ class ManufactureTemplate
                 //update template
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("manufacture_templates",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array("workflow_id")),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
                     "condition_data" => array(
                         ":id" => $this->id
                     )
                 ));
+
 
                 ///remove before raw material,finish goods
                 $this->remove_before_items();
@@ -551,6 +555,16 @@ class ManufactureTemplate
         }
         return $this->assistant->crud->retriever("manufacture_templates","id",$sql,$sql_data,false);
 
+    }
+
+    public function update_fields($id,$fields){
+        $sql = "where id = :id ";
+        return $this->assistant->crud->modifier("manufacture_templates",$sql,array(
+            'updates' => $fields,
+            "condition_data" => array(
+                ":id" => $id,
+            )
+        ));
     }
 
     public function delete($id){

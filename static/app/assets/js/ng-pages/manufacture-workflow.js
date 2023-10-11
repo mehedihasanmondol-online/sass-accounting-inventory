@@ -7,7 +7,7 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
     $scope.template_id = $routeParams.template_id || 0;
     Models.get_basic_info($http,$rootScope,function () {
         Models.multiple_script_loader([
-            "static/app/assets/js/custom/gantt_chart.min.js",
+            "static/app/assets/js/custom/gantt_chart.js",
             "static/app/assets/js/pages/plugins_gantt_chart.js",
         ],function () {
             Models.handlebars_resource(function () {
@@ -40,9 +40,11 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                                                     id: action.id,
                                                     start: moment(action.start_date).format("MM/DD/YYYY"),
                                                     end: moment(action.end_date).format("MM/DD/YYYY"),
-                                                    color: "#039BE5",
+                                                    color: action.status == 0 ? "#039BE5" : "#8BC34A",
                                                     user_name: action.admin_name,
-                                                    user_avatar: action.admin_image
+                                                    user_avatar: action.admin_image,
+                                                    status: action.status,
+                                                    comment: action.comment,
                                                 },
                                             ]
                                         });
@@ -67,10 +69,55 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                                     startDate: moment($scope.template.workflow_start_date).format("MM/DD/YYYY"),
                                     endDate: moment($scope.template.workflow_end_date).format("MM/DD/YYYY"),
                                     behavior: {
+                                        clickable:true,
                                         onClick: function (data) {
-                                            console.log("You clicked on an event: "+"\n", data);
+
+                                            Models.confirm_positive(Models.compiler($(".operation-action-status-template").html(),data),
+                                                function (modal) {
+                                                    Models.request_sender($http,"update","update_workflow_action_status",function (response) {
+
+                                                        if (response.status){
+                                                            Models.notify("Status updated");
+                                                            $route.reload();
+                                                        }
+                                                    },[],{
+                                                        data:{
+                                                            id:$(modal.dialog).find("select").attr("data-id"),
+
+                                                        },
+                                                        form_name:$(modal.dialog).find("form")
+                                                    });
+
+                                                },function () {
+
+                                                },{
+                                                    onModalShow:function (modal) {
+                                                        $(modal.dialog).addClass('content-modal');
+                                                        Models.custom_selectize(".action-status-selectize",{
+                                                            options:[
+                                                                {
+                                                                    label:"Done",
+                                                                    value:1,
+                                                                },
+                                                                {
+                                                                    label:"Pending",
+                                                                    value:0,
+                                                                },
+
+                                                            ],
+                                                            onInitialize:function () {
+                                                                this.setValue($(this.$input).attr("data-default-value"));
+                                                            }
+                                                        });
+                                                        Models.init_requirement();
+
+                                                    }
+                                            });
+
+
                                         },
                                         onResize: function (data) {
+                                            console.log(data)
                                             $scope.update_action(data.id,moment(data.start._d).format("YYYY-MM-DD"),moment(data.end._d).format("YYYY-MM-DD"));
 
                                         },
@@ -229,6 +276,9 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                     Models.init_requirement();
 
                 });
+                setTimeout(function () {
+                    altair_uikit.reinitialize_grid_margin();
+                },300);
             }
         });
 
