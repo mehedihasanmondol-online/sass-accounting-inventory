@@ -33,19 +33,18 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
                                     };
                                     
                                     operation.actions.forEach(function (action) {
+                                        Object.assign(action,{
+                                            start: moment(action.start_date).format("MM/DD/YYYY"),
+                                            end: moment(action.end_date).format("MM/DD/YYYY"),
+                                            color: action.status == 0 ? "#039BE5" : "#8BC34A",
+                                            user_name: action.admin_name,
+                                            user_avatar: action.admin_image,
+                                        });
+
                                         gant_item.series.push({
                                             name:action.action_name,
                                             sub_series:[
-                                                {
-                                                    id: action.id,
-                                                    start: moment(action.start_date).format("MM/DD/YYYY"),
-                                                    end: moment(action.end_date).format("MM/DD/YYYY"),
-                                                    color: action.status == 0 ? "#039BE5" : "#8BC34A",
-                                                    user_name: action.admin_name,
-                                                    user_avatar: action.admin_image,
-                                                    status: action.status,
-                                                    comment: action.comment,
-                                                },
+                                                action
                                             ]
                                         });
                                     });
@@ -191,11 +190,44 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
     };
 
     $scope.copy = function(){
-        Models.request_sender($http,"post","manufacture_template_copy",function (response) {
-            Models.notify("Copied");
-            $location.path("manufacture-workflow/"+response.data.id);
+        let output = Models.compiler($(".clone-template").html(),{
+            job_title:$scope.template.job_title,
+            template_id:$scope.template.template_id
+        });
 
-        },["'"+$scope.template_id+"'"]);
+        Models.confirm_positive(output,function (modal) {
+            let other = {
+                data:{
+                    id:$scope.template_id,
+                },
+                form_name:$(modal.dialog).find("form")
+            };
+
+            Models.request_sender($http,"post","manufacture_template_copy",function (response) {
+                if (response.status){
+                    Models.notify("Cloned");
+                    $location.path("manufacture-workflow/"+response.data.id);
+
+                }
+            },[],other);
+        },function () {
+
+        },{
+            onModalShow:function (modal) {
+                $(modal.dialog).addClass('content-modal');
+
+                setTimeout(function () {
+                    altair_uikit.reinitialize_grid_margin();
+                },300);
+                Models.init_requirement();
+            }
+        });
+
+        // Models.request_sender($http,"post","manufacture_template_copy",function (response) {
+        //     Models.notify("Cloned");
+        //     $location.path("manufacture-workflow/"+response.data.id);
+        //
+        // },["'"+$scope.template_id+"'"]);
     };
     $("#page_content").on("click",".operation-delete",function (e) {
         e.stopImmediatePropagation();

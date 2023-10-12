@@ -208,6 +208,11 @@ class ManufactureTemplate
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
+
         $debugger->status = 1;
         return $debugger;
 

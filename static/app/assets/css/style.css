@@ -2212,3 +2212,18 @@ footer li a {
 .lc-report td {
 	border-bottom-width: 5px;
 }
+
+.ganttview-vtheader-series-row:hover .putted-content {
+	display: block !important;
+	visibility: visible !important;
+}
+.ganttview-block .uk-button-dropdown {
+	position: absolute;
+	right: -36px;
+	top: -4px;
+}
+
+.ganttview-block .material-icons.md-icon {
+	color: #212121;
+	background: rgba(0,0,0,.08);
+}

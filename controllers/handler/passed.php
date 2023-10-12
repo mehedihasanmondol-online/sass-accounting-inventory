@@ -734,9 +734,9 @@
             $request_instance = new ManufactureWorkflowOperation();
             return $request_instance->add()->conclusion();
         }
-        function manufacture_template_copy($template_id){
+        function manufacture_template_copy(){
             $request_instance = new ManufactureTemplateCopy();
-            return $request_instance->add($template_id)->conclusion();
+            return $request_instance->add()->conclusion();
         }
 
 

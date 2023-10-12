@@ -40,6 +40,9 @@ class ManufactureWorkflowOperation
 
         if ($items){
             $this->actions = (new ManufactureWorkflowOperationAction($this->assistant->crud->connection))->get_manufacture_workflow_operation_actions($this->id);
+            foreach ($this->actions as $index => $action){
+                $this->actions[$index]['notes'] = $action['notes'] ? explode(",",$action['notes']) : array();
+            }
         }
 
 
@@ -111,6 +114,7 @@ class ManufactureWorkflowOperation
     public function form_item_data_collection(){
 
         $status_list = $_REQUEST['status'] ?? array();
+        $notes = $_REQUEST['note'] ?? array();
         foreach (($_REQUEST['admin_id'] ?? array()) as $index => $admin_id){
             $item = array(
                 "admin_id" => $admin_id,
@@ -118,11 +122,17 @@ class ManufactureWorkflowOperation
                 "start_date" => $_REQUEST['start_date'][$index],
                 "end_date" => $_REQUEST['end_date'][$index],
                 "status" => $status_list[$index] ?? 0,
+                "comment" => '',
+                "notes" => (new ArrayAction())->remove_empty_elements(explode(",",($notes[$index] ?? ''))),
             );
+
+
+            if ($item['notes']){
+                $item['comment'] = array_reverse($item['notes'])[0];
+            }
 
             $this->actions[] = $item;
         }
-
 
     }
 
@@ -138,15 +148,30 @@ class ManufactureWorkflowOperation
     public function save_items(){
 
         $action_instance = new ManufactureWorkflowOperationAction($this->assistant->crud->connection);
+        $action_note_instance = new ManufactureWorkflowOperationActionNote($this->assistant->crud->connection);
         $action_instance->operation_id = $this->id;
+        $current_time = $this->assistant->time->current_time_stamp();
         foreach ($this->actions as $item){
 
             $action_instance->admin_id = $item['admin_id'];
             $action_instance->action_name = $item['action_name'];
             $action_instance->start_date = $item['start_date'];
             $action_instance->end_date = $item['end_date'];
+            $action_instance->comment = $item['comment'];
             $action_instance->status = $item['status'];
             $action_instance->create();
+            $action_instance->id = $action_instance->assistant->crud->last_insert_id();
+
+            if ($item['notes']){
+                foreach ($item['notes'] as $note){
+                    $action_note_instance->action_id = $action_instance->id;
+                    $action_note_instance->note = $note;
+                    $action_note_instance->operation_id = $action_instance->operation_id;
+                    $action_note_instance->time = $current_time;
+                    $action_note_instance->create();
+                }
+
+            }
         }
 
 
@@ -253,6 +278,7 @@ class ManufactureWorkflowOperation
 
                 ///remove before actions
                 (new ManufactureWorkflowOperationAction($this->assistant->crud->connection))->remove_manufacture_workflow_operation_actions($this->id);
+                (new ManufactureWorkflowOperationActionNote($this->assistant->crud->connection))->remove_manufacture_workflow_operation_action_notes($this->id);
 
                 //save items
                 $this->save_items();

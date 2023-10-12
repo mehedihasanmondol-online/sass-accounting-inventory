@@ -11,6 +11,8 @@ class ManufactureTemplateCopy
     public $assistant;
 
     public $template_id = "";
+    public $template_name = "";
+    public $job_template_id = "";
     public $new_template_id = "";
 
     public function __construct($connection = null)
@@ -124,16 +126,60 @@ class ManufactureTemplateCopy
 
     }
 
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            "template_id" => "required",
+            "template_name" => "required",
+            "id" => "required",
+        ];
 
+        $validation = $validation_instance->validate($rules,array(
+            "template_name" => "Job title is required"
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+
+    public function form_data_collection(){
+
+        $this->job_template_id = $_REQUEST['template_id'] ?? $this->template_id;
+        $this->template_id = $_REQUEST['id'] ?? $this->template_id;
+        $this->template_name = $_REQUEST['template_name'] ?? $this->template_name;
+
+        return true;
+    }
     
 
    
 
 
-    public function add($template_id){
-        $this->template_id = $template_id;
+    public function add(){
+        $this->template_id = $_REQUEST['id'];
         $debugger_instance = new Debugger();
         try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+            $template_instance = new ManufactureTemplate($this->assistant->crud->connection);
+            $template_instance->template_id = $this->job_template_id;
+            if($template_instance->is_template_id_exist()){
+                $debugger_instance->add_message('Template id exist');
+            }
+
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;

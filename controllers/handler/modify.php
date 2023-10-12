@@ -666,10 +666,17 @@
             $debugger = new Debugger();
             try{
                 $request_instance = new ManufactureWorkflowOperationAction();
+                $request_instance->update_properties($_REQUEST['id']);
                 $request_instance->update($_REQUEST['id'],array(
                     "status" => $_REQUEST['status'],
                     "comment" => $_REQUEST['comment'],
                 ));
+                $note_instance = new ManufactureWorkflowOperationActionNote($request_instance->assistant->crud->connection);
+                $note_instance->action_id = $_REQUEST['id'];
+                $note_instance->operation_id = $request_instance->operation_id;
+                $note_instance->time = $request_instance->assistant->time->current_time_stamp();
+                $note_instance->note = $_REQUEST['comment'];
+                $note_instance->create();
                 $debugger->status = 1;
             }catch (Exception $exception){
                 $debugger->add_error($exception->getMessage());

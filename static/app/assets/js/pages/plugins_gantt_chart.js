@@ -31,10 +31,34 @@ altair_gantt = {
             $gantt_chart.find('[title]').each(function() {
                 $(this).attr('data-uk-tooltip',"{offset:4}");
                 if ($(this).data('blockData').comment !== ''){
+
+
                     // $(this).append("<span> ("+$(this).data('blockData').comment+")</span>");
 
                 }
-            })
+            });
+
+
+            $gantt_chart.find('.ganttview-vtheader-group').each(function() {
+                let group_element_id = $(this).find(".ganttview-vtheader-group-name").attr("id");
+
+                let i = 0;
+                $(this).find(".ganttview-vtheader-series-row").each(function () {
+                    let action_element = $(".ganttview-block-container."+group_element_id).eq(i);
+                    let action_data = action_element.find('.ganttview-block').data('blockData');
+                    $(this).find(".series-name").after("<span class='putted-content uk-text-small uk-text-muted uk-hidden'>"+action_data.designation+"</span>")
+                    $(this).find(".series-name").after("<span class='putted-content uk-hidden'>"+action_data.user_name+"</span>");
+                    if (action_data.notes.length){
+                        action_element.find('.ganttview-block').append(Models.compiler($(".notes-template").html(),action_data.notes));
+
+                    }
+                    // console.log(action_element)
+                    // console.log(action_data)
+                    i++;
+                });
+
+            });
+
 
         }
     }

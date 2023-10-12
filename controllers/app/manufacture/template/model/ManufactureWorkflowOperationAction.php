@@ -39,8 +39,24 @@ class ManufactureWorkflowOperationActionSchema implements \ModelInterface {
 }
 
 class ManufactureWorkflowOperationActionView extends ManufactureWorkflowOperationAction {
+    public function __construct()
+    {
+        $this->id = "manufacture_workflow_operation_actions.id";
+        $this->operation_id = "manufacture_workflow_operation_actions.operation_id";
+        $this->action_name = "manufacture_workflow_operation_actions.action_name";
+        $this->admin_id = "manufacture_workflow_operation_actions.admin_id";
+        $this->start_date = "manufacture_workflow_operation_actions.start_date";
+        $this->end_date = "manufacture_workflow_operation_actions.end_date";
+    }
+}
+
+
+class ManufactureWorkflowOperationActionListView extends ManufactureWorkflowOperationAction {
     public $admin_name = "profiles.name as admin_name";
     public $admin_image = "profiles.image as admin_image";
+    public $designation = "designation_tag.tag as designation";
+    public $notes = "(select GROUP_CONCAT(manufacture_workflow_operation_action_notes.note) as notes from manufacture_workflow_operation_action_notes where action_id = manufacture_workflow_operation_actions.id group by manufacture_workflow_operation_action_notes.action_id ) as notes";
+
     public function __construct()
     {
         $this->id = "manufacture_workflow_operation_actions.id";
@@ -66,5 +82,6 @@ class ManufactureWorkflowOperationActionCopyView extends ManufactureWorkflowOper
         $this->end_date = "manufacture_workflow_operation_actions.end_date";
     }
 }
+
 
 

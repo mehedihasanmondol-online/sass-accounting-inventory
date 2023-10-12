@@ -73,52 +73,10 @@
                                     <label>Other cost</label>
                                     <input type="text" name="other_cost" class="md-input" value="0">
                                 </div>
-                                <div class="uk-width-medium-7-10 uk-margin-large-top">
+                                <div class="uk-width-medium-10-10 uk-margin-large-top">
                                     <label>Note</label>
                                     <input type="text" name="note" class="md-input">
                                 </div>
-
-                                <!--<div class="uk-width-medium-2-10 uk-margin-large-top">-->
-                                    <!--<label>How many set</label>-->
-                                    <!--<input type="text" name="set_number" class="md-input" value="1">-->
-                                <!--</div>-->
-
-                                <div class="uk-width-medium-3-10 uk-margin-large-top">
-                                    <div class="total uk-margin-small-right">
-                                        <table  class="uk-table">
-                                            <tr>
-                                                <td>Item value:</td>
-                                                <td class="uk-text-right">((calculation.total_raw_material_price)) ((currency))</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Labor cost:</td>
-                                                <td class="uk-text-right">((calculation.labor_cost)) ((currency))</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Transport cost:</td>
-                                                <td class="uk-text-right">((calculation.transport_cost)) ((currency))</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Other cost:</td>
-                                                <td class="uk-text-right">((calculation.other_cost)) ((currency))</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Total cost:</td>
-                                                <td class="uk-text-right">((calculation.grand_total)) ((currency))</td>
-                                            </tr>
-                                            <tr ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
-                                                <td>Pipeline value:</td>
-                                                <td class="uk-text-right">((calculation.total_pipeline_price)) ((currency))</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Finish goods value:</td>
-                                                <td class="uk-text-right">((calculation.total_finish_goods_price)) ((currency))</td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                </div>
-
-
 
                             </div>
 
@@ -130,8 +88,42 @@
                             </div>
 
                         </div>
+                        <div class="uk-width-medium-3-10 uk-margin-large-top">
+                            <div class="total uk-margin-small-right">
+                                <table  class="uk-table">
+                                    <tr>
+                                        <td>Item value:</td>
+                                        <td class="uk-text-right">((calculation.total_raw_material_price)) ((currency))</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Labor cost:</td>
+                                        <td class="uk-text-right">((calculation.labor_cost)) ((currency))</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Transport cost:</td>
+                                        <td class="uk-text-right">((calculation.transport_cost)) ((currency))</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Other cost:</td>
+                                        <td class="uk-text-right">((calculation.other_cost)) ((currency))</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total cost:</td>
+                                        <td class="uk-text-right">((calculation.grand_total)) ((currency))</td>
+                                    </tr>
+                                    <tr ng-if="software_info.required_documents.manufacture.raw_to_pipeline">
+                                        <td>Pipeline value:</td>
+                                        <td class="uk-text-right">((calculation.total_pipeline_price)) ((currency))</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Finish goods value:</td>
+                                        <td class="uk-text-right">((calculation.total_finish_goods_price)) ((currency))</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
 
-                        <div class="uk-width-medium-8-10 uk-margin-top uk-text-right">
+                        <div class="uk-width-medium-8-10 uk-margin-top ">
                             <button class="md-btn md-btn-success" data-button-name="save">Save</button>
                             <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
 
