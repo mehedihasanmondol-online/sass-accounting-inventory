@@ -1077,6 +1077,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function (data) {
 
+                    let page_permission = Models.permission_of_part("dashboard",$rootScope);
+                    if (Models.logged_user_type($rootScope) === 'auditor'){
+                        page_permission = 1;
+                    }
+
+                    $rootScope.page_permission = page_permission;
+                    console.log($rootScope.page_permission);
+                    console.log(Models.logged_user_type($rootScope));
 
                     let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 

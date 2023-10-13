@@ -46,11 +46,11 @@
         </div>
 
     </div>
-    <div ng-if="basic_info.software_info.dashboard_sections.payroll" ng-include="'templates/app/pages/payroll-home.html?version=((AppVersion))'">
+    <div ng-if="basic_info.software_info.dashboard_sections.payroll && page_permission" ng-include="'templates/app/pages/payroll-home.html?version=((AppVersion))'">
 
     </div>
 
-    <div ng-include="'templates/app/pages/document-flow.html?version=((AppVersion))'">
+    <div ng-if="page_permission" ng-include="'templates/app/pages/document-flow.html?version=((AppVersion))'">
 
     </div>
 
