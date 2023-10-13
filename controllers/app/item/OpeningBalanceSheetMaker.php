@@ -17,6 +17,7 @@ class OpeningBalanceSheetMaker extends BranchItem
         "item_id" => "string",
         "branch_item_id" => "string",
         "unit_id" => "string",
+        "selling_price" => "integer",
     );
 
     public function __construct($connection = null)
@@ -61,7 +62,7 @@ class OpeningBalanceSheetMaker extends BranchItem
                     foreach ($items as $item){
                         $row = array();
                         foreach ($this->headers as $key => $value){
-                            $row[] = $item[$key];
+                            $row[] = $item[$key] ?? '';
                         }
                         $wExcel->writeSheetRow($sheet_name, $row);
 

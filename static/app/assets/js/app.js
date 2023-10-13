@@ -1083,8 +1083,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     }
 
                     $rootScope.page_permission = page_permission;
-                    console.log($rootScope.page_permission);
-                    console.log(Models.logged_user_type($rootScope));
 
                     let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 

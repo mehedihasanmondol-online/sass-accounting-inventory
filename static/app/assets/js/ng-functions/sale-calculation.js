@@ -518,7 +518,7 @@ Models.invoice_bill_calculation = function ($rootScope,pos=false,items=[],full_d
         if(pos){
             for (let item_info of items){
                 if (item_info.item_id !== "demo_item"){
-                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,null,true,$scope);
+                    let line_total_calculation = Models.item_line_total_calculation(item_info,$rootScope,null,true);
                     if (full_data){
                         items_for_offline.push(line_total_calculation);
 
