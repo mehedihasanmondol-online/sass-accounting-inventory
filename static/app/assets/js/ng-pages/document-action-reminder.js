@@ -180,6 +180,7 @@ app.register.controller("document_action_reminder",['$scope','$http','$rootScope
                                         label:"All branch",
                                         name:"All branch",
                                         address:"",
+                                        address_view:0,
                                         value:"all",
                                     });
 

@@ -5851,6 +5851,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         },
         render: {
             option: function(data, escape) {
+                data.code = data.code || '';
                 let template = '<div class="option">';
                 template += escape(data.name);
                 if (default_options.address_view){
@@ -5868,6 +5869,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
 
             },
             item: function(data, escape) {
+                data.code = data.code || '';
                 let template = '<div class="item">';
                 template += escape(data.name);
                 if (default_options.address_view){
