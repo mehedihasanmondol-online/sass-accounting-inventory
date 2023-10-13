@@ -45,6 +45,20 @@
                 <label>Template id</label>
                 <input class="md-input" type="text" name="template_id" value="Copy of {{template_id}}" required >
             </div>
+
+            <div class="uk-width-medium-10-10" data-uk-tooltip="" title="Customer">
+                <select class="end-user-finder double-selectize-height" name="customer_id" data-default-value="{{customer_id}}">
+                    <option value="">Customer</option>
+                </select>
+            </div>
+            <div class="uk-width-medium-5-10 parsley-row">
+                <label>Workflow start date</label>
+                <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_start_date" >
+            </div>
+            <div class="uk-width-medium-5-10 parsley-row">
+                <label>Workflow end date</label>
+                <input class="md-input" type="text" data-uk-datepicker="{format:'YYYY-MM-DD'}" name="workflow_end_date">
+            </div>
         </div>
     </form>
 
@@ -64,8 +78,6 @@
     <div class="uk-button-dropdown" data-uk-dropdown="{mode:'hover',pos:'right-top'}" data-uk-tooltip="" title="Notes">
         <i class="material-icons md-icon">comment</i>
         <div class="uk-dropdown">
-            <label>Notes:</label><br>
-            <hr class="md-hr uk-margin-remove"/>
             {{# each this}}
                 {{this}} <br>
 

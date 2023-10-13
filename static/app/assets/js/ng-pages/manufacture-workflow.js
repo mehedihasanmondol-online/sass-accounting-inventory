@@ -192,7 +192,8 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
     $scope.copy = function(){
         let output = Models.compiler($(".clone-template").html(),{
             job_title:$scope.template.job_title,
-            template_id:$scope.template.template_id
+            template_id:$scope.template.template_id,
+            customer_id:$scope.template.customer_id
         });
 
         Models.confirm_positive(output,function (modal) {
@@ -215,6 +216,14 @@ app.register.controller("manufacture_workflow",['$scope','$http','$rootScope','s
         },{
             onModalShow:function (modal) {
                 $(modal.dialog).addClass('content-modal');
+
+                Models.customer_vendor_finder($http,$rootScope,{
+                    key_name:'customer',
+                    user_type:'customer',
+                    element:".user-selector,.end-user-finder",
+                    onInitialize:function (instance) {
+                    }
+                },$scope);
 
                 setTimeout(function () {
                     altair_uikit.reinitialize_grid_margin();

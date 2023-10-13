@@ -14,6 +14,9 @@ class ManufactureTemplateCopy
     public $template_name = "";
     public $job_template_id = "";
     public $new_template_id = "";
+    public $customer_id = "";
+    public $workflow_start_date = "";
+    public $workflow_end_date = "";
 
     public function __construct($connection = null)
     {
@@ -38,7 +41,11 @@ class ManufactureTemplateCopy
                 $this->$key = $instance->$key;
             }
         }
-        $instance->job_title = "Copy of ".$instance->job_title;
+        $instance->job_title = $this->template_name;
+        $instance->template_id = $this->job_template_id;
+        $instance->customer_id = $this->customer_id;
+        $instance->workflow_start_date = $this->workflow_start_date;
+        $instance->workflow_end_date = $this->workflow_end_date;
         $instance->create();
 
         $this->new_template_id = $instance->id;
@@ -132,6 +139,9 @@ class ManufactureTemplateCopy
         $rules = [
             "template_id" => "required",
             "template_name" => "required",
+            "workflow_start_date" => "required|date",
+            "workflow_end_date" => "required|date",
+            "customer_id" => "required",
             "id" => "required",
         ];
 
@@ -154,6 +164,9 @@ class ManufactureTemplateCopy
         $this->job_template_id = $_REQUEST['template_id'] ?? $this->template_id;
         $this->template_id = $_REQUEST['id'] ?? $this->template_id;
         $this->template_name = $_REQUEST['template_name'] ?? $this->template_name;
+        $this->customer_id = $_REQUEST['customer_id'] ?? $this->customer_id;
+        $this->workflow_end_date = $_REQUEST['workflow_end_date'] ?? $this->workflow_end_date;
+        $this->workflow_start_date = $_REQUEST['workflow_start_date'] ?? $this->workflow_start_date;
 
         return true;
     }

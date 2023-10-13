@@ -1665,7 +1665,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     targets:2,
                                     render:function (data,m,row_data) {
 
-                                        return Number(data) ? "<a href='manufacture-workflow/"+row_data.id+"'>Manage</a>" : "<a href='edit-manufacture-template/"+row_data.id+"'>N/A</a>";
+                                        return Number(data) ? "<a href='manufacture-workflow/"+row_data.id+"'>Goto workflow</a>" : "<a href='edit-manufacture-template/"+row_data.id+"'>N/A</a>";
                                     },
                                     orderable:false
                                 },);
