@@ -48,10 +48,15 @@
                                             <label for="user_name">Name</label>
                                             <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
                                         </div>
-                                        <div class="uk-width-medium-1-2 uk-hidden">
+                                        <div class="uk-width-medium-1-2" ng-if="admin_id_update_permission">
                                             <label for="member_id">Member id</label>
                                             <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
                                         </div>
+                                        <div class="uk-width-medium-1-2 uk-hidden" ng-if="admin_id_update_permission">
+                                            <label for="member_id">Member id</label>
+                                            <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
+                                        </div>
+
                                         <div class="uk-width-medium-1-2">
                                             <label for="mobile">Mobile</label>
                                             <input class="md-input" type="tel" name="mobile" required id="mobile" value="((user.mobile))">

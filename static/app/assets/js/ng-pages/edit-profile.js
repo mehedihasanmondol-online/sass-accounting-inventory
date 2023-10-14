@@ -18,6 +18,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                         $scope.ditribution_switch = Models.software_setting_by_key("distribution",$rootScope);
                         $scope.payroll = Models.software_setting_by_key("payroll",$rootScope);
 
+
+
                         $scope.branch_access_init = function(estimate_branches,permitted_branches,call_back=function () {}){
                             $scope.permission_branches = estimate_branches;
                             $timeout(function () {
@@ -80,6 +82,15 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             if (Models.id_type_name(data.user_id,$rootScope) === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')){
                                 $scope.distributor_switch = 1;
+                            }
+
+                            $scope.admin_id_update_permission = Models.permission_of_part("admin_id_update",$rootScope);
+
+                            if ($scope.controller_type != 'admin'){
+                                $scope.admin_id_update_permission = 0;
+                            }
+                            if ($rootScope.basic_info.logged_user_id === $scope.user.user_id){
+                                $scope.admin_id_update_permission = 0;
                             }
                             
                             

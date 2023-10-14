@@ -43,6 +43,13 @@ class PageComponent
                 "parent_id" => 0,
                 "label" => "chart_of_accounts_settings"
             ),
+            array(
+                "name" => "Admin id update",
+                "id" => 6,
+                "parent_id" => 0,
+                "label" => "admin_id_update"
+            ),
+
 
 
 

@@ -585,11 +585,18 @@ class Admin extends Profile
             if ($email_exist){
                 $debugger_instance->add_message("Email already used");
             }
+            
 
             $mobile_exist = parent::is_mobile_exist();
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
             }
+            
+            $member_id_exist = parent::is_member_id_exist();
+            if ($member_id_exist){
+                $debugger_instance->add_message("Member id already used");
+            }
+            
             $image_upload = $this->save_images();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -870,6 +877,7 @@ class Admin extends Profile
         $this->district = $_REQUEST['district'] ?? $this->district;
 
         $this->device_user_id = $_REQUEST['device_user_id'] ?? $this->device_user_id;
+        $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
         $this->shift_id = $_REQUEST['shift'] ?? $this->shift_id;
         $this->institute_id = $_REQUEST['institute_id'] ?? $this->institute_id;
         $this->attendance_start_date = $_REQUEST['attendance_start_date'] ?? $this->attendance_start_date;
