@@ -271,9 +271,9 @@ class Attendance
                         }
                         else{
                             $symbols[] = $event_info['short_name'];
-//                            if ($time_symbol_view) {
-//                                $symbols_with_time[] = $event_info['short_name'];
-//                            }
+                            if ($time_symbol_view) {
+                                $symbols_with_time[] = $event_info['short_name'];
+                            }
                         }
 
                     }
