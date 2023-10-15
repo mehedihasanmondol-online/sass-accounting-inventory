@@ -30,16 +30,10 @@ class ShiftTimeScheduler{
             $shift_instance->update_basic_properties($this->shift_id);
 
             $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes($this->shift_id,$institute_id);
-            $attendance_instance = (new Attendance($this->assistant->crud->connection));
+
             foreach ($institute_users as $user){
                 if ($user['attendance_start_date'] <= $this->date){
-
-
-                    foreach (get_object_vars((new \App\Attendance\Model\Attendance())) as $key => $value){
-                        $attendance_instance->$key = $value;
-                    }
-
-
+                    $attendance_instance = (new Attendance($this->assistant->crud->connection));
                     $attendance_instance->event_date = $shift_instance->with_next_day ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->date." 00:00:00") : $this->date;
                     $searchable_date = $attendance_instance->event_date;
                     $attendance_instance->update_properties($user['user_id'],$this->shift_id,$attendance_instance->event_date,"present");
