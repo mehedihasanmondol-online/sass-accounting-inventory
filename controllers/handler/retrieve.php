@@ -2402,6 +2402,10 @@
         function salary_report($export=false){
             return (new SalaryReport())->get_report($export)->conclusion();
         }
+        function working_hour_report($export=false){
+            return (new WorkingHourReport())->get_report($export)->conclusion();
+        }
+
 
 
 
