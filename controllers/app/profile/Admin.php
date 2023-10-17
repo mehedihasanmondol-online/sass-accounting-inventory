@@ -823,7 +823,7 @@ class Admin extends Profile
         $rules = [
             'name'                  => 'required',
 //            'member_id'             => 'required',
-            'email'                 => 'required|email',
+//            'email'                 => 'required|email',
             'mobile'                => 'required|integer|min:10',
             'designation'           => 'required',
             'password'              => 'required|min:8',
