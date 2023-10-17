@@ -594,7 +594,7 @@ class Admin extends Profile
             
             $member_id_exist = parent::is_member_id_exist();
             if ($member_id_exist){
-                $debugger_instance->add_message("Member id already used");
+                $debugger_instance->add_message("Employee id already used");
             }
             
             $image_upload = $this->save_images();
