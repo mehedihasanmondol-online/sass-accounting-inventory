@@ -8,7 +8,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     $scope.mpo_switch = 0;
     $scope.distributor_switch = 0;
     $scope.reference_id = $routeParams.reference_id || null;
-
+    $scope.member_id = '';
     let controller_type = $routeParams.controller_type;
 
     $scope.page_title = Models.readable_text($routeParams.controller_type || '');
@@ -17,12 +17,14 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
         $scope.controller_type = controller_type;
     }
 
+
     $scope.payroll = 0;
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
             Models.fancy_tree_resource(function () {
                 $scope.$applyAsync(function () {
                     Models.get_basic_info($http, $rootScope, function () {
+
                         if ($scope.controller_type === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')) {
                             $scope.distributor_switch = 1;
                         }
@@ -34,6 +36,13 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                         $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
                         $scope.designation_tag_recommend = Models.designation_tag_recommend($rootScope);
+
+                        $scope.admin_id_update_permission = Models.permission_of_part("admin_id_update",$rootScope);
+
+                        if ($scope.controller_type != 'admin'){
+                            $scope.admin_id_update_permission = 0;
+                        }
+
                         if ($scope.controller_type) {
 
                             if ($scope.controller_type === "admin") {
@@ -113,6 +122,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                             Models.request_sender($http, "get", "controller_enrol_basic_info", function (data) {
 
+
+                                $scope.member_id = data.data.member_id;
                                 if (data.status) {
                                     $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
                                     $scope.permission_parts = Models.tree_maker(data.data.access_page_components);
@@ -137,6 +148,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                                     $scope.branch_access_init(data.data.access_branches,[]);
                                     Models.init_requirement();
+
+                                    altair_uikit.reinitialize_grid_margin();
 
 
                                 }

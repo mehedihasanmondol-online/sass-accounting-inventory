@@ -311,15 +311,19 @@ class Profile
         $result = false;
         $client_instance = new Client();
         $id_maker_instance = new IdMaker($this->assistant->crud->connection);
-        $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+
 
         /// make user id
         $id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
         $this->user_id = $id_maker_instance->generated_id;
 
-        // make member id
-        $member_id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
-        $this->member_id = $member_id_maker_instance->generated_id;
+        if (!$this->member_id){
+            // make member id
+            $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+            $member_id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
+            $this->member_id = $member_id_maker_instance->generated_id;
+
+        }
 
 
         return $this->assistant->crud->creator("profiles",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -470,6 +474,14 @@ class Profile
 
         $debugger->data['access_branches'] = $branch_tree;
         $debugger->data['access_page_components'] = $page_component_instance->get_components();
+
+        $client_instance = new Client();
+        $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+        // make member id
+        $member_id_maker_instance->create($profile_type,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
+        $this->member_id = $member_id_maker_instance->generated_id;
+        $debugger->data['member_id'] = $member_id_maker_instance->generated_id;
+
         $debugger->status = 1;
         return $debugger;
     }

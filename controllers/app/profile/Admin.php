@@ -493,6 +493,11 @@ class Admin extends Profile
                 $debugger_instance->add_message("Email already used");
             }
 
+            $member_id_exist = parent::is_member_id_exist();
+            if ($member_id_exist){
+                $debugger_instance->add_message("Employee id already used");
+            }
+
             $mobile_exist = parent::is_mobile_exist();
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
