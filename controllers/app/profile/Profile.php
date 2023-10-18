@@ -481,6 +481,7 @@ class Profile
         $member_id_maker_instance->create($profile_type,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
         $this->member_id = $member_id_maker_instance->generated_id;
         $debugger->data['member_id'] = $member_id_maker_instance->generated_id;
+        $debugger->data['password'] = (new StringAction())->generateRandomString(8);
 
         $debugger->status = 1;
         return $debugger;

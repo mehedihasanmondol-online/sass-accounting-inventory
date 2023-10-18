@@ -124,6 +124,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
 
                                 $scope.member_id = data.data.member_id;
+                                $scope.password = data.data.password;
                                 if (data.status) {
                                     $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
                                     $scope.permission_parts = Models.tree_maker(data.data.access_page_components);
