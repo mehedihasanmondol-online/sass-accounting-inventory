@@ -106,6 +106,20 @@ class CronReport
                 )
 
             ),
+            array(
+                "name" => 'Duplicate absent fix',
+                "label" => 'duplicate_absent_fix',
+                "icon" => "<i class='material-icons'>add_alarm</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cli-file/fix-files/payroll-duplicate-absent-remove.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "wday" => "*",
+                    "hour" => "*",
+                    "minute" => 0
+                )
+
+            ),
+
 //
 //            array(
 //                "name" => 'Cron test',
