@@ -192,10 +192,11 @@ class Admin extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
         $sql = " left join profiles on profiles.user_id = $this->table_name.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
-         where  (profiles.mobile like :mobile or profiles.name like :name or designation_tag.tag like :designation) and $this->table_name.active != :delete";
+         where  (profiles.mobile like :mobile or profiles.name like :name or profiles.member_id like :member_id or designation_tag.tag like :designation) and $this->table_name.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
+            ":member_id" => "%".$search_keyword."%",
             ":designation" => "%".$search_keyword."%",
             ":delete" => 2,
         );
