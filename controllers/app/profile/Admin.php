@@ -851,6 +851,7 @@ class Admin extends Profile
             'designation'           => 'required',
             'password'              => 'required|min:8',
             'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
+            'device_user_id'  => 'numeric',
         ];
         $rules = array_merge($rules,$update_rules);
 
