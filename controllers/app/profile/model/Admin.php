@@ -32,6 +32,8 @@ trait AdminTrait{
     public $division = "";
     public $district = "";
     public $pay_structure_template_id = "";
+    public $proxy = "";
+    public $proxy_user_id = "";
 }
 class Admin{
     use AdminTrait;
@@ -83,8 +85,18 @@ class AdminView extends Admin {
         $this->division = "$table_name.division";
         $this->district = "$table_name.district";
         $this->pay_structure_template_id = "$table_name.pay_structure_template_id";
+        $this->proxy_user_id = "$table_name.proxy_user_id";
+        $this->proxy = "$table_name.proxy";
 
 
+    }
+}
+
+class AdminPayrollView extends Admin {
+    public function __construct($table_name="admins")
+    {
+        $this->proxy_user_id = "$table_name.proxy_user_id";
+        $this->proxy = "$table_name.proxy";
     }
 }
 
@@ -119,6 +131,7 @@ class AdminListView extends Admin {
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
+        $this->proxy = "admins.proxy";
     }
 }
 class AdminSelectView extends Admin {

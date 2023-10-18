@@ -15,6 +15,7 @@ trait AttendanceLogTrait{
     public $device_sn = "";
     public $device_user_id = "";
     public $time = "";
+    public $proxy_from_user_id = "";
 }
 
 class AttendanceLog{

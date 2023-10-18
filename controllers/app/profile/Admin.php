@@ -136,6 +136,23 @@ class Admin extends Profile
 
         return true;
     }
+
+    public function payroll_update_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminPayrollView($this->table_name));
+        $sql = "
+        
+        where $this->table_name.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+    }
+
     public function admin_document_data($user_id){
         $columns = $this->assistant->crud->columns_by_model(new \App\Admin\Model\AdminDocumentView());
         $sql = "left join profiles on profiles.user_id = admins.user_id 
@@ -884,6 +901,10 @@ class Admin extends Profile
         $this->permission_area_parent = $_REQUEST['permission_area_parent'] ?? $this->permission_area_parent;
         $this->permission_area_ids = $_REQUEST['permission_area'] ?? array();
 
+        $this->proxy = 0;
+        $this->proxy = $_REQUEST['proxy'] ?? $this->proxy;
+        $this->proxy_user_id = $_REQUEST['proxy_user_id'] ?? $this->proxy_user_id;
+
         /// password encripted by md5
         $this->password = md5($this->password);
         if ($this->user_id and !$this->new_password){
@@ -1214,6 +1235,15 @@ class Admin extends Profile
         ));
 
     }
+
+    public function deactivate_proxy_attendance($user_id){
+        return $this->assistant->crud->modifier($this->table_name,"proxy = :proxy where user_id = :user_id",array(
+            ":proxy" => 0,
+            ":user_id" => $user_id,
+        ));
+
+    }
+
     public function pay_structure_update($pay_structure,$user_id){
         return $this->assistant->crud->modifier($this->table_name,"pay_structure_template_id = :pay_structure_template_id where user_id = :user_id",array(
             ":pay_structure_template_id" => $pay_structure,

@@ -268,6 +268,35 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                         element:".distributor-selectize",
                                     });
                                 }
+
+                                if ($scope.payroll){
+                                    Models.controller_finder($http,$rootScope,{
+                                        element:".admin-selectize",
+                                        controller_type:'admin',
+                                        onInitialize:function () {
+
+                                        }
+                                    });
+
+                                    if (Number($scope.user.proxy)){
+                                        $(".proxy-container").removeClass("uk-hidden");
+                                    }
+
+                                    $(".proxy [data-switchery]").change(function () {
+                                        let status = $(this).prop("checked");
+                                        if (status){
+                                            $(".proxy-container").removeClass("uk-hidden");
+                                        }
+                                        else{
+                                            $(".proxy-container").addClass("uk-hidden");
+                                        }
+                                        altair_uikit.reinitialize_grid_margin();
+
+                                    });
+
+                                }
+
+
                                 // console.log($scope.user);
                                 let weekly_calender = null;
                                 let weekly_calender_init = null;

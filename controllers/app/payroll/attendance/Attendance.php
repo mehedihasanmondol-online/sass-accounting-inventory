@@ -17,6 +17,7 @@ class Attendance
     public $method = "";
     public $device_sn = "";
     public $device_user_id = "";
+    public $proxy_from_user_id = "";
 
     public $entry_date = "0000-00-00";
     public $entry_time = "0000-00-00 00:00:00";
@@ -616,6 +617,10 @@ class Attendance
                     $this->assign();
                 }
 
+                if ($this->proxy_from_user_id){
+                    (new Admin($this->assistant->crud->connection))->deactivate_proxy_attendance($this->proxy_from_user_id);
+                }
+
 
             }
 
@@ -664,6 +669,7 @@ class Attendance
         $log_instance->device_sn = $this->device_sn;
         $log_instance->device_user_id = $this->device_user_id;
         $log_instance->user_id = $this->user_id;
+        $log_instance->proxy_from_user_id = $this->proxy_from_user_id;
 
         if (!$log_instance->assigned){
             $log_instance->create();
@@ -768,6 +774,20 @@ class Attendance
 
         $user_institute = (new UserInstitute($this->assistant->crud->connection))->user_institute($this->device_sn,$this->device_user_id);
 
+        $admin_payroll_instance = new Admin($this->assistant->crud->connection);
+        $admin_payroll_instance->payroll_update_properties($user_institute['user_id']);
+        if ($admin_payroll_instance->proxy and $admin_payroll_instance->proxy_user_id){
+            $user_institute_instance = new UserInstitute($this->assistant->crud->connection);
+            $user_institute_instance->update_properties($admin_payroll_instance->proxy_user_id);
+            if ($user_institute_instance->assigned){
+                $this->device_user_id = $user_institute_instance->device_user_id;
+                $this->proxy_from_user_id = $user_institute['user_id'];
+
+                $user_institute = (new UserInstitute($this->assistant->crud->connection))->user_institute($this->device_sn,$this->device_user_id);
+
+            }
+
+        }
         $this->user_id = $user_institute['user_id'] ?? '';
         $this->shift_id = $user_institute['shift_id'] ?? '';
         $this->institute_id = $user_institute['institute_id'] ?? '';
