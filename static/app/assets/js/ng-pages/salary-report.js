@@ -264,6 +264,7 @@ app.register.controller("salary_report",['$scope','$http','$rootScope','service'
                         let options = {
                             type: "designation",
                             class_name: ".designation-chooser",
+                            editable:false
                         };
 
                         Models.tag_chooser($http, $scope, function (element) {

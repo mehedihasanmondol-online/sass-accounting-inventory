@@ -231,6 +231,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                         let options = {
                             type: "designation",
                             class_name: ".designation-chooser",
+                            editable:false
                         };
 
                         Models.tag_chooser($http, $scope, function (element) {
