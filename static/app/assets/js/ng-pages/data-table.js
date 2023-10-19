@@ -2924,7 +2924,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             if (!(Number($routeParams.institute_id) || 0)){
                                 $scope.table_columns_format.push({
                                     label:"institute_name",
-                                    name:"Institute"
+                                    name:"Branch"
                                 },);
                             }
 
