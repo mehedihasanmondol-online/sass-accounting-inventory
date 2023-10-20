@@ -1,0 +1,34 @@
+    <div id="page_content_inner" data-ng-controller="payroll_coverage">
+        <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
+        <div class="md-card">
+            <div class="md-card-content">
+                <form class="coverage-form" data-ng-submit="submit()">
+                    <div class="uk-grid" data-uk-grid-margin>
+                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="Coverage from">
+                            <select class="admin-selectize" name="coverage_from">
+                                <option value="">From</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="Coverage to">
+                            <select class="admin-selectize-2" name="coverage_to">
+                                <option value="">To</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-1">
+                            <button class="md-btn md-btn-primary " data-button-name="save" >Save</button>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="uk-margin-top">
+            <div ng-include="'templates/app/pages/data-table.html?version=((AppVersion))'"></div>
+        </div>
+
+
+    </div>

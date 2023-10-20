@@ -3123,6 +3123,43 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "payroll-coverage"){
+                            $scope.query_data = {};
+                            $scope.page_title = "Coverage";
+                            $scope.collection_name = "coverage";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        return `
+                                            <button data-id="${data.user_id}" class="proxy-disable md-btn md-btn-flat-primary">Deactivate<i class="material-icons">delete</i> </button>
+                                        `;
+                                    },
+                                    orderable:false
+                                },
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"coverage_from",
+                                    name:"From"
+                                },
+                                {
+                                    label:"designation_from",
+                                    name:"Designation"
+                                },
+
+                                {
+                                    label:"coverage_to",
+                                    name:"To"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
 
                         if (Models.logged_user_type($rootScope) === 'auditor'){
                             let index_number = Models.index_number($scope.table_columns_format,'name','Action');
@@ -3798,6 +3835,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     });
 
                                 });
+
+                                container.on("click", ".proxy-disable", function () {
+                                    let id = $(this).attr("data-id");
+                                    Models.request_sender($http,"update","disable_coverage",function (response) {
+                                        if (response.status){
+                                            Models.notify("Deactivated");
+                                        }
+                                        table.draw(false);
+
+
+                                    },["'"+id+"'"]);
+
+                                });
+
                                 container.on("click",".mark-all",function () {
                                     container.find("tbody .add-item-to-branch").addClass("uk-hidden");
                                     container.find("tbody .mark-checkbox").removeClass("uk-hidden");

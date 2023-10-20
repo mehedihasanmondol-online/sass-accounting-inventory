@@ -1224,6 +1224,14 @@
                     ))->data;
                 }
             }
+            elseif ($table_name == "coverage"){
+                $result = array();
+                if ($data_table_request){
+                    $request_instance = new PayrollCoverage();
+                    $result = $request_instance->data_table_format_list(array())->data;
+                }
+            }
+
 
             elseif ($table_name == "system_designers"){
                 $request_instance = new SystemDesigner();

@@ -134,6 +134,18 @@ class AdminListView extends Admin {
         $this->proxy = "admins.proxy";
     }
 }
+class AdminCoverageDataTableView extends Admin {
+    public $coverage_from = "admin_from.name as coverage_from";
+    public $coverage_to = "admin_to.name as coverage_to";
+    public $designation_from = "designation_tag.tag as designation_from";
+
+    public function __construct()
+    {
+        $this->user_id = "admins.user_id";
+        $this->proxy = "admins.proxy";
+    }
+}
+
 class AdminSelectView extends Admin {
 
     public $name = "profiles.name";

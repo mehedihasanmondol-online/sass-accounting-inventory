@@ -686,6 +686,21 @@
 
         }
 
+        function save_coverage(){
+            $request_instance = new PayrollCoverage();
+            return $request_instance->update()->conclusion();
+        }
+
+        function disable_coverage($user_id){
+            $debugger = new Debugger();
+            try{
+                (new Admin())->deactivate_proxy_attendance($user_id);
+                $debugger->status = 1;
+            }catch (Exception $exception){
+                $debugger->add_error($exception->getMessage());
+            }
+            return $debugger->conclusion();
+        }
 
 
 

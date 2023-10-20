@@ -13,6 +13,7 @@ var urls = {
     home3:{"url":"/index","page":"home","controllers":["home","data-table","payroll-home","document-flow"]},
     customer_support:{"url":"/customer-support","page":"customer-support","controllers":['customer-support','customer-home']},
     customer_bulk_push_pull:{"url":"/customer-bulk-push-pull","page":"customer-bulk-push-pull","controllers":["customer-bulk-push-pull","data-table"]},
+    payroll_coverage:{"url":"/payroll-coverage","page":"payroll-coverage","controllers":["payroll-coverage","data-table"]},
     system_notification_settings:{"url":"/system-notification-settings","page":"system-notification-settings"},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
