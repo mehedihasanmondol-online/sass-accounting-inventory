@@ -4849,6 +4849,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         tag:null,
         set_first:false,
         multiple:false,
+        image:false,
         sale_reference:false,
         onChange:function () {
 
@@ -4946,6 +4947,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         if (default_options.designation){
             other.data.designation = default_options.designation;
         }
+        if (default_options.image){
+            other.data.image = default_options.image;
+        }
+
         if (default_options.tag){
             other.data.tag = default_options.tag;
         }
@@ -5090,27 +5095,50 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         },
         render: {
             option: function(data, escape) {
+                data.image = data.image || null;
+
                 let template = '<div class="option">';
-                template += escape(data.name);
-                if (data.designation){
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+
+                if (data.image){
+                    template += '<img class="md-user-image md-list-addon-avatar" style="vertical-align: top" src="'+data.image+'" alt="">' ;
+                    template += '<div class="uk-display-inline-block">' + escape(data.name)+"<br>" ;
+                    if (data.designation){
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                        template += '</span>';
+                    }
+                    template += '</div>';
+                }
+                else{
+                    template += escape(data.name);
+                    if (data.designation){
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted" style="margin-left: 34px">' + escape(data.designation) ;
+                    }
+                    template += '</span>';
                 }
 
-
-                template += '</span>';
                 template += '</div>';
                 return template;
 
             },
             item: function(data, escape) {
+                data.image = data.image || null;
                 let template = '<div class="item">';
-                template += escape(data.name);
-                if (default_options.designation){
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                if (data.image){
+                    template += '<img class="md-user-image md-list-addon-avatar" style="vertical-align: top" src="'+data.image+'" alt="">' ;
+                    template += '<div class="uk-display-inline-block">' + escape(data.name)+"<br>" ;
+                    if (data.designation){
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                        template += '</span>';
+                    }
+                    template += '</div>';
                 }
-
-
-                template += '</span>';
+                else{
+                    template += escape(data.name);
+                    if (data.designation){
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted" style="margin-left: 34px">' + escape(data.designation) ;
+                    }
+                    template += '</span>';
+                }
                 template += '</div>';
                 return template;
             }

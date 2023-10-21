@@ -1649,6 +1649,7 @@
                     "search_keyword" => $keyword,
                     "user_ids" => $_REQUEST['controller_ids'] ?? '',
                     "sale_reference" => $_REQUEST['sale_reference'] ?? false,
+                    "image" => $_REQUEST['image'] ?? false,
                     "profile_type" => $profile_type,
                 ),100,$skip)->conclusion();
             }
@@ -2836,5 +2837,11 @@
             ))->conclusion();
 
         }
+
+        function get_user_shift_name($user_id){
+            return (new Shift())->get_user_shift_name($user_id)->conclusion();
+
+        }
+
 
     }

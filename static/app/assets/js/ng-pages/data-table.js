@@ -3125,14 +3125,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         }
                         else if (page_name === "payroll-coverage"){
                             $scope.query_data = {};
-                            $scope.page_title = "Coverage";
+                            $scope.page_title = "Coverage list";
                             $scope.collection_name = "coverage";
                             $scope.columnDefs = [
                                 {
                                     targets:-1,
                                     render:function (data) {
                                         return `
-                                            <button data-id="${data.user_id}" class="proxy-disable md-btn md-btn-flat-primary">Deactivate<i class="material-icons">delete</i> </button>
+                                            <button data-id="${data.user_id}" class="proxy-disable md-btn md-btn-flat-primary">Cancel<i class="material-icons">delete</i> </button>
                                         `;
                                     },
                                     orderable:false
@@ -3142,7 +3142,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"coverage_from",
-                                    name:"From"
+                                    name:"Assigned"
                                 },
                                 {
                                     label:"designation_from",
@@ -3151,7 +3151,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                                 {
                                     label:"coverage_to",
-                                    name:"To"
+                                    name:"On behalf of"
                                 },
                                 {
                                     label:null,

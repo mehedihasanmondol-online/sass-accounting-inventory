@@ -59,6 +59,21 @@ class Shift
 
     }
 
+    public function get_user_shift_name($user_id){
+        $debugger = new Debugger();
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
+        $user_institute->update_properties($user_id);
+
+        $shift = new Shift($this->assistant->crud->connection);
+        $shift->update_basic_properties($user_institute->shift_id);
+        $debugger->data = $shift->name;
+        if ($debugger->data){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
     public function update_basic_properties($id){
         $columns = $this->assistant->crud->columns_by_model(new App\Shift\Model\ShiftView());
         $sql = "  

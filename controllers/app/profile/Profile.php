@@ -191,6 +191,7 @@ class Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $profile_type = $requirement['profile_type'] ?? '';
         $sale_reference = $requirement['sale_reference'] ?? '';
+        $image = $requirement['image'] ?? '';
         $search_keyword = trim($search_keyword);
         $user_ids = $requirement['user_ids'] ?? '';
         if (gettype($user_ids) != 'array'){
@@ -251,6 +252,10 @@ class Profile
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSaleReferenceSelectizeView());
+        if ($image){
+            $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSaleReferenceSelectizeWithImageView());
+
+        }
         $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
 
         $query_user_ids = array();

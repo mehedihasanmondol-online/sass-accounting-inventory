@@ -4,20 +4,37 @@
             <div class="md-card-content">
                 <form class="coverage-form" data-ng-submit="submit()">
                     <div class="uk-grid" data-uk-grid-margin>
-                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="Coverage from">
+                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="Assigned">
+                            <label>Assigned</label>
                             <select class="admin-selectize" name="coverage_from">
-                                <option value="">From</option>
+                                <option value="">Select</option>
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="Coverage to">
+                        <div class="uk-width-medium-1-2 uk-margin-top" data-uk-tooltip="" title="On behalf of ">
+                            <label>On behalf of</label>
                             <select class="admin-selectize-2" name="coverage_to">
-                                <option value="">To</option>
+                                <option value="">Select </option>
                             </select>
                         </div>
+
+                        <div class="uk-width-medium-1-3 uk-margin-top information">
+                            <span class="uk-text-bold">Branch</span>
+                            <div class="branch">((current_branch_name))</div>
+                        </div>
+                        <div class="uk-width-medium-1-3 uk-margin-top information">
+                            <span class="uk-text-bold">For date</span>
+                            <div class="date">((current_date))</div>
+                        </div>
+                        <div class="uk-width-medium-1-3 uk-margin-top information">
+                            <span class="uk-text-bold">For shift</span>
+                            <div class="shift">((current_shift_name))</div>
+                        </div>
+
+
 
                         <div class="uk-width-medium-1-1">
-                            <button class="md-btn md-btn-primary " data-button-name="save" >Save</button>
+                            <button class="md-btn md-btn-primary " data-button-name="save" >Set on-call duty</button>
                         </div>
 
                     </div>

@@ -93,6 +93,16 @@ class ProfileListSaleReferenceSelectizeView extends Profile {
 
     }
 }
+class ProfileListSaleReferenceSelectizeWithImageView extends ProfileListSaleReferenceSelectizeView {
+
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->image = "profiles.image";
+
+    }
+}
 
 class ProfileListTextMessageView extends Profile {
 
