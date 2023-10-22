@@ -2415,8 +2415,9 @@
             return (new WorkingHourReport())->get_report($export)->conclusion();
         }
 
-
-
+        function coverage_report($export=false){
+            return (new CoverageReport())->get_report($export)->conclusion();
+        }
 
         function purchase_tracking_report($export=false){
             return (new PurchaseTrackingReport())->get_report($export)->conclusion();

@@ -321,6 +321,7 @@ var urls = {
     salary_sheet_report:{"url":"/salary-sheet-report","page":"salary-sheet-report"},
     salary_report:{"url":"/salary-report/:salary_sheet_id?","page":"salary-report"},
     working_hour_report:{"url":"/working-hour-report","page":"working-hour-report"},
+    coverage_report:{"url":"/coverage-report","page":"coverage-report"},
     download_zkt_middleware:{"url":"/zkt-middleware-download","page":"zkt-middleware-download"},
 
     manual_attendance:{"url":"/attendance","page":"attendance"},
