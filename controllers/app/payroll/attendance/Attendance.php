@@ -92,11 +92,13 @@ class Attendance
         $include_event_types = $requirement['include_event_types'] ?? array();
 
         $sql = "left join user_institutes on user_institutes.user_id = attendance.user_id 
+        left join admins on admins.user_id = attendance.user_id 
         left join branches on branches.branch_id = user_institutes.institute_id 
         left join attendance_logs on attendance_logs.user_id = attendance.user_id and attendance_logs.time = attendance.time 
-         where  attendance.active != :delete ";
+         where  attendance.active != :delete and admins.active != :admin_delete ";
         $data = array(
             ":delete" => 2,
+            ":admin_delete" => 2,
         );
 
         if ($user_id){
@@ -391,11 +393,11 @@ class Attendance
             left join branches on branches.branch_id = user_institutes.institute_id 
             left join attendance_logs on attendance_logs.user_id = attendance.user_id and attendance_logs.time = attendance.time 
             left join calendar on calendar.id = attendance.reference  
-           where  attendance.id > :initial
+           where  admins.active != :delete
          ";
 
         $data = array(
-            ":initial" => 0
+            ":delete" => 2
         );
 
         if ($event_type){

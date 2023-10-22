@@ -17,6 +17,7 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     $scope.referrer_switch = 0;
     $scope.customize_permission = 0;
     $scope.reference_id = $routeParams.reference_id || null;
+    $scope.institute_id = $routeParams.institute_id || null;
     $scope.reference_url_text = $scope.reference_id ? '/'+$scope.reference_id : '';
     $scope.all_switch_off = function(){
         $scope.all_switch = 0;
@@ -70,6 +71,10 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     if ($scope.reference_id){
         $scope.query_data.reference_id = $scope.reference_id;
     }
+    if ($scope.institute_id){
+        $scope.query_data.institute_id = $scope.institute_id;
+    }
+
 
 
     Models.get_basic_info($http,$rootScope,function (data) {

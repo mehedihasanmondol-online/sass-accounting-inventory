@@ -35,7 +35,7 @@ var urls = {
     recognition_slip:{"url":"/recognition-slip/:member_id","page":"recognition-slip"},
     edit_profile:{"url":"/edit-profile/:user_id","page":"edit-profile"},
     login_info_helper:{"url":"/login-info-helper","page":"login-info-helper"},
-    controllers:{"url":"/handlers/:controller_type?/:reference_id?","page":"handlers"},
+    controllers:{"url":"/handlers/:controller_type?/:reference_id?/:institute_id?","page":"handlers"},
     add_item:{"url":"/add-item","page":"add-item"},
     sale_representative_location:{"url":"/sale-representative-location","page":"sale-representative-location"},
     admin_location:{"url":"/admin-location","page":"admin-location"},

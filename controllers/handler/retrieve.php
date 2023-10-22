@@ -919,7 +919,8 @@
             if ($table_name == "admins"){
                 $request_instance = new Admin();
                 $result = $request_instance->get_admins(array(
-                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "institute_id" => $query_data['institute_id'] ?? '',
                 ),$limit,$skip)->conclusion();
             }
             elseif ($table_name == "auditors"){

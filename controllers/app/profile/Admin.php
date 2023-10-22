@@ -189,9 +189,11 @@ class Admin extends Profile
     public function get_admins($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $institute_id = $requirement['institute_id'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
         $sql = " left join profiles on profiles.user_id = $this->table_name.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join user_institutes on user_institutes.user_id = admins.user_id 
          where  (profiles.mobile like :mobile or profiles.name like :name or profiles.member_id like :member_id or designation_tag.tag like :designation) and $this->table_name.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
@@ -200,6 +202,11 @@ class Admin extends Profile
             ":designation" => "%".$search_keyword."%",
             ":delete" => 2,
         );
+
+        if ($institute_id){
+            $sql .= " and user_institutes.institute_id = :institute_id ";
+            $data[':institute_id'] = $institute_id;
+        }
 
 
         $logged_user_type = $this->assistant->client->logged_user_type();
@@ -379,7 +386,12 @@ class Admin extends Profile
         $admins = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
 
         $card_pitty_visitor_data = (new ReportAction())->make_peity_visitor_data($admins);
-        $debugger->data = (new DashboardCardMeta("Total employee",$card_pitty_visitor_data->data,$card_pitty_visitor_data->total,"peity_visitors","handlers/admin"))->get_meta();
+        $link = "handlers/admin";
+        if (count($institute_ids) == 1){
+            $link .= '//'.$institute_ids[0];
+        }
+
+        $debugger->data = (new DashboardCardMeta("Total employee",$card_pitty_visitor_data->data,$card_pitty_visitor_data->total,"peity_visitors",$link))->get_meta();
         $debugger->status = 1;
         return $debugger;
 
