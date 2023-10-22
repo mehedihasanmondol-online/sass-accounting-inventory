@@ -2,7 +2,6 @@
 app.register.controller("home",['$scope','$http','$rootScope','service','$location','$route','$timeout',function ($scope,$http,$rootScope,service,$location,$route,$timeout) {
     $scope.loading = true;
     $scope.load_status = 0;
-    $scope.page_permission = 1;
     $scope.customer_home = 0;
     $scope.distributor_home = 0;
     $scope.admin_home = 0;
@@ -10,6 +9,13 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
+
+                let page_permission = Models.permission_of_part("dashboard",$rootScope);
+                if (Models.logged_user_type($rootScope) === 'auditor'){
+                    page_permission = 1;
+                }
+
+                $rootScope.page_permission = page_permission;
 
                 $scope.dashboard_branch_switch_change = function () {
                     Models.init_requirement();
@@ -239,10 +245,8 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
 
                     }
                     else{
-                        let page_permission = Models.permission_of_part("dashboard",$rootScope);
-                        if (Models.logged_user_type($rootScope) === 'auditor'){
-                            page_permission = 1;
-                        }
+
+
                         if (page_permission){
                             $scope.dash_board_request_pending = 1;
                             $scope.finish = 0;
@@ -335,7 +339,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                         else{
                             $scope.loading = 0;
                             $scope.load_status = 1;
-                            $scope.page_permission = 0;
+
 
                             if (Models.logged_user_type($rootScope) === 'customer'){
                                 if (Models.software_setting_by_key("ecommerce",$rootScope)){

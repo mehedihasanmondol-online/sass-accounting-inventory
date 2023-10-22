@@ -2,9 +2,6 @@
 app.register.controller("payroll_home",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.loading = true;
     $scope.load_status = 0;
-    $scope.page_permission = 1;
-
-
     $scope.quick_links = [
         // {
         //     name:"Employees",
