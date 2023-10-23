@@ -60,9 +60,9 @@ class UserInstitute
             ";
         
         $sql = "$join_sql 
-         where user_institutes.id > :initial  ";
+         where admins.active != :delete  ";
         $data = array(
-            ":initial" => 0
+            ":delete" => 2
         );
 
         if($institute_id){

@@ -129,7 +129,7 @@ class CoverageReport
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
 
-            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportView());
+            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceCoverageReportView());
             $sql = "left join attendance on attendance.user_id = attendance_logs.user_id and attendance_logs.time = attendance.time 
             left join admins on admins.user_id = attendance.user_id 
             left join branches on branches.branch_id = attendance.institute_id 

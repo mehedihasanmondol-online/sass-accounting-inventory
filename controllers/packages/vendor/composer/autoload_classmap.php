@@ -130,6 +130,7 @@ return array(
     'App\\AttendanceLog\\Model\\AttendanceLogTrait' => $baseDir . '/../app/payroll/attendance/model/AttendanceLog.php',
     'App\\AttendanceLog\\Model\\AttendanceLogView' => $baseDir . '/../app/payroll/attendance/model/AttendanceLog.php',
     'App\\Attendance\\Model\\Attendance' => $baseDir . '/../app/payroll/attendance/model/Attendance.php',
+    'App\\Attendance\\Model\\AttendanceCoverageReportView' => $baseDir . '/../app/payroll/attendance/model/Attendance.php',
     'App\\Attendance\\Model\\AttendanceDataTableView' => $baseDir . '/../app/payroll/attendance/model/Attendance.php',
     'App\\Attendance\\Model\\AttendanceReportView' => $baseDir . '/../app/payroll/attendance/model/Attendance.php',
     'App\\Attendance\\Model\\AttendanceReportWithInOutTimeView' => $baseDir . '/../app/payroll/attendance/model/Attendance.php',

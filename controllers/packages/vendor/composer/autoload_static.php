@@ -545,6 +545,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\AttendanceLog\\Model\\AttendanceLogTrait' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/AttendanceLog.php',
         'App\\AttendanceLog\\Model\\AttendanceLogView' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/AttendanceLog.php',
         'App\\Attendance\\Model\\Attendance' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/Attendance.php',
+        'App\\Attendance\\Model\\AttendanceCoverageReportView' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/Attendance.php',
         'App\\Attendance\\Model\\AttendanceDataTableView' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/Attendance.php',
         'App\\Attendance\\Model\\AttendanceReportView' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/Attendance.php',
         'App\\Attendance\\Model\\AttendanceReportWithInOutTimeView' => __DIR__ . '/../..' . '/../app/payroll/attendance/model/Attendance.php',
