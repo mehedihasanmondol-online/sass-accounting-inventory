@@ -2406,6 +2406,11 @@
         function salary_generate_list($export=false){
             return (new SalaryGenerate())->get_report($export)->conclusion();
         }
+
+        function roaster_duty_list($export=false){
+            return (new RoasterDutyPlan())->get_report($export)->conclusion();
+        }
+
         function salary_sheet_report($export=false){
             return (new SalarySheet())->get_report($export)->conclusion();
         }
