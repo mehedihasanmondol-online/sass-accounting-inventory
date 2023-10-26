@@ -62,6 +62,7 @@ class RoasterDutyPlanView extends RoasterDutyPlan {
 class RoasterDutyPlanReportView extends RoasterDutyPlan {
     public $designation_id = "designation_tag.tag as designation";
     public $name = "profiles.name as user_name";
+    public $member_id = "profiles.member_id as member_id";
     public $plan_generated = "case when roaster_duty_plans.id is null then 0 else 1 end as plan_generated";
 
     public function __construct()

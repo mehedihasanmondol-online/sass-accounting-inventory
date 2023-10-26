@@ -4310,7 +4310,8 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
             start_field.val('');
             end_field.val('');
             if (value !== ""){
-                let filter = Models.filter_in_array(date_options,{value:value});
+                let filter = Models.filter_in_array(Models.get_list_from_selectize(this),{value:value});
+
                 if (filter){
                     start_field.val(filter.start_date);
                     end_field.val(filter.end_date);

@@ -2803,6 +2803,13 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function get_weeks(){
+            $debugger = new Debugger();
+            $debugger->data = (new Time())->get_current_years_weeks_data();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
         function calendar_events($calendar_type,$source_id,$start_date,$end_date,$not_auto_generated=0){

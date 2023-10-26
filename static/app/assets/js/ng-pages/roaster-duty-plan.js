@@ -195,53 +195,108 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                 };
 
 
+                Models.request_sender($http,"get","admin_dates",function (response) {
+                    if (response.status) {
+                        $scope.date_range_start_date = response.data.start_date;
+                        $scope.date_range_end_date = response.data.end_date;
+                    }
+
+                    Models.date_type_selectize();
+
+                    Models.date_shortcut_of_report(function (instance) {
+                        Models.request_sender($http,"get","get_weeks",function (response) {
+                            if (response.status){
+                                response.data.forEach(function (item) {
+                                    item.label = item.week_number + " week";
+                                    item.value = item.week_number + " week";
+                                    instance.addOption(item);
+                                });
+                                instance.setValue(moment().format('W')+" week")
+
+
+                            }
+                            Models.branch_finder($http,$rootScope,{
+                                element:".report-branch-selectize",
+                                onInitialize:function (instance) {
+                                    instance.addOption({
+                                        label:"All branch",
+                                        name:"All branch",
+                                        address:"",
+                                        value:"",
+                                    });
+
+                                    if (!$scope.salary_sheet_id){
+                                        instance.setValue(Models.logged_branch_id($rootScope));
+                                    }
+                                    else{
+                                        instance.setValue("");
+                                    }
+
+                                    $scope.update_report();
+                                }
+                            });
+                        });
+
+
+
+
+
+
+
+
+
+                    },{
+                        start_date:response.data.start_date,
+                        end_date:response.data.end_date,
+                        default_value:'Today'
+                    });
+
+                    Models.controller_finder($http,$rootScope,{
+                        element:".admin-selectize",
+                        controller_type:'admin',
+                        onInitialize:function () {
+
+                        }
+                    });
+
+                    let options = {
+                        type: "designation",
+                        class_name: ".designation-chooser",
+                    };
+
+                    Models.tag_chooser($http, $scope, function (element) {
+                    }, options);
+
+                    Models.custom_selectize(".status-selectize",{
+                        options:[
+                            {
+                                label:"Pending",
+                                value:"pending",
+                            },
+                            {
+                                label:"Done",
+                                value:"done",
+                            },
+
+                        ],
+                        onInitialize:function () {
+                            // this.setValue('pending');
+                        }
+                    });
+                    Models.init_requirement();
+
+                    $timeout(function () {
+                        altair_uikit.reinitialize_grid_margin();
+
+
+                    });
+
+
+
+
+                });
+
                 Models.date_type_selectize();
-
-                Models.controller_finder($http,$rootScope,{
-                    element:".admin-selectize",
-                    controller_type:'admin',
-                    onInitialize:function () {
-
-                    }
-                });
-
-                let options = {
-                    type: "designation",
-                    class_name: ".designation-chooser",
-                };
-
-                Models.tag_chooser($http, $scope, function (element) {
-                }, options);
-
-                Models.custom_selectize(".status-selectize",{
-                    options:[
-                        {
-                            label:"Pending",
-                            value:"pending",
-                        },
-                        {
-                            label:"Done",
-                            value:"done",
-                        },
-
-                    ],
-                    onInitialize:function () {
-                        // this.setValue('pending');
-                        $scope.update_report();
-                    }
-                });
-
-
-
-
-
-                Models.init_requirement();
-
-                $timeout(function () {
-                    altair_uikit.reinitialize_grid_margin();
-
-
-                });
 
                 Models.report_content_copier();
 

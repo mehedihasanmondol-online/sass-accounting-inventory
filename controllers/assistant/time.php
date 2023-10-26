@@ -165,6 +165,31 @@ class Time
         return intval($diff);   //rounding days
     }
 
+    function get_current_years_weeks_data(){
+        $weeks = array();
+        $currentYear = date('Y'); // Get the current year
+        $startDate = new DateTime("$currentYear-01-01"); // Start from the beginning of the year
+        $endDate = new DateTime("$currentYear-12-31"); // End at the last day of the year
+
+        $weekNumber = 1;
+
+        while ($startDate <= $endDate) {
+            // Calculate the end of the week
+            $endOfWeek = clone $startDate;
+            $endOfWeek->modify('+6 days');
+
+            $weeks[] = array(
+                "start_date" => $startDate->format('Y-m-d'),
+                "end_date" => $endOfWeek->format('Y-m-d'),
+                "week_number" => $weekNumber,
+            );
+            // Move to the next week
+            $startDate->modify('+1 week');
+            $weekNumber++;
+        }
+        return $weeks;
+    }
+
 
 
 }

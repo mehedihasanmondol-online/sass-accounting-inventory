@@ -17,7 +17,12 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
 
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                                <option value="">Branch</option>
+                            </select>
+                        </div>
                         <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Admin">
                             <select class="admin-selectize " name="receiver_id">
                                 <option value="">Admin</option>
@@ -40,11 +45,37 @@
                                 <option value="">Status</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom">
+                            <label>Employee ID</label>
+                            <input class="md-input" name="member_id">
+                        </div>
 
+
+                        <div class="uk-width-medium-1-1"></div>
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+                            <select class="date-shortcut-selectize " name="time_frame" >
+                                <option value="">Shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>To</label>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
 
                         <div class="uk-width-medium-1-4">
                             <button class="md-btn md-btn-primary">Update report</button>
-                            <button type="button" class="md-btn md-btn-warning salary-generate-button" data-ng-click="salary_generate()">Generate</button>
+                            <button type="button" class="md-btn md-btn-warning salary-generate-button" data-ng-click="salary_generate()">Save all</button>
                         </div>
 
 
@@ -89,10 +120,10 @@
                                             <input type="checkbox" class="not-allow-offline" data-md-icheck value="1" />
                                         </span>
 
-                                        Mark</th>
-                                    <th>Admin</th>
-                                    <th>Designation</th>
-                                    <th>Status</th>
+                                        Status</th>
+                                    <th>Admin
+
+                                    </th>
 
                                     <th>Sunday</th>
                                     <th>Monday</th>
@@ -101,6 +132,7 @@
                                     <th>Thursday</th>
                                     <th>Friday</th>
                                     <th>Saturday</th>
+                                    <th>Action</th>
 
 
                                 </tr>
@@ -153,10 +185,6 @@
             </span>
             {{/ifCond}}
 
-            </td>
-        <td>{{user_name}}</td>
-        <td>{{designation}}</td>
-        <td>
             {{#ifCond plan_generated '==' 1}}
             <span class="uk-badge uk-badge-success">Done</span>
             {{/ifCond}}
@@ -164,42 +192,54 @@
             {{#ifCond plan_generated '==' 0}}
             <span class="uk-badge uk-badge-default">Not set</span>
             {{/ifCond}}
+
+            </td>
+        <td>{{user_name}}
+            <span class="uk-display-block uk-text-small uk-text-muted">
+                {{member_id}} - {{designation}}
+            </span>
+
         </td>
-        <td>
+
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
+            <select class="shift-selectize">
+                <option value="">Shift</option>
+            </select>
+        </td>
+        <td style="min-width: 100px;">
             <select class="shift-selectize">
                 <option value="">Shift</option>
             </select>
         </td>
         <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
+            <i class="material-icons md-icon">save</i>
         </td>
-        <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td>
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
+
 
 
 
