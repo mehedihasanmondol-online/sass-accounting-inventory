@@ -12,16 +12,18 @@ namespace App\RoasterDutyPlan\Model;
 trait RoasterDutyPlanTrait
 {
     public $id = "";
-    public $date_0 = "";
-    public $date_1 = "";
-    public $date_2 = "";
-    public $date_3 = "";
-    public $date_4 = "";
-    public $date_5 = "";
-    public $date_6 = "";
+    public $day_0 = "";
+    public $day_1 = "";
+    public $day_2 = "";
+    public $day_3 = "";
+    public $day_4 = "";
+    public $day_5 = "";
+    public $day_6 = "";
     public $user_id = "";
     public $time = "";
     public $active = "";
+    public $start_date = "";
+    public $end_date = "";
 
 }
 
@@ -49,13 +51,13 @@ class RoasterDutyPlanView extends RoasterDutyPlan {
         $this->id = "roaster_duty_plans.id";
         $this->user_id = "roaster_duty_plans.user_id";
         $this->active = "roaster_duty_plans.active";
-        $this->date_0 = "roaster_duty_plans.date_0";
-        $this->date_1 = "roaster_duty_plans.date_1";
-        $this->date_2 = "roaster_duty_plans.date_2";
-        $this->date_3 = "roaster_duty_plans.date_3";
-        $this->date_4 = "roaster_duty_plans.date_4";
-        $this->date_5 = "roaster_duty_plans.date_5";
-        $this->date_6 = "roaster_duty_plans.date_6";
+        $this->day_0 = "roaster_duty_plans.day_0";
+        $this->day_1 = "roaster_duty_plans.day_1";
+        $this->day_2 = "roaster_duty_plans.day_2";
+        $this->day_3 = "roaster_duty_plans.day_3";
+        $this->day_4 = "roaster_duty_plans.day_4";
+        $this->day_5 = "roaster_duty_plans.day_5";
+        $this->day_6 = "roaster_duty_plans.day_6";
     }
 }
 
@@ -68,15 +70,15 @@ class RoasterDutyPlanReportView extends RoasterDutyPlan {
     public function __construct()
     {
         $this->id = "roaster_duty_plans.id";
-        $this->user_id = "roaster_duty_plans.user_id";
+        $this->user_id = "admins.user_id";
         $this->active = "roaster_duty_plans.active";
-        $this->date_0 = "roaster_duty_plans.date_0";
-        $this->date_1 = "roaster_duty_plans.date_1";
-        $this->date_2 = "roaster_duty_plans.date_2";
-        $this->date_3 = "roaster_duty_plans.date_3";
-        $this->date_4 = "roaster_duty_plans.date_4";
-        $this->date_5 = "roaster_duty_plans.date_5";
-        $this->date_6 = "roaster_duty_plans.date_6";
+        $this->day_0 = "roaster_duty_plans.day_0";
+        $this->day_1 = "roaster_duty_plans.day_1";
+        $this->day_2 = "roaster_duty_plans.day_2";
+        $this->day_3 = "roaster_duty_plans.day_3";
+        $this->day_4 = "roaster_duty_plans.day_4";
+        $this->day_5 = "roaster_duty_plans.day_5";
+        $this->day_6 = "roaster_duty_plans.day_6";
     }
 
 }

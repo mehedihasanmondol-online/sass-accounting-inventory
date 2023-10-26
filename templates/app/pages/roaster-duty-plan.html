@@ -17,9 +17,9 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
+                        <div class="uk-width-medium-1-4 " data-uk-tooltip="" title="Branch">
 
-                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                            <select class="report-branch-selectize double-selectize-height " disabled name="branch_id">
                                 <option value="">Branch</option>
                             </select>
                         </div>
@@ -112,7 +112,7 @@
 
                     <form class="salary-generate-form">
                         <div class="uk-overflow-container">
-                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table">
+                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table uk-margin-large-bottom">
                                 <thead>
                                 <tr>
                                     <th>
@@ -125,20 +125,13 @@
 
                                     </th>
 
-                                    <th>Sunday</th>
-                                    <th>Monday</th>
-                                    <th>Tuesday</th>
-                                    <th>Wednesday</th>
-                                    <th>Thursday</th>
-                                    <th>Friday</th>
-                                    <th>Saturday</th>
-                                    <th>Action</th>
+                                    <th ng-repeat="column in columns">((column.day_name))</th>
 
 
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr class="footer-row total-row">
+                                <tr class="footer-row total-row uk-display-block" style="margin-bottom:100px">
 
                                 </tr>
 
@@ -178,15 +171,14 @@
     {{#each this}}
     <tr class="data-row">
         <td>
-            {{date_range}}
-            {{#ifCond plan_generated '==' 0}}
+
+
             <span class="mark-checkbox">
-                <input type="checkbox" class="not-allow-offline" data-md-icheck value="{{user_id}}" name="admin_user_id[]" />
+                <input type="checkbox" {{#ifCond plan_generated '==' 1}} checked {{/ifCond}} class="not-allow-offline" data-md-icheck value="{{user_id}}" name="user_id[]" />
             </span>
-            {{/ifCond}}
 
             {{#ifCond plan_generated '==' 1}}
-            <span class="uk-badge uk-badge-success">Done</span>
+            <span class="uk-badge uk-badge-success">Set</span>
             {{/ifCond}}
 
             {{#ifCond plan_generated '==' 0}}
@@ -201,44 +193,17 @@
 
         </td>
 
+        {{# each columns}}
         <td style="min-width: 100px;">
-            <select class="shift-selectize">
+            <select class="shift-selectize" name="{{../user_id}}_week_day_{{day}}" {{#if ../plan_generated}} data-default-value="{{get_shift ../this day}}" {{/if}}>
                 <option value="">Shift</option>
             </select>
         </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td style="min-width: 100px;">
-            <select class="shift-selectize">
-                <option value="">Shift</option>
-            </select>
-        </td>
-        <td>
-            <i class="material-icons md-icon">save</i>
-        </td>
+        {{/each}}
+
+        <!--<td>-->
+            <!--<i class="material-icons md-icon">save</i>-->
+        <!--</td>-->
 
 
 

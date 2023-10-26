@@ -739,7 +739,9 @@
             return $request_instance->add()->conclusion();
         }
 
-
+        function roaster_duty_generate(){
+            return (new RoasterDutyPlan())->bulk_generate()->conclusion();
+        }
 
 
 

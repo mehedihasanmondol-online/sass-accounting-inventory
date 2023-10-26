@@ -2040,6 +2040,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ReportPageRequirement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/page-requirement/ReportPageRequirement.php',
         'RequisitionType' => __DIR__ . '/../..' . '/../app/document/RequisitionType.php',
         'RoasterDutyPlan' => __DIR__ . '/../..' . '/../app/payroll/RoasterDutyPlan.php',
+        'RoasterDutyPlanReport' => __DIR__ . '/../..' . '/../app/payroll/RoasterDutyPlanReport.php',
         'Route' => __DIR__ . '/../..' . '/../record/Route.php',
         'RouteHistoryReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/RouteHistoryReport.php',
         'Salary' => __DIR__ . '/../..' . '/../app/payroll/salary/Salary.php',

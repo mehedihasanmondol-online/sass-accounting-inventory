@@ -1625,6 +1625,7 @@ return array(
     'ReportPageRequirement' => $baseDir . '/../app/chart-of-accounts/report/page-requirement/ReportPageRequirement.php',
     'RequisitionType' => $baseDir . '/../app/document/RequisitionType.php',
     'RoasterDutyPlan' => $baseDir . '/../app/payroll/RoasterDutyPlan.php',
+    'RoasterDutyPlanReport' => $baseDir . '/../app/payroll/RoasterDutyPlanReport.php',
     'Route' => $baseDir . '/../record/Route.php',
     'RouteHistoryReport' => $baseDir . '/../app/chart-of-accounts/report/RouteHistoryReport.php',
     'Salary' => $baseDir . '/../app/payroll/salary/Salary.php',

@@ -10,6 +10,10 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
+                Handlebars.registerHelper('get_shift', function(data, day) {
+                    return data["day_"+day] || '';
+                });
+
                 $scope.update_report = function(){
                     $scope.report_switch = 0;
                     let other = {
@@ -24,6 +28,7 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                             $scope.end_date = response.end_date;
                             $scope.report_info = response.report_info;
                             $scope.print_time = response.print_time;
+                            $scope.columns = response.columns;
 
                             $(".mark-all [data-md-icheck]").on('ifChecked', function(event){
 
@@ -62,11 +67,10 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                     });
                                 });
 
-                                Models.custom_selectize(".shift-selectize",{
-                                    onInitialize:function () {
-                                        let instance = this;
-
-                                        Models.request_sender($http,"get","shifts",function (response) {
+                                Models.request_sender($http,"get","shifts",function (response) {
+                                    Models.custom_selectize(".shift-selectize",{
+                                        onInitialize:function () {
+                                            let instance = this;
                                             if (response.data.length){
                                                 response.data.forEach(function (item) {
                                                     item.label = item.name;
@@ -78,13 +82,18 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                                 label:"Day off",
                                                 value:0
                                             });
-                                            // instance.setValue($scope.user.shift_id);
+                                            instance.setValue($(instance.$input).attr("data-default-value"));
 
-                                        },["'"+Models.logged_branch_id($rootScope)+"'"]);
-                                    }
-                                });
+                                        }
+                                    });
 
-                            });
+
+
+                                },["'"+Models.logged_branch_id($rootScope)+"'"]);
+
+
+
+                            },{columns:$scope.columns});
 
                             let table = $(".uk-table").eq(0);
                             if (table.length){
@@ -185,7 +194,7 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                             new FormData($(".salary-generate-form")[0])
                         ]
                     };
-                    Models.request_sender($http,"post","bulk_salary_generate",function (response) {
+                    Models.request_sender($http,"post","roaster_duty_generate",function (response) {
                         if (response.status){
                             Models.add_action(response);
                             $scope.update_report();
@@ -205,7 +214,11 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
 
                     Models.date_shortcut_of_report(function (instance) {
                         Models.request_sender($http,"get","get_weeks",function (response) {
+
                             if (response.status){
+                                instance.setValue("");
+                                instance.clearOptions();
+
                                 response.data.forEach(function (item) {
                                     item.label = item.week_number + " week";
                                     item.value = item.week_number + " week";
@@ -239,12 +252,6 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
 
 
 
-
-
-
-
-
-
                     },{
                         start_date:response.data.start_date,
                         end_date:response.data.end_date,
@@ -270,12 +277,12 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                     Models.custom_selectize(".status-selectize",{
                         options:[
                             {
-                                label:"Pending",
-                                value:"pending",
+                                label:"Not set",
+                                value:"Not set",
                             },
                             {
-                                label:"Done",
-                                value:"done",
+                                label:"Set",
+                                value:"Set",
                             },
 
                         ],
