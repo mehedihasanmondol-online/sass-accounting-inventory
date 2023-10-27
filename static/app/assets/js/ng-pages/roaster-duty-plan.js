@@ -125,6 +125,12 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                                 value:'leave_application'
                                             });
 
+                                            instance.addOption({
+                                                label:"Not assigned",
+                                                value:'not_assigned'
+                                            });
+
+
                                             instance.setValue($(instance.$input).attr("data-default-value"));
 
                                         }

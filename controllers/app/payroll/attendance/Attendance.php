@@ -780,7 +780,7 @@ class Attendance
             $roaster_plan = (new RoasterDutyPlan($this->assistant->crud->connection))->get_roaster_duty($user_institute['user_id'],$this->entry_date);
 
             if ($roaster_plan){
-                $event_types = array("holiday","leave_application");
+                $event_types = array("holiday","leave_application","not_assigned");
 
                 $roaster_shift = 0;
 

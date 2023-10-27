@@ -207,6 +207,11 @@ class RoasterDutyPlanReport
                         $i_date = $this->assistant->time->next_time($i,0,0,"Y-m-d",$item['start_date']." 00:00:00");
                         $debugger->data[$index]['day_'.$i.'_editable'] = $i_date > $current_date ? 1 : 0 ;
                     }
+                    else{
+                        $i_date = $this->assistant->time->next_time($i,0,0,"Y-m-d",$this->start_date." 00:00:00");
+                        $debugger->data[$index]['day_'.$i.''] = $i_date > $current_date ? null : 'not_assigned' ;
+                        $debugger->data[$index]['day_'.$i.'_editable'] = $i_date > $current_date ? 1 : 0 ;
+                    }
 
                 }
 
