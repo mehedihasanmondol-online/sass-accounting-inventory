@@ -121,12 +121,10 @@
                                         </span>
 
                                         Status</th>
-                                    <th>Admin
-
-                                    </th>
+                                    <th>Admin</th>
 
                                     <th ng-repeat="column in columns">((column.day_name))</th>
-
+                                    <th>Action</th>
 
                                 </tr>
                                 </thead>
@@ -158,6 +156,14 @@
     <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
     <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
 </div>
+
+<form class="line-form">
+    <table>
+        <tr>
+
+        </tr>
+    </table>
+</form>
 <script type="column-selector-template" class="columns-template">
     {{#each this}}
     <li style="margin-top: 5px">
@@ -173,17 +179,14 @@
         <td>
 
 
-            <span class="mark-checkbox">
+            <span class="mark-checkbox {{#ifCond plan_generated '==' 1}} disabled {{/ifCond}}">
                 <input type="checkbox" {{#ifCond plan_generated '==' 1}} checked {{/ifCond}} class="not-allow-offline" data-md-icheck value="{{user_id}}" name="user_id[]" />
             </span>
 
-            {{#ifCond plan_generated '==' 1}}
-            <span class="uk-badge uk-badge-success">Set</span>
-            {{/ifCond}}
+            <span class="uk-badge uk-badge-success {{#ifCond plan_generated '==' 0}} uk-hidden {{/ifCond}}">Set</span>
 
-            {{#ifCond plan_generated '==' 0}}
-            <span class="uk-badge uk-badge-default">Not set</span>
-            {{/ifCond}}
+            <span class="uk-badge uk-badge-default {{#ifCond plan_generated '==' 1}} uk-hidden {{/ifCond}}">Not set</span>
+
 
             </td>
         <td>{{user_name}}
@@ -201,9 +204,9 @@
         </td>
         {{/each}}
 
-        <!--<td>-->
-            <!--<i class="material-icons md-icon">save</i>-->
-        <!--</td>-->
+        <td>
+            <i class="material-icons md-icon save-line-button">save</i>
+        </td>
 
 
 

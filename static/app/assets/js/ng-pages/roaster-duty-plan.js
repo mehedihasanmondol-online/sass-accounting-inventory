@@ -67,6 +67,35 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                     });
                                 });
 
+                                $('.save-line-button').each(function () {
+                                    $(this).click(function () {
+
+                                        let that = this;
+                                        $(".line-form tr").html($(this).closest("tr").html());
+
+                                        $(".line-form tr input[data-md-icheck]").prop("checked",true);
+
+                                        let other = {
+                                            form_name:".report-form",
+                                            form_data_objects:[
+                                                new FormData($(".line-form")[0])
+                                            ]
+                                        };
+
+                                        Models.request_sender($http,"post","roaster_duty_generate",function (response) {
+                                            if (response.status){
+                                                Models.add_action(response);
+                                                $(that).closest("tr").find(".uk-badge-success").removeClass("uk-hidden");
+                                                $(that).closest("tr").find(".uk-badge-default").addClass("uk-hidden");
+                                                $(that).closest("tr").find('input[data-md-icheck]').iCheck('check');
+                                                $(that).closest("tr").find('.mark-checkbox').addClass('disabled');
+                                            }
+                                        },[true],other);
+
+                                    });
+                                });
+
+
                                 Models.request_sender($http,"get","shifts",function (response) {
                                     Models.custom_selectize(".shift-selectize",{
                                         onInitialize:function () {

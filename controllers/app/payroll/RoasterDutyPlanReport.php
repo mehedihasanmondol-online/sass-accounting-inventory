@@ -17,6 +17,7 @@ class RoasterDutyPlanReport
     public $branch_id = "";
     public $member_id = "";
     public $status = "";
+    public $time_frame = "";
     public $user_ids = array();
 
     public function __construct($connection = null)
@@ -58,10 +59,11 @@ class RoasterDutyPlanReport
         $this->designation_id = $_REQUEST['designation'] ?? $this->designation_id;
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
-        $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->branch_id = $_REQUEST['branch_id'] ?? $this->assistant->client->logged_branch_id();
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
+        $this->time_frame = $_REQUEST['time_frame'] ?? $this->time_frame;
 
         return true;
     }
@@ -104,7 +106,16 @@ class RoasterDutyPlanReport
             $company_name = $setting_instance->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
-
+            if ($this->branch_id){
+                $branch_instance = new Branch($this->assistant->crud->connection);
+                $branch_instance->update_properties($this->branch_id);
+                $report_info .= "<p>".$string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+                $report_info_array[] = $string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+            }
+            else{
+                $report_info .= "<p>Branch: All";
+                $report_info_array[] = "Branch: All";
+            }
             $profile = new Profile($this->assistant->crud->connection);
             if ($this->receiver_id){
                 $profile->update_properties($this->receiver_id);
@@ -118,6 +129,10 @@ class RoasterDutyPlanReport
                 $report_info .= "<p>Status: ".(new StringAction())->readable_text($this->status);
                 $report_info_array[] = "status: ".(new StringAction())->readable_text($this->status);
             }
+
+            $report_info .= "<p>".$this->time_frame.": ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = $this->time_frame.": ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
 
             $tag_ids = array($this->designation_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
