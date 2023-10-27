@@ -198,9 +198,19 @@ class RoasterDutyPlanReport
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
-//            foreach ($debugger->data as $index => $item){
-//
-//            }
+            $current_date = date("Y-m-d");
+            foreach ($debugger->data as $index => $item){
+
+                for ($i=0; $i <= 6; $i++){
+                    $debugger->data[$index]['day_'.$i.'_editable'] = 1;
+                    if ($item['plan_generated']){
+                        $i_date = $this->assistant->time->next_time($i,0,0,"Y-m-d",$item['start_date']." 00:00:00");
+                        $debugger->data[$index]['day_'.$i.'_editable'] = $i_date > $current_date ? 1 : 0 ;
+                    }
+
+                }
+
+            }
 
             if ($export){
                 $excel_rows = array();

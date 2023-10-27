@@ -14,6 +14,11 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                     return data["day_"+day] || '';
                 });
 
+                Handlebars.registerHelper('is_editable', function(data, day) {
+                    return (data["day_"+day+"_editable"] || 0) ? '' : 'disabled';
+                });
+
+
                 $scope.update_report = function(){
                     $scope.report_switch = 0;
                     let other = {
