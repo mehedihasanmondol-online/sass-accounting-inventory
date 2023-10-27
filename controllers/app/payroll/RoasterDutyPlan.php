@@ -118,7 +118,95 @@ class RoasterDutyPlan
         return $debugger;
 
     }
+    public function save_events(){
+        $debugger = new Debugger();
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
+        $attendance = new Attendance($this->assistant->crud->connection);
+        $calendar_instance = new Calendar($this->assistant->crud->connection);
+        $event_types = array("holiday","leave_application");
+        $event_info = (new CalendarEvent())->event_info('leave_application');
+        $current_time = $this->assistant->time->current_time_stamp();
+        foreach ($this->plans as $index => $plan){
+            $user_institute->update_properties($plan['user_id']);
 
+            if (!$user_institute->assigned){
+                $debugger->add_message('Row '.($index + 1).' shift data not set');
+                return $debugger;
+            }
+
+            $this->assistant->crud->deleter("attendance","where event_date >= :start_date
+             and event_date <= :end_date
+             and user_id = :user_id 
+             and reference = :reference 
+             and event_type in(".$this->assistant->crud->sql_in_maker($event_types).")",
+                array(
+                    ":start_date" => $this->start_date,
+                    ":end_date" => $this->end_date,
+                    ":reference" => 'roaster_plan',
+                    ":user_id" => $this->user_id
+                ));
+
+            $this->assistant->crud->deleter("calendar",
+                "where date(start_time) >= :start_date 
+                and date(end_time) <= :end_date 
+                and source_id = :user_id 
+                and event_type = :event_type
+                and reference_id = :reference_id
+                and type = :type
+                ",
+
+                array(
+                    ":start_date" => $this->start_date,
+                    ":end_date" => $this->end_date,
+                    ":event_type" => 'leave_application',
+                    ":reference_id" => 'roaster_plan',
+                    ":type" => 'admin',
+                    ":user_id" => $this->user_id
+                ));
+
+            foreach ($plan['columns'] as $day => $shift){
+                $line_date = $this->assistant->time->next_time($day,0,0,"Y-m-d",$this->start_date." 00:00:00");
+
+                /// attendance records save
+                if (strlen(array_search($shift,$event_types))){
+
+                    if ($user_institute->assigned){
+                        $attendance->shift_id = $user_institute->shift_id;
+                        $attendance->user_id = $plan['user_id'];
+                        $attendance->entry_date = $line_date;
+                        $attendance->event_date = $line_date;
+                        $attendance->event_type = $shift;
+                        $attendance->time = $current_time;
+                        $attendance->reference = 'roaster_plan';
+                        $attendance->institute_id = $user_institute->institute_id;
+                        $attendance->assign();
+
+
+                    }
+                }
+
+                if ($shift == "leave_application"){
+                    $calendar_instance->title = $event_info['name'];
+                    $calendar_instance->type = 'admin';
+                    $calendar_instance->source_id = $plan['user_id'];
+                    $calendar_instance->event_type = $shift;
+                    $calendar_instance->start_time = $line_date." 00:00:00";
+                    $calendar_instance->end_time = $line_date." 00:00:00";
+                    $calendar_instance->color = $event_info['color'];
+                    $calendar_instance->active = 1;
+
+                    $calendar_instance->reference_id = 'roaster_plan';
+                    $calendar_instance->time = $current_time;
+                    $calendar_instance->create();
+                }
+
+            }
+
+
+        }
+
+        return $debugger;
+    }
 
 
     public function bulk_generate(){
@@ -148,6 +236,12 @@ class RoasterDutyPlan
                 if (!$save->status){
                     $debugger_instance->merge_issues_from_other($save);
                 }
+
+                $save = $this->save_events();
+                if (!$save->status){
+                    $debugger_instance->merge_issues_from_other($save);
+                }
+
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_message("Plan saved");

@@ -76,6 +76,8 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                     $(this).click(function () {
 
                                         let that = this;
+                                        $(".line-form").removeClass('uk-hidden');
+
                                         $(".line-form tr").html($(this).closest("tr").html());
 
                                         $(".line-form tr input[data-md-icheck]").prop("checked",true);
@@ -86,6 +88,8 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                                 new FormData($(".line-form")[0])
                                             ]
                                         };
+
+                                        $(".line-form").addClass('uk-hidden');
 
                                         Models.request_sender($http,"post","roaster_duty_generate",function (response) {
                                             if (response.status){
@@ -114,8 +118,13 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                             }
                                             instance.addOption({
                                                 label:"Day off",
-                                                value:0
+                                                value:'holiday'
                                             });
+                                            instance.addOption({
+                                                label:"Leave",
+                                                value:'leave_application'
+                                            });
+
                                             instance.setValue($(instance.$input).attr("data-default-value"));
 
                                         }
