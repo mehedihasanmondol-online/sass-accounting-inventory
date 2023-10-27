@@ -131,4 +131,11 @@ class UserInstitute
 
     }
 
+    public function set_roaster_duty($status,$user_id){
+        return $this->assistant->crud->modifier('user_institutes',"roaster_duty = :roaster_duty where user_id = :user_id",array(
+            ":roaster_duty" => $status,
+            ":user_id" => $user_id,
+        ));
+
+    }
 }

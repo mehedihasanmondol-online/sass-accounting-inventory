@@ -15,6 +15,7 @@ trait UserInstituteTrait{
     public $institute_id = "";
     public $shift_id = "";
     public $attendance_start_date = "";
+    public $roaster_duty = "";
 }
 
 class UserInstitute{
@@ -43,6 +44,7 @@ class UserInstituteView extends UserInstitute {
        $this->institute_id = "user_institutes.institute_id";
        $this->shift_id = "user_institutes.shift_id";
        $this->attendance_start_date = "user_institutes.attendance_start_date";
+       $this->roaster_duty = "user_institutes.roaster_duty";
 
     }
 }
@@ -56,6 +58,7 @@ class UserInstituteProfileView extends UserInstitute {
        $this->institute_id = "user_institutes.institute_id";
        $this->shift_id = "user_institutes.shift_id";
        $this->attendance_start_date = "user_institutes.attendance_start_date";
+       $this->roaster_duty = "user_institutes.roaster_duty";
 
     }
 }

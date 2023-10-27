@@ -80,6 +80,7 @@ class RoasterDutyPlan
             "Friday",
             "Saturday"
         );
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
         foreach ($this->plans as $index => $plan){
 
             $this->user_id = $plan['user_id'];
@@ -108,6 +109,7 @@ class RoasterDutyPlan
 
             //save plan
             $this->assistant->crud->creator("roaster_duty_plans",$this->assistant->crud->prepare_insert_data($this->model,$this));
+            $user_institute->set_roaster_duty(1,$this->user_id);
 
         }
 
