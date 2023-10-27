@@ -23,6 +23,24 @@ class RoasterDutyPlan
         $this->assistant = new CommonAssistant($connection);
     }
 
+
+    public function get_roaster_duty($user_id,$date){
+        $columns = $this->assistant->crud->columns_by_model(new App\RoasterDutyPlan\Model\RoasterDutyPlanView());
+        $sql = "  
+        where :date >= start_date
+             and :date <= end_date
+             and user_id = user_id
+             ";
+        $data = array(
+            ":date" => $date,
+            ":user_id" => $user_id,
+        );
+
+        return $this->assistant->crud->retriever("roaster_duty_plans",$columns,$sql,$data);
+
+    }
+
+
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();

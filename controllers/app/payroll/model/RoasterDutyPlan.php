@@ -58,6 +58,8 @@ class RoasterDutyPlanView extends RoasterDutyPlan {
         $this->day_4 = "roaster_duty_plans.day_4";
         $this->day_5 = "roaster_duty_plans.day_5";
         $this->day_6 = "roaster_duty_plans.day_6";
+        $this->start_date = "roaster_duty_plans.start_date";
+        $this->end_date = "roaster_duty_plans.end_date";
     }
 }
 

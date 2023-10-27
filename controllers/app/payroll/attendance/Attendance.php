@@ -776,6 +776,35 @@ class Attendance
 
         $user_institute = (new UserInstitute($this->assistant->crud->connection))->user_institute($this->device_sn,$this->device_user_id);
 
+        if ($user_institute['roaster_duty'] == 1){
+            $roaster_plan = (new RoasterDutyPlan($this->assistant->crud->connection))->get_roaster_duty($user_institute['user_id'],$this->entry_date);
+
+            if ($roaster_plan){
+                $event_types = array("holiday","leave_application");
+
+                $roaster_shift = 0;
+
+                for($i=0; $i <= 6 ; $i++){
+                    $expected_date = $this->assistant->time->next_time($i,0,0,"Y-m-d",$roaster_plan['start_date']." 00:00:00");
+
+                    if ($expected_date == $this->entry_date){
+                        $roaster_shift = $roaster_plan['day_'.$i];
+
+
+                        break;
+                    }
+                }
+
+                if (!strlen(array_search($roaster_shift,$event_types)) and $roaster_shift){
+                    $user_institute['shift_id'] = $roaster_shift;
+                }
+
+
+            }
+
+        }
+
+
         $admin_payroll_instance = new Admin($this->assistant->crud->connection);
         $admin_payroll_instance->payroll_update_properties($user_institute['user_id']);
         if ($admin_payroll_instance->proxy and $admin_payroll_instance->proxy_user_id){
