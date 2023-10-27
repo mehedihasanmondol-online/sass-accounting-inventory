@@ -152,6 +152,8 @@ class RoasterDutyPlanReport
 
             $columns = $this->assistant->crud->columns_by_model(new \App\RoasterDutyPlan\Model\RoasterDutyPlanReportView());
             $sql = "
+            left join user_institutes on user_institutes.user_id = admins.user_id 
+            left join shifts on shifts.id = user_institutes.shift_id 
             left join roaster_duty_plans on roaster_duty_plans.user_id = admins.user_id and 
             roaster_duty_plans.start_date = :start_date 
             and roaster_duty_plans.end_date = :end_date 
@@ -185,13 +187,15 @@ class RoasterDutyPlanReport
 
 
             $sql .= " group by admins.id ";
+
+            $sql .= " having shift_assigned = 1 ";
 //
             if ($this->status == "Set"){
-                $sql .= " having plan_generated = :done ";
+                $sql .= " and plan_generated = :done ";
                 $sql_data[':done'] = 1;
             }
             elseif ($this->status == "Not set"){
-                $sql .= " having plan_generated = :done ";
+                $sql .= " and plan_generated = :done ";
                 $sql_data[':done'] = 0;
             }
 
