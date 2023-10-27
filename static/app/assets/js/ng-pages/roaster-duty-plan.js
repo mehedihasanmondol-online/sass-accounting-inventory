@@ -107,6 +107,7 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
 
                                 Models.request_sender($http,"get","shifts",function (response) {
                                     Models.custom_selectize(".shift-selectize",{
+                                        dropDownAnimation:false,
                                         onInitialize:function () {
                                             let instance = this;
                                             if (response.data.length){
