@@ -319,6 +319,7 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                     let options = {
                         type: "designation",
                         class_name: ".designation-chooser",
+                        editable:false
                     };
 
                     Models.tag_chooser($http, $scope, function (element) {
