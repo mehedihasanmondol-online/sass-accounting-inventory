@@ -13,6 +13,7 @@ trait DistrictTrait{
     public $name = "";
     public $bn_name = "";
     public $url = "";
+    public $division_id = "";
 }
 
 class District{

@@ -14,7 +14,7 @@ class Shift
     use \App\Shift\Model\ShiftTrait;
 
     public $times = array();
-
+    public $assigned = 0;
     public function __construct($connection = null)
     {
 
@@ -35,6 +35,12 @@ class Shift
 
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
         }
 
         if (!$result){
@@ -87,10 +93,41 @@ class Shift
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
 
         return true;
 
     }
+
+    public function update_basic_properties_by_name($name){
+        $columns = $this->assistant->crud->columns_by_model(new App\Shift\Model\ShiftView());
+        $sql = "  
+        where shifts.name = :name";
+        $data = array(
+            ":name" => $name,
+        );
+
+        $result = $this->assistant->crud->retriever("shifts",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+        return true;
+
+    }
+
 
 
 

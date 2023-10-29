@@ -12,7 +12,7 @@ class District
     public $assistant;
 
     use \App\District\Model\DistrictTrait;
-
+    public $assigned = 0;
     public function __construct($connection = null)
     {
 
@@ -31,9 +31,40 @@ class District
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
         return true;
 
     }
+    
+    public function update_properties_by_name($name,$division_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\District\Model\DistrictView());
+        $sql = "
+        where districts.name = :name and division_id = :division_id";
+        $data = array(
+            ":name" => $name,
+            ":division_id" => $division_id,
+        );
+
+        $result = $this->assistant->crud->retriever("districts",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+        return true;
+
+    }
+    
 
     public function get_district(){
         return $this->assistant->crud->object_vars_by_model(new \App\District\Model\DistrictView(),$this);

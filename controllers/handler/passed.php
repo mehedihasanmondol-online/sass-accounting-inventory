@@ -236,6 +236,12 @@
 
         }
 
+        function import_admins(){
+            return (new ImportPayrollEmployee())->add()->conclusion();
+
+        }
+
+
 
         function import_chart_of_accounts(){
             return (new ImportAccountsRequirement())->import()->conclusion();

@@ -12,7 +12,7 @@ class Division
     public $assistant;
 
     use \App\Division\Model\DivisionTrait;
-
+    public $assigned = 0;
     public function __construct($connection = null)
     {
 
@@ -31,9 +31,38 @@ class Division
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
         return true;
 
     }
+
+    public function update_properties_by_name($name){
+        $columns = $this->assistant->crud->columns_by_model(new App\Division\Model\DivisionView());
+        $sql = "
+        where divisions.name = :name";
+        $data = array(
+            ":name" => $name,
+        );
+
+        $result = $this->assistant->crud->retriever("divisions",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+        return true;
+
+    }
+
     function divisions(){
         $debugger_instance = new Debugger();
         try{

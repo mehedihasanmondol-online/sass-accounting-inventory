@@ -22,6 +22,8 @@ class Branch
     public $device_serials = "";
     public $shifts = array();
 
+    public $assigned = 0;
+
     public $branch_types = array(
         array(
             "label" => "delivery_center",
@@ -85,6 +87,14 @@ class Branch
             $this->$key = $value;
         }
 
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+
         if (!$result){
             $this->time = $this->assistant->time->current_time_stamp();
         }
@@ -92,6 +102,8 @@ class Branch
             $this->banner_switch = intval($this->banner_switch);
             $this->map_switch = intval($this->map_switch);
         }
+
+
 
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_payroll_property();
@@ -142,6 +154,12 @@ class Branch
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
 
         if ($result){
             $this->banner_switch = intval($this->banner_switch);
@@ -177,6 +195,41 @@ class Branch
             }
 
         }
+        return true;
+
+    }
+
+    public function update_basic_properties_by_code($code,$division="",$district=""){
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
+        $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
+        where branches.code = :code";
+        $data = array(
+            ":code" => $code,
+        );
+
+        if ($division){
+            $sql .= " and branches.division = :division";
+            $data[':division'] = $division;
+        }
+
+        if ($district){
+            $sql .= " and branches.district = :district";
+            $data[':district'] = $district;
+        }
+        
+
+        $result = $this->assistant->crud->retriever("branches",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
         return true;
 
     }

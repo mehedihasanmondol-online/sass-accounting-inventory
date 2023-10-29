@@ -115,6 +115,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 302,
+                "menu_name" => "Import admins",
+                "parent_id" => 1,
+                "link" => "import-admins",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 165,
                 "menu_name" => "Import opening stock",
                 "parent_id" => 1,

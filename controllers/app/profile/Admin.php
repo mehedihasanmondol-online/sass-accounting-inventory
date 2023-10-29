@@ -1229,6 +1229,19 @@ class Admin extends Profile
                         ":user_id" => $user_id
                     )
                 ));
+
+                if ($this->settings->payroll){
+                    $this->assistant->crud->modifier("user_institutes","where user_id = :user_id",array(
+                        "updates" => array(
+                            "device_user_id" => 'xxxxxxxx'
+                        ),
+                        "condition_data" => array(
+                            ":user_id" => $user_id
+                        )
+                    ));
+                }
+
+
                 $transaction->status = 1;
 
 
