@@ -91,7 +91,7 @@ class ImportPayrollEmployee
 
         foreach ($this->users as $index => $user_data){
 
-            $this->mobile_numbers[] = substr($user_data['mobile'],-10);
+            $this->mobile_numbers[] = $user_data['mobile'];
             $this->member_ids[] = $user_data['member_id'];
 
             $not_found_fields = array();
@@ -189,45 +189,37 @@ class ImportPayrollEmployee
         }
         return $debugger;
     }
-    
 
-    public function save_users(){
+    public function duplicate_validation(){
         $debugger = new Debugger();
-        $admin_instance = new Admin($this->assistant->crud->connection);
-        $string_instance = new StringAction();
+        $duplicates = array();
 
-        foreach ($this->users as $index => $item){
-            $_REQUEST['name'] = $item['name'];
-            $_REQUEST['mobile'] = $item['mobile'];
-            $_REQUEST['member_id'] = $item['member_id'];
-            $_REQUEST['device_user_id'] = $item['device_user_id'];
+        foreach(array_count_values($this->mobile_numbers) as $val => $c)
+            if($c > 1) $duplicates[] = $val;
 
-            $_REQUEST['division'] = $item['division'];
-            $_REQUEST['district'] = $item['district'];
-            $_REQUEST['institute_id'] = $item['branch_id'];
-            $_REQUEST['shift'] = $item['shift'];
-            $_REQUEST['designation'] = $item['designation'];
-            $_REQUEST['menu_ids'] = array(282);
-            $_REQUEST['permission_branches'] = array($item['branch_id']);
-
-            $_REQUEST['password'] = $string_instance->password_generator();
-            $_REQUEST['maximum_device_allow'] = 100;
-            $_REQUEST['active'] = 1;
-
-
-            $admin_add = $admin_instance->add();
-            if (!$admin_add->status){
-                $debugger->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';
-                $debugger->merge_issues_from_other($admin_add);
-            }
-
+        if ($duplicates){
+            $debugger->add_message("Mobile number duplicate found (".join(", ",$duplicates).")");
         }
+
+        $duplicates = array();
+
+        foreach(array_count_values($this->member_ids) as $val => $c)
+            if($c > 1) $duplicates[] = $val;
+
+        if ($duplicates){
+            $debugger->add_message("Employee id duplicate found (".join(", ",$duplicates).")");
+        }
+
+
+
 
         if (!$debugger->issue_found()){
             $debugger->status = 1;
         }
         return $debugger;
     }
+    
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -244,10 +236,18 @@ class ImportPayrollEmployee
                 return $debugger_instance;
             }
             $this->file_parse();
+
             $data_set = $this->data_set();
             if (!$data_set->status){
                 $debugger_instance->merge_issues_from_other($data_set);
             }
+
+            $duplicate_validation = $this->duplicate_validation();
+            if (!$duplicate_validation->status){
+                $debugger_instance->merge_issues_from_other($duplicate_validation);
+
+            }
+
             $mobile_validation = $this->mobile_number_validation();
             if (!$mobile_validation->status){
                 $debugger_instance->merge_issues_from_other($mobile_validation);
@@ -260,6 +260,7 @@ class ImportPayrollEmployee
 
             }
 
+
             if (!$this->users){
                 $debugger_instance->add_message("Empty sheet");
             }
@@ -267,22 +268,57 @@ class ImportPayrollEmployee
                 return $debugger_instance;
             }
 
+            $total_done = 0;
 
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-                $this->assistant->crud->connection = $transaction->connection;
-                $save = $this->save_users();
-                if (!$save->status){
-                    $debugger_instance->merge_issues_from_other($save);
-                }
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->add_message('import done');
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
-                }
+            foreach ($this->users as $index => $item){
 
-            },function ($transaction) use(&$debugger_instance){/// on error call back
-                $debugger_instance->add_error($transaction->error);
-            },$this->assistant->crud->connection);
+                new MysqlTransaction(function ($transaction) use(&$debugger_instance,$item,$index,&$total_done){
+                    $this->assistant->crud->connection = $transaction->connection;
+
+                    $_REQUEST['name'] = $item['name'];
+                    $_REQUEST['mobile'] = $item['mobile'];
+                    $_REQUEST['member_id'] = $item['member_id'];
+                    $_REQUEST['device_user_id'] = $item['device_user_id'];
+
+                    $_REQUEST['division'] = $item['division'];
+                    $_REQUEST['district'] = $item['district'];
+                    $_REQUEST['institute_id'] = $item['branch_id'];
+                    $_REQUEST['shift'] = $item['shift'];
+                    $_REQUEST['designation'] = $item['designation'];
+                    $_REQUEST['menu_ids'] = array(282);
+                    $_REQUEST['permission_branches'] = array($item['branch_id']);
+
+                    $_REQUEST['password'] = (new StringAction())->password_generator();
+                    $_REQUEST['maximum_device_allow'] = 100;
+                    $_REQUEST['active'] = 1;
+
+
+                    $admin_add = (new Admin($this->assistant->crud->connection))->add();
+                    if (!$admin_add->status){
+                        $debugger_instance->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';
+                        $debugger_instance->merge_issues_from_other($admin_add);
+                    }
+                    else{
+                        $total_done++;
+                        $transaction->status = 1;
+                    }
+
+
+
+                },function ($transaction) use(&$debugger_instance){/// on error call back
+                    $debugger_instance->add_error($transaction->error);
+                });
+
+            }
+
+            if (!$debugger_instance->issue_found()){
+                $debugger_instance->add_message($total_done . 'Records added');
+                $debugger_instance->add_message('import done');
+                $debugger_instance->status = 1;
+
+            }
+
+
 
 
         }catch (Exception $exception){
