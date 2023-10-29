@@ -20,11 +20,11 @@ app.register.controller("import_admins",['$scope','$http','$rootScope','service'
         $scope.export_sample_sheet = function () {
             let main_domain = Models.main_domain($rootScope);
             let site_protocol = Models.site_protocol($rootScope);
-            let link = site_protocol + "://" + main_domain + "/initializer/import-sheet/items import format.xlsx";
+            let link = site_protocol + "://" + main_domain + "/initializer/import-sheet/Admin enrollment.xlsx";
 
             Models.file_downloader($http,{
                 file_path:link,
-                file_name:"Bank cash import sample "
+                file_name:"Admin import sample "
             },function () {
 
             },true);
