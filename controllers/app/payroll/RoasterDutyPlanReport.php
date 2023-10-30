@@ -186,6 +186,11 @@ class RoasterDutyPlanReport
             }
 
 
+            if ($this->branch_id){
+                $sql .= " and user_institutes.institute_id = :branch_id";
+                $sql_data[':branch_id'] = $this->branch_id;
+            }
+
             $sql .= " group by admins.id ";
 
             $sql .= " having shift_assigned = 1 ";
