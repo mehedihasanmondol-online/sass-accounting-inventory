@@ -65,8 +65,8 @@ class AttendanceReportView extends Attendance {
     }
 }
 class AttendanceReportWithInOutTimeView extends AttendanceReportView {
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
 
 }
 
@@ -77,8 +77,8 @@ class AttendanceDataTableView extends Attendance {
     public $designation = "designation_tag.tag as designation";
     public $mode = "case when attendance_logs.id is null then 'auto' else attendance_logs.method end as mode";
     public $description = "case when calendar.id is null then '' else calendar.title end as description";
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
     public function __construct()
     {
         $this->time = "attendance.time";
@@ -94,8 +94,8 @@ class AttendanceWorkingHourReportView extends Attendance {
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
     public $designation = "designation_tag.tag as designation";
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
     public function __construct()
     {
         $this->time = "attendance.time";
@@ -113,8 +113,8 @@ class AttendanceCoverageReportView extends Attendance {
     public $from_admin_name = "from_admin_profile.name as from_admin_name";
     public $mobile = "profiles.mobile";
     public $designation = "designation_tag.tag as designation";
-    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' ) as in_time";
-    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' ) as out_time";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
     public function __construct()
     {
         $this->time = "attendance.time";
