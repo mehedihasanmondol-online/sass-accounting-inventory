@@ -13,6 +13,7 @@ class ImportRoasterDuty
     public $file = "";
     public $records = array();
     public $member_ids = array();
+    public $branch_ids = array();
     public $weeks = array();
 
     public $days = array();
@@ -94,6 +95,7 @@ class ImportRoasterDuty
         $branch_instance = new Branch($this->assistant->crud->connection);
         $profile_instance = new Profile($this->assistant->crud->connection);
         $shift_instance = new Shift($this->assistant->crud->connection);
+        $user_institute_instance = new UserInstitute($this->assistant->crud->connection);
 
         foreach ($this->records as $index => $record_data){
 
@@ -105,14 +107,32 @@ class ImportRoasterDuty
             $branch_instance->update_basic_properties_by_code($record_data['branch_id'],"","",1);
             if ($branch_instance->assigned){
                 $record_data['branch_id'] = $branch_instance->branch_id;
+                $this->branch_ids[] = $record_data['branch_id'];
             }
             else{
                 $not_found_fields[] = "branch (".$record_data['branch_id'].")";
             }
 
+
+
+
             $profile_instance->update_properties_by_member_id($record_data['user_id'],1);
             if ($profile_instance->assigned){
-                $record_data['user_id'] = $profile_instance->user_id;
+
+                $user_institute_instance->update_properties($profile_instance->user_id);
+                if ($user_institute_instance->assigned){
+                    if ($user_institute_instance->institute_id !== $record_data['branch_id']){
+                        $debugger->add_message($record_data['user_id']." Not found into entered branch");
+                    }
+                    else{
+                        $record_data['user_id'] = $profile_instance->user_id;
+                    }
+                }
+                else{
+                    $debugger->add_message($record_data['user_id'].' not registered any branch');
+                }
+
+
             }
             else{
                 $not_found_fields[] = "employee (".$record_data['user_id'].")";
@@ -148,6 +168,23 @@ class ImportRoasterDuty
             $this->records[$index] = $record_data;
 
         }
+
+        $this->branch_ids = array_unique($this->branch_ids);
+
+        if (!$this->branch_ids){
+            $debugger->add_message("Branch id required");
+        }
+
+        if (count($this->branch_ids) > 1){
+            $debugger->add_message("Only one branch data allow at a time!");
+        }
+        elseif(count($this->branch_ids) == 1){
+            if ($this->assistant->client->logged_branch_id() != $this->branch_ids[0]){
+                $debugger->add_message("Data allow only current logged branch!");
+            }
+        }
+
+
 
         if (!$debugger->issue_found()){
             $debugger->status = 1;
