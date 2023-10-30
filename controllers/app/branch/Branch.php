@@ -199,7 +199,7 @@ class Branch
 
     }
 
-    public function update_basic_properties_by_code($code,$division="",$district=""){
+    public function update_basic_properties_by_code($code,$division="",$district="",$without_delete=0){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
         $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
         where branches.code = :code";
@@ -215,6 +215,11 @@ class Branch
         if ($district){
             $sql .= " and branches.district = :district";
             $data[':district'] = $district;
+        }
+
+        if ($without_delete){
+            $sql .= " and branches.active != :delete";
+            $data[':delete'] = 2;
         }
         
 

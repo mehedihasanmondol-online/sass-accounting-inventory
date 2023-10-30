@@ -23,13 +23,21 @@ class Profile
         $this->model = new App\Profile\Model\Profile();
     }
 
-    public function update_properties_by_member_id($member_id){
+    public function update_properties_by_member_id($member_id,$without_delete=0){
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
         $sql = "
         where profiles.member_id = :member_id ";
-        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+
+        $data = array(
             ":member_id" => $member_id
-        ));
+        );
+
+        if ($without_delete){
+            $sql .= " and profiles.active != :delete";
+            $data[':delete'] = 2;
+        }
+
+        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,$data);
 
         foreach ($result as $key => $value){
             $this->$key = $value;

@@ -24,6 +24,7 @@ var urls = {
     support:{"url":"/support","page":"customer-home"},
     import_items:{"url":"/import-items","page":"import-items"},
     import_admins:{"url":"/import-admins","page":"import-admins"},
+    import_roaster_duty_plan:{"url":"/import-roaster-duty-plans","page":"import-roaster-duty-plans"},
     import_opening_stock:{"url":"/import-opening-stock","page":"import-opening-stock"},
     import_customers:{"url":"/import-customers","page":"import-customers"},
     import_vendors:{"url":"/import-vendors","page":"import-vendors"},

@@ -271,6 +271,11 @@
             return (new ImportOpeningStock())->add()->conclusion();
 
         }
+        function import_roaster_duty_plans(){
+            return (new ImportRoasterDuty())->add()->conclusion();
+
+        }
+
 
 
 

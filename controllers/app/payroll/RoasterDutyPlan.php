@@ -16,6 +16,15 @@ class RoasterDutyPlan
     public $user_ids = array();
     public $plans = array();
 
+    public $days = array(
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    );
 
     public function __construct($connection = null)
     {
@@ -89,15 +98,7 @@ class RoasterDutyPlan
     
     public function save_duty_sheet(){
         $debugger = new Debugger();
-        $days = array(
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday"
-        );
+        $days = $this->days;
         $user_institute = new UserInstitute($this->assistant->crud->connection);
         foreach ($this->plans as $index => $plan){
 

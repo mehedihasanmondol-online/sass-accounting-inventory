@@ -1389,6 +1389,7 @@ return array(
     'ImportNewDBSchema' => $baseDir . '/../system/migration/ImportNewDBSchema.php',
     'ImportOpeningStock' => $baseDir . '/../app/item/ImportOpeningStock.php',
     'ImportPayrollEmployee' => $baseDir . '/../app/profile/ImportPayrollEmployee.php',
+    'ImportRoasterDuty' => $baseDir . '/../app/payroll/ImportRoasterDuty.php',
     'ImportVendor' => $baseDir . '/../app/vendor/ImportVendor.php',
     'InitialAccountHead' => $baseDir . '/../app/chart-of-accounts/InitialAccountHead.php',
     'InstituteDevice' => $baseDir . '/../app/payroll/InstituteDevice.php',

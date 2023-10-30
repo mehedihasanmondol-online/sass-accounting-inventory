@@ -1804,6 +1804,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ImportNewDBSchema' => __DIR__ . '/../..' . '/../system/migration/ImportNewDBSchema.php',
         'ImportOpeningStock' => __DIR__ . '/../..' . '/../app/item/ImportOpeningStock.php',
         'ImportPayrollEmployee' => __DIR__ . '/../..' . '/../app/profile/ImportPayrollEmployee.php',
+        'ImportRoasterDuty' => __DIR__ . '/../..' . '/../app/payroll/ImportRoasterDuty.php',
         'ImportVendor' => __DIR__ . '/../..' . '/../app/vendor/ImportVendor.php',
         'InitialAccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/InitialAccountHead.php',
         'InstituteDevice' => __DIR__ . '/../..' . '/../app/payroll/InstituteDevice.php',
