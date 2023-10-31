@@ -24,7 +24,7 @@ app.register.controller("import_roaster_duty_plans",['$scope','$http','$rootScop
 
             Models.file_downloader($http,{
                 file_path:link,
-                file_name:"Roaster duty plan import sample "
+                file_name:"Roster duty plan import sample "
             },function () {
 
             },true);

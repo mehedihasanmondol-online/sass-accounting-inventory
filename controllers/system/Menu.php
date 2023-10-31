@@ -2239,9 +2239,9 @@ class Menu
             ),
             array(
                 "id" => 301,
-                "menu_name" => "Roaster duty plan",
+                "menu_name" => "Roster duty plan",
                 "parent_id" => 280,
-                "link" => "roaster-duty-plan",
+                "link" => "roster-duty-plan",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
