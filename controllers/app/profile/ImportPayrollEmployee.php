@@ -17,7 +17,9 @@ class ImportPayrollEmployee
 
     public function __construct($connection = null)
     {
+        set_time_limit(0);
         $this->assistant = new CommonAssistant($connection);
+
     }
 
     public function form_data_validation($update_rules=array()){
