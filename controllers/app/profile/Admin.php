@@ -137,6 +137,25 @@ class Admin extends Profile
         return true;
     }
 
+    public function get_admin_access_data($user_id){
+        $debugger = new Debugger();
+        $debugger->data = array(
+            "estimate_branches" => (new Profile($this->assistant->crud->connection))->estimated_access_branch_enrolment_data()->data['access_branches'],
+            "estimate_access_menus" => (new Menu($this->assistant->crud->connection,false))->estimated_access_menus("admin"),
+            "access_menus" => array(),
+            "access_branches" => array(),
+
+        );
+        $access_instance = new Access($this->assistant->crud->connection);
+        $debugger->data['access_menus'] = $access_instance->get_accesses($user_id,"access_menu","admin");
+//        $this->access_page_components = $access_instance->get_accesses($user_id,"permission_part","admin");
+        $debugger->data['access_branches'] = $access_instance->get_accesses($user_id,"permission_branch","admin");
+
+
+        $debugger->status = 1;
+
+        return $debugger;
+    }
     public function payroll_update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminPayrollView($this->table_name));
         $sql = "

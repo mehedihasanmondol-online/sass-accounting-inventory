@@ -2227,3 +2227,9 @@ footer li a {
 	color: #212121;
 	background: rgba(0,0,0,.08);
 }
+.access-report-content .md-card-list-item-content {
+	max-height: inherit !important;
+}
+.access-report-content .md-card-list-item-sender {
+	line-height: 20px !important;
+}

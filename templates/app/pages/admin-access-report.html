@@ -1,0 +1,195 @@
+<div id="page_content_inner" ng-controller="admin_access_report">
+    <h3 class="uk-margin-bottom"> ((page_title))
+        <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <!--<li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>-->
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
+
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                                <option value="">Branch</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Admin">
+                            <select class="admin-selectize " name="receiver_id">
+                                <option value="">Admin</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                <select name="designation" >
+                                    <option value="">Select Designation</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!--<div class="uk-width-medium-1-1"></div>-->
+
+
+                        <div class="uk-width-medium-1-4">
+                            <button class="md-btn md-btn-primary">Update list</button>
+                        </div>
+
+
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch" ng-init="report_content_ready()">
+                <div class="details report-view-table">
+                    <form class="salary-generate-form">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-4-10">
+                                <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                                </div>
+                            </div>
+                            <!--<div class="uk-width-medium-2-10">-->
+                                <!--<div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">-->
+                                    <!--<button type="button" class="md-btn md-btn-small" data-uk-tooltip="" title="Column selector"><i class="material-icons">view_module</i> </button>-->
+                                    <!--<div class="uk-dropdown uk-dropdown-small">-->
+                                        <!--<div class="md-card-content">-->
+                                            <!--<ul class="uk-nav uk-nav-dropdown column-selector-parent">-->
+
+                                            <!--</ul>-->
+                                        <!--</div>-->
+
+                                    <!--</div>-->
+                                <!--</div>-->
+                            <!--</div>-->
+
+                        </div>
+
+
+
+                    </form>
+
+
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+
+
+            <div ng-if="!report_switch"  class="uk-margin-large-top">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="md-card-list-wrapper" ng-if="report_switch" id="mailbox">
+        <div class="access-report-content">
+            <div class="md-card-list">
+                <ul class="users">
+                    <li ng-repeat="row in rows" data-id="((row.user_id))">
+
+                        <span class="md-card-list-item-date">
+                            <i class="material-icons md-icon access-print-button uk-hidden hidden-print">print</i>
+                        </span>
+
+                        <div class="md-card-list-item-avatar-wrapper">
+                            <img data-ng-src="((row.image))" class="md-card-list-item-avatar" alt="((row.name))" />
+                        </div>
+                        <div class="md-card-list-item-sender">
+                            <span class="uk-display-block uk-text-bold">((row.name))</span>
+                            <div>((row.member_id))</div>
+                            <div>((row.designation))</div>
+
+                        </div>
+                        <div class="md-card-list-item-subject">
+                            <div class="md-card-list-item-sender-small">
+                                <span class="uk-display-block uk-text-bold">((row.name))</span>
+                                <div>((row.member_id))</div>
+                                <div>((row.designation))</div>
+                            </div>
+                            <span></span>
+                        </div>
+                        <div class="md-card-list-item-content-wrapper">
+                            <div class="md-card-list-item-content">
+
+                            </div>
+
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="access-content uk-hidden">
+        <h5 class="uk-margin-top">Permission to branch</h5>
+        <div class="access-permission-branches">
+            <ul>
+                <li ng-repeat="parent in permission_branches" id="((parent.id))">
+                    ((parent.name))
+                    <ul>
+                        <li ng-repeat="menu in parent.childes" id="((menu.branch_id))" data-type="((menu.type))"> ((menu.name))</li>
+                    </ul>
+
+                </li>
+            </ul>
+        </div>
+        <hr/>
+        <h5 class="uk-margin-top">Permission to menu</h5>
+        <div class="tree-checkbox access-permission-menus">
+            <ul>
+                <li ng-repeat="item in estimate_access_menus" id="((item.id))">
+                    ((item.menu_name))
+                    <!-- directive: sub-tree -->
+                </li>
+
+            </ul>
+        </div>
+
+
+
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
+<script type="column-selector-template" class="columns-template">
+    {{#each this}}
+    <li style="margin-top: 5px">
+        <input type="checkbox" {{#if status}}checked{{/if}} data-number="{{id}}" id="col_{{id}}" data-md-icheck />
+        <label for="col_{{id}}" class="inline-label">{{name}}</label>
+    </li>
+    {{/each}}
+</script>
+
+<script class="row-template" type="row-template">
+    {{#each this}}
+    <tr class="data-row">
+        <td>{{institute_name}}</td>
+        <td>{{name}}</td>
+        <td>{{designation}}</td>
+        <td>{{shift_name}}</td>
+        <td>{{total_hours}}</td>
+
+    </tr>
+    {{/each}}
+</script>
+

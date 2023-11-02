@@ -3991,6 +3991,12 @@ Models.mailbox_init = function () {
                 expandDependency:"",
             };
             this.script_load(function () {
+                    $mailbox = $('#mailbox'),
+                    $split_view_btn = $('#mailbox_list_split'),
+                    $combined_view_btn = $('#mailbox_list_combined'),
+                    $msg_list = $mailbox.find('.md-card-list'),
+                    anim_duration = 140;
+
                 Object.assign(default_options,options);
                 // altair_helpers.hierarchical_slide();
                 Models.init_requirement();

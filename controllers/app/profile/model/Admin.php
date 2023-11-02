@@ -208,3 +208,18 @@ class AdminDashboardCardView extends Admin {
     public $amount = "1 as amount";
 
 }
+
+class AdminAccessReportView extends Admin {
+    public $institute_name = "branches.name as institute_name";
+    public $shift_name = "shifts.name as shift_name";
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $image = "profiles.image";
+    public $member_id = "profiles.member_id";
+    public $designation_name = "designation_tag.tag as designation";
+    public function __construct()
+    {
+        $this->user_id = "admins.user_id";
+
+    }
+}

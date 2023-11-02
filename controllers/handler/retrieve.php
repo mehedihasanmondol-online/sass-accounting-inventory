@@ -563,6 +563,12 @@
             return $profile_instance->enrol_system_accessible_menu_requirement()->conclusion();
         }
 
+        function get_admin_access_data($user_id){
+            $profile_instance = new Admin();
+            return $profile_instance->get_admin_access_data($user_id)->conclusion();
+        }
+
+
 
         function login(){
             $request_instance = new Login();
@@ -2422,6 +2428,10 @@
         function working_hour_report($export=false){
             return (new WorkingHourReport())->get_report($export)->conclusion();
         }
+        function admin_access_report($export=false){
+            return (new AdminAccessReport())->get_report($export)->conclusion();
+        }
+
 
         function coverage_report($export=false){
             return (new CoverageReport())->get_report($export)->conclusion();
