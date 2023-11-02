@@ -31,11 +31,14 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                                 $scope.print_time = response.print_time;
 
                                 $scope.permission_menu_visible = function(element,permissions){
+                                    let result = false;
                                     let id = $(element).attr("id");
                                     if (Models.filter_in_array(permissions,{value:id})){
                                         $(element).removeClass('uk-hidden');
-
+                                        result = true;
                                     }
+                                    return result;
+
                                 };
 
 
@@ -64,8 +67,11 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                                                 });
 
                                                 $(".access-content .access-permission-branches li").each(function () {
-                                                    $(".access-content").find("#"+$(this).attr("data-type")).removeClass("uk-hidden");
-                                                    $scope.permission_menu_visible(this,response.data.access_branches);
+                                                    if($scope.permission_menu_visible(this,response.data.access_branches)){
+                                                        $(".access-content").find("#"+$(this).attr("data-type")).removeClass("uk-hidden");
+
+                                                    }
+
 
                                                 });
 
