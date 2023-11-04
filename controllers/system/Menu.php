@@ -361,7 +361,7 @@ class Menu
         );
         $list[] = array(
             "id" => 304,
-            "menu_name" => "Admin access report",
+            "menu_name" => "Admin access",
             "parent_id" => 190,
             "link" => "admin-access-report",
             "icon" => "",

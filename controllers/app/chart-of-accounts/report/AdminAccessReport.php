@@ -19,6 +19,8 @@ class AdminAccessReport
     public $user_ids = array();
     public $salary_sheet_id = "";
 
+    public $member_id = "";
+
     public function __construct($connection = null)
     {
 
@@ -57,6 +59,7 @@ class AdminAccessReport
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
+        $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
 
         return true;
     }
@@ -144,6 +147,11 @@ class AdminAccessReport
             if ($this->branch_id){
                 $sql .= " and branches.branch_id = :branch_id";
                 $sql_data[':branch_id'] = $this->branch_id;
+            }
+
+            if ($this->member_id){
+                $sql .= " and profiles.member_id like :member_id";
+                $sql_data[':member_id'] = "%".$this->member_id."%";
             }
 
 //            if ($this->start_date){
