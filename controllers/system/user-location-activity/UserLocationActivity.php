@@ -125,7 +125,8 @@ class UserLocationActivity
             // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
             // Default value দিয়ে দিলাম
 
-            $this->update_properties($this->user_id);
+            $user_id = $_REQUEST['user_id'] ?? $this->assistant->client->logged_user_id();
+            $this->update_properties($user_id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
