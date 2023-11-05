@@ -125,7 +125,7 @@ class UserLocationActivity
             // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
             // Default value দিয়ে দিলাম
 
-            $this->update_properties($this->assistant->client->logged_user_id());
+            $this->update_properties($this->user_id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
@@ -140,8 +140,8 @@ class UserLocationActivity
                 $this->assign();
                 $this->last_day_record_save();
 
-                if($this->assistant->client->logged_user_type() == "admin"){
-                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->assistant->client->logged_user_id());
+                if((new IdInformation())->id_type_name($this->user_id) == "admin"){
+                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id);
 
                 }
 
@@ -188,7 +188,7 @@ class UserLocationActivity
         $this->last_longitude = $_REQUEST['longitude'] ?? $this->last_longitude;
         $this->last_latitude = $_REQUEST['latitude'] ?? $this->last_latitude;
         $this->last_active_time = $this->assistant->time->next_time(0,0,15,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp());
-        $this->user_id = $this->assistant->client->logged_user_id();
+        $this->user_id = $_REQUEST['user_id'] ?? $this->assistant->client->logged_user_id();
         return true;
     }
 
