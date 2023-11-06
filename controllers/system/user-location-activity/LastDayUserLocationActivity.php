@@ -27,6 +27,13 @@ class LastDayUserLocationActivity
     public function get_activities($requirement=array()){
         $debugger = new Debugger();
         $user_id = $requirement['user_id'] ?? '';
+
+
+        
+        if (!$user_id){
+            $debugger->add_message('Admin required');
+            return $debugger;
+        }
         $date_type = $requirement['date_type'] ?? 'current_date';
         $columns = $this->assistant->crud->columns_by_model(new \System\LastDayUserLocationActivity\Model\LastDayUserLocationActivityOnlineView());
         $sql = " left join profiles on profiles.user_id = last_day_user_location_activity.user_id 
