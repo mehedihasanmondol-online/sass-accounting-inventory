@@ -1,6 +1,7 @@
 // store
 app.register.controller("admin_location",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.page_title = "Admin location";
+    $scope.layout_fixing = 0;
     Models.google_map_resource(function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {
@@ -39,7 +40,17 @@ app.register.controller("admin_location",['$scope','$http','$rootScope','service
                                             });
 
                                             $scope.markers.push(current_marker);
-                                        })
+                                        });
+
+                                        if (!$scope.layout_fixing){
+                                            $scope.layout_fixing = 1;
+
+                                            $timeout(function () {
+                                                $scope.filter(false);
+                                            },1000);
+
+                                        }
+
                                     }
                                 },[],{
                                     form_name:".filter-form"

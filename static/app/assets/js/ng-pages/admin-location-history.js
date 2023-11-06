@@ -2,6 +2,8 @@
 app.register.controller("admin_location_history",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.page_title = "Admin location history";
     $scope.report_info = "";
+    $scope.layout_fixing = 0;
+
     Models.google_map_resource(function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {
@@ -52,12 +54,22 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                                 icon:'custom',
                                                 data:{image:response.image,caption:user.caption},
                                                 title:user.last_active_time,
-
-                                                window:Models.compiler($('.marker-window-template').html(),user)
                                             });
 
                                             $scope.markers.push(current_marker);
-                                        })
+                                        });
+
+                                        if (!$scope.layout_fixing){
+                                            $scope.layout_fixing = 1;
+
+                                            $timeout(function () {
+                                                $scope.filter(false);
+                                            },1000);
+
+                                        }
+
+
+
                                     }
                                 },[],{
                                     form_name:".filter-form"
