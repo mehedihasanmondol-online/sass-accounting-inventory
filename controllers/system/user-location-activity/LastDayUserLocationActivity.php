@@ -29,7 +29,7 @@ class LastDayUserLocationActivity
         $user_id = $requirement['user_id'] ?? '';
 
 
-        
+
         if (!$user_id){
             $debugger->add_message('Admin required');
             return $debugger;
