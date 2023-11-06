@@ -771,7 +771,7 @@ class Admin extends Profile
     public function update_last_location($latitude,$longitude,$user_id){
         $this->assistant->crud->modifier("admins","where user_id = :user_id",array(
             "updates" => array(
-                "last_active_time" => $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60),
+                "last_active_time" => $this->assistant->time->next_time(0,0,15,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp()),
                 "last_latitude" => $latitude,
                 "last_longitude" => $longitude,
             ),
