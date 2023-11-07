@@ -142,7 +142,7 @@ class UserLocationActivity
                 $this->last_day_record_save();
 
                 if((new IdInformation())->id_type_name($this->user_id) == "admin"){
-                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id);
+                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id,$this->last_active_time);
 
                 }
 
