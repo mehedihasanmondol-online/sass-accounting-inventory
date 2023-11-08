@@ -53,7 +53,7 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                                     // mailbox_2:false,
                                     // expandDependency: ".item-option",
                                     onExpand:function (element) {
-                                        element.find(".md-card-list-item-content").html("<h4 class=''>Getting access data...</h4>");
+                                        element.find(".access-data").html("<h4 class=''>Getting access data...</h4>");
                                         Models.request_sender($http,"get","get_admin_access_data",function (response) {
                                             $scope.permission_branches = response.data.estimate_branches;
                                             $scope.estimate_access_menus = Models.tree_maker(response.data.estimate_access_menus);
@@ -75,7 +75,7 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
 
                                                 });
 
-                                                element.find(".md-card-list-item-content").html($(".access-content").html());
+                                                element.find(".access-data").html($(".access-content").html());
 
                                                 setTimeout(function() {
                                                     // reinitialize uikit margin

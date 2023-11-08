@@ -220,6 +220,8 @@ class AdminAccessReportView extends Admin {
     public function __construct()
     {
         $this->user_id = "admins.user_id";
+        $this->active = "admins.active";
+        $this->maximum_device_allow = "admins.maximum_device_allow";
 
     }
 }

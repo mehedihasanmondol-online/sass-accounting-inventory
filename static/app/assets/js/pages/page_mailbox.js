@@ -161,6 +161,9 @@ altair_mailbox = {
     toggle_message: function() {
         var options = this;
         $mailbox.on('click', '.md-card-list ul > li '+options.expandDependency, function(e) {
+            if ((e.target.localName || e.target.tagName.toLowerCase()) === 'a'){
+                return;
+            }
             e.preventDefault();
             e.stopImmediatePropagation();
             var menu_element = $(e.target).closest('.md-card-list-item-menu').length;
