@@ -80,6 +80,7 @@ class UserLocationActivity
         return $this->assistant->crud->modifier("user_location_activity","where user_id = :user_id",array(
             "updates" => array(
                 "last_active_time" => $this->last_active_time,
+                "entry_time" => $this->entry_time,
                 "last_latitude" => $this->last_latitude,
                 "last_longitude" => $this->last_longitude,
             ),
@@ -107,6 +108,7 @@ class UserLocationActivity
         $last_day_activity->last_active_time = $this->last_active_time;
         $last_day_activity->last_longitude = $this->last_longitude;
         $last_day_activity->last_latitude = $this->last_latitude;
+        $last_day_activity->entry_time = $this->entry_time;
         $last_day_activity->user_id = $this->user_id;
 
         $last_day_activity->create();
@@ -189,6 +191,7 @@ class UserLocationActivity
         $this->last_longitude = $_REQUEST['longitude'] ?? $this->last_longitude;
         $this->last_latitude = $_REQUEST['latitude'] ?? $this->last_latitude;
         $this->last_active_time = $this->assistant->time->next_time(0,0,15,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp());
+        $this->entry_time = $this->assistant->time->current_time_stamp();
         $this->user_id = $_REQUEST['user_id'] ?? $this->assistant->client->logged_user_id();
         return true;
     }

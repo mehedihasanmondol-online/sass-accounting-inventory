@@ -14,6 +14,7 @@ trait LastDayUserLocationActivityTrait{
     public $last_active_time = "";
     public $last_latitude = "";
     public $last_longitude = "";
+    public $entry_time = "";
 }
 class LastDayUserLocationActivity{
     use LastDayUserLocationActivityTrait;
@@ -48,6 +49,6 @@ class LastDayUserLocationActivityOnlineView extends LastDayUserLocationActivity 
         $this->user_id = "last_day_user_location_activity.user_id";
         $this->last_longitude = "last_day_user_location_activity.last_longitude";
         $this->last_latitude = "last_day_user_location_activity.last_latitude";
-        $this->last_active_time = "last_day_user_location_activity.last_active_time";
+        $this->last_active_time = "last_day_user_location_activity.entry_time as last_active_time";
     }
 }
