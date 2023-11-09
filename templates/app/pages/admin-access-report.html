@@ -64,7 +64,7 @@
                     <form class="salary-generate-form">
                         <div class="uk-grid" data-uk-grid-margin="">
                             <div class="uk-width-medium-4-10">
-                                <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+                                <div class="report-info uk-margin-bottom hidden-print" ng-bind-html="((report_info))">
 
                                 </div>
                             </div>
@@ -139,7 +139,7 @@
                                         <div>
                                             Device permission: ((row.maximum_device_allow))
                                         </div>
-                                        <a href="profile/((row.member_id))" target="_blank">Go To Profile <i class="material-icons">call_made</i> </a>
+                                        <a class="hidden-print" href="profile/((row.member_id))" target="_blank">Go To Profile <i class="material-icons">call_made</i> </a>
 
                                     </div>
                                     <div class="access-data"></div>
