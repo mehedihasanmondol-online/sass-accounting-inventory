@@ -132,17 +132,18 @@
                         <div class="md-card-list-item-content-wrapper">
                             <div class="md-card-list-item-content ">
                                 <div>
-                                    <div class="uk-width-medium-6-10 uk-float-left access-data"></div>
-                                    <div class="uk-width-medium-4-10 uk-float-left">
+                                    <div class="">
                                         <span class="uk-badge uk-badge-warning" ng-if="row.active == 0">Deactivated</span>
                                         <span class="uk-badge uk-badge-success" ng-if="row.active == 1">Active</span>
 
                                         <div>
-                                            Maximum device permission: ((row.maximum_device_allow))
+                                            Device permission: ((row.maximum_device_allow))
                                         </div>
                                         <a href="profile/((row.member_id))" target="_blank">Go To Profile <i class="material-icons">call_made</i> </a>
 
                                     </div>
+                                    <div class="access-data"></div>
+
                                 </div>
 
 

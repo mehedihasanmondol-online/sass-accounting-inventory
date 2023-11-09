@@ -53,6 +53,7 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                                     // mailbox_2:false,
                                     // expandDependency: ".item-option",
                                     onExpand:function (element) {
+                                        $('.access-print-button').addClass("uk-hidden");
                                         element.find(".access-data").html("<h4 class=''>Getting access data...</h4>");
                                         Models.request_sender($http,"get","get_admin_access_data",function (response) {
                                             $scope.permission_branches = response.data.estimate_branches;
@@ -89,7 +90,7 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
 
                                     },
                                     onContact:function (element) {
-                                        element.find('.access-print-button').addClass("uk-hidden");
+                                        $('.access-print-button').addClass("uk-hidden");
 
                                     },
 

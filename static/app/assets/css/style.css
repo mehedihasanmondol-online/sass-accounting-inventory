@@ -2232,4 +2232,6 @@ footer li a {
 }
 .access-report-content .md-card-list-item-sender {
 	line-height: 20px !important;
+	width: auto !important;
 }
+
