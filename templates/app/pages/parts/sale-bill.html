@@ -125,6 +125,10 @@
                         {{#ifCond document_type '==' '1'}}
                             <p><strong>{{receiver_company_name}}</strong></p>
                             <p class="uk-text-bold">{{receiver_mobile_number}}</p>
+                            {{#if software_info.invoice_optional_inputs.customer_id_show}}
+                            <p>{{receiver_member_id}}</p>
+                            {{/if}}
+
                             <p>{{receiver_contact_person}}</p>
 
                             {{#ifCond shipping_address '==' ''}}

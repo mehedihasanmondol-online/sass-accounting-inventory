@@ -886,7 +886,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"member_id",
-                                    name:"Member id"
+                                    name:"Supplier id"
                                 },
                                 {
                                     label:"contact_person",
@@ -938,7 +938,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"member_id",
-                                    name:"Member id"
+                                    name:"Customer id"
                                 },
                                 {
                                     label:"contact_person",

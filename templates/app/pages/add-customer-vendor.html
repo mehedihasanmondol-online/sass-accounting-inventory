@@ -43,10 +43,16 @@
                                     <h3 class="full_width_in_card heading_c">
                                         General info
                                     </h3>
+                                    <input  type="hidden" ng-if="!customer_id_update_permission" id="member_id" name="member_id" ng-model="member_id" required value="((user.member_id))">
+
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="company">Name</label>
                                             <input class="md-input" type="text" name="name" id="company" required >
+                                        </div>
+                                        <div class="uk-width-medium-1-2" ng-if="customer_id_update_permission">
+                                            <label for="member_id">Customer ID</label>
+                                            <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
                                         </div>
 
                                         <div class="uk-width-medium-1-2">

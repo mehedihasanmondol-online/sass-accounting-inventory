@@ -48,6 +48,10 @@
                                             <label for="company">Name</label>
                                             <input class="md-input" type="text" name="name" id="company" ng-model="name" required value="((user.name))">
                                         </div>
+                                        <div class="uk-width-medium-1-2" ng-if="customer_id_update_permission">
+                                            <label for="member_id">Customer ID</label>
+                                            <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
+                                        </div>
 
                                         <div class="uk-width-medium-1-2">
                                             <label>Address</label>
@@ -130,7 +134,7 @@
 
 
 
-                                        <input  type="hidden" id="member_id" name="member_id" ng-model="member_id" required value="((user.member_id))">
+                                        <input  type="hidden" ng-if="!customer_id_update_permission" id="member_id" name="member_id" ng-model="member_id" required value="((user.member_id))">
                                         <input type="hidden" name="business_category" value="((user.business_category))">
                                         <input type="hidden" name="email" value="((user.email))">
                                         <input type="hidden" name="address_line_2" value="((user.address_line_2))">

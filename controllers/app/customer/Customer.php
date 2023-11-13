@@ -352,6 +352,17 @@ class Customer extends Profile
         return $debugger;
 
     }
+    public function get_enrol_requirement(){
+        $debugger = new Debugger();
+
+        $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+        // make member id
+        $member_id_maker_instance->create('customer',$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+        $this->member_id = $member_id_maker_instance->generated_id;
+        $debugger->data['member_id'] = $member_id_maker_instance->generated_id;
+        $debugger->status = 1;
+        return $debugger;
+    }
     public function data_table_format_list_referrer($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("customers");
@@ -469,6 +480,12 @@ class Customer extends Profile
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
             }
+
+            $member_id_exist = parent::is_member_id_exist();
+            if ($member_id_exist){
+                $debugger_instance->add_message("Customer id already used");
+            }
+
             $image_upload = $this->save_images();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -537,6 +554,12 @@ class Customer extends Profile
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
             }
+
+            $member_id_exist = parent::is_member_id_exist();
+            if ($member_id_exist){
+                $debugger_instance->add_message("Customer id already used");
+            }
+
             $image_upload = $this->save_images();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -686,6 +709,8 @@ class Customer extends Profile
         $this->patient = 0;
         $this->patient = $_REQUEST['patient'] ?? $this->patient;
         $this->status_type = $_REQUEST['status_type'] ?? $this->status_type;
+
+        $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
 
         /// password encripted by md5
 

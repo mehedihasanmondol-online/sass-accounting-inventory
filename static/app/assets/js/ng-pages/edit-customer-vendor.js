@@ -11,7 +11,7 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
     $scope.rootScope = $rootScope;
     $scope.additional_update = 0;
     $scope.my_profile = 1;
-
+    $scope.customer_id_update_permission = 0;
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
             Models.get_basic_info($http,$rootScope,function (basic_info) {
@@ -19,6 +19,8 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                 let user_id = $routeParams.user_id;
                 $scope.is_main_domain = Models.is_main_domain($rootScope);
                 $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
+
+
                 Models.request_sender($http,"get","customer_vendor_info",function (data) {
                     if (basic_info.logged_user_id !== data.user_id){
                         $scope.additional_update = 1;
@@ -30,6 +32,13 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                     if ($scope.user_type === "vendor"){
                         $scope.page_title = "Edit supplier";
                     }
+
+                    if ($scope.user_type == 'customer' && Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        $scope.customer_id_update_permission = 1;
+                    }
+
+
+
                     $scope.name = data.name;
                     if (Models.connection){
                         $scope.member_id = data.member_id;

@@ -434,6 +434,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due == 0" data-switchery id="customer_total_due" name="customer_total_due" value="1">
                                         <label for="customer_total_due" class="inline-label">Customer total due</label>
                                     </div>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_id_show == 1" checked data-switchery id="customer_id_show" name="customer_id_show" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_id_show == 0" data-switchery id="customer_id_show" name="customer_id_show" value="1">
+                                        <label for="customer_id_show" class="inline-label">Customer id show</label>
+                                    </div>
+
 
                                     
                                     

@@ -549,10 +549,15 @@
             return $request_instance->main_menus();
         }
 
+        function customer_enrol_basic_info(){
+            $profile_instance = new Customer();
+            return $profile_instance->get_enrol_requirement()->conclusion();
+        }
         function controller_enrol_basic_info($controller_type,$connection = null){
             $profile_instance = new Profile();
             return $profile_instance->enrol_requirement($controller_type)->conclusion();
         }
+
         function estimated_access_branch_enrolment_data($division,$district){
             $profile_instance = new Profile();
             return $profile_instance->estimated_access_branch_enrolment_data($division,$district)->conclusion();

@@ -7,7 +7,9 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
     $scope.referrer_field = false;
     $scope.is_main_domain = false;
     $scope.page_title = "Add supplier";
+    $scope.customer_id_update_permission = 0;
     let page_name = Models.page_name($location);
+
     $scope.rootScope = $rootScope;
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
@@ -34,6 +36,29 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
                     }
                     $scope.is_main_domain = Models.is_main_domain($rootScope);
                     $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
+
+                    if ($scope.user_type == 'customer' && Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        $scope.customer_id_update_permission = 1;
+
+                        $timeout(function (){
+                            Models.request_sender($http, "get", "customer_enrol_basic_info", function (data) {
+
+                                $scope.member_id = data.data.member_id;
+                                if (data.status) {
+
+                                    Models.init_requirement();
+
+                                    altair_uikit.reinitialize_grid_margin();
+
+
+                                }
+
+                            });
+                        })
+
+
+                    }
+
 
 
                     if (Models.is_main_domain($rootScope)){
@@ -212,7 +237,7 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
         let other_data = {
             form_name:".add-vendor",
             data:{
-                member_id:$scope.member_id
+                // member_id:$scope.member_id
             }
         };
         Models.request_sender($http,'post',"add_customer_vendor",function (data) {
