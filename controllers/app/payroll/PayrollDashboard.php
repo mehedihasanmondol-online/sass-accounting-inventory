@@ -22,6 +22,8 @@ class PayrollDashboard
         $debugger->data['notice'] = 0;
         $debugger->data['pending_application'] = 0;
         try{
+            (new AbsentReGenerate())->duplicate_absent_remove();
+
             $current_date = date("Y-m-d");
             $institute_id = $_REQUEST['institute_id'] ?? '';
 
