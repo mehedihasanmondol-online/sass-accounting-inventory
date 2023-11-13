@@ -327,7 +327,7 @@ class Admin extends Profile
             $join_area_ids = $this->assistant->crud->sql_in_maker((new AuthorityUserArea($this->assistant->crud->connection))->monitoring_user_ids_under_me($user_id));
             $sql .= " and admins.user_id in($join_area_ids) ";
         }
-        else{
+        elseif($parent_admin_id){
             $sql .= " and admins.user_id = :user_id ";
             $data[':user_id'] = $parent_admin_id;
         }
