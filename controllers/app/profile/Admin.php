@@ -190,6 +190,18 @@ class Admin extends Profile
             " limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
+
+    public function get_first_app_install_time($user_id){
+        $result = $this->assistant->crud->retriever("admins","location_app_install_time",
+            " where user_id = :user_id",
+            array(
+                ":user_id" => $user_id
+            ));
+        $date = $result['location_app_install_time'] ?? '0000-00-00 00:00:00';
+        return $date == "0000-00-00 00:00:00" ? "" : $date;
+
+    }
+
     public function is_page_component_permitted($part_name){
         $access_instance = new Access($this->assistant->crud->connection);
         $accesses = $access_instance->get_accesses($this->assistant->client->logged_user_id(),"permission_part","admin");
@@ -673,7 +685,15 @@ class Admin extends Profile
                 //update admin
                 $sql = "where user_id = :user_id ";
                 $this->assistant->crud->modifier($this->table_name,$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,
+                        array(
+                            'time',
+                            'last_active_time',
+                            'last_latitude',
+                            'last_longitude',
+                            'location_entry_time',
+                            'location_app_install_time',
+                        )),
                     "condition_data" => array(
                         ":user_id" => $this->user_id
                     )
@@ -772,12 +792,14 @@ class Admin extends Profile
 
     }
 
-    public function update_last_location($latitude,$longitude,$user_id,$last_active_time){
+    public function update_last_location($latitude,$longitude,$user_id,$last_active_time,$location_entry_time,$location_app_install_time){
         $this->assistant->crud->modifier("admins","where user_id = :user_id",array(
             "updates" => array(
                 "last_active_time" => $last_active_time,
                 "last_latitude" => $latitude,
                 "last_longitude" => $longitude,
+                "location_entry_time" => $location_entry_time,
+                "location_app_install_time" => $location_app_install_time,
             ),
             "condition_data" => array(
                 ":user_id" => $user_id

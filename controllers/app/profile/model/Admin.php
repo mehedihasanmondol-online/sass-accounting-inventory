@@ -34,6 +34,8 @@ trait AdminTrait{
     public $pay_structure_template_id = "";
     public $proxy = "";
     public $proxy_user_id = "";
+    public $location_entry_time = "";
+    public $location_app_install_time = "";
 }
 class Admin{
     use AdminTrait;
@@ -78,7 +80,6 @@ class AdminView extends Admin {
         $this->nid = "$table_name.nid";
         $this->signature = "$table_name.signature";
         $this->login_schedule_switch = "$table_name.login_schedule_switch";
-        $this->signature_switch = "$table_name.signature_switch";
         $this->signature_switch = "$table_name.signature_switch";
         $this->time = "$table_name.time";
         $this->login_schedule = "$table_name.login_schedule";
@@ -222,6 +223,8 @@ class AdminAccessReportView extends Admin {
         $this->user_id = "admins.user_id";
         $this->active = "admins.active";
         $this->maximum_device_allow = "admins.maximum_device_allow";
+        $this->location_entry_time = "admins.location_entry_time";
+        $this->location_app_install_time = "admins.location_app_install_time";
 
     }
 }

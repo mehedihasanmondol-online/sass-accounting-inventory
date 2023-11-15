@@ -176,6 +176,14 @@ class AdminAccessReport
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
+            foreach($debugger->data as $index => $item){
+
+                $blank_time = "0000-00-00 00:00:00";
+                $debugger->data[$index]['location_app_install_time'] = $item['location_app_install_time'] == $blank_time ? '' : $this->assistant->time->text_date_time("",$item['location_app_install_time']);
+                $debugger->data[$index]['location_entry_time'] = $item['location_entry_time'] == $blank_time ? '' : $this->assistant->time->text_date_time("",$item['location_entry_time']);
+
+
+            }
             $access_instance = new Access($this->assistant->crud->connection);
             $array_instance = new ArrayAction();
 

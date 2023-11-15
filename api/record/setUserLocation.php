@@ -16,6 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
 }
 elseif ($_SERVER["REQUEST_METHOD"] == "GET"){
+    $_REQUEST['from_api'] = 1;
     $response = (new UserLocationActivity())->save();
 }
 else{

@@ -139,6 +139,27 @@
                                         <div>
                                             Device permission: ((row.maximum_device_allow))
                                         </div>
+                                        <div>
+                                            Last active time:
+                                            <span ng-if="row.location_entry_time != ''">
+                                                ((row.location_entry_time))
+                                            </span>
+                                            <span ng-if="row.location_entry_time == ''">
+                                                N/A
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            App install time:
+                                            <span ng-if="row.location_app_install_time != ''">
+                                                ((row.location_app_install_time))
+                                            </span>
+                                            <span ng-if="row.location_app_install_time == ''">
+                                                N/A
+                                            </span>
+                                        </div>
+
+
                                         <a class="hidden-print" href="profile/((row.member_id))" target="_blank">Go To Profile <i class="material-icons">call_made</i> </a>
 
                                     </div>

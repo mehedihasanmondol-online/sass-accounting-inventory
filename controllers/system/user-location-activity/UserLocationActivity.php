@@ -14,6 +14,7 @@ class UserLocationActivity
     use \System\UserLocationActivity\Model\UserLocationActivityTrait;
 
     public $assigned = 0;
+    public $from_api = 0;
 
     public $subscription_array = array();
     public function __construct($connection = null)
@@ -144,7 +145,9 @@ class UserLocationActivity
                 $this->last_day_record_save();
 
                 if((new IdInformation())->id_type_name($this->user_id) == "admin"){
-                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id,$this->last_active_time);
+                    $app_install_time = (new Admin($this->assistant->crud->connection))->get_first_app_install_time($this->user_id);
+                    $app_install_time = $app_install_time ? $app_install_time : $this->entry_time;
+                    (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id,$this->last_active_time,$this->entry_time,$app_install_time);
 
                 }
 
@@ -188,6 +191,7 @@ class UserLocationActivity
     }
 
     public function form_data_collection(){
+        $this->from_api = $_REQUEST['from_api'] ?? $this->from_api;
         $this->last_longitude = $_REQUEST['longitude'] ?? $this->last_longitude;
         $this->last_latitude = $_REQUEST['latitude'] ?? $this->last_latitude;
         $this->last_active_time = $this->assistant->time->next_time(0,0,15,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp());
