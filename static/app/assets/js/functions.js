@@ -5422,13 +5422,38 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
                 if (default_options.user_type === "vendor"){
                     template += escape(data.name);
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
 
-                    template += '</span>';
+                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        template += ' <span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.member_id) +" - "  + escape(data.mobile) ;
+
+                        template += '</span>';
+
+                    }
+                    else{
+
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
+
+                        template += '</span>';
+                    }
+
+
+
                 }
                 else{
                     template += escape(data.label);
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
+
+                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        template += ' <span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.member_id) +" - "  + escape(data.mobile) ;
+
+                        template += '</span>';
+
+                    }
+                    else{
+
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
+
+                        template += '</span>';
+                    }
                 }
                 template += '</div>';
                 return template;
@@ -5438,13 +5463,33 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                 let template = '<div class="item">';
                 if (default_options.user_type === "vendor"){
                     template += escape(data.name);
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
+                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        template += ' <span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.member_id) +" - "  + escape(data.mobile) ;
 
-                    template += '</span>';
+                        template += '</span>';
+
+                    }
+                    else{
+
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
+
+                        template += '</span>';
+                    }
                 }
                 else{
                     template += escape(data.label);
-                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
+                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).customer_id_show){
+                        template += ' <span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.member_id) +" - "  + escape(data.mobile) ;
+
+                        template += '</span>';
+
+                    }
+                    else{
+
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
+
+                        template += '</span>';
+                    }
                 }
                 template += '</div>';
                 return template;

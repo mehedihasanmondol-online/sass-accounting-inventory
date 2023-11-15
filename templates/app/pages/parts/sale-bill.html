@@ -2785,10 +2785,21 @@
                                                     <label for="company">Name</label>
                                                     <input class="md-input" type="text" name="company_name" id="company" >
                                                 </div>
+
+                                                {{#ifCond document_type '==' 'invoice'}}
+                                                    {{#if software_info.invoice_optional_inputs.customer_id_show}}
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label for="member_id">Customer id</label>
+                                                        <input class="md-input" type="tel" name="member_id" id="member_id" >
+                                                    </div>
+                                                    {{/if}}
+                                                {{/ifCond}}
+
                                                 <div class="uk-width-medium-1-1">
                                                     <label for="mobile">Mobile</label>
                                                     <input class="md-input" type="tel" name="mobile" id="mobile" >
                                                 </div>
+
 
                                                 <div class="uk-width-medium-1-1 parsley-row">
                                                     <label>Contact person</label>

@@ -398,6 +398,18 @@ altair_documents  = {
                         user_form.removeClass("uk-hidden");
                         let name_field = user_form.find("[name='company_name']");
                         name_field.val(value);
+
+                        if (user_type === 'customer' && Models.software_setting_by_key("invoice_optional_inputs",$scope.root).customer_id_show) {
+                            Models.request_sender($http, "get", "customer_enrol_basic_info", function (data) {
+                                if (data.status) {
+                                    user_form.find("[name='member_id']").val(data.data.member_id);
+                                    Models.init_requirement();
+                                    name_field.focus();
+                                }
+
+                            });
+                        }
+
                         Models.scroll_by_document_service(user_form);
 
                         Models.update_inputs();
