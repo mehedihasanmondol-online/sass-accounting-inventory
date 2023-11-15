@@ -106,6 +106,18 @@ class AdminAccessReport
                 $report_info_array[] = "Admin: ".$profile->name;
             }
 
+
+            if ($this->profile_status){
+                $report_info .= "<p>Profile status: ".$this->profile_status;
+                $report_info_array[] = "Profile status: ".$this->profile_status;
+            }
+            if ($this->app_install_status){
+                $report_info .= "<p>App install status: ".$this->app_install_status;
+                $report_info_array[] = "App install status: ".$this->app_install_status;
+            }
+
+            
+
 //            $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 //            $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
