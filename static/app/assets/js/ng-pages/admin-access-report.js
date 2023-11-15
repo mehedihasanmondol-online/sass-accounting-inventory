@@ -154,6 +154,36 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                     Models.tag_chooser($http, $scope, function (element) {
                     }, options);
 
+                    Models.custom_selectize(".profile-status-selectize",{
+                        options:[
+                            {
+                                label:"Active",
+                                value:"Active",
+                            },
+                            {
+                                label:"Inactive",
+                                value:"Inactive",
+                            },
+
+                        ],
+
+                    });
+                    Models.custom_selectize(".app-install-status-selectize",{
+                        options:[
+                            {
+                                label:"Installed",
+                                value:"Installed",
+                            },
+                            {
+                                label:"Not installed",
+                                value:"Not installed",
+                            },
+
+                        ],
+
+                    });
+
+
                     Models.init_requirement();
 
                     $timeout(function () {

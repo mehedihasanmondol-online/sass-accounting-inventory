@@ -20,6 +20,8 @@ class AdminAccessReport
     public $salary_sheet_id = "";
 
     public $member_id = "";
+    public $profile_status = "";
+    public $app_install_status = "";
 
     public function __construct($connection = null)
     {
@@ -60,6 +62,8 @@ class AdminAccessReport
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
+        $this->profile_status = $_REQUEST['profile_status'] ?? $this->profile_status;
+        $this->app_install_status = $_REQUEST['app_install_status'] ?? $this->app_install_status;
 
         return true;
     }
@@ -153,6 +157,31 @@ class AdminAccessReport
                 $sql .= " and profiles.member_id like :member_id";
                 $sql_data[':member_id'] = "%".$this->member_id."%";
             }
+
+            if ($this->profile_status and $this->profile_status == "Active"){
+                $sql .= " and admins.active = :active";
+                $sql_data[':active'] = 1;
+            }
+            elseif ($this->profile_status and $this->profile_status == "Inactive"){
+                $sql .= " and admins.active = :active";
+                $sql_data[':active'] = 0;
+            }
+
+            if ($this->app_install_status and $this->app_install_status == "Installed"){
+                $sql .= " and admins.location_app_install_time != :location_app_install_time";
+                $sql_data[':location_app_install_time'] = '0000-00-00 00:00:00';
+            }
+            elseif ($this->app_install_status and $this->app_install_status == "Not installed"){
+                $sql .= " and admins.location_app_install_time = :location_app_install_time";
+                $sql_data[':location_app_install_time'] = '0000-00-00 00:00:00';
+            }
+
+
+
+
+
+
+
 
 //            if ($this->start_date){
 //                $sql .= " and attendance.event_date>=:start_date ";
