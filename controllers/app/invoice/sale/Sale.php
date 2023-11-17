@@ -758,6 +758,7 @@ class Sale
         $end_date = $requirement['end_date'] ?? '';
         $receiver_id = $requirement['receiver_id'] ?? '';
         $sale_person_id = $requirement['sale_person_id'] ?? '';
+        $coordinator_id = $requirement['coordinator_id'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
         $date_type = $requirement['date_type'] ?? '';
         $doctor = $requirement['doctor'] ?? '';
@@ -770,6 +771,7 @@ class Sale
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
         left join profiles on profiles.user_id = documents.receiver_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join document_coordinators on document_coordinators.document_id = invoice_sales.document_id 
         left join doctor_sale_records on doctor_sale_records.document_id = invoice_sales.document_id 
         
         where  documents.active != :delete ";
@@ -824,6 +826,14 @@ class Sale
             $data[':sale_person_id'] = $sale_person_id;
 
         }
+
+        if ($coordinator_id){
+            $sql .= " and document_coordinators.coordinator = :coordinator_id ";
+            $data[':coordinator_id'] = $coordinator_id;
+
+        }
+
+
         
         if ($doctor){
             $sql .= " and doctor_sale_records.user_id = :doctor_id ";
@@ -845,6 +855,7 @@ class Sale
 
         }
 
+        $sql .= " group by invoice_sales.id ";
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

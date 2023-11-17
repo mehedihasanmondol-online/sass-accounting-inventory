@@ -143,6 +143,10 @@ app.register.controller("customer_sale_report",['$scope','$http','$rootScope','s
                                 controller_type:'admin',
                             });
                             Models.controller_finder($http,$rootScope,{
+                                element:".coordinator-selectize",
+                                controller_type:'admin',
+                            });
+                            Models.controller_finder($http,$rootScope,{
                                 element:".doctor-selectize",
                                 controller_type:'doctor',
                             });

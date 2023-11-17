@@ -13,6 +13,7 @@ class CustomerSaleReport
     public $start_date = "";
     public $end_date = "";
     public $sale_person_id = "";
+    public $coordinator_id = "";
     public $receiver_id = "";
     public $branch_id = "";
     public $date_type = "";
@@ -50,6 +51,7 @@ class CustomerSaleReport
     public function form_data_collection(){
 
         $this->sale_person_id = $_REQUEST['sales_person'] ?? $this->sale_person_id;
+        $this->coordinator_id = $_REQUEST['coordinator'] ?? $this->coordinator_id;
         $this->receiver_id = $_REQUEST['customer_id'] ?? $this->receiver_id;
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
@@ -123,6 +125,14 @@ class CustomerSaleReport
                 $report_info_array[] = "Sale reference: ".$profile->name;
             }
 
+            if ($this->coordinator_id){
+                $profile->update_properties($this->coordinator_id);
+
+                $report_info .= "<p>Sale Coordinator: ".$profile->name;
+                $report_info_array[] = "Sale Coordinator: ".$profile->name;
+            }
+
+
             $tag_ids = array($this->institute_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
@@ -144,9 +154,11 @@ class CustomerSaleReport
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
 
+
             $sale_data = (new Sale($this->assistant->crud->connection))->get_sale_report_data(array(
                 "branch_id" => $this->branch_id,
                 "sale_person_id" => $this->sale_person_id,
+                "coordinator_id" => $this->coordinator_id,
                 "receiver_id" => $this->receiver_id,
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
