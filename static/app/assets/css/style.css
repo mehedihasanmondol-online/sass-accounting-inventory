@@ -2235,3 +2235,8 @@ footer li a {
 	width: auto !important;
 }
 
+
+body {
+	 overflow-y: initial !important;
+
+}
