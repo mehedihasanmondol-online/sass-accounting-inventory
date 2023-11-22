@@ -58,7 +58,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                             });
 
                                             $scope.markers.push(current_marker);
-                                            $scope.times.push(user.last_active_time);
+                                            $scope.times.push(user.caption);
                                         });
 
                                         if (!$scope.layout_fixing){
@@ -71,6 +71,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                         }
                                         $scope.times = $scope.times.filter((value, index, array) => array.indexOf(value) === index);
 
+                                        $scope.times.reverse();
 
                                     }
 

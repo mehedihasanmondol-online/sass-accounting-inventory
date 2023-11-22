@@ -107,14 +107,20 @@ class AdminAccessReport
             }
 
 
+            if ($this->member_id){
+                $report_info .= "<p>Employee ID: ".$this->member_id;
+                $report_info_array[] = "Employee ID: ".$this->member_id;
+            }
             if ($this->profile_status){
                 $report_info .= "<p>Profile status: ".$this->profile_status;
                 $report_info_array[] = "Profile status: ".$this->profile_status;
             }
+
             if ($this->app_install_status){
                 $report_info .= "<p>App install status: ".$this->app_install_status;
                 $report_info_array[] = "App install status: ".$this->app_install_status;
             }
+
 
             
 

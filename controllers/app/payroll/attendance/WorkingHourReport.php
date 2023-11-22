@@ -18,6 +18,7 @@ class WorkingHourReport
     public $status = "";
     public $user_ids = array();
     public $salary_sheet_id = "";
+    public $member_id = "";
 
     public function __construct($connection = null)
     {
@@ -57,7 +58,7 @@ class WorkingHourReport
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
-
+        $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
         return true;
     }
 
@@ -98,7 +99,10 @@ class WorkingHourReport
                 $report_info .= "<p>Admin: ".$profile->name;
                 $report_info_array[] = "Admin: ".$profile->name;
             }
-
+            if ($this->member_id){
+                $report_info .= "<p>Employee ID: ".$this->member_id;
+                $report_info_array[] = "Employee ID: ".$this->member_id;
+            }
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
@@ -134,7 +138,10 @@ class WorkingHourReport
             $sql_data = array(
                 ":event_type" => "present",
             );
-
+            if ($this->member_id){
+                $sql .= " and profiles.member_id like :member_id";
+                $sql_data[':member_id'] = "%".$this->member_id."%";
+            }
             if ($this->designation_id){
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
