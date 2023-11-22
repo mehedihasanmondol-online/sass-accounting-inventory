@@ -93,6 +93,7 @@ class AttendanceWorkingHourReportView extends Attendance {
     public $shift_name = "shifts.name as shift_name";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
     public $designation = "designation_tag.tag as designation";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";

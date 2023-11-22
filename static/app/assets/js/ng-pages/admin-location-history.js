@@ -3,7 +3,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
     $scope.page_title = "Admin location history";
     $scope.report_info = "";
     $scope.layout_fixing = 0;
-
+    $scope.times = [];
     Models.google_map_resource(function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {
@@ -45,6 +45,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                         marker.setMap(null);
                                     });
                                     $scope.markers = [];
+                                    $scope.times = [];
 
                                     if (response.data.length){
                                         response.data.forEach(function (user) {
@@ -57,6 +58,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                             });
 
                                             $scope.markers.push(current_marker);
+                                            $scope.times.push(user.last_active_time);
                                         });
 
                                         if (!$scope.layout_fixing){
@@ -67,10 +69,11 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                             },1000);
 
                                         }
-
+                                        $scope.times = $scope.times.filter((value, index, array) => array.indexOf(value) === index);
 
 
                                     }
+
                                 },[],{
                                     form_name:".filter-form"
                                 },null,loading);

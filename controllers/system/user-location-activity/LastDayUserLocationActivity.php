@@ -55,6 +55,7 @@ class LastDayUserLocationActivity
         }
 
 
+        $sql .= " group by last_day_user_location_activity.entry_time ";
 
 
 
