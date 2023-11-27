@@ -1127,9 +1127,7 @@ class Payment
 
             }
 
-            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
-                $this->assistant->print_line($noticeable);
-            }
+
 
             if ($noticeable){
                 $profile_instance = new Profile($this->assistant->crud->connection);
@@ -1148,6 +1146,10 @@ class Payment
                 $text_message_sender_instance->document_preview_link = $preview_link;
                 $text_message_sender_instance->amount = $this->amount;
                 $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->time);
+                if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                    $this->assistant->print_line($noticeable);
+                }
+                
                 $text_message_sender_instance->send($profile_instance->mobile);
 
             }
