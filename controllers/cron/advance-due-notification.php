@@ -33,7 +33,7 @@ $skip = 0;
 while (true){
     $customers = $customer_instance->get_advance_due_customers(array(),$limit,$skip);
 
-    $assistant->print_array($customers);
+//    $assistant->print_array($customers);
     $skip += $limit;
 
     try{
