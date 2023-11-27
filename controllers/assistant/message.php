@@ -171,7 +171,7 @@ class Message
 
                 if ((new AppENV())->S_MODE){
 
-                    $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message_queue_instance->message) / 160));
+                    $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message_queue_instance->message) / 160))['data'];
                     $return_data['sms_balance'] = $balance_info['sms_balance'];
 
                         if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
