@@ -116,9 +116,9 @@ class Message
 
 
             $raw_response = curl_exec($curl);
-            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
-                $this->assistant->print_array($raw_response);
-            }
+//            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+//                $this->assistant->print_array($raw_response);
+//            }
             $server_response=json_decode($raw_response,true);
             if ($server_response){
                 $result = array_merge($result,$server_response);
