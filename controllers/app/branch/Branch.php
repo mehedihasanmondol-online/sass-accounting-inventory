@@ -53,6 +53,11 @@ class Branch
             "label" => "outlet",
             "name" => "Outlet",
         ),
+        array(
+            "label" => "distribution_center",
+            "name" => "Distribution center",
+        ),
+
 
 
 

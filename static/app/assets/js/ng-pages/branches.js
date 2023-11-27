@@ -38,6 +38,11 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
         $scope.page_title = "Outlets";
         $scope.type = $routeParams.type;
     }
+    else if ($routeParams.type === "distribution_center"){
+        $scope.page_title = "Distribution centers";
+        $scope.type = $routeParams.type;
+    }
+
 
 
     $scope.query_data.type = $scope.type;

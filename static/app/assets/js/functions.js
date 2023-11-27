@@ -5110,7 +5110,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     template += '<img class="md-user-image md-list-addon-avatar" style="vertical-align: top" src="'+data.image+'" alt="">' ;
                     template += '<div class="uk-display-inline-block">' + escape(data.name)+"<br>" ;
                     if (data.designation){
-                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation)+ ' - ' + escape(data.member_id) ;
                         template += '</span>';
                     }
                     template += '</div>';
@@ -5118,7 +5118,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 else{
                     template += escape(data.name);
                     if (data.designation){
-                        template += '<span class="uk-display-block uk-text-small uk-text-muted" >' + escape(data.designation) ;
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted" >' + escape(data.designation)+ ' - ' + escape(data.member_id) ;
                     }
                     template += '</span>';
                 }
@@ -5134,7 +5134,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     template += '<img class="md-user-image md-list-addon-avatar" style="vertical-align: top" src="'+data.image+'" alt="">' ;
                     template += '<div class="uk-display-inline-block">' + escape(data.name)+"<br>" ;
                     if (data.designation){
-                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation)+ ' - ' + escape(data.member_id) ;
                         template += '</span>';
                     }
                     template += '</div>';
@@ -5142,7 +5142,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 else{
                     template += escape(data.name);
                     if (data.designation){
-                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                        template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation)+ ' - ' + escape(data.member_id) ;
                     }
                     template += '</span>';
                 }

@@ -53,6 +53,10 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                     else if ($scope.type === "outlet"){
                         $scope.page_title = "Edit outlet";
                     }
+                    else if ($scope.type === "distribution_center"){
+                        $scope.page_title = "Edit distribution center";
+                    }
+
 
 
 

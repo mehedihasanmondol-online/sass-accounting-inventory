@@ -48,6 +48,11 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
         $scope.page_title = "Add new Outlet";
         $scope.type = $routeParams.type;
     }
+    else if ($routeParams.type === "distribution_center"){
+        $scope.page_title = "Add new Distribution center";
+        $scope.type = $routeParams.type;
+    }
+
 
     $scope.payroll = 0;
     Models.handlebars_resource(function () {
