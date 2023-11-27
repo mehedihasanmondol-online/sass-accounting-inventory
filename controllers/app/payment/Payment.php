@@ -1127,7 +1127,9 @@ class Payment
 
             }
 
-
+            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                $this->assistant->print_line($noticeable);
+            }
 
             if ($noticeable){
                 $profile_instance = new Profile($this->assistant->crud->connection);
