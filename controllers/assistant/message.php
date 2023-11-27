@@ -115,6 +115,7 @@ class Message
             curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
 
             $raw_response = curl_exec($curl);
+            $this->assistant->print_array($raw_response);
             $server_response=json_decode($raw_response,true);
             if ($server_response){
                 $result = array_merge($result,$server_response);
