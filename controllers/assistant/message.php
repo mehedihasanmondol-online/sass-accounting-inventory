@@ -116,9 +116,10 @@ class Message
 
 
             $raw_response = curl_exec($curl);
-//            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
-//                $this->assistant->print_array($raw_response);
-//            }
+            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                $this->assistant->print_array($postvars);
+                $this->assistant->print_array($raw_response);
+            }
             $server_response=json_decode($raw_response,true);
             if ($server_response){
                 $result = array_merge($result,$server_response);
@@ -176,9 +177,9 @@ class Message
                     if ($balance_info['status'] && $balance_info['sms_balance'] > 0){
                         $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
                         $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
-                        if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
-                            $this->assistant->print_array($result);
-                        }
+//                        if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+//                            $this->assistant->print_array($result);
+//                        }
 
                         if (!$result['isError']) {
                             $message_queue_instance->queue_delivered($message_queue_instance->id);
