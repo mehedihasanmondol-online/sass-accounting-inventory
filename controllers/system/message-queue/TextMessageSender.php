@@ -24,6 +24,9 @@ class TextMessageSender extends SystemNotificationTemplateParams
             $template_param_instance->$key = $this->$key;
         }
         $message_instance = new Message($this->assistant->crud->connection);
+        if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+            $this->assistant->print_line($this->template);
+        }
         $message = $message_instance->template_render($this->template,$template_param_instance->get_params());
         return $message_instance->send_message($message,$mobile_number);
     }
