@@ -114,7 +114,11 @@ class Message
             curl_setopt($curl, CURLOPT_POST, true);
             curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
 
+
             $raw_response = curl_exec($curl);
+            if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                $this->assistant->print_array($raw_response);
+            }
             $server_response=json_decode($raw_response,true);
             if ($server_response){
                 $result = array_merge($result,$server_response);
