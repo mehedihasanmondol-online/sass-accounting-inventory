@@ -169,14 +169,19 @@ class Message
 
 
                 if ((new AppENV())->S_MODE){
-                    if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
-                        $this->assistant->print_line($message_queue_instance->message);
-                    }
+
                     $balance_info = (new WebSiteHandShack())->decrement_app_sms_balance(ceil(strlen($message_queue_instance->message) / 160));
                     $return_data['sms_balance'] = $balance_info['sms_balance'];
+                    if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                        $this->assistant->print_array($balance_info);
+                    }
                     if ($balance_info['status'] && $balance_info['sms_balance'] > 0){
                         $message_queue_instance->id = $message_queue_instance->assistant->crud->last_insert_id();
                         $result = $this->sms_sender($message_queue_instance->message,$message_queue_instance->mobile);
+                        if ($this->assistant->client->main_domain() == 'alhaj.digitcare.click'){
+                            $this->assistant->print_array($result);
+                        }
+
                         if (!$result['isError']) {
                             $message_queue_instance->queue_delivered($message_queue_instance->id);
                         }
