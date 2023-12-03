@@ -530,6 +530,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let item_preview = 0;
                                     let manual_delivery_status = 0;
                                     let customer_total_due = 0;
+                                    let customer_total_due_print = 0;
                                     let customer_id_show = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
@@ -568,6 +569,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#customer_total_due").prop("checked")){
                                         customer_total_due = 1;
                                     }
+                                    if (this_form.find("input#customer_total_due_print").prop("checked")){
+                                        customer_total_due_print = 1;
+                                    }
+                                    
                                     if (this_form.find("input#customer_id_show").prop("checked")){
                                         customer_id_show = 1;
                                     }
@@ -590,6 +595,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         challan_mode:challan_mode,
                                         manual_delivery_status:manual_delivery_status,
                                         customer_total_due:customer_total_due,
+                                        customer_total_due_print:customer_total_due_print,
                                         customer_id_show:customer_id_show
                                     };
 

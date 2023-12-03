@@ -378,7 +378,7 @@
 
                 {{/if}}
                 {{#if software_info.invoice_optional_inputs.customer_total_due}}
-                    <div class="hidden-print">
+                    <div class=" {{#if software_info.invoice_optional_inputs.customer_total_due_print}}{{else}}hidden-print{{/if}}">
                         <span class="uk-text-muted  uk-text-bold">Customer balance: </span> {{readable_number customer_balance_due 0}} {{currency}}
                     </div>
 
