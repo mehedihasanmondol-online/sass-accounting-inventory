@@ -2831,7 +2831,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
 
                             if ($routeParams.event_type !==undefined){
-                                $scope.page_title += " ("+Models.readable_text($routeParams.event_type)+" )";
+                                $scope.page_title += " ("+Models.readable_text($routeParams.event_type)+")";
                             }
 
                             Models.get_branch_info($scope.query_data.institute_id,function (branch_info) {
@@ -3432,7 +3432,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                                 },
                                                 onChange:function (value) {
                                                     $scope.$applyAsync(function () {
-                                                        $location.path("attendance-report/"+$routeParams.user_type+"/"+(value || 0 ));
+                                                        $location.path("attendance-report/"+$routeParams.user_type+"/"+(value || 0 )+"/"+($routeParams.user_id || '')+"/"+($routeParams.event_type || ''));
 
                                                     });
 
@@ -3596,7 +3596,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             if (table !== undefined){
                                 let container = table.table_container;
                                 table.on("draw",function (e,dt) {
-                                    // console.log(dt.json);
+                                    console.log(dt.json);
                                     // let params = table.ajax.params();
 
                                     if ($(".item-unit:visible").length){
@@ -3717,6 +3717,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         Models.init_requirement();
 
                                     }
+
+
+                                    if (page_name === "attendance-report"){
+                                        $scope.$applyAsync(function () {
+                                            $scope.page_title = $scope.page_title.replace(")"," "+dt.json.recordsTotal+")")
+                                        })
+
+                                    }
+
 
 
                                 });
