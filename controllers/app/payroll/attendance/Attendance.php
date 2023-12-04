@@ -362,6 +362,7 @@ class Attendance
         $data_table = new DataTable("attendance");
         try{
             $data_table->column_update("name","profiles.name");
+            $data_table->column_update("member_id","profiles.member_id");
             $data_table->column_update("mode","attendance_logs.method");
             if ($data_table->is_column_exist('institute_name')){
                 $data_table->column_update("institute_name","branches.name");
@@ -371,7 +372,7 @@ class Attendance
             }
 
             $data_table->column_update("mobile","profiles.mobile");
-            $data_table->column_update("description","calendar.description");
+//            $data_table->column_update("description","calendar.description");
 
             $data_table->sql_generate();
 

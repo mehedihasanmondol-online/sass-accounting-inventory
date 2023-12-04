@@ -74,6 +74,7 @@ class AttendanceDataTableView extends Attendance {
     public $institute_name = "branches.name as institute_name";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
     public $designation = "designation_tag.tag as designation";
     public $mode = "case when attendance_logs.id is null then 'auto' else attendance_logs.method end as mode";
     public $description = "case when calendar.id is null then '' else calendar.title end as description";

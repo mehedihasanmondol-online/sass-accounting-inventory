@@ -2843,7 +2843,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.collection_name = "attendance";
                             $scope.columnDefs = [
                                 {
-                                    targets:1,
+                                    targets:2,
                                     render:function (data) {
                                         if (data.status == "Present"){
                                             return "<span class='uk-badge uk-badge-success'>"+data.status+"</span>"
@@ -2865,7 +2865,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                 },
                                 {
-                                    targets:2,
+                                    targets:3,
                                     render:function (data) {
                                         let html = $(".attendance-method-action").html() || '';
                                         return Handlebars.compile(html)({
@@ -2880,7 +2880,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.time_based_event = ["present_time","late_time","early_time","late_and_early_time",""];
 
                             $scope.columnDefs.push({
-                                targets:3,
+                                targets:4,
                                 render:function (data) {
                                     let html = $(".attendance-log-time-action").html() || '';
                                     return Handlebars.compile(html)(data);
@@ -2893,6 +2893,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Name"
                                 },
                                 {
+                                    label:"member_id",
+                                    name:"Employee ID"
+                                },
+
+                                {
                                     label:null,
                                     name:"Status"
                                 },
@@ -2903,7 +2908,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
                             $scope.table_columns_format.push({
                                 label:null,
-                                name:"Log time"
+                                name:"Log time (In - Out)"
                             });
                             $scope.table_columns_format = $scope.table_columns_format.concat([
                                 {
@@ -2914,10 +2919,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"designation",
                                     name:"Designation"
                                 },
-                                {
-                                    label:"description",
-                                    name:"Description"
-                                },
+                                // {
+                                //     label:"description",
+                                //     name:"Description"
+                                // },
                             ]);
 
 
