@@ -200,6 +200,8 @@ class Attendance
         $user_table_rows = array();
         $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes("",$institute_id,$user_type);
 
+        (new AbsentReGenerate())->duplicate_absent_remove();
+
         if ($user_id){
             $profile_instance = new Profile($this->assistant->crud->connection);
             $profile_instance->update_properties($user_id);
