@@ -532,6 +532,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let customer_total_due = 0;
                                     let customer_total_due_print = 0;
                                     let customer_id_show = 0;
+                                    let discount_control = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -576,6 +577,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#customer_id_show").prop("checked")){
                                         customer_id_show = 1;
                                     }
+                                    if (this_form.find("input#discount_control").prop("checked")){
+                                        discount_control = 1;
+                                    }
+
 
                                     if (this_form.find("input#vat_type_invoice").prop("checked")){
                                         vat_type = 'invoice';
@@ -596,7 +601,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         manual_delivery_status:manual_delivery_status,
                                         customer_total_due:customer_total_due,
                                         customer_total_due_print:customer_total_due_print,
-                                        customer_id_show:customer_id_show
+                                        customer_id_show:customer_id_show,
+                                        discount_control:discount_control
                                     };
 
                                     let data = {

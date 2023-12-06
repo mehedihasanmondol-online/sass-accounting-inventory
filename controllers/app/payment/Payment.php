@@ -357,6 +357,11 @@ class Payment
         if ($this->payment_document_info->type_option == 1){///sale
             $information_instance = new Sale($this->assistant->crud->connection);
             $information_instance->update_properties($this->document_id_of);
+
+            if ($information_instance->settings->invoice_optional_inputs['discount_control']){
+                $information_instance->net_payable_amount = $information_instance->discount_control_by_due_date($information_instance->due_date,$information_instance->net_payable_amount,$information_instance->flat_discount);
+            }
+
             $net_payable_amount = $information_instance->get_net_payable_amount();
             if ($information_instance->bank_reconciliation){
                 throw new Exception("You have a pending request");

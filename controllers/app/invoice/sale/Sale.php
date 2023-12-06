@@ -38,6 +38,7 @@ class Sale
     public $doctor_institute = "";
     public $settings;
     public $manufacture = 0;
+    public $net_payable_amount_if_overdue = 0;
 
     public $services = array();
     public $service_ids = array();
@@ -192,6 +193,13 @@ class Sale
         return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_cancel_amount));
     }
 
+    public function discount_control_by_due_date($due_date,$grand_total,$discount){
+        if ($due_date && $due_date != "0000-00-00" && date("Y-m-d") > $due_date){
+            $grand_total += $discount;
+        }
+        return $grand_total;
+    }
+
     public function get_sale_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
@@ -216,7 +224,15 @@ class Sale
         if (!$find){
             return array();
         }
+
+
+
         $sale_document->net_payable_amount = $this->assistant->number->amount($sale_document->net_payable_amount);
+
+        if ($this->settings->invoice_optional_inputs['discount_control']){
+            $sale_document->net_payable_amount = $this->discount_control_by_due_date($sale_document->due_date,$sale_document->net_payable_amount,$sale_document->flat_discount);
+            $this->net_payable_amount = $this->discount_control_by_due_date($sale_document->due_date,$this->net_payable_amount,$sale_document->flat_discount);
+        }
 
 
         $sale_document->total_paid_amount = $this->assistant->number->amount($sale_document->total_paid_amount,2);
@@ -251,6 +267,8 @@ class Sale
         if ($filter){
             $sale_document_custom_property_view->document_type_option_name = $filter['name'];
         }
+
+
         $document_action_permissions = array();
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
 
@@ -288,6 +306,19 @@ class Sale
                 }
 
             }
+
+            if ($this->settings->invoice_optional_inputs['discount_control']){
+                if ($sale_document->due_date > date("Y-m-d")){
+                    $sale_document_custom_property_view->net_payable_amount_if_overdue = $sale_document->net_payable_amount + $sale_document->flat_discount;
+
+                }
+                else{
+                    $sale_document_custom_property_view->net_payable_amount_if_overdue = $sale_document->net_payable_amount;
+
+                }
+
+            }
+
 
             $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
             $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);

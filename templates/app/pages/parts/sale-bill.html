@@ -1701,10 +1701,19 @@
                                 <td class="uk-text-right">{{readable_number round_amount 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
+
                             <tr>
                                 <th>Net payable amount</th>
                                 <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
+                            {{#ifCond software_info.invoice_optional_inputs.discount_control '==' 1}}
+
+                            <tr>
+                                <th>Total if paid after due date</th>
+                                <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount_if_overdue 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
                             <tr>
                                 <td>Balance due</td>
                                 <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>
