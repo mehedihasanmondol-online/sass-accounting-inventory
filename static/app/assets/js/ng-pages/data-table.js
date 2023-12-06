@@ -3726,7 +3726,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                                     if (page_name === "attendance-report"){
                                         $scope.$applyAsync(function () {
-                                            $scope.page_title = $scope.page_title.replace(")"," "+dt.json.recordsTotal+")")
+
+                                            $scope.page_title = $scope.page_title.replace(/\d*\)/," "+dt.json.recordsTotal+")")
                                         })
 
                                     }
