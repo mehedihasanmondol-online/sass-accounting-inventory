@@ -100,7 +100,7 @@ class SaleQuotation extends SaleDraft
             $document_action_instance->$action = $value;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($draft_document->receiver_id,'','','',$draft_document->branch_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($draft_document->receiver_id,$draft_document->creator_id,'','',$draft_document->branch_id);
 
 
         return array_merge(
