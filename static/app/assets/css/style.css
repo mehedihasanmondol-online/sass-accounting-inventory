@@ -2240,3 +2240,10 @@ body {
 	 overflow-y: initial !important;
 
 }
+.uk-grid.signature-line.quotation p {
+	text-align: left !important;
+	margin: 0;
+}
+.quotation .signature-text {
+	text-align: left;
+}

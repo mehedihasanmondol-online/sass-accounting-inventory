@@ -221,6 +221,7 @@ class CustomerDocumentView extends Customer {
 class CustomerDocumentCreatorView {
     public $creator_user_name = "profiles.name as creator_user_name";
     public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
+    public $creator_user_email = "profiles.email as creator_user_email";
     public $creator_user_signature = "'' as creator_user_signature";
     public $creator_user_signature_switch = "0 as creator_user_signature_switch";
 

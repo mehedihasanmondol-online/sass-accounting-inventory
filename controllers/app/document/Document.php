@@ -604,6 +604,7 @@ class Document
 
             "creator_user_name" => "",
             "creator_user_mobile" => "",
+            "creator_user_email" => "",
             "creator_user_signature" => "",
             "creator_user_signature_switch" => 0,
 

@@ -170,6 +170,7 @@ class AdminDocumentCheckView {
 class AdminDocumentCreatorView {
     public $creator_user_name = "profiles.name as creator_user_name";
     public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
+    public $creator_user_email = "profiles.email as creator_user_email";
     public $creator_user_signature = "admins.signature as creator_user_signature";
     public $creator_user_signature_switch = "admins.signature_switch as creator_user_signature_switch";
 
