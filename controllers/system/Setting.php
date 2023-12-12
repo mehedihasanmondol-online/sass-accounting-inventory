@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 29.3;
+    public $appVersion = 29.4;
 
 
     public $title = "digitCare ERP";
@@ -368,6 +368,14 @@ class Setting
                 "selectize_view" => 0,
                 "document_view" => 0,
             ),
+            "feature" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+                "selectize_view" => 0,
+                "document_view" => 0,
+            ),
+
 
 
 

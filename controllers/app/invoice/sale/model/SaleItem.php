@@ -114,6 +114,7 @@ class SaleItemDocumentView extends SaleItem {
     public $review = "item_reviews.review";
     public $warranty_switch = "items.warranty_switch";
     public $service = "items.service";
+    public $feature = "items.feature";
     public function __construct()
     {
         $this->id = "invoice_sale_items.id";

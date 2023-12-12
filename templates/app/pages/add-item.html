@@ -158,6 +158,11 @@
                                                 <button type="button" class="md-btn md-btn-wave waves-effect waves-button ((item.vat_type | if : 'uk-active' : 'percent'))" data-type="percent" style="min-width: auto;">%</button>
                                             </div>
                                         </div>
+                                        <div class="uk-width-medium-1-1 parsley-row"  ng-if="item_additional_fields.feature.active">
+                                            <label>Feature</label>
+                                            <textarea class="md-input" name="feature"></textarea>
+                                        </div>
+
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="ecommerce">
                                             <label>Short description</label>
                                             <textarea id="short_description" data-word-count="" name="short_description"></textarea>

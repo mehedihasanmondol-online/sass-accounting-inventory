@@ -62,6 +62,7 @@ trait ItemTrait
     public $last_purchase_extra_cost = "";
     public $bag_size = "";
     public $seo_tags = "";
+    public $feature = "";
 
 }
 
@@ -133,6 +134,7 @@ class ItemView {
         $this->parts_number = "items.parts_number";
         $this->seo_tags = "items.seo_tags";
         $this->service = "items.service";
+        $this->feature = "items.feature";
 
     }
 }

@@ -599,6 +599,8 @@
                                 {{/if}}
                             {{/ifCond}}
 
+
+
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
@@ -743,6 +745,14 @@
                                     {{/if}}
 
                                     <span class="uk-text-bold">{{name}}</span>
+
+                                    {{#if ../software_info.item_additional_fields.feature.document_view}}
+                                        <span class="uk-display-block">
+                                            {{feature}}
+                                        </span>
+
+                                    {{/if}}
+
                                     {{#if ../software_info.item_additional_fields.rack.document_view}}
 
                                     <span class="uk-display-block hidden-print">

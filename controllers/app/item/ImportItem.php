@@ -83,6 +83,7 @@ class ImportItem
                     "description" => $row[$columns['description']],
                     "expire_day" => $row[$columns['expire_day']],
                     "weight_per_unit" => $row[$columns['weight_per_unit']],
+                    "feature" => $row[$columns['feature']],
 
                 );
 
@@ -127,6 +128,7 @@ class ImportItem
                 $_REQUEST['expire_day'] = $item['expire_day'];
                 $_REQUEST['weight_per_unit'] = $item['weight_per_unit'];
                 $_REQUEST['parts_number'] = $item['part_number'];
+                $_REQUEST['feature'] = $item['feature'];
 
 
                 /// group tag id

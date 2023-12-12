@@ -1785,6 +1785,7 @@ class Item
             'inventory_types.*' => 'integer|positive_number|min:1',
             'expire_day' => 'required|numeric|positive_number',
             'warranty_day' => 'required|integer|positive_number|min:1',
+            'feature' => 'required',
         ];
 
         $rules = array_merge($rules,$update_rules);
@@ -1826,6 +1827,11 @@ class Item
         if (!$this->item_additional_fields['qrcode']['required']) {
             unset($rules['qrcode']);
         }
+
+        if (!$this->item_additional_fields['feature']['required']) {
+            unset($rules['feature']);
+        }
+
 
         if (!$this->item_additional_fields['delivery_time']['required']) {
             unset($rules['delivery_time']);
@@ -2003,6 +2009,7 @@ class Item
         $this->warranty_day = $_REQUEST['warranty_day'] ?? $this->warranty_day;
         $this->qrcode = $_REQUEST['qrcode'] ?? $this->qrcode;
         $this->seo_tags = $_REQUEST['seo_tags'] ?? $this->seo_tags;
+        $this->feature = $_REQUEST['feature'] ?? $this->feature;
 
 
 
