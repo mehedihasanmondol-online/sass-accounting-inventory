@@ -1,6 +1,6 @@
 <div class="dashboard" id="page_content_inner" ng-controller="payroll_home">
-    <h3 class="uk-text-center" ng-if="loading && !load_status">Loading...</h3>
-    <div ng-if="!loading && load_status ">
+    <h3 class="uk-text-center" ng-if="payroll_loading && !payroll_load_status">Loading...</h3>
+    <div ng-if="!payroll_loading && payroll_load_status ">
         <h3 ng-if="page_permission">Attendance dashboard
             <span class="">
                 <input ng-if="basic_info.software_info.dashboard_only_logged_branch" type="checkbox" checked data-switchery id="payroll_dashboard_branch" name="active" value="1">
@@ -78,7 +78,7 @@
         </div>
 
     </div>
-    <h3 class="uk-text-center" ng-if="!loading && load_status == 2">Dashboard loading failed!</h3>
+    <h3 class="uk-text-center" ng-if="!payroll_loading && payroll_load_status == 2">Dashboard payroll_loading failed!</h3>
 </div>
 
 

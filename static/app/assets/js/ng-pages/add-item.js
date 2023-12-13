@@ -114,33 +114,35 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                             });
                                         },1000);
                                     }
-                                    else if($scope.item_additional_fields.feature.active){
-                                        let editor = Models.ck_editor_init();
-                                        editor.init({
-                                            element:"feature",
-                                            word_limit:$scope.feature_word_limit,
-                                            limit_counter:function(instance){
-                                                let message_elem = $("[data-editor-id='"+this.element+"']");
-                                                let value = instance.getData();
-                                                let count_word = Models.word_count(value);
-                                                if (count_word <= this.word_limit){
-                                                    message_elem.find(".message").removeClass("uk-text-danger");
+                                    if($scope.item_additional_fields.feature.active){
+                                        $timeout(function () {
+                                            let editor = Models.ck_editor_init();
+                                            editor.init({
+                                                element:"feature",
+                                                word_limit:$scope.feature_word_limit,
+                                                limit_counter:function(instance){
+                                                    let message_elem = $("[data-editor-id='"+this.element+"']");
+                                                    let value = instance.getData();
+                                                    let count_word = Models.word_count(value);
+                                                    if (count_word <= this.word_limit){
+                                                        message_elem.find(".message").removeClass("uk-text-danger");
+                                                    }
+                                                    else{
+                                                        message_elem.find(".message").addClass("uk-text-danger");
+                                                    }
+                                                    let remain = this.word_limit - count_word;
+                                                    message_elem.find(".word-remaining").text(remain);
+                                                },
+                                                onInit:function (instance) {
+                                                    ck_instance_feature = instance;
+                                                    $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                                    this.limit_counter(instance);
+                                                },
+                                                onChange:function (instance) {
+                                                    this.limit_counter(instance);
                                                 }
-                                                else{
-                                                    message_elem.find(".message").addClass("uk-text-danger");
-                                                }
-                                                let remain = this.word_limit - count_word;
-                                                message_elem.find(".word-remaining").text(remain);
-                                            },
-                                            onInit:function (instance) {
-                                                ck_instance_feature = instance;
-                                                $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
-                                                this.limit_counter(instance);
-                                            },
-                                            onChange:function (instance) {
-                                                this.limit_counter(instance);
-                                            }
-                                        });
+                                            });
+                                        },1000);
                                     }
 
                                     altair_forms.dynamic_fields_2();

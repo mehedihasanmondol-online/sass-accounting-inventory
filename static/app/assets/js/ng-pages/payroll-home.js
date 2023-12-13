@@ -1,7 +1,7 @@
 // Home page
 app.register.controller("payroll_home",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.loading = true;
-    $scope.load_status = 0;
+    $scope.payroll_loading = true;
+    $scope.payroll_load_status = 0;
     $scope.quick_links = [
         // {
         //     name:"Employees",
@@ -50,9 +50,9 @@ app.register.controller("payroll_home",['$scope','$http','$rootScope','service',
 
                     $scope.load_dashboard = function(other_data={},call_back=function () {}){
                         Models.request_sender($http,"get","institute_dashboard_data",function (response) {
-                            $scope.loading = false;
+                            $scope.payroll_loading = false;
                             if (response.status){
-                                $scope.load_status = 1;
+                                $scope.payroll_load_status = 1;
                                 $scope.notice = response.data.notice;
                                 $scope.pending_application = response.data.pending_application;
                                 $timeout(function () {
@@ -103,7 +103,7 @@ app.register.controller("payroll_home",['$scope','$http','$rootScope','service',
 
                             }
                             else{
-                                $scope.load_status = 2;
+                                $scope.payroll_load_status = 2;
                             }
 
                             call_back();

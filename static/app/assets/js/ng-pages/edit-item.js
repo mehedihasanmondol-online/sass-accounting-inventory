@@ -217,7 +217,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
 
                                             }
-                                            else if($scope.item_additional_fields.feature.active){
+
+                                            if($scope.item_additional_fields.feature.active){
+                                                $timeout(function () {
                                                 let editor = Models.ck_editor_init();
                                                 editor.init({
                                                     element:"feature",
@@ -244,6 +246,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                         this.limit_counter(instance);
                                                     }
                                                 });
+                                                },2000);
                                             }
 
 
@@ -819,7 +822,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                 return;
             }
         }
-        else if ($scope.item_additional_fields.feature.active){
+
+        if ($scope.item_additional_fields.feature.active){
             other.data.feature = ck_instance_feature.getData();
             if (Models.word_count(other.data.feature) > $scope.feature_word_limit){
                 Models.notify("Too large feature");
