@@ -3601,7 +3601,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             if (table !== undefined){
                                 let container = table.table_container;
                                 table.on("draw",function (e,dt) {
-                                    console.log(dt.json);
+                                    // console.log(dt.json);
                                     // let params = table.ajax.params();
 
                                     if ($(".item-unit:visible").length){

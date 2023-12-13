@@ -161,7 +161,7 @@
                                                         <span class="uk-text-small uk-text-muted">((item.country_of_origin)) </span>
                                                     </div>
                                                 </li>
-                                                <li ng-if="item_additional_fields.feature.active">
+                                                <li ng-if="item_additional_fields.feature.active && !ecommerce">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Feature</span>
                                                         <div class="uk-text-small uk-text-muted" ng-bind-html="((item.feature))"></div>

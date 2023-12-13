@@ -636,7 +636,7 @@
         },
         dynamic_fields: function(parent,resize,fields_on_load,on_add=function () {}) {
             function add_fields(wrapper,template,index,data={}) {
-                console.log(template)
+                // console.log(template)
 
                 var source   = $("#"+template).html(),
                     tmpl = Handlebars.compile(source),
