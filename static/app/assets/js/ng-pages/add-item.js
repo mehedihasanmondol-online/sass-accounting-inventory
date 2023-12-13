@@ -8,8 +8,9 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
 
     let ck_instance_1 = null;
     let ck_instance_short_desc = null;
+    let ck_instance_feature = null;
     $scope.short_description_word_limit = 100;
-
+    $scope.feature_word_limit = 400;
 
 
     Models.item_resource(function () {
@@ -112,6 +113,34 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                                                 },
                                             });
                                         },1000);
+                                    }
+                                    else if($scope.item_additional_fields.feature.active){
+                                        let editor = Models.ck_editor_init();
+                                        editor.init({
+                                            element:"feature",
+                                            word_limit:$scope.feature_word_limit,
+                                            limit_counter:function(instance){
+                                                let message_elem = $("[data-editor-id='"+this.element+"']");
+                                                let value = instance.getData();
+                                                let count_word = Models.word_count(value);
+                                                if (count_word <= this.word_limit){
+                                                    message_elem.find(".message").removeClass("uk-text-danger");
+                                                }
+                                                else{
+                                                    message_elem.find(".message").addClass("uk-text-danger");
+                                                }
+                                                let remain = this.word_limit - count_word;
+                                                message_elem.find(".word-remaining").text(remain);
+                                            },
+                                            onInit:function (instance) {
+                                                ck_instance_feature = instance;
+                                                $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                                this.limit_counter(instance);
+                                            },
+                                            onChange:function (instance) {
+                                                this.limit_counter(instance);
+                                            }
+                                        });
                                     }
 
                                     altair_forms.dynamic_fields_2();
@@ -394,6 +423,13 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
             other.data.description = ck_instance_1.getData();
             if (Models.word_count(other.data.short_description) > $scope.short_description_word_limit){
                 Models.notify("Too large short description");
+                return;
+            }
+        }
+        else if ($scope.item_additional_fields.feature.active){
+            other.data.feature = ck_instance_feature.getData();
+            if (Models.word_count(other.data.feature) > $scope.feature_word_limit){
+                Models.notify("Too large feature");
                 return;
             }
         }

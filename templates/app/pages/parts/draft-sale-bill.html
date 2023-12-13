@@ -177,6 +177,13 @@
                                 <span class="uk-display-block hidden-print">
                                     {{#if ../software_info.item_additional_fields.rack.active}} Rack: {{rack}} {{/if}}
                                 </span>
+
+                                {{#if ../software_info.item_additional_fields.feature.document_view}}
+                                <span class="uk-display-block">
+                                    {{{feature}}}
+                                </span>
+
+                                {{/if}}
                             </td>
 
                             {{#if ../software_info.item_additional_fields.size.document_view}}

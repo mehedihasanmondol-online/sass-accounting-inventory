@@ -67,6 +67,7 @@ class SaleDraftRequisitionItemView extends SaleDraftItem {
     public $model_number = "items.model_number";
     public $code = "items.code";
     public $bangla_item_name = "items.bangla_item_name";
+    public $feature = "items.feature";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
     public $size = "size_tag.tag as size";

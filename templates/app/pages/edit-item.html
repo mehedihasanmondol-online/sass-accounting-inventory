@@ -157,10 +157,15 @@
                                     </div>
                                 </div>
 
+                            
                                 <div class="uk-width-medium-1-1 parsley-row"  ng-if="item_additional_fields.feature.active">
                                     <label>Feature</label>
-                                    <textarea class="md-input" name="feature">((item.feature))</textarea>
+                                    <textarea id="feature" data-word-count="" ng-bind-html="((item.feature))" name="feature"></textarea>
+                                    <div class="uk-text-small uk-text-muted" data-editor-id="feature">
+                                        <div class="message"><span class="word-remaining">0</span> word remaining.</div>
+                                    </div>
                                 </div>
+
                                 <div class="uk-width-medium-1-1 parsley-row"  ng-if="ecommerce">
                                     <label>Short description</label>
                                     <textarea id="short_description" data-word-count="" ng-bind-html="((item.short_description))" name="short_description"></textarea>
@@ -168,6 +173,7 @@
                                         <div class="message"><span class="word-remaining">0</span> word remaining.</div>
                                     </div>
                                 </div>
+
 
                                 <div class="uk-width-medium-1-1 parsley-row"  ng-if="ecommerce">
                                     <label class="uk-margin-bottom uk-display-block uk-text-muted uk-text-small">Description</label>

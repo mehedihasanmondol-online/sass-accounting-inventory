@@ -160,7 +160,10 @@
                                         </div>
                                         <div class="uk-width-medium-1-1 parsley-row"  ng-if="item_additional_fields.feature.active">
                                             <label>Feature</label>
-                                            <textarea class="md-input" name="feature"></textarea>
+                                            <textarea id="feature" data-word-count="" name="feature"></textarea>
+                                            <div class="uk-text-small uk-text-muted" data-editor-id="feature">
+                                                <div class="message"><span class="word-remaining">0</span> word remaining.</div>
+                                            </div>
                                         </div>
 
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="ecommerce">

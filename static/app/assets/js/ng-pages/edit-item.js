@@ -6,7 +6,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
     $scope.rootScope = $rootScope;
     let ck_instance_1 = null;
     let ck_instance_short_desc = null;
+    let ck_instance_feature = null;
     $scope.short_description_word_limit = 100;
+    $scope.feature_word_limit = 400;
 
     Models.clip_board_resource(function () {
         Models.script_load("static/app/assets/js/ng-functions/image_size.js",function () {
@@ -202,6 +204,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                             this.limit_counter(instance);
                                                         }
                                                     });
+
+
+
                                                 },2000);
 
 
@@ -211,6 +216,34 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 });
 
 
+                                            }
+                                            else if($scope.item_additional_fields.feature.active){
+                                                let editor = Models.ck_editor_init();
+                                                editor.init({
+                                                    element:"feature",
+                                                    word_limit:$scope.feature_word_limit,
+                                                    limit_counter:function(instance){
+                                                        let message_elem = $("[data-editor-id='"+this.element+"']");
+                                                        let value = instance.getData();
+                                                        let count_word = Models.word_count(value);
+                                                        if (count_word <= this.word_limit){
+                                                            message_elem.find(".message").removeClass("uk-text-danger");
+                                                        }
+                                                        else{
+                                                            message_elem.find(".message").addClass("uk-text-danger");
+                                                        }
+                                                        let remain = this.word_limit - count_word;
+                                                        message_elem.find(".word-remaining").text(remain);
+                                                    },
+                                                    onInit:function (instance) {
+                                                        ck_instance_feature = instance;
+                                                        $("[data-editor-id='"+this.element+"']").find(".word-remaining").text(this.word_limit);
+                                                        this.limit_counter(instance);
+                                                    },
+                                                    onChange:function (instance) {
+                                                        this.limit_counter(instance);
+                                                    }
+                                                });
                                             }
 
 
@@ -786,6 +819,14 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                 return;
             }
         }
+        else if ($scope.item_additional_fields.feature.active){
+            other.data.feature = ck_instance_feature.getData();
+            if (Models.word_count(other.data.feature) > $scope.feature_word_limit){
+                Models.notify("Too large feature");
+                return;
+            }
+        }
+
 
 
         if (!$scope.vat_switch){
