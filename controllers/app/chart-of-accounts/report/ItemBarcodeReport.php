@@ -148,6 +148,13 @@ class ItemBarcodeReport
             if ($export){
                 if ($debugger->data){
 
+                    if (!$setting_instance->item_additional_fields['model_number']['active'] && $setting_instance->item_additional_fields['code']['active']){
+                        foreach ($debugger->data as $index => $item){
+                            $debugger->data[$index]['model_number'] = $item['item_code'];
+                        }
+                    }
+
+
                     $generate_barcode = (new EncryptAction())->barcode_zip($debugger->data,$folder_name,500,$item_instance->settings->item_additional_fields['qrcode']['active'],$this->item_set_mode,$this->range_from);
                     $debugger->add_property('file_name',$folder_name. ' of '.(new StringAction())->clear_unwanted_character($this->assistant->client->main_domain()));
                     $debugger->add_property('file_path',$generate_barcode);

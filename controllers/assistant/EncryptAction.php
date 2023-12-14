@@ -996,7 +996,7 @@ class EncryptAction
         $image->addText($text2);
 
 // Add another styled text to image for price column
-        $text2 = new \NMC\ImageWithText\Text('Model', 1, 15);
+        $text2 = new \NMC\ImageWithText\Text('Code', 1, 15);
         $text2->align = 'left';
         $text2->color = '000000';
         $text2->font = $font_file;
