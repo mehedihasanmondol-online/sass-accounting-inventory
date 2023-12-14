@@ -79,6 +79,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $batch_name = "item_batches.batch as batch_name";
     public $warranty_switch = "items.warranty_switch";
+    public $feature = "items.feature";
     public function __construct()
     {
         $this->id = "invoice_delivery_challan_items.id";

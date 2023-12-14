@@ -99,6 +99,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $flat_vat = "bill_purchase_items.vat_amount as flat_vat";
     public $container_number = "lc_shipment_items.container_number";
+    public $feature = "items.feature";
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";

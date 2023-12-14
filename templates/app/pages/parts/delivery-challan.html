@@ -178,6 +178,12 @@
                         {{/if}}
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
+                            {{#if ../software_info.item_additional_fields.feature.document_view}}
+                            <span class="uk-display-block">
+                                            {{{feature}}}
+                                        </span>
+
+                            {{/if}}
                         </td>
 
                         {{#if ../software_info.item_additional_fields.size.document_view}}
