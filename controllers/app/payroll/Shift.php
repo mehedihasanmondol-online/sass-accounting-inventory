@@ -66,7 +66,7 @@ class Shift
                 if ($time['tea_break_out_to_scan_time']){
                     $this->times[$index]['tea_break_out_to_scan_time'] = date("h:i A", strtotime($time['tea_break_out_to_scan_time']));
                 }
-                
+
                 if ($time['lunch_break_out_time']){
                     $this->times[$index]['lunch_break_out_time'] = date("h:i A", strtotime($time['lunch_break_out_time']));
                 }
@@ -286,8 +286,9 @@ class Shift
         $cron_instance = new CronReport($this->assistant->crud->connection);
 
 
-        $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
+
         foreach ($_REQUEST['in_time'] as $index => $value){
+            $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
             $shift_setting_instance->in_time = date("H:i", strtotime($_REQUEST['in_time'][$index]));
             $shift_setting_instance->in_from_scan_time = date("H:i", strtotime($_REQUEST['in_from_scan_time'][$index]));
             $shift_setting_instance->in_to_scan_time = date("H:i", strtotime($_REQUEST['in_to_scan_time'][$index]));
