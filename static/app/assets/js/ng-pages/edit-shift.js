@@ -58,6 +58,30 @@ app.register.controller("edit_shift",['$scope','$http','$rootScope','service','$
         next_line.find(".early-time").val(current_line.find(".early-time").val());
         next_line.find(".out-from").val(current_line.find(".out-from").val());
         next_line.find(".out-to").val(current_line.find(".out-to").val());
+
+
+        next_line.find(".tea-in-time").val(current_line.find(".tea-in-time").val());
+        next_line.find(".tea-late-time").val(current_line.find(".tea-late-time").val());
+        next_line.find(".tea-in-from").val(current_line.find(".tea-in-from").val());
+        next_line.find(".tea-in-to").val(current_line.find(".tea-in-to").val());
+        next_line.find(".tea-out-time").val(current_line.find(".tea-out-time").val());
+        next_line.find(".tea-early-time").val(current_line.find(".tea-early-time").val());
+        next_line.find(".tea-out-from").val(current_line.find(".tea-out-from").val());
+        next_line.find(".tea-out-to").val(current_line.find(".tea-out-to").val());
+        
+        next_line.find(".lunch-in-time").val(current_line.find(".lunch-in-time").val());
+        next_line.find(".lunch-late-time").val(current_line.find(".lunch-late-time").val());
+        next_line.find(".lunch-in-from").val(current_line.find(".lunch-in-from").val());
+        next_line.find(".lunch-in-to").val(current_line.find(".lunch-in-to").val());
+        next_line.find(".lunch-out-time").val(current_line.find(".lunch-out-time").val());
+        next_line.find(".lunch-early-time").val(current_line.find(".lunch-early-time").val());
+        next_line.find(".lunch-out-from").val(current_line.find(".lunch-out-from").val());
+        next_line.find(".lunch-out-to").val(current_line.find(".lunch-out-to").val());
+        
+        
+
+
+
         Models.update_inputs();
 
     };

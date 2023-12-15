@@ -20,6 +20,24 @@ trait ShiftSettingTrait{
     public $out_to_scan_time = "";
     public $out_early = "";
     public $day_of_week = "";
+
+    public $tea_break_out_time = "";
+    public $tea_break_out_late = "";
+    public $tea_break_out_from_scan_time = "";
+    public $tea_break_out_to_scan_time = "";
+    public $tea_break_in_time = "";
+    public $tea_break_in_early = "";
+    public $tea_break_in_from_scan_time = "";
+    public $tea_break_in_to_scan_time = "";
+    public $lunch_break_out_time = "";
+    public $lunch_break_out_late = "";
+    public $lunch_break_out_from_scan_time = "";
+    public $lunch_break_out_to_scan_time = "";
+    public $lunch_break_in_time = "";
+    public $lunch_break_in_early = "";
+    public $lunch_break_in_from_scan_time = "";
+    public $lunch_break_in_to_scan_time = "";
+
 }
 
 class ShiftSetting{
@@ -55,6 +73,24 @@ class ShiftSettingView extends ShiftSetting {
 
        $this->day_of_week = "shift_settings.day_of_week";
        $this->shift_id = "shift_settings.shift_id";
+
+       $this->tea_break_out_time = "shift_settings.tea_break_out_time";
+       $this->tea_break_out_late = "shift_settings.tea_break_out_late";
+       $this->tea_break_out_from_scan_time = "shift_settings.tea_break_out_from_scan_time";
+       $this->tea_break_out_to_scan_time = "shift_settings.tea_break_out_to_scan_time";
+       $this->tea_break_in_time = "shift_settings.tea_break_in_time";
+       $this->tea_break_in_early = "shift_settings.tea_break_in_early";
+       $this->tea_break_in_from_scan_time = "shift_settings.tea_break_in_from_scan_time";
+       $this->tea_break_in_to_scan_time = "shift_settings.tea_break_in_to_scan_time";
+
+       $this->lunch_break_out_time = "shift_settings.lunch_break_out_time";
+       $this->lunch_break_out_late = "shift_settings.lunch_break_out_late";
+       $this->lunch_break_out_from_scan_time = "shift_settings.lunch_break_out_from_scan_time";
+       $this->lunch_break_out_to_scan_time = "shift_settings.lunch_break_out_to_scan_time";
+       $this->lunch_break_in_time = "shift_settings.lunch_break_in_time";
+       $this->lunch_break_in_early = "shift_settings.lunch_break_in_early";
+       $this->lunch_break_in_from_scan_time = "shift_settings.lunch_break_in_from_scan_time";
+       $this->lunch_break_in_to_scan_time = "shift_settings.lunch_break_in_to_scan_time";
 
 
     }
