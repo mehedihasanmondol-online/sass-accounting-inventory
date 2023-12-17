@@ -556,9 +556,26 @@ class Attendance
         $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
         $shift_setting_instance->update_properties($this->shift_id,$this->assistant->time->text_date_time("w",$this->time));
         $check_type = "";///in or out
-        if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
+
+        if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->tea_break_out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->tea_break_out_to_scan_time.":00"){
+            $check_type = "tea_break_out";
+        }
+        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->tea_break_in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->tea_break_in_to_scan_time.":00"){
+            $check_type = "tea_break_in";
+        }
+        
+        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->lunch_break_out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->lunch_break_out_to_scan_time.":00"){
+            $check_type = "lunch_break_out";
+        }
+        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->lunch_break_in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->lunch_break_in_to_scan_time.":00"){
+            $check_type = "lunch_break_in";
+        }
+        
+
+        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
             $check_type = "in";
         }
+
 
         elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"){
             $check_type = "out";
@@ -586,6 +603,7 @@ class Attendance
                 $this->assign_late_field($this->entry_date." ".$shift_setting_instance->in_time.":00",$shift_setting_instance->in_late);
 
             }
+
             elseif ($check_type == "out"){
 
 
@@ -628,6 +646,40 @@ class Attendance
 
 
             }
+            elseif ($check_type == "tea_break_out"){
+                $this->event_type = "tea_break_start";
+                $this->time = $this->entry_time;
+                if ($this->assign() == 1){
+//                $this->send_notification("in");
+                }
+
+            }
+            elseif ($check_type == "tea_break_in"){
+                $this->event_type = "tea_break_end";
+                $this->time = $this->entry_time;
+                if ($this->assign() == 1){
+//                $this->send_notification("in");
+                }
+
+            }
+            elseif ($check_type == "lunch_break_out"){
+                $this->event_type = "lunch_break_start";
+                $this->time = $this->entry_time;
+                if ($this->assign() == 1){
+//                $this->send_notification("in");
+                }
+
+            }
+            elseif ($check_type == "lunch_break_in"){
+                $this->event_type = "lunch_break_end";
+                $this->time = $this->entry_time;
+                if ($this->assign() == 1){
+//                $this->send_notification("in");
+                }
+
+            }
+            
+
 
         }
 

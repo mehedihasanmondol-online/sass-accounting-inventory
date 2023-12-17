@@ -57,9 +57,9 @@ class Shift
                 $this->times[$index]['out_from_scan_time'] = date("h:i A", strtotime($time['out_from_scan_time']));
                 $this->times[$index]['out_to_scan_time'] = date("h:i A", strtotime($time['out_to_scan_time']));
 
-                if ($time['tea_break_out_time']){
-                    $this->times[$index]['tea_break_out_time'] = date("h:i A", strtotime($time['tea_break_out_time']));
-                }
+//                if ($time['tea_break_out_time']){
+//                    $this->times[$index]['tea_break_out_time'] = date("h:i A", strtotime($time['tea_break_out_time']));
+//                }
                 if ($time['tea_break_out_from_scan_time']){
                     $this->times[$index]['tea_break_out_from_scan_time'] = date("h:i A", strtotime($time['tea_break_out_from_scan_time']));
                 }
@@ -67,9 +67,9 @@ class Shift
                     $this->times[$index]['tea_break_out_to_scan_time'] = date("h:i A", strtotime($time['tea_break_out_to_scan_time']));
                 }
 
-                if ($time['lunch_break_out_time']){
-                    $this->times[$index]['lunch_break_out_time'] = date("h:i A", strtotime($time['lunch_break_out_time']));
-                }
+//                if ($time['lunch_break_out_time']){
+//                    $this->times[$index]['lunch_break_out_time'] = date("h:i A", strtotime($time['lunch_break_out_time']));
+//                }
                 if ($time['lunch_break_out_from_scan_time']){
                     $this->times[$index]['lunch_break_out_from_scan_time'] = date("h:i A", strtotime($time['lunch_break_out_from_scan_time']));
                 }
@@ -300,10 +300,10 @@ class Shift
             $shift_setting_instance->out_early = $_REQUEST['out_early'][$index];
             
 
-            if ($_REQUEST['tea_break_out_time'][$index]){
-                $shift_setting_instance->tea_break_out_time = date("H:i", strtotime($_REQUEST['tea_break_out_time'][$index]));
-
-            }
+//            if ($_REQUEST['tea_break_out_time'][$index]){
+//                $shift_setting_instance->tea_break_out_time = date("H:i", strtotime($_REQUEST['tea_break_out_time'][$index]));
+//
+//            }
             if ($_REQUEST['tea_break_out_from_scan_time'][$index]){
                 $shift_setting_instance->tea_break_out_from_scan_time = date("H:i", strtotime($_REQUEST['tea_break_out_from_scan_time'][$index]));
 
@@ -313,10 +313,10 @@ class Shift
 
             }
             
-            if ($_REQUEST['tea_break_in_time'][$index]){
-                $shift_setting_instance->tea_break_in_time = date("H:i", strtotime($_REQUEST['tea_break_in_time'][$index]));
-
-            }
+//            if ($_REQUEST['tea_break_in_time'][$index]){
+//                $shift_setting_instance->tea_break_in_time = date("H:i", strtotime($_REQUEST['tea_break_in_time'][$index]));
+//
+//            }
             if ($_REQUEST['tea_break_in_from_scan_time'][$index]){
                 $shift_setting_instance->tea_break_in_from_scan_time = date("H:i", strtotime($_REQUEST['tea_break_in_from_scan_time'][$index]));
 
@@ -327,13 +327,13 @@ class Shift
             }
             
 
-            $shift_setting_instance->tea_break_in_early = $_REQUEST['tea_break_in_early'][$index];
-            $shift_setting_instance->tea_break_out_late = $_REQUEST['tea_break_out_late'][$index];
+//            $shift_setting_instance->tea_break_in_early = $_REQUEST['tea_break_in_early'][$index];
+//            $shift_setting_instance->tea_break_out_late = $_REQUEST['tea_break_out_late'][$index];
 
-            if ($_REQUEST['lunch_break_out_time'][$index]){
-                $shift_setting_instance->lunch_break_out_time = date("H:i", strtotime($_REQUEST['lunch_break_out_time'][$index]));
-
-            }
+//            if ($_REQUEST['lunch_break_out_time'][$index]){
+//                $shift_setting_instance->lunch_break_out_time = date("H:i", strtotime($_REQUEST['lunch_break_out_time'][$index]));
+//
+//            }
             if ($_REQUEST['lunch_break_out_from_scan_time'][$index]){
                 $shift_setting_instance->lunch_break_out_from_scan_time = date("H:i", strtotime($_REQUEST['lunch_break_out_from_scan_time'][$index]));
 
@@ -343,10 +343,10 @@ class Shift
 
             }
 
-            if ($_REQUEST['lunch_break_in_time'][$index]){
-                $shift_setting_instance->lunch_break_in_time = date("H:i", strtotime($_REQUEST['lunch_break_in_time'][$index]));
-
-            }
+//            if ($_REQUEST['lunch_break_in_time'][$index]){
+//                $shift_setting_instance->lunch_break_in_time = date("H:i", strtotime($_REQUEST['lunch_break_in_time'][$index]));
+//
+//            }
             if ($_REQUEST['lunch_break_in_from_scan_time'][$index]){
                 $shift_setting_instance->lunch_break_in_from_scan_time = date("H:i", strtotime($_REQUEST['lunch_break_in_from_scan_time'][$index]));
 
@@ -357,10 +357,10 @@ class Shift
             }
             
 
-            $shift_setting_instance->lunch_break_in_early = $_REQUEST['lunch_break_in_early'][$index];
-            $shift_setting_instance->lunch_break_out_late = $_REQUEST['lunch_break_out_late'][$index];
-
-            
+//            $shift_setting_instance->lunch_break_in_early = $_REQUEST['lunch_break_in_early'][$index];
+//            $shift_setting_instance->lunch_break_out_late = $_REQUEST['lunch_break_out_late'][$index];
+//
+//
             
             
 

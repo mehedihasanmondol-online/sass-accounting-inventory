@@ -83,6 +83,38 @@ class CalendarEvent
             "short_name" => "LE"
         ),
 
+        array(
+            "name" => "Tea break start",
+            "label" => "tea_break_start",
+            "color" => "#1144bb",
+            "calendar" => 0,
+            "short_name" => "TBS"
+        ),
+        array(
+            "name" => "Tea break end",
+            "label" => "tea_break_end",
+            "color" => "#2211bb",
+            "calendar" => 0,
+            "short_name" => "TBE"
+        ),
+        array(
+            "name" => "Lunch break start",
+            "label" => "lunch_break_start",
+            "color" => "#2241cc",
+            "calendar" => 0,
+            "short_name" => "LBS"
+        ),
+        array(
+            "name" => "Lunch break end",
+            "label" => "lunch_break_end",
+            "color" => "#3322bb",
+            "calendar" => 0,
+            "short_name" => "LBE"
+        ),
+        
+
+
+
     );
 
     function event_info($type){
