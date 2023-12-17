@@ -75,6 +75,23 @@ class Attendance
         return $this->assistant->crud->object_vars_by_model(new \App\Attendance\Model\AttendanceView(),$this);
     }
 
+    public function get_attendance_by_reference($user_id,$shift_id,$entry_date,$reference){
+        $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceView());
+
+        return $this->assistant->crud->retriever("attendance",$columns,
+            "where attendance.user_id = :user_id 
+            and  attendance.shift_id = :shift_id 
+            and  attendance.event_date = :date 
+            and reference = :reference 
+            order by attendance.id desc 
+            "
+            ,array(
+                ":user_id" => $user_id,
+                ":shift_id" => $shift_id,
+                ":date" => $entry_date,
+                ":reference" => $reference,
+            ));
+    }
 
     public function get_attendance_data($requirement=array(),$count=false){
 
@@ -352,6 +369,7 @@ class Attendance
 
     }
 
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $user_id = $requirement['user_id'] ?? '';
@@ -546,6 +564,51 @@ class Attendance
 
 
     }
+
+
+    public function save_break(){
+        $attendance = new Attendance($this->assistant->crud->connection);
+
+        $attendance->update_properties($this->user_id,$this->shift_id,$this->event_date,"present");
+        if ($attendance->assigned and $attendance->time != $this->entry_time){
+
+            $last_break = $this->get_attendance_by_reference($this->user_id,$this->shift_id,$this->event_date,"break");
+            $last_break_type = $last_break['event_type'] ?? 'break_end';
+            $last_time = $last_break['time'] ?? $this->assistant->time->current_time_stamp();
+
+            $min_minute = $this->assistant->time->next_time(0,0,1,"Y-m-d H:i:s",$last_time);
+
+            $creatable = false;
+            if (!$last_break){
+                $creatable = true;
+            }
+            elseif ($min_minute < $this->entry_time){
+                $creatable = true;
+            }
+
+
+
+            if ($creatable){
+                $break_types = array(
+                    "break_start" => "break_end",
+                    "break_end" => "break_start",
+                );
+                $attendance->event_type = $break_types[$last_break_type];
+                $attendance->time = $this->entry_time;
+                $attendance->reference = "break";
+                $attendance->create();
+
+                if ($attendance->event_type == "break_end"){
+                    $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"exit");
+                }
+
+
+
+            }
+
+
+        }
+    }
     public function save_attendance(){
         if (!$this->user_id){
             return true;
@@ -557,22 +620,7 @@ class Attendance
         $shift_setting_instance->update_properties($this->shift_id,$this->assistant->time->text_date_time("w",$this->time));
         $check_type = "";///in or out
 
-        if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->tea_break_out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->tea_break_out_to_scan_time.":00"){
-            $check_type = "tea_break_out";
-        }
-        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->tea_break_in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->tea_break_in_to_scan_time.":00"){
-            $check_type = "tea_break_in";
-        }
-        
-        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->lunch_break_out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->lunch_break_out_to_scan_time.":00"){
-            $check_type = "lunch_break_out";
-        }
-        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->lunch_break_in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->lunch_break_in_to_scan_time.":00"){
-            $check_type = "lunch_break_in";
-        }
-        
-
-        elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
+        if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
             $check_type = "in";
         }
 
@@ -646,46 +694,24 @@ class Attendance
 
 
             }
-            elseif ($check_type == "tea_break_out"){
-                $this->event_type = "tea_break_start";
-                $this->time = $this->entry_time;
-                if ($this->assign() == 1){
-//                $this->send_notification("in");
-                }
-
-            }
-            elseif ($check_type == "tea_break_in"){
-                $this->event_type = "tea_break_end";
-                $this->time = $this->entry_time;
-                if ($this->assign() == 1){
-//                $this->send_notification("in");
-                }
-
-            }
-            elseif ($check_type == "lunch_break_out"){
-                $this->event_type = "lunch_break_start";
-                $this->time = $this->entry_time;
-                if ($this->assign() == 1){
-//                $this->send_notification("in");
-                }
-
-            }
-            elseif ($check_type == "lunch_break_in"){
-                $this->event_type = "lunch_break_end";
-                $this->time = $this->entry_time;
-                if ($this->assign() == 1){
-//                $this->send_notification("in");
-                }
-
-            }
-            
 
 
         }
 
+        $this->save_break();
+
+
     }
 
     public function assign_late_field($in_date_time,$late_allow_minute){
+        $attendance = new Attendance($this->assistant->crud->connection);
+        $attendance->update_properties($this->user_id,$this->shift_id,$this->event_date,"present");
+        if ($attendance->assigned){
+            if ($attendance->time != $this->entry_time){
+                return false;
+            }
+        }
+
 
         $late_available = false;
         $max_date_time = $this->assistant->time->next_time(0,0,$late_allow_minute,"Y-m-d H:i:s",$in_date_time);
@@ -901,6 +927,17 @@ class Attendance
             ":event_type" => 'holiday',
         ));
     }
+
+    public function delete_attendance_by_event_type($user_id,$shift_id,$entry_date,$event_type){
+        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type = :event_type "
+        ,array(
+            ":user_id" => $user_id,
+            ":shift_id" => $shift_id,
+            ":date" => $entry_date,
+            ":event_type" => $event_type,
+        ));
+    }
+
 
     public function delete_absent_attendance($user_id,$shift_id,$entry_date){
         return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type = :event_type "

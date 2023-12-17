@@ -11,7 +11,7 @@ try{
     $clear_tables = array(
         "documents"
         ,"calendar"
-        ,"bulk_sms"
+//        ,"bulk_sms"
         ,"attendance"
         ,"attendance_logs"
         ,"applications"
