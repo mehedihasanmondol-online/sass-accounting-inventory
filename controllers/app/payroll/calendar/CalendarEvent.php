@@ -84,36 +84,19 @@ class CalendarEvent
         ),
 
         array(
-            "name" => "Tea break start",
-            "label" => "tea_break_start",
+            "name" => "Break start",
+            "label" => "break_start",
             "color" => "#1144bb",
             "calendar" => 0,
-            "short_name" => "TBS"
+            "short_name" => "BS"
         ),
         array(
-            "name" => "Tea break end",
-            "label" => "tea_break_end",
+            "name" => "Break end",
+            "label" => "break_end",
             "color" => "#2211bb",
             "calendar" => 0,
-            "short_name" => "TBE"
+            "short_name" => "BE"
         ),
-        array(
-            "name" => "Lunch break start",
-            "label" => "lunch_break_start",
-            "color" => "#2241cc",
-            "calendar" => 0,
-            "short_name" => "LBS"
-        ),
-        array(
-            "name" => "Lunch break end",
-            "label" => "lunch_break_end",
-            "color" => "#3322bb",
-            "calendar" => 0,
-            "short_name" => "LBE"
-        ),
-        
-
-
 
     );
 
