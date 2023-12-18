@@ -19,6 +19,7 @@ class WorkingHourReport
     public $user_ids = array();
     public $salary_sheet_id = "";
     public $member_id = "";
+    public $template = "";
 
     public function __construct($connection = null)
     {
@@ -59,6 +60,7 @@ class WorkingHourReport
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
+        $this->template = $_REQUEST['template'] ?? $this->template;
         return true;
     }
 
@@ -99,10 +101,12 @@ class WorkingHourReport
                 $report_info .= "<p>Admin: ".$profile->name;
                 $report_info_array[] = "Admin: ".$profile->name;
             }
-            if ($this->member_id){
-                $report_info .= "<p>Employee ID: ".$this->member_id;
-                $report_info_array[] = "Employee ID: ".$this->member_id;
+
+            if ($this->template){
+                $report_info .= "<p>Template: ".(new StringAction())->readable_text($this->template);
+                $report_info_array[] = "Template: ".(new StringAction())->readable_text($this->template);
             }
+
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
@@ -124,7 +128,15 @@ class WorkingHourReport
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
 
-            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportView());
+//            if ($this->template == "summery"){
+//                $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportView());
+//            }
+//            else{
+//                $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
+//
+//            }
+
+            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
             $sql = "left join attendance on attendance.user_id = admins.user_id 
             left join branches on branches.branch_id = attendance.institute_id 
             left join tags as designation_tag on designation_tag.id = admins.designation 
@@ -173,58 +185,61 @@ class WorkingHourReport
 
 
             $query_rows = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
-            $data = array();
 
-            foreach ($query_rows as $query_row){
-                $data[] = $query_row['user_id'];
+            $attendance_instance = new Attendance($this->assistant->crud->connection);
+            if ($this->template == "summery"){
+                $data = array();
+
+                foreach ($query_rows as $query_row){
+                    $data[] = $query_row['user_id'];
+                }
+
+                $data = array_unique($data);
+
+                $array_instance = new ArrayAction();
+                foreach ($data as $key => $user_id){
+                    $logs = $array_instance->query_in_array($query_rows,array(
+                        "user_id" => $user_id
+                    ),true);
+
+                    if ($logs){
+                        $hours = array();
+                        foreach ($logs as $log){
+
+                            if ($log['in_time'] and $log['out_time']){
+                                $working_hour_calculation = $attendance_instance->working_hour_calculator($log);
+                                $hours[] = $working_hour_calculation['total_hours'];
+                            }
+                        }
+
+                        $data[$key] = array_merge($logs[0],array(
+                            "total_hours" => $this->assistant->time->hours_calculator($hours),
+                            "date" => $debugger->date_range_string
+                        ));
+
+
+                    }
+
+                }
+                $debugger->data = $data;
             }
+            else{
+                foreach ($query_rows as $index => $query_row){
+                    if ($query_row['in_time'] and $query_row['out_time']){
 
-            $data = array_unique($data);
-
-            $array_instance = new ArrayAction();
-            foreach ($data as $key => $user_id){
-                $logs = $array_instance->query_in_array($query_rows,array(
-                    "user_id" => $user_id
-                ),true);
-
-                if ($logs){
-                    $total_hours = 0;
-                    $total_minutes = 0;
-                    foreach ($logs as $log){
-                        if ($log['in_time'] and $log['out_time']){
-                            $hours = $this->assistant->time->date_difference($log['in_time'],$log['out_time'],"%H");
-                            $minutes = $this->assistant->time->date_difference($log['in_time'],$log['out_time'],"%i");
-
-
-                            if ($hours){
-                                $total_hours += $hours;
-                            }
-
-                            if ($minutes){
-                                $total_minutes += $minutes;
-                            }
-
-                        }
+                        $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
+                        $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
                     }
-
-                    if($this->assistant->number->is_divisional($total_minutes,60)){
-                        $total_hours += floor($total_minutes / 60);
-                        $total_minutes = $total_minutes % 60;
-                        if ($total_minutes){
-                            $total_hours .= ".".$total_minutes;
-                        }
+                    else{
+                        unset($query_rows[$index]);
                     }
-
-
-                    $data[$key] = array_merge($logs[0],array(
-                        "total_hours" => $total_hours
-                    ));
 
 
                 }
 
+                $debugger->data = array_values($query_rows);
             }
-            $debugger->data = $data;
+
 
             if ($export){
                 $excel_rows = array();

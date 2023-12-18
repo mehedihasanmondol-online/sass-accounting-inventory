@@ -166,5 +166,9 @@ class NumberAction
     function accurate_local_mobile_number($mobile){
         return "0".substr($mobile,-10);
     }
+
+    function make_double_digit_number($number){
+        return str_pad($number,2,0,STR_PAD_LEFT);
+    }
     
 }

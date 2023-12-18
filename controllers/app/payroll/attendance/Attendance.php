@@ -100,6 +100,7 @@ class Attendance
         $end_date = $requirement['end_date'] ?? '';
         $event_type = $requirement['event_type'] ?? '';
         $in_out_time = $requirement['in_out_time'] ?? 1;
+        $break_time = $requirement['break_time'] ?? 0;
         $institute_id = $requirement['institute_id'] ?? '';
         $area_ids = $requirement['area_ids'] ?? '';
         $user_type = $requirement['user_type'] ?? '';
@@ -175,19 +176,17 @@ class Attendance
         }
 
 
-
-//        if ($without_auto_generated){
-//            $sql .= " having log_exist = :log_exist ";
-//            $data[':log_exist'] = 1;
-//        }
-
         if ($count){
             return $this->assistant->crud->data_counter("attendance",$sql,$data);
         }
         else{
-            if ($in_out_time){
+            if ($break_time){
+                $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportWithBreakInOutTimeView());
+            }
+            elseif ($in_out_time){
                 $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportWithInOutTimeView());
             }
+
             else{
                 $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceReportView());
 
@@ -494,6 +493,36 @@ class Attendance
 
 
 
+    public function working_hour_calculator($query_row){
+        $calculation = array(
+            "working_hours" => "",
+            "breaks" => "",
+            "break_hour" => "",
+            "total_hours" => "",
+        );
+
+        $calculation['working_hours'] = $this->assistant->time->hour_difference($query_row['in_time'],$query_row['out_time']);
+
+        $breaks = explode(",",$query_row['breaks']);
+        $breaks_data = array();
+        $break_hours = array();
+
+        foreach ($breaks as $b_index => $break){
+            $break_data = array(
+                "start" => explode("*",$break)[0],
+                "end" => explode("*",$break)[1],
+            );
+            $break_data['hour'] = $this->assistant->time->hour_difference($break_data['start'],$break_data['end']);
+            $breaks_data[] = $break_data;
+            $break_hours[] = $break_data['hour'];
+
+        }
+        $calculation['breaks'] = $breaks_data;
+        $calculation['break_hour'] = $this->assistant->time->hours_calculator($break_hours);
+        $calculation['total_hours'] = $this->assistant->time->hours_subtraction($calculation['working_hours'], $calculation['break_hour']);
+
+        return $calculation;
+    }
 
 
     public function create(){

@@ -69,6 +69,37 @@ class AttendanceReportWithInOutTimeView extends AttendanceReportView {
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
 
 }
+class AttendanceReportWithBreakInOutTimeView extends AttendanceReportView {
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
+    public $breaks = "
+    (
+    select 
+        group_concat(
+            concat(
+                time,
+                '*' ,
+                (
+                select 
+                    brn.time
+                        from attendance as brn 
+                        where 
+                            brn.id > br_att.id 
+                            and brn.user_id = attendance.user_id 
+                            and brn.event_date = attendance.event_date 
+                            and brn.event_type = 'break_end' 
+                    limit 1 
+                )
+            )
+            SEPARATOR ','
+        )
+     from attendance as br_att 
+     where br_att.user_id = attendance.user_id 
+     and br_att.event_date = attendance.event_date 
+     and br_att.event_type = 'break_start' 
+     
+    ) as breaks";
+}
 
 class AttendanceDataTableView extends Attendance {
     public $institute_name = "branches.name as institute_name";
@@ -98,6 +129,53 @@ class AttendanceWorkingHourReportView extends Attendance {
     public $designation = "designation_tag.tag as designation";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
+
+    public function __construct()
+    {
+        $this->time = "attendance.time";
+        $this->event_type = "attendance.event_type";
+        $this->user_id = "attendance.user_id";
+
+    }
+}
+
+class AttendanceWorkingHourReportDetailView extends Attendance {
+    public $institute_name = "branches.name as institute_name";
+    public $shift_name = "shifts.name as shift_name";
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
+    public $designation = "designation_tag.tag as designation";
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
+    public $breaks = "
+    (
+    select 
+        group_concat(
+            concat(
+                time,
+                '*' ,
+                (
+                select 
+                    brn.time
+                        from attendance as brn 
+                        where 
+                            brn.id > br_att.id 
+                            and brn.user_id = attendance.user_id 
+                            and brn.event_date = attendance.event_date 
+                            and brn.event_type = 'break_end' 
+                    limit 1 
+                )
+            )
+            SEPARATOR ','
+        )
+     from attendance as br_att 
+     where br_att.user_id = attendance.user_id 
+     and br_att.event_date = attendance.event_date 
+     and br_att.event_type = 'break_start' 
+     
+    ) as breaks";
+
     public function __construct()
     {
         $this->time = "attendance.time";

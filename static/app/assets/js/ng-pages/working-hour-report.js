@@ -188,6 +188,24 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                         Models.date_type_selectize();
 
                         Models.date_shortcut_of_report(function () {
+                            Models.custom_selectize(".template-selectize",{
+                                options:[
+                                    {
+                                        label:"Summery",
+                                        value:"summery",
+                                    },
+                                    {
+                                        label:"Details",
+                                        value:"details",
+                                    },
+
+                                ],
+                                onInitialize:function () {
+                                    this.setValue('details');
+                                }
+                            });
+
+
                             Models.branch_finder($http,$rootScope,{
                                 element:".report-branch-selectize",
                                 onInitialize:function (instance) {
@@ -236,6 +254,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
 
                         Models.tag_chooser($http, $scope, function (element) {
                         }, options);
+
 
                         Models.init_requirement();
 

@@ -190,6 +190,90 @@ class Time
         return $weeks;
     }
 
+    function hour_difference($in_time,$out_time){
+        $total_hours = 0;
+        $total_minutes = 0;
+        if ($in_time and $out_time){
+            $hours = $this->date_difference($in_time,$out_time,"%H");
+            $minutes = $this->date_difference($in_time,$out_time,"%i");
+
+
+            if ($hours){
+                $total_hours += $hours;
+            }
+
+            if ($minutes){
+                $total_minutes += $minutes;
+            }
+
+        }
+
+        if((new NumberAction())->is_divisional($total_minutes,60)){
+            $total_hours += floor($total_minutes / 60);
+            $total_minutes = $total_minutes % 60;
+            $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
+        }
+        return $total_hours;
+    }
+
+
+    function hours_calculator($hours){
+
+        $total_hours = 0;
+        $total_minutes = 0;
+        foreach ($hours as $hour){
+            $total_hours += explode(":",$hour)[0];
+            $total_minutes += explode(":",$hour)[1];
+        }
+
+        if((new NumberAction())->is_divisional($total_minutes,60)){
+            $total_hours += floor($total_minutes / 60);
+            $total_minutes = $total_minutes % 60;
+
+            $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
+
+        }
+        return $total_hours;
+    }
+
+    function hours_subtraction($hour1,$hour2){
+        // Convert decimal hours to hours and minutes
+
+        $h1_minutes = (explode(":",$hour1)[1]) + (explode(":",$hour1)[0] * 60);
+        $h2_minutes = (explode(":",$hour2)[1]) + (explode(":",$hour2)[0] * 60);
+
+        // Convert decimal hours to hours and minutes
+        $net_minutes = $h1_minutes - $h2_minutes;
+        $total_hours = 0;
+
+        if ((new NumberAction())->is_divisional($net_minutes,60)){
+            $total_hours = floor($net_minutes / 60);
+            $total_minutes = $net_minutes % 60;
+
+            $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
+
+        }
+
+        return $total_hours;
+
+
+
+
+    }
+
+    function time_to_decimal($time){
+        // Explode the time string into hours and minutes
+        list($hours, $minutes) = explode(':', $time);
+        // Convert to decimal hours
+        return (new NumberAction())->amount($hours + ($minutes / 60));
+
+    }
+
+
+
+
+
+
 
 
 }

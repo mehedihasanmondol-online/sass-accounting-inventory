@@ -547,36 +547,26 @@ class Salary
             "end_date" => $this->end_date,
             "event_type" => "present",
             "user_id" => $this->receiver_id,
+            "break_time" => 1,
         ));
 
 
 
 
+        $attendance_instance = new Attendance($this->assistant->crud->connection);
         $total_over_time = 0;
         foreach ($over_times as $over_time){
-            $shift_setting_instance = new ShiftSetting($this->assistant->crud->connection);
-            $user_institute = new UserInstitute($this->assistant->crud->connection);
-            $user_institute->update_properties($this->receiver_id);
-
             if ($over_time['in_time'] and $over_time['out_time']){
-                $shift_setting_instance->update_properties($user_institute->shift_id,$this->assistant->time->text_date_time("w",$over_time['out_time']));
-                $shift_out_time = $this->assistant->time->text_date_time("Y-m-d",$over_time['out_time'])." ".$shift_setting_instance->out_time.":00";
+                $working_hour_calculation = $attendance_instance->working_hour_calculator($over_time);
+                $decimal_total_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
 
 
-                if ($shift_out_time < $over_time['out_time']){
-                    $hours = $this->assistant->time->date_difference($shift_out_time,$over_time['out_time'],"%H");
-                    $minutes = $this->assistant->time->date_difference($shift_out_time,$over_time['out_time'],"%i");
-                    if($this->assistant->number->is_divisional($minutes,60)){
-                        $hours += round($minutes / 60);
-                    }
-
-                    if ($hours){
-                        $total_over_time += $hours;
+                if ($this->service_hour < $decimal_total_hours){
+                    $over_time_hour = $decimal_total_hours - $this->service_hour;
+                    if ($over_time_hour > 0){
+                        $total_over_time += $over_time_hour;
                     }
                 }
-
-
-
             }
         }
 
@@ -738,7 +728,9 @@ class Salary
             // early out pay off
             $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($this->pay_structure_id);
             $over_time_pay_off_calculation = $this->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
-
+//
+//            $this->assistant->print_line( $over_time_pay_off_calculation['total_over_time']);
+//            throw new Exception('ffffffffffffffffffffffffffffffff');
             $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
             $this->items[] = array(
                 "description" => "Over time - " . $over_time_pay_off_calculation['total_over_time'] . " hour ",
@@ -756,6 +748,7 @@ class Salary
             );
 
         }
+
 
 
         /// attendance bonus calculation
