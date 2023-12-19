@@ -239,6 +239,7 @@ class Attendance
                 "user_type" => $user_type,
                 "user_id" => $user['user_id'],
                 "date_view" => true,
+                "exclude_event_types" => array("break_start","break_end","exit")
             ));
 
             $row = array(
