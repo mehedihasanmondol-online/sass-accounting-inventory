@@ -214,7 +214,10 @@ class WorkingHourReport
 
                         $data[$key] = array_merge($logs[0],array(
                             "total_hours" => $this->assistant->time->hours_calculator($hours),
-                            "date" => $debugger->date_range_string
+                            "date" => $debugger->date_range_string,
+                            "in_time" => "",
+                            "out_time" => "
+                            ",
                         ));
 
 
@@ -229,6 +232,19 @@ class WorkingHourReport
 
                         $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
                         $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
+                        $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
+                        $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
+
+                        $breaks_string = array();
+
+                        foreach ($query_rows[$index]['breaks'] as $in => $break){
+                            $breaks_string[] = "B".($in + 1)."(".$break['hour'].")";
+                        }
+
+                        $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+
+
+
                     }
                     else{
                         unset($query_rows[$index]);

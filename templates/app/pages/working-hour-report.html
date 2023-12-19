@@ -40,9 +40,9 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Template">
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Report type">
                             <select class="template-selectize" name="template">
-                                <option value="">Template</option>
+                                <option value="">Report type</option>
                             </select>
                         </div>
 
@@ -111,11 +111,8 @@
                                 <thead>
                                 <tr>
                                     <th>Date</th>
-                                    <th>Branch name</th>
                                     <th>Admin</th>
-                                    <th>Employee ID</th>
-                                    <th>Designation</th>
-
+                                    <th>Log time (In - Out)</th>
                                     <th>Working Hours</th>
                                 </tr>
                                 </thead>
@@ -161,12 +158,15 @@
     {{#each this}}
     <tr class="data-row">
         <td>{{date}}</td>
-        <td>{{institute_name}}</td>
-        <td>{{name}}</td>
-        <td>{{member_id}}</td>
-        <td>{{designation}}</td>
+        <td>{{name}}<br>
+            <span class="uk-text-small uk-text-muted">{{member_id}} - {{designation}}</span>
+        </td>
 
-        <td>{{total_hours}}</td>
+        <td>{{in_time}} - {{out_time}}</td>
+        <td>
+            {{{total_hours}}}<br>
+            <span class="uk-text-small uk-text-muted">{{break_string}}</span>
+        </td>
 
     </tr>
     {{/each}}

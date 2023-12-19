@@ -507,14 +507,18 @@ class Attendance
         $breaks_data = array();
         $break_hours = array();
 
+
         foreach ($breaks as $b_index => $break){
-            $break_data = array(
-                "start" => explode("*",$break)[0],
-                "end" => explode("*",$break)[1],
-            );
-            $break_data['hour'] = $this->assistant->time->hour_difference($break_data['start'],$break_data['end']);
-            $breaks_data[] = $break_data;
-            $break_hours[] = $break_data['hour'];
+            if ($break){
+                $break_data = array(
+                    "start" => explode("*",$break)[0],
+                    "end" => explode("*",$break)[1],
+                );
+                $break_data['hour'] = $this->assistant->time->hour_difference($break_data['start'],$break_data['end']);
+                $breaks_data[] = $break_data;
+                $break_hours[] = $break_data['hour'];
+            }
+
 
         }
         $calculation['breaks'] = $breaks_data;
@@ -630,6 +634,11 @@ class Attendance
                 if ($attendance->event_type == "break_end"){
                     $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"exit");
                 }
+                else{
+                    $this->event_type = "exit";
+                    $this->time = $this->entry_time;
+                    $this->assign();
+                }
 
 
 
@@ -714,6 +723,7 @@ class Attendance
                 if ($late_available and $early_available){
                     $this->event_type = "late_and_early";
                     $this->time = $this->entry_time;
+                    $this->reference = $check_type;
                     $this->assign();
                 }
 
@@ -763,6 +773,7 @@ class Attendance
             $early_available = true;
             $this->event_type = "early";
             $this->time = $this->entry_time;
+            $this->reference = 'out';
             $this->assign();
         }
 
