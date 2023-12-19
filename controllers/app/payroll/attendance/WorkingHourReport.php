@@ -103,8 +103,8 @@ class WorkingHourReport
             }
 
             if ($this->template){
-                $report_info .= "<p>Template: ".(new StringAction())->readable_text($this->template);
-                $report_info_array[] = "Template: ".(new StringAction())->readable_text($this->template);
+                $report_info .= "<p>Report type: ".(new StringAction())->readable_text($this->template);
+                $report_info_array[] = "Report type: ".(new StringAction())->readable_text($this->template);
             }
 
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
