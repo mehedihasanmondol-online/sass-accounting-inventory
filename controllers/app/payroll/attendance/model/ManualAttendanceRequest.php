@@ -73,7 +73,7 @@ class ManualAttendanceRequestDocumentCustomPropertyView{
     public $document_type_option_name = "";
     public $print_date = "";
     public $document_time = "";
-    public $date = "";
+    public $date_string = "";
     public $end_date = "";
     public $items = array();
     public $user_ids = array();

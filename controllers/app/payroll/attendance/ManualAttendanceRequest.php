@@ -106,6 +106,7 @@ class ManualAttendanceRequest
         }
         $this->update_properties($document_id);
 
+
         $ManualAttendanceRequest_document_custom_property_view = new \App\ManualAttendanceRequest\Model\ManualAttendanceRequestDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
@@ -122,6 +123,7 @@ class ManualAttendanceRequest
         }
         if ($ManualAttendanceRequest_document->document_id){
             $ManualAttendanceRequest_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$ManualAttendanceRequest_document->time);
+            $ManualAttendanceRequest_document_custom_property_view->date_string = $this->assistant->time->text_date_time('j M, Y ',$ManualAttendanceRequest_document->date);
             $ManualAttendanceRequest_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
 
             $ManualAttendanceRequest_document_custom_property_view->items = $ManualAttendanceRequest_item_instance->get_attendance_data($document_id)->data;
