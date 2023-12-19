@@ -253,10 +253,11 @@ class WorkingHourReport
                                 $total_benefit += $setting_instance->payroll_extra_benefit['amount'];
 
                             }
+                            else{
+                                unset($query_rows[$index]);
+                            }
                         }
-
-
-
+                        
                     }
                     else{
                         unset($query_rows[$index]);
