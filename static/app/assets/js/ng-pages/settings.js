@@ -376,6 +376,21 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     };
                                     other.data = data;
                                 }
+                                else if (form_type === 'payroll_extra_benefit'){
+                                    other.form_name = this_form;
+                                    let obj = {
+                                        hour:this_form.find("[name='hour']").val(),
+                                        amount:this_form.find("[name='amount']").val(),
+                                    };
+
+                                    let value = JSON.stringify(obj);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                    };
+                                    other.data = data;
+                                }
+
                                 else if (form_type === 'recaptcha'){
                                     other.form_name = this_form;
                                     let active = 0;

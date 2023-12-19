@@ -75,6 +75,7 @@
             $setting_instance->update_payroll_property();
             $setting_instance->update_dashboard_sections_property();
             $setting_instance->update_lc_shipment_property();
+            $setting_instance->update_payroll_extra_benefit_property();
             return $setting_instance->get_all_setting();
         }
 

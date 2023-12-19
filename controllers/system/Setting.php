@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 30.3;
+    public $appVersion = 30.4;
 
 
     public $title = "digitCare ERP";
@@ -55,6 +55,7 @@ class Setting
     public $pos_print_view = array();
     public $store_locator = array();
     public $footer_mark = array();
+    public $payroll_extra_benefit = array();
     public $recaptcha = array();
     public $dbid = array();
     public $sms_expiration_minute = 5;
@@ -219,6 +220,18 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+
+    function update_payroll_extra_benefit_property(){
+        $this->payroll_extra_benefit = array(
+            "hour" => 9.50,
+            "amount" => 20,
+        );
+
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollExtraBenefitSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
 
     function update_sms_expiration_minute_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this);
@@ -533,7 +546,8 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\MonitoringPositionSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PurchaseSettingPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollExtraBenefitSettingPropertyView(),$this)
         );
     }
 

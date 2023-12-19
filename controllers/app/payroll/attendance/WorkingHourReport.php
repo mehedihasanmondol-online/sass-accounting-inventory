@@ -81,6 +81,7 @@ class WorkingHourReport
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_property();
+            $setting_instance->update_payroll_extra_benefit_property();
             $company_name = $setting_instance->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
@@ -181,14 +182,17 @@ class WorkingHourReport
                 $sql_data[':user_id'] = $this->receiver_id;
             }
 
-            $sql .= " group by attendance.event_date,attendance.user_id ";
+            $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
 
 
             $query_rows = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
-            if ($this->template == "summery"){
+            $total_benefit = 0;
+
+            if ($this->template == "summary"){
                 $data = array();
+
 
                 foreach ($query_rows as $query_row){
                     $data[] = $query_row['user_id'];
@@ -224,7 +228,8 @@ class WorkingHourReport
                     }
 
                 }
-                $debugger->data = $data;
+
+                $debugger->data = array_values($data);
             }
             else{
                 foreach ($query_rows as $index => $query_row){
@@ -243,6 +248,13 @@ class WorkingHourReport
 
                         $query_rows[$index]['break_string'] = join(", ",$breaks_string);
 
+                        if ($this->template == "extra_benefit"){
+                            if ($this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']) >= $setting_instance->payroll_extra_benefit['hour']){
+                                $total_benefit += $setting_instance->payroll_extra_benefit['amount'];
+
+                            }
+                        }
+
 
 
                     }
@@ -255,6 +267,8 @@ class WorkingHourReport
 
                 $debugger->data = array_values($query_rows);
             }
+
+            $debugger->add_property('total_benefit',$total_benefit);
 
 
             if ($export){

@@ -99,6 +99,9 @@ class BranchSettingPropertyView{
 class DashboardSectionsSettingPropertyView{
     public $dashboard_sections = true;
 }
+class PayrollExtraBenefitSettingPropertyView{
+    public $payroll_extra_benefit = true;
+}
 
 class PayrollSettingPropertyView{
     public $payroll = true;

@@ -1747,6 +1747,9 @@
                 </div>
             </div>
         </div>
+
+
+
         <!--- Item warranty -->
         <div  data-uk-filter="extra,item,item warranty" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">
@@ -2079,6 +2082,45 @@
                 </div>
             </div>
         </div>
+        <!--- extra benefit settings -->
+        <div  data-uk-filter="payroll,extra benefit" ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Extra benefit. This feature is additional behavior for paroll.
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Extra benefit
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="payroll_extra_benefit">
+                            <div class="uk-grid" data-uk-grid-margin>
+
+                                <div class="uk-width-medium-1-1">
+                                    <label>Extra benefit hour</label>
+                                    <input class="md-input" type="text" name="hour" value="((software.payroll_extra_benefit.hour))" >
+                                </div>
+                                <div class="uk-width-medium-1-1">
+                                    <label>Benefit amount</label>
+                                    <input class="md-input" type="text" name="amount" value="((software.payroll_extra_benefit.amount))" >
+                                </div>
+
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- Document_action_reminder -->
         <div  data-uk-filter="extra,document action reminder" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">

@@ -22,6 +22,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             // console.log(response);
                             $scope.report_switch = 1;
                             $timeout(function () {
+                                $scope.total_benefit = response.total_benefit;
                                 $scope.start_date = response.start_date;
                                 $scope.end_date = response.end_date;
                                 $scope.report_info = response.report_info;
@@ -191,9 +192,14 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             Models.custom_selectize(".template-selectize",{
                                 options:[
                                     {
-                                        label:"Summery",
-                                        value:"summery",
+                                        label:"Summary",
+                                        value:"summary",
                                     },
+                                    {
+                                        label:"Extra benefit",
+                                        value:"extra_benefit",
+                                    },
+
                                     {
                                         label:"Details",
                                         value:"details",

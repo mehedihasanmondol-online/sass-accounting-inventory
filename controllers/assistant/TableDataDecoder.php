@@ -53,6 +53,7 @@ class TableDataDecoder
         );
         $this->json_params = array(
             "footer_mark",
+            "payroll_extra_benefit",
             "recaptcha",
             "construction_mode",
             "item_additional_fields",
