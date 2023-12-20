@@ -8,7 +8,7 @@
                         <div class="uk-text-center">
                             <h2 class="light-text-color uk-article-title">((item.name))</h2>
                             <p class="light-text-color uk-text-italic uk-article-lead">((item.caption))</p>
-                            <a href="((item.link))" class="md-btn md-btn-success">((item.button_text))</a>
+                            <a ng-if="item.button_text != ''" href="((item.link))" class="md-btn md-btn-success">((item.button_text))</a>
                         </div>
 
                     </div>
@@ -37,7 +37,7 @@
                         <div class="uk-text-center">
                             <h2 class="light-text-color uk-article-title heading_b">((item.name))</h2>
                             <p class="light-text-color uk-text-italic uk-article-lead heading_c">((item.caption))</p>
-                            <a href="((item.link))" class="md-btn md-btn-success md-btn-small uk-margin-top">((item.button_text))</a>
+                            <a ng-if="item.button_text != ''" href="((item.link))" class="md-btn md-btn-success md-btn-small uk-margin-top">((item.button_text))</a>
                         </div>
 
                     </div>

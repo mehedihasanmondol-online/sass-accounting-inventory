@@ -178,6 +178,7 @@ class WorkingHourReport
             }
 
             if ($this->receiver_id){
+
                 $sql .= " and admins.user_id = :user_id";
                 $sql_data[':user_id'] = $this->receiver_id;
             }

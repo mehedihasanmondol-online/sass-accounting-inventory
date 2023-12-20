@@ -5016,6 +5016,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
         plugins,
         optgroupField:"tag",
+        searchField:["label","name",'designation','member_id'],
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
