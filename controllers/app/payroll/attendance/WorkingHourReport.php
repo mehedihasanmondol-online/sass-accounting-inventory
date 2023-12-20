@@ -278,7 +278,10 @@ class WorkingHourReport
                             }
                         }
 
-                        $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+                        if (isset($query_rows[$index])){
+                            $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+                        }
+
 
 
                         
@@ -287,10 +290,10 @@ class WorkingHourReport
 //                        unset($query_rows[$index]);
 //                    }
 
-
-                    $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
-                    $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
-
+                    if (isset($query_rows[$index])) {
+                        $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ", $query_row['time']);
+                        $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A", $query_row['in_time']);
+                    }
 
                 }
 
