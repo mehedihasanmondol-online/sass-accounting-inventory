@@ -114,6 +114,20 @@
 
                         </div>
 
+                        <div class="uk-text-center md-bg-grey-100 uk-margin-top" ng-if="total_working_hour || total_over_time">
+                            <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right" ng-if="total_working_hour">
+                                <span class="uk-display-block uk-margin-bottom">Total working hour</span>
+                                <span class="uk-display-block md-24">((total_working_hour)) </span>
+                            </div>
+                            <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right" ng-if="total_over_time">
+                                <span class="uk-display-block uk-margin-bottom">Total over time</span>
+                                <span class="uk-display-block md-24">((total_over_time)) </span>
+                            </div>
+
+
+                        </div>
+
+
                         <div class="uk-overflow-container">
                             <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table">
                                 <thead>
@@ -121,7 +135,7 @@
                                     <th>Date</th>
                                     <th>Admin</th>
                                     <th>Log time (In - Out)</th>
-                                    <th>Working hour.minute</th>
+                                    <th>Working hour:minute</th>
                                 </tr>
                                 </thead>
                                 <tbody>

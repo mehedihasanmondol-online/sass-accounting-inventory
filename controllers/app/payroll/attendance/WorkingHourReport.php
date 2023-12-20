@@ -78,6 +78,12 @@ class WorkingHourReport
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+
+            if ($this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") > 30){
+                $debugger->add_message("Date range not allow more than 31 days");
+                return $debugger;
+            }
+
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_property();
@@ -144,7 +150,7 @@ class WorkingHourReport
             left join profiles on profiles.user_id = admins.user_id 
             left join user_institutes on user_institutes.user_id = admins.user_id 
             left join shifts on shifts.id = user_institutes.shift_id 
-            
+            left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
             where attendance.event_type = :event_type 
             ";
 
@@ -190,6 +196,9 @@ class WorkingHourReport
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
+            $total_working_hour = 0;
+            $hours_array = array();
+            $over_time_arrays = array();
 
             if ($this->template == "summary"){
                 $data = array();
@@ -234,11 +243,12 @@ class WorkingHourReport
             }
             else{
                 foreach ($query_rows as $index => $query_row){
+                    $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
+                    $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
+                    $query_row['in_time'] = $query_rows[$index]['in_time'];
+                    $query_row['date'] = $query_rows[$index]['date'];
                     if ($query_row['in_time'] and $query_row['out_time']){
-
                         $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
-                        $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
-                        $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
                         $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
 
                         $breaks_string = array();
@@ -247,7 +257,7 @@ class WorkingHourReport
                             $breaks_string[] = "B".($in + 1)."(".$break['hour'].")";
                         }
 
-                        $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+
 
                         if ($this->template == "extra_benefit"){
                             if ($this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']) >= $setting_instance->payroll_extra_benefit['hour']){
@@ -258,11 +268,26 @@ class WorkingHourReport
                                 unset($query_rows[$index]);
                             }
                         }
+                        elseif ($this->template == "details"){
+                            $hours_array[] = $query_rows[$index]['total_hours'];
+
+                            $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
+
+                            if ($query_rows[$index]['service_hour'] < $decimal_total_hours){
+                                $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
+                                $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
+
+                            }
+                        }
+
+                        $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+
+
                         
                     }
-                    else{
-                        unset($query_rows[$index]);
-                    }
+//                    else{
+//                        unset($query_rows[$index]);
+//                    }
 
 
                 }
@@ -271,6 +296,15 @@ class WorkingHourReport
             }
 
             $debugger->add_property('total_benefit',$total_benefit);
+            $debugger->add_property('total_working_hour',$this->assistant->time->hours_calculator($hours_array));
+            $debugger->add_property('total_over_time',$this->assistant->time->hours_calculator($over_time_arrays));
+            if (!$hours_array){
+                $debugger->add_property('total_working_hour',0);
+            }
+            if (!$over_time_arrays){
+                $debugger->add_property('total_over_time',0);
+            }
+
 
 
             if ($export){

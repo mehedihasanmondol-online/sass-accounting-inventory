@@ -269,6 +269,18 @@ class Time
 
     }
 
+    function decimal_to_time($decimalHours){
+        // Input: Decimal number of hours
+//        $decimalHours = 3.50;
+
+        // Convert decimal hours to HH:MM format
+        $hours = floor($decimalHours);
+        $minutes = round(($decimalHours - $hours) * 60);
+        return (new NumberAction())->make_double_digit_number($hours).":".(new NumberAction())->make_double_digit_number($minutes);
+
+    }
+
+
 
 
 

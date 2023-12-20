@@ -23,6 +23,8 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             $scope.report_switch = 1;
                             $timeout(function () {
                                 $scope.total_benefit = response.total_benefit;
+                                $scope.total_working_hour = response.total_working_hour;
+                                $scope.total_over_time = response.total_over_time;
                                 $scope.start_date = response.start_date;
                                 $scope.end_date = response.end_date;
                                 $scope.report_info = response.report_info;
@@ -247,6 +249,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
 
 
                         },{
+                            year:0,
                             start_date:response.data.start_date,
                             end_date:response.data.end_date,
                             default_value:'Today'

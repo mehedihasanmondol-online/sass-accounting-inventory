@@ -4217,6 +4217,7 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         default_value:null,
         start_date:moment().format("YYYY-MM-DD"),
         end_date:this.start_date,
+        year:1,
     };
 
 
@@ -4227,25 +4228,28 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
     let end_year = Number(moment().format("YYYY"));
     let current_date = moment().format("YYYY-MM-DD");
     let date_options = [];
-    for (let i = start_year; i <= end_year; i++){
-        let start_date_of_year = i+"-01-01";
-        let end_date_of_year = moment(i+"-12-01").endOf('month').format("YYYY-MM-DD");
-        if (Number(moment(start_date_of_year).format('x')) < Number(moment(default_options.start_date).format('x')) ){
-            start_date_of_year = default_options.start_date;
+    if (default_options.year){
+        for (let i = start_year; i <= end_year; i++){
+            let start_date_of_year = i+"-01-01";
+            let end_date_of_year = moment(i+"-12-01").endOf('month').format("YYYY-MM-DD");
+            if (Number(moment(start_date_of_year).format('x')) < Number(moment(default_options.start_date).format('x')) ){
+                start_date_of_year = default_options.start_date;
+            }
+
+            if (Number(moment(end_date_of_year).format('x')) > Number(moment(default_options.end_date).format('x')) ){
+                end_date_of_year = default_options.end_date;
+            }
+
+
+            date_options.push({
+                label:i,
+                value:i,
+                start_date:start_date_of_year,
+                end_date:end_date_of_year,
+            });
         }
-
-        if (Number(moment(end_date_of_year).format('x')) > Number(moment(default_options.end_date).format('x')) ){
-            end_date_of_year = default_options.end_date;
-        }
-
-
-        date_options.push({
-            label:i,
-            value:i,
-            start_date:start_date_of_year,
-            end_date:end_date_of_year,
-        });
     }
+
 
 
     let start_date_of_month = moment().startOf('month').format("YYYY-MM-DD");
