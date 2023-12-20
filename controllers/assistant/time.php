@@ -193,7 +193,7 @@ class Time
     function hour_difference($in_time,$out_time){
         $total_hours = 0;
         $total_minutes = 0;
-        if ($in_time and $out_time){
+        if ($in_time and $out_time and $in_time != $out_time){
             $hours = $this->date_difference($in_time,$out_time,"%H");
             $minutes = $this->date_difference($in_time,$out_time,"%i");
 

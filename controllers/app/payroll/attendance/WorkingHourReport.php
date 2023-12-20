@@ -242,11 +242,9 @@ class WorkingHourReport
                 $debugger->data = array_values($data);
             }
             else{
+//                $this->assistant->print_array($query_rows);
                 foreach ($query_rows as $index => $query_row){
-                    $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
-                    $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
-                    $query_row['in_time'] = $query_rows[$index]['in_time'];
-                    $query_row['date'] = $query_rows[$index]['date'];
+
                     if ($query_row['in_time'] and $query_row['out_time']){
                         $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
                         $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
@@ -273,7 +271,7 @@ class WorkingHourReport
 
                             $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
 
-                            if ($query_rows[$index]['service_hour'] < $decimal_total_hours){
+                            if ($query_rows[$index]['service_hour'] and $query_rows[$index]['service_hour'] < $decimal_total_hours){
                                 $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
                                 $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
 
@@ -288,6 +286,10 @@ class WorkingHourReport
 //                    else{
 //                        unset($query_rows[$index]);
 //                    }
+
+
+                    $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ",$query_row['time']);
+                    $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['in_time']);
 
 
                 }
