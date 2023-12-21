@@ -286,9 +286,9 @@ class WorkingHourReport
 
                         
                     }
-//                    else{
-//                        unset($query_rows[$index]);
-//                    }
+                    elseif ($this->template == "extra_benefit"){
+                        unset($query_rows[$index]);
+                    }
 
                     if (isset($query_rows[$index])) {
                         $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ", $query_row['time']);
