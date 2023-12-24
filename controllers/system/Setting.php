@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 30.8;
+    public $appVersion = 30.9;
 
 
     public $title = "digitCare ERP";
@@ -123,6 +123,7 @@ class Setting
             "customer_total_due" => 0,
             "customer_total_due_print" => 0,
             "customer_id_show" => 0,
+            "customer_contact_show" => 1,
             "discount_control" => 0,
         );
 

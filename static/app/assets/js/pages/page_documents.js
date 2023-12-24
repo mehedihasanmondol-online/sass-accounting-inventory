@@ -4503,6 +4503,10 @@ altair_documents  = {
 
             Models.get_document($http,$scope,invoice_id,function (data) {
 
+                if (!Models.software_setting_by_key("invoice_optional_inputs",$scope.root).customer_contact_show){
+                    data.receiver_contact_person = '';
+                    data.receiver_mobile_number = '';
+                }
                 data.currency = $scope.root.currency;
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.public_view = $scope.public_view;

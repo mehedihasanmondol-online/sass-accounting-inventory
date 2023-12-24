@@ -547,6 +547,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let customer_total_due = 0;
                                     let customer_total_due_print = 0;
                                     let customer_id_show = 0;
+                                    let customer_contact_show = 0;
                                     let discount_control = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
@@ -592,6 +593,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#customer_id_show").prop("checked")){
                                         customer_id_show = 1;
                                     }
+                                    if (this_form.find("input#customer_contact_show").prop("checked")){
+                                        customer_contact_show = 1;
+                                    }
+
                                     if (this_form.find("input#discount_control").prop("checked")){
                                         discount_control = 1;
                                     }
@@ -617,6 +622,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         customer_total_due:customer_total_due,
                                         customer_total_due_print:customer_total_due_print,
                                         customer_id_show:customer_id_show,
+                                        customer_contact_show:customer_contact_show,
                                         discount_control:discount_control
                                     };
 

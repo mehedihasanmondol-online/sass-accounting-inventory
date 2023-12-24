@@ -446,6 +446,12 @@
                                         <label for="customer_id_show" class="inline-label">Customer id show</label>
                                     </div>
                                     <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_contact_show == 1" checked data-switchery id="customer_contact_show" name="customer_contact_show" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_contact_show == 0" data-switchery id="customer_contact_show" name="customer_contact_show" value="1">
+                                        <label for="customer_contact_show" class="inline-label">Customer contact show</label>
+                                    </div>
+                                    
+                                    <div class="uk-form-row">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.discount_control == 1" checked data-switchery id="discount_control" name="discount_control" value="1">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.discount_control == 0" data-switchery id="discount_control" name="discount_control" value="1">
                                         <label for="discount_control" class="inline-label">Discount control</label>
