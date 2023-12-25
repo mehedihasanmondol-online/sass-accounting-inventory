@@ -1599,7 +1599,7 @@ Models.file_downloader = function($http,download_info,call_back,with_date=false)
     let link = document.createElement("a");
     // If you don't know the name or want to use
     // the webserver default set name = ''
-    link.setAttribute('target', "_self");
+    link.setAttribute('target', "_blank");
     if (with_date){
         let split_link = pathoffile.split("/");
         if (split_link.length){

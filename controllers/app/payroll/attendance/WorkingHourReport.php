@@ -6,6 +6,7 @@
  * Time: 12:11 PM
  */
 
+use Dompdf\Dompdf;
 class WorkingHourReport
 {
     public $assistant;
@@ -312,7 +313,64 @@ class WorkingHourReport
 
 
 
-            if ($export){
+
+            if ($export === "pdf"){
+                if ($debugger->data){
+                    try{
+                        $output = '';
+                        $file_instance = new FileAction();
+                        $folder = 'uploads/export/report/pdf';
+                        $file_url = $file_instance->folder_maker($folder).(new Client())->main_domain().'working_hour.pdf';
+
+
+                        // instantiate and use the dompdf class
+                        $dompdf = new Dompdf();
+                        $template_maker = new Mustache_Engine(array(
+                            'escape' => function($value) {
+                                return $value;
+                            }
+                        ));
+
+                        $debugger->add_property('scripts',array(
+                            file_get_contents(PROJECT_ROOT.'static/app/bower_components/uikit/css/uikit.almost-flat.min.css'),
+                            file_get_contents(PROJECT_ROOT.'static/app/assets/css/main.css'),
+//                            file_get_contents(PROJECT_ROOT.'static/app/assets/css/themes/themes_combined.min.css'),
+//                            file_get_contents(PROJECT_ROOT.'static/app/assets/css/login_page.min.css'),
+                            file_get_contents(PROJECT_ROOT.'static/app/assets/css/style.css'),
+                        ));
+
+                        $output = $template_maker->render(file_get_contents(PROJECT_ROOT."controllers/app/payroll/attendance/template/working-hour-report-pdf.html"),$debugger->conclusion());
+
+                        unset($debugger->scripts);
+//                        $debugger->add_property('html',$output);
+
+                        $dompdf->loadHtml($output);
+
+                        // (Optional) Setup the paper size and orientation
+                        $dompdf->setPaper('A4', 'portrait');
+
+                        $dompdf->render();
+//                         Render the HTML as PDF
+                        $output = $dompdf->output();
+
+                        $upload_stream = $file_instance->stream_uploader("working-hour-report.pdf",$output,"uploads/export/report/pdf/".date("Y/m/d"));
+                        if (!$upload_stream->status){
+                            $debugger->merge_issues_from_other($upload_stream);
+                        }
+
+
+                        $debugger->add_property('file_path',$upload_stream->data['file_path']);
+                        $debugger->add_property('file_name','working_hour_report.pdf');
+
+                    }catch (Exception $exception){
+                        $debugger->add_error($exception->getMessage());
+                    }
+                }
+                else{
+                    $debugger->add_message("Data not found");
+                }
+            }
+            else if ($export){
                 $excel_rows = array();
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
@@ -337,6 +395,7 @@ class WorkingHourReport
                     $debugger->add_message("Data not found");
                 }
             }
+
 
             if (!$debugger->issue_found()){
                 $debugger->status = 1;

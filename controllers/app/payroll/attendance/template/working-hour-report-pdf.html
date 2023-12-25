@@ -1,0 +1,149 @@
+<html>
+    <head>
+        <title>Working hour report</title>
+        <style>
+
+            {{#scripts}}
+            {{ . }}
+            {{/scripts}}
+
+            @media (max-width: 767px) {
+                .uk-visible-medium {
+                    display: none !important;
+                }
+                .uk-visible-large {
+                    display: none !important;
+                }
+                .uk-hidden-small {
+                    display: none !important;
+                }
+            }
+            .message-box.active{
+                right: 0;
+                top: 52px;
+            }
+            .message-box {
+                position: fixed;
+                right: -350px;
+                top: 70px;
+                width: 350px;
+                transition: right 0.3s;
+                z-index: 99999;
+            }
+            .message-box .md-card-content{
+                overflow: auto;
+            }
+            .material-icons.message-box-close {
+                position: absolute;
+                right: 20px;
+                top: 9px;
+            }
+
+            @media only screen and (max-width: 767px) {
+                .left-margin-remove-small {
+                    margin-left: 0px !important;
+                }
+                .uk-hidden-small {
+                    display: none !important;
+                }
+            }
+
+            .uk-float-left {
+                float: left;
+            }
+            .initial-loading span {
+                font-size: 18px;
+                margin-top: 15px;
+                display: inline-block;
+            }
+            .initial-loading h1 {
+                margin: 0px;
+            }
+
+
+            .uk-grid{
+                display: block !important;
+            }
+            body {
+                padding-top: 0px;
+            }
+
+            #report_content {
+                margin-top: 0px !important;
+            }
+        </style>
+
+
+    </head>
+    <body>
+    <div class="uk-margin-large-top" id="report_content" ng-if="report_switch" ng-init="report_content_ready()">
+        <div class="details report-view-table">
+            <div class="salary-generate-form">
+                Working hour report
+                <hr class="md-hr" style="margin: 0px"/>
+
+                <div class="report-info uk-margin-bottom" >
+                    {{report_info}}
+                </div>
+
+                <div class="uk-text-center md-bg-grey-100 uk-padding-top" >
+                    <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right" >
+                        <span class="uk-display-block uk-margin-bottom">Total working (hour:minute)</span>
+                        <span class="uk-display-block md-24">{{total_working_hour}} </span>
+                    </div>
+                    <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                        <span class="uk-display-block uk-margin-bottom">Total over time (hour:minute)</span>
+                        <span class="uk-display-block md-24">{{total_over_time}} </span>
+                    </div>
+
+
+                </div>
+
+
+                <div class="uk-overflow-container">
+                    <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table">
+                        <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Admin</th>
+                            <th>Log time (In - Out)</th>
+                            <th>Working (hour:minute)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{# data}}
+                        <tr class="data-row">
+                            <td>{{date}}</td>
+                            <td>{{name}}<br>
+                                <span class="uk-text-small uk-text-muted">{{member_id}} - {{designation}}</span>
+                            </td>
+
+                            <td>{{in_time}} - {{out_time}}</td>
+                            <td>
+                                {{{total_hours}}}<br>
+                                <span class="uk-text-small uk-text-muted">{{break_string}}</span>
+                            </td>
+
+                        </tr>
+                        {{/data}}
+                        <tr class="footer-row total-row">
+
+                        </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+
+
+            <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding">{{print_time}}</div>
+        </div>
+    </div>
+    </body>
+</html>
+

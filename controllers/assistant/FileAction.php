@@ -85,6 +85,9 @@ class FileAction
         return $image_info;
     }
 
+
+
+
     function image_uploader($input_name,$prefix,$default='',$with_compress=true){
         $debugger_instance = new Debugger();
 
@@ -177,6 +180,51 @@ class FileAction
                 $errors = $file->getErrors();
                 $debugger_instance->add_error($errors);
             }
+        }
+
+        if (!$debugger_instance->issue_found()){
+            $debugger_instance->status = 1;
+            $debugger_instance->data = $data;
+        }
+        return $debugger_instance;
+    }
+    function stream_uploader($file_name,$stream,$folder){
+        $debugger_instance = new Debugger();
+
+        $settings_instance = new Setting();
+        $cloud_storage_bucket = new CloudStorageBucket();
+
+        $directory = $folder;
+        // Optionally you can rename the file on upload
+        $new_filename = uniqid();
+        $total_file_name = $new_filename."-".$file_name;
+        $total_file_name = preg_replace("/\s+/","_",$total_file_name);
+        if ($settings_instance->external_storage){
+            $data = array(
+                'file_path'  => '',
+            );
+
+            try{
+                $data['file_path'] = $cloud_storage_bucket->upload_raw_stream($stream, $directory."/".$total_file_name);
+
+            }catch (Exception $exception){
+                $debugger_instance->add_error($exception->getMessage());
+            }
+
+        }
+        else{
+            $date_root = PROJECT_ROOT.$directory;
+            $this->folder_maker($directory);
+
+            $myfile = fopen($date_root."/".$total_file_name, "w");
+            fwrite($myfile, $stream);
+            fclose($myfile);
+
+            // Access data about the file that has been uploaded
+            $data = array(
+                'file_path'  => (new Server())->site_protocol()."://".(new Client())->main_domain()."/".$directory."/".$total_file_name,
+            );
+
         }
 
         if (!$debugger_instance->issue_found()){

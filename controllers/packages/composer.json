@@ -28,7 +28,8 @@
         "google/apiclient": "^2.12",
         "dfridrich/php-mime-type": "^2.0",
         "endroid/qr-code": "^3.9",
-        "nmcteam/image-with-text": "^2.2"
+        "nmcteam/image-with-text": "^2.2",
+        "dompdf/dompdf": "^2.0"
     },
     "scripts": {
         "pre-autoload-dump": "Google\\Task\\Composer::cleanup"

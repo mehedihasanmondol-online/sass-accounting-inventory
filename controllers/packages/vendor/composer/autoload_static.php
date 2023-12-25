@@ -47,12 +47,14 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Symfony\\Component\\PropertyInfo\\' => 31,
             'Symfony\\Component\\PropertyAccess\\' => 33,
             'Symfony\\Component\\OptionsResolver\\' => 34,
+            'Svg\\' => 4,
             'SendGrid\\Stats\\' => 15,
             'SendGrid\\Mail\\' => 14,
             'SendGrid\\Helper\\' => 16,
             'SendGrid\\EventWebhook\\' => 22,
             'SendGrid\\Contacts\\' => 18,
             'SendGrid\\' => 9,
+            'Sabberworm\\CSS\\' => 15,
         ),
         'R' => 
         array (
@@ -80,6 +82,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Mike42\\' => 7,
             'MatthiasMullie\\PathConverter\\' => 29,
             'MatthiasMullie\\Minify\\' => 22,
+            'Masterminds\\' => 12,
             'M1\\Env\\' => 7,
         ),
         'J' => 
@@ -109,6 +112,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'F' => 
         array (
+            'FontLib\\' => 8,
             'Firebase\\JWT\\' => 13,
             'FG\\' => 3,
         ),
@@ -119,6 +123,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'D' => 
         array (
+            'Dompdf\\' => 7,
             'DeviceDetector\\' => 15,
             'Defr\\PhpMimeType\\' => 17,
             'Defr\\' => 5,
@@ -185,6 +190,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/symfony/options-resolver',
         ),
+        'Svg\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phenx/php-svg-lib/src/Svg',
+        ),
         'SendGrid\\Stats\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/stats',
@@ -208,6 +217,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SendGrid\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
+        ),
+        'Sabberworm\\CSS\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/src',
         ),
         'Rize\\' => 
         array (
@@ -270,6 +283,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'MatthiasMullie\\Minify\\' => 
         array (
             0 => __DIR__ . '/..' . '/matthiasmullie/minify/src',
+        ),
+        'Masterminds\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/masterminds/html5/src',
         ),
         'M1\\Env\\' => 
         array (
@@ -339,6 +356,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/google/apiclient/src',
         ),
+        'FontLib\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phenx/php-font-lib/src/FontLib',
+        ),
         'Firebase\\JWT\\' => 
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
@@ -354,6 +375,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Ellumilel\\' => 
         array (
             0 => __DIR__ . '/..' . '/ellumilel/php-excel-writer/src',
+        ),
+        'Dompdf\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/dompdf/dompdf/src',
         ),
         'DeviceDetector\\' => 
         array (
@@ -1755,6 +1780,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentTypeOptionInfoMeta' => __DIR__ . '/../..' . '/../interface/DocumentMeta.php',
         'DocumentTypeOptionMetaCreator' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentTypeSetter' => __DIR__ . '/../..' . '/../share/DocumentTypeSetter.php',
+        'Dompdf\\Cpdf' => __DIR__ . '/..' . '/dompdf/dompdf/lib/Cpdf.php',
         'DropShipping' => __DIR__ . '/../..' . '/../app/bill/purchase/DropShipping.php',
         'DynamicPage' => __DIR__ . '/../..' . '/../system/dynamic-page/DynamicPage.php',
         'EarlyOutPayOffRule' => __DIR__ . '/../..' . '/../app/payroll/pay-structure/EarlyOutPayOffRule.php',
@@ -2219,6 +2245,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'System\\Setting\\Model\\ItemAdditionalFieldsSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\MonitoringPositionSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PaymentTransactionLogoPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
+        'System\\Setting\\Model\\PayrollExtraBenefitSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PayrollSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintViewSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',

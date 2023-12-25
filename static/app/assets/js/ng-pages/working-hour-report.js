@@ -127,6 +127,23 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                         },[true],other);
 
                     };
+                    $scope.export_as_pdf = function(){
+                        let other = {
+                            form_name:".report-form"
+                        };
+                        Models.request_sender($http,"get","working_hour_report",function (response) {
+                            if (response.status){
+                                // let newWin = open('','working_hour_report','_blank');
+                                // newWin.document.write(response.html);
+
+                                Models.file_downloader($http,response,function () {
+
+                                });
+                            }
+                        },["'pdf'"],other);
+
+                    };
+
 
 
                     $scope.all_payment_button = function(){
