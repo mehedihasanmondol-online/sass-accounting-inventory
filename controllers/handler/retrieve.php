@@ -96,6 +96,17 @@
             return $debugger->conclusion();
         }
 
+        public function  payroll_message_template(){
+            $debugger = new Debugger();
+            $setting_instance = new Setting();
+            $setting_instance->update_payroll_message_template_property();
+
+            $debugger->data = $setting_instance->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollMessageTemplateSettingPropertyView(),$setting_instance);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
 
         function bank_cash_types(){
             $debugger = new Debugger();
@@ -2591,6 +2602,16 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+        function payroll_template_types(){
+            $debugger = new Debugger();
+            $request_instance = new Setting();
+            $request_instance->update_payroll_message_template_property();
+            $debugger->data = $request_instance->payroll_message_templates;
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function user_settings_requirement(){
             $debugger = new Debugger();

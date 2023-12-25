@@ -137,8 +137,10 @@ class Branch
                 $district_instance->update_properties($this->district);
                 $this->district_name = $district_instance->name;
             }
-            
-            
+
+            $this->contact_email_1_switch = intval($this->contact_email_1_switch);
+            $this->contact_email_2_switch = intval($this->contact_email_2_switch);
+
         }
 
 
@@ -817,6 +819,8 @@ class Branch
 
     public function form_data_collection(){
 
+        $this->contact_email_1_switch = 0;
+        $this->contact_email_2_switch = 0;
         $this->active = 0;
         $this->banner_switch = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
@@ -831,6 +835,10 @@ class Branch
         $this->division = $_REQUEST['division'] ?? $this->division;
         $this->district = $_REQUEST['district'] ?? $this->district;
         $this->code = $_REQUEST['code'] ?? $this->code;
+        $this->contact_email_1 = $_REQUEST['contact_email_1'] ?? $this->contact_email_1;
+        $this->contact_email_2 = $_REQUEST['contact_email_2'] ?? $this->contact_email_2;
+        $this->contact_email_1_switch = $_REQUEST['contact_email_1_switch'] ?? $this->contact_email_1_switch;
+        $this->contact_email_2_switch = $_REQUEST['contact_email_2_switch'] ?? $this->contact_email_2_switch;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

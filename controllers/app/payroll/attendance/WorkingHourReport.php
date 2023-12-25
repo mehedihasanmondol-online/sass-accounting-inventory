@@ -115,9 +115,16 @@ class WorkingHourReport
                 $report_info_array[] = "Report type: ".(new StringAction())->readable_text($this->template);
             }
 
-            $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
-            $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            if ($export === 'pdf'){
+                $report_info .= "<p>Date: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00");
+                $report_info_array[] = "Date: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00");
 
+            }
+            else{
+                $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+                $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
+            }
             $tag_ids = array($this->designation_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
@@ -361,6 +368,7 @@ class WorkingHourReport
 
                         $debugger->add_property('file_path',$upload_stream->data['file_path']);
                         $debugger->add_property('file_name','working_hour_report.pdf');
+                        $debugger->data = array();
 
                     }catch (Exception $exception){
                         $debugger->add_error($exception->getMessage());

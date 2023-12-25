@@ -45,6 +45,11 @@ class Setting
     public $customer_bulk_message_templates = array();
     public $customer_bulk_promotion_switches = array();
 
+
+    public $payroll_message_templates = array();
+    public $payroll_message_switches = array();
+    
+
     public $form_issue_date_is_current_date = 0;
     public $doctor_and_patient = 0;
     public $distribution = 0;
@@ -523,6 +528,21 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+    function update_payroll_message_template_property(){
+        $this->payroll_message_templates = array(
+            "working_hour_report" => "working_hour_report",
+            "guide" => "guide",
+        );
+
+        foreach ($this->payroll_message_templates as $key => $value){
+            $this->payroll_message_switches[$key] = 0;
+        }
+
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollMessageTemplateSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
 
 
 

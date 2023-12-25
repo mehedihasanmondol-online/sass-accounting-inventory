@@ -173,6 +173,11 @@ class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_promotion_switches = true;
 }
 
+class PayrollMessageTemplateSettingPropertyView{
+    public $payroll_message_templates = true;
+    public $payroll_message_switches = true;
+}
+
 class PurchaseSettingPropertyView{
     public $lc_shipment = true;
 }

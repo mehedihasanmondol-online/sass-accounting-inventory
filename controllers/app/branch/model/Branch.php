@@ -37,6 +37,10 @@ trait BranchTrait{
     public $division = "";
     public $district = "";
     public $code = "";
+    public $contact_email_1 = "";
+    public $contact_email_2 = "";
+    public $contact_email_1_switch = "";
+    public $contact_email_2_switch = "";
 }
 
 class Branch{
@@ -77,6 +81,10 @@ class BranchView extends Branch {
        $this->division = "branches.division";
        $this->district = "branches.district";
        $this->code = "branches.code";
+       $this->contact_email_1 = "branches.contact_email_1";
+       $this->contact_email_2 = "branches.contact_email_2";
+       $this->contact_email_1_switch = "branches.contact_email_1_switch";
+       $this->contact_email_2_switch = "branches.contact_email_2_switch";
 
     }
 }
@@ -93,6 +101,10 @@ class BranchListView extends Branch {
        $this->active = "branches.active";
        $this->address = "branches.address";
        $this->code = "branches.code";
+       $this->contact_email_1 = "branches.contact_email_1";
+       $this->contact_email_2 = "branches.contact_email_2";
+       $this->contact_email_1_switch = "branches.contact_email_1_switch";
+       $this->contact_email_2_switch = "branches.contact_email_2_switch";
 
     }
 }

@@ -3,7 +3,7 @@
         'name' => 'vendor/packages',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '2139a81f58d568b9e1a030169706ac8da7b3e08a',
+        'reference' => '59c471dab21468124e2df9151a05c8755e7df1c6',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -370,6 +370,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'phpmailer/phpmailer' => array(
+            'pretty_version' => 'v6.9.1',
+            'version' => '6.9.1.0',
+            'reference' => '039de174cd9c17a8389754d3b877a2ed22743e18',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../phpmailer/phpmailer',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'phpseclib/phpseclib' => array(
             'pretty_version' => '3.0.18',
             'version' => '3.0.18.0',
@@ -664,7 +673,7 @@
         'vendor/packages' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '2139a81f58d568b9e1a030169706ac8da7b3e08a',
+            'reference' => '59c471dab21468124e2df9151a05c8755e7df1c6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

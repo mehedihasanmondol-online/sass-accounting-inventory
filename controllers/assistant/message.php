@@ -5,7 +5,8 @@
  * Date: 7/6/2021
  * Time: 3:00 PM
  */
-
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 class Message
 {
     public $assistant;
@@ -14,6 +15,34 @@ class Message
     {
         $this->assistant = new CommonAssistant($connection);
 
+    }
+
+    function web_mail_sender($from_info, $to_info, $subject, $message){
+        $mail = new PHPMailer(true);
+        try {
+            //Server settings
+            $mail->isSMTP();
+            $mail->Host       = 'digitcare.link'; // Your SMTP server
+            $mail->SMTPAuth   = true;
+            $mail->Username   = 'notice@digitcare.link'; // Your SMTP username
+            $mail->Password   = 'liDdzNmx4M'; // Your SMTP password
+            $mail->SMTPSecure = 'tls'; // Enable TLS encryption; `ssl` also accepted
+            $mail->Port       = 587; // TCP port to connect to
+
+            //Recipients
+            $mail->setFrom($from_info['email'], $from_info['name']);
+            $mail->addAddress($to_info['email'], $to_info['name']);
+
+            //Content
+            $mail->isHTML(true);
+            $mail->Subject = $subject;
+            $mail->Body    = $message;
+
+            $mail->send();
+            echo 'Message has been sent';
+        } catch (Exception $e) {
+            echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+        }
     }
 
     function mail_sender($from_info, $to_info, $subject, $message){
@@ -47,6 +76,7 @@ class Message
             }catch (Exception $exception){
                 throw new Exception("Mail send failed of third party for ".$exception->getMessage());
             }
+
             if ($response_code == 200 or $response_code == 202){
                 $result = 1;
             }
@@ -77,7 +107,7 @@ class Message
         $email->addContent(
             "text/html", $message
         );
-        $sendgrid = new \SendGrid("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");
+        $sendgrid = new \SendGrid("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");
         try {
             $response = $sendgrid->send($email);
             return $response->statusCode();

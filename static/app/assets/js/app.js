@@ -15,6 +15,7 @@ var urls = {
     customer_bulk_push_pull:{"url":"/customer-bulk-push-pull","page":"customer-bulk-push-pull","controllers":["customer-bulk-push-pull","data-table"]},
     payroll_coverage:{"url":"/payroll-coverage","page":"payroll-coverage","controllers":["payroll-coverage","data-table"]},
     system_notification_settings:{"url":"/system-notification-settings","page":"system-notification-settings"},
+    payroll_notification_settings:{"url":"/payroll-notification-settings","page":"payroll-notification-settings"},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
     offline:{"url":"/offline","page":"offline"},

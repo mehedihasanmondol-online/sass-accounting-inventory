@@ -107,6 +107,19 @@ class CronReport
 
             ),
             array(
+                "name" => 'Working hour report',
+                "label" => 'working_hour_report',
+                "icon" => "<i class='material-icons'>add_alarm</i>",
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/payroll-working-hour-report.php domain='.$this->assistant->client->main_domain(),
+                "time" => array(
+                    "day" => "*",
+                    "wday" => "*",
+                    "hour" => "3",
+                    "minute" => 0
+                )
+
+            ),
+            array(
                 "name" => 'Duplicate absent fix',
                 "label" => 'duplicate_absent_fix',
                 "icon" => "<i class='material-icons'>add_alarm</i>",
@@ -119,6 +132,8 @@ class CronReport
                 )
 
             ),
+
+
 
 //
 //            array(

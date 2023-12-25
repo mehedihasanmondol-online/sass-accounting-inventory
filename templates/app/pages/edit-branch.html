@@ -210,6 +210,30 @@
                                     </div>
                                 </div>
                             </script>
+
+                            <h4>Contact emails</h4>
+                            
+                            <div class="uk-form-row">
+                                <input ng-if="branch.contact_email_1_switch" type="checkbox" checked data-switchery id="contact_email_1_switch" name="contact_email_1_switch" value="1">
+                                <input ng-if="!branch.contact_email_1_switch" type="checkbox" data-switchery id="contact_email_1_switch" name="contact_email_1_switch" value="1">
+                                <label for="contact_email_1_switch" class="inline-label">Contact email 1</label>
+                            </div>
+
+                            <div class="uk-form-row ">
+                                <label for="contact_email_1">Email</label>
+                                <input class="md-input" type="text" id="contact_email_1" name="contact_email_1" value="((branch.contact_email_1))"/>
+                            </div>
+
+                            <div class="uk-form-row">
+                                <input ng-if="branch.contact_email_2_switch" type="checkbox" checked data-switchery id="contact_email_2_switch" name="contact_email_2_switch" value="1">
+                                <input ng-if="!branch.contact_email_2_switch" type="checkbox" data-switchery id="contact_email_2_switch" name="contact_email_2_switch" value="1">
+                                <label for="contact_email_2_switch" class="inline-label">Contact email 2</label>
+                            </div>
+                            <div class="uk-form-row ">
+                                <label for="contact_email_2">Email</label>
+                                <input class="md-input" type="text" id="contact_email_2" name="contact_email_2" value="((branch.contact_email_2))"/>
+                            </div>
+
                         </div>
 
 

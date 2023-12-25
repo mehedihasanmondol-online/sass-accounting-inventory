@@ -1806,6 +1806,7 @@ return array(
     'System\\Setting\\Model\\MonitoringPositionSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PaymentTransactionLogoPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PayrollExtraBenefitSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
+    'System\\Setting\\Model\\PayrollMessageTemplateSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PayrollSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PosPrintSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PosPrintViewSettingPropertyView' => $baseDir . '/../system/model/Setting.php',

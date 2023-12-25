@@ -91,10 +91,10 @@
                         <span class="uk-display-block uk-margin-bottom">Total working (hour:minute)</span>
                         <span class="uk-display-block md-24">{{total_working_hour}} </span>
                     </div>
-                    <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                        <span class="uk-display-block uk-margin-bottom">Total over time (hour:minute)</span>
-                        <span class="uk-display-block md-24">{{total_over_time}} </span>
-                    </div>
+                    <!--<div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">-->
+                        <!--<span class="uk-display-block uk-margin-bottom">Total over time (hour:minute)</span>-->
+                        <!--<span class="uk-display-block md-24">{{total_over_time}} </span>-->
+                    <!--</div>-->
 
 
                 </div>
@@ -104,7 +104,6 @@
                     <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table">
                         <thead>
                         <tr>
-                            <th>Date</th>
                             <th>Admin</th>
                             <th>Log time (In - Out)</th>
                             <th>Working (hour:minute)</th>
@@ -113,7 +112,6 @@
                         <tbody>
                         {{# data}}
                         <tr class="data-row">
-                            <td>{{date}}</td>
                             <td>{{name}}<br>
                                 <span class="uk-text-small uk-text-muted">{{member_id}} - {{designation}}</span>
                             </td>

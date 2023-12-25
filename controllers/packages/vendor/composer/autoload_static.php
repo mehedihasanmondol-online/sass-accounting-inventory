@@ -69,6 +69,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Psr\\Cache\\' => 10,
             'Picqer\\Barcode\\' => 15,
             'ParagonIE\\ConstantTime\\' => 23,
+            'PHPMailer\\PHPMailer\\' => 20,
         ),
         'O' => 
         array (
@@ -254,6 +255,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ParagonIE\\ConstantTime\\' => 
         array (
             0 => __DIR__ . '/..' . '/paragonie/constant_time_encoding/src',
+        ),
+        'PHPMailer\\PHPMailer\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
         'OneSheet\\' => 
         array (
@@ -2246,6 +2251,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'System\\Setting\\Model\\MonitoringPositionSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PaymentTransactionLogoPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PayrollExtraBenefitSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
+        'System\\Setting\\Model\\PayrollMessageTemplateSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PayrollSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosPrintViewSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',

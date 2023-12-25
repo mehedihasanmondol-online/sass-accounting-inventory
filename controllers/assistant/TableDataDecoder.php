@@ -88,6 +88,8 @@ class TableDataDecoder
             "dbid",
             "monitoring_positions",
             "dashboard_sections",
+            "payroll_message_switches",
+            "payroll_message_templates",
         );
 
     }

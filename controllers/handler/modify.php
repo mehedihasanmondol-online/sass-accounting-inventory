@@ -106,6 +106,18 @@
 
             return (new Setting())->update_from_request()->conclusion();
         }
+        function payroll_message_template_update(){
+            $value = $_REQUEST['value'] ?? '';
+            $template_type = $_REQUEST['template_type'] ?? '';
+            $setting_instance = new Setting();
+            $setting_instance->update_payroll_message_template_property();
+            $setting_instance->payroll_message_templates[$template_type] = $value;
+            $_REQUEST['type'] = "software_payroll_message_templates";
+            $_REQUEST['value'] = json_encode($setting_instance->payroll_message_templates);
+
+            return (new Setting())->update_from_request()->conclusion();
+        }
+
 
         function customer_bulk_promotion_switches_update(){
             $value = $_REQUEST['value'] ?? '';
@@ -118,6 +130,19 @@
 
             return (new Setting())->update_from_request()->conclusion();
         }
+
+        function payroll_message_switches_update(){
+            $value = $_REQUEST['value'] ?? '';
+            $template_type = $_REQUEST['template_type'] ?? '';
+            $setting_instance = new Setting();
+            $setting_instance->update_payroll_message_template_property();
+            $setting_instance->payroll_message_switches[$template_type] = $value;
+            $_REQUEST['type'] = "software_payroll_message_switches";
+            $_REQUEST['value'] = json_encode($setting_instance->payroll_message_switches);
+
+            return (new Setting())->update_from_request()->conclusion();
+        }
+
 
         function update_cron_status($cron_type,$status){
             return (new CronReport())->update_cron_status($cron_type,$status)->conclusion();
