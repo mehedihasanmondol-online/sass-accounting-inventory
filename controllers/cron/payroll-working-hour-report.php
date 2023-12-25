@@ -81,18 +81,18 @@ foreach ($branches->data as $branch){
 
                 }
 
-//                if ($branch['contact_email_2'] and $branch['contact_email_2_switch']){
-//                    $to_info = array(
-//                        "email" => $branch['contact_email_2'],
-//                        "name" => "Dear concern"
-//                    );
-//
-//                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message);
-//                    if (!$send_mail){
-//                        $debugger->add_error("Working hour report mail send fail email 1");
-//                    }
-//
-//                }
+                if ($branch['contact_email_2'] and $branch['contact_email_2_switch']){
+                    $to_info = array(
+                        "email" => $branch['contact_email_2'],
+                        "name" => "Dear concern"
+                    );
+
+                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message);
+                    if (!$send_mail){
+                        $debugger->add_error("Working hour report mail send fail email 1");
+                    }
+
+                }
 
 
 
