@@ -56,7 +56,7 @@ foreach ($branches->data as $branch){
 
             $message = $template_maker->render($setting_instance->payroll_message_templates[$template_key],array(
                 "branch_name" => $branch['name'],
-                "preview_link" => $report->file_path,
+                "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
                 "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
             ));
 
@@ -74,7 +74,7 @@ foreach ($branches->data as $branch){
                         "name" => "Dear concern"
                     );
 
-                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message);
+                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message,array($report->file_path));
                     if (!$send_mail){
                         $debugger->add_error("Working hour report mail send fail email 1");
                     }
@@ -87,7 +87,7 @@ foreach ($branches->data as $branch){
                         "name" => "Dear concern"
                     );
 
-                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message);
+                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message,array($report->file_path));
                     if (!$send_mail){
                         $debugger->add_error("Working hour report mail send fail email 1");
                     }

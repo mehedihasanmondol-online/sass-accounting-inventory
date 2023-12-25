@@ -5,8 +5,7 @@
  * Date: 7/6/2021
  * Time: 3:00 PM
  */
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+
 class Message
 {
     public $assistant;
@@ -45,7 +44,7 @@ class Message
         }
     }
 
-    function mail_sender($from_info, $to_info, $subject, $message){
+    function mail_sender($from_info, $to_info, $subject, $message,$attachments=array()){
         $result = 0;
         try{
             if (!isset($from_info)){
@@ -71,7 +70,7 @@ class Message
                 throw new Exception("Message not set");
             }
             try{
-                $response_code = $this->third_party_mail_sender($from_info,$to_info,$subject,$message);
+                $response_code = $this->third_party_mail_sender($from_info,$to_info,$subject,$message,$attachments);
 
             }catch (Exception $exception){
                 throw new Exception("Mail send failed of third party for ".$exception->getMessage());
@@ -99,7 +98,7 @@ class Message
         }
         return $result;
     }
-    function third_party_mail_sender($from_info, $to_info, $subject, $message){
+    function third_party_mail_sender($from_info, $to_info, $subject, $message,$attachments=array()){
         $email = new \SendGrid\Mail\Mail();
         $email->setFrom($from_info['email'], $from_info['name']);
         $email->setSubject($subject);
@@ -107,6 +106,21 @@ class Message
         $email->addContent(
             "text/html", $message
         );
+
+        foreach ($attachments as $file){
+            // Using pathinfo
+            $pathInfo = pathinfo($file);
+            $fileName = $pathInfo['basename'];
+
+            // Create an attachment
+            $attachment = new \SendGrid\Mail\Attachment();
+            $attachment->setContent(base64_encode(file_get_contents($file)));
+            $attachment->setType('application/pdf');
+            $attachment->setFilename($fileName);
+            $attachment->setDisposition('attachment');
+            $email->addAttachment($attachment);
+
+        }
         $sendgrid = new \SendGrid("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");
         try {
             $response = $sendgrid->send($email);
