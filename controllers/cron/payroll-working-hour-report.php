@@ -9,7 +9,7 @@ $assistant = new CommonAssistant($setting_instance->assistant->crud->connection)
 $limit = 500;
 
 $debugger = new Debugger();
-
+$assistant->print_array($debugger->conclusion());
 $search_date = $assistant->time->next_time(-1,0,0,"Y-m-d",date("Y-m-d")." 00:00:00");
 $current_time = $assistant->time->current_time_stamp();
 $setting_instance = new Setting($assistant->crud->connection);
