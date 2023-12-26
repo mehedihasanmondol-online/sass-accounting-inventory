@@ -169,14 +169,14 @@ if (!$debugger->issue_found()){
 }
 
 $cron_report_instance = new CronReport($assistant->crud->connection);
-$cron_report_instance->type = 'invoice_overdue_reminder';
+$cron_report_instance->type = 'working_hour_report';
 $cron_report_instance->status = $debugger->status;
 $cron_report_instance->report = json_encode($debugger->conclusion());
 $cron_report_instance->time = $current_time;
 $cron_report_instance->short_message = $debugger->status ? 'Done' : 'Failed';
 $cron_report_instance->active = $debugger->status ? 1 : 0;
 $cron_report_instance->create();
-
+$assistant->print_array($debugger->conclusion());
 if ($debugger->status){
     echo "Working hour report notify done";
 }
