@@ -7,7 +7,7 @@ require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 
 $assistant = new CommonAssistant($setting_instance->assistant->crud->connection);
 $limit = 500;
-
+error_reporting(E_ALL & ~E_NOTICE);
 $debugger = new Debugger();
 $assistant->print_array($debugger->conclusion());
 $search_date = $assistant->time->next_time(-1,0,0,"Y-m-d",date("Y-m-d")." 00:00:00");
