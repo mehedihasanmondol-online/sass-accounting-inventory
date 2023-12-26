@@ -318,6 +318,10 @@ class WorkingHourReport
                 $debugger->add_property('total_over_time',0);
             }
 
+            $debugger->add_property('record_exist',0);
+            if ($debugger->data){
+                $debugger->add_property('record_exist',1);
+            }
 
 
 

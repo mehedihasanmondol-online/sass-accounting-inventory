@@ -46,6 +46,11 @@ foreach ($branches->data as $branch){
         $report_instance = new WorkingHourReport($assistant->crud->connection);
         $report = $report_instance->get_report("pdf");
 
+        $from_info = array(
+            "email" => "connection.mahadihasan@gmail.com",
+            "name" => "Developer Mehedi hasan"
+        );
+
         if ($report->status){
 
             $template_maker = new Mustache_Engine(array(
@@ -54,18 +59,70 @@ foreach ($branches->data as $branch){
                 }
             ));
 
-            $message = $template_maker->render($setting_instance->payroll_message_templates[$template_key],array(
+
+
+
+            if ($report->record_exist){
+                $message = $template_maker->render($setting_instance->payroll_message_templates[$template_key],array(
+                    "branch_name" => $branch['name'],
+                    "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
+                    "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
+                ));
+                $subject = "Attendance Log for ".$assistant->time->text_date_time("j M, Y",$search_date." 00:00:00");
+
+
+                try{
+
+
+
+                    if ($branch['contact_email_1'] and $branch['contact_email_1_switch']){
+                        $to_info = array(
+                            "email" => $branch['contact_email_1'],
+                            "name" => "Dear concern"
+                        );
+
+                        $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message,array($report->file_path));
+                        if (!$send_mail){
+                            $debugger->add_error("Working hour report mail send fail email 1");
+                        }
+
+                    }
+
+                    if ($branch['contact_email_2'] and $branch['contact_email_2_switch']){
+                        $to_info = array(
+                            "email" => $branch['contact_email_2'],
+                            "name" => "Dear concern"
+                        );
+
+                        $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message,array($report->file_path));
+                        if (!$send_mail){
+                            $debugger->add_error("Working hour report mail send fail email 1");
+                        }
+
+                    }
+
+
+
+                }catch (Exception $exception){
+                    $debugger->add_error( "Working hour report mail send fail for ".$exception->getMessage());
+                }
+            }
+
+        }
+        else if($setting_instance->payroll_message_switches['guide']){
+            $template_maker = new Mustache_Engine(array(
+                'escape' => function($value) {
+                    return $value;
+                }
+            ));
+            $message = $template_maker->render($setting_instance->payroll_message_templates['guide'],array(
                 "branch_name" => $branch['name'],
-                "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
                 "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
             ));
+            $subject = "Attendance Log Issue";
 
 
             try{
-                $from_info = array(
-                    "email" => "connection.mahadihasan@gmail.com",
-                    "name" => "Developer Mehedi hasan"
-                );
 
 
                 if ($branch['contact_email_1'] and $branch['contact_email_1_switch']){
@@ -74,9 +131,9 @@ foreach ($branches->data as $branch){
                         "name" => "Dear concern"
                     );
 
-                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message,array($report->file_path));
+                    $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message);
                     if (!$send_mail){
-                        $debugger->add_error("Working hour report mail send fail email 1");
+                        $debugger->add_error("Working hour report guideline mail send fail email 1");
                     }
 
                 }
@@ -87,9 +144,9 @@ foreach ($branches->data as $branch){
                         "name" => "Dear concern"
                     );
 
-                    $send_mail = $message_instance->mail_sender($from_info,$to_info,"Working hour report",$message,array($report->file_path));
+                    $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message);
                     if (!$send_mail){
-                        $debugger->add_error("Working hour report mail send fail email 1");
+                        $debugger->add_error("Working hour report guideline mail send fail email 1");
                     }
 
                 }
@@ -97,10 +154,8 @@ foreach ($branches->data as $branch){
 
 
             }catch (Exception $exception){
-                $debugger->add_error( "Private mail send fail for ".$exception->getMessage());
+                $debugger->add_error( "Working hour report guideline mail send fail for ".$exception->getMessage());
             }
-
-
         }
     }
 
