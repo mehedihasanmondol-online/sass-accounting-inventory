@@ -137,6 +137,10 @@
                                     <th>Admin</th>
                                     <th>Log time (In - Out)</th>
                                     <th>Working (hour:minute)</th>
+                                    <th ng-if="salary_report">Overtime (hour:minute)</th>
+                                    <th ng-if="salary_report">Basic</th>
+                                    <th ng-if="salary_report">Overtime</th>
+                                    <th ng-if="salary_report">Salary</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -190,6 +194,25 @@
             {{{total_hours}}}<br>
             <span class="uk-text-small uk-text-muted">{{break_string}}</span>
         </td>
+
+
+
+
+        {{#if salary_report}}
+        <td>
+            {{{over_time}}}
+        </td>
+        <td>
+            {{readable_number basic 1}}{{currency}}
+        </td>
+        <td>
+            {{readable_number over_time_amount 1}}{{currency}}
+        </td>
+        <td>
+            {{readable_number salary 1}}{{currency}}
+        </td>
+
+        {{/if}}
 
     </tr>
     {{/each}}

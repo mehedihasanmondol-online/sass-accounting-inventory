@@ -211,10 +211,11 @@ class WorkingHourReport
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
             $total_working_hour = 0;
+            $salary_report = 0;
             $hours_array = array();
             $over_time_arrays = array();
 
-            if ($this->template == "summary"){
+            if ($this->template == "summary" or $this->template == "salary"){
                 $data = array();
 
 
@@ -240,13 +241,48 @@ class WorkingHourReport
                             }
                         }
 
+
+                        $salary_data = array(
+                            "over_time" => 0,
+                            "over_time_amount" => 0,
+                            "salary" => 0
+                        );
+                        if ($this->template == 'salary'){
+                            $salary_report = 1;
+                            $salary_instance = new Salary($this->assistant->crud->connection);
+                            $salary_instance->form_data_collection(array(
+                                "receiver_id" => $user_id
+                            ));
+                            $pay_structure = new PayStructure($this->assistant->crud->connection);
+                            $pay_structure->update_properties($salary_instance->pay_structure_id);
+                            $salary_instance->service_hour = $pay_structure->service_hour;
+                            if ($pay_structure->over_time_pay_off_rule_status) {
+                                // early out pay off
+                                $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
+                                $over_time_pay_off_calculation = $salary_instance->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
+
+                                $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
+                                $over_time = $this->assistant->time->decimal_to_time($over_time_pay_off_calculation['total_over_time']);
+//                                $over_time_arrays[] = $over_time;
+
+
+                                $salary_data = array(
+                                    "basic" => $pay_structure->basic_amount,
+                                    "over_time" => $over_time,
+                                    "over_time_amount" => $over_time_pay_off,
+                                    "salary" => $pay_structure->basic_amount + $over_time_pay_off
+                                );
+                            }
+
+                        }
+
                         $data[$key] = array_merge($logs[0],array(
                             "total_hours" => $this->assistant->time->hours_calculator($hours),
                             "date" => $debugger->date_range_string,
                             "in_time" => "",
-                            "out_time" => "
-                            ",
-                        ));
+                            "out_time" => "",
+                            "salary_report" => $salary_report,
+                        ),$salary_data);
 
 
                     }
@@ -314,6 +350,7 @@ class WorkingHourReport
                 $debugger->data = array_values($query_rows);
             }
 
+            $debugger->add_property('salary_report',$salary_report);
             $debugger->add_property('total_benefit',$total_benefit);
             $debugger->add_property('total_working_hour',$this->assistant->time->hours_calculator($hours_array));
             $debugger->add_property('total_over_time',$this->assistant->time->hours_calculator($over_time_arrays));

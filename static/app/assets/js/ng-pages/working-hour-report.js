@@ -22,6 +22,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             // console.log(response);
                             $scope.report_switch = 1;
                             $timeout(function () {
+                                $scope.salary_report = response.salary_report;
                                 $scope.total_benefit = response.total_benefit;
                                 $scope.total_working_hour = response.total_working_hour;
                                 $scope.total_over_time = response.total_over_time;
@@ -223,10 +224,15 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                                         label:"Details",
                                         value:"details",
                                     },
+                                    {
+                                        label:"Salary",
+                                        value:"salary",
+                                    },
+
 
                                 ],
                                 onInitialize:function () {
-                                    this.setValue('details');
+                                    this.setValue('salary');
                                 }
                             });
 

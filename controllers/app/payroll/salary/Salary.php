@@ -805,7 +805,8 @@ class Salary
     }
 
 
-    public function form_data_collection(){
+    public function form_data_collection($default = array()){
+
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->reference_document_id = $_REQUEST['reference_document_id'] ?? $this->reference_document_id;
@@ -816,6 +817,9 @@ class Salary
 
         $this->issue_date = date("Y-m-d");
 
+        if ($default){
+            $this->receiver_id = $default['receiver_id'] ?? $this->receiver_id;
+        }
         $profile_instance = new Admin($this->assistant->crud->connection);
         $profile_instance->basic_update_properties($this->receiver_id);
         if ($profile_instance->pay_structure_template_id){
