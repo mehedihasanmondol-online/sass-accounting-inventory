@@ -115,7 +115,16 @@
             $_REQUEST['type'] = "software_payroll_message_templates";
             $_REQUEST['value'] = json_encode($setting_instance->payroll_message_templates);
 
+            (new Setting())->update_from_request()->conclusion();
+
+            $value = $_REQUEST[$template_type.'_subject'] ?? '';
+            $setting_instance->payroll_message_subjects[$template_type] = $value;
+            $_REQUEST['type'] = "software_payroll_message_subjects";
+            $_REQUEST['value'] = json_encode($setting_instance->payroll_message_subjects);
+
             return (new Setting())->update_from_request()->conclusion();
+            
+            
         }
 
 

@@ -176,6 +176,7 @@ class CustomerBulkMessageTemplateSettingPropertyView{
 class PayrollMessageTemplateSettingPropertyView{
     public $payroll_message_templates = true;
     public $payroll_message_switches = true;
+    public $payroll_message_subjects = true;
 }
 
 class PurchaseSettingPropertyView{

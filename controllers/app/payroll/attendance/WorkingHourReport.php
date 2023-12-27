@@ -110,7 +110,7 @@ class WorkingHourReport
                 $report_info_array[] = "Admin: ".$profile->name;
             }
 
-            if ($this->template){
+            if ($this->template and $export !== 'pdf'){
                 $report_info .= "<p>Report type: ".(new StringAction())->readable_text($this->template);
                 $report_info_array[] = "Report type: ".(new StringAction())->readable_text($this->template);
             }

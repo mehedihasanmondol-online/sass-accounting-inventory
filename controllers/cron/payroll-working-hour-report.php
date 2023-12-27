@@ -53,22 +53,31 @@ foreach ($branches->data as $branch){
 
         if ($report->status){
 
-            $template_maker = new Mustache_Engine(array(
-                'escape' => function($value) {
-                    return $value;
-                }
-            ));
+
 
 
 
 
             if ($report->record_exist){
-                $message = $template_maker->render($setting_instance->payroll_message_templates[$template_key],array(
+                $message = (new Mustache_Engine(array(
+                    'escape' => function($value) {
+                        return $value;
+                    }
+                )))->render($setting_instance->payroll_message_templates[$template_key],array(
                     "branch_name" => $branch['name'],
                     "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
                     "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
                 ));
-                $subject = "Attendance Log for ".$assistant->time->text_date_time("j M, Y",$search_date." 00:00:00");
+
+                $subject = (new Mustache_Engine(array(
+                    'escape' => function($value) {
+                        return $value;
+                    }
+                )))->render($setting_instance->payroll_message_subjects[$template_key],array(
+                    "branch_name" => $branch['name'],
+                    "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
+                    "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
+                ));
 
 
                 try{
@@ -110,16 +119,26 @@ foreach ($branches->data as $branch){
 
         }
         else if($setting_instance->payroll_message_switches['guide']){
-            $template_maker = new Mustache_Engine(array(
+
+            $message = (new Mustache_Engine(array(
                 'escape' => function($value) {
                     return $value;
                 }
-            ));
-            $message = $template_maker->render($setting_instance->payroll_message_templates['guide'],array(
+            )))->render($setting_instance->payroll_message_templates['guide'],array(
                 "branch_name" => $branch['name'],
                 "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
             ));
-            $subject = "Attendance Log Issue";
+
+            $subject = (new Mustache_Engine(array(
+                'escape' => function($value) {
+                    return $value;
+                }
+            )))->render($setting_instance->payroll_message_subjects[$template_key],array(
+                "branch_name" => $branch['name'],
+                "preview_link" => "<p><a href='".$report->file_path."'><button>Preview</button></a> </p>",
+                "date" => $assistant->time->text_date_time("j M, Y",$search_date." 00:00:00")
+            ));
+
 
 
             try{

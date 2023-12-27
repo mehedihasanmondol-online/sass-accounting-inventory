@@ -90,6 +90,7 @@ class TableDataDecoder
             "dashboard_sections",
             "payroll_message_switches",
             "payroll_message_templates",
+            "payroll_message_subjects",
         );
 
     }

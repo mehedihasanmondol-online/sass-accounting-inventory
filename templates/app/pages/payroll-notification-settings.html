@@ -13,9 +13,16 @@
                                             <li ng-repeat="template_type in template_types">
                                                 <form class="save-document-created" data-ng-submit="submit($event)" data-type="((template_type))">
                                                     <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-10-10 uk-margin-top">
+                                                            <label>Subject</label>
+                                                            <input class="md-input" id="((template_type))_subject" name="((template_type))_subject"  value="((subjects[template_type]))">
+                                                        </div>
                                                         <div class="uk-width-10-10">
                                                             <textarea id="((template_type))" name="value" ng-bind-html="((templates[template_type]))"></textarea>
                                                         </div>
+
+
+
                                                         <input type="hidden" name="type" value="software_document_created_template">
                                                         <div class="uk-width-medium-1-1 uk-margin-bottom submit-button-action">
                                                             <button class="md-btn md-btn-info md-btn-small uk-margin-bottom" type="button" data-button-name="reset"  data-ng-click="reset($event)"><i class="material-icons">restore</i> Reset template</button>

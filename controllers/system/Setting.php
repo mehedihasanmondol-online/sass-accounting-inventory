@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 31.0;
+    public $appVersion = 31.1;
 
 
     public $title = "digitCare ERP";
@@ -48,7 +48,8 @@ class Setting
 
     public $payroll_message_templates = array();
     public $payroll_message_switches = array();
-    
+    public $payroll_message_subjects = array();
+
 
     public $form_issue_date_is_current_date = 0;
     public $doctor_and_patient = 0;
@@ -537,6 +538,10 @@ class Setting
         foreach ($this->payroll_message_templates as $key => $value){
             $this->payroll_message_switches[$key] = 0;
         }
+        foreach ($this->payroll_message_templates as $key => $value){
+            $this->payroll_message_subjects[$key] = 'working_hour_subject';
+        }
+
 
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollMessageTemplateSettingPropertyView(),$this);
 

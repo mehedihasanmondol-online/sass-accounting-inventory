@@ -1,6 +1,6 @@
 // customer system notification settings
 app.register.controller("payroll_notification_settings",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.page_title = "Payroll notification settings";
+    $scope.page_title = "Email notification settings";
 
     $scope.template_types = [];
     $scope.customers = [];
@@ -21,6 +21,8 @@ app.register.controller("payroll_notification_settings",['$scope','$http','$root
             Models.request_sender($http,"get","payroll_message_template",function (response) {
                 $scope.templates = response.data.payroll_message_templates;
                 $scope.switches = response.data.payroll_message_switches;
+                $scope.subjects = response.data.payroll_message_subjects;
+                console.log($scope.subjects);
                 let template_params = [
                     {
                         label:"Branch name",
