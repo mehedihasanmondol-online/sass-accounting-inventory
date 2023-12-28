@@ -137,7 +137,7 @@
                                     <th>Admin</th>
                                     <th ng-if="!summery_view">Log time (In - Out)</th>
                                     <th>Working (hour:minute)</th>
-                                    <th ng-if="salary_report">Overtime (hour:minute)</th>
+                                    <th ng-if="summery_view">Overtime (hour:minute)</th>
                                     <th ng-if="salary_report">Basic</th>
                                     <th ng-if="salary_report">Overtime</th>
                                     <th ng-if="salary_report">Salary</th>
@@ -203,10 +203,12 @@
 
 
 
-        {{#if salary_report}}
+        {{#if summery_view}}
         <td>
             {{{over_time}}}
         </td>
+        {{/if}}
+        {{#if salary_report}}
         <td>
             {{readable_number basic 1}}{{currency}}
         </td>

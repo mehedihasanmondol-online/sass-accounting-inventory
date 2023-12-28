@@ -236,6 +236,7 @@ class WorkingHourReport
 
                     if ($logs){
                         $hours = array();
+                        $over_times = array();
                         foreach ($logs as $log){
 
                             if ($log['in_time'] and $log['out_time']){
@@ -246,6 +247,7 @@ class WorkingHourReport
 
 
                         $salary_data = array(
+                            "basic" => 0,
                             "over_time" => 0,
                             "over_time_amount" => 0,
                             "salary" => 0
@@ -279,6 +281,8 @@ class WorkingHourReport
 
                         }
 
+
+
                         $data[$key] = array_merge($logs[0],array(
                             "total_hours" => $this->assistant->time->hours_calculator($hours),
                             "date" => $debugger->date_range_string,
@@ -287,6 +291,15 @@ class WorkingHourReport
                             "salary_report" => $salary_report,
                             "summery_view" => $summery_view,
                         ),$salary_data);
+
+                        if ($this->template == 'summary'){
+                            $total_decimal_hours = $this->assistant->time->time_to_decimal($data[$key]['total_hours']);
+                            if ($logs[0]['service_hour'] and $logs[0]['service_hour'] < $total_decimal_hours){
+                                $data[$key]['over_time'] = $this->assistant->time->decimal_to_time($total_decimal_hours - $logs[0]['service_hour']);
+                            }
+
+
+                        }
 
 
                     }
