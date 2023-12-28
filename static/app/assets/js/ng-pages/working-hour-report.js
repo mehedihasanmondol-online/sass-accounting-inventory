@@ -23,6 +23,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             $scope.report_switch = 1;
                             $timeout(function () {
                                 $scope.salary_report = response.salary_report;
+                                $scope.summery_view = response.summery_view;
                                 $scope.total_benefit = response.total_benefit;
                                 $scope.total_working_hour = response.total_working_hour;
                                 $scope.total_over_time = response.total_over_time;

@@ -47,8 +47,8 @@ foreach ($branches->data as $branch){
         $report = $report_instance->get_report("pdf");
 
         $from_info = array(
-            "email" => "connection.mahadihasan@gmail.com",
-            "name" => "Developer Mehedi hasan"
+            "email" => "info@digit.care",
+            "name" => "digitCare ERP"
         );
 
         if ($report->status){

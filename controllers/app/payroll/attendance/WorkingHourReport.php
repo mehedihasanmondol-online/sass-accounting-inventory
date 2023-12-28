@@ -210,14 +210,17 @@ class WorkingHourReport
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
+            $summery_view = 0;
             $total_working_hour = 0;
             $salary_report = 0;
             $hours_array = array();
             $over_time_arrays = array();
 
+
             if ($this->template == "summary" or $this->template == "salary"){
                 $data = array();
 
+                $summery_view = 1;
 
                 foreach ($query_rows as $query_row){
                     $data[] = $query_row['user_id'];
@@ -282,6 +285,7 @@ class WorkingHourReport
                             "in_time" => "",
                             "out_time" => "",
                             "salary_report" => $salary_report,
+                            "summery_view" => $summery_view,
                         ),$salary_data);
 
 
@@ -350,6 +354,7 @@ class WorkingHourReport
                 $debugger->data = array_values($query_rows);
             }
 
+            $debugger->add_property('summery_view',$summery_view);
             $debugger->add_property('salary_report',$salary_report);
             $debugger->add_property('total_benefit',$total_benefit);
             $debugger->add_property('total_working_hour',$this->assistant->time->hours_calculator($hours_array));
