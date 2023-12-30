@@ -15,7 +15,7 @@ $return_object = array(
     "messages" => array()
 );
 $login = new Login();
-$return_object = $login->login();
+$return_object = $login->login(true);
 
 header('Content-Type: application/json');
 echo json_encode($return_object);

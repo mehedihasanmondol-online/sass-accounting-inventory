@@ -41,13 +41,13 @@ class Device
             $osInfo = $dd->getOs();
 
             $this->type = $dd->getDeviceName();
-            $this->name = $osInfo['name'];
-            $this->version = $osInfo['version'];
-            $this->platform = $osInfo['platform'];
+            $this->name = $osInfo['name'] ?? 'Unknown';
+            $this->version = $osInfo['version'] ?? 'Unknown';
+            $this->platform = $osInfo['platform'] ?? 'Unknown';
             $this->brand_name = $dd->getBrandName();
             $this->model_number = $dd->getModel();
-            $this->client_type = $clientInfo['type'];
-            $this->client_name = $clientInfo['name'];
+            $this->client_type = $clientInfo['type'] ?? 'Unknown';
+            $this->client_name = $clientInfo['name'] ?? 'Unknown';
             $this->ip = $ip;
 
         }

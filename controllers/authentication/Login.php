@@ -15,7 +15,7 @@ class Login
     }
 
 
-    function login(){
+    function login($from_api=false){
         $debugger_instance = new Debugger();
 
         $rule = [
@@ -193,31 +193,40 @@ class Login
 
                                 $_SESSION['logged_user_row_id'] = $user_row_id;
                                 $_SESSION['device'] = $device_id;
-                                $app_render_requirement = new AppRenderRequirement();
-                                $app_render_requirement->update_properties();
-                                $basic_info = $app_render_requirement->get_requirement();
-                                /// last routed page
-                                $excluded_pages = $this->assistant->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));
-                                $routed_page_sql = "where page not in ($excluded_pages) and page not like :edit_page and user_id  = :user_id order by id desc";
-                                $routed_page_info = $this->assistant->crud->retriever("routed_history","page",$routed_page_sql,array(
-                                    ":edit_page" => "edit%",
-                                    ":user_id" => $user_id,
-                                ));
 
-                                $last_routed_page = null;
-                                if ($routed_page_info){
-                                    $last_routed_page = $routed_page_info['page'];
-                                }
+                                if (!$from_api){
+                                    $app_render_requirement = new AppRenderRequirement();
+                                    $app_render_requirement->update_properties();
+                                    $basic_info = $app_render_requirement->get_requirement();
+                                    /// last routed page
+                                    $excluded_pages = $this->assistant->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));
+                                    $routed_page_sql = "where page not in ($excluded_pages) and page not like :edit_page and user_id  = :user_id order by id desc";
+                                    $routed_page_info = $this->assistant->crud->retriever("routed_history","page",$routed_page_sql,array(
+                                        ":edit_page" => "edit%",
+                                        ":user_id" => $user_id,
+                                    ));
 
-                                $debugger_instance->add_property('last_routed_page',$last_routed_page);
-                                $debugger_instance->add_property('basic_info',$basic_info);
+                                    $last_routed_page = null;
+                                    if ($routed_page_info){
+                                        $last_routed_page = $routed_page_info['page'];
+                                    }
 
-                                $id_type_name = $id_generator->id_type_name($user_id);
-                                if ($id_type_name == "customer_controller"){
-                                    if (isset($basic_info['logged_user']['customer_id'])){
-                                        $_SESSION['logged_customer_id'] = $basic_info['logged_user']['customer_id'];
+                                    $debugger_instance->add_property('last_routed_page',$last_routed_page);
+                                    $debugger_instance->add_property('basic_info',$basic_info);
+
+                                    $id_type_name = $id_generator->id_type_name($user_id);
+                                    if ($id_type_name == "customer_controller"){
+                                        if (isset($basic_info['logged_user']['customer_id'])){
+                                            $_SESSION['logged_customer_id'] = $basic_info['logged_user']['customer_id'];
+                                        }
                                     }
                                 }
+                                else{
+                                    $debugger_instance->add_property('basic_info',array(
+                                        "logged_user_id" => $this->assistant->client->logged_user_id()
+                                    ));
+                                }
+
                             }
                             else{
                                 unset($_SESSION['logged_user_id']);
