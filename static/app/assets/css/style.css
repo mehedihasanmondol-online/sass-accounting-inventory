@@ -2247,3 +2247,10 @@ body {
 .quotation .signature-text {
 	text-align: left;
 }
+
+#document_preview .uk-table td:nth-last-of-type(2), #document_preview .uk-table td:nth-last-of-type(3),#document_preview .uk-table td:nth-last-of-type(1),#document_preview .uk-table td:nth-last-of-type(4) {
+	min-width: 70px;
+}
+#document_preview .uk-table td:nth-of-type(1) {
+	min-width: 50px;
+}
