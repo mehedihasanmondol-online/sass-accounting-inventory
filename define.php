@@ -1,5 +1,18 @@
 <?php
-    session_start();
+
+    $uri = $_SERVER['REQUEST_URI'];
+
+    if (strpos($uri, '/api/') === 0) {
+        // This is likely an API call
+        $_SESSION = array();
+
+    } else {
+
+        // This might be a browser request or a different type of client
+        session_start();
+    }
+
+
     function get_base_url($atRoot=FALSE, $atCore=FALSE, $parse=FALSE){
         if (isset($_SERVER['HTTP_HOST'])) {
             $http = isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off' ? 'https' : 'http';
