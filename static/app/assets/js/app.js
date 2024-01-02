@@ -280,7 +280,8 @@ var urls = {
 
     item_public_view:{"url":"/item-details/:item_id","page":"item-details"},
     shopping:{"url":"/shopping/:category?/:keyword?/:brand?/:min_price?/:max_price?/:group?/:style?/:size?","page":"shopping"},
-    customer_registration:{"url":"/login-signup/:reference?/:redirection?","page":"customer-login-registration"},
+    customer_registration:{"url":"/customer-registration/:reference?/:redirection?","page":"customer-login-registration"},
+    customer_login:{"url":"/customer-login/:reference?/:redirection?","page":"customer-login-registration"},
     order_proceed:{"url":"/order-proceed","page":"order-proceed"},
 
     wallet:{"url":"/wallet","page":"wallet",controllers:["wallet","data-table"]},
@@ -559,7 +560,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "item-details",
         "page",
         "blog",
-        "login-signup",
+        "customer-login",
+        "customer-registration",
         "invoice/sale",
         "invoice/quotation",
         "bill/purchase",
@@ -1052,7 +1054,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         onOrderButtonPress:function () {
                             $scope.$applyAsync(function () {
                                 if (!Models.logged_user_id($rootScope) && Models.software_setting_by_key("ecommerce_order_login_restriction",$rootScope)){
-                                    $location.path("/login-signup/order");
+                                    $location.path("/customer-login/order");
                                     $rootScope.bag_close();
 
                                 }

@@ -3,8 +3,13 @@ app.register.controller("customer_login_registration",['$scope','$http','$rootSc
 
     $scope.reference = $routeParams.reference || null;
     $scope.redirection = $routeParams.redirection || null;
+    $scope.page_title = "Login";
     Models.get_basic_info($http,$rootScope,function () {
+
         $timeout(function () {
+            if (Models.page_name($location) == "customer-registration"){
+                $scope.page_title = "Registration";
+            }
             Models.init_requirement();
         });
 

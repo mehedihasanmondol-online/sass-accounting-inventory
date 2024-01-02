@@ -12,7 +12,7 @@
                             </div>
                         </div>
                         <div class="uk-width-medium-5-10">
-                            <h2 class="heading_a uk-margin-bottom">((basic_info.software_info.company_name)) Login</h2>
+                            <h2 class="heading_a uk-margin-bottom">((basic_info.software_info.company_name)) ((page_title))</h2>
 
 
 
@@ -44,7 +44,19 @@
 
 
                                     <div class="uk-width-medium-1-1">
-                                        <button class="md-btn md-btn-primary">Sign up / Login</button>
+                                        <button class="md-btn md-btn-primary uk-margin-large-right">((page_title))</button>
+
+                                        <div class="uk-display-inline-block " ng-if="page_title == 'Login'" >
+                                            <span class="">Or</span>
+                                            <a href="customer-registration">Create account</a>
+                                        </div>
+
+                                        <div class="uk-display-inline-block " ng-if="page_title != 'Login'" >
+                                            <span class="">Or</span>
+                                            <a href="customer-login">Login</a>
+                                        </div>
+
+
                                     </div>
 
                                 </div>

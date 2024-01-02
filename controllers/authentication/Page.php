@@ -21,6 +21,8 @@ class Page
         "customer",
         "company",
         "store",
+        "customer-login",
+        "customer-registration",
         "forgot-password",
         "switch-site",
         "products",
