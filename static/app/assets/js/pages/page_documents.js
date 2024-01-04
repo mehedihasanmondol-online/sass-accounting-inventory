@@ -4697,6 +4697,34 @@ altair_documents  = {
                                 }
                             });
 
+                            if (Models.software_setting_by_key("invoice_optional_inputs",$scope.root)){
+                                Models.custom_selectize(".shipping-address-suggestion",{
+                                    onInitialize:function(){
+                                        let suggesion_instance = this;
+                                        Models.request_sender($http,"get","shipping_address_list",function (response) {
+                                            response.data.forEach(function (item) {
+                                                suggesion_instance.addOption({
+                                                    label:item.shipping_address,
+                                                    value:item.shipping_address,
+                                                });
+                                            });
+                                            if (response.data.length){
+                                                suggesion_instance.setValue(response.data[0].shipping_address);
+                                            }
+                                            else{
+                                                $("[name='shipping_address']").val($document_preview.data().receiver_address);
+                                            }
+                                        },["'"+$document_preview.data().receiver_id+"'"]);
+                                    },
+                                    onChange:function (value) {
+                                        $("[name='shipping_address']").val(value);
+                                    }
+                                });
+                            }
+
+
+
+
                             Models.custom_selectize(".courier-selectize",{
                                 onInitialize: function () {
                                     let selectize = this;

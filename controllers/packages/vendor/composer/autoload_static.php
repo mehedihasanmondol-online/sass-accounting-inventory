@@ -792,6 +792,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\DeliveryChallan\\Model\\DeliveryChallanDocumentView' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
         'App\\DeliveryChallan\\Model\\DeliveryChallanReconciliationView' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
         'App\\DeliveryChallan\\Model\\DeliveryChallanSchema' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
+        'App\\DeliveryChallan\\Model\\DeliveryChallanShippingAddressListView' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
         'App\\DeliveryChallan\\Model\\DeliveryChallanTrait' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
         'App\\DeliveryChallan\\Model\\DeliveryChallanView' => __DIR__ . '/../..' . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
         'App\\DistributorStock\\Model\\DistributorStock' => __DIR__ . '/../..' . '/../app/distributor/model/DistributorStock.php',

@@ -347,6 +347,7 @@ return array(
     'App\\DeliveryChallan\\Model\\DeliveryChallanDocumentView' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
     'App\\DeliveryChallan\\Model\\DeliveryChallanReconciliationView' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
     'App\\DeliveryChallan\\Model\\DeliveryChallanSchema' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
+    'App\\DeliveryChallan\\Model\\DeliveryChallanShippingAddressListView' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
     'App\\DeliveryChallan\\Model\\DeliveryChallanTrait' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
     'App\\DeliveryChallan\\Model\\DeliveryChallanView' => $baseDir . '/../app/invoice/delivery-challan/model/DeliveryChallan.php',
     'App\\DistributorStock\\Model\\DistributorStock' => $baseDir . '/../app/distributor/model/DistributorStock.php',

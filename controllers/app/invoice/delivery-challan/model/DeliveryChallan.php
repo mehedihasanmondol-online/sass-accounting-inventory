@@ -140,3 +140,10 @@ class DeliveryChallanCourierView  extends DeliveryChallan {
         $this->document_id = "invoice_delivery_challans.document_id";
     }
 }
+class DeliveryChallanShippingAddressListView  extends DeliveryChallan {
+    public function __construct()
+    {
+        $this->shipping_address = "invoice_delivery_challans.shipping_address";
+    }
+}
+

@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 32.1;
+    public $appVersion = 32.2;
 
 
     public $title = "digitCare ERP";
@@ -121,6 +121,7 @@ class Setting
             "last_purchase_cost" => 0,
             "item_name_mask" => 0,
             "ecommerce_courier" => 1,
+            "different_shipping_address" => 0,
             "po_number" => 0,
             "challan_mode" => 0,
             "last_price_recommendation" => 0,

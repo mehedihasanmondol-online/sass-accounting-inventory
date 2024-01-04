@@ -1118,6 +1118,22 @@
                         </tbody>
                     </table>
                     {{#if stock_customization}}
+
+                        {{#if software_info.invoice_optional_inputs.different_shipping_address}}
+                        <div class="all-save-buttons stock-save-button uk-hidden">
+                            <div class="uk-form-row uk-width-medium-1-2" data-uk-tooltip="" title="Shipping address suggestion">
+                                <select class="shipping-address-suggestion">
+                                    <option value="">Address suggestion</option>
+                                </select>
+                            </div>
+                            <div class="uk-form-row">
+                                <label for="shipping_address">Shipping address</label>
+                                <textarea class="md-input" name="shipping_address" id="shipping_address" ></textarea>
+                            </div>
+                        </div>
+
+                        {{/if}}
+
                         {{#if software_info.delivery_api}}
                         {{#ifCond document_type '==' '1'}}
                         <div class="uk-grid all-save-buttons stock-save-button uk-hidden" data-uk-grid-margin="">

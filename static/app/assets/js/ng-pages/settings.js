@@ -538,6 +538,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let item_name_mask = 0;
                                     let vat_type = 'item';
                                     let ecommerce_courier = 0;
+                                    let different_shipping_address = 0;
                                     let po_number = 0;
                                     let challan_mode = 0;
                                     let last_price_recommendation = 0;
@@ -565,6 +566,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#ecommerce_courier").prop("checked")){
                                         ecommerce_courier = 1;
                                     }
+                                    if (this_form.find("input#different_shipping_address").prop("checked")){
+                                        different_shipping_address = 1;
+                                    }
+
                                     if (this_form.find("input#po_number").prop("checked")){
                                         po_number = 1;
                                     }
@@ -612,6 +617,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         last_purchase_cost:last_purchase_cost,
                                         item_name_mask:item_name_mask,
                                         ecommerce_courier:ecommerce_courier,
+                                        different_shipping_address:different_shipping_address,
                                         vat_type:vat_type,
                                         po_number:po_number,
                                         last_price_recommendation:last_price_recommendation,

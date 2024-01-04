@@ -2896,5 +2896,12 @@
 
         }
 
+        function shipping_address_list($user_id){
+            return (new DeliveryChallan())->shipping_address_list($user_id)->conclusion();
+
+        }
+
+
+
 
     }

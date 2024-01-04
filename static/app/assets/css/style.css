@@ -2257,3 +2257,10 @@ body {
 #document_preview .uk-table td:nth-last-of-type(4), #document_preview .uk-table th:nth-last-of-type(4),#document_preview .uk-table td:nth-last-of-type(3), #document_preview .uk-table th:nth-last-of-type(3) {
 	padding-left: 15px;
 }
+
+.selectize-control.shipping-address-suggestion .items .item {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	width: 90%;
+}
