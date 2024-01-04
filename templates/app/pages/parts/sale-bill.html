@@ -136,7 +136,7 @@
                             {{/ifCond}}
 
                             {{#ifCond shipping_address '!==' ''}}
-                                <p class="uk-margin-top"><strong>Shipping address</strong></p>
+                                <p class="uk-margin-top"><strong>{{software_info.shipping_address_placeholder}}</strong></p>
                                 <p>{{shipping_address}}</p>
                                 {{#ifCond courier_id '!==' '0'}}
                                 <p class="uk-margin-top">

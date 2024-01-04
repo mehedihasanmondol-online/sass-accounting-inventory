@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 32.0;
+    public $appVersion = 32.1;
 
 
     public $title = "digitCare ERP";
@@ -24,6 +24,7 @@ class Setting
     public $login_banner = "static/app/assets/img/default/no-image.png";
     public $favicon = "favicon.ico";
     public $email = "info@page71.org";
+    public $shipping_address_placeholder = "Shipping address";
     public $phone = "01312345653";
     public $company_name = "page71.org";
     public $construction_mode;

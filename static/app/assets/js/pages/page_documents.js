@@ -4743,7 +4743,9 @@ altair_documents  = {
                                                 location_selectize.addOption(area);
                                             }
 
-                                            if ($document_preview.data().courier_last_challan && $document_preview.data().courier_last_challan.area !== ''){
+                                            let last_courier = $document_preview.data().courier_last_challan.area || '';
+
+                                            if (last_courier !== ''){
                                                 location_selectize.setValue($document_preview.data().courier_last_challan.area);
                                             }
                                             else if(current_courier_areas.length){
@@ -4758,9 +4760,13 @@ altair_documents  = {
 
                             });
 
-                            if ($document_preview.data().courier_last_challan) {
+                            if ($document_preview.data().courier_last_challan  && $document_preview.data().courier_last_challan.area !== '') {
                                 $("[name='shipping_address']").val($document_preview.data().courier_last_challan.shipping_address);
                             }
+                            else{
+                                $("[name='shipping_address']").val($document_preview.data().receiver_address);
+                            }
+
                             altair_uikit.reinitialize_grid_margin();
                         }
 

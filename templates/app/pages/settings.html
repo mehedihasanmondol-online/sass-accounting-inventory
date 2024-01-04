@@ -709,6 +709,7 @@
                 </div>
             </div>
         </div>
+
         <!--- phone settings -->
         <div  data-uk-filter="ecom,phone,mobile,company mobile,company phone">
             <div class="md-card md-card-hover md-card-overlay">
@@ -926,6 +927,34 @@
                 </div>
             </div>
         </div>
+        <!--- shipping address placeholder -->
+        <div  data-uk-filter="shiping address placeholder,ecommerce,ecom">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Shipping address placeholder
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Shipping address placeholder
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-email" data-type="shipping_address_placeholder">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <label>Placeholder</label>
+                                    <input class="md-input" type="text" name="shipping_address_placeholder" required value="((software.shipping_address_placeholder))">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- pos -->
         <div  data-uk-filter="ecom,pos">
             <div class="md-card md-card-hover md-card-overlay">

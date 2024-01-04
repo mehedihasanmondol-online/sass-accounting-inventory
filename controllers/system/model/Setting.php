@@ -91,6 +91,7 @@ class SettingPropertyView{
     public $dashboard_sections = true;
     public $document_action_reminder = true;
     public $manufacture_workflow = true;
+    public $shipping_address_placeholder = true;
 }
 
 class BranchSettingPropertyView{
