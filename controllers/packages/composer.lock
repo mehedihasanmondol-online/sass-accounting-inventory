@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "61372e183eecb8694325aa007a3a9786",
+    "content-hash": "67bdc161be0a023a32ee70e1923f0c0d",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3112,75 +3112,6 @@
                 "source": "https://github.com/php-fig/log/tree/1.1.4"
             },
             "time": "2021-05-03T11:20:27+00:00"
-        },
-        {
-            "name": "rah/danpu",
-            "version": "2.7.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/gocom/danpu.git",
-                "reference": "5e4fa78862d397831a19ca6987d3939690e2d05b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/gocom/danpu/zipball/5e4fa78862d397831a19ca6987d3939690e2d05b",
-                "reference": "5e4fa78862d397831a19ca6987d3939690e2d05b",
-                "shasum": ""
-            },
-            "require": {
-                "ext-pdo": "*",
-                "php": ">=5.3.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "5.7.*",
-                "satooshi/php-coveralls": "0.6.*",
-                "squizlabs/php_codesniffer": "3.*"
-            },
-            "suggest": {
-                "ext-zlib": "*"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "2.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-0": {
-                    "Rah\\Danpu\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jukka Svahn",
-                    "homepage": "https://github.com/gocom",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Zero-dependency MySQL dump library for easily exporting and importing databases",
-            "homepage": "https://github.com/gocom/danpu",
-            "keywords": [
-                "backup",
-                "database",
-                "db",
-                "dump",
-                "export",
-                "import",
-                "library",
-                "mysql",
-                "mysqldump",
-                "restore",
-                "sql"
-            ],
-            "support": {
-                "issues": "https://github.com/gocom/danpu/issues",
-                "source": "https://github.com/gocom/danpu"
-            },
-            "time": "2018-11-06T22:35:33+00:00"
         },
         {
             "name": "rakit/validation",

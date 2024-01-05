@@ -1,8 +1,4 @@
 <?php
-    use Rah\Danpu\Dump;
-    use Rah\Danpu\Import;
-    use DeviceDetector\DeviceDetector;
-    use DeviceDetector\Parser\Device\DeviceParserAbstract;
 
 class common extends Connection
     {
