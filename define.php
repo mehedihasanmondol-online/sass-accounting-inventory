@@ -13,8 +13,9 @@
     }
     else {
 
+        $_SESSION = array();
         // This might be a browser request or a different type of client
-        session_start();
+//        session_start();
     }
 
 
