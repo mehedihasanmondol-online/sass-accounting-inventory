@@ -7,12 +7,18 @@
         $_SESSION = array();
 
     }
-    elseif (!isset($_SERVER['SERVER_ADDR'])){
-        // This is likely an fingerprint machine call
+    elseif (strpos($uri, '/iclock/') === 0) {
+        // This is likely an iclock machine call
         $_SESSION = array();
-    }
-    else {
 
+    }
+    elseif ( ($_SERVER['SERVER_PORT'] ?? 7788) == 7788) {
+        // This is likely an realtime machine call
+        $_SESSION = array();
+
+    }
+
+    else {
         // This might be a browser request or a different type of client
         session_start();
     }
