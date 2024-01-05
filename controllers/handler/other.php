@@ -1,7 +1,5 @@
 <?php
     use MatthiasMullie\Minify;
-    use Rah\Danpu\Dump;
-    use Rah\Danpu\Export;
     use Ifsnop\Mysqldump as IMysqldump;
 
 class other{
