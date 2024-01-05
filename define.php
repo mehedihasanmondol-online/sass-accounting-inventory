@@ -6,7 +6,12 @@
         // This is likely an API call
         $_SESSION = array();
 
-    } else {
+    }
+    elseif (!isset($_SERVER['SERVER_ADDR'])){
+        // This is likely an fingerprint machine call
+        $_SESSION = array();
+    }
+    else {
 
         // This might be a browser request or a different type of client
         session_start();
