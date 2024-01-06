@@ -2087,6 +2087,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleChangeOutItem' => __DIR__ . '/../..' . '/../app/invoice/sale-change/SaleChangeOutItem.php',
         'SaleChangeOutItemWarrantySerial' => __DIR__ . '/../..' . '/../app/invoice/sale-change/SaleChangeOutItemWarrantySerial.php',
         'SaleChangeViewMeta' => __DIR__ . '/../..' . '/../interface/invoice/sale/SaleMeta.php',
+        'SaleContract' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleContract.php',
         'SaleCustomization' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleCustomization.php',
         'SaleDraft' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraft.php',
         'SaleDraftClone' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraftClone.php',

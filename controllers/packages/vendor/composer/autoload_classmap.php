@@ -1649,6 +1649,7 @@ return array(
     'SaleChangeOutItem' => $baseDir . '/../app/invoice/sale-change/SaleChangeOutItem.php',
     'SaleChangeOutItemWarrantySerial' => $baseDir . '/../app/invoice/sale-change/SaleChangeOutItemWarrantySerial.php',
     'SaleChangeViewMeta' => $baseDir . '/../interface/invoice/sale/SaleMeta.php',
+    'SaleContract' => $baseDir . '/../app/invoice/sale/SaleContract.php',
     'SaleCustomization' => $baseDir . '/../app/invoice/sale/SaleCustomization.php',
     'SaleDraft' => $baseDir . '/../app/invoice/sale-draft/SaleDraft.php',
     'SaleDraftClone' => $baseDir . '/../app/invoice/sale-draft/SaleDraftClone.php',

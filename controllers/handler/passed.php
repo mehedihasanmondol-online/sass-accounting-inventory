@@ -438,9 +438,16 @@
             return $request_instance->add()->conclusion();
 
         }
+
         function add_quotation(){
-            $request_instance = new SaleQuotation();
-            return $request_instance->add()->conclusion();
+            if (!isset($_REQUEST['contract_mode'])){
+                $request_instance = new SaleQuotation();
+                return $request_instance->add()->conclusion();
+            }
+            else{
+                $request_instance = new SaleContract();
+                return $request_instance->add()->conclusion();
+            }
 
         }
         function add_referrer_withdrawal(){

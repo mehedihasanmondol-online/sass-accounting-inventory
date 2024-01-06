@@ -17,6 +17,20 @@
             </div>
             {{/ifCond}}
 
+            {{#ifCond document_type_option '==' 67}}
+            <div class="md-card-dropdown not-allow-offline" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
+                <i class="md-icon material-icons">share</i>
+                <div class="uk-dropdown">
+                    <a target="_blank" href="https://api.whatsapp.com/send?text={{share_url}}" class="social-icon whatsapp"></a>
+                    <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{share_url}}" class="social-icon facebook"></a>
+                    <a target="_blank" href="https://twitter.com/intent/tweet?url={{share_url}}&text={{share_title}}" class="social-icon twitter"></a>
+                    <a href="#" class="link-copy" data-clipboard-text="{{share_url}}" style="vertical-align: top" data-uk-tooltip="" title="Copy to clipboard"><i class="material-icons md-icon" style="background: #f7dfdf;">content_paste</i></a>
+
+                </div>
+            </div>
+            {{/ifCond}}
+
+
             {{#if total_available_action}}
             <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">&#xE5D4;</i>
@@ -108,6 +122,10 @@
         {{#ifCond document_type_option '==' 46}}
         <div class="uk-margin-top uk-margin-bottom">{{{other_note}}}</div>
         {{/ifCond}}
+        {{#ifCond document_type_option '==' 67}}
+        <div class="uk-margin-top uk-margin-bottom">{{{other_note}}}</div>
+        {{/ifCond}}
+
 
         <div class="uk-grid uk-margin-large-bottom">
             {{#if items.length}}
@@ -359,7 +377,14 @@
                         </p>
                         {{/ifCond}}
                     </div>
-                    {{#ifCond document_type_option '!=' 46}}
+
+                    {{#ifCond document_type_option '==' 67}}
+                    <h2 style="text-decoration: underline;">Terms & Conditions:</h2>
+                    <div class="uk-width-medium-1-1" style="margin-top: 0px">{{{terms_note}}}</div>
+                    {{/ifCond}}
+
+
+                    {{#ifCond document_type_option '==' 45}}
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
                         <div class="uk-grid signature-line">
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box"></div>
@@ -490,6 +515,12 @@
                 </div>
                 {{/ifCond}}
 
+                {{#ifCond document_type_option '==' 'sales_contract'}}
+                <div class="uk-width-medium-1-1">
+                    <label>Header note</label>
+                    <textarea name="other_note" id="HeaderNoteCKEditor"></textarea>
+                </div>
+                {{/ifCond}}
 
 
             </div>
@@ -685,13 +716,28 @@
                         Footer note
                         {{/ifCond}}
 
+                        {{#ifCond document_type_option '==' 'sales_contract'}}
+                        Footer note
+                        {{/ifCond}}
+
+
                         {{#ifCond document_type_option '!=' 'quotation'}}
                         Note
                         {{/ifCond}}
 
                     </label>
                     <input name="note" class="md-input">
+
+
+
                 </div>
+
+                {{#ifCond document_type_option '==' 'sales_contract'}}
+                <div class="uk-width-medium-1-1">
+                    <label>Terms & Conditions</label>
+                    <textarea name="terms_note" id="TermsNoteCKEditor"></textarea>
+                </div>
+                {{/ifCond}}
 
                 <div class="uk-width-medium-1-2 uk-position-relative uk-margin-bottom">
 
@@ -743,6 +789,11 @@
                         {{#ifCond document_type_option '==' 'quotation'}}
                         quotation
                         {{/ifCond}}
+
+                        {{#ifCond document_type_option '==' 'sales_contract'}}
+                        sales contract
+                        {{/ifCond}}
+
 
                         {{#ifCond document_type_option '!==' 'quotation'}}
                         draft
@@ -827,6 +878,16 @@
 
                 </div>
                 {{/ifCond}}
+
+                {{#ifCond document_type_option '==' '67'}}
+                <div class="uk-width-medium-1-1">
+                    <label>Header note</label>
+                    <textarea name="other_note" id="HeaderNoteCKEditor">{{{other_note}}}</textarea>
+
+                </div>
+                {{/ifCond}}
+
+
 
 
 
@@ -1515,6 +1576,14 @@
                     <input name="note" class="md-input" value="{{note}}">
                 </div>
 
+                {{#ifCond document_type_option '==' '67'}}
+                <div class="uk-width-medium-1-1">
+                    <label>Terms & Conditions</label>
+                    <textarea name="terms_note" id="TermsNoteCKEditor">{{{terms_note}}}</textarea>
+
+                </div>
+                {{/ifCond}}
+
                 <div class="uk-width-medium-1-2 uk-position-relative uk-margin-bottom">
 
                     <label>Discount</label>
@@ -1601,6 +1670,11 @@
                         {{#ifCond document_type_option '==' '46'}}
                         quotation
                         {{/ifCond}}
+
+                        {{#ifCond document_type_option '==' '67'}}
+                        sales contract
+                        {{/ifCond}}
+
 
                         {{#ifCond document_type_option '!==' '46'}}
                         draft

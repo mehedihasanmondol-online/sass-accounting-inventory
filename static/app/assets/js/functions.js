@@ -3442,17 +3442,30 @@ Models.ck_editor_init = function (size = "small") {
             };
             this.script_load(function () {
                 Object.assign(default_options,options);
-                // assign editor
-                CKEDITOR.referral_link = default_options.referral_link;
-                CKEDITOR.anchor = default_options.anchor;
-                CKEDITOR.referral_option = default_options.referral_option;
-                CKEDITOR.template_params_option = default_options.template_params_option;
-                CKEDITOR.template_params = default_options.template_params;
-                let instance = CKEDITOR.replace( default_options.element );
-                default_options.onInit(instance);
-                instance.on("change",function () {
-                    default_options.onChange(instance);
+
+                let sr_interval = setInterval(function () {
+                    if (CKEDITOR !== undefined){
+                        // assign editor
+                        CKEDITOR.referral_link = default_options.referral_link;
+                        CKEDITOR.anchor = default_options.anchor;
+                        CKEDITOR.referral_option = default_options.referral_option;
+                        CKEDITOR.template_params_option = default_options.template_params_option;
+                        CKEDITOR.template_params = default_options.template_params;
+                        let instance = CKEDITOR.replace( default_options.element );
+                        default_options.onInit(instance);
+                        instance.on("change",function () {
+                            default_options.onChange(instance);
+                        });
+
+                        clearInterval(sr_interval);
+                    }
+                },500);
+
+                Models.intervals.push({
+                    key:"ckeditor",
+                    id:sr_interval
                 });
+
 
             });
             return default_options;

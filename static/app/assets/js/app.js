@@ -564,6 +564,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "customer-registration",
         "invoice/sale",
         "invoice/quotation",
+        "invoice/sales_contract",
         "bill/purchase",
         "order-proceed",
         "receipt/collection_from_recharge",

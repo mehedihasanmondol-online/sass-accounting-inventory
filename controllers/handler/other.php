@@ -935,10 +935,15 @@ class other{
             $request_instance = new SaleDraft();
             $result = $request_instance->delete($document_id)->conclusion();
         }
-        if ($document_sub_type == "quotation" and $document_type == "invoice"){
+        elseif ($document_sub_type == "quotation" and $document_type == "invoice"){
             $request_instance = new SaleQuotation();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "sales_contract" and $document_type == "invoice"){
+            $request_instance = new SaleContract();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
         elseif ($document_sub_type == "change" and $document_type == "invoice"){
             $request_instance = new SaleChange();

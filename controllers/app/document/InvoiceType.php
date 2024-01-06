@@ -25,6 +25,7 @@ class InvoiceType implements DocumentTypeMeta
         $this->add_document_option("Sale order",44,"sale_order");
         $this->add_document_option("Requisition",45,"requisition");
         $this->add_document_option("Quotation",46,"quotation",(new UndeliveredSaleOption())->options,(new SaleQuotationOptionSwitch())->switch_list());
+        $this->add_document_option("Sales contract",67,"sales_contract",(new UndeliveredSaleOption())->options,(new SaleQuotationOptionSwitch())->switch_list());
 
 
 //        $this->add_document_option("Sale return money receipt",35,"sale_return_money_receipt",array(),array());

@@ -43,6 +43,7 @@ class Page
         "login-signup",
         "invoice/sale",
         "invoice/quotation",
+        "invoice/sales_contract",
         "bill/purchase",
         "order-proceed",
         "receipt/collection_from_recharge",
