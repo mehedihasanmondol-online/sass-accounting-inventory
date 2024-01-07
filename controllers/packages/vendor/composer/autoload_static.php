@@ -427,6 +427,13 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
                 0 => __DIR__ . '/..' . '/codeguy/upload/src',
             ),
         ),
+        'R' => 
+        array (
+            'Rah\\Danpu\\' => 
+            array (
+                0 => __DIR__ . '/..' . '/rah/danpu/src',
+            ),
+        ),
         'N' => 
         array (
             'NMC' => 

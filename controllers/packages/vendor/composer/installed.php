@@ -3,7 +3,7 @@
         'name' => 'vendor/packages',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '36e82c7f73ba770223670e23e8a790553435dbe0',
+        'reference' => '896f2637a924f5f360b64d566b0a4d712fcb0f9f',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -475,6 +475,15 @@
                 0 => '1.0.0 || 2.0.0 || 3.0.0',
             ),
         ),
+        'rah/danpu' => array(
+            'pretty_version' => '2.7.0',
+            'version' => '2.7.0.0',
+            'reference' => '5e4fa78862d397831a19ca6987d3939690e2d05b',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../rah/danpu',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'rakit/validation' => array(
             'pretty_version' => 'v1.4.0',
             'version' => '1.4.0.0',
@@ -664,7 +673,7 @@
         'vendor/packages' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '36e82c7f73ba770223670e23e8a790553435dbe0',
+            'reference' => '896f2637a924f5f360b64d566b0a4d712fcb0f9f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
