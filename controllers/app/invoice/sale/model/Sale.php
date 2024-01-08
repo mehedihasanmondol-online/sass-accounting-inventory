@@ -53,7 +53,7 @@ trait SaleTrait{
     public $drop_shipping_purchase_id = "";
     public $po_number = "";
     public $shipment_id = "";
-    public $terms_note = "";
+//    public $terms_note = "";
 }
 class Sale
 {
