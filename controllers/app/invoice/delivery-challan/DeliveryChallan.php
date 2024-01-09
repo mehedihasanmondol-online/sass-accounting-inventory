@@ -220,10 +220,11 @@ class DeliveryChallan
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanShippingAddressListView());
         $debugger->data = $this->assistant->crud->retriever("invoice_delivery_challans",$columns,
             "left join documents on documents.document_id = invoice_delivery_challans.document_id_of 
-            where receiver_id = :receiver_id group by shipping_address order by invoice_delivery_challans.id desc
+            where receiver_id = :receiver_id and shipping_address != :empty group by shipping_address order by invoice_delivery_challans.id desc
             "
             ,array(
-                ":receiver_id" => $receiver_id
+                ":receiver_id" => $receiver_id,
+                ":empty" => ''
             ),true);
 
         $debugger->status = 1;
