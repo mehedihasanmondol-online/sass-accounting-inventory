@@ -444,6 +444,7 @@ class SaleDraftEdit
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->other_note = $_REQUEST['other_note'] ?? $this->other_note;
         $this->terms_note = $_REQUEST['terms_note'] ?? $this->terms_note;
+        $this->conversion_rate = $_REQUEST['conversion_rate'] ?? $this->conversion_rate;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->po_number = $_REQUEST['po_number'] ?? $this->po_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;

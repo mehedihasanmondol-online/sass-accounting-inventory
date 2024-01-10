@@ -228,6 +228,8 @@ class SaleDraftClone
                     if (!$delete->status){
                         $debugger_instance->merge_issues_from_other($delete);
                     }
+
+                    $debugger_instance->add_property("delete",true);
                 }
                 $support_image_instance->change_support_id($this->document_id,$sale_save->document_id);
 
@@ -272,15 +274,31 @@ class SaleDraftClone
                 $this->assistant->crud->connection = $transaction->connection;
                 $sale_instance = new Sale($this->assistant->crud->connection);
                 $support_image_instance = new SupportImage($this->assistant->crud->connection);
+
+                if ($document_instance->type_option == '67') {
+                    $_REQUEST['note'] = " Reference: Sales contract #".$document_instance->member_id;
+                }
+
+
+
                 $sale_save = $sale_instance->add();
                 if (!$sale_save->status){
                     $debugger_instance->merge_issues_from_other($sale_save);
                 }
                 else{
-                    $sale_draft_instance = new SaleDraft($this->assistant->crud->connection);
-                    $delete = $sale_draft_instance->delete($this->document_id);
-                    if (!$delete->status){
-                        $debugger_instance->merge_issues_from_other($delete);
+                    if ($document_instance->type_option == '67') {
+                        $this->assistant->crud->modifier("invoice_draft_sales","note = CONCAT(note, '\n ', '"." Invoice #".$sale_instance->member_id."') where  document_id = :document_id",array(
+                            ":document_id" => $this->document_id
+                        ));
+                    }
+
+                    if ($document_instance->type_option != '67') {
+                        $sale_draft_instance = new SaleDraft($this->assistant->crud->connection);
+                        $delete = $sale_draft_instance->delete($this->document_id);
+                        if (!$delete->status) {
+                            $debugger_instance->merge_issues_from_other($delete);
+                        }
+                        $debugger_instance->add_property("delete",true);
                     }
                 }
                 $support_image_instance->change_support_id($this->document_id,$sale_save->document_id);

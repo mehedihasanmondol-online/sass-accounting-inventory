@@ -1918,13 +1918,19 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 altair_documents.open_document($http,$scope,document_id);
                                                             }
                                                             else{
-                                                                let index = Models.index_number($scope.rows, "document_id", document_id);
-                                                                if (index !== -1) {
-                                                                    $scope.rows.splice(index, 1);
-                                                                    $timeout(function () {
-                                                                        altair_documents.open_document($http, $scope);
-                                                                    });
+                                                                if (data.delete === true){
+                                                                    let index = Models.index_number($scope.rows, "document_id", document_id);
+                                                                    if (index !== -1) {
+                                                                        $scope.rows.splice(index, 1);
+                                                                        $timeout(function () {
+                                                                            altair_documents.open_document($http, $scope);
+                                                                        });
+                                                                    }
                                                                 }
+                                                                else{
+                                                                    altair_documents.open_document($http,$scope,document_id);
+                                                                }
+
                                                             }
 
                                                         }

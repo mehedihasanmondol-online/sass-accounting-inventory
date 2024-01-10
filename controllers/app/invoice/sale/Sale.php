@@ -1268,6 +1268,7 @@ class Sale
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
+
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
 
@@ -1276,6 +1277,12 @@ class Sale
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
 
         foreach ($this->items as $index => $item){
+            if ($this->conversion_rate > 0){
+                $this->items[$index]['rate'] *= $this->conversion_rate;
+
+                $item['rate'] *= $this->items[$index]['rate'];
+            }
+
             $filter = $array_instance->query_in_array($this->branch_items,array(
                 "branch_item_id" => $item['branch_item_id']
             ));
@@ -1595,6 +1602,21 @@ class Sale
                 $this->doctor = $customer_instance->doctor;
                 $this->doctor_institute = $customer_instance->doctor_institute;
             }
+
+        }
+
+
+        if ($this->conversion_rate){
+            $this->total_transport_cost *= $this->conversion_rate;
+            $this->total_labor_cost *= $this->conversion_rate;
+
+            if ($this->discount_type == 'flat'){
+                $this->discount *= $this->conversion_rate;
+            }
+            if ($this->vat_type == 'flat'){
+                $this->vat *= $this->conversion_rate;
+            }
+
 
         }
 
