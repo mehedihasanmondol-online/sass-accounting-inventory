@@ -92,6 +92,7 @@ class SettingPropertyView{
     public $document_action_reminder = true;
     public $manufacture_workflow = true;
     public $shipping_address_placeholder = true;
+    public $document_terms_and_condition = true;
 }
 
 class BranchSettingPropertyView{

@@ -487,7 +487,7 @@ altair_documents  = {
                     content_height = $document_card.find('.md-card-content').innerHeight(),
                     document_form_template_content = $document_form_template.html();
                     let context = {
-                        currency:$scope.root.currency,
+                        currency:$scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency,
                         current_date:$scope.current_date,
                         logged_user_type:$scope.root.logged_user_type,
                         software_info:Models.software_info($scope.root),
@@ -540,6 +540,13 @@ altair_documents  = {
 
                         });
                     }
+                    else if ($scope.document_sub_type === "sales_contract" ){
+                        Object.assign(context,{
+                            terms_note:Models.software_setting_by_key("document_terms_and_condition",$rootScope).sales_contract
+
+                        });
+                    }
+
 
 
 
@@ -3756,7 +3763,7 @@ altair_documents  = {
             document_data.total_transport_cost = Number(document_data.total_transport_cost);
             document_data.total_labor_cost = Number(document_data.total_labor_cost);
             document_data.adjustment_discount = Number(document_data.adjustment_discount);
-            document_data.currency = $scope.root.currency;
+            document_data.currency = $scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency;
             document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
             document_data.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$scope.root);
             document_data.software_info = Models.software_info($scope.root);
@@ -4529,7 +4536,7 @@ altair_documents  = {
                     data.receiver_contact_person = '';
                     data.receiver_mobile_number = '';
                 }
-                data.currency = $scope.root.currency;
+                data.currency = $scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency;
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.public_view = $scope.public_view;
                 data.software_info = Models.software_info($scope.root);

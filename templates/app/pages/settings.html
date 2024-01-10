@@ -829,6 +829,44 @@
             </div>
         </div>
 
+        <!--- Terms & conditions settings -->
+        <div  data-uk-filter="invoice,sales contract,master pi,terms & condition,footer mark,extra" ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Contract sale, Accessories master pi footer note and terms & condition
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Note
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="document_terms_and_condition">
+                            <div class="uk-grid" data-uk-grid-margin>
+
+                                <div class="uk-width-medium-1-1">
+                                    <strong>Sales contract</strong>
+                                    <textarea id="sales_contract_note" class="md-input" type="text" name="sales_contract" >((software.document_terms_and_condition.sales_contract))</textarea>
+                                </div>
+                                <div class="uk-width-medium-1-1">
+                                    <strong>Master PI</strong>
+                                    <textarea id="master_pi_note" class="md-input" type="text" name="master_pi" >((software.document_terms_and_condition.master_pi))</textarea>
+                                </div>
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- recaptcha -->
         <div  data-uk-filter="ecom,ecommerce">
             <div class="md-card md-card-hover md-card-overlay">

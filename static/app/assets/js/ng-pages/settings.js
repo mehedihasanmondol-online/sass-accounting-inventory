@@ -12,12 +12,26 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             $scope.is_sub_domain = true;
                         }
 
+                        let SalesContractNoteEditor,MasterPiNoteEditor = null;
                         Models.request_sender($http,"get","software_info",function (data) {
                             // delete data.item_additional_fields.inventory_type;
                             $scope.software = data;
                             $timeout(function () {
 
                                 Models.init_requirement();
+                                Models.ck_editor_init().init({
+                                    element:"sales_contract_note",
+                                    onInit:function (instance) {
+                                        SalesContractNoteEditor = instance;
+                                    },
+                                });
+                                Models.ck_editor_init().init({
+                                    element:"master_pi_note",
+                                    onInit:function (instance) {
+                                        MasterPiNoteEditor = instance;
+                                    },
+                                });
+
 
                                 Models.dropify({},".dropify-logo");
                                 Models.dropify({},".dropify-payment-transaction-logo");
@@ -376,6 +390,21 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     };
                                     other.data = data;
                                 }
+                                else if (form_type === 'document_terms_and_condition'){
+
+                                    let obj = {
+                                        sales_contract:SalesContractNoteEditor.getData(),
+                                        master_pi:MasterPiNoteEditor.getData(),
+                                    };
+
+                                    let value = JSON.stringify(obj);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                    };
+                                    other.data = data;
+                                }
+
                                 else if (form_type === 'payroll_extra_benefit'){
                                     other.form_name = this_form;
                                     let obj = {

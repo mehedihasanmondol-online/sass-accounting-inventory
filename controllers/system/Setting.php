@@ -91,6 +91,7 @@ class Setting
     public $file = "";
     public $payment_transaction_logo = "static/app/assets/img/default/no-image.png";
     public $monitoring_positions = array();
+    public $document_terms_and_condition = array();
 
     function __construct($connection=null)
     {
@@ -139,6 +140,12 @@ class Setting
             "ecommerce_login" => 0,
             "order" => 0,
         );
+
+        $this->document_terms_and_condition = array(
+            "sales_contract" => '',
+            "master_pi" => '',
+        );
+
 
 
 

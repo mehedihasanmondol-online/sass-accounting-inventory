@@ -52,6 +52,7 @@ class TableDataDecoder
             "manufacture_workflow",
         );
         $this->json_params = array(
+            "document_terms_and_condition",
             "footer_mark",
             "payroll_extra_benefit",
             "recaptcha",
