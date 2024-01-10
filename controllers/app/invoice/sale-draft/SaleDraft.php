@@ -192,6 +192,7 @@ class SaleDraft extends Sale
             $draft_document->total_transport_cost = $this->assistant->number->amount($draft_document->total_transport_cost,2);
             $draft_document->discount = $this->assistant->number->amount($draft_document->discount,2);
             $draft_document->vat = $this->assistant->number->amount($draft_document->vat,2);
+            $draft_document->conversion_rate = $this->assistant->number->amount($draft_document->conversion_rate,2);
             $draft_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
 
             if ($draft_document_custom_property_view->support_images){

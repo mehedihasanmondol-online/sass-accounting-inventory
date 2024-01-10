@@ -54,6 +54,7 @@ trait SaleTrait{
     public $po_number = "";
     public $shipment_id = "";
     public $terms_note = "";
+    public $conversion_rate = "";
 }
 class Sale
 {

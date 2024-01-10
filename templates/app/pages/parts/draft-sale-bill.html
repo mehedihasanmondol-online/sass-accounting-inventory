@@ -733,11 +733,22 @@
                 </div>
 
                 {{#ifCond document_type_option '==' 'sales_contract'}}
+                <div class="uk-width-medium-1-2">
+                    <label>Dollar rate</label>
+                    <input name="conversion_rate" class="md-input">
+                </div>
+                {{/ifCond}}
+
+                {{#ifCond document_type_option '==' 'sales_contract'}}
                 <div class="uk-width-medium-1-1">
                     <label>Terms & Conditions</label>
                     <textarea name="terms_note" id="TermsNoteCKEditor">{{{terms_note}}}</textarea>
                 </div>
                 {{/ifCond}}
+
+
+
+
 
                 <div class="uk-width-medium-1-2 uk-position-relative uk-margin-bottom">
 
@@ -1577,12 +1588,21 @@
                 </div>
 
                 {{#ifCond document_type_option '==' '67'}}
+                <div class="uk-width-medium-1-2">
+                    <label>Dollar rate</label>
+                    <input class="md-input" name="conversion_rate" value="{{conversion_rate}}">
+
+                </div>
+                {{/ifCond}}
+
+                {{#ifCond document_type_option '==' '67'}}
                 <div class="uk-width-medium-1-1">
                     <label>Terms & Conditions</label>
                     <textarea name="terms_note" id="TermsNoteCKEditor">{{{terms_note}}}</textarea>
 
                 </div>
                 {{/ifCond}}
+
 
                 <div class="uk-width-medium-1-2 uk-position-relative uk-margin-bottom">
 

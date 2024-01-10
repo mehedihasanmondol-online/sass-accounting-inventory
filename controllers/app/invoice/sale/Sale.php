@@ -1560,6 +1560,7 @@ class Sale
         $this->drop_shipping_purchase_id = $_REQUEST['drop_shipping_purchase_id'] ?? $this->drop_shipping_purchase_id;
         $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
         $this->terms_note = $_REQUEST['terms_note'] ?? $this->terms_note;
+        $this->conversion_rate = $_REQUEST['conversion_rate'] ?? $this->conversion_rate;
 
         $this->vat = $_REQUEST['vat'] ?? $this->vat;
         $this->vat = empty($this->vat) ? 0 : $this->vat;
