@@ -94,7 +94,7 @@ class ImportCustomer
 
     public function save_users(){
         $debugger = new Debugger();
-        $customer_instance = new Customer($this->assistant->crud->connection);
+
         foreach ($this->users as $index => $item){
             $_REQUEST['name'] = $item['name'];
             $_REQUEST['active'] = $item['active'];
@@ -104,7 +104,7 @@ class ImportCustomer
             $_REQUEST['contact_person'] = $item['contact_person'];
             $_REQUEST['area'] = 0;
             $_REQUEST['sales_person'] = "";
-
+            $customer_instance = new Customer($this->assistant->crud->connection);
             $customer_add = $customer_instance->add();
             if (!$customer_add->status){
                 $debugger->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';
