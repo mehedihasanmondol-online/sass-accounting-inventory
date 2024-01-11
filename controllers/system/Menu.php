@@ -492,7 +492,7 @@ class Menu
             ),
             array(
                 "id" => 307,
-                "menu_name" => "Sale contract",
+                "menu_name" => "Sales contract",
                 "parent_id" => 95,
                 "link" => "invoice/sales_contract",
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
