@@ -6,6 +6,7 @@
  * Time: 9:37 AM
  */
 
+set_time_limit(0);
 require_once __DIR__.'/../../define.php';
 require_once PROJECT_ROOT."api/security.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
