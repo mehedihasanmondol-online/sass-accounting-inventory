@@ -1,6 +1,6 @@
 <?php
 
-    $uri = $_SERVER['REQUEST_URI'];
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
 
     if (strpos($uri, '/api/') === 0) {
         // This is likely an API call
