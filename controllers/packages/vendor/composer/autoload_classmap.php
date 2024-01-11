@@ -1660,6 +1660,7 @@ return array(
     'SaleInvoiceOption' => $baseDir . '/../app/document/document-type-options/invoice-types/SaleInvoiceOption.php',
     'SaleInvoiceOptionSwitch' => $baseDir . '/../app/document/document-type-options/invoice-types/switches/SaleInvoiceOptionSwitch.php',
     'SaleItem' => $baseDir . '/../app/invoice/sale/SaleItem.php',
+    'SaleMasterPI' => $baseDir . '/../app/invoice/sale/SaleMasterPI.php',
     'SaleMeta' => $baseDir . '/../interface/invoice/sale/SaleMeta.php',
     'SaleOrder' => $baseDir . '/../app/invoice/sale-order/SaleOrder.php',
     'SaleOrderItem' => $baseDir . '/../app/invoice/sale-order/SaleOrderItem.php',

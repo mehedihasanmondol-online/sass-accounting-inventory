@@ -487,7 +487,7 @@ altair_documents  = {
                     content_height = $document_card.find('.md-card-content').innerHeight(),
                     document_form_template_content = $document_form_template.html();
                     let context = {
-                        currency:$scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency,
+                        currency:$scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" ? '$' : $scope.root.currency,
                         current_date:$scope.current_date,
                         logged_user_type:$scope.root.logged_user_type,
                         software_info:Models.software_info($scope.root),
@@ -546,6 +546,13 @@ altair_documents  = {
 
                         });
                     }
+                    else if ($scope.document_sub_type === "master_pi" ){
+                        Object.assign(context,{
+                            terms_note:Models.software_setting_by_key("document_terms_and_condition",$rootScope).master_pi
+
+                        });
+                    }
+
 
 
 
@@ -566,7 +573,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" ||$scope.document_sub_type === "requisition" ||$scope.document_sub_type === "purchase"){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" ||$scope.document_sub_type === "requisition" ||$scope.document_sub_type === "purchase"){
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
@@ -717,7 +724,7 @@ altair_documents  = {
                 e.preventDefault();
                 altair_md.card_show_hide($document_card,insert_form,function () {
                     show_form(function () {
-                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "requisition"){
+                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" || $scope.document_sub_type === "requisition"){
 
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -859,7 +866,7 @@ altair_documents  = {
 
                         }
 
-                        if ($scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract'){
+                        if ($scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi'){
                             Models.ck_editor_init().init({
                                 element:"HeaderNoteCKEditor",
                                 onInit:function (instance) {
@@ -870,7 +877,7 @@ altair_documents  = {
 
                         }
 
-                        if ($scope.document_sub_type === 'sales_contract'){
+                        if ($scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi'){
                             Models.ck_editor_init().init({
                                 element:"TermsNoteCKEditor",
                                 onInit:function (instance) {
@@ -1568,7 +1575,7 @@ altair_documents  = {
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }
 
-                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "requisition" || $scope.doc_type === "manufacture"){
+                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" || $scope.document_sub_type === "requisition" || $scope.doc_type === "manufacture"){
                                                     setTimeout(function () {
                                                         invoice_calculation.calculation();
                                                     },500);
@@ -1688,7 +1695,7 @@ altair_documents  = {
                         data_list
                     };
 
-                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'requisition'){
+                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi' || $scope.document_sub_type === 'requisition'){
                         other.data.selling_price = this_service.find("[name='new_rate']").val();
                         other.data.purchase_price = 1;
                     }
@@ -2271,7 +2278,7 @@ altair_documents  = {
                 $scope.http = $http;
 
                 let item_create = false;
-                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'purchase'){
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi' || $scope.document_sub_type === 'purchase'){
                     item_create = true;
                 }
 
@@ -2343,7 +2350,7 @@ altair_documents  = {
                 $scope.http = $http;
 
                 let service_create = false;
-                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'purchase'){
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi' || $scope.document_sub_type === 'purchase'){
                     service_create = true;
                 }
 
@@ -3763,7 +3770,7 @@ altair_documents  = {
             document_data.total_transport_cost = Number(document_data.total_transport_cost);
             document_data.total_labor_cost = Number(document_data.total_labor_cost);
             document_data.adjustment_discount = Number(document_data.adjustment_discount);
-            document_data.currency = $scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency;
+            document_data.currency = $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" ? '$' : $scope.root.currency;
             document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
             document_data.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$scope.root);
             document_data.software_info = Models.software_info($scope.root);
@@ -3919,7 +3926,7 @@ altair_documents  = {
 
                             change_calculator.calculation();
                         }
-                        else if($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "requisition"){
+                        else if($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" || $scope.document_sub_type === "requisition"){
                             altair_documents.invoice_bill_form_requirement($scope,$http,true);
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -3938,7 +3945,7 @@ altair_documents  = {
                             altair_documents.requisition_form_requirement($scope,$http,true);
                         }
 
-                        if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract'  )){
+                        if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi'  )){
                             $('#lc').on('ifChecked', function(event){
                                 $(".lc-field").removeClass("uk-hidden");
                                 altair_uikit.reinitialize_grid_margin();
@@ -3955,7 +3962,7 @@ altair_documents  = {
 
                         }
 
-                        if ($scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract'){
+                        if ($scope.document_sub_type === 'quotation' || $scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi'){
                             Models.ck_editor_init().init({
                                 element:"HeaderNoteCKEditor",
                                 onInit:function (instance) {
@@ -3966,7 +3973,7 @@ altair_documents  = {
 
                         }
 
-                        if ($scope.document_sub_type === 'sales_contract'){
+                        if ($scope.document_sub_type === 'sales_contract' || $scope.document_sub_type === 'master_pi' ){
                             Models.ck_editor_init().init({
                                 element:"TermsNoteCKEditor",
                                 onInit:function (instance) {
@@ -4536,12 +4543,12 @@ altair_documents  = {
                     data.receiver_contact_person = '';
                     data.receiver_mobile_number = '';
                 }
-                data.currency = $scope.document_sub_type === "sales_contract" ? '$' : $scope.root.currency;
+                data.currency = $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" ? '$' : $scope.root.currency;
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.public_view = $scope.public_view;
                 data.software_info = Models.software_info($scope.root);
                 data.logged_user_id = Models.logged_user_id($scope.root);
-                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract"){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi"){
                     data.share_url = Models.site_protocol($scope.root) + "://" + Models.main_domain($scope.root) + "/"+$scope.doc_type +"/"+$scope.document_sub_type+"/"+data.member_id+"/1";
                     data.share_title = data.document_type_option_name + " | "+data.member_id + " at "+data.document_time;
 

@@ -278,6 +278,10 @@ class SaleDraftClone
                 if ($document_instance->type_option == '67') {
                     $_REQUEST['note'] = " Reference: Sales contract #".$document_instance->member_id;
                 }
+                else if ($document_instance->type_option == '68') {
+                    $_REQUEST['note'] = " Reference: Proforma invoice #".$document_instance->member_id;
+                }
+
 
 
 
@@ -286,13 +290,13 @@ class SaleDraftClone
                     $debugger_instance->merge_issues_from_other($sale_save);
                 }
                 else{
-                    if ($document_instance->type_option == '67') {
+                    if ($document_instance->type_option == '67' || $document_instance->type_option == '68') {
                         $this->assistant->crud->modifier("invoice_draft_sales","note = CONCAT(note, '\n ', '"." Invoice #".$sale_instance->member_id."') where  document_id = :document_id",array(
                             ":document_id" => $this->document_id
                         ));
                     }
 
-                    if ($document_instance->type_option != '67') {
+                    if ($document_instance->type_option != '67' && $document_instance->type_option != '68') {
                         $sale_draft_instance = new SaleDraft($this->assistant->crud->connection);
                         $delete = $sale_draft_instance->delete($this->document_id);
                         if (!$delete->status) {

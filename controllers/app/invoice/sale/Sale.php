@@ -38,6 +38,7 @@ class Sale
     public $doctor_institute = "";
     public $settings;
     public $manufacture = 0;
+    public $draft_mode = 0;
     public $net_payable_amount_if_overdue = 0;
 
     public $services = array();
@@ -1277,7 +1278,7 @@ class Sale
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
 
         foreach ($this->items as $index => $item){
-            if ($this->conversion_rate > 0){
+            if ($this->conversion_rate > 0 and !$this->draft_mode){
                 $this->items[$index]['rate'] *= $this->conversion_rate;
 
                 $item['rate'] *= $this->items[$index]['rate'];
@@ -1567,6 +1568,7 @@ class Sale
         $this->drop_shipping_purchase_id = $_REQUEST['drop_shipping_purchase_id'] ?? $this->drop_shipping_purchase_id;
         $this->shipment_id = $_REQUEST['shipment_id'] ?? $this->shipment_id;
         $this->terms_note = $_REQUEST['terms_note'] ?? $this->terms_note;
+        $this->draft_mode = $_REQUEST['draft_mode'] ?? 0;
         $this->conversion_rate = $_REQUEST['conversion_rate'] ?? $this->conversion_rate;
         $this->conversion_rate = empty($this->conversion_rate) ? 0 : $this->conversion_rate;
 
@@ -1607,7 +1609,7 @@ class Sale
         }
 
 
-        if ($this->conversion_rate){
+        if ($this->conversion_rate > 0 and !$this->draft_mode){
             $this->total_transport_cost *= $this->conversion_rate;
             $this->total_labor_cost *= $this->conversion_rate;
 

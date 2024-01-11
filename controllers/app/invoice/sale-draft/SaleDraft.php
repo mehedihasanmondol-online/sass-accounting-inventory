@@ -65,6 +65,16 @@ class SaleDraft extends Sale
             $sql .= ' and  documents.type_option = :type_option  ';
             $data[':type_option'] = 46;
         }
+        elseif ($this->document_type_option_id == 67){
+            $sql .= ' and  documents.type_option = :type_option  ';
+            $data[':type_option'] = 67;
+        }
+        elseif ($this->document_type_option_id == 68){
+            $sql .= ' and  documents.type_option = :type_option  ';
+            $data[':type_option'] = 68;
+        }
+
+
         else{
             $sql .= ' and  documents.type_option != :type_option  ';
             $data[':type_option'] = 46;

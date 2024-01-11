@@ -119,6 +119,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/draft-sale-bill.html',
                                             add_button:true,
                                         },
+                                        {
+                                            type: "invoice",
+                                            option:"master_pi",
+                                            resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                            add_button:true,
+                                        },
+
 
 
                                         {
@@ -522,7 +529,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         $scope.default_document_sub_type = url_document_sub_type;
                                     }
 
-                                    if ($scope.default_document_sub_type === "quotation" || $scope.default_document_sub_type === "sales_contract"){
+                                    if ($scope.default_document_sub_type === "quotation" || $scope.default_document_sub_type === "sales_contract" || $scope.default_document_sub_type === "master_pi"){
                                         $scope.quotation_mode = 1;
                                     }
 
@@ -1083,7 +1090,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         if ($scope.document_sub_type){
                                             /// add cash sales invoice
-                                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract"  || $scope.document_sub_type === "requisition" ){
+                                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi"  || $scope.document_sub_type === "requisition" ){
                                                 let logged_user_type = Models.logged_user_type($rootScope);
                                                 let worker_id = null;
                                                 /// check then new customer / vendor data saved
@@ -1171,6 +1178,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             other.data.contract_mode = 1;
                                                             other.data.terms_note = TermsNoteCKEditor.getData();
                                                         }
+                                                        else if ($scope.document_sub_type === "master_pi"){
+                                                            // other.data.contract_mode = 1;
+                                                            other.data.master_pi_mode = 1;
+                                                            other.data.terms_note = TermsNoteCKEditor.getData();
+                                                        }
+
 
                                                     }
 
@@ -1818,7 +1831,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                             /// edit cash sales draft
-                                            else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
+                                            else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
                                                 let edit_data = $('#document_edit_form').data();
                                                 let document_id = edit_data.document_id;
                                                 let logged_user_type = Models.logged_user_type($rootScope);
@@ -1892,6 +1905,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             other.data.contract_mode = 1;
                                                             other.data.terms_note = TermsNoteCKEditor.getData();
                                                         }
+                                                        else if ($scope.document_sub_type === "master_pi"){
+                                                            // other.data.contract_mode = 1;
+                                                            other.data.master_pi_mode = 1;
+                                                            other.data.terms_note = TermsNoteCKEditor.getData();
+                                                        }
+
 
                                                     }
 

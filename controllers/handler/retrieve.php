@@ -1038,6 +1038,16 @@
                             )
                             ,$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "invoice" and $document_type_option == "master_pi"){
+                        $request_instance = new SaleMasterPI();
+                        $result = $request_instance->get_list(
+                            array("document_id"=>$document_id,
+                                "search_keyword" => $keyword,
+                                "receiver_id" => $query_data['receiver_id'] ?? '',
+                            )
+                            ,$limit,$skip)->conclusion();
+                    }
+
 
 
                     elseif ($document_type == "invoice" and $document_type_option == "return"){
@@ -2075,6 +2085,11 @@
                 $request_instance = new SaleContract();
                 $result = $request_instance->get_draft_document($document_id);
             }
+            elseif ($document_type_option == "master_pi" and $document_type == "invoice"){
+                $request_instance = new SaleMasterPI();
+                $result = $request_instance->get_draft_document($document_id);
+            }
+
 
 
 

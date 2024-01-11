@@ -2105,6 +2105,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleInvoiceOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/SaleInvoiceOption.php',
         'SaleInvoiceOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/SaleInvoiceOptionSwitch.php',
         'SaleItem' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleItem.php',
+        'SaleMasterPI' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleMasterPI.php',
         'SaleMeta' => __DIR__ . '/../..' . '/../interface/invoice/sale/SaleMeta.php',
         'SaleOrder' => __DIR__ . '/../..' . '/../app/invoice/sale-order/SaleOrder.php',
         'SaleOrderItem' => __DIR__ . '/../..' . '/../app/invoice/sale-order/SaleOrderItem.php',

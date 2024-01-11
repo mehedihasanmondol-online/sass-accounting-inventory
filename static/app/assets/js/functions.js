@@ -3443,8 +3443,10 @@ Models.ck_editor_init = function (size = "small") {
             this.script_load(function () {
                 Object.assign(default_options,options);
 
+                let i = 0;
                 let sr_interval = setInterval(function () {
                     if (CKEDITOR !== undefined){
+                        clearInterval(sr_interval);
                         // assign editor
                         CKEDITOR.referral_link = default_options.referral_link;
                         CKEDITOR.anchor = default_options.anchor;
@@ -3457,6 +3459,12 @@ Models.ck_editor_init = function (size = "small") {
                             default_options.onChange(instance);
                         });
 
+
+                    }
+                    i++;
+
+
+                    if (i > 15){
                         clearInterval(sr_interval);
                     }
                 },500);

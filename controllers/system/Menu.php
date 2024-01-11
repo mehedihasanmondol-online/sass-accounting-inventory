@@ -504,6 +504,20 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 308,
+                "menu_name" => "Proforma",
+                "parent_id" => 95,
+                "link" => "invoice/master_pi",
+                "icon" => "<i class='material-icons'>add_to_queue</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
 
 

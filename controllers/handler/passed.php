@@ -440,12 +440,18 @@
         }
 
         function add_quotation(){
-            if (!isset($_REQUEST['contract_mode'])){
-                $request_instance = new SaleQuotation();
+            $_REQUEST['draft_mode'] = 1;
+            if (isset($_REQUEST['contract_mode'])){
+                $request_instance = new SaleContract();
                 return $request_instance->add()->conclusion();
             }
+            elseif (isset($_REQUEST['master_pi_mode'])){
+                $request_instance = new SaleMasterPI();
+                return $request_instance->add()->conclusion();
+            }
+
             else{
-                $request_instance = new SaleContract();
+                $request_instance = new SaleQuotation();
                 return $request_instance->add()->conclusion();
             }
 
