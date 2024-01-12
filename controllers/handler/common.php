@@ -454,7 +454,7 @@ class common extends Connection
 //                    echo "<pre>".$update_query;
                     if ($update_query){
                         try{
-                            (new ExecutionPrintAssistant())->print_line("START TRANSACTION; ".$update_query." COMMIT;");
+                            (new ExecutionPrintAssistant())->print_array("START TRANSACTION; ".$update_query." COMMIT;");
                             set_time_limit(0);
                             ini_set('memory_limit', '-1');
                             $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
