@@ -89,6 +89,8 @@ class common extends Connection
                 ),
             );
             $requirement = array_merge($requirement,$materials);
+
+            (new ExecutionPrintAssistant())->print_array($requirement);
             $latest_connection = $old_connection = null;
             if ($materials){
                 // check material is valid
@@ -452,6 +454,7 @@ class common extends Connection
 //                    echo "<pre>".$update_query;
                     if ($update_query){
                         try{
+                            (new ExecutionPrintAssistant())->print_line($update_query);
                             $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
                             $update_status = $old_connection->exec("START TRANSACTION; ".$update_query." COMMIT;");
 
