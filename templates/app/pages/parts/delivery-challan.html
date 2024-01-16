@@ -224,12 +224,13 @@
                     </tr>
 
                     {{#if ../software_info.item_warranty}}
-                        {{#if warranty_switch}}
-                        <tr>
-                            <td colspan="15">Serial: {{warranty_serial_name}} </td>
-                        </tr>
+                    {{#ifCond warranty_switch '==' '1'}}
 
-                        {{/if}}
+                    <tr>
+                        <td colspan="15">Serial: {{warranty_serial_name}} </td>
+                    </tr>
+
+                    {{/ifCond}}
                     {{/if}}
 
                     {{/each}}

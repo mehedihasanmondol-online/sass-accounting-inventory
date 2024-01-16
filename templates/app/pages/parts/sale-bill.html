@@ -860,12 +860,13 @@
                         </tr>
                         {{#ifCond ../document_type '==' '2'}}
                             {{#if ../software_info.item_warranty}}
-                            {{#if warranty_switch}}
+                            {{#ifCond warranty_switch '==' '1'}}
+
                             <tr>
                                 <td colspan="15">Serial: {{warranty_serial_name}} </td>
                             </tr>
 
-                            {{/if}}
+                            {{/ifCond}}
                             {{/if}}
                         {{/ifCond}}
 
