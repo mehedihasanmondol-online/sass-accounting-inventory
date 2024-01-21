@@ -611,6 +611,7 @@ class Document
             "branch_name" => "",
             "branch_address" => "",
             "branch_banner_switch" => 0,
+            "branch_footer_banner_switch" => 0,
 
         );
 
@@ -654,6 +655,7 @@ class Document
             $data = array_merge($data,(new Branch($this->assistant->crud->connection))->branch_document_data($branch_id));
         }
         $data['branch_banner_switch'] = intval($data['branch_banner_switch']);
+        $data['branch_footer_banner_switch'] = intval($data['branch_footer_banner_switch']);
         return $data;
 
     }

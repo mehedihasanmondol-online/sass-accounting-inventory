@@ -473,6 +473,7 @@
 
         </div>
 
+
         {{#if public_view}}
         {{else}}
         {{#if customization}}
@@ -2702,6 +2703,15 @@
 
 
         </div>
+
+        {{#if branch_footer_banner_switch}}
+        {{#if footer_banner_image}}
+        <div class="document_banner_header footer_banner md-bg-blue-grey-500">
+            <img src="{{footer_banner_image}}" alt="" />
+        </div>
+        {{/if}}
+        {{/if}}
+
     </div>
 </script>
 

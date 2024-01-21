@@ -4547,6 +4547,11 @@ altair_documents  = {
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.public_view = $scope.public_view;
                 data.software_info = Models.software_info($scope.root);
+
+                if (!data.software_info.invoice_optional_inputs.footer_banner){
+                    data.branch_footer_banner_switch = 0;
+                }
+
                 data.logged_user_id = Models.logged_user_id($scope.root);
                 if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "quotation" || $scope.document_sub_type === "sales_contract" || $scope.document_sub_type === "master_pi"){
                     data.share_url = Models.site_protocol($scope.root) + "://" + Models.main_domain($scope.root) + "/"+$scope.doc_type +"/"+$scope.document_sub_type+"/"+data.member_id+"/1";

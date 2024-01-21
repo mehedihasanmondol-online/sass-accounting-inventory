@@ -121,10 +121,12 @@ class BranchListWithGeoView extends BranchListView {
 
 class BranchDocumentView extends Branch {
     public $banner_image = "branches.banner as banner_image";
+    public $footer_banner_image = "branches.footer_banner as footer_banner_image";
     public function __construct()
     {
        $this->name = "branches.name as branch_name";
        $this->banner_switch = "branches.banner_switch as branch_banner_switch";
+       $this->footer_banner_switch = "branches.footer_banner_switch as branch_footer_banner_switch";
        $this->address = "branches.address as branch_address";
 
     }
