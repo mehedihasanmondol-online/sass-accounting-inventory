@@ -56,7 +56,7 @@ class Setting
     public $doctor_and_patient = 0;
     public $distribution = 0;
     public $user_location_activity = 0;
-    public $external_storage = 1;
+    public $external_storage = 0;
 
     public $service = array();
     public $pos_print_view = array();
@@ -134,6 +134,7 @@ class Setting
             "customer_id_show" => 0,
             "customer_contact_show" => 1,
             "discount_control" => 0,
+            "footer_banner" => 0,
         );
 
         $this->recaptcha = array(

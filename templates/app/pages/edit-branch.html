@@ -16,6 +16,7 @@
                                 <input class="profile-dropify" type="file" name="logo" data-default-file="((branch.logo))">
                             </div>
                         </div>
+
                         <div class="user_heading_content">
 
                         </div>
@@ -41,6 +42,17 @@
                             <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Banner Width <span class="width">842px</span> & </p>
                             <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height">105px</span></p>
                         </div>
+
+
+                        <div ng-if="basic_info.software_info.invoice_optional_inputs.footer_banner">
+                            <label >Footer banner</label>
+                            <!-- company footer banner -->
+                            <div class="company-footer-banner">
+                                <input class="footer-banner-dropify" type="file" data-height="105" name="footer_banner" data-default-file="((branch.footer_banner))">
+                            </div>
+                        </div>
+
+
                         <ul id="user_edit_tabs" class="uk-tab" data-uk-tab="{connect:'#user_edit_tabs_content'}">
                             <li class="uk-active"></li>
                         </ul>
@@ -174,6 +186,12 @@
                             <input ng-if="!branch.banner_switch" type="checkbox" data-switchery id="banner_switch" name="banner_switch" value="1">
                             <label for="banner_switch" class="inline-label">Banner switch</label>
                         </div>
+                        <div class="uk-form-row"  ng-if="basic_info.software_info.invoice_optional_inputs.footer_banner">
+                            <input ng-if="branch.footer_banner_switch" type="checkbox" checked data-switchery id="footer_banner_switch" name="footer_banner_switch" value="1">
+                            <input ng-if="!branch.footer_banner_switch" type="checkbox" data-switchery id="footer_banner_switch" name="footer_banner_switch" value="1">
+                            <label for="footer_banner_switch" class="inline-label">Footer Banner switch</label>
+                        </div>
+                        
 
                         <div class="institute-device-schedule" ng-if="payroll">
 

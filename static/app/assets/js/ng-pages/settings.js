@@ -579,6 +579,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let customer_id_show = 0;
                                     let customer_contact_show = 0;
                                     let discount_control = 0;
+                                    let footer_banner = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -635,6 +636,9 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         discount_control = 1;
                                     }
 
+                                    if (this_form.find("input#footer_banner").prop("checked")){
+                                        footer_banner = 1;
+                                    }
 
                                     if (this_form.find("input#vat_type_invoice").prop("checked")){
                                         vat_type = 'invoice';
@@ -658,6 +662,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                         customer_total_due_print:customer_total_due_print,
                                         customer_id_show:customer_id_show,
                                         customer_contact_show:customer_contact_show,
+                                        footer_banner:footer_banner,
                                         discount_control:discount_control
                                     };
 

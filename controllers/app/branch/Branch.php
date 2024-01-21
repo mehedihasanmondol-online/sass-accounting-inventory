@@ -105,6 +105,7 @@ class Branch
         }
         else{
             $this->banner_switch = intval($this->banner_switch);
+            $this->footer_banner_switch = intval($this->footer_banner_switch);
             $this->map_switch = intval($this->map_switch);
         }
 
@@ -785,7 +786,18 @@ class Branch
         else{
             $debugger->merge_issues_from_other($upload_banner_image);
         }
-        
+
+        //upload footer footer_banner image
+        $upload_footer_banner_image = $file_instance->image_uploader("footer_banner",$this->type."footer_banner",$default_image_switch ? 'long_footer_banner' : '');
+        if ($upload_footer_banner_image->status){
+            $upload_data = $upload_footer_banner_image->data;
+            $this->footer_banner = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_footer_banner_image);
+        }
+
+
 
         if (!$debugger->issue_found()){
             $debugger->status = 1;
@@ -823,9 +835,11 @@ class Branch
         $this->contact_email_2_switch = 0;
         $this->active = 0;
         $this->banner_switch = 0;
+        $this->footer_banner_switch = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->map_switch = $_REQUEST['map_switch'] ?? $this->map_switch;
         $this->banner_switch = $_REQUEST['banner_switch'] ?? $this->banner_switch;
+        $this->footer_banner_switch = $_REQUEST['footer_banner_switch'] ?? $this->footer_banner_switch;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->address = $_REQUEST['address'] ?? $this->address;
         $this->latitude = $_REQUEST['latitude'] ?? $this->latitude;

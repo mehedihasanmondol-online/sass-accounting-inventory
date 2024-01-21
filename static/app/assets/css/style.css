@@ -2264,3 +2264,11 @@ body {
 	text-overflow: ellipsis;
 	width: 90%;
 }
+
+.company-footer-banner {
+	margin-24px: ;
+	margin: 0 -32px;
+}
+.company-footer-banner .banner img {
+	height: 105px;
+}

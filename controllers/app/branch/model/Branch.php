@@ -22,6 +22,7 @@ trait BranchTrait{
     public $since = "";
     public $number_of_employee = "";
     public $banner = "";
+    public $footer_banner = "";
     public $logo = "";
     public $time = "";
     public $active = "";
@@ -31,6 +32,7 @@ trait BranchTrait{
     public $incharge_person = "";
     public $type = "";
     public $banner_switch = "";
+    public $footer_banner_switch = "";
     public $map_switch = "";
     public $latitude = "";
     public $longitude = "";
@@ -71,9 +73,11 @@ class BranchView extends Branch {
        $this->address = "branches.address";
        $this->contact_number = "branches.contact_number";
        $this->banner = "branches.banner";
+       $this->footer_banner = "branches.footer_banner";
        $this->logo = "branches.logo";
        $this->active = "branches.active";
        $this->banner_switch = "branches.banner_switch";
+       $this->footer_banner_switch = "branches.footer_banner_switch";
        $this->type = "branches.type";
        $this->map_switch = "branches.map_switch";
        $this->longitude = "branches.longitude";

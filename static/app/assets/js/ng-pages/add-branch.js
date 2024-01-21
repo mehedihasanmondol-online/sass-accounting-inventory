@@ -147,7 +147,11 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
                                 'error':   'Ooops'
                             }
                         },".profile-dropify");
-
+                        Models.dropify({
+                            messages: {
+                                'default': 'Upload footer banner',
+                            }
+                        },".footer-banner-dropify");
                         let tag_options = {
                             class_name: ".country-tag-chooser",
                             type: "country"

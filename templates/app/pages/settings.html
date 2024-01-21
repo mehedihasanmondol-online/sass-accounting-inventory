@@ -462,18 +462,12 @@
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.discount_control == 0" data-switchery id="discount_control" name="discount_control" value="1">
                                         <label for="discount_control" class="inline-label">Discount control</label>
                                     </div>
-
-
-
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.footer_banner == 1" checked data-switchery id="footer_banner" name="footer_banner" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.footer_banner == 0" data-switchery id="footer_banner" name="footer_banner" value="1">
+                                        <label for="footer_banner" class="inline-label">Footer banner</label>
+                                    </div>
                                     
-                                    
-                                    
-
-                                    
-                                    
-
-
-
 
 
                                     <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>

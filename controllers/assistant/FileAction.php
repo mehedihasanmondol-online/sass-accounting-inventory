@@ -16,6 +16,7 @@ class FileAction
             "logo" => "static/app/assets/img/default/logo.png",
             "banner" => "static/app/assets/img/default/banner.png",
             "long_banner" => "static/app/assets/img/default/banner-long.jpg",
+            "long_footer_banner" => "static/app/assets/img/default/banner-long.jpg",
             "challan" => "static/app/assets/img/default/challan.png",
             "no_image" => "static/app/assets/img/default/no-image.png",
             "question" => "static/app/assets/img/default/question.jpg",
