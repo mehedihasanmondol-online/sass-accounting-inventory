@@ -811,7 +811,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
             before_image:$scope.item.image,
             default_unit_id:$scope.item.default_unit_id,
             edit:true,
-            promotion_status:$scope.item.promotion_status,
+            promotion_status:$("#promotion_active").prop("checked") ? 1 : 0,
         };
 
         if ($scope.ecommerce){
