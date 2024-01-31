@@ -1130,6 +1130,11 @@
                         $request_instance = new Transfer();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "transfer" and $document_type_option == "stock-requisition"){
+                        $request_instance = new StockRequisition();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "bill" and $document_type_option == "receive"){
                         $request_instance = new Receive();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -2147,6 +2152,12 @@
                 $request_instance = new Transfer();
                 $result = $request_instance->get_transfer_document($document_id);
             }
+            elseif ($document_type_option == "stock-requisition" and $document_type == "transfer"){
+
+                $request_instance = new StockRequisition();
+                $result = $request_instance->get_transfer_document($document_id);
+            }
+
             elseif ($document_type_option == "receive" and $document_type == "bill"){
 
                 $request_instance = new Receive();

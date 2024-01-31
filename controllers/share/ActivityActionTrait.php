@@ -17,13 +17,14 @@ trait ActivityActionTrait
             "edit" => "edited",
             "check" => "checked",
             "receive" => "received",
+            "confirm" => "confirmed",
             "process_status" => "process status added",
         );
+
         $activity_instance = new Activity($this->assistant->crud->connection);
         $document_instance = new Document($this->assistant->crud->connection);
         $type_option_info = $document_instance->document_type_option_info($this->document_type_id,$this->document_type_option_id);
         $document_instance->update_properties($document_id);
-
 
         if (!$document_instance->member_id){
             throw new Exception("Document member id not found for activity record");

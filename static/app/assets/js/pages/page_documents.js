@@ -516,7 +516,7 @@ altair_documents  = {
                         });
 
                     }
-                    else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage"  || $scope.document_sub_type === "contra" || $scope.document_sub_type === "earning-transfer" || $scope.doc_type === "requisition"){
+                    else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "stock-requisition" || $scope.document_sub_type === "damage"  || $scope.document_sub_type === "contra" || $scope.document_sub_type === "earning-transfer" || $scope.doc_type === "requisition"){
                         Object.assign(context,{
                             branch_id: Models.logged_branch_id($rootScope),
 
@@ -607,9 +607,8 @@ altair_documents  = {
                     altair_documents.distribution_requisition_form_requirement($scope,$http,true);
 
                 }
-                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.document_sub_type === "contra"){
+                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "stock-requisition" || $scope.document_sub_type === "damage" || $scope.document_sub_type === "contra"){
                     //
-
                     altair_documents.requisition_form_requirement($scope,$http,false,{
                         OnToBranchChange:function (value,instance) {
                             if ($scope.document_sub_type === 'contra'){
@@ -633,7 +632,8 @@ altair_documents  = {
 
 
                             }
-                        }
+                        },
+                        stock_required: $scope.document_sub_type !== 'stock-requisition'
                     });
 
                 }
@@ -1022,7 +1022,8 @@ altair_documents  = {
         let default_options = {
             OnToBranchChange:function () {
 
-            }
+            },
+            stock_required:true
         };
 
         Object.assign(default_options,options);
@@ -1054,7 +1055,7 @@ altair_documents  = {
         });
 
 
-        altair_documents.append_required_stock_service($http,$scope,edit);
+        altair_documents.append_required_stock_service($http,$scope,edit,default_options.stock_required);
         if (edit){
             let last_item = $(".service-item:nth-last-of-type(1)");
             last_item.prev("hr").remove();
@@ -1065,7 +1066,7 @@ altair_documents  = {
             e.stopImmediatePropagation();
             e.preventDefault();
             // append service to transfer form
-            altair_documents.append_required_stock_service($http,$scope,edit);
+            altair_documents.append_required_stock_service($http,$scope,edit,default_options.stock_required);
 
         });
 
@@ -3476,7 +3477,7 @@ altair_documents  = {
     },
     
 
-    append_required_stock_service: function($http,$scope,edit=false) {
+    append_required_stock_service: function($http,$scope,edit=false,stock_required=true) {
         $rootScope = $scope.root;
         let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$scope.root);
         let size_switch = item_additional_fields.size.active;
@@ -3590,7 +3591,7 @@ altair_documents  = {
             key_name:'branch_item',
             document_type:$scope.doc_type,
             dropDownAnimation:true,
-            stock_required:true,
+            stock_required:stock_required,
             onChange:function (value,instance) {
                 let list = Models.get_list_from_selectize(instance);
                 // filter this item info
@@ -3874,7 +3875,7 @@ altair_documents  = {
 
                         //// don't joint above condition
 
-                        if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'transfer'){
+                        if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'transfer' || $scope.document_sub_type === 'stock-requisition'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
                                 element:".coordinator-selectize",
@@ -5801,6 +5802,78 @@ altair_documents  = {
                     })
 
                 }
+                else if ($scope.document_sub_type === 'stock-requisition' ){
+                    $(window).resize(function () {
+                        info_helper_width();
+                    });
+                    $(".report-view-type button").click(function (e) {
+                        let type = $(this).attr("data-type");
+                        if (type === "summary"){
+                            $(".details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view").addClass("uk-hidden");
+                        }
+                        else{
+                            $(".details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view").removeClass("uk-hidden");
+                        }
+                    });
+
+                    if (Models.software_setting_by_key("item_warranty",$scope.root)){
+                        Models.tags_maker(".labels",{
+                            plugins: {
+                                'remove_button': {
+                                    label: ''
+                                }
+                            },
+                            placeholder:"Serials",
+
+                        });
+                    }
+
+
+                    Models.init_requirement();
+
+                    $("#page_content").on("click",".save-all-button,.cancel-button",function (e) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        let document_info = $document_preview.data();
+                        let status = 0;
+                        if ($(this).hasClass("save-all-button")){
+                            status = 1;
+                        }
+                        let other = {
+                            form_name:".save-all-form",
+                            data:{
+                                status:status,
+                                document_type:$scope.doc_type,
+                                type_option:$scope.document_sub_type,
+                                document_id:document_info.document_id
+                            }
+
+                        };
+
+
+                        Models.request_sender($http,"update","stock_requisition_confirmation",function (response) {
+                            // console.log(response);
+                            if (response.status){
+                                let document_id = document_info.document_id;
+                                altair_documents.open_document($http,$scope,document_id);
+                                if (response.receive_status !== undefined){
+                                    let color_class = Models.receive_status_class(response.receive_status);
+                                    let status_name = Models.get_receive_status($scope.root,response.receive_status);
+                                    let status_element = $("[data-document-id="+document_id+"]").find(".receive-status");
+                                    Models.remove_badge_class(status_element);
+                                    status_element.addClass(color_class).text(status_name);
+
+
+                                }
+                                /// update stock by last stock updates from response data
+                                // Models.update_stocks($scope.root,response.stock_updates);
+
+                            }
+                        },[],other);
+                    })
+
+                }
+
 
 
                 /// payments record view

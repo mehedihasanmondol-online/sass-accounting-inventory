@@ -381,6 +381,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             add_button:true,
                                         },
                                         {
+                                            type: "transfer",
+                                            option:"stock-requisition",
+                                            resource_url:'templates/app/pages/parts/stock-requisition-bill.html',
+                                            add_button:true,
+                                        },
+
+                                        {
                                             type: "manufacture",
                                             option:"raw_to_finish_goods",
                                             resource_url:'templates/app/pages/parts/manufacture.html',
@@ -1625,6 +1632,39 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 }
 
                                             }
+                                            // end transfer bill condition
+                                            else if($scope.document_sub_type === "stock-requisition"){
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                };
+                                                if (!document_save_process) {
+                                                    document_save_process = 1;
+                                                    Models.request_sender($http,"post","add_stock_requisition",function (data) {
+                                                        document_save_process = 0;
+                                                        if (data.status){
+                                                            $scope.initial_current_date = moment().format("YYYY-MM-DD");
+
+                                                            let new_document_data = data.data;
+                                                            $scope.rows.unshift(new_document_data);
+                                                            $timeout(function () {
+                                                                if (button_name === "save"){
+                                                                    altair_documents.open_document($http,$scope);
+                                                                }
+                                                                else{
+                                                                    $("#document_add").click();
+                                                                }
+
+                                                            });
+                                                            /// update stock by last stock updates from response data
+                                                            // Models.update_stocks($rootScope,data.stock_updates);
+                                                        }
+
+                                                    },[],other);
+
+                                                }
+
+                                            }
+
 
                                             else if($scope.doc_type === "receipt"){
                                                 let other = {

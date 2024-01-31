@@ -36,6 +36,7 @@ class Activity
             "check" => "check",
             "process_status" => "playlist_add_check",
             "receive" => "assignment_turned_in",
+            "confirm" => "check",
         );
 
         return $icon_list[$action] ?? 'info';

@@ -526,6 +526,11 @@
             $request_instance = new Transfer();
             return $request_instance->add()->conclusion();
         }
+        function add_stock_requisition(){
+            $request_instance = new StockRequisition();
+            return $request_instance->add()->conclusion();
+        }
+
 
         function add_earning_transfer(){
             $request_instance = new EarningTransfer();
