@@ -1013,11 +1013,22 @@ class Item
         if ($this->item_additional_fields['batch']['active']){
             $join_sql .= "
             left join document_base_stocks on document_base_stocks.branch_item_id = branch_items.branch_item_id 
-            left join item_batches on item_batches.id = document_base_stocks.batch 
+            
             ";
             if ($this->item_additional_fields['size']['active'] and $this->manufacture){
                 $join_sql .= " and combined_additional_stocks.combined_stock_id = document_base_stocks.additional_stock_id ";
             }
+            elseif ($this->manufacture){
+                $join_sql .= " and branch_item_inventory_types.branch_item_inventory_type_id = document_base_stocks.additional_stock_id ";
+
+            }
+            elseif ($this->item_additional_fields['size']['active']){
+                $join_sql .= " and branch_item_sizes.branch_item_size_id = document_base_stocks.additional_stock_id ";
+
+            }
+
+            $join_sql .= " left join item_batches on item_batches.id = document_base_stocks.batch ";
+
 
             $batch_columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBatchStockValueView());
 
