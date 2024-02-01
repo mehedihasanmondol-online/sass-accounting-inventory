@@ -589,7 +589,9 @@ class other{
             "shipments","shipment_items",
             "lc_shipments","lc_shipment_items",
 
-            "salaries","salary_items","salary_sheets","attendance","attendance_logs","applications","application_users","manual_attendance","manual_attendance_requests"
+            "salaries","salary_items","salary_sheets","attendance","attendance_logs","applications","application_users","manual_attendance","manual_attendance_requests",
+
+            "stock_requisitions","stock_requisition_challans_in","stock_requisition_challan_in_items","stock_requisition_challan_in_item_warranty_serials","stock_requisition_items","stock_requisition_item_warranty_serials"
 
 
         );

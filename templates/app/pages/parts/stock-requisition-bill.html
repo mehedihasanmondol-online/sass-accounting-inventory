@@ -143,7 +143,15 @@
                 <div class="uk-width-medium-2-10 info-buttons uk-text-center">
                     <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
                         <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
+                        {{#if confirmation}}
+                            {{#if delivery_status}}
+                            {{else}}
+                            <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="delivery">Delivery</button>
+                            {{/if}}
+                        {{else}}
                         <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
+                        {{/if}}
+
 
 
                     </div>
@@ -260,8 +268,33 @@
                             <div class="line-form" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
                                 <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
                                     <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
+                                    <input type="hidden" name="unit_id[]" value="{{unit_id}}">
                                     <input type="hidden" name="id[]" value="{{id}}">
 
+                                    {{#if ../confirmation}}
+                                    <tr class="">
+                                        <td class="quantity-selector-area">
+                                            <div class="uk-grid" data-uk-grid-margin="">
+
+                                                {{#if serial_field}}
+                                                <div class="uk-width-medium-1-1 warranty-serials-field-area" data-uk-tooltip="" title="Serials">
+                                                    <input class="labels" type="text" name="warranty_serial[]"/>
+                                                    <input name="quantity[]" type="hidden" value="1" class="md-input">
+                                                </div>
+
+                                                {{else}}
+                                                <div class="uk-margin-top uk-width-medium-3-10">
+                                                    <label>Enter delivery quantity</label>
+                                                    <input name="quantity[]" type="tel" value="{{selected_unit_adjustable_quantity}}" class="md-input">
+                                                </div>
+                                                {{/if}}
+                                            </div>
+
+
+                                        </td>
+                                    </tr>
+
+                                    {{else}}
                                     <tr class="">
                                         <td class="quantity-selector-area">
                                             <div class="uk-grid" data-uk-grid-margin="">
@@ -283,6 +316,8 @@
 
                                         </td>
                                     </tr>
+                                    {{/if}}
+
                                 </table>
                             </div>
 

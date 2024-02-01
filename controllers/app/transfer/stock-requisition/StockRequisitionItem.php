@@ -82,9 +82,12 @@ class StockRequisitionItem
         if ($setting_instance->item_warranty){
             $items_serials = (new StockRequisitionItemWarrantySerial($this->assistant->crud->connection))->get_multiple_bill_stock_requisition_item_warranty_serials($document_item_row_ids);
 
-
         }
+
         $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
         foreach ($result as $index => $item){
             $StockRequisition_document_item = new \App\StockRequisitionItem\Model\StockRequisitionItemDocumentView();
@@ -94,13 +97,25 @@ class StockRequisitionItem
             $StockRequisition_document_item->flat_quantity = $this->assistant->number->amount($StockRequisition_document_item->flat_quantity);
             $StockRequisition_document_item->quantity = $this->assistant->number->amount($StockRequisition_document_item->quantity);
             $StockRequisition_document_item->delivered_quantity = $this->assistant->number->amount($StockRequisition_document_item->delivered_quantity);
+            $StockRequisition_document_item->confirmed_quantity = $this->assistant->number->amount($StockRequisition_document_item->confirmed_quantity);
 
             $StockRequisition_document_item->rate = $this->assistant->number->amount($StockRequisition_document_item->rate,2);
             $StockRequisition_document_item->line_total = $this->assistant->number->amount($StockRequisition_document_item->line_total,2);
             $StockRequisition_document_item->grand_line_total = $this->assistant->number->amount($StockRequisition_document_item->grand_line_total,2);
             $StockRequisition_document_item->storage_rate = $this->assistant->number->amount($StockRequisition_document_item->storage_rate,2);
 
+
+
             $StockRequisition_item_custom_view = new \App\StockRequisitionItem\Model\StockRequisitionItemPropertyView();
+
+            //// flat quantities value will be an copy by selected unit
+            $StockRequisition_item_custom_view->adjustable_quantity = $StockRequisition_document_item->confirmed_quantity - $StockRequisition_document_item->delivered_quantity ;
+            $StockRequisition_item_custom_view->selected_unit_adjustable_quantity = $unit_instance->item_unit_quantity($StockRequisition_item_custom_view->adjustable_quantity,$StockRequisition_document_item->default_unit_id,$StockRequisition_document_item->unit_id,$array_instance->query_in_array(
+                $items_units,array(
+                "item_id" => $StockRequisition_document_item->item_id
+            ),true
+            ),$StockRequisition_document_item->default_unit_id);
+
             if ($setting_instance->item_warranty and $item['warranty_switch']) {
                 ///// serials name generate
                 $serial_names = array();

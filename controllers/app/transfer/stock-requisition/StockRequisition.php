@@ -128,6 +128,8 @@ class StockRequisition
         $transfer_document->total_transport_cost= $this->assistant->number->amount($transfer_document->total_transport_cost,2);
         $transfer_document->total_labor_cost= $this->assistant->number->amount($transfer_document->total_labor_cost,2);
 
+        $transfer_document->confirmation = intval($transfer_document->confirmation);
+        $transfer_document->delivery_status = intval($transfer_document->delivery_status);
 
         $transfer_document_custom_property_view = new \App\StockRequisition\Model\StockRequisitionDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
@@ -172,7 +174,7 @@ class StockRequisition
             }
 
             $transfer_document_custom_property_view->activities = $this->get_activities($document_id);
-            if (!$transfer_document->confirmation and $this->assistant->client->logged_branch_id() == $transfer_document->receive_branch_id){
+            if ((!$transfer_document->confirmation or !$transfer_document->delivery_status) and $this->assistant->client->logged_branch_id() == $transfer_document->receive_branch_id){
                 $transfer_document_custom_property_view->customization = 1;
             }
 

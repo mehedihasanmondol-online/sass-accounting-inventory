@@ -22,6 +22,7 @@ trait StockRequisitionItemTrait{
     public $line_total = "";
     public $grand_line_total = "";
     public $delivered_quantity = "";
+    public $confirmed_quantity = "";
     public $expire_date = "";
     public $batch = "";
     public $warranty_serial = "";
@@ -54,6 +55,7 @@ class StockRequisitionItemView extends StockRequisitionItem {
         $this->line_total = "stock_requisition_items.line_total";
         $this->grand_line_total = "stock_requisition_items.grand_line_total";
         $this->delivered_quantity = "stock_requisition_items.delivered_quantity";
+        $this->confirmed_quantity = "stock_requisition_items.confirmed_quantity";
         $this->branch_item_id = "stock_requisition_items.branch_item_id";
         $this->branch_item_inventory_type_id = "stock_requisition_items.branch_item_inventory_type_id";
         $this->branch_item_size_id = "stock_requisition_items.branch_item_size_id";
@@ -91,6 +93,7 @@ class StockRequisitionItemDocumentView extends StockRequisitionItem {
         $this->line_total = "stock_requisition_items.line_total";
         $this->grand_line_total = "stock_requisition_items.grand_line_total";
         $this->delivered_quantity = "stock_requisition_items.delivered_quantity";
+        $this->confirmed_quantity = "stock_requisition_items.confirmed_quantity";
         $this->expire_date = "stock_requisition_items.expire_date";
         $this->batch = "stock_requisition_items.batch";
         $this->branch_item_size_id = "stock_requisition_items.branch_item_size_id";
@@ -101,5 +104,7 @@ class StockRequisitionItemDocumentView extends StockRequisitionItem {
 
 class StockRequisitionItemPropertyView {
     public $warranty_serial_name = "";
+    public $selected_unit_adjustable_quantity = "";
+    public $adjustable_quantity = "";
 
 }

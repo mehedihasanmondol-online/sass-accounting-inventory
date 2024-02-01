@@ -5839,6 +5839,7 @@ altair_documents  = {
                         if ($(this).hasClass("save-all-button")){
                             status = 1;
                         }
+
                         let other = {
                             form_name:".save-all-form",
                             data:{

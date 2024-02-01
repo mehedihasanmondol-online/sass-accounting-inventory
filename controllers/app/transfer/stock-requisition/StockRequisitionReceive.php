@@ -23,6 +23,9 @@ class StockRequisitionReceive
     public $items = array();
     public $branch_item_ids = array();
     public $delivery_status = 0;
+    public $branch_items = array();
+    public $item_ids = array();
+    public $item_units = array();
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -37,18 +40,62 @@ class StockRequisitionReceive
 
     public function form_item_data_collection()
     {
+        $id_information_instance = new IdInformation();
+        $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
+
         $receive_ids = $_REQUEST['id'];
         foreach ($receive_ids as $index => $receive_id){
             $quantity = $_REQUEST['quantity'][$index];
+            $branch_item_id = $_REQUEST['branch_item_id'][$index];
+
+            $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
 
             $current_item = array(
                 "quantity" => $quantity,
                 "row_id" => $receive_id,
+                "branch_item_id" => $branch_item_id,
+                "item_id" => $item_id,
+                "flat_quantity" => 0,
+                "unit_id" => $_REQUEST['unit_id'][$index],
             );
 
             $this->items[] = $current_item;
+            $this->item_ids[] = $item_id;
+
 
         }
+        $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+
+        foreach ($this->items as $index => $item){
+            $branch_item_id = $item['branch_item_id'];
+            //filter branch item
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
+            }
+
+            $quantity = $item['quantity'];
+            $unit_id = $item['unit_id'];
+            $item_id = $item['item_id'];
+
+            $flat_quantity = $unit_instance->item_unit_quantity($quantity,$unit_id,"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item_id
+                ),true),
+                $stock_item['default_unit_id']
+            );
+
+            $this->items[$index]['flat_quantity'] = $flat_quantity;
+
+        }
+
 
     }
 
@@ -69,7 +116,7 @@ class StockRequisitionReceive
     public function update_items(){
 
         foreach ($this->items as $item){
-            $this->update_delivered_quantity($item['quantity'],$item['row_id']);
+            $this->update_confirmed_quantity($item['flat_quantity'],$item['row_id']);
 
         }
     }
@@ -182,6 +229,21 @@ class StockRequisitionReceive
 
         ));
     }
+    public function update_confirmed_quantity($quantity,$id){
+
+        return $this->assistant->crud->modifier("stock_requisition_items","where 
+        id = :id 
+         ",array(
+            "updates" => array(
+                "confirmed_quantity" => $quantity
+            ),
+            "condition_data" => array(
+                ":id" => $id,
+            )
+
+        ));
+    }
+    
 
 
 }
