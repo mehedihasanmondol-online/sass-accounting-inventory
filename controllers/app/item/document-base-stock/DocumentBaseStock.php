@@ -259,7 +259,7 @@ class DocumentBaseStock
                                     $document_base_stock_update_instance->total_adjusted++;
                                     $purchase_price += $document_base_stock_item['rate'] * $item['expected_amount'];
 
-                                    $document_base_stock_update_instance->stocks[$dbsi]['stock'] = $document_base_stock_item['stock'] - $item['expected_amount'];
+                                    $document_base_stock_update_instance->stocks[$dbsi]['stock'] = $this->assistant->number->amount($document_base_stock_item['stock'] - $item['expected_amount']);
                                     $item['expected_amount'] = 0;
 
                                     $have_pending = 0;
@@ -278,7 +278,7 @@ class DocumentBaseStock
                                 else{
 
 
-                                    $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+                                    $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $this->assistant->number->amount($item['expected_amount'] - $document_base_stock_item['stock']);
 
                                     $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
                                         "id" => $document_base_stock_item['id'],
@@ -290,8 +290,30 @@ class DocumentBaseStock
                                     );
 
                                     $purchase_price += $document_base_stock_item['rate'] * $document_base_stock_item['stock'];
+//
+//                                    $org = $item['expected_amount'];
+                                    $item['expected_amount'] = $this->assistant->number->amount($item['expected_amount'] - $document_base_stock_item['stock']);
 
-                                    $item['expected_amount'] = $item['expected_amount'] - $document_base_stock_item['stock'];
+
+//                                    if ($document_base_stock_item['stock'] == 1.25){
+//                                        $this->assistant->print_array(array(
+//                                            "exptected_amount" => $org,
+//                                            "stock" => $document_base_stock_item['stock'],
+//                                            "net" => $item['expected_amount'],
+//
+//                                        ));
+//                                    }
+//
+//                                    $this->assistant->print_array(array(
+//                                        "exptected_amount" => $org,
+//                                        "stock" => $document_base_stock_item['stock'],
+//                                        "net" => $item['expected_amount'],
+//
+//                                    ));
+
+//                                    if ()
+//
+//                                    throw new Exception('test');
 
                                     $document_base_stock_update_instance->stocks[$dbsi]['stock'] = 0;
                                     unset($document_base_stock_update_instance->stocks[$dbsi]);
@@ -337,6 +359,8 @@ class DocumentBaseStock
         }
 
         if ( count($document_base_stock_update_instance->sync_data) != $document_base_stock_update_instance->total_adjusted){
+            $this->assistant->print_array($document_base_stock_update_instance->adjustable_items);
+
             throw new Exception("Document base stock adjustment data unmatched");
         }
         return $document_base_stock_update_instance->sync_data;

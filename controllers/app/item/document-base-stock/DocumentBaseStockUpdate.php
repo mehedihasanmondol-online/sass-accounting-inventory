@@ -114,7 +114,8 @@ class DocumentBaseStockUpdate
             }
 
             $this->stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
-            foreach ($this->stocks as $db_stock){
+            foreach ($this->stocks as $index => $db_stock){
+                $this->stocks[$index]['stock'] = $this->assistant->number->amount($db_stock['stock']);
                 $this->stock_synced_ids[] = $db_stock['id'];
             }
         }
@@ -166,6 +167,9 @@ class DocumentBaseStockUpdate
             );
 
             $this->without_limit_stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+            foreach ($this->without_limit_stocks as $index => $db_stock){
+                $this->without_limit_stocks[$index]['stock'] = $this->assistant->number->amount($db_stock['stock']);
+            }
         }
         else{
             $this->without_limit_stocks = array();

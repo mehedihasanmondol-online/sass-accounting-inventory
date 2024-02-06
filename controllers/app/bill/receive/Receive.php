@@ -260,10 +260,13 @@ class Receive
         $receive_items = (new ReceiveItem($this->assistant->crud->connection))->get_receive_items($this->document_id);
 
 
-        $transfer_items = array();
-        if ($this->settings->item_warranty){
-            $transfer_items = (new TransferItem($this->assistant->crud->connection))->get_transfer_items($this->get_transfer_id($this->document_id));
-        }
+//        $transfer_items = array();
+//        if ($this->settings->item_warranty){
+//            $transfer_items = (new TransferItem($this->assistant->crud->connection))->get_transfer_items($this->get_transfer_id($this->document_id));
+//        }
+
+        $transfer_items = (new TransferItem($this->assistant->crud->connection))->get_transfer_items($this->get_transfer_id($this->document_id));
+
 
         $item_ids = array();
         foreach ($receive_items as $item){
@@ -276,6 +279,8 @@ class Receive
         $this->branch_item_ids = $_REQUEST['branch_item_id'];
         $receive_ids = $_REQUEST['id'];
         $warranty_serials = $_REQUEST["warranty_serial"] ?? array();
+
+
 
         foreach ($receive_ids as $index => $receive_id){
             $serials = $array_instance->remove_empty_elements(explode(",",$warranty_serials[$index] ?? ''));
@@ -379,23 +384,39 @@ class Receive
                     throw new Exception(($index + 1) ." no. item must be a positive number.");
                 }
 
-                if ($current_item['warranty_switch'] and $this->settings->item_warranty){
-                    $transfer_item = $array_instance->query_in_array($transfer_items,array(
-                        "branch_item_id" => $current_item['transfer_branch_item_id']
-                        ,"branch_item_size_id" => $current_item['transfer_branch_item_size_id']
-                        ,"branch_item_inventory_type_id" => $current_item['transfer_branch_item_inventory_type_id']
-                        ,"batch" => $current_item['transfer_batch']
-                    ));
-                    
-                    if (!$transfer_item){
-                        throw new Exception("Transfer item info not found of ".$current_item['name']);
-                    }
-                    $current_item['transfer_row_id'] = $transfer_item['id'];
+//                if ($current_item['warranty_switch'] and $this->settings->item_warranty){
+////                    $transfer_item = $array_instance->query_in_array($transfer_items,array(
+////                        "branch_item_id" => $current_item['transfer_branch_item_id']
+////                        ,"branch_item_size_id" => $current_item['transfer_branch_item_size_id']
+////                        ,"branch_item_inventory_type_id" => $current_item['transfer_branch_item_inventory_type_id']
+////                        ,"batch" => $current_item['transfer_batch']
+////                    ));
+//                    $transfer_item = $transfer_items[$index];
+//
+//
+//                    if (!$transfer_item){
+//                        throw new Exception("Transfer item info not found of ".$current_item['name']);
+//                    }
+//                    $current_item['transfer_row_id'] = $transfer_item['id'];
+//                }
+//                else{
+//
+//                }
+
+                $transfer_item = $transfer_items[$index] ?? array();
+
+//                $this->assistant->print_array($transfer_items);
+                if (!$transfer_item){
+                    throw new Exception("Transfer item info not found of ".$current_item['name']);
                 }
+                $current_item['transfer_row_id'] = $transfer_item['id'];
 
             }
 
             $this->items[] = $current_item;
+
+
+
 
 
 
@@ -475,6 +496,7 @@ class Receive
                 ,$item['branch_item_inventory_type_id']
                 ,$item['batch']
                 ,$item['warranty_serial']
+                ,$item['row_id']
             );
             if ($item['warranty_serial_ids']){
                 foreach ($item['warranty_serial_ids'] as $id){
@@ -490,6 +512,7 @@ class Receive
                 ,$item['transfer_branch_item_inventory_type_id']
                 ,$item['transfer_batch']
                 ,$item['warranty_serial']
+                ,$item['transfer_row_id']
             );
 
         }

@@ -122,7 +122,7 @@ class TransferItem
 
     }
 
-    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$warranty_serial){
+    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$warranty_serial,$row_id){
 
         return $this->assistant->crud->modifier("bill_transfer_items","where 
         document_id = :document_id 
@@ -131,6 +131,7 @@ class TransferItem
          and branch_item_inventory_type_id = :branch_item_inventory_type_id 
          and batch = :batch 
          and warranty_serial = :warranty_serial 
+         and id = :id 
          ",array(
             "updates" => array(
                 "delivered_quantity" => $quantity
@@ -142,6 +143,7 @@ class TransferItem
                 ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
                 ":batch" => $batch,
                 ":warranty_serial" => $warranty_serial,
+                ":id" => $row_id,
             )
 
         ));
