@@ -161,6 +161,8 @@ class SalaryReportListView extends Salary {
     public function __construct()
     {
         $this->document_id = "salaries.document_id";
+        $this->net_payable_amount = "salaries.net_payable_amount";
+        $this->total_paid_amount = "salaries.total_paid_amount";
     }
 }
 

@@ -162,6 +162,7 @@
                                     <th>Admin</th>
                                     <th>Designation</th>
                                     <th>Period</th>
+                                    <th>Amount</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -221,6 +222,7 @@
         <td>{{user_name}}</td>
         <td>{{designation}}</td>
         <td>{{date_range}}</td>
+        <td>{{readable_number net_payable_amount 1}}{{currency}}</td>
         <td>
             {{#ifCond payment_status '==' 1}}
             <span class="uk-badge uk-badge-success">Paid</span>

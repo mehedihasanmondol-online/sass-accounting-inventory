@@ -191,6 +191,7 @@ class SalaryReport
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['payable'] = 0;
                 $debugger->data[$index]['date_range'] = $this->assistant->time->text_date_time("M d,Y",$item['start_date']." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$item['end_date']." 00:00:00");
+                $debugger->data[$index]['net_payable_amount'] = $this->assistant->number->amount($item['net_payable_amount'] - $item['total_paid_amount'],2);
 
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
                 if ($item['payment_status'] == 0 or $item['payment_status'] == 2){
