@@ -12,7 +12,7 @@
             $request_instance = new Profile();
             $result = array();
             if ($member_id){
-                $request_instance->update_properties_by_member_id($user_id);
+                $request_instance->update_properties_by_member_id($user_id,1);
                 $result = $request_instance->user_info($request_instance->user_id);
 
             }
