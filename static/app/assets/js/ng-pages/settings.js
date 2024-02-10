@@ -191,7 +191,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     other.data = data;
                                 }
 
-                                if (form_type === 'monitoring_positions'){
+                                else if (form_type === 'monitoring_positions'){
                                     other.form_name = this_form;
                                     let positions = [];
                                     this_form.find("[name='positions[]']").each(function () {
