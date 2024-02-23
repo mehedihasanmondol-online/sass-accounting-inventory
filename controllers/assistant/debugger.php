@@ -12,6 +12,11 @@ class Debugger
     public $messages = array();
     public $data = array();
     public $status = 0;
+    function __construct($messages = array())
+    {
+        $this->messages = array_merge($this->messages,$messages);
+    }
+
     function error_in_object($object_data){
         $result = false;
         if ($object_data['errors'] or $object_data['messages']){

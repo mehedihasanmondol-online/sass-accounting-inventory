@@ -771,6 +771,10 @@
         function roaster_duty_generate(){
             return (new RoasterDutyPlan())->bulk_generate()->conclusion();
         }
+        function stock_requisition_generate(){
+            return (new ItemForStockRequisition())->stock_requisition_generate()->conclusion();
+        }
+
 
 
 

@@ -1424,6 +1424,7 @@ return array(
     'ItemBarcodeReport' => $baseDir . '/../app/chart-of-accounts/report/ItemBarcodeReport.php',
     'ItemBatch' => $baseDir . '/../app/item/ItemBatch.php',
     'ItemEnrollment' => $baseDir . '/../app/item/ItemEnrollment.php',
+    'ItemForStockRequisition' => $baseDir . '/../app/item/ItemForStockRequisition.php',
     'ItemInventoryType' => $baseDir . '/../app/item/inventory-type/ItemInventoryType.php',
     'ItemReview' => $baseDir . '/../app/item/ItemReview.php',
     'ItemSet' => $baseDir . '/../app/item-set/ItemSet.php',

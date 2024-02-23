@@ -2434,6 +2434,10 @@
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();
         }
+        function item_for_requisition($export=false){
+            return (new ItemForStockRequisition())->get_report($export)->conclusion();
+        }
+
         function stock_increment_report($export=false){
             return (new StockIncrementReport())->get_report($export)->conclusion();
         }

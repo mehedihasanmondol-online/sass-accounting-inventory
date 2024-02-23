@@ -238,6 +238,7 @@ class ItemStockValueCommonField extends Item{
     public $category_name = "category_tag.tag as category_name";
 
     public $total_assigned = "count(branch_items.id) as total_assigned";
+    public $branch_item_id = "branch_items.branch_item_id";
     public $total_stock = " case when sum(stock_update.accural_balance) is null then 0 else  sum(stock_update.accural_balance) end as total_stock";
     public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
     public $stock_alert_min = "item_stock_alerts.min as stock_alert_min";
@@ -252,6 +253,7 @@ class ItemStockValueCommonField extends Item{
         $this->bag_size = "items.bag_size";
         $this->parts_number = "items.parts_number";
         $this->style = "items.style";
+        $this->purchase_price = "items.purchase_price";
     }
 
 }
@@ -262,6 +264,7 @@ class ItemStockValueView extends ItemStockValueCommonField{
 class ItemSizeStockValueView extends ItemStockValueCommonField{
 
     public $size = "size_tag.tag as size";
+    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
 
     public function __construct()
     {
@@ -273,7 +276,7 @@ class ItemInventoryTypeStockValueView extends ItemStockValueCommonField{
 
 
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-
+    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
     public function __construct()
     {
         parent::__construct();
@@ -285,7 +288,8 @@ class ItemSizeAndInventoryTypeStockValueView extends ItemStockValueCommonField{
 
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $size = "size_tag.tag as size";
-    
+    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
+    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
     public function __construct()
     {
         parent::__construct();

@@ -1869,6 +1869,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ItemBarcodeReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/ItemBarcodeReport.php',
         'ItemBatch' => __DIR__ . '/../..' . '/../app/item/ItemBatch.php',
         'ItemEnrollment' => __DIR__ . '/../..' . '/../app/item/ItemEnrollment.php',
+        'ItemForStockRequisition' => __DIR__ . '/../..' . '/../app/item/ItemForStockRequisition.php',
         'ItemInventoryType' => __DIR__ . '/../..' . '/../app/item/inventory-type/ItemInventoryType.php',
         'ItemReview' => __DIR__ . '/../..' . '/../app/item/ItemReview.php',
         'ItemSet' => __DIR__ . '/../..' . '/../app/item-set/ItemSet.php',

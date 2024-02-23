@@ -219,6 +219,7 @@ var urls = {
     stock_increment_report:{"url":"/stock-increment-report","page":"stock-increment-report"},
     bank_cash_transfer_report:{"url":"/bank-cash-transfer-report","page":"bank-cash-transfer-report"},
     stock_report:{"url":"/stock-report/:stock_sort?/:stock_sort_order?/:rate_sort?/:rate_sort_order?","page":"stock-report"},
+    generate_stock_requisition:{"url":"/generate-stock-requisition","page":"generate-stock-requisition"},
     item_report:{"url":"/item-report","page":"item-report"},
     cold_storage_report:{"url":"/cold-storage-report","page":"cold-storage-report"},
     local_purchase_report:{"url":"/local-purchase-report","page":"local-purchase-report"},
