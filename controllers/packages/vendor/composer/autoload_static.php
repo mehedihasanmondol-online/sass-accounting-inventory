@@ -2192,6 +2192,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'StockOutVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockOutVoucherOption.php',
         'StockReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockReport.php',
         'StockRequisition' => __DIR__ . '/../..' . '/../app/transfer/stock-requisition/StockRequisition.php',
+        'StockRequisitionDelivery' => __DIR__ . '/../..' . '/../app/transfer/stock-requisition/StockRequisitionDelivery.php',
         'StockRequisitionItem' => __DIR__ . '/../..' . '/../app/transfer/stock-requisition/StockRequisitionItem.php',
         'StockRequisitionItemWarrantySerial' => __DIR__ . '/../..' . '/../app/transfer/stock-requisition/StockRequisitionItemWarrantySerial.php',
         'StockRequisitionReceive' => __DIR__ . '/../..' . '/../app/transfer/stock-requisition/StockRequisitionReceive.php',

@@ -19,6 +19,7 @@ trait ActivityActionTrait
             "receive" => "received",
             "confirm" => "confirmed",
             "process_status" => "process status added",
+            "delivery" => "delivered",
         );
 
         $activity_instance = new Activity($this->assistant->crud->connection);

@@ -144,12 +144,12 @@
                     <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
                         <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
                         {{#if confirmation}}
-                            {{#if delivery_status}}
-                            {{else}}
-                            <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="delivery">Delivery</button>
+                            {{#if delivery_switch}}
+                                <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="delivery">Delivery</button>
+
                             {{/if}}
                         {{else}}
-                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
+                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Confirm</button>
                         {{/if}}
 
 
@@ -159,7 +159,55 @@
                 <div class="uk-width-medium-4-10 hr-line">
                     <hr class="uk-grid-divider">
                 </div>
+                {{#if customization}}
+                {{#if confirmation}}
 
+                <div class="uk-width-medium-1-1  uk-position-relative ">
+                    <div class="stock-adjustment-helper-style uk-hidden">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-4-10">
+                                <div class="uk-input-group issue-date-field">
+                                    <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
+                                    <label>Issue date</label>
+                                    <input class="md-input" name="issue_date" type="text" value="{{date_format_issue_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                                </div>
+                            </div>
+                            <div class="uk-width-medium-4-10 ">
+                                <div class="uk-display-inline-block">
+                                    {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
+                                    <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                                    <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                                    {{/ifCond}}
+                                </div>
+                                <div class="uk-display-inline-block">
+                                    {{#ifCond software_info.item_additional_fields.stock_alert.active '==' 1}}
+                                    <label for="stock_alert_validation" class="inline-label uk-display-block">Stock alert</label>
+                                    <input type="checkbox" checked data-switchery id="stock_alert_validation" name="stock_alert_validation" value="1">
+                                    {{/ifCond}}
+                                </div>
+
+
+
+
+
+                            </div>
+                            <div class="uk-width-medium-2-10 uk-text-right">
+                                <p class="uk-margin-right">
+                                    <label for="select_all" class="inline-label"></label>
+                                    <input type="checkbox" name="select_all" id="select_all" data-md-icheck />
+
+                                </p>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {{/if}}
+                {{/if}}
 
             </div>
             {{/ifCond}}
@@ -201,12 +249,11 @@
                             {{/if}}
 
                             <th class="">Quantity</th>
-                            {{#ifCond document_type_option '==' 69}}
+                            <th class="">Confirm quantity</th>
                             <th class="">Delivered quantity</th>
-                            {{/ifCond}}
-                            {{#ifCond document_type_option '==' 9}}
-                            <th class="">Receive quantity</th>
-                            {{/ifCond}}
+
+
+
 
 
 
@@ -247,6 +294,7 @@
                         {{/if}}
 
                         <td>{{quantity}} {{unit_name}}</td>
+                        <td>{{confirmed_quantity}} {{default_unit_name}}</td>
                         <td>{{delivered_quantity}} {{default_unit_name}}</td>
 
 
@@ -266,7 +314,7 @@
                     <tr class="uk-table-middle details-view-line uk-hidden">
                         <td colspan="6" class="form-area">
                             <div class="line-form" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
-                                <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
+                                <table class="uk-table uk-margin-top uk-margin-bottom ">
                                     <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
                                     <input type="hidden" name="unit_id[]" value="{{unit_id}}">
                                     <input type="hidden" name="id[]" value="{{id}}">
@@ -283,7 +331,7 @@
                                                 </div>
 
                                                 {{else}}
-                                                <div class="uk-margin-top uk-width-medium-3-10">
+                                                <div class="uk-margin-top ">
                                                     <label>Enter delivery quantity</label>
                                                     <input name="quantity[]" type="tel" value="{{selected_unit_adjustable_quantity}}" class="md-input">
                                                 </div>
@@ -292,6 +340,15 @@
 
 
                                         </td>
+                                        {{#if adjustable_quantity}}
+                                        <td class="uk-text-center stock-adjust-view">
+                                            <p class="uk-margin-top-30">
+                                                <input type="checkbox" name="{{id}}_stock_out_select" id="item_{{id}}" data-md-icheck />
+                                                <label for="item_{{id}}" class="inline-label"></label>
+                                            </p>
+
+                                        </td>
+                                        {{/if}}
                                     </tr>
 
                                     {{else}}
@@ -307,7 +364,7 @@
 
                                                 {{else}}
                                                 <div class="uk-margin-top uk-width-medium-3-10">
-                                                    <label>Enter receive quantity</label>
+                                                    <label>Enter confirm quantity</label>
                                                     <input name="quantity[]" type="tel" value="{{quantity}}" class="md-input">
                                                 </div>
                                                 {{/if}}
@@ -331,9 +388,22 @@
                     </tbody>
                 </table>
                 {{#if customization}}
-                <div class="uk-width-medium-1-1 return-save-button uk-text-right uk-margin-top all-save-buttons uk-hidden ">
-                    <button class="md-btn md-btn-primary md-btn-small save-all-button">Save</button>
-                </div>
+                    {{#if confirmation}}
+                        <div class="uk-width-medium-1-1 return-save-button uk-text-right uk-margin-top all-save-buttons  uk-hidden ">
+                            <button class="md-btn md-btn-primary md-btn-small save-all-button delivery">Save</button>
+                            <button class="md-btn md-btn-flat md-btn-small cancel-button delivery">Close</button>
+                        </div>
+                    {{else}}
+                    <div class="uk-width-medium-1-1 return-save-button uk-text-right uk-margin-top all-save-buttons uk-hidden ">
+                        <button class="md-btn md-btn-primary md-btn-small save-all-button">Save</button>
+
+                    </div>
+                    {{/if}}
+
+
+
+
+
                 {{/if}}
 
                 </form>

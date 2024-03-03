@@ -175,7 +175,7 @@ class PurchaseItem
                 if ($setting_instance->item_additional_fields['batch']['active'] and $purchase_document_item_custom_view->returnable_quantity) {
                     ///// returnable quantity based on document base stock availibility
                     $additional_stock_id = '';
-                    if ($setting_instance->item_additional_fields['size']['active']) {
+                    if ($setting_instance->item_additional_fields['size']['active'] && $setting_instance->is_manufacture_switch_on()) {
                         $additional_stock_id = $item['combined_stock_id'];
                     } elseif ($setting_instance->item_additional_fields['size']['active']) {
                         $additional_stock_id = $item['branch_item_size_id'];

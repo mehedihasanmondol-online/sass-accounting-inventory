@@ -5816,6 +5816,25 @@ altair_documents  = {
                         }
                     });
 
+                    function all_deselect(){
+                        $(".details-view-line [type='checkbox']").iCheck('uncheck');
+                    }
+
+                    $('#select_all').on('ifChecked', function(event){
+                        all_deselect();
+
+                        $(".stock-adjust-view").each(function () {
+                            $(this).find("[type='checkbox']").iCheck('check');
+                        });
+
+
+
+                    });
+
+                    $('#select_all').on('ifUnchecked', function(event){
+                        all_deselect();
+                    });
+
                     if (Models.software_setting_by_key("item_warranty",$scope.root)){
                         Models.tags_maker(".labels",{
                             plugins: {
@@ -5835,42 +5854,88 @@ altair_documents  = {
                         e.preventDefault();
                         e.stopImmediatePropagation();
                         let document_info = $document_preview.data();
-                        let status = 0;
-                        if ($(this).hasClass("save-all-button")){
-                            status = 1;
-                        }
+                        if ($(this).hasClass("delivery")){
+                            let status = 0;
+                            if ($(this).hasClass("save-all-button")){
+                                status = 1;
 
-                        let other = {
-                            form_name:".save-all-form",
-                            data:{
-                                status:status,
-                                document_type:$scope.doc_type,
-                                type_option:$scope.document_sub_type,
-                                document_id:document_info.document_id
+                                let other = {
+                                    form_name:".save-all-form",
+                                    data:{
+                                        status:status,
+                                        document_type:$scope.doc_type,
+                                        type_option:$scope.document_sub_type,
+                                        document_id:document_info.document_id
+                                    }
+
+                                };
+
+
+                                Models.request_sender($http,"update","stock_requisition_delivery",function (response) {
+                                    // console.log(response);
+                                    if (response.status){
+                                        let document_id = document_info.document_id;
+                                        altair_documents.open_document($http,$scope,document_id);
+                                        if (response.delivery_status !== undefined){
+                                            let color_class = Models.delivery_status_class(response.delivery_status);
+                                            let status_name = Models.get_delivery_status($scope.root,response.delivery_status);
+                                            let status_element = $("[data-document-id="+document_id+"]").find(".delivery-status");
+                                            Models.remove_badge_class(status_element);
+                                            status_element.addClass(color_class).text(status_name);
+
+
+                                        }
+                                        /// update stock by last stock updates from response data
+                                        // Models.update_stocks($scope.root,response.stock_updates);
+
+                                    }
+                                },[],other);
+
                             }
 
-                        };
 
 
-                        Models.request_sender($http,"update","stock_requisition_confirmation",function (response) {
-                            // console.log(response);
-                            if (response.status){
-                                let document_id = document_info.document_id;
-                                altair_documents.open_document($http,$scope,document_id);
-                                if (response.receive_status !== undefined){
-                                    let color_class = Models.receive_status_class(response.receive_status);
-                                    let status_name = Models.get_receive_status($scope.root,response.receive_status);
-                                    let status_element = $("[data-document-id="+document_id+"]").find(".receive-status");
-                                    Models.remove_badge_class(status_element);
-                                    status_element.addClass(color_class).text(status_name);
+                        }
+                        else{
+                            let status = 0;
+                            if ($(this).hasClass("save-all-button")){
+                                status = 1;
+                            }
 
+                            let other = {
+                                form_name:".save-all-form",
+                                data:{
+                                    status:status,
+                                    document_type:$scope.doc_type,
+                                    type_option:$scope.document_sub_type,
+                                    document_id:document_info.document_id
+                                }
+
+                            };
+
+
+                            Models.request_sender($http,"update","stock_requisition_confirmation",function (response) {
+                                // console.log(response);
+                                if (response.status){
+                                    let document_id = document_info.document_id;
+                                    altair_documents.open_document($http,$scope,document_id);
+                                    if (response.receive_status !== undefined){
+                                        let color_class = Models.receive_status_class(response.receive_status);
+                                        let status_name = Models.get_receive_status($scope.root,response.receive_status);
+                                        let status_element = $("[data-document-id="+document_id+"]").find(".receive-status");
+                                        Models.remove_badge_class(status_element);
+                                        status_element.addClass(color_class).text(status_name);
+
+
+                                    }
+                                    /// update stock by last stock updates from response data
+                                    // Models.update_stocks($scope.root,response.stock_updates);
 
                                 }
-                                /// update stock by last stock updates from response data
-                                // Models.update_stocks($scope.root,response.stock_updates);
+                            },[],other);
 
-                            }
-                        },[],other);
+                        }
+
                     })
 
                 }

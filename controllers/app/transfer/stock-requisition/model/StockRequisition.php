@@ -60,7 +60,7 @@ class StockRequisitionView extends StockRequisition {
         $this->total_labor_cost = "stock_requisitions.total_labor_cost";
         $this->total_transport_cost = "stock_requisitions.total_transport_cost";
         $this->confirmation = "stock_requisitions.confirmation";
-        $this->delivery_status = "stock_requisitions.delivery_status";
+        $this->delivery_status = "documents.delivery_status";
 
     }
 }
@@ -111,6 +111,7 @@ class StockRequisitionDocumentCustomPropertyView{
     public $input_issue_date = "";
     public $activities = array();
     public $customization = 0;
+    public $delivery_switch = 0;
 }
 
 
@@ -126,7 +127,7 @@ class StockRequisitionBasicView extends StockRequisition {
     {
         $this->document_id = "stock_requisitions.document_id";
         $this->memo_number = "stock_requisitions.memo_number";
-        $this->delivery_status = "stock_requisitions.delivery_status";
+        $this->delivery_status = "documents.delivery_status";
         $this->confirmation = "stock_requisitions.confirmation";
     }
 }

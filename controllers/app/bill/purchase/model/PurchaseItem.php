@@ -106,6 +106,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
         $this->id = "bill_purchase_items.id";
         $this->branch_item_size_id = "bill_purchase_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_purchase_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "bill_purchase_items.combined_stock_id";
         $this->document_id = "bill_purchase_items.document_id";
         $this->quantity = "bill_purchase_items.quantity";
         $this->branch_item_id = "bill_purchase_items.branch_item_id";

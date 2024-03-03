@@ -1747,6 +1747,7 @@ return array(
     'StockOutVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockOutVoucherOption.php',
     'StockReport' => $baseDir . '/../app/chart-of-accounts/report/StockReport.php',
     'StockRequisition' => $baseDir . '/../app/transfer/stock-requisition/StockRequisition.php',
+    'StockRequisitionDelivery' => $baseDir . '/../app/transfer/stock-requisition/StockRequisitionDelivery.php',
     'StockRequisitionItem' => $baseDir . '/../app/transfer/stock-requisition/StockRequisitionItem.php',
     'StockRequisitionItemWarrantySerial' => $baseDir . '/../app/transfer/stock-requisition/StockRequisitionItemWarrantySerial.php',
     'StockRequisitionReceive' => $baseDir . '/../app/transfer/stock-requisition/StockRequisitionReceive.php',

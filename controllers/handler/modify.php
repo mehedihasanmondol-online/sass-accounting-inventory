@@ -415,6 +415,12 @@
             return $request_instance->transfer_confirmation()->conclusion();
         }
 
+        function stock_requisition_delivery(){
+            $request_instance = new StockRequisitionDelivery();
+            return $request_instance->transfer_confirmation()->conclusion();
+        }
+
+
 
         function edit_branch(){
             $request_instance = new Branch();

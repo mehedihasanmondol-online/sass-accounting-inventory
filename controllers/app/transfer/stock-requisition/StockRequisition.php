@@ -160,6 +160,9 @@ class StockRequisition
             $transfer_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $transfer_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$transfer_document->issue_date);
 
+            if ($transfer_document->delivery_status != 1 ){
+                $transfer_document_custom_property_view->delivery_switch = 1;
+            }
             if ($transfer_document->check_status_text){
                 $transfer_document->check_status_text = $string_instance->readable_text($transfer_document->check_status_text);
             }
@@ -174,7 +177,7 @@ class StockRequisition
             }
 
             $transfer_document_custom_property_view->activities = $this->get_activities($document_id);
-            if ((!$transfer_document->confirmation or !$transfer_document->delivery_status) and $this->assistant->client->logged_branch_id() == $transfer_document->receive_branch_id){
+            if ((!$transfer_document->confirmation or $transfer_document->delivery_status != 1) and $this->assistant->client->logged_branch_id() == $transfer_document->receive_branch_id){
                 $transfer_document_custom_property_view->customization = 1;
             }
 
@@ -271,12 +274,14 @@ class StockRequisition
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['document_check_switch'] = 1;
                 $debugger->data[$index]['receive_confirmation_switch'] = 1;
+                $debugger->data[$index]['delivery_status_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
             $debugger->data['receive_confirmation_switch'] = 1;
+            $debugger->data['delivery_status_switch'] = 1;
         }
 
         $debugger->status = 1;
