@@ -61,6 +61,7 @@ class Setting
     public $service = array();
     public $pos_print_view = array();
     public $store_locator = array();
+    public $stock_requisition_authorizers = array();
     public $footer_mark = array();
     public $payroll_extra_benefit = array();
     public $recaptcha = array();
@@ -430,6 +431,19 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_stock_requisition_authorizers_property(){
+        $this->stock_requisition_authorizers = array(
+            "active" => 1,
+            "authorizer_1" => 0,
+            "authorizer_2" => 0,
+            "authorizer_3" => 0,
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StockRequisitionPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
+
     function update_monitoring_positions_property(){
         $this->monitoring_positions = array(
             array(
@@ -583,6 +597,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PurchaseSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StockRequisitionPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollExtraBenefitSettingPropertyView(),$this)
         );
     }

@@ -147,6 +147,10 @@ class ItemAdditionalFieldsSettingPropertyView{
 class StoreLocatorSettingPropertyView{
     public $store_locator = true;
 }
+class StockRequisitionPropertyView{
+    public $stock_requisition_authorizers = true;
+}
+
 class DBIDSettingPropertyView{
     public $dbid = true;
 }

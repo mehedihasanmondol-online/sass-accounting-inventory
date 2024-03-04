@@ -92,6 +92,7 @@ class TableDataDecoder
             "payroll_message_switches",
             "payroll_message_templates",
             "payroll_message_subjects",
+            "stock_requisition_authorizers",
         );
 
     }

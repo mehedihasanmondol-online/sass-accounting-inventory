@@ -1246,6 +1246,89 @@
                 </div>
             </div>
         </div>
+        <!--- stock requisition authorizer -->
+        <div  data-uk-filter="requisition,authorizer,extra" ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Stock requisition authorizer admins
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Choose authorizer
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="stock_requisition_authorizers">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.stock_requisition_authorizers.active" checked data-switchery id="stock_requisition_authorizers_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.stock_requisition_authorizers.active" data-switchery id="stock_requisition_authorizers_active" name="active" value="1">
+                                        <label for="stock_requisition_authorizers_active" class="inline-label">Active</label>
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-medium-1-1">
+                                    <label>Authorizer 1</label>
+
+                                    <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                        <select name="authorizer_1"  data-default-value="((software.stock_requisition_authorizers.authorizer_1))">
+                                            <option value="">Designation 1</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+
+                                </div>
+                                <div class="uk-width-medium-1-1">
+                                    <label>Authorizer 2</label>
+
+                                    <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                        <select name="authorizer_2" data-default-value="((software.stock_requisition_authorizers.authorizer_2))">
+                                            <option value="">Designation 2</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+
+                                </div>
+                                <div class="uk-width-medium-1-1">
+                                    <label>Authorizer 3</label>
+
+                                    <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                        <select name="authorizer_3" data-default-value="((software.stock_requisition_authorizers.authorizer_3))">
+                                            <option value="">Designation 3</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+
+
+
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- user location activity -->
         <div  data-uk-filter="mfg,distribution,user location activity" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">

@@ -33,6 +33,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 });
 
 
+
+
                                 Models.dropify({},".dropify-logo");
                                 Models.dropify({},".dropify-payment-transaction-logo");
                                 Models.dropify({},".dropify-favicon");
@@ -128,6 +130,15 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 };
                                 Models.tag_chooser($http,$scope,function (element) {
 
+                                },options);
+
+                                options = {
+                                    type:"designation",
+                                    class_name:".designation-chooser",
+                                };
+                                Models.tag_chooser($http,$scope,function (element) {
+                                    let selectize = Models.get_selectize_instance(element.$input);
+                                    selectize.setValue($(element.$input).attr("data-default-value"));
                                 },options);
 
                                 let clipboard = new ClipboardJS('.link-copy');
@@ -368,6 +379,30 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     };
                                     other.data = data;
                                 }
+                                else if (form_type === 'stock_requisition_authorizers'){
+                                    other.form_name = this_form;
+                                    let active = 0;
+                                    let default_process_status = [];
+                                    let status = this_form.find("[name='active']").prop("checked");
+                                    if (status){
+                                        active = 1;
+                                    }
+
+                                    let obj = {
+                                        authorizer_1:this_form.find("[name='authorizer_1']").val() || 0,
+                                        authorizer_2:this_form.find("[name='authorizer_2']").val() || 0,
+                                        authorizer_3:this_form.find("[name='authorizer_3']").val() || 0,
+                                        active:active
+                                    };
+
+                                    let value = JSON.stringify(obj);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                    };
+                                    other.data = data;
+                                }
+
                                 else if (form_type === 'footer_mark'){
                                     other.form_name = this_form;
                                     let active = 0;
