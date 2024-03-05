@@ -130,6 +130,7 @@ class StockRequisition
 
         $transfer_document->confirmation = intval($transfer_document->confirmation);
         $transfer_document->delivery_status = intval($transfer_document->delivery_status);
+        $transfer_document->authorization = intval($transfer_document->authorization);
 
         $transfer_document_custom_property_view = new \App\StockRequisition\Model\StockRequisitionDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
@@ -147,6 +148,7 @@ class StockRequisition
             $transfer_document_custom_property_view->document_type_option_name = $filter['name'];
         }
         if ($transfer_document->document_id){
+            $this->settings->update_stock_requisition_authorizers_property();
             $transfer_document_custom_property_view->different_date = 0;
             $transfer_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$transfer_document->time);
             $transfer_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$transfer_document->issue_date);
@@ -162,6 +164,15 @@ class StockRequisition
 
             if ($transfer_document->delivery_status != 1 ){
                 $transfer_document_custom_property_view->delivery_switch = 1;
+            }
+            $logged_user = (new Profile($this->assistant->crud->connection))->user_info($this->assistant->client->logged_user_id());
+            if ($transfer_document->authorization < 3){
+
+                foreach(array("authorizer_1","authorizer_1","authorizer_1") as $key){
+                    if ($logged_user['designation_id'] == $this->settings->stock_requisition_authorizers[$key]){
+                        $transfer_document_custom_property_view->authorization_switch = 1;
+                    }
+                }
             }
             if ($transfer_document->check_status_text){
                 $transfer_document->check_status_text = $string_instance->readable_text($transfer_document->check_status_text);

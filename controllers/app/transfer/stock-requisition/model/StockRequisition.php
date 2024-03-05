@@ -22,6 +22,7 @@ trait StockRequisitionTrait{
     public $receive_branch_id = "";
     public $confirmation = "";
     public $delivery_status = "";
+    public $authorization = "";
 }
 
 class StockRequisition
@@ -61,6 +62,7 @@ class StockRequisitionView extends StockRequisition {
         $this->total_transport_cost = "stock_requisitions.total_transport_cost";
         $this->confirmation = "stock_requisitions.confirmation";
         $this->delivery_status = "documents.delivery_status";
+        $this->authorization = "stock_requisitions.authorization";
 
     }
 }
@@ -112,6 +114,7 @@ class StockRequisitionDocumentCustomPropertyView{
     public $activities = array();
     public $customization = 0;
     public $delivery_switch = 0;
+    public $authorization_switch = 0;
 }
 
 

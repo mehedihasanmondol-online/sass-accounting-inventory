@@ -132,6 +132,20 @@
 
 
             </div>
+
+            <div class="uk-text-center uk-margin-top uk-margin-bottom">
+                {{#if confirmation}}
+                    {{#if authorization_switch}}
+                    {{else}}
+                    <div class="md-btn-group">
+                        <button href="#" class="uk-text-info attendance-document-authorize md-btn md-btn-flat md-btn-flat-primary md-btn-wave waves-effect waves-button  done" data-id={{document_id}}><i class="material-icons">done_outline</i> Approved</button>
+                        <button href="#" class="uk-text-info attendance-document-authorize md-btn md-btn-flat md-btn-flat-warning md-btn-wave waves-effect waves-button cancel" data-id={{document_id}}><i class="material-icons">block</i> Rejected</button>
+                    </div>
+                    {{/if}}
+
+                {{/if}}
+            </div>
+
         </div>
 
         {{#if customization}}
