@@ -345,6 +345,11 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
     if (print_setting.printer_type !== ''){
         Models.request_sender($http,"get",function_name,function (response) {
             if (response.status){
+                let url = "http://127.0.0.1:5253/pos-print.php";
+                if (print_setting.printer_type === "mobile_bluetooth"){
+                    url = "pos-print";
+                }
+
                 Models.$http($http,
                     Models.form_data_maker("",
                         {
@@ -373,7 +378,7 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
 
 
 
-                        },true,'http://127.0.0.1:5253/pos-print.php',false)
+                        },true,url,false)
                     // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
             }
         },["'"+document_id+"'"]);

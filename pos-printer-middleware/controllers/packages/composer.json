@@ -1,0 +1,25 @@
+{
+    "name": "vendor/packages",
+    "description": "K40 machine data transfer to web server",
+    "authors": [
+        {
+            "name": "digitCare",
+            "email": "bizcare24@gmail.com"
+        }
+    ],
+    "require": {
+        "mauretto78/array-query": "^1.19",
+        "mike42/escpos-php": "^3.0"
+    },
+    "autoload": {
+        "classmap": [
+            "../app/",
+            "customization/",
+            "../assistant/",
+            "../installer/",
+            "../interface/",
+            "../share/",
+            "../system/"
+        ]
+    }
+}
