@@ -14,7 +14,7 @@
     use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
     use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
 
-    $assistant = new CommonAssistant();
+//    $assistant = new CommonAssistant();
     $debugger = new Debugger();
     $bluetooth_printer = false;
 
