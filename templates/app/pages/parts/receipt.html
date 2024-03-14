@@ -210,13 +210,13 @@
                 <div class="uk-margin-top hidden-print">
                     {{#each support_images}}
                     {{#ifCond @index '==' '0'}}
-                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">
+                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}"  data-lightbox-type="iframe">
                         Document
                         <span class="uk-badge uk-badge-success uk-badge-notification">{{../support_images.length}}</span></button>
 
                     {{/ifCond}}
                     {{#ifCond @index '>' '0'}}
-                    <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"></span>
+                    <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"  data-lightbox-type="iframe"></span>
                     {{/ifCond}}
                     {{/each}}
 
@@ -415,7 +415,7 @@
 
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
-                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
+                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*,application/pdf" multiple>
                 </div>
                 <div class="uk-width-medium-1-2">
                     <div class="uk-grid" data-uk-grid-margin="">
@@ -481,8 +481,8 @@
             <div class="uk-grid" data-uk-grid-margin>
                 {{#each support_images}}
                 <div class="uk-width-medium-2-10 support-document-item uk-width-small-1-3 ">
-                    <div href="{{image}}" data-uk-lightbox="{group:'gallery'}">
-                        <img src="{{image}}" alt="">
+                    <div href="{{image}}" data-uk-lightbox="{group:'gallery'}"  data-lightbox-type="iframe">
+                        <img src="{{image}}" alt="Preview not available">
                     </div>
 
                     <span class="support-document-deleter" data-uk-tooltip="" title="Delete support document" data-id="{{id}}"><i class="material-icons">delete_forever</i> </span>
@@ -495,7 +495,7 @@
 
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-3">
-                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
+                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*,application/pdf" multiple>
                 </div>
                 <div class="uk-width-medium-1-10"></div>
                 <div class="uk-width-medium-5-10">
