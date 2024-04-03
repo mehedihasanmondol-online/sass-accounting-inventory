@@ -230,29 +230,29 @@ class ManufactureTemplate
             "other_cost" => "numeric|positive_number",
 //            "set_number" => "numeric|positive_number|min:1",
             //// raw materials items
-            'raw_material_item_id' => 'array|required',
-            "raw_material_item_id.*" => "required",
-            "raw_material_quantity" => "array",
-            "raw_material_quantity.*" => "required|numeric|positive_number",
-
-            "raw_material_item_unit" => "array",
-            "raw_material_item_unit.*" => "required",
-
-            "raw_material_item_size" => "array",
-            "raw_material_item_size.*" => "required",
-
-            //// finish goods items
-            'finish_goods_item_id' => 'array|required',
-            "finish_goods_item_id.*" => "required",
-            "finish_goods_quantity" => "array",
-            "finish_goods_quantity.*" => "required|numeric|positive_number",
-
-            "finish_goods_item_unit" => "array",
-            "finish_goods_item_unit.*" => "required",
-
-            "finish_goods_item_size" => "array",
-            "finish_goods_item_size.*" => "required",
-
+//            'raw_material_item_id' => 'array|required',
+//            "raw_material_item_id.*" => "required",
+//            "raw_material_quantity" => "array",
+//            "raw_material_quantity.*" => "required|numeric|positive_number",
+//
+//            "raw_material_item_unit" => "array",
+//            "raw_material_item_unit.*" => "required",
+//
+//            "raw_material_item_size" => "array",
+//            "raw_material_item_size.*" => "required",
+//
+//            //// finish goods items
+//            'finish_goods_item_id' => 'array|required',
+//            "finish_goods_item_id.*" => "required",
+//            "finish_goods_quantity" => "array",
+//            "finish_goods_quantity.*" => "required|numeric|positive_number",
+//
+//            "finish_goods_item_unit" => "array",
+//            "finish_goods_item_unit.*" => "required",
+//
+//            "finish_goods_item_size" => "array",
+//            "finish_goods_item_size.*" => "required",
+//
 
             
         ];
