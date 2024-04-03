@@ -145,6 +145,9 @@ class PurchaseReceiveItem
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->update_required_document_property();
+
+        $setting_instance->set_manufacture_item_additional_field();
 
         $excludes = array();
 
@@ -292,11 +295,10 @@ class PurchaseReceiveItem
             if ($setting_instance->item_additional_fields['batch']['active']) {
                 ///// returnable quantity based on document base stock availibility
                 $additional_stock_id = '';
-                if ($setting_instance->item_additional_fields['size']['active']) {
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()) {
                     $additional_stock_id = $item['combined_stock_id'];
                 } elseif ($setting_instance->item_additional_fields['size']['active']) {
                     $additional_stock_id = $item['branch_item_size_id'];
-
                 } elseif ($setting_instance->is_manufacture_switch_on()) {
                     $additional_stock_id = $item['branch_item_inventory_type_id'];
 
@@ -307,6 +309,7 @@ class PurchaseReceiveItem
                     "additional_stock_id" => $additional_stock_id,
                     "batch" => $item['batch'],
                 ),true);
+
                 $net_document_base_stock = 0;
                 foreach($filter_document_base_stocks as $base_stock){
                     $net_document_base_stock += $base_stock['stock'];
