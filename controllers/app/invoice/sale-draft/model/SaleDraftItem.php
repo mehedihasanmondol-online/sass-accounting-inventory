@@ -48,6 +48,7 @@ class SaleDraftCopyItemView extends SaleDraftItem {
         $this->combined_stock_id = "invoice_draft_sale_items.combined_stock_id";
         $this->unit_id = "invoice_draft_sale_items.unit_id";
         $this->quantity = "invoice_draft_sale_items.quantity";
+        $this->flat_quantity = "invoice_draft_sale_items.flat_quantity";
         $this->rate = "invoice_draft_sale_items.rate";
         $this->vat_type = "invoice_draft_sale_items.vat_type";
         $this->flat_vat = "invoice_draft_sale_items.flat_vat";
@@ -146,4 +147,37 @@ class SaleItemDocumentCustomPropertyView{
     public $undelivered_bonus_quantity = 0;
     public $selected_unit_adjustable_quantity = 0;
     public $selected_unit_bonus_quantity = 0;
+}
+
+class SaleDraftActualReportSummeryView extends SaleDraftItem {
+    public $cancel_amount = "sum(invoice_draft_sale_items.flat_rate * invoice_draft_sale_items.canceled_quantity) as cancel_amount";
+    public $return_amount = "sum(invoice_draft_sale_items.flat_rate * invoice_draft_sale_items.return_quantity) as return_amount";
+    public $change_amount = "sum(invoice_draft_sale_items.flat_rate * invoice_draft_sale_items.changed_quantity) as change_amount";
+    public $net_delivered_quantity = "sum(invoice_draft_sale_items.delivered_quantity - invoice_draft_sale_items.changed_quantity - invoice_draft_sale_items.return_quantity) as net_delivered_quantity";
+    public $delivered_amount = "sum(invoice_draft_sale_items.flat_rate * (invoice_draft_sale_items.delivered_quantity - invoice_draft_sale_items.changed_quantity - invoice_draft_sale_items.return_quantity)) as delivered_amount";
+    public $cogs_per_quantity = "(invoice_draft_sale_items.line_purchase_price / invoice_draft_sale_items.delivered_quantity) as cogs_per_quantity";
+
+    public $item_name = "items.name as item_name";
+    public $item_id = "items.item_id";
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
+    public $time = "documents.time";
+    public $issue_date = "invoice_draft_sales.issue_date";
+    public $document_member_id = "documents.member_id as document_member_id ";
+
+    public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $bag_size = "items.bag_size";
+    public $code = "items.code";
+    public $model_number = "items.model_number";
+
+    public function __construct()
+    {
+        $this->flat_rate = "sum(invoice_draft_sale_items.flat_rate) as flat_rate";
+        $this->line_purchase_price = "sum(invoice_draft_sale_items.line_purchase_price) as line_purchase_price";
+        $this->flat_quantity = "sum(invoice_draft_sale_items.flat_quantity) as flat_quantity";
+        $this->delivered_quantity = "sum(invoice_draft_sale_items.delivered_quantity) as delivered_quantity";
+        $this->line_total = "sum(invoice_draft_sale_items.line_total) as line_total";
+        $this->document_id = "invoice_draft_sale_items.document_id";
+        $this->bonus_amount = "sum(invoice_draft_sale_items.flat_rate * invoice_draft_sale_items.bonus_quantity) as bonus_amount";
+    }
 }

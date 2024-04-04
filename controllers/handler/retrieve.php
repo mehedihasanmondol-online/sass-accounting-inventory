@@ -658,6 +658,18 @@
             return $debugger->conclusion();
         }
 
+        function draft_sale_dates(){
+            $debugger = new Debugger();
+            $request_instance = new SaleDraft();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
 
         function stock_expire_dates(){
             $debugger = new Debugger();
@@ -2472,6 +2484,10 @@
         function sale_report($export=false){
             return (new SaleReport())->get_report($export)->conclusion();
         }
+        function sale_draft_report($export=false){
+            return (new SaleDraftReport())->get_report($export)->conclusion();
+        }
+
         function salary_generate_list($export=false){
             return (new SalaryGenerate())->get_report($export)->conclusion();
         }

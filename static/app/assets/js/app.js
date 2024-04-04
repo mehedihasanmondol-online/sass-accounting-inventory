@@ -190,6 +190,7 @@ var urls = {
     edit_video:{"url":"/edit-video/:id","page":"edit-video"},
     sale_report:{"url":"/sales-report/:report_type","page":"sales-report","controllers":["sales-report","sale-report","customer-sale-report","service-sale-report","overdue-sale-report"]},
     patient_report:{"url":"/patient-report/:report_type","page":"patient-report","controllers":["patient-report","patient-statement-report","new-patient-statement-report","patient-therapy-report"]},
+    draft_sale_report:{"url":"/sale-draft-report","page":"sale-draft-report"},
     customer_balance_report:{"url":"/customer-balance-report","page":"customer-balance-report"},
     supplier_balance_report:{"url":"/supplier-balance-report","page":"supplier-balance-report"},
     purchase_report:{"url":"/purchase-report","page":"purchase-report"},
