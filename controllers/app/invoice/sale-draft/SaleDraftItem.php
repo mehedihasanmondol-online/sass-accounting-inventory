@@ -180,16 +180,15 @@ class SaleDraftItem
         $settings->set_manufacture_item_additional_field();
 
         $join_sql = "";
-        if ($settings->item_additional_fields['size']){
-            $join_sql .= " left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_draft_sale_items.branch_item_size_id 
+        $join_sql .= " left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_draft_sale_items.branch_item_size_id 
             left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
             left join tags as size_tag on size_tag.id = item_sizes.size_id ";
-        }
-        if ($settings->is_manufacture_switch_on()){
-            $join_sql .= " left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_draft_sale_items.branch_item_inventory_type_id 
+
+        $join_sql .= " left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_draft_sale_items.branch_item_inventory_type_id 
             left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
             left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id ";
-        }
+
+     
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleDraftItem\Model\SaleDraftActualReportSummeryView());
 
