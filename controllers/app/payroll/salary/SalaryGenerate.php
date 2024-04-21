@@ -227,9 +227,8 @@ class SalaryGenerate
         if (!$this->designation_id){
             $_REQUEST['designation'] = 0;
         }
-        if (!$this->receiver_id){
-            $_REQUEST['admin'] = 0;
-        }
+
+        $_REQUEST['admin'] = !$this->receiver_id ? 0 : $this->receiver_id;
 
 
         return (new SalarySheet($this->assistant->crud->connection))->add(count($this->user_ids));

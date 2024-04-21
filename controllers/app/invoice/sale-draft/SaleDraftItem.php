@@ -188,7 +188,7 @@ class SaleDraftItem
             left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
             left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id ";
 
-     
+
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleDraftItem\Model\SaleDraftActualReportSummeryView());
 
