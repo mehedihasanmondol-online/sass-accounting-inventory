@@ -216,6 +216,22 @@ class Time
         return $total_hours;
     }
 
+    function minute_difference($in_time,$out_time){
+
+        $total_minutes = 0;
+        if ($in_time and $out_time and $in_time != $out_time){
+            $datetime1 = new DateTime($in_time);
+            $datetime2 = new DateTime($out_time);
+
+            $interval = $datetime1->diff($datetime2);
+            $total_minutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+        }
+
+        return $total_minutes;
+    }
+
+
+
 
     function hours_calculator($hours){
 

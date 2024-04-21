@@ -56,6 +56,16 @@ class AttendanceLog
 
     }
 
+    public function last_log($user_id){
+        $sql = "where user_id = :user_id order by time desc";
+        $data = array(
+            ":user_id" => $user_id,
+        );
+        return $this->assistant->crud->retriever("attendance_logs",'time',$sql,$data);
+
+    }
+
+
 
     public function last_log_time($device_sn){
         $sql = "where device_sn = :device_sn order by id desc";

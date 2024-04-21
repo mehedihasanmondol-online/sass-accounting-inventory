@@ -784,7 +784,6 @@ class Attendance
 
     public function save_log(){
         $log_instance = new AttendanceLog($this->assistant->crud->connection);
-
         $log_instance->update_properties($this->device_sn,$this->device_user_id,$this->time);
 
         $assigned_user_id = $log_instance->user_id;
@@ -823,9 +822,27 @@ class Attendance
                 return $debugger_instance;
             }
 
+            //যদি ২ মিনিটের মধ্যে হয় তাহলে এই লগকে বাদ দিতে হবে।
+            $last_log = (new AttendanceLog($this->assistant->crud->connection))->last_log($this->user_id);
+            if ($last_log){
+                $time_diff = $this->assistant->time->minute_difference($last_log['time'],$this->entry_time);
+//                $this->assistant->print_array(array(
+//                    "last_time" => $last_log['time'],
+//                    "entry_time" => $this->entry_time,
+//                    "diff" => $time_diff
+//                ));
+                if ($time_diff <= 2){
+                    $debugger_instance->status = 1;
+                    $debugger_instance->add_message('Not calculated.Cause in 2 minute gap');
+                    return $debugger_instance;
+                }
+            }
+
+
             //প্রথমে সেভ করেছি লগ। কারন মেশিন থেকে যে ডাটায় আসুকনা কেন তা রাখতেই হবে।
             //কারন রেকর্ড থাকলে পরে ডাটার সাথে যা খুশি করা যাবে।
             $this->save_log();
+
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
