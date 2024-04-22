@@ -74,6 +74,20 @@
                 </div>
                 {{/ifCond}}
 
+                {{#ifCond document_type_option '===' '71'}}
+                <div class="uk-margin-medium-bottom">
+                    <address>
+                        <p><strong>{{sender_company_name}}</strong></p>
+                        <p>{{sender_contact_person}}</p>
+                        <p>{{sender_address}}</p>
+                        <p>{{sender_mobile_number}}</p>
+                    </address>
+
+                </div>
+                {{/ifCond}}
+
+
+
                 {{#if reference}}
                 {{#ifCond sale_person_name '!==' ''}}
                 <div class="uk-margin-medium-bottom">
@@ -137,10 +151,12 @@
 
                 </div>
                 {{#ifCond document_type_option '!==' '53'}}
+                {{#ifCond document_type_option '!==' '71'}}
                 <!--Payment status here-->
                 <div class="payment-status-content uk-display-inline-block">
 
                 </div>
+                {{/ifCond}}
                 {{/ifCond}}
             </div>
         </div>
@@ -183,6 +199,7 @@
 
 
                 {{#ifCond document_type_option '!==' '53'}}
+                {{#ifCond document_type_option '!==' '71'}}
 
                     {{#if payment_switch}}
                     <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
@@ -203,6 +220,7 @@
 
                     {{/if}}
                     </div>
+                {{/ifCond}}
                 {{/ifCond}}
 
 
@@ -364,9 +382,9 @@
 
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon">To:</span>
-                            <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
+                            <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'supplier_balance_adjustment'}} Supplier {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
                                 <select class="user-selector double-selectize-height" name="receiver_id">
-                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}} {{#ifCond document_type_option '===' 'collection_from_supplier'}} Supplier {{/ifCond}}</option>
+                                    <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'customer_balance_adjustment'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'supplier_balance_adjustment'}} Supplier {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}} {{#ifCond document_type_option '===' 'collection_from_supplier'}} Supplier {{/ifCond}}</option>
                                 </select>
                             </div>
                         </div>

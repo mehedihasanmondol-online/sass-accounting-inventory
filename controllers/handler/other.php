@@ -1019,6 +1019,11 @@ class other{
             $request_instance = new ReceiptCustomerBalanceAdjustment();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "supplier_balance_adjustment" and $document_type == "receipt"){
+            $request_instance = new ReceiptSupplierBalanceAdjustment();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
         elseif ($document_sub_type == "payment_to_customer" and $document_type == "receipt"){
             $request_instance = new ReceiptPaymentToCustomer();
             $result = $request_instance->delete($document_id)->conclusion();

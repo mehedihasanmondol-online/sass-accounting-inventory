@@ -500,6 +500,11 @@
                 $request_instance = new ReceiptCustomerBalanceAdjustment();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "supplier_balance_adjustment"){
+                $request_instance = new ReceiptSupplierBalanceAdjustment();
+                $result = $request_instance->edit()->conclusion();
+            }
+
             elseif ($document_type_option == "payment_to_customer"){
                 $request_instance = new ReceiptPaymentToCustomer();
                 $result = $request_instance->edit()->conclusion();

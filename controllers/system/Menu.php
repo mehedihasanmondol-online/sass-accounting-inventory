@@ -938,6 +938,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 312,
+                "menu_name" => "Settlement Discount",
+                "parent_id" => 265,
+                "link" => "receipt/supplier_balance_adjustment",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 261,
                 "menu_name" => "Recurring in",
                 "parent_id" => 266,

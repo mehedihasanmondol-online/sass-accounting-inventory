@@ -394,6 +394,11 @@
                 $request_instance = new ReceiptCustomerBalanceAdjustment();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type_option == "supplier_balance_adjustment"){
+                $request_instance = new ReceiptSupplierBalanceAdjustment();
+                $result = $request_instance->add()->conclusion();
+            }
+
 
             elseif ($document_type_option == "collection_from_recharge"){
                 $request_instance = new ReceiptCollectionFromRecharge();
