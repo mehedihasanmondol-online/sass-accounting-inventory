@@ -224,11 +224,12 @@ class Purchase
         $purchase_document->total_paid_amount = $this->assistant->number->amount($purchase_document->total_paid_amount,2);
         $purchase_document->grand_total = $this->assistant->number->amount($purchase_document->grand_total,2);
         $purchase_document->round_amount= $this->assistant->number->amount($purchase_document->round_amount,2);
-        $purchase_document->flat_discount= $this->assistant->number->amount($purchase_document->flat_discount,2);
+        $purchase_document->flat_discount= $this->assistant->number->amount($purchase_document->flat_discount + $purchase_document->adjustment_discount,2);
         $purchase_document->actual_total_price= $this->assistant->number->amount($purchase_document->actual_total_price,2);
         $purchase_document->total_vat= $this->assistant->number->amount($purchase_document->total_vat,2);
         $purchase_document->total_transport_cost= $this->assistant->number->amount($purchase_document->total_transport_cost,2);
         $purchase_document->total_labor_cost= $this->assistant->number->amount($purchase_document->total_labor_cost,2);
+        $purchase_document->adjustment_discount= $this->assistant->number->amount($purchase_document->adjustment_discount,2);
 
 
         $purchase_document_custom_property_view = new \App\purchase\Model\purchaseDocumentCustomPropertyView();
@@ -1540,6 +1541,10 @@ class Purchase
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
 
+        $this->adjustment_discount = $_REQUEST['adjustment_discount'] ?? $this->adjustment_discount;
+        $this->adjustment_discount = empty($this->adjustment_discount) ? 0 : $this->adjustment_discount;
+
+
         $this->ind_number = $_REQUEST['ind_number'] ?? $this->ind_number;
         $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
         $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
@@ -1606,6 +1611,11 @@ class Purchase
 
             $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
 
+            if ($this->net_payable_amount < $this->adjustment_discount){
+                throw new Exception("Rounding discount not more that ".$this->net_payable_amount);
+            }
+            $this->net_payable_amount -= $this->adjustment_discount;
+
             $round_figure = $this->assistant->number->round($this->net_payable_amount);
             $this->round_amount = $round_figure['round_amount'];
             $this->net_payable_amount = $round_figure['amount'];
@@ -1639,12 +1649,21 @@ class Purchase
             $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
         }
 
+        if ($this->edit_purchase_info['adjustment_discount']){
+            //reverse accounts entry for adjustment_discount
+            $accounts_manager_instance->add_registry(24,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_purchase_info['adjustment_discount']),"Adjustment discount reverse");
+        }
+
         // new account entry for labor cost
         $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,'',$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
         $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,'',$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
         $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,'',$this->round_amount,"Purchase Round amount ");
+
+        // new account entry for adjustment_discount
+        $accounts_manager_instance->add_registry(24,$document_instance->receiver_id,'',$this->adjustment_discount,"Adjustment discount amount ");
+
 
         if ($this->edit_purchase_info['customer_id']) {
 
@@ -1737,6 +1756,7 @@ class Purchase
                 "round_amount" => $this->round_amount,
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
+                "adjustment_discount" => $this->adjustment_discount,
                 "note" => $this->note,
                 "memo_number" => $this->memo_number,
                 "ind_number" => $this->ind_number,

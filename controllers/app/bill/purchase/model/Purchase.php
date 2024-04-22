@@ -42,6 +42,7 @@ trait PurchaseTrait{
     public $deliverable = "";
     public $drop_shipping_sale_id = "";
     public $customer_id = "";
+    public $adjustment_discount = "";
 }
 
 class Purchase
@@ -94,6 +95,7 @@ class PurchaseView extends Purchase {
         $this->batch = "bill_purchases.batch";
         $this->drop_shipping_sale_id = "bill_purchases.drop_shipping_sale_id";
         $this->customer_id = "bill_purchases.customer_id";
+        $this->adjustment_discount = "bill_purchases.adjustment_discount";
     }
 }
 

@@ -1734,12 +1734,16 @@
                                 <th>Net payable amount</th>
                                 <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
+
+                            {{#ifCond document_type '==' '1'}}
                             {{#ifCond software_info.invoice_optional_inputs.discount_control '==' 1}}
 
                             <tr>
                                 <th>Total if paid after due date</th>
                                 <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount_if_overdue 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
+                            {{/ifCond}}
+
                             {{/ifCond}}
 
                             <tr>
@@ -3376,12 +3380,11 @@
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
-                {{#ifCond document_type_option '==' 1}}
+
                 <div class="uk-width-medium-2-10">
                     <label>Rounding discount</label>
                     <input name="adjustment_discount" class="md-input" value="{{adjustment_discount}}">
                 </div>
-                {{/ifCond}}
 
                 {{#ifCond document_type_option '==' 6}}
 
