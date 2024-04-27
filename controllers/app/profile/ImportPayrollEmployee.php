@@ -65,7 +65,7 @@ class ImportPayrollEmployee
                     "name" => $row[$columns['Name']],
                     "member_id" => $row[$columns['Employee ID']],
                     "mobile" => $row[$columns['Mobile']],
-                    "designation" => $row[$columns['Designation']],
+                    "designation" => trim($row[$columns['Designation']]),
                     "division" => $row[$columns['Division']],
                     "district" => $row[$columns['District']],
                     "branch_id" => $row[$columns['Branch ID']],
@@ -99,12 +99,17 @@ class ImportPayrollEmployee
             $not_found_fields = array();
 
             $tag_instance->update_properties_by_tag($user_data['designation'],"designation");
-            if ($tag_instance->assigned){
-                $user_data['designation'] = $tag_instance->id;
-            }
-            else{
-                $not_found_fields[] = "designation (".$user_data['designation'].")";
-            }
+            $tag_instance->assign();
+            $user_data['designation'] = $tag_instance->id;
+
+//
+//            $tag_instance->update_properties_by_tag($user_data['designation'],"designation");
+//            if ($tag_instance->assigned){
+//                $user_data['designation'] = $tag_instance->id;
+//            }
+//            else{
+//                $not_found_fields[] = "designation (".$user_data['designation'].")";
+//            }
 
             $division_name = $user_data['division'];
             $district_name = $user_data['district'];
@@ -223,6 +228,7 @@ class ImportPayrollEmployee
     
 
     public function add(){
+        set_time_limit(0);
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
@@ -309,7 +315,7 @@ class ImportPayrollEmployee
 
                 },function ($transaction) use(&$debugger_instance){/// on error call back
                     $debugger_instance->add_error($transaction->error);
-                });
+                },$this->assistant->crud->connection);
 
             }
 
