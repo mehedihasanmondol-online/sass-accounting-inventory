@@ -535,7 +535,8 @@ class Attendance
         return $this->assistant->crud->creator("attendance",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
-    public function assign(){
+    public function assign($time_change=false){
+        $new_time = $this->time;
         $response_type = 2;
         $this->update_properties($this->user_id,$this->shift_id,$this->event_date,$this->event_type);
 
@@ -543,6 +544,17 @@ class Attendance
             $this->create();
             $this->id = $this->assistant->crud->last_insert_id();
             $response_type = 1;
+        }
+        else{
+//            $this->assistant->print_array($this->id);
+            $this->assistant->crud->modifier("attendance"," where  id = :id ",array(
+                "updates" => array(
+                    "time" => $time_change ? $new_time : $this->time
+                ),
+                "condition_data" => array(
+                    ":id" => $this->id
+                )
+            ));
         }
         return $response_type;
 
@@ -633,12 +645,13 @@ class Attendance
                 $attendance->create();
 
                 if ($attendance->event_type == "break_end"){
-                    $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"exit");
+//                    $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"exit");
                 }
                 else{
+//                    $this->assistant->print_array($this->time);
                     $this->event_type = "exit";
                     $this->time = $this->entry_time;
-                    $this->assign();
+                    $this->assign(true);
                 }
 
 
