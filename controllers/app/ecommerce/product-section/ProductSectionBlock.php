@@ -99,10 +99,14 @@ class ProductSectionBlock
             }
         }
 
-        $branch_items = (new BranchItem($this->assistant->crud->connection))->estimate_branch_items(array(
-            "branch_item_ids" => $branch_item_ids,
-            "shopping" => true
-        ))->data;
+        $branch_items = array();
+        if ($branch_item_ids){
+            $branch_items = (new BranchItem($this->assistant->crud->connection))->estimate_branch_items(array(
+                "branch_item_ids" => $branch_item_ids,
+                "shopping" => true
+            ))->data;
+        }
+
         $array_instance = new ArrayAction();
 
         foreach ($result as $index => $item){
