@@ -283,8 +283,13 @@ class ImportPayrollEmployee
                 new MysqlTransaction(function ($transaction) use(&$debugger_instance,$item,$index,&$total_done){
                     $this->assistant->crud->connection = $transaction->connection;
 
+                    if (strlen($item['mobile']) == 10){
+                        $item['mobile'] = "0".$item['mobile'];
+                    }
+
                     $_REQUEST['name'] = $item['name'];
                     $_REQUEST['mobile'] = $item['mobile'];
+
                     $_REQUEST['member_id'] = $item['member_id'];
                     $_REQUEST['device_user_id'] = $item['device_user_id'];
 
