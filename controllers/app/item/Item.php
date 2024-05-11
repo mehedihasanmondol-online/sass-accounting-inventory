@@ -377,7 +377,7 @@ class Item
 
         if ($range_from or $range_to){
             $skip = $range_from - 1;
-            $limit = $range_to - $skip;
+            $limit = $range_to - $range_from ;
         }
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBarcodeView());
         $join_sql = "";
