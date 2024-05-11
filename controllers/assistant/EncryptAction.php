@@ -175,17 +175,35 @@ class EncryptAction
                 $folder_explode = explode("to",$folder);
                 $zip->addEmptyDir($folder);
                 for ($i=$folder_explode[0];$i<=$folder_explode[1];$i++){
-                    $item = $codes[$i-1+$folder_start_number-1];
-                    if ($qrcode){
-                        $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($item['qrcode'],$item['name'],$item['parts_number'],$item['rack'],$item['model_number']));
-                        $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".jpg",  $qrcode_sticker);
+//                    (new ExecutionPrintAssistant())->print_array(array(
+//                        "increment" => $i,
+//                        "folder_start_number" => $folder_start_number,
+//                        "start" => $folder_explode[0],
+//                        "end" => $folder_explode[1],
+//                        "folters" => $folders,
+//                        "total_code" => $total_code,
+//                    ));
+//                    (new ExecutionPrintAssistant())->print_array($folders);
+//                    (new ExecutionPrintAssistant())->print_array($codes);
+//                    (new ExecutionPrintAssistant())->print_line($i-1+$folder_start_number-1);
+//
+//                    break;
+                    //(1 - 1) - (0 - 1)
+                    // 10 - 9
+                    if (isset($codes[$i - $folder_start_number])){
+                        $item = $codes[$i - $folder_start_number];
+                        if ($qrcode){
+                            $qrcode_sticker = $this->get_jpg_blob(PROJECT_ROOT.$this->item_sticker_print($item['qrcode'],$item['name'],$item['parts_number'],$item['rack'],$item['model_number']));
+                            $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".jpg",  $qrcode_sticker);
 
 
-                    }else{
-                        $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".png",  $this->barcode_generator($item['barcode'],false));
+                        }else{
+                            $zip->addFromString( $folder."/".(new StringAction())->clear_unwanted_character($item['qrcode']).".png",  $this->barcode_generator($item['barcode'],false));
 
+                        }
                     }
-                    if ($i >=$total_code){
+
+                    else{
                         break;
                     }
                 }
