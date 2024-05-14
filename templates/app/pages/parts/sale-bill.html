@@ -1746,6 +1746,16 @@
 
                             {{/ifCond}}
 
+                            {{#ifCond software_info.invoice_optional_inputs.total_paid_amount '==' 1}}
+
+                            <tr>
+                                <th>Total paid</th>
+                                <td class="uk-text-right uk-text-bold">{{readable_number total_paid_amount 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                            </tr>
+                            {{/ifCond}}
+
+
+
                             <tr>
                                 <td>Balance due</td>
                                 <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>

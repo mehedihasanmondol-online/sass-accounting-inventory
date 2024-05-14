@@ -436,10 +436,16 @@
                                         <label for="manual_delivery_status" class="inline-label">Manual delivery status</label>
                                     </div>
                                     <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.total_paid_amount == 1" checked data-switchery id="total_paid_amount" name="total_paid_amount" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.total_paid_amount == 0" data-switchery id="total_paid_amount" name="total_paid_amount" value="1">
+                                        <label for="total_paid_amount" class="inline-label">Total paid amount</label>
+                                    </div>
+                                    <div class="uk-form-row">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due == 1" checked data-switchery id="customer_total_due" name="customer_total_due" value="1">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due == 0" data-switchery id="customer_total_due" name="customer_total_due" value="1">
                                         <label for="customer_total_due" class="inline-label">Customer total due</label>
                                     </div>
+                                    
                                     <div class="uk-form-row">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due_print == 1" checked data-switchery id="customer_total_due_print" name="customer_total_due_print" value="1">
                                         <input type="checkbox" ng-if="software.invoice_optional_inputs.customer_total_due_print == 0" data-switchery id="customer_total_due_print" name="customer_total_due_print" value="1">
