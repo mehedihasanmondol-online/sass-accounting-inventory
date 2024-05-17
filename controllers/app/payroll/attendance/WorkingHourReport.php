@@ -313,9 +313,11 @@ class WorkingHourReport
                 foreach ($query_rows as $index => $query_row){
 
                     if ($query_row['in_time'] and $query_row['out_time']){
+//                        $this->assistant->print_array($query_row);
                         $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
                         $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
 
+//                        $this->assistant->print_array($query_rows[$index]);
                         $breaks_string = array();
 
                         foreach ($query_rows[$index]['breaks'] as $in => $break){
@@ -336,6 +338,7 @@ class WorkingHourReport
                         elseif ($this->template == "details"){
                             $hours_array[] = $query_rows[$index]['total_hours'];
 
+//                            $this->assistant->print_array($query_rows[$index]['total_hours']);
                             $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
 
                             if ($query_rows[$index]['service_hour'] and $query_rows[$index]['service_hour'] < $decimal_total_hours){
@@ -367,6 +370,8 @@ class WorkingHourReport
                 $debugger->data = array_values($query_rows);
             }
 
+//            $this->assistant->print_array($hours_array);
+//            $this->assistant->print_array($this->assistant->time->hours_calculator($hours_array));
             $debugger->add_property('summery_view',$summery_view);
             $debugger->add_property('salary_report',$salary_report);
             $debugger->add_property('total_benefit',$total_benefit);

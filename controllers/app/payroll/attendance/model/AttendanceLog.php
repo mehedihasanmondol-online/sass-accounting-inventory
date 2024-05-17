@@ -70,6 +70,7 @@ class AttendanceLogDataTableView extends AttendanceLog {
         $this->device_sn = "attendance_logs.device_sn";
         $this->device_user_id = "attendance_logs.device_user_id";
         $this->time = "attendance_logs.time";
+        $this->id = "attendance_logs.id";
 
     }
 }

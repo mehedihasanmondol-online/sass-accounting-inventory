@@ -2961,6 +2961,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             $scope.table_columns_format = [
                                 {
+                                    label:"id",
+                                    name:"Entry Sl."
+                                },
+                                {
                                     label:"name",
                                     name:"Name"
                                 },

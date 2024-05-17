@@ -209,7 +209,9 @@ class Time
         }
 
         if((new NumberAction())->is_divisional($total_minutes,60)){
-            $total_hours += floor($total_minutes / 60);
+//            $total_hours += floor($total_minutes / 60);
+            $total_hours += $total_minutes > 0 ? floor($total_minutes / 60) : ceil($total_minutes / 60);
+
             $total_minutes = $total_minutes % 60;
             $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
         }
@@ -243,7 +245,7 @@ class Time
         }
 
         if((new NumberAction())->is_divisional($total_minutes,60)){
-            $total_hours += floor($total_minutes / 60);
+            $total_hours += $total_minutes > 0 ? floor($total_minutes / 60) : ceil($total_minutes / 60);
             $total_minutes = $total_minutes % 60;
 
             $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
@@ -263,7 +265,9 @@ class Time
         $total_hours = 0;
 
         if ((new NumberAction())->is_divisional($net_minutes,60)){
-            $total_hours = floor($net_minutes / 60);
+//            $total_hours = floor($net_minutes / 60);
+            $total_hours += $net_minutes > 0 ? floor($net_minutes / 60) : ceil($net_minutes / 60);
+
             $total_minutes = $net_minutes % 60;
 
             $total_hours = (new NumberAction())->make_double_digit_number($total_hours).":".(new NumberAction())->make_double_digit_number($total_minutes);
