@@ -913,7 +913,11 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         let item_info = response.data;
                                         let branch_item_id = item_info.branch_item_id;
                                         if (branch_item_id !== undefined){
-                                            Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
+                                            let inventory_type = item_info.inventory_types[0] || {};
+                                            let branch_item_inventory_type_id = inventory_type.branch_item_inventory_type_id || 0;
+                                            Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info,0,branch_item_inventory_type_id);
+
+
                                             $("[name='barcode']").val("");
                                         }
                                     }

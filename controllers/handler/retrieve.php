@@ -844,7 +844,10 @@
             $item_info = $item_instance->get_item_by_barcode($keyword);
             if ($item_info){
                 $branch_items = (new BranchItem())->estimate_branch_items(array(
-                    "item_ids" => $item_info['item_id']
+                    "item_ids" => $item_info['item_id'],
+                    "stock_required" => 1,
+                    "pos" => 1,
+                    "inventory_type" => 'finish_goods',
                 ),1);
                 $debugger->data = $branch_items->data[0] ?? array();
                 if ($debugger->data){
