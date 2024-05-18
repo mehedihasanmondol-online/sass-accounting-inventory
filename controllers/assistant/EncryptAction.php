@@ -45,7 +45,8 @@ class EncryptAction
 
         //Get Text Width and text height
         $text_width =  $lower_right_x - $lower_left_x; //or  $upper_right_x - $upper_left_x
-        $text_height = $lower_right_y - $upper_right_y; //or  $lower_left_y - $upper_left_y
+//        $text_height = $lower_right_y - $upper_right_y; //or  $lower_left_y - $upper_left_y
+        $text_height = 0; //or  $lower_left_y - $upper_left_y
 
         $output_height = $orig_height + ($padding * 2) + $text_height;
         $output_width = $orig_width + ($padding * 2);
@@ -66,7 +67,7 @@ class EncryptAction
 
 
 
-        imagettftext( $canvas, $font_size, 0, $start_x_offset,$orig_height + $text_height + $padding , 0, $font_path, $code) ;
+//        imagettftext( $canvas, $font_size, 0, $start_x_offset,$orig_height + $text_height + $padding , 0, $font_path, $code) ;
 
         $barcode_blob = "";
         // Using imagepng() results in clearer text compared with imagejpeg()
