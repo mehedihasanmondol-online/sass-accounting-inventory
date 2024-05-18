@@ -210,8 +210,9 @@
             <table ng-repeat="row in rows" width="100%">
                 <tr>
                     <td style="vertical-align: top">
-                        ((row.parts_number))<br>
-                        ((row.name))
+                        ((row.name))<br>
+                        ((row.parts_number))
+
 
                         <table class="uk-table">
                             <tr>
@@ -228,11 +229,11 @@
                         </table>
 
                     </td>
-                    <td ng-if="item_additional_fields.barcode.active" class="uk-text-right">
-                        <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
+                    <td  style="vertical-align: top" ng-if="item_additional_fields.barcode.active" class="uk-text-right">
+                        <img class="barcode-img" style="min-width: 100px" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
                     </td>
-                    <td ng-if="item_additional_fields.qrcode.active" class="uk-text-right">
-                        <img class="barcode-img" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
+                    <td  style="vertical-align: top" ng-if="item_additional_fields.qrcode.active" class="uk-text-right">
+                        <img class="barcode-img" style="min-width: 100px" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
                     </td>
                 </tr>
             </table>
