@@ -13,7 +13,7 @@
         </div>
     </h3>
 
-    <div class="md-card" id="report_container">
+    <div class="md-card " id="report_container">
         <div class="md-card-content print-padding-remove">
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
@@ -205,38 +205,62 @@
 
         </div>
     </div>
-    <div id="sticker_print_container" class="uk-hidden">
+    <div id="sticker_print_container" class="uk-hidden" >
+    <!--<div id="sticker_print_container" >-->
         <div ng-if="print_sticker_clicked">
-            <table ng-repeat="row in rows" width="100%">
-                <tr>
-                    <td style="vertical-align: top">
-                        ((row.name))<br>
-                        ((row.parts_number))
+        <!--<div>-->
+            <div ng-if="item_additional_fields.qrcode.active">
+                <table ng-repeat="row in rows" width="100%">
+                    <tr>
+                        <td style="vertical-align: top">
+                            ((row.name))<br>
+                            ((row.parts_number))
 
 
-                        <table class="uk-table">
-                            <tr>
-                                <td style="padding-left: 0">MRP</td>
-                                <td ng-if="item_additional_fields.model_number.active">Model</td>
-                                <td ng-if="item_additional_fields.code.active">Code</td>
-                            </tr>
-                            <tr>
-                                <td style="padding-left: 0;border-bottom: 0;white-space: nowrap" >((row.selling_price)) ((currency))</td>
-                                <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
-                                <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.code.active">((row.item_code))</td>
-                            </tr>
+                            <table class="uk-table">
+                                <tr>
+                                    <td style="padding-left: 0">MRP</td>
+                                    <td ng-if="item_additional_fields.model_number.active">Model</td>
+                                    <td ng-if="item_additional_fields.code.active">Code</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left: 0;border-bottom: 0;white-space: nowrap" >((row.selling_price)) ((currency))</td>
+                                    <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
+                                    <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.code.active">((row.item_code))</td>
+                                </tr>
 
-                        </table>
+                            </table>
 
-                    </td>
-                    <td  style="vertical-align: top" ng-if="item_additional_fields.barcode.active" class="uk-text-right">
-                        <img class="barcode-img" style="min-width: 100px" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
-                    </td>
-                    <td  style="vertical-align: top" ng-if="item_additional_fields.qrcode.active" class="uk-text-right">
-                        <img class="barcode-img" style="min-width: 100px" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
-                    </td>
-                </tr>
-            </table>
+                        </td>
+                        <td  style="vertical-align: top" class="uk-text-right">
+                            <img class="barcode-img" style="min-width: 100px" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div ng-if="item_additional_fields.barcode.active">
+                <table ng-repeat="row in rows" width="100%">
+                    <tr>
+                        <td  style="vertical-align: top" class="uk-text-left">
+                            <img class="barcode-img" style="min-width: 100px;max-width: 100%" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="vertical-align: top">
+                            <div>
+                                ((row.name))
+                            </div>
+
+                            <span style="white-space: nowrap">MRP: ((row.selling_price)) ((currency))</span>
+                            <span ng-if="item_additional_fields.model_number.active"> | Model: ((row.model_number))</span>
+                            <span ng-if="item_additional_fields.code.active"> | Model: ((row.item_code))</span>
+
+
+                    </tr>
+                </table>
+            </div>
+
+
         </div>
 
     </div>
