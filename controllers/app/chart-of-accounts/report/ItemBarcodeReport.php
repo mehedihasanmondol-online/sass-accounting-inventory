@@ -145,6 +145,10 @@ class ItemBarcodeReport
                 "range_to" => $this->range_to,
             ))->data;
 
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($item['selling_price']);
+            }
+
             if ($export){
                 if ($debugger->data){
 

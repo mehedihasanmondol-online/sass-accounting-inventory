@@ -1,10 +1,10 @@
 <div id="page_content_inner" ng-controller="item_barcode_report">
-    <h3 class="uk-margin-bottom"> ((page_title))
+    <h3 class="uk-margin-bottom" id="page_title"> ((page_title))
         <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
             <button class="md-btn"><i class="material-icons">get_app</i></button>
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav uk-nav-dropdown">
-                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="print()"><i class="material-icons">print</i> Print</a></li>
                     <li ng-if="item_additional_fields.barcode.active"><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Export barcode</a></li>
                     <li ng-if="item_additional_fields.qrcode.active"><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Export qrcode</a></li>
                     <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
@@ -13,7 +13,7 @@
         </div>
     </h3>
 
-    <div class="md-card">
+    <div class="md-card" id="report_container">
         <div class="md-card-content print-padding-remove">
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
@@ -153,6 +153,7 @@
                             <thead>
                             <tr>
                                 <th>Item name</th>
+                                <th>MRP</th>
                                 <th ng-if="item_additional_fields.barcode.active">Barcode</th>
                                 <th ng-if="item_additional_fields.qrcode.active">Qrcode</th>
 
@@ -170,6 +171,7 @@
                             <tbody>
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
+                                <td>((row.selling_price)) ((currency))</td>
                                 <td ng-if="item_additional_fields.barcode.active">
                                     <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
                                 </td>
@@ -202,6 +204,40 @@
             </div>
 
         </div>
+    </div>
+    <div id="sticker_print_container" class="uk-hidden">
+        <div ng-if="print_sticker_clicked">
+            <table ng-repeat="row in rows" width="100%">
+                <tr>
+                    <td style="vertical-align: top">
+                        ((row.parts_number))<br>
+                        ((row.name))
+
+                        <table class="uk-table">
+                            <tr>
+                                <td style="padding-left: 0">MRP</td>
+                                <td ng-if="item_additional_fields.model_number.active">Model</td>
+                                <td ng-if="item_additional_fields.code.active">Code</td>
+                            </tr>
+                            <tr>
+                                <td style="padding-left: 0;border-bottom: 0;white-space: nowrap" >((row.selling_price)) ((currency))</td>
+                                <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
+                                <td style="padding-left: 0;border-bottom: 0" ng-if="item_additional_fields.code.active">((row.item_code))</td>
+                            </tr>
+
+                        </table>
+
+                    </td>
+                    <td ng-if="item_additional_fields.barcode.active" class="uk-text-right">
+                        <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode">
+                    </td>
+                    <td ng-if="item_additional_fields.qrcode.active" class="uk-text-right">
+                        <img class="barcode-img" ng-src="((row.qrcode_blob))" alt="((item.name)) qrcode">
+                    </td>
+                </tr>
+            </table>
+        </div>
+
     </div>
 </div>
 <div class="scroll-shortcut">

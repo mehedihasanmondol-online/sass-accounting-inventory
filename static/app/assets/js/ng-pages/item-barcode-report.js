@@ -1,12 +1,25 @@
 // stock report
 app.register.controller("item_barcode_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
+    $scope.print_sticker_clicked = 0;
     let page_name = Models.page_name($location);
     $scope.page_title = "Barcode report";
     let visible_columns = [];
 
     let loaded = 0;
 
+
+    $scope.print = function(){
+        $scope.print_sticker_clicked = 1;
+        $timeout(function () {
+            $("#report_container,#page_title").addClass("hidden-print");
+            $("#sticker_print_container").addClass("visible-print");
+            print();
+        },1000);
+
+
+
+    };
 
     Models.handlebars_resource(function () {
         Models.item_resource(function () {

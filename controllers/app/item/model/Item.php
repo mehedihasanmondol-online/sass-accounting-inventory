@@ -224,6 +224,7 @@ class ItemBarcodeView extends Item{
         $this->barcode = "items.barcode";
         $this->qrcode = "items.qrcode";
         $this->parts_number = "items.parts_number";
+        $this->selling_price = "items.selling_price";
     }
 }
 class ItemBarcodeSetView extends ItemBarcodeView{
