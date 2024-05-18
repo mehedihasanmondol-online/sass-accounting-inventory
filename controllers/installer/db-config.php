@@ -76,8 +76,8 @@
 
     class local_db{
 	    public $db_host = "localhost";
-	    public $db_name = "accounting_inventory";
-//	    public $db_name = "annex_leather";
+//	    public $db_name = "accounting_inventory";
+	    public $db_name = "annex_leather";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }

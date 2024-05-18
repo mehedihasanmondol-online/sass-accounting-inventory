@@ -24,7 +24,8 @@
             },
             regexp: {
                 scan: {
-                    barcode: '\\d+'
+                    // barcode: '\\d+'
+                    barcode: '.*'
                 },
                 swipe: {
                     card: '\\%B(\\d+)\\^(\\w+)\\/(\\w+)\\^\\d+\\?;\\d+=(\\d\\d)(\\d\\d)\\d+\\?'
