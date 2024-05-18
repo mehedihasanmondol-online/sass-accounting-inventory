@@ -652,6 +652,7 @@ class BranchItem
         items.name like :name_keyword or 
         items.code like :code_keyword or 
         items.barcode like :barcode_keyword or
+        items.qrcode like :qrcode_keyword or
         brand_tag.tag like :brand_keyword or 
         group_tag.tag like :group_keyword or 
         category_tag.tag like :category_keyword or 
@@ -665,6 +666,7 @@ class BranchItem
             ":active" => 1,
             ":assign" => 1,
             ":name_keyword" => "%".$search_keyword."%",
+            ":qrcode_keyword" => "%".$search_keyword."%",
             ":code_keyword" => "%".$search_keyword."%",
             ":barcode_keyword" => "%".$search_keyword."%",
             ":brand_keyword" => "%".$search_keyword."%",

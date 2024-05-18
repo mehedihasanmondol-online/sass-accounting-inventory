@@ -1266,6 +1266,7 @@
                             })
                     }
                 });
+            $header_main.css("background","#1976d2");
         },
         search_hide: function() {
             $header_main
@@ -1289,6 +1290,7 @@
                             })
                     }
                 });
+            $header_main.css("background","white");
         },
         search_autocomplete: function() {
             // 'on item selected' event
