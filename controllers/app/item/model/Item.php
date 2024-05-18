@@ -319,6 +319,7 @@ class ItemDataTableView {
         $this->name = "items.name";
         $this->code = "items.code";
         $this->qrcode = "items.qrcode";
+        $this->barcode = "items.barcode";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
         $this->bag_size = "items.bag_size";

@@ -261,6 +261,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"qrcode",
                                     name:"Qrcode"
                                 },
+                                {
+                                    label:"barcode",
+                                    name:"Barcode"
+                                },
+
 
 
                                 {
@@ -377,6 +382,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.barcode.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','barcode');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
 
                             
 
