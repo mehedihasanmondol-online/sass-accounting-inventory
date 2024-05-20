@@ -13,6 +13,7 @@ class Admin extends Profile
 
     use Model\AdminTrait;
     public $designation_id = "";
+    public $department_id = "";
     public $blood_group_id = "";
     public $device_user_id = "";
     public $institute_id = "";
@@ -53,6 +54,7 @@ class Admin extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join tags as department_tag on department_tag.id = $this->table_name.department 
         left join pay_structure_templates on pay_structure_templates.designation = $this->table_name.designation and pay_structure_templates.user_id = ''
         
         left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
@@ -123,6 +125,7 @@ class Admin extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join tags as department_tag on department_tag.id = $this->table_name.department 
         left join pay_structure_templates on pay_structure_templates.designation = $this->table_name.designation and pay_structure_templates.user_id = ''
         left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
         where profiles.user_id = :user_id ";
@@ -939,6 +942,7 @@ class Admin extends Profile
 
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->department = $_REQUEST['department'] ?? $this->department;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
         $this->email = $_REQUEST['email'] ?? $this->email;

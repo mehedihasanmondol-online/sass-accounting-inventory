@@ -16,6 +16,8 @@ trait AdminTrait{
     public $joining_date = "";
     public $basic_salary = "";
     public $designation = "";
+
+    public $department = "";
     public $blood_group = "";
     public $address = "";
     public $active = "";
@@ -55,6 +57,7 @@ class AdminSchema implements \ModelInterface
 }
 class AdminView extends Admin {
     public $designation_id = "designation_tag.tag as designation";
+    public $department_id = "department_tag.tag as department";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
     public $default_pay_structure = "pay_structure_templates.id as default_pay_structure";
 
@@ -73,6 +76,7 @@ class AdminView extends Admin {
         $this->joining_date = "$table_name.joining_date";
         $this->basic_salary = "$table_name.basic_salary";
         $this->designation = "$table_name.designation as designation_id ";
+        $this->department = "$table_name.department as department_id ";
         $this->blood_group = "$table_name.blood_group as blood_group_id";
         $this->address = "$table_name.address";
         $this->active = "$table_name.active";

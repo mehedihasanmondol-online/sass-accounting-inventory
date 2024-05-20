@@ -288,6 +288,16 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                         Models.tag_chooser($http, $scope, function (element) {
                         }, options);
 
+                        options = {
+                            type: "department",
+                            class_name: ".department-chooser",
+                            editable:false
+                        };
+
+                        Models.tag_chooser($http, $scope, function (element) {
+                        }, options);
+
+
 
                         Models.init_requirement();
 

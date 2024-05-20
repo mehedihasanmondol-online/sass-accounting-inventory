@@ -15,6 +15,7 @@ class WorkingHourReport
     public $end_date = "";
     public $receiver_id = "";
     public $designation_id = "";
+    public $department_id = "";
     public $branch_id = "";
     public $status = "";
     public $user_ids = array();
@@ -56,6 +57,7 @@ class WorkingHourReport
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->designation_id = $_REQUEST['designation'] ?? $this->designation_id;
+        $this->department_id = $_REQUEST['department'] ?? $this->department_id;
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->user_ids = $_REQUEST['admin_user_id'] ?? $this->user_ids;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
@@ -125,7 +127,7 @@ class WorkingHourReport
                 $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
             }
-            $tag_ids = array($this->designation_id);
+            $tag_ids = array($this->designation_id,$this->department_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
                 $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
@@ -179,6 +181,11 @@ class WorkingHourReport
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
             }
+            if ($this->department_id){
+                $sql .= " and admins.department = :department_id";
+                $sql_data[':department_id'] = $this->designation_id;
+            }
+
 
             if ($this->branch_id){
                 $sql .= " and attendance.institute_id = :branch_id";
