@@ -162,7 +162,7 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                     $("#extra_benefit_rules .rule-content").addClass("uk-hidden");
                                 }
                             });
-                         
+
 
                             setTimeout(function() {
                                 // reinitialize uikit margin

@@ -121,6 +121,7 @@ class Admin extends Profile
         return true;
     }
 
+
     public function basic_update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
@@ -139,6 +140,28 @@ class Admin extends Profile
 
         return true;
     }
+
+    public function get_basic_pay_structure($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminPayStructureView($this->table_name));
+        $sql = "left join pay_structure_templates on pay_structure_templates.designation = $this->table_name.designation and pay_structure_templates.user_id = ''
+        where $this->table_name.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+        if ($result){
+            if ($result['pay_structure_template_id'] == 0){
+                $result['pay_structure_template_id'] = $result['default_pay_structure'];
+            }
+
+            $pay_structure = new PayStructure($this->assistant->crud->connection);
+            $pay_structure->basic_update_properties($result['pay_structure_template_id']);
+
+            $result = array_merge($result,$pay_structure->get_pay_structure_template());
+        }
+
+        return $result;
+    }
+
 
     public function get_admin_access_data($user_id){
         $debugger = new Debugger();

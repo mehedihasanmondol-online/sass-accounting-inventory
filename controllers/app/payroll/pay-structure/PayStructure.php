@@ -52,6 +52,24 @@ class PayStructure
         return true;
 
     }
+    public function basic_update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\PayStructure\Model\PayStructureView());
+        $sql = "left join tags as designation_tag on designation_tag.id = pay_structure_templates.designation 
+        where pay_structure_templates.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("pay_structure_templates",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
 
 
     public function get_structure_id_by_designation($designation_id){

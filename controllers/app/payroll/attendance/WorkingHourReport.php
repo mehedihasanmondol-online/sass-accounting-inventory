@@ -334,10 +334,19 @@ class WorkingHourReport
 
 
                         if ($this->template == "extra_benefit"){
-                            if ($this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']) >= $setting_instance->payroll_extra_benefit['hour']){
-                                $total_benefit += $setting_instance->payroll_extra_benefit['amount'];
+                            $decimal_hour = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
+                            $user_pay_structure = (new Admin($this->assistant->crud->connection))->get_basic_pay_structure($query_row['user_id']);
+                            if ($user_pay_structure){
+                                if ($decimal_hour >= $user_pay_structure['extra_benefit_hour'] ){
+                                    $total_benefit += $user_pay_structure['extra_benefit_amount'];
+                                    $query_rows[$index]['extra_benefit'] = $user_pay_structure['extra_benefit_amount'];
+                                }
+                                else{
+                                    unset($query_rows[$index]);
+                                }
 
                             }
+
                             else{
                                 unset($query_rows[$index]);
                             }

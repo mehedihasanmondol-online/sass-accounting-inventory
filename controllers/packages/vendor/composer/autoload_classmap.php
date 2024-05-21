@@ -101,6 +101,7 @@ return array(
     'App\\Admin\\Model\\AdminDocumentView' => $baseDir . '/../app/profile/model/Admin.php',
     'App\\Admin\\Model\\AdminListView' => $baseDir . '/../app/profile/model/Admin.php',
     'App\\Admin\\Model\\AdminOnlineView' => $baseDir . '/../app/profile/model/Admin.php',
+    'App\\Admin\\Model\\AdminPayStructureView' => $baseDir . '/../app/profile/model/Admin.php',
     'App\\Admin\\Model\\AdminPayrollView' => $baseDir . '/../app/profile/model/Admin.php',
     'App\\Admin\\Model\\AdminPropertyView' => $baseDir . '/../app/profile/model/Admin.php',
     'App\\Admin\\Model\\AdminSchema' => $baseDir . '/../app/profile/model/Admin.php',

@@ -546,6 +546,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Admin\\Model\\AdminDocumentView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
         'App\\Admin\\Model\\AdminListView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
         'App\\Admin\\Model\\AdminOnlineView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
+        'App\\Admin\\Model\\AdminPayStructureView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
         'App\\Admin\\Model\\AdminPayrollView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
         'App\\Admin\\Model\\AdminPropertyView' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',
         'App\\Admin\\Model\\AdminSchema' => __DIR__ . '/../..' . '/../app/profile/model/Admin.php',

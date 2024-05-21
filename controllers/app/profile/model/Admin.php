@@ -97,6 +97,18 @@ class AdminView extends Admin {
     }
 }
 
+class AdminPayStructureView extends Admin {
+    public $default_pay_structure = "pay_structure_templates.id as default_pay_structure";
+
+    public function __construct($table_name="admins")
+    {
+        $this->user_id = "$table_name.user_id";
+        $this->pay_structure_template_id = "$table_name.pay_structure_template_id";
+
+    }
+}
+
+
 class AdminPayrollView extends Admin {
     public function __construct($table_name="admins")
     {
