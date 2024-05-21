@@ -40,6 +40,15 @@
                                 </span>
                             </div>
                         </div>
+
+                        
+
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Report type">
+                            <select class="template-selectize" name="template">
+                                <option value="">Report type</option>
+                            </select>
+                        </div>
+
                         <div class="uk-width-medium-1-4 parsley-row">
                             <div class="uk-input-group tag-chooser department-chooser" data-uk-tooltip="" title="Department">
                                 <select name="department" >
@@ -50,13 +59,6 @@
                                     <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
                                 </span>
                             </div>
-                        </div>
-                        
-
-                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Report type">
-                            <select class="template-selectize" name="template">
-                                <option value="">Report type</option>
-                            </select>
                         </div>
 
 
@@ -149,6 +151,7 @@
                                     <th>Admin</th>
                                     <th ng-if="!summery_view">Log time (In - Out)</th>
                                     <th>Working (hour:minute)</th>
+                                    <th ng-if="total_benefit">Extra benefit</th>
                                     <th ng-if="summery_view">Overtime (hour:minute)</th>
                                     <th ng-if="salary_report">Basic</th>
                                     <th ng-if="salary_report">Overtime</th>
@@ -211,6 +214,12 @@
             {{{total_hours}}}<br>
             <span class="uk-text-small uk-text-muted">{{break_string}}</span>
         </td>
+        {{#if extra_benefit}}
+        <td>
+            {{{extra_benefit}}}
+
+        </td>
+        {{/if}}
 
 
 
