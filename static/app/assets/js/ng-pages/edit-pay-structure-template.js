@@ -434,6 +434,21 @@ app.register.controller("edit_pay_structure_template",['$scope','$http','$rootSc
                                     $("#attendance_bonus_rules .rule-content").removeClass("uk-hidden");
                                 }
                                 
+                                $("#extra_benefit_status").on("change",function () {
+                                    let status = $(this).prop("checked");
+                                    if (status){
+                                        $("#extra_benefit_rules .rule-content").removeClass("uk-hidden");
+                                    }
+                                    else{
+                                        $("#extra_benefit_rules .rule-content").addClass("uk-hidden");
+                                    }
+                                });
+                                if (Number($scope.pay_structure_template.extra_benefit_status)){
+                                    $("#extra_benefit_rules .rule-content").removeClass("uk-hidden");
+                                }
+                                
+                                
+                                
                                 
 
 

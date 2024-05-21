@@ -29,6 +29,9 @@ trait PayStructureTrait
     public $attendance_bonus_status = "";
     public $attendance_bonus_day = "";
     public $attendance_bonus_amount = "";
+    public $extra_benefit_status = "";
+    public $extra_benefit_hour = "";
+    public $extra_benefit_amount = "";
 
 }
 
@@ -70,6 +73,9 @@ class PayStructureView extends PayStructure {
         $this->attendance_bonus_status = "pay_structure_templates.attendance_bonus_status";
         $this->attendance_bonus_day = "pay_structure_templates.attendance_bonus_day";
         $this->attendance_bonus_amount = "pay_structure_templates.attendance_bonus_amount";
+        $this->extra_benefit_status = "pay_structure_templates.extra_benefit_status";
+        $this->extra_benefit_hour = "pay_structure_templates.extra_benefit_hour";
+        $this->extra_benefit_amount = "pay_structure_templates.extra_benefit_amount";
 
 
     }

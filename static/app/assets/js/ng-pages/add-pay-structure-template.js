@@ -153,6 +153,16 @@ app.register.controller("add_pay_structure_template",['$scope','$http','$rootSco
                                 }
                             });
 
+                            $("#extra_benefit_status").on("change",function () {
+                                let status = $(this).prop("checked");
+                                if (status){
+                                    $("#extra_benefit_rules .rule-content").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $("#extra_benefit_rules .rule-content").addClass("uk-hidden");
+                                }
+                            });
+                         
 
                             setTimeout(function() {
                                 // reinitialize uikit margin
