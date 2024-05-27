@@ -1770,6 +1770,7 @@
         }
 
         function estimate_profiles($keyword,$skip=0,$user_type=null){
+
             $request_instance = new Profile();
             return $request_instance->estimate_profiles(array(
                 "search_keyword" => $keyword,
