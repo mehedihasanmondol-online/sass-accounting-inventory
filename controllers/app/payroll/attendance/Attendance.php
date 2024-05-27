@@ -196,6 +196,8 @@ class Attendance
         }
 
     }
+
+
     function monthly_events_of_institute($institute_id,$year,$month,$requirement=array()){
         $debugger = new Debugger();
 

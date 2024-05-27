@@ -102,17 +102,10 @@ class ManualAttendance
         }
         $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
         foreach ($debugger->data as $index => $item){
-            if ($item['in_time']){
-                $debugger->data[$index]['in_time'] = date("h:i A", strtotime($item['in_time']));
-            }
-            if ($item['out_time']){
-                $debugger->data[$index]['out_time'] = date("h:i A", strtotime($item['out_time']));
-            }
-
-
             $debugger->data[$index]['event_time_string'] = date("h:i A", strtotime($item['event_time']));
         }
         $debugger->status = 1;
+
 
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", 0);

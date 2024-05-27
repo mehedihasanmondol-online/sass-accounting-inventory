@@ -8,9 +8,7 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
             element:".report-institute-selectize",
             onInitialize:function(instance){
                 let list = Models.get_list_from_selectize(instance);
-                if (list.length){
-                    instance.setValue(list[0].value);
-                }
+                instance.setValue(Models.logged_branch_id($rootScope));
             },
             onChange:function (value) {
                 let device_instance = Models.get_selectize_instance(".institute-device-selectize");
@@ -46,18 +44,13 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                     let user_id = item.user_id;
                                     let element = $("[data-id='"+user_id+"']");
                                     let input = element.find("[value='"+event_type+"']");
-                                    let in_out_time_string = "";
-                                    in_out_time_string += item.in_time ? item.in_time : "N/A";
-                                    in_out_time_string += item.out_time ? " - " + item.out_time : " - N/A";
 
                                     input.iCheck('check');
                                     element.find("[name='time[]']").val(item.event_time_string);
                                     element.find("[name='notes[]']").val(note);
-                                    element.find(".in-out-time-string").html(in_out_time_string);
 
                                 }
                                 if (!response.data.length){
-                                    $(".in-out-time-string").html("");
                                     $("[name='notes[]']").each(function () {
                                         $(this).val("");
                                     });
@@ -69,6 +62,25 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                 }
                                 Models.update_inputs();
                             },["'"+institute_id+"'","'"+date+"'"]);
+
+                            Models.request_sender($http,"get","get_admins_attendance",function (response) {
+                                for(let item of response.data){
+                                    let user_id = item.user_id;
+                                    let element = $("[data-id='"+user_id+"']");
+                                    let in_out_time_string = "";
+                                    in_out_time_string += item.in_time ? item.in_time : "N/A";
+                                    in_out_time_string += item.out_time ? " - " + item.out_time : " - N/A";
+                                    element.find(".in-out-time-string").html(in_out_time_string);
+
+                                }
+                                if (!response.data.length){
+                                    $(".in-out-time-string").html("");
+
+                                }
+                                Models.update_inputs();
+                            },["'"+date+"'","'"+institute_id+"'"]);
+
+
                         };
 
                         $scope.assign_attendance(Models.get_selectize_instance(".report-institute-selectize").getValue(),$scope.current_date);

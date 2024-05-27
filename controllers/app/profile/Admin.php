@@ -121,7 +121,39 @@ class Admin extends Profile
         return true;
     }
 
+    public function get_admins_attendance($date="",$institute_id=""){
 
+        $debugger = new Debugger();
+
+        $sql = "left join user_institutes on user_institutes.user_id = admins.user_id 
+        
+        where  admins.active != :delete  ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+
+        if ($institute_id){
+            $sql .= " and user_institutes.institute_id = :institute_id ";
+            $data[':institute_id'] = $institute_id;
+        }
+        $columns = $this->assistant->crud->columns_by_model(new \App\Admin\Model\AdminAttendanceTimeView($date));
+
+        $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            if ($item['in_time']){
+                $debugger->data[$index]['in_time'] = date("h:i A", strtotime($item['in_time']));
+            }
+            if ($item['out_time']){
+                $debugger->data[$index]['out_time'] = date("h:i A", strtotime($item['out_time']));
+            }
+
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
     public function basic_update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
         $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 

@@ -227,6 +227,18 @@ class AdminDashboardCardView extends Admin {
 
 }
 
+class AdminAttendanceTimeView extends Admin {
+    public $in_time = "";
+    public $out_time = "";
+
+    public function __construct($date)
+    {
+        $this->in_time = "(select time from attendance as s_att where s_att.user_id = admins.user_id and s_att.event_date = '$date' and s_att.event_type = 'present' limit 1 ) as in_time";
+        $this->out_time = "(select time from attendance as s_att where s_att.user_id = admins.user_id and s_att.event_date = '$date' and s_att.event_type = 'exit' limit 1 ) as out_time";
+        $this->user_id = "admins.user_id";
+    }
+}
+
 class AdminAccessReportView extends Admin {
     public $institute_name = "branches.name as institute_name";
     public $shift_name = "shifts.name as shift_name";

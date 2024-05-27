@@ -1780,6 +1780,14 @@
 
         }
 
+        function get_admins_attendance($date,$institute_id){
+            $request_instance = new Admin();
+            return $request_instance->get_admins_attendance($date,$institute_id)->conclusion();
+
+        }
+
+
+
 
         function all_customers(){
 
