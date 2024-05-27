@@ -920,7 +920,7 @@ class Attendance
 
         $this->device_sn = $_REQUEST['device_sn'] ?? $this->device_sn;
         $this->device_user_id = $_REQUEST['device_user_id'] ?? $this->device_user_id;
-        $this->method = 'finger';/// it will be update in future. as send by machine
+        $this->method = $_REQUEST['method'] ?? 'finger';/// it will be update in future. as send by machine
         $this->time = $_REQUEST['time'] ?? $this->time;
         $this->entry_time = $this->time;
         $this->entry_date = $this->assistant->time->text_date_time("Y-m-d",$this->time);

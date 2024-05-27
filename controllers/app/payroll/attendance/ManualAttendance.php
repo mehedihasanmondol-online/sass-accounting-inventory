@@ -101,6 +101,17 @@ class ManualAttendance
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            if ($item['in_time']){
+                $debugger->data[$index]['in_time'] = date("h:i A", strtotime($item['in_time']));
+            }
+            if ($item['out_time']){
+                $debugger->data[$index]['out_time'] = date("h:i A", strtotime($item['out_time']));
+            }
+
+
+            $debugger->data[$index]['event_time_string'] = date("h:i A", strtotime($item['event_time']));
+        }
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);
@@ -116,13 +127,16 @@ class ManualAttendance
         left join profiles on manual_attendance.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
         
-         where  manual_attendance.document_id = :document_id and manual_attendance.event_type != :none ";
+         where  manual_attendance.document_id = :document_id  ";
         $data = array(
             ":document_id" => $document_id,
-            ":none" => 'none',
         );
 
         $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['event_time_string'] = date("h:i A", strtotime($item['event_time']));
+        }
+
         $debugger->status = 1;
 
         return $debugger;
@@ -137,24 +151,35 @@ class ManualAttendance
     }
 
     public function save_attendance(){
+        $total_selected = 0;
         foreach (($_REQUEST['users'] ?? array()) as $index => $user_id){
-            $status = $_REQUEST['status_of_'.$user_id];
-            $note = $_REQUEST['notes'][$index];
-            $this->update_properties($this->institute_id,$user_id,$this->date);
-            if ($this->assigned){
-                $this->update_fields($this->id,array(
-                    "event_type" => $status,
-                    "note" => $note,
-                    "creator_id" => $this->creator_id,
-                    "document_id" => $this->document_id,
-                ));
+            $status = $_REQUEST['selected_user_id'][$user_id] ?? 0;
+            if ($status){
+                $total_selected++;
+                $note = $_REQUEST['notes'][$index];
+                $time = date("H:i", strtotime($_REQUEST['time'][$index])).":00";
+
+                $this->update_properties($this->institute_id,$user_id,$this->date);
+                if ($this->assigned){
+                    $this->update_fields($this->id,array(
+                        "event_time" => $time,
+                        "note" => $note,
+                        "creator_id" => $this->creator_id,
+                        "document_id" => $this->document_id,
+                    ));
+                }
+                else{
+                    $this->user_id = $user_id;
+                    $this->note = $note;
+                    $this->event_time = $time;
+                    $this->create();
+                }
             }
-            else{
-                $this->user_id = $user_id;
-                $this->note = $note;
-                $this->event_type = $status;
-                $this->create();
-            }
+
+        }
+
+        if (!$total_selected){
+            throw new Exception("At least 1 profile selected required.");
         }
     }
     public function send_attendance(){
@@ -164,52 +189,25 @@ class ManualAttendance
         $logs = array();
 
         foreach (($_REQUEST['users'] ?? array()) as $index => $user_id){
-            $status = $_REQUEST['status_of_'.$user_id];
-            $user = $array_instance->query_in_array($user_institutes,array(
-                "user_id" => $user_id,
-            ));
+            $status = $_REQUEST['selected_user_id'][$user_id] ?? 0;
+            if ($status){
+                $user = $array_instance->query_in_array($user_institutes,array(
+                    "user_id" => $user_id,
+                ));
 
-            if ($user){
-                $shift_instance->update_properties($user['shift_id'],$this->assistant->time->text_date_time("w",$this->date." 00:00:00"));
+                if ($user){
+                    $time = date("H:i", strtotime($_REQUEST['time'][$index]));
+                    $logs[] = array(
+                        "user_id" => $user['device_user_id'],
+                        "method" => "user",
+                        "check_time" => $this->date." ".$time.":00"
+                    );
 
-                if ($status == "present"){
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "finger",
-                        "check_time" => $this->date." ".$shift_instance->in_time.":00"
-                    );
-                }
-                elseif ($status == "late"){
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "finger",
-                        "check_time" => $this->assistant->time->next_time(0,0,$shift_instance->in_late + 1,"Y-m-d H:i:s",$this->date." ".$shift_instance->in_time.":00")
-                    );
-                }
-                elseif ($status == "early"){
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "finger",
-                        "check_time" => $this->assistant->time->next_time(0,0,$this->assistant->number->negative_number($shift_instance->out_early + 1),"Y-m-d H:i:s",$this->date." ".$shift_instance->out_time.":00")
-                    );
-                }
-                elseif ($status == "late_and_early"){
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "finger",
-                        "check_time" => $this->assistant->time->next_time(0,0,$shift_instance->in_late + 1,"Y-m-d H:i:s",$this->date." ".$shift_instance->in_time.":00")
-                    );
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "finger",
-                        "check_time" => $this->assistant->time->next_time(0,0,$this->assistant->number->negative_number($shift_instance->out_early + 1),"Y-m-d H:i:s",$this->date." ".$shift_instance->out_time.":00")
-                    );
+
 
                 }
-
-
-
             }
+
 
         }
 

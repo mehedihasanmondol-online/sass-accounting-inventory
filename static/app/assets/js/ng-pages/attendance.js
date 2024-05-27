@@ -46,25 +46,51 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                     let user_id = item.user_id;
                                     let element = $("[data-id='"+user_id+"']");
                                     let input = element.find("[value='"+event_type+"']");
+                                    let in_out_time_string = "";
+                                    in_out_time_string += item.in_time ? item.in_time : "N/A";
+                                    in_out_time_string += item.out_time ? " - " + item.out_time : " - N/A";
+
                                     input.iCheck('check');
+                                    element.find("[name='time[]']").val(item.event_time_string);
                                     element.find("[name='notes[]']").val(note);
+                                    element.find(".in-out-time-string").html(in_out_time_string);
 
                                 }
                                 if (!response.data.length){
-                                    $("[value='none']").each(function () {
-                                        $(this).iCheck('check');
-                                    });
+                                    $(".in-out-time-string").html("");
                                     $("[name='notes[]']").each(function () {
                                         $(this).val("");
                                     });
+                                    $("[name='time[]']").each(function () {
+                                        $(this).val("");
+                                    });
+
+
                                 }
+                                Models.update_inputs();
                             },["'"+institute_id+"'","'"+date+"'"]);
                         };
 
                         $scope.assign_attendance(Models.get_selectize_instance(".report-institute-selectize").getValue(),$scope.current_date);
-                        $("[name='date']").on("change",function () {
+                        $("[name='date']").on("change",function (e) {
+
+                            e.stopImmediatePropagation();
                             let this_date = $(this).val();
                             $scope.assign_attendance(Models.get_selectize_instance(".report-institute-selectize").getValue(),this_date);
+                        });
+
+
+                        $(".mark-all [data-md-icheck]").on('ifChecked', function(event){
+
+                            $('.mark-checkbox [data-md-icheck]').each(function () {
+                                $(this).iCheck("check");
+                            })
+
+                        });
+                        $(".mark-all [data-md-icheck]").on('ifUnchecked', function(event){
+                            $('.mark-checkbox [data-md-icheck]').each(function () {
+                                $(this).iCheck("uncheck");
+                            })
                         });
 
                     });
@@ -79,9 +105,9 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
             }
         });
 
-        $timeout(function () {
-            Models.init_requirement();
-        });
+        // $timeout(function () {
+        //     Models.init_requirement();
+        // });
 
     });
 
@@ -93,7 +119,7 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
 
         Models.request_sender($http,'post',"manual_attendance",function (data) {
             if (data.status){
-                Models.notify("Done");
+                Models.notify("Manual attendance saved in 'Attendance request' for authorization.");
 
             }
             else{

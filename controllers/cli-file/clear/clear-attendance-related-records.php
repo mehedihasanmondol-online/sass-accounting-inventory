@@ -16,6 +16,7 @@ try{
         ,"attendance_logs"
         ,"applications"
         ,"application_users"
+        ,"manual_attendance"
 
     );
     foreach ($clear_tables as $table_name){
