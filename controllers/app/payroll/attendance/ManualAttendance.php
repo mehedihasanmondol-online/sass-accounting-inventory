@@ -150,6 +150,15 @@ class ManualAttendance
 
             }
 
+            if ($item['in_time']){
+                $debugger->data[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A",$item['in_time']);
+            }
+
+            if ($item['out_time']){
+                $debugger->data[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$item['out_time']);
+
+            }
+
 
         }
 

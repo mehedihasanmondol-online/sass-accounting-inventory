@@ -57,5 +57,9 @@ class ManualAttendanceDocumentView extends ManualAttendanceView {
     public $name = "profiles.name";
     public $image = "profiles.image";
 
+    public $in_time = "(select time from attendance as s_att where s_att.user_id = manual_attendance.user_id and s_att.event_date = manual_attendance.date and s_att.event_type = 'present' limit 1 ) as in_time";
+    public $out_time = "(select time from attendance as s_att where s_att.user_id = manual_attendance.user_id and s_att.event_date = manual_attendance.date and s_att.event_type = 'exit' limit 1 ) as out_time";
+
+
 }
 

@@ -109,8 +109,9 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Employee</th>
-                            <th>Log in time</th>
-                            <th>Log out time</th>
+                            <th>New in</th>
+                            <th>New out</th>
+                            <th>Registered log</th>
                             <th>Note</th>
                         </tr>
                     </thead>
@@ -129,6 +130,22 @@
                         <td>
                             {{event_out_time_string}}
                         </td>
+                        <td>
+                            {{#if in_time}}
+                            {{in_time}}
+                            {{else}}
+                            N/A
+                            {{/if}}
+
+                            -
+                            {{#if out_time}}
+                            {{out_time}}
+                            {{else}}
+                            N/A
+                            {{/if}}
+
+                        </td>
+
 
                         <td>
                             {{note}}
