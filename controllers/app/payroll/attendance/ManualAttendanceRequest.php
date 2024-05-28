@@ -547,7 +547,8 @@ class ManualAttendanceRequest
 
                     foreach ($manual_attendance_instance->get_attendance_data($this->document_id)->data as $user){
                         $_REQUEST['users'][] = $user['user_id'];
-                        $_REQUEST['time'][] = $user['event_time'];
+                        $_REQUEST['in_time'][] = $user['event_in_time'];
+                        $_REQUEST['out_time'][] = $user['event_out_time'];
                         $_REQUEST['selected_user_id'][$user['user_id']] = 1;
                     }
 

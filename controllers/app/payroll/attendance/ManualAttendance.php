@@ -102,7 +102,18 @@ class ManualAttendance
         }
         $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['event_time_string'] = date("h:i A", strtotime($item['event_time']));
+            $debugger->data[$index]['event_in_time_string'] = "N/A";
+            $debugger->data[$index]['event_out_time_string'] = "N/A";
+
+            if ($item['event_in_time']){
+                $debugger->data[$index]['event_in_time_string'] = date("h:i A", strtotime($item['event_in_time']));
+
+            }
+            if ($item['event_out_time']){
+                $debugger->data[$index]['event_out_time_string'] = date("h:i A", strtotime($item['event_out_time']));
+
+            }
+
         }
         $debugger->status = 1;
 
@@ -127,7 +138,19 @@ class ManualAttendance
 
         $debugger->data = $this->assistant->crud->retriever("manual_attendance",$columns,$sql,$data,true);
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['event_time_string'] = date("h:i A", strtotime($item['event_time']));
+            $debugger->data[$index]['event_in_time_string'] = "N/A";
+            $debugger->data[$index]['event_out_time_string'] = "N/A";
+
+            if ($item['event_in_time']){
+                $debugger->data[$index]['event_in_time_string'] = date("h:i A", strtotime($item['event_in_time']));
+
+            }
+            if ($item['event_out_time']){
+                $debugger->data[$index]['event_out_time_string'] = date("h:i A", strtotime($item['event_out_time']));
+
+            }
+
+
         }
 
         $debugger->status = 1;
@@ -150,12 +173,22 @@ class ManualAttendance
             if ($status){
                 $total_selected++;
                 $note = $_REQUEST['notes'][$index];
-                $time = date("H:i", strtotime($_REQUEST['time'][$index])).":00";
+                $in_time = "";
+                if ($_REQUEST['in_time'][$index]){
+                    $in_time = date("H:i", strtotime($_REQUEST['in_time'][$index])).":00";
+
+                }
+                $out_time = "";
+                if ($_REQUEST['out_time'][$index]){
+                    $out_time = date("H:i", strtotime($_REQUEST['out_time'][$index])).":00";
+
+                }
 
                 $this->update_properties($this->institute_id,$user_id,$this->date);
                 if ($this->assigned){
                     $this->update_fields($this->id,array(
-                        "event_time" => $time,
+                        "event_in_time" => $in_time,
+                        "event_out_time" => $out_time,
                         "note" => $note,
                         "creator_id" => $this->creator_id,
                         "document_id" => $this->document_id,
@@ -164,7 +197,8 @@ class ManualAttendance
                 else{
                     $this->user_id = $user_id;
                     $this->note = $note;
-                    $this->event_time = $time;
+                    $this->event_in_time = $in_time;
+                    $this->event_out_time = $out_time;
                     $this->create();
                 }
             }
@@ -173,6 +207,19 @@ class ManualAttendance
 
         if (!$total_selected){
             throw new Exception("At least 1 profile selected required.");
+        }
+
+        foreach (($_REQUEST['deselected_user_id'] ?? array()) as $user_id => $value){
+
+            $this->assistant->crud->deleter("manual_attendance",
+                "where user_id = :user_id and date = :date and institute_id = :institute_id",
+                array(
+                    ":user_id" => $user_id,
+                    ":date" => $this->date,
+                    ":institute_id" => $this->institute_id
+                ));
+
+
         }
     }
     public function send_attendance(){
@@ -189,12 +236,34 @@ class ManualAttendance
                 ));
 
                 if ($user){
-                    $time = date("H:i", strtotime($_REQUEST['time'][$index]));
-                    $logs[] = array(
-                        "user_id" => $user['device_user_id'],
-                        "method" => "user",
-                        "check_time" => $this->date." ".$time.":00"
-                    );
+                    $in_time = "";
+                    if ($_REQUEST['in_time'][$index]){
+                        $in_time = date("H:i", strtotime($_REQUEST['in_time'][$index])).":00";
+
+                    }
+                    $out_time = "";
+                    if ($_REQUEST['out_time'][$index]){
+                        $out_time = date("H:i", strtotime($_REQUEST['out_time'][$index])).":00";
+
+                    }
+
+
+                    if ($in_time){
+                        $logs[] = array(
+                            "user_id" => $user['device_user_id'],
+                            "method" => "manual",
+                            "check_time" => $this->date." ".$in_time
+                        );
+                    }
+                    if ($out_time){
+                        $logs[] = array(
+                            "user_id" => $user['device_user_id'],
+                            "method" => "manual",
+                            "check_time" => $this->date." ".$out_time
+                        );
+                    }
+
+
 
 
 

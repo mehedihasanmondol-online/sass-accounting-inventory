@@ -31,11 +31,31 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                     $timeout(function () {
                         Models.init_requirement();
                         // default checked
-                        $(".md-list li").each(function () {
-                            let element = $(this);
-                            let absent_input = element.find("[value='none']");
-                            absent_input.iCheck('check');
+
+                        $(".mark-checkbox [data-md-icheck]").on('ifUnchecked', function(event){
+                            $(this).closest(".md-list-addon-element").find(".deselect-checkbox").iCheck("check");
                         });
+                        $(".mark-checkbox [data-md-icheck]").on('ifChecked', function(event){
+                            $(this).closest(".md-list-addon-element").find(".deselect-checkbox").iCheck("uncheck");
+                        });
+                        $("[name='in_time[]'],[name='out_time[]']").change(function (){
+                            let list_item = $(this).closest("li[data-id]");
+                            if ($(this).val() === "00:00 AM"){
+                                $(this).val("");
+                                Models.update_inputs();
+                                return;
+                            }
+                            if ($(this).val() !== ""){
+                                list_item.find("[data-md-icheck]").iCheck("check");
+                            }
+                            if (list_item.find("[name='in_time[]']").val() === "" && list_item.find("[name='out_time[]']").val() === ""){
+                                list_item.find("[data-md-icheck]").iCheck("uncheck");
+                            }
+
+                        });
+
+
+
                         $scope.assign_attendance = function (institute_id,date) {
                             Models.request_sender($http,"get","manual_attendance",function (response) {
                                 for(let item of response.data){
@@ -43,10 +63,17 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                     let note = item.note;
                                     let user_id = item.user_id;
                                     let element = $("[data-id='"+user_id+"']");
-                                    let input = element.find("[value='"+event_type+"']");
+                                    let input = element.find("[data-md-icheck]");
 
-                                    input.iCheck('check');
-                                    element.find("[name='time[]']").val(item.event_time_string);
+
+                                    if (item.event_in_time !== ""){
+                                        element.find("[name='in_time[]']").val(item.event_in_time_string);
+                                        input.iCheck('check');
+                                    }
+                                    if (item.event_out_time !== "") {
+                                        element.find("[name='out_time[]']").val(item.event_out_time_string);
+                                        input.iCheck('check');
+                                    }
                                     element.find("[name='notes[]']").val(note);
 
                                 }
@@ -54,9 +81,13 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                     $("[name='notes[]']").each(function () {
                                         $(this).val("");
                                     });
-                                    $("[name='time[]']").each(function () {
+                                    $("[name='in_time[]']").each(function () {
                                         $(this).val("");
                                     });
+                                    $("[name='out_time[]']").each(function () {
+                                        $(this).val("");
+                                    });
+
 
 
                                 }
@@ -104,6 +135,10 @@ app.register.controller("attendance",['$scope','$http','$rootScope','service','$
                                 $(this).iCheck("uncheck");
                             })
                         });
+
+
+
+
 
                     });
                     

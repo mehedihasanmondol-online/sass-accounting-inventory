@@ -109,7 +109,8 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Employee</th>
-                            <th>Log time</th>
+                            <th>Log in time</th>
+                            <th>Log out time</th>
                             <th>Note</th>
                         </tr>
                     </thead>
@@ -123,8 +124,12 @@
                             {{designation}}
                         </td>
                         <td>
-                            {{event_time_string}}
+                            {{event_in_time_string}}
                         </td>
+                        <td>
+                            {{event_out_time_string}}
+                        </td>
+
                         <td>
                             {{note}}
                         </td>

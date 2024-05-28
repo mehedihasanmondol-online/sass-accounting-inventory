@@ -667,6 +667,8 @@ class Attendance
         if (!$this->user_id){
             return true;
         }
+
+
         $shift_instance = new Shift($this->assistant->crud->connection);
         $shift_instance->update_basic_properties($this->shift_id);
 
@@ -687,6 +689,13 @@ class Attendance
 
             }
         }
+
+
+        if ($this->method == "manual"){
+            $this->delete_attendance_by_reference($this->user_id,$this->shift_id,$this->event_date,$check_type);
+        }
+
+
 
         $this->reference = $check_type;
 
@@ -753,7 +762,10 @@ class Attendance
 
         }
 
-        $this->save_break();
+        if ($this->method != "manual"){
+            $this->save_break();
+        }
+
 
 
     }
