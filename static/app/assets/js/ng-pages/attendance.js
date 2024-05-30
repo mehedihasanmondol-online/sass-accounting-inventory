@@ -38,6 +38,7 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                                         }
 
                                     });
+                                    Models.init_requirement();
                                 })
                             },[],other);
 
@@ -77,7 +78,28 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                                 });
                                 $scope.update_report();
 
-                            }
+                            },
+                            render: {
+                                option: function(data, escape) {
+
+                                    let template = '<div class="option">';
+                                    template += escape(data.name);
+                                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.serial_number) ;
+                                    template += '</span>';
+                                    template += '</div>';
+                                    return template;
+
+                                },
+                                item: function(data, escape) {
+                                    data.code = data.code || '';
+                                    let template = '<div class="item">';
+                                    template += escape(data.name);
+                                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.serial_number) ;
+                                    template += '</span>';
+                                    template += '</div>';
+                                    return template;
+                                }
+                            },
                         });
                         Models.branch_finder($http,$rootScope,{
                             element:".report-branch-selectize",
