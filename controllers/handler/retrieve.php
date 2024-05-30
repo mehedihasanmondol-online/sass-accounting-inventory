@@ -1781,6 +1781,19 @@
 
         }
 
+        function estimate_attendance_profiles($institute_id,$date,$device_sn){
+
+            $request_instance = new ManualAttendance();
+            return $request_instance->estimate_profiles(array(
+                "search_keyword" => $keyword,
+                "user_ids" => $_REQUEST['user_ids'] ?? '',
+                "profile_type" => $user_type,
+                "depended_id" => $_REQUEST['depended_id'] ?? '',
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function get_admins_attendance($date,$institute_id){
             $request_instance = new Admin();
             return $request_instance->get_admins_attendance($date,$institute_id)->conclusion();
@@ -2530,6 +2543,11 @@
         function working_hour_report($export=false){
             return (new WorkingHourReport())->get_report($export)->conclusion();
         }
+
+        function manual_attendace_report($export=false){
+            return (new ManualAttendanceReport())->get_report($export)->conclusion();
+        }
+
         function admin_access_report($export=false){
             return (new AdminAccessReport())->get_report($export)->conclusion();
         }
@@ -2538,6 +2556,10 @@
         function coverage_report($export=false){
             return (new CoverageReport())->get_report($export)->conclusion();
         }
+        function attendance_confirm_permission(){
+            return (new ManualAttendanceRequest())->attendance_confirm_permission()->conclusion();
+        }
+
 
         function purchase_tracking_report($export=false){
             return (new PurchaseTrackingReport())->get_report($export)->conclusion();
@@ -2968,10 +2990,11 @@
             return $response->conclusion();
 
         }
-        function manual_attendance($institute_id,$date){
+        function manual_attendance($institute_id,$date,$action='save'){
             return (new ManualAttendance())->get_attendance(array(
                 "institute_id" => $institute_id,
                 "date" => $date,
+                "action" => $action,
             ))->conclusion();
 
         }

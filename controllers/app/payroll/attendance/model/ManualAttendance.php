@@ -17,7 +17,8 @@ trait ManualAttendanceTrait{
     public $institute_id = "";
     public $creator_id = "";
     public $note = "";
-    public $document_id = "";
+    public $device_sn = "";
+    public $status = "";
 }
 
 class ManualAttendance{
@@ -44,10 +45,12 @@ class ManualAttendanceView extends ManualAttendance {
     {
         $this->id = "manual_attendance.id";
         $this->user_id = "manual_attendance.user_id";
-        $this->event_in_time = "case when manual_attendance.event_in_time = '00:00:00' then '' else manual_attendance.event_in_time end as event_in_time ";
-        $this->event_out_time = "case when manual_attendance.event_out_time = '00:00:00' then '' else manual_attendance.event_out_time end as event_out_time ";
+        $this->event_in_time = "manual_attendance.event_in_time";
+        $this->event_out_time = "manual_attendance.event_out_time";
         $this->note = "manual_attendance.note";
         $this->date = "manual_attendance.date";
+        $this->status = "manual_attendance.status";
+        $this->device_sn = "manual_attendance.device_sn";
 
     }
 }
@@ -63,3 +66,25 @@ class ManualAttendanceDocumentView extends ManualAttendanceView {
 
 }
 
+
+class ManualAttendanceReportView extends  ManualAttendanceView{
+    public $image = "profiles.image";
+    public $name = "profiles.name";
+    public $member_id = "profiles.member_id";
+    public $designation = "designation_tag.tag as designation";
+
+    public $in_time = "";
+    public $out_time = "";
+
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->in_time = "(select time from attendance as s_att where s_att.user_id = admins.user_id and s_att.event_date = :date and s_att.event_type = 'present' limit 1 ) as in_time";
+        $this->out_time = "(select time from attendance as s_att where s_att.user_id = admins.user_id and s_att.event_date = :date and s_att.event_type = 'exit' limit 1 ) as out_time";
+
+        $this->user_id = "admins.user_id";
+        $this->institute_id = "user_institutes.institute_id";
+
+    }
+}

@@ -41,6 +41,13 @@
             return $request_instance->add()->conclusion();
         }
 
+        function save_single_manual_attendance($approve){
+            $request_instance = new ManualAttendance();
+            return $request_instance->save_and_approve($approve)->conclusion();
+        }
+
+
+
         function save_item_review(){
             $request_instance = new SaleReview();
             return $request_instance->save_review()->conclusion();

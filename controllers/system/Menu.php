@@ -2259,20 +2259,20 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 294,
-                "menu_name" => "Attendance request",
-                "parent_id" => 280,
-                "link" => "payroll/attendance_request",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+//            array(
+//                "id" => 294,
+//                "menu_name" => "Attendance request",
+//                "parent_id" => 280,
+//                "link" => "payroll/attendance_request",
+//                "icon" => "<i class='material-icons'>arrow_forward</i>",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
 
 
 

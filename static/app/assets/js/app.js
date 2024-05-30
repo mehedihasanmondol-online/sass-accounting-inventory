@@ -332,7 +332,7 @@ var urls = {
     coverage_report:{"url":"/coverage-report","page":"coverage-report"},
     download_zkt_middleware:{"url":"/zkt-middleware-download","page":"zkt-middleware-download"},
 
-    manual_attendance:{"url":"/attendance","page":"attendance"},
+    manual_attendance:{"url":"/attendance/:action?","page":"attendance"},
 };
 
 

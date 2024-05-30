@@ -56,13 +56,14 @@ class ManualAttendanceRequest
 
     }
 
-    public function update_properties_by_date($institute_id,$date){
+    public function update_properties_by_date($institute_id,$date,$device_sn){
         $columns = $this->assistant->crud->columns_by_model(new App\ManualAttendanceRequest\Model\ManualAttendanceRequestView());
         $sql = "left join documents on documents.document_id = manual_attendance_requests.document_id 
-        where manual_attendance_requests.date = :date and documents.branch_id = :institute_id and documents.type_option = :type_option";
+        where manual_attendance_requests.date = :date and documents.branch_id = :institute_id and manual_attendance_requests.device_sn = :device_sn and documents.type_option = :type_option";
         $data = array(
             ":date" => $date,
             ":institute_id" => $institute_id,
+            ":device_sn" => $device_sn,
             ":type_option" => $this->document_type_option_id,
         );
 
@@ -89,6 +90,16 @@ class ManualAttendanceRequest
         return $this->assistant->crud->object_vars_by_model(new App\ManualAttendanceRequest\Model\ManualAttendanceRequestView(),$this);
     }
 
+    public function attendance_confirm_permission()
+    {
+        $debugger = new Debugger();
+
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+        $debugger->data = $document_action_permissions['confirm'];
+        $debugger->status = 1;
+        return $debugger;
+    }
     public function get_ManualAttendanceRequest_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ManualAttendanceRequest\Model\ManualAttendanceRequestDocumentView());
         $sql = " left join documents on documents.document_id = manual_attendance_requests.document_id 
@@ -383,6 +394,8 @@ class ManualAttendanceRequest
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->institute_id,'');
                 $this->document_id = $document_info->document_id;
+
+
                 /// save bill ManualAttendanceRequest information
                 $this->create();
 
