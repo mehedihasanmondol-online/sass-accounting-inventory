@@ -208,7 +208,11 @@
         </td>
         {{#if summery_view}}
         {{else}}
-        <td>{{in_time}} - {{out_time}}</td>
+        <td>
+            {{#if manual_available}}
+            <span class="material-icons" data-uk-tooltip="" title="Manual attendance available">assignment_ind</span>
+            {{/if}}
+            {{in_time}} - {{out_time}}</td>
         {{/if}}
         <td>
             {{{total_hours}}}<br>

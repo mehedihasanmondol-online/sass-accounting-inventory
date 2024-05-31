@@ -167,6 +167,13 @@ class WorkingHourReport
             left join user_institutes on user_institutes.user_id = admins.user_id 
             left join shifts on shifts.id = user_institutes.shift_id 
             left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
+            
+            left join manual_attendance on 
+                manual_attendance.user_id = admins.user_id 
+                and manual_attendance.institute_id = user_institutes.institute_id 
+                and manual_attendance.date = attendance.event_date 
+                and manual_attendance.status = '1' 
+                
             where attendance.event_type = :event_type 
             ";
 

@@ -20,7 +20,8 @@ class Server
 
     function is_localhost(){
         $result = false;
-        if ($this->server_address == "127.0.0.1" or $this->server_address == "::1" ){
+
+        if ($this->server_address == "127.0.0.1" or $this->server_address == "127.0.1.1" or $this->server_address == "::1" ){
             $result = true;
         }
         else{

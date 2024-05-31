@@ -76,6 +76,9 @@ class ManualAttendanceReportView extends  ManualAttendanceView{
     public $in_time = "";
     public $out_time = "";
 
+    public $other_event = "(select 1 from attendance as s_att where s_att.user_id = admins.user_id and s_att.event_date = :date and s_att.reference not in ('in','out','break') limit 1 ) as other_event";
+
+
 
     public function __construct()
     {
