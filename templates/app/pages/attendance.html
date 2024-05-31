@@ -59,6 +59,11 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Report type">
+                            <select class="template-selectize double-selectize-height" name="report_type">
+                                <option value="">Report type</option>
+                            </select>
+                        </div>
 
 
                         <div class="uk-width-medium-1-4">
@@ -69,7 +74,7 @@
                         </div>
 
                         <div class="uk-width-medium-1-4">
-                            <button class="md-btn md-btn-primary">Update report</button>
+                            <button class="md-btn md-btn-primary">Search</button>
                         </div>
 
 
@@ -100,7 +105,6 @@
                                 <tr>
                                     <th>Admin</th>
                                     <th>Date</th>
-                                    <th>Registered (In - Out)</th>
                                     <th>Update Entry</th>
                                     <th>Action</th>
 
@@ -113,26 +117,28 @@
                                     <td>((row.name))<br>
                                         <span class="uk-text-small uk-text-muted">((row.member_id)) - ((row.designation))</span>
                                     </td>
-                                    <td>((current_date_string))</td>
-
-
-                                    <td>((row.in_time_string)) - ((row.out_time_string))</td>
+                                    <td>((current_date_string))
+                                        <div>
+                                            ((row.in_time_string)) - ((row.out_time_string))
+                                        </div>
+                                    </td>
 
                                     <td>
                                         <div class="uk-grid uk-grid-small" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-3-10">
+                                            <div class="uk-width-5-10">
                                                 <label>In Time</label>
                                                 <input class="md-input" type="text" name="in_time" value="((row.event_in_time_string))"  data-uk-timepicker="{format:'12h'}">
                                             </div>
-                                            <div class="uk-width-medium-3-10">
+                                            <div class="uk-width-5-10">
                                                 <label>Out Time</label>
                                                 <input class="md-input" type="text" name="out_time" value="((row.event_out_time_string))"  data-uk-timepicker="{format:'12h'}">
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        <button data-ng-if="confirm_permission" class="md-btn md-btn-flat-primary " type="button" data-ng-click="save_and_approved($event,1)">Save & approved</button>
-                                        <button class="md-btn md-btn-flat-primary " type="button" data-ng-click="save_and_approved($event)">Save</button>
+                                        <button class="md-btn md-btn-success " type="button" data-ng-click="save_and_approved($event)">Modify</button>
+                                        <button data-ng-if="confirm_permission" class="md-btn md-btn-flat-primary " type="button" data-ng-click="save_and_approved($event,1)">Accept</button>
+
 
                                     </td>
 

@@ -60,7 +60,7 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                             Models.request_sender($http,'post',"save_single_manual_attendance",function (data) {
                                 $(e.target).removeClass("force-disabled");
                                 if (data.status){
-                                    $(e.target).text(approve ? "Saved & approved" : "Saved");
+                                    $(e.target).text(approve ? "Accepted" : "Modified");
                                     // Models.notify("Manual attendance saved in 'Attendance request' for authorization.");
                                 }
                                 else{
@@ -69,6 +69,23 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
 
                             },[approve],other_data);
                         };
+
+                        Models.custom_selectize(".template-selectize",{
+                            options:[
+                                {
+                                    value:"in_pending",
+                                    label:"In pending",
+                                },
+                                {
+                                    value:"out_pending",
+                                    label:"Out pending",
+                                },
+                                {
+                                    value:"in_out_pending",
+                                    label:"In/Out pending",
+                                },
+                            ],
+                        });
 
                         Models.custom_selectize(".institute-device-selectize",{
                             onChange:function (d_value){

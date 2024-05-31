@@ -17,6 +17,7 @@ class ManualAttendanceReport
     public $department_id = "";
     public $branch_id = "";
     public $device_sn = "";
+    public $report_type = "";
     public function __construct($connection = null)
     {
 
@@ -54,6 +55,7 @@ class ManualAttendanceReport
         $this->department_id = $_REQUEST['department'] ?? $this->department_id;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->device_sn = $_REQUEST['institute_device'] ?? $this->device_sn;
+        $this->report_type = $_REQUEST['report_type'] ?? $this->report_type;
         return true;
     }
 
@@ -70,6 +72,11 @@ class ManualAttendanceReport
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+
+            if ($this->date > date("Y-m-d")){
+                $debugger->add_message("Date allow upto Today (".date("d-m-Y").")");
+                return $debugger;
+            }
 
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
@@ -157,6 +164,17 @@ class ManualAttendanceReport
 
             $sql .= " group by admins.id ";
 
+            if ($this->report_type == "in_pending"){
+                $sql .= " having in_time = out_time or in_time is null ";
+            }
+            elseif ($this->report_type == "out_pending"){
+                $sql .= " having out_time is null ";
+            }
+            elseif ($this->report_type == "in_out_pending"){
+                $sql .= " having out_time is null and in_time is null ";
+            }
+
+
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
@@ -190,6 +208,13 @@ class ManualAttendanceReport
                 if ($item['out_time'] != "00:00:00"){
                     $debugger->data[$index]['out_time_string'] = date("h:i A", strtotime($item['out_time']));
 
+                }
+
+                if ($debugger->data[$index]['in_time_string'] and !$debugger->data[$index]['event_in_time_string']){
+                    $debugger->data[$index]['event_in_time_string'] = $debugger->data[$index]['in_time_string'];
+                }
+                if ($debugger->data[$index]['out_time_string'] and !$debugger->data[$index]['event_out_time_string']){
+                    $debugger->data[$index]['event_out_time_string'] = $debugger->data[$index]['out_time_string'];
                 }
                 
                 
