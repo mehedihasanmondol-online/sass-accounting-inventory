@@ -190,7 +190,7 @@ class WorkingHourReport
             }
             if ($this->department_id){
                 $sql .= " and admins.department = :department_id";
-                $sql_data[':department_id'] = $this->designation_id;
+                $sql_data[':department_id'] = $this->department_id;
             }
 
 
