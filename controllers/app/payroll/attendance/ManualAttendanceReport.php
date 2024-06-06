@@ -138,7 +138,7 @@ class ManualAttendanceReport
                 manual_attendance.user_id = admins.user_id 
                 and manual_attendance.institute_id = user_institutes.institute_id 
                 and manual_attendance.date = :date
-                and manual_attendance.device_sn = :device_sn
+                and manual_attendance.device_sn = :device_sn 
             where user_institutes.institute_id = :institute_id 
             ";
 
@@ -152,10 +152,15 @@ class ManualAttendanceReport
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
             }
-            if ($this->department_id){
+            if ($this->department_id == 'unknown'){
+                $sql .= " and admins.department = :department_id";
+                $sql_data[':department_id'] = 0;
+            }
+            elseif ($this->department_id){
                 $sql .= " and admins.department = :department_id";
                 $sql_data[':department_id'] = $this->department_id;
             }
+
 
             if ($this->receiver_id){
                 $sql .= " and admins.user_id = :user_id";
@@ -175,6 +180,8 @@ class ManualAttendanceReport
             }
 
 
+//            $this->assistant->print_line($sql);
+//            $this->assistant->print_array($sql_data);
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 

@@ -129,8 +129,8 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                                     $scope.institute_id = value;
                                 });
                                 let device_instance = Models.get_selectize_instance(".institute-device-selectize");
-                                device_instance.setValue("");
-                                device_instance.clearOptions();
+                                device_instance.setValue("","silent");
+                                device_instance.clearOptions("silent");
                                 Models.request_sender($http,"get","institute_devices",function (device_response) {
 
                                     device_response.data.forEach(function (item) {
@@ -170,6 +170,10 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                         };
 
                         Models.tag_chooser($http, $scope, function (element) {
+                            element.addOption({
+                                label:"Unknown",
+                                value:"unknown"
+                            });
                         }, options);
 
 
