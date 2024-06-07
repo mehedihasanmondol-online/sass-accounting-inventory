@@ -27,6 +27,7 @@ class Attendance
     );
 
     public $assigned = false;
+    public $morning_to_morning = 0;
 
     public $attendance_keys = array(
         "present_time" => "present",
@@ -676,6 +677,8 @@ class Attendance
         $shift_setting_instance->update_properties($this->shift_id,$this->assistant->time->text_date_time("w",$this->time));
         $check_type = "";///in or out
 
+        $previous_date = $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->entry_date." 01:01:01");
+
         if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
             $check_type = "in";
         }
@@ -685,10 +688,18 @@ class Attendance
             $check_type = "out";
 
             if ($shift_instance->with_next_day){
-                $this->event_date = $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->entry_date." 01:01:01");
+                $this->event_date = $previous_date;
+                
 
             }
         }
+        /// morning to morning case
+        elseif ($shift_instance->with_next_day and $this->entry_time >= $previous_date." ".$shift_setting_instance->out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"){
+            $check_type = "out";
+            $this->morning_to_morning = 1;
+            $this->event_date = $previous_date;
+        }
+
 
 
         if ($this->method == "manual"){
@@ -796,7 +807,7 @@ class Attendance
     public function assign_early_field($out_date_time,$early_allow_minute){
 
         $early_available = false;
-        $max_date_time = $this->assistant->time->next_time(0,0,$this->assistant->number->negative_number($early_allow_minute),"Y-m-d H:i:s",$out_date_time);
+        $max_date_time = $this->assistant->time->next_time($this->morning_to_morning ? -1 : 0,0,$this->assistant->number->negative_number($early_allow_minute),"Y-m-d H:i:s",$out_date_time);
         if ($max_date_time > $this->entry_time){
             $early_available = true;
             $this->event_type = "early";
