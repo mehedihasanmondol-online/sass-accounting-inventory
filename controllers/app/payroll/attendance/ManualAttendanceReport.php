@@ -102,6 +102,12 @@ class ManualAttendanceReport
                 $report_info_array[] = "Admin: ".$profile->name;
             }
 
+            if ($this->device_sn){
+                $report_info .= "<p>Device: ".$this->device_sn;
+                $report_info_array[] = "Device: ".$this->device_sn;
+            }
+
+
             $report_info .= "<p>Date: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00");
             $report_info_array[] = "Date: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00");
 
@@ -126,7 +132,7 @@ class ManualAttendanceReport
 
             $footer_text .= " - on ".date("M d,Y H:i:s A");
             $debugger->add_property('print_time',$footer_text);
-            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
+//            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
             $columns = $this->assistant->crud->columns_by_model(new \App\ManualAttendance\Model\ManualAttendanceReportView());
             $sql = "
@@ -240,91 +246,4 @@ class ManualAttendanceReport
         return $debugger;
     }
 
-    public function save_salary_sheet(){
-        $_REQUEST['active'] = 1;
-        if (!$this->designation_id){
-            $_REQUEST['designation'] = 0;
-        }
-        if (!$this->receiver_id){
-            $_REQUEST['admin'] = 0;
-        }
-
-
-        return (new SalarySheet($this->assistant->crud->connection))->add(count($this->user_ids));
-    }
-
-    public function generate_salaries(){
-        $debugger =  new Debugger();
-        $_REQUEST['active'] = 1;
-        $_REQUEST['reference_document_id'] = $this->salary_sheet_id;
-
-        foreach ($this->user_ids as $user_id){
-            $_REQUEST['receiver_id'] = $user_id;
-            $add_salary = (new Salary($this->assistant->crud->connection))->add();
-            if (!$add_salary->status){
-                $debugger->merge_issues_from_other($add_salary);
-            }
-        }
-        if (!$debugger->issue_found()){
-            $debugger->status = 1;
-        }
-
-        return $debugger;
-
-    }
-
-
-    public function bulk_salary_generate(){
-        $debugger_instance = new Debugger();
-        try{
-            //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->form_data_validation();
-            if (!$validation_result->status){
-                $debugger_instance->merge_issues_from_other($validation_result);
-                return $debugger_instance;
-            }
-            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->form_data_collection();
-
-            if (!$this->user_ids){
-                $debugger_instance->add_message("At least 1 admin required");
-            }
-
-            if ($debugger_instance->issue_found()){
-                return $debugger_instance;
-            }
-
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-                $this->assistant->crud->connection = $transaction->connection;
-
-                $save_salary_sheet = $this->save_salary_sheet();
-                if (!$save_salary_sheet->status){
-                    $debugger_instance->merge_issues_from_other($save_salary_sheet);
-                }
-                else{
-                    $this->salary_sheet_id = $save_salary_sheet->data['id'];
-                }
-
-                $save_salary = $this->generate_salaries();
-                if (!$save_salary->status){
-                    $debugger_instance->merge_issues_from_other($save_salary);
-                }
-
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->add_message("Salary generated");
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
-                }
-
-            },function ($transaction) use(&$debugger_instance){/// on error call back
-                $debugger_instance->add_error($transaction->error);
-            },$this->assistant->crud->connection);
-
-
-        }catch (Exception $exception){
-            $debugger_instance->add_error($exception->getMessage());
-        }
-
-        return $debugger_instance;
-    }
 }

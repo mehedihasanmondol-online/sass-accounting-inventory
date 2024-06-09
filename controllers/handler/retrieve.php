@@ -2543,6 +2543,10 @@
         function working_hour_report($export=false){
             return (new WorkingHourReport())->get_report($export)->conclusion();
         }
+        function log_report($export=false){
+            return (new LogReport())->get_report($export)->conclusion();
+        }
+
 
         function manual_attendace_report($export=false){
             return (new ManualAttendanceReport())->get_report($export)->conclusion();

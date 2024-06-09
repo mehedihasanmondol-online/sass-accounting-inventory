@@ -76,3 +76,16 @@ class AttendanceLogDataTableView extends AttendanceLog {
 }
 
 
+class AttendanceLogReportView extends AttendanceLog {
+    public $name = "profiles.name";
+    public $member_id = "profiles.member_id";
+    public $designation = "designation_tag.tag as designation";
+    public function __construct()
+    {
+        $this->time = "attendance_logs.time";
+
+    }
+}
+
+
+
