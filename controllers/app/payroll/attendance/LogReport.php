@@ -176,6 +176,11 @@ class LogReport
                 $sql .= " and admins.department = :department_id";
                 $sql_data[':department_id'] = $this->department_id;
             }
+            if ($this->device_sn){
+                $sql .= " and attendance_logs.device_sn = :device_sn";
+                $sql_data[':device_sn'] = $this->device_sn;
+            }
+
 
 
             if ($this->branch_id){
