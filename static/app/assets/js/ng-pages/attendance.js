@@ -25,6 +25,12 @@ app.register.controller("manual_attendance",['$scope','$http','$rootScope','serv
                                 form_name:".report-form"
                             };
 
+                            $scope.$applyAsync(function () {
+                                $scope.current_date = $("[name='date']").val();
+                                $scope.current_date_string = moment($scope.current_date).format("DD-MM-YYYY");
+
+                            });
+
                             Models.request_sender($http,"get","manual_attendace_report",function (response) {
                                 // console.log(response);
                                 $scope.report_switch = 1;

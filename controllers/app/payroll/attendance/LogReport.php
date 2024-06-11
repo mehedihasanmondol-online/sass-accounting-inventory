@@ -167,7 +167,7 @@ class LogReport
 
             $sql_data = array(
             );
-
+            
             if ($this->designation_id){
                 $sql .= " and admins.designation = :designation";
                 $sql_data[':designation'] = $this->designation_id;
