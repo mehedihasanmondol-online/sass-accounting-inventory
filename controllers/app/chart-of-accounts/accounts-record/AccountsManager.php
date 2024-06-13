@@ -647,7 +647,7 @@ class AccountsManager
 
 
                 $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$adjustable_item['expected_amount'],false);
-                $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name']. "have ".$stock_item['stock'];
+                $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name']. " have ".$this->assistant->number->amount($stock_item['stock']);
                 if ($this->settings->item_additional_fields['batch']['active']) {
                     $batch_info = $array_instance->query_in_array($item_batches,array(
                         "id" => $adjustable_item['batch']
