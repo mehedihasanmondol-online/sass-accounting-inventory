@@ -212,10 +212,10 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                         Models.date_shortcut_of_report(function () {
                             Models.custom_selectize(".template-selectize",{
                                 options:[
-                                    // {
-                                    //     label:"Summary",
-                                    //     value:"summary",
-                                    // },
+                                    {
+                                        label:"Summary",
+                                        value:"summary",
+                                    },
                                     {
                                         label:"Extra benefit",
                                         value:"extra_benefit",
