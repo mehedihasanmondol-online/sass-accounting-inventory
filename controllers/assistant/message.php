@@ -151,7 +151,7 @@ class Message
 
             // Send POST query via cURL
             $curl = curl_init();
-            curl_setopt($curl, CURLOPT_URL, 'https://powersms.banglaphone.net.bd/httpapi/sendsms');
+            curl_setopt($curl, CURLOPT_URL, 'https://sms.durbar71.com/httpapi/sendsms');
             curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
             curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
             curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
