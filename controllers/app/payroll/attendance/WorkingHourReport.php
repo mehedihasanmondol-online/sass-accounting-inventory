@@ -160,7 +160,7 @@ class WorkingHourReport
 //            }
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
-            $sql = "left join attendance on attendance.user_id = admins.user_id 
+            $sql = "left join admins on attendance.user_id = admins.user_id 
             left join branches on branches.branch_id = attendance.institute_id 
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
@@ -220,7 +220,7 @@ class WorkingHourReport
             $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
 
 
-            $query_rows = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
+            $query_rows = $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
