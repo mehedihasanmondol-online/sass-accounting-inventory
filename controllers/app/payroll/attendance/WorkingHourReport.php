@@ -67,6 +67,78 @@ class WorkingHourReport
         return true;
     }
 
+
+    public function get_query_rows($user_id="")
+    {
+        $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
+        $sql = "left join admins on attendance.user_id = admins.user_id 
+            left join branches on branches.branch_id = attendance.institute_id 
+            left join tags as designation_tag on designation_tag.id = admins.designation 
+            left join profiles on profiles.user_id = admins.user_id 
+            left join user_institutes on user_institutes.user_id = admins.user_id 
+            left join shifts on shifts.id = user_institutes.shift_id 
+            left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
+            
+            left join manual_attendance on 
+                manual_attendance.user_id = admins.user_id 
+                and manual_attendance.institute_id = user_institutes.institute_id 
+                and manual_attendance.date = attendance.event_date 
+                and manual_attendance.status = '1' 
+                
+            where attendance.event_type = :event_type 
+            ";
+
+        $sql_data = array(
+            ":event_type" => "present",
+        );
+        if ($this->member_id){
+            $sql .= " and profiles.member_id like :member_id";
+            $sql_data[':member_id'] = "%".$this->member_id."%";
+        }
+        if ($this->designation_id){
+            $sql .= " and admins.designation = :designation";
+            $sql_data[':designation'] = $this->designation_id;
+        }
+        if ($this->department_id){
+            $sql .= " and admins.department = :department_id";
+            $sql_data[':department_id'] = $this->department_id;
+        }
+
+
+        if ($this->branch_id){
+            $sql .= " and attendance.institute_id = :branch_id";
+            $sql_data[':branch_id'] = $this->branch_id;
+        }
+
+        if ($this->start_date){
+            $sql .= " and attendance.event_date>=:start_date ";
+            $sql_data[':start_date'] = $this->start_date;
+
+        }
+
+        if ($this->end_date){
+            $sql .= " and attendance.event_date<=:end_date ";
+            $sql_data[':end_date'] = $this->end_date;
+
+        }
+
+        if ($this->receiver_id){
+
+            $sql .= " and admins.user_id = :user_id";
+            $sql_data[':user_id'] = $this->receiver_id;
+        }
+
+        if ($user_id){
+            $sql .= " and attendance.user_id = :attr_user_id";
+            $sql_data[':attr_user_id'] = $user_id;
+        }
+
+        $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
+
+        return $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
+
+    }
+
     public function get_report($export=false){
         $debugger = new Debugger();
 
@@ -159,68 +231,8 @@ class WorkingHourReport
 //
 //            }
 
-            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
-            $sql = "left join admins on attendance.user_id = admins.user_id 
-            left join branches on branches.branch_id = attendance.institute_id 
-            left join tags as designation_tag on designation_tag.id = admins.designation 
-            left join profiles on profiles.user_id = admins.user_id 
-            left join user_institutes on user_institutes.user_id = admins.user_id 
-            left join shifts on shifts.id = user_institutes.shift_id 
-            left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
-            
-            left join manual_attendance on 
-                manual_attendance.user_id = admins.user_id 
-                and manual_attendance.institute_id = user_institutes.institute_id 
-                and manual_attendance.date = attendance.event_date 
-                and manual_attendance.status = '1' 
-                
-            where attendance.event_type = :event_type 
-            ";
-
-            $sql_data = array(
-                ":event_type" => "present",
-            );
-            if ($this->member_id){
-                $sql .= " and profiles.member_id like :member_id";
-                $sql_data[':member_id'] = "%".$this->member_id."%";
-            }
-            if ($this->designation_id){
-                $sql .= " and admins.designation = :designation";
-                $sql_data[':designation'] = $this->designation_id;
-            }
-            if ($this->department_id){
-                $sql .= " and admins.department = :department_id";
-                $sql_data[':department_id'] = $this->department_id;
-            }
 
 
-            if ($this->branch_id){
-                $sql .= " and attendance.institute_id = :branch_id";
-                $sql_data[':branch_id'] = $this->branch_id;
-            }
-
-            if ($this->start_date){
-                $sql .= " and attendance.event_date>=:start_date ";
-                $sql_data[':start_date'] = $this->start_date;
-
-            }
-
-            if ($this->end_date){
-                $sql .= " and attendance.event_date<=:end_date ";
-                $sql_data[':end_date'] = $this->end_date;
-
-            }
-
-            if ($this->receiver_id){
-
-                $sql .= " and admins.user_id = :user_id";
-                $sql_data[':user_id'] = $this->receiver_id;
-            }
-
-            $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
-
-
-            $query_rows = $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
@@ -232,21 +244,59 @@ class WorkingHourReport
 
 
             if ($this->template == "summary" or $this->template == "salary"){
+                $sql = "left join admins on attendance.user_id = admins.user_id 
+           
+                where attendance.event_type = :event_type 
+                ";
+
+                $sql_data = array(
+                    ":event_type" => "present",
+                );
+
+                if ($this->designation_id){
+                    $sql .= " and admins.designation = :designation";
+                    $sql_data[':designation'] = $this->designation_id;
+                }
+                if ($this->department_id){
+                    $sql .= " and admins.department = :department_id";
+                    $sql_data[':department_id'] = $this->department_id;
+                }
+
+
+                if ($this->branch_id){
+                    $sql .= " and attendance.institute_id = :branch_id";
+                    $sql_data[':branch_id'] = $this->branch_id;
+                }
+
+                if ($this->start_date){
+                    $sql .= " and attendance.event_date>=:start_date ";
+                    $sql_data[':start_date'] = $this->start_date;
+
+                }
+
+                if ($this->end_date){
+                    $sql .= " and attendance.event_date<=:end_date ";
+                    $sql_data[':end_date'] = $this->end_date;
+
+                }
+
+                if ($this->receiver_id){
+
+                    $sql .= " and admins.user_id = :user_id";
+                    $sql_data[':user_id'] = $this->receiver_id;
+                }
+
+                $sql .= " group by attendance.user_id  ";
+
+                $available_attendance_users = $this->assistant->crud->retriever("attendance","attendance.user_id",$sql,$sql_data,true);
                 $data = array();
 
                 $summery_view = 1;
 
-                foreach ($query_rows as $query_row){
-                    $data[] = $query_row['user_id'];
-                }
-
-                $data = array_unique($data);
-
                 $array_instance = new ArrayAction();
-                foreach ($data as $key => $user_id){
-                    $logs = $array_instance->query_in_array($query_rows,array(
-                        "user_id" => $user_id
-                    ),true);
+                foreach ($available_attendance_users as $index => $available_user){
+                    $user_id = $available_user['user_id'];
+                    $logs = $this->get_query_rows($available_user['user_id']);
 
                     if ($logs){
                         $hours = array();
@@ -256,13 +306,23 @@ class WorkingHourReport
                             if ($log['in_time'] and $log['out_time']){
                                 $working_hour_calculation = $attendance_instance->working_hour_calculator($log);
                                 $hours[] = $working_hour_calculation['total_hours'];
+
+                                if ($this->template == 'summary'){
+                                    $total_decimal_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
+                                    if ($total_decimal_hours and $logs[0]['service_hour'] < $total_decimal_hours){
+                                        $over_times[] = $this->assistant->time->decimal_to_time($total_decimal_hours - $logs[0]['service_hour']);
+                                    }
+
+
+                                }
+
                             }
                         }
 
 
                         $salary_data = array(
                             "basic" => 0,
-                            "over_time" => 0,
+                            "over_time" => $this->assistant->time->hours_calculator($over_times),
                             "over_time_amount" => 0,
                             "salary" => 0
                         );
@@ -297,7 +357,7 @@ class WorkingHourReport
 
 
 
-                        $data[$key] = array_merge($logs[0],array(
+                        $data[$index] = array_merge($logs[0],array(
                             "total_hours" => $this->assistant->time->hours_calculator($hours),
                             "date" => $debugger->date_range_string,
                             "in_time" => "",
@@ -306,14 +366,6 @@ class WorkingHourReport
                             "summery_view" => $summery_view,
                         ),$salary_data);
 
-                        if ($this->template == 'summary'){
-                            $total_decimal_hours = $this->assistant->time->time_to_decimal($data[$key]['total_hours']);
-                            if ($logs[0]['service_hour'] and $logs[0]['service_hour'] < $total_decimal_hours){
-                                $data[$key]['over_time'] = $this->assistant->time->decimal_to_time($total_decimal_hours - $logs[0]['service_hour']);
-                            }
-
-
-                        }
 
 
                     }
@@ -322,76 +374,77 @@ class WorkingHourReport
 
                 $debugger->data = array_values($data);
             }
-            else{
-//                $this->assistant->print_array($query_rows);
-                foreach ($query_rows as $index => $query_row){
+             else{
+                 $query_rows = $this->get_query_rows();
+                 //                $this->assistant->print_array($query_rows);
+                 foreach ($query_rows as $index => $query_row){
 
-                    if ($query_row['in_time'] and $query_row['out_time']){
-//                        $this->assistant->print_array($query_row);
-                        $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
-                        $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
+                     if ($query_row['in_time'] and $query_row['out_time']){
+ //                        $this->assistant->print_array($query_row);
+                         $query_rows[$index] = array_merge($query_row,$attendance_instance->working_hour_calculator($query_row));
+                         $query_rows[$index]['out_time'] = $this->assistant->time->text_date_time("g:i A",$query_row['out_time']);
 
-//                        $this->assistant->print_array($query_rows[$index]);
-                        $breaks_string = array();
+ //                        $this->assistant->print_array($query_rows[$index]);
+                         $breaks_string = array();
 
-                        foreach ($query_rows[$index]['breaks'] as $in => $break){
-                            $breaks_string[] = "B".($in + 1)."(".$break['hour'].")";
-                        }
+                         foreach ($query_rows[$index]['breaks'] as $in => $break){
+                             $breaks_string[] = "B".($in + 1)."(".$break['hour'].")";
+                         }
 
 
 
-                        if ($this->template == "extra_benefit"){
-                            $decimal_hour = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
-                            $user_pay_structure = (new Admin($this->assistant->crud->connection))->get_basic_pay_structure($query_row['user_id']);
-                            if ($user_pay_structure){
-                                if ($decimal_hour >= $user_pay_structure['extra_benefit_hour'] ){
-                                    $total_benefit += $user_pay_structure['extra_benefit_amount'];
-                                    $query_rows[$index]['extra_benefit'] = $user_pay_structure['extra_benefit_amount'];
-                                }
-                                else{
-                                    unset($query_rows[$index]);
-                                }
+                         if ($this->template == "extra_benefit"){
+                             $decimal_hour = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
+                             $user_pay_structure = (new Admin($this->assistant->crud->connection))->get_basic_pay_structure($query_row['user_id']);
+                             if ($user_pay_structure){
+                                 if ($decimal_hour >= $user_pay_structure['extra_benefit_hour'] ){
+                                     $total_benefit += $user_pay_structure['extra_benefit_amount'];
+                                     $query_rows[$index]['extra_benefit'] = $user_pay_structure['extra_benefit_amount'];
+                                 }
+                                 else{
+                                     unset($query_rows[$index]);
+                                 }
 
-                            }
+                             }
 
-                            else{
-                                unset($query_rows[$index]);
-                            }
-                        }
-                        elseif ($this->template == "details"){
-                            $hours_array[] = $query_rows[$index]['total_hours'];
+                             else{
+                                 unset($query_rows[$index]);
+                             }
+                         }
+                         elseif ($this->template == "details"){
+                             $hours_array[] = $query_rows[$index]['total_hours'];
 
-//                            $this->assistant->print_array($query_rows[$index]['total_hours']);
-                            $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
+ //                            $this->assistant->print_array($query_rows[$index]['total_hours']);
+                             $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
 
-                            if ($query_rows[$index]['service_hour'] and $query_rows[$index]['service_hour'] < $decimal_total_hours){
-                                $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
-                                $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
+                             if ($query_rows[$index]['service_hour'] and $query_rows[$index]['service_hour'] < $decimal_total_hours){
+                                 $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
+                                 $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
 
-                            }
-                        }
+                             }
+                         }
 
-                        if (isset($query_rows[$index])){
-                            $query_rows[$index]['break_string'] = join(", ",$breaks_string);
-                        }
+                         if (isset($query_rows[$index])){
+                             $query_rows[$index]['break_string'] = join(", ",$breaks_string);
+                         }
 
 
 
                         
-                    }
-                    elseif ($this->template == "extra_benefit"){
-                        unset($query_rows[$index]);
-                    }
+                     }
+                     elseif ($this->template == "extra_benefit"){
+                         unset($query_rows[$index]);
+                     }
 
-                    if (isset($query_rows[$index])) {
-                        $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ", $query_row['time']);
-                        $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A", $query_row['in_time']);
-                    }
+                     if (isset($query_rows[$index])) {
+                         $query_rows[$index]['date'] = $this->assistant->time->text_date_time("j M, Y ", $query_row['time']);
+                         $query_rows[$index]['in_time'] = $this->assistant->time->text_date_time("g:i A", $query_row['in_time']);
+                     }
 
-                }
+                 }
 
-                $debugger->data = array_values($query_rows);
-            }
+                 $debugger->data = array_values($query_rows);
+             }
 
 //            $this->assistant->print_array($hours_array);
 //            $this->assistant->print_array($this->assistant->time->hours_calculator($hours_array));
