@@ -236,7 +236,7 @@ class AdminAccessReport
             if ($this->pay_structure_status == "Adjusted"){
                 $sql .= " having pay_structure_exist = 1 ";
             }
-            elseif ($this->pay_structure_status == "Not setn"){
+            elseif ($this->pay_structure_status == "Not set"){
                 $sql .= " having pay_structure_exist = 0 ";
             }
 

@@ -252,7 +252,7 @@ class AdminAccessReportView extends Admin {
     when admins.pay_structure_template_id = 0 
         then 
             case when pay_structure_templates.id is null then 0 else 1 end 
-        else admins.pay_structure_template_id end 
+        else 1 end 
         as pay_structure_exist ";
     public function __construct()
     {
