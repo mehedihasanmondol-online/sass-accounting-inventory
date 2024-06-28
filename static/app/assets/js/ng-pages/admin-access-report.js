@@ -182,6 +182,21 @@ app.register.controller("admin_access_report",['$scope','$http','$rootScope','se
                         ],
 
                     });
+                    Models.custom_selectize(".pay-structure-status-selectize",{
+                        options:[
+                            {
+                                label:"Adjusted",
+                                value:"Adjusted",
+                            },
+                            {
+                                label:"Not set",
+                                value:"Not set",
+                            },
+
+                        ],
+
+                    });
+
 
 
                     Models.init_requirement();

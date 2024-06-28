@@ -22,6 +22,7 @@ class AdminAccessReport
     public $member_id = "";
     public $profile_status = "";
     public $app_install_status = "";
+    public $pay_structure_status = "";
 
     public function __construct($connection = null)
     {
@@ -64,6 +65,7 @@ class AdminAccessReport
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
         $this->profile_status = $_REQUEST['profile_status'] ?? $this->profile_status;
         $this->app_install_status = $_REQUEST['app_install_status'] ?? $this->app_install_status;
+        $this->pay_structure_status = $_REQUEST['pay_structure_status'] ?? $this->pay_structure_status;
 
         return true;
     }
@@ -120,6 +122,11 @@ class AdminAccessReport
                 $report_info .= "<p>App install status: ".$this->app_install_status;
                 $report_info_array[] = "App install status: ".$this->app_install_status;
             }
+            if ($this->pay_structure_status){
+                $report_info .= "<p>Pay structure status: ".$this->pay_structure_status;
+                $report_info_array[] = "Pay structure status: ".$this->pay_structure_status;
+            }
+
 
 
             
@@ -151,7 +158,8 @@ class AdminAccessReport
             left join branches on branches.branch_id = user_institutes.institute_id 
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
-            
+            left join pay_structure_templates on pay_structure_templates.designation = admins.designation and pay_structure_templates.user_id = ''
+        
             left join shifts on shifts.id = user_institutes.shift_id 
             
             where admins.active != :delete 
@@ -201,6 +209,10 @@ class AdminAccessReport
 
 
 
+
+
+
+
 //            if ($this->start_date){
 //                $sql .= " and attendance.event_date>=:start_date ";
 //                $sql_data[':start_date'] = $this->start_date;
@@ -221,8 +233,17 @@ class AdminAccessReport
             $sql .= " group by admins.id ";
 
 
+            if ($this->pay_structure_status == "Adjusted"){
+                $sql .= " having pay_structure_exist = 1 ";
+            }
+            elseif ($this->pay_structure_status == "Not setn"){
+                $sql .= " having pay_structure_exist = 0 ";
+            }
+
+
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
+            $new_data = array();
             foreach($debugger->data as $index => $item){
 
                 $blank_time = "0000-00-00 00:00:00";
@@ -231,6 +252,7 @@ class AdminAccessReport
 
 
             }
+
             $access_instance = new Access($this->assistant->crud->connection);
             $array_instance = new ArrayAction();
 
