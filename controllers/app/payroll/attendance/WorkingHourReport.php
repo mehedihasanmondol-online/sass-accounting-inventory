@@ -328,30 +328,36 @@ class WorkingHourReport
                         );
                         if ($this->template == 'salary'){
                             $salary_report = 1;
-                            $salary_instance = new Salary($this->assistant->crud->connection);
-                            $salary_instance->form_data_collection(array(
-                                "receiver_id" => $user_id
-                            ));
-                            $pay_structure = new PayStructure($this->assistant->crud->connection);
-                            $pay_structure->update_properties($salary_instance->pay_structure_id);
-                            $salary_instance->service_hour = $pay_structure->service_hour;
-                            if ($pay_structure->over_time_pay_off_rule_status) {
-                                // early out pay off
-                                $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
-                                $over_time_pay_off_calculation = $salary_instance->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
+                            try{
+                                $salary_instance = new Salary($this->assistant->crud->connection);
+                                $salary_instance->form_data_collection(array(
+                                    "receiver_id" => $user_id
+                                ));
+                                $pay_structure = new PayStructure($this->assistant->crud->connection);
+                                $pay_structure->update_properties($salary_instance->pay_structure_id);
+                                $salary_instance->service_hour = $pay_structure->service_hour;
+                                if ($pay_structure->over_time_pay_off_rule_status) {
+                                    // early out pay off
+                                    $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
+                                    $over_time_pay_off_calculation = $salary_instance->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
 
-                                $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
-                                $over_time = $this->assistant->time->decimal_to_time($over_time_pay_off_calculation['total_over_time']);
+                                    $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
+                                    $over_time = $this->assistant->time->decimal_to_time($over_time_pay_off_calculation['total_over_time']);
 //                                $over_time_arrays[] = $over_time;
 
 
-                                $salary_data = array(
-                                    "basic" => $pay_structure->basic_amount,
-                                    "over_time" => $over_time,
-                                    "over_time_amount" => $over_time_pay_off,
-                                    "salary" => $pay_structure->basic_amount + $over_time_pay_off
-                                );
+                                    $salary_data = array(
+                                        "basic" => $pay_structure->basic_amount,
+                                        "over_time" => $over_time,
+                                        "over_time_amount" => $over_time_pay_off,
+                                        "salary" => $pay_structure->basic_amount + $over_time_pay_off
+                                    );
+                                }
+                            }catch (Exception $e){
+
                             }
+
+
 
                         }
 
