@@ -150,35 +150,35 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
     public $manual_available = "case when manual_attendance.id is null then 0 else 1 end as manual_available";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
-    // public $breaks = "
-    // (
-    // select 
-    //     group_concat(
-    //         concat(
-    //             time,
-    //             '*' ,
-    //             (
-    //             select 
-    //                 brn.time
-    //                     from attendance as brn 
-    //                     where 
-    //                         brn.id > br_att.id 
-    //                         and brn.user_id = attendance.user_id 
-    //                         and brn.event_date = attendance.event_date 
-    //                         and brn.event_type = 'break_end' 
-    //                 limit 1 
-    //             )
-    //         )
-    //         SEPARATOR ','
-    //     )
-    //  from attendance as br_att 
-    //  where br_att.user_id = attendance.user_id 
-    //  and br_att.event_date = attendance.event_date 
-    //  and br_att.event_type = 'break_start' 
+     public $breaks = "
+     (
+     select 
+         group_concat(
+             concat(
+                 time,
+                 '*' ,
+                 (
+                 select 
+                     brn.time
+                         from attendance as brn 
+                         where 
+                             brn.id > br_att.id 
+                             and brn.user_id = attendance.user_id 
+                             and brn.event_date = attendance.event_date 
+                             and brn.event_type = 'break_end' 
+                     limit 1 
+                 )
+             )
+             SEPARATOR ','
+         )
+      from attendance as br_att 
+      where br_att.user_id = attendance.user_id 
+      and br_att.event_date = attendance.event_date 
+      and br_att.event_type = 'break_start' 
      
-    // ) as breaks";
+     ) as breaks";
 
-    public $breaks = " '' as breaks";
+//    public $breaks = " '' as breaks";
 
 
     public function __construct()
