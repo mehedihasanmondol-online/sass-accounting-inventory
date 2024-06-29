@@ -31,6 +31,9 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                                 $scope.end_date = response.end_date;
                                 $scope.report_info = response.report_info;
                                 $scope.print_time = response.print_time;
+                                $scope.total_basic_salary = response.total_basic_salary;
+                                $scope.total_over_time_salary = response.total_over_time_salary;
+                                $scope.total_salary = response.total_salary;
 
 
                                 Models.load_data_by_scroll(response.data,$rootScope,function () {

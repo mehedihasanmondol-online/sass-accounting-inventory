@@ -242,6 +242,9 @@ class WorkingHourReport
             $hours_array = array();
             $over_time_arrays = array();
 
+            $total_basic_salary = 0;
+            $total_over_time_salary = 0;
+
 
             if ($this->template == "summary" or $this->template == "salary"){
                 $sql = "left join admins on attendance.user_id = admins.user_id 
@@ -352,6 +355,10 @@ class WorkingHourReport
                                         "over_time_amount" => $over_time_pay_off,
                                         "salary" => $pay_structure->basic_amount + $over_time_pay_off
                                     );
+                                    $total_basic_salary += $pay_structure->basic_amount;
+                                    $total_over_time_salary += $over_time_pay_off;
+
+
                                 }
                             }catch (Exception $e){
 
@@ -454,6 +461,9 @@ class WorkingHourReport
 
 //            $this->assistant->print_array($hours_array);
 //            $this->assistant->print_array($this->assistant->time->hours_calculator($hours_array));
+            $debugger->add_property('total_basic_salary',$total_basic_salary);
+            $debugger->add_property('total_over_time_salary',$total_over_time_salary);
+            $debugger->add_property('total_salary',$total_basic_salary + $total_over_time_salary);
             $debugger->add_property('summery_view',$summery_view);
             $debugger->add_property('salary_report',$salary_report);
             $debugger->add_property('total_benefit',$total_benefit);

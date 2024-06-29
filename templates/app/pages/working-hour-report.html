@@ -129,7 +129,7 @@
 
                         </div>
 
-                        <div class="uk-text-center md-bg-grey-100 uk-margin-top" ng-if="total_working_hour || total_over_time">
+                        <div class="uk-text-center md-bg-grey-100 uk-margin-top" ng-if="total_working_hour || total_over_time || salary_report">
                             <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right" ng-if="total_working_hour">
                                 <span class="uk-display-block uk-margin-bottom">Total working (hour:minute)</span>
                                 <span class="uk-display-block md-24">((total_working_hour)) </span>
@@ -138,6 +138,29 @@
                                 <span class="uk-display-block uk-margin-bottom">Total over time (hour:minute)</span>
                                 <span class="uk-display-block md-24">((total_over_time)) </span>
                             </div>
+                            <div data-ng-if="salary_report">
+                                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                                    <span class="uk-display-block uk-margin-bottom">Total basic salary</span>
+                                    <span class="uk-display-block md-24">((total_basic_salary | readable_number))((currency)) </span>
+                                </div>
+                                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                                    <span class="uk-display-block uk-margin-bottom">Total over time salary</span>
+                                    <span class="uk-display-block md-24">((total_over_time_salary | readable_number))((currency)) </span>
+                                </div>
+                                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                                    <span class="uk-display-block uk-margin-bottom">=</span>
+                                </div>
+                                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                                    <span class="uk-display-block uk-margin-bottom">Total salary</span>
+                                    <span class="uk-display-block md-24">((total_salary | readable_number))((currency)) </span>
+                                </div>
+
+
+
+                            </div>
+
+
+
 
 
                         </div>
