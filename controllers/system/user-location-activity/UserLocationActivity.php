@@ -111,6 +111,7 @@ class UserLocationActivity
         $last_day_activity->last_latitude = $this->last_latitude;
         $last_day_activity->entry_time = $this->entry_time;
         $last_day_activity->user_id = $this->user_id;
+        $last_day_activity->image = $this->image;
 
         $last_day_activity->create();
     }
@@ -134,6 +135,11 @@ class UserLocationActivity
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -167,6 +173,32 @@ class UserLocationActivity
         }
 
         return $debugger_instance;
+    }
+
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->user_id){
+            $default_image_switch = 0;
+        }
+
+        //upload profile image
+        $upload_profile_image = $file_instance->image_uploader("image","selfie_attendance");
+        if ($upload_profile_image->status){
+            $upload_data = $upload_profile_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_profile_image);
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
     }
 
 

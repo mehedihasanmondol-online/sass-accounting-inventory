@@ -15,6 +15,7 @@ trait LastDayUserLocationActivityTrait{
     public $last_latitude = "";
     public $last_longitude = "";
     public $entry_time = "";
+    public $image = "";
 }
 class LastDayUserLocationActivity{
     use LastDayUserLocationActivityTrait;

@@ -228,6 +228,7 @@ var urls = {
     accounts_mask:{"url":"/accounts-mask/:business_type_id","page":"accounts-mask"},
     app_activation:{"url":"/app-activation","page":"app-activation"},
     database_backup:{"url":"/database-backup","page":"database-backup"},
+    selfie_attendance:{"url":"/selfie-attendance","page":"selfie-attendance"},
     manufacture_template:{"url":"/manufacture-template","page":"manufacture-template"},
     add_manufacture_template:{"url":"/add-manufacture-template","page":"add-manufacture-template"},
     edit_manufacture_template:{"url":"/edit-manufacture-template/:id","page":"edit-manufacture-template"},
@@ -449,7 +450,8 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.notification_informer = function ($http,$scope) {
        if (Models.software_setting_by_key("sms_gateway",$rootScope)){
            setInterval(function () {
-               if (Models.logged_user_type($rootScope) === "admin" || Models.logged_user_type($rootScope) === "system_designer"){
+               if (Models.logged_user_type($rootScope) === "admin"){
+               // if (Models.logged_user_type($rootScope) === "admin" || Models.logged_user_type($rootScope) === "system_designer"){
                    Models.request_sender($http,"other","sms_balance_expired_soon",function (response) {
                        if (response.status){
                            $scope.$applyAsync(function () {

@@ -15,6 +15,7 @@ trait UserLocationActivityTrait{
     public $last_latitude = "";
     public $last_longitude = "";
     public $entry_time = "";
+    public $image = "";
 }
 class UserLocationActivity{
     use UserLocationActivityTrait;
@@ -46,7 +47,7 @@ class UserLocationActivityView extends UserLocationActivity {
 class UserLocationActivityOnlineView extends UserLocationActivity {
     public $mobile = "profiles.mobile";
     public $name = "profiles.name";
-    public $image = "profiles.image";
+    public $image = "case when user_location_activity.image = '' then profiles.image else user_location_activity.image end as image";
     public $profile_type = "profiles.type as profile_type";
     public function __construct()
     {

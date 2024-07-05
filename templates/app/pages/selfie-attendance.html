@@ -1,0 +1,30 @@
+<div id="page_content_inner" ng-controller="selfie_attendance">
+    <h4>Selfie attendance</h4>
+    <div class="md-card">
+        <div class="md-card-content">
+            <form class="image-form">
+                <input class="hidden" name="image" type="file" accept="image/*" capture="environment" id="cameraInput">
+                <!--            <img id="capturedImage" alt="Captured Image" style="display:none; width: 640px; height: 480px;"/>-->
+
+                <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                    <div style="min-height: 30px">
+                        <div id="file_upload-progressbar" class="uk-progress uk-hidden">
+                            <div class="uk-progress-bar" style="width:0">0%</div>
+                        </div>
+                    </div>
+
+
+                    Click Take selfie and register your location and attendance to management.
+                    <div class="uk-margin-top">
+                        <label for="cameraInput" class="md-btn md-btn-flat-primary">
+                            <i class="material-icons">camera_alt</i> Take selfie
+
+                        </label>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+

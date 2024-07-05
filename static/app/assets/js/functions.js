@@ -822,6 +822,18 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
     }
 
     data.set("ui_branch_id",Models.get_selected_branch_id());
+
+    if (!loading) {
+        $(".uk-progress-bar").css({
+            width:"0%"
+        });
+
+        $(".uk-progress-bar").text("0%");
+        $(".uk-progress").removeClass("uk-hidden");
+
+
+    }
+
     if (Models.connection){
         // When connection is on
         $http({
@@ -829,6 +841,20 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
             url : request_url,
             data : data,
             headers: { 'Content-Type': undefined},
+            uploadEventHandlers: {
+                progress: function(e) {
+                    if (e.lengthComputable && !loading) {
+                        $(".uk-progress-bar").css({
+                            width:Math.round((e.loaded / e.total) * 100)+"%"
+                        });
+
+                        $(".uk-progress-bar").text(Math.round((e.loaded / e.total) * 100)+"%");
+
+
+                    }
+                }
+            }
+
         }).then(
             function (response) {
                 $("form button").removeClass("disabled");
