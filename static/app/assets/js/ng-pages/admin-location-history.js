@@ -55,6 +55,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                                 icon:'custom',
                                                 data:{image:user.image == '' ? response.image : user.image,caption:user.caption},
                                                 title:user.last_active_time,
+                                                window:Models.compiler($('.marker-window-template').html(),{image:user.image == '' ? response.image : user.image,caption:user.caption})
                                             });
 
                                             $scope.markers.push(current_marker);
