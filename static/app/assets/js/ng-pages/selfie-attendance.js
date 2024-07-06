@@ -8,7 +8,7 @@ app.register.controller("selfie_attendance",['$scope','$http','$rootScope','serv
         document.getElementById('cameraInput').addEventListener('change', function(event) {
             const file = event.target.files[0];
 
-            console.log(file);
+            // console.log(file);
             // if (file) {
             //     const img = document.getElementById('capturedImage');
             //     img.src = URL.createObjectURL(file);
@@ -19,12 +19,14 @@ app.register.controller("selfie_attendance",['$scope','$http','$rootScope','serv
                 width:"0%"
             });
 
-            $(".uk-progress-bar").text("0%");
-            $(".uk-progress").removeClass("uk-hidden");
+
 
             
             Models.script_load('static/app/assets/js/ng-functions/google_map.js',function () {
                 Models.google_map.get_current_position(function (la,lo) {
+                    $(".uk-progress-bar").text("0%");
+                    $(".uk-progress").removeClass("uk-hidden");
+
                     Models.request_sender($http,"update",'set_user_location_activity',function () {
                         $scope.online_request_sending = 0;
                     },[],{

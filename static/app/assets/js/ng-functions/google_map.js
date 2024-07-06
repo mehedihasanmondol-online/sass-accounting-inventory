@@ -11,9 +11,20 @@ Models.google_map = {
             navigator.geolocation.getCurrentPosition(function (position) {
                 call_back( position.coords.latitude,position.coords.longitude);
 
+            },function () {
+                $("#map_error").html(
+                    `<div class="uk-alert uk-alert-danger" data-uk-alert="">
+                                <a href="#" class="uk-alert-close uk-close"></a>
+                                May be your location switch disabled! Please enable and try. 
+                            </div>`
+                );
             });
+
         } else {
             $("#map").html("Geolocation is not supported by this browser.");
+
+            console.log('not support geolocation');
+
         }
     },
     add_marker:function(options){

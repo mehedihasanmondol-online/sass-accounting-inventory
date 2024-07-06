@@ -1743,12 +1743,12 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                 $rootScope.footer_init_permission_checker();
                 $scope.page_video_suggesion();
 
-                Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
-                    $timeout(function () {
-                        Models.user_location_activity($http,$scope,$rootScope);
-                    });
-
-                });
+                // Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
+                //     $timeout(function () {
+                //         Models.user_location_activity($http,$scope,$rootScope);
+                //     });
+                //
+                // });
 
 
             });
