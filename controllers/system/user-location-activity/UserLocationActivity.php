@@ -141,7 +141,7 @@ class UserLocationActivity
             array(
                 "user_id" => $user_institute->device_user_id,
                 "method" => "selfie",
-                "check_time" => $this->last_active_time
+                "check_time" => $this->entry_time
             )
         ),$institute_device->serial_number);
 
