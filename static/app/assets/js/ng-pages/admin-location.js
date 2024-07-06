@@ -13,6 +13,7 @@ app.register.controller("admin_location",['$scope','$http','$rootScope','service
                         element:".admin-selectize",
                     });
 
+                    console.log( new google.maps);
                     Models.google_map.init(function (container) {
                         $scope.$applyAsync(function () {
 
