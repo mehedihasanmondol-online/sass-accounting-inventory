@@ -53,7 +53,7 @@ app.register.controller("admin_location_history",['$scope','$http','$rootScope',
                                                 lat:Number(user.last_latitude),
                                                 lng:Number(user.last_longitude),
                                                 icon:'custom',
-                                                data:{image:response.image,caption:user.caption},
+                                                data:{image:user.image == '' ? response.image : user.image,caption:user.caption},
                                                 title:user.last_active_time,
                                             });
 

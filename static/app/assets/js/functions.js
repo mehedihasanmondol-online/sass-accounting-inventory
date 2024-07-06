@@ -829,7 +829,7 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
         });
 
         $(".uk-progress-bar").text("0%");
-        $(".uk-progress").removeClass("uk-hidden");
+        // $(".uk-progress").removeClass("uk-hidden");
 
 
     }

@@ -3257,9 +3257,13 @@ class Menu
 
 
         if (!$setting_instance->user_location_activity){
-            $index = $array_instance->index_number_in_array($list,"link","user-location-activity");
-            if (strlen($index)){
-                $remove_list[] = $index;
+
+            $exclude_links = ["user-location-activity","location-tracking","selfie-attendance"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
             }
         }
 

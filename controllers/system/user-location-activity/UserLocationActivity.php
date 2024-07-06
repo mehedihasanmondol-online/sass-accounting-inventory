@@ -84,6 +84,7 @@ class UserLocationActivity
                 "entry_time" => $this->entry_time,
                 "last_latitude" => $this->last_latitude,
                 "last_longitude" => $this->last_longitude,
+                "image" => $this->image,
             ),
             "condition_data" => array(
                 ":user_id" => $this->user_id

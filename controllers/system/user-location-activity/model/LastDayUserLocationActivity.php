@@ -47,6 +47,7 @@ class LastDayUserLocationActivityView extends LastDayUserLocationActivity {
 class LastDayUserLocationActivityOnlineView extends LastDayUserLocationActivity {
     public function __construct()
     {
+        $this->image = "last_day_user_location_activity.image";
         $this->user_id = "last_day_user_location_activity.user_id";
         $this->last_longitude = "last_day_user_location_activity.last_longitude";
         $this->last_latitude = "last_day_user_location_activity.last_latitude";
