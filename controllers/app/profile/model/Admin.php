@@ -203,7 +203,7 @@ class AdminDocumentVerifierView {
 class AdminOnlineView extends Admin {
     public $mobile = "profiles.mobile";
     public $name = "profiles.name";
-    public $image = "profiles.image";
+    public $image = "case when  user_location_activity.image = '' then profiles.image else user_location_activity.image end as image";
     public $designation_name = "designation_tag.tag as designation_name";
     public function __construct()
     {

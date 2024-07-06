@@ -116,6 +116,40 @@ class UserLocationActivity
         $last_day_activity->create();
     }
 
+    public function save_selfie_attendance()
+    {
+        $debugger = new Debugger();
+        $user_institute = new UserInstitute($this->assistant->crud->connection);
+        $user_institute->update_properties($this->user_id);
+        if (!$user_institute->assigned){
+            $debugger->add_message('Branch not assigned');
+            return $debugger;
+        }
+        $branch_instance = new Branch($this->assistant->crud->connection);
+        $branch_instance->update_properties($user_institute->institute_id);
+
+        $institute_device = new InstituteDevice($this->assistant->crud->connection);
+        $institute_device->name = "Mobile-".$branch_instance->code;
+        $institute_device->serial_number = strtolower($institute_device->name);
+        $institute_device->institute_id = $user_institute->institute_id;
+        if (!$institute_device->is_exist($institute_device->institute_id,$institute_device->serial_number)){
+            $institute_device->create();
+        }
+
+        (new Attendance($this->assistant->crud->connection))->send_attendance_to_api(array(
+            array(
+                "user_id" => $user_institute->device_user_id,
+                "method" => "selfie",
+                "check_time" => $this->last_active_time
+            )
+        ),$institute_device->serial_number);
+
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+
+
     public function save(){
         $debugger_instance = new Debugger();
         try{
@@ -140,6 +174,16 @@ class UserLocationActivity
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
+
+            if ($this->image and $image_upload->status){
+                $selfie_attendance = $this->save_selfie_attendance();
+
+                if (!$selfie_attendance->status){
+                    $debugger_instance->merge_issues_from_other($selfie_attendance);
+                }
+
+            }
+
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;

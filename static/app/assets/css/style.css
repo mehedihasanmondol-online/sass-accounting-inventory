@@ -2111,8 +2111,11 @@ footer li a {
 	background: mistyrose;
 }
 
-.map-custom-icon img{
+.map-custom-icon img {
 	height: 35px;
+	width: 35px;
+	object-fit: cover;
+	object-position: center;
 }
 
 .map-custom-icon {

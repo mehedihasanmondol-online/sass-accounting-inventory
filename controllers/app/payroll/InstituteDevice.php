@@ -35,6 +35,21 @@ class InstituteDevice
 
     }
 
+    public function is_exist($institute_id,$serial_number){
+        $columns = $this->assistant->crud->columns_by_model(new \App\InstituteDevice\Model\InstituteDeviceView());
+        $sql = "where institute_id = :institute_id and serial_number=:serial_number  ";
+        $data = array(
+            ":institute_id" => $institute_id,
+            ":serial_number" => $serial_number,
+        );
+
+        return $this->assistant->crud->retriever("institute_devices",$columns,$sql,$data);
+
+
+    }
+
+
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("institute_devices");

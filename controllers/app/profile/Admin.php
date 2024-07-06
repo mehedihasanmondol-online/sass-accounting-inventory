@@ -376,8 +376,10 @@ class Admin extends Profile
         $debugger = new Debugger();
         $parent_admin_id = $requirement['parent_admin_id'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminOnlineView());
-        $sql = " left join profiles on profiles.user_id = admins.user_id 
+        $sql = "left join admins  on admins.user_id = user_location_activity.user_id 
+         left join profiles on profiles.user_id = admins.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
+        
          where admins.active != :delete 
          and admins.last_active_time > :current_time
          and admins.last_longitude != :empty
@@ -403,7 +405,7 @@ class Admin extends Profile
         }
 
 
-        $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+        $debugger->data = $this->assistant->crud->retriever("user_location_activity",$columns,$sql,$data,true);
         $debugger->status = 1;
         return $debugger;
 

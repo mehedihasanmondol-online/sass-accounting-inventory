@@ -1009,6 +1009,43 @@ class Attendance
         return true;
     }
 
+    function send_attendance_to_api($logs,$machine_sn)
+    {
+//        $logs[] = array(
+//            "user_id" => $user['device_user_id'],
+//            "method" => "manual",
+//            "check_time" => "2024-02-19 01:03:05"
+//        );
+
+        if ($logs){
+            // Prepare POST query
+            $postvars = array_merge(array(
+                'request_type' => 'attendance',
+                'machine_sn' => $machine_sn,
+                'data' => json_encode($logs)
+            ));
+
+            $postdata = http_build_query($postvars);
+
+            // Send POST query via cURL
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, 'http://'.$this->assistant->client->main_domain().'/api/record/setAttendance.php');
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
+            $raw_response = curl_exec($curl);
+            $response = json_decode($raw_response,true);
+            $status = $response['status'] ?? 0;
+            if (!$status){
+                throw new Exception($raw_response);
+            }
+        }
+        else{
+            throw new Exception("Empty logs");
+        }
+    }
 
     public function delete_attendance_by_reference($user_id,$shift_id,$entry_date,$reference){
         return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and reference = :reference "
