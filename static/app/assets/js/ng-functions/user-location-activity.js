@@ -1,5 +1,5 @@
 Models.user_location_activity = function ($http,$scope,$rootScope) {
-    if (Models.logged_user_id($rootScope) && Models.software_setting_by_key("user_location_activity",$rootScope)){
+    if (Models.logged_user_id($rootScope) && Models.logged_user_type($rootScope) === 'admin' && Models.software_setting_by_key("user_location_activity",$rootScope)){
         Models.script_load('static/app/assets/js/ng-functions/google_map.js',function () {
             $scope.online_request_sending = 0;
             $scope.set_online = function () {

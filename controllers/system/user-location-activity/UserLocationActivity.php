@@ -171,26 +171,23 @@ class UserLocationActivity
             $this->form_data_collection();
 
 
-            $image_upload = $this->save_images();
-            if (!$image_upload->status){
-                $debugger_instance->merge_issues_from_other($image_upload);
-            }
+//            $image_upload = $this->save_images();
+//            if (!$image_upload->status){
+//                $debugger_instance->merge_issues_from_other($image_upload);
+//            }
 
-            if ($this->image and $image_upload->status){
-                $selfie_attendance = $this->save_selfie_attendance();
+            $image_upload = new Debugger();
+            $image_upload->status = 1;
 
-                if (!$selfie_attendance->status){
-                    $debugger_instance->merge_issues_from_other($selfie_attendance);
-                }
 
-            }
+
 
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
 
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$image_upload){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assign();
                 $this->last_day_record_save();
@@ -201,6 +198,22 @@ class UserLocationActivity
                     (new Admin($this->assistant->crud->connection))->update_last_location($this->last_latitude,$this->last_longitude,$this->user_id,$this->last_active_time,$this->entry_time,$app_install_time);
 
                 }
+
+                if ($this->image and $image_upload->status){
+                    $selfie_attendance = $this->save_selfie_attendance();
+
+                    if (!$selfie_attendance->status){
+                        $debugger_instance->merge_issues_from_other($selfie_attendance);
+                    }
+
+                }
+
+                $selfie_attendance = $this->save_selfie_attendance();
+
+                if (!$selfie_attendance->status){
+                    $debugger_instance->merge_issues_from_other($selfie_attendance);
+                }
+
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_message('Saved');

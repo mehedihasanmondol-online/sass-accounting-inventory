@@ -211,6 +211,7 @@ class AdminOnlineView extends Admin {
         $this->address = "admins.address";
         $this->last_longitude = "admins.last_longitude";
         $this->last_latitude = "admins.last_latitude";
+        $this->last_active_time = "user_location_activity.entry_time as last_active_time";
     }
 }
 

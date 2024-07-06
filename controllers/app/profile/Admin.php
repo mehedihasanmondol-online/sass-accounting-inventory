@@ -406,6 +406,12 @@ class Admin extends Profile
 
 
         $debugger->data = $this->assistant->crud->retriever("user_location_activity",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['last_active_time'] = $this->assistant->time->text_date_time("",$item['last_active_time']);
+            $debugger->data[$index]['caption'] = $this->assistant->time->text_date_time("g:i A",$item['last_active_time']);
+        }
+
+
         $debugger->status = 1;
         return $debugger;
 
