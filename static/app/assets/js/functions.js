@@ -6753,10 +6753,10 @@ Models.item_resource = function(call_back){
         call_back();
     });
 };
-
+function initMap(){};
 Models.google_map_resource = function(call_back){
     Models.multiple_script_loader([
-        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&v=weekly",
+        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&callback=initMap",
         "static/app/assets/js/plugins/map-icons-master/dist/js/map-icons.js",
         "static/app/assets/js/ng-functions/google_map.js",
     ],function () {
