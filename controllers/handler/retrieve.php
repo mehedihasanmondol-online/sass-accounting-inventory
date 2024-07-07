@@ -1946,6 +1946,7 @@
 
         }
 
+
         function online_admins(){
             $request_instance = new Admin();
             return $request_instance->online_admins(array(
@@ -3012,6 +3013,13 @@
             return (new DeliveryChallan())->shipping_address_list($user_id)->conclusion();
 
         }
+
+        function last_selfie_time($user_id){
+            return (new LastDayUserLocationActivity())->last_selfie_time($user_id)->conclusion();
+
+        }
+
+
 
 
 

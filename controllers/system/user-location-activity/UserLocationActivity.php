@@ -170,15 +170,15 @@ class UserLocationActivity
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+//
+//            $image_upload = $this->save_images();
+//            if (!$image_upload->status){
+//                $debugger_instance->merge_issues_from_other($image_upload);
+//            }
+//
+            $image_upload = new Debugger();
+            $image_upload->status = 1;
 
-            $image_upload = $this->save_images();
-            if (!$image_upload->status){
-                $debugger_instance->merge_issues_from_other($image_upload);
-            }
-//
-//            $image_upload = new Debugger();
-//            $image_upload->status = 1;
-//
 
 
 
@@ -216,6 +216,7 @@ class UserLocationActivity
 
 
                 if (!$debugger_instance->issue_found()){
+                    $debugger_instance->data['last_time'] = $this->assistant->time->text_date_time("",$this->entry_time);
                     $debugger_instance->add_message('Saved');
                     $debugger_instance->status = 1;
                     $transaction->status = 1;

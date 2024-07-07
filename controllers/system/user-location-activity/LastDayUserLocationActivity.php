@@ -24,6 +24,25 @@ class LastDayUserLocationActivity
 
     }
 
+    public function last_selfie_time($user_id)
+    {
+        $debugger = new Debugger();
+
+        $debugger->data = $this->assistant->crud->retriever("last_day_user_location_activity","entry_time",
+            "where user_id = :user_id and image != '' order by id desc",array(
+                ":user_id" => $user_id
+            ));
+
+
+        if ($debugger->data){
+
+            $debugger->data['entry_time'] = $this->assistant->time->text_date_time("",$debugger->data['entry_time']);
+            $debugger->status = 1;
+        }
+        return $debugger;
+
+    }
+
     public function get_activities($requirement=array()){
         $debugger = new Debugger();
         $user_id = $requirement['user_id'] ?? '';

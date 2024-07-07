@@ -11,6 +11,10 @@
                         <div id="file_upload-progressbar" class="uk-progress uk-hidden">
                             <div class="uk-progress-bar" style="width:0">0%</div>
                         </div>
+
+                        <div class="done-message">
+
+                        </div>
                     </div>
 
 
@@ -19,11 +23,17 @@
                     <div id="map_error">
 
                     </div>
+
+
                     <div class="uk-margin-top">
                         <label for="cameraInput" class="md-btn md-btn-flat-primary" style="font-size: 20px !important;">
                             <i class="material-icons" style="font-size: 50px;vertical-align: middle;">camera_alt</i> Take selfie
-
                         </label>
+                        <br>
+                        <br>
+                        <span data-ng-if="last_time">
+                                Last time:((last_time))
+                            </span>
                     </div>
                 </div>
             </form>
