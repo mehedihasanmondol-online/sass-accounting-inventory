@@ -25,6 +25,7 @@ app.register.controller("selfie_attendance",['$scope','$http','$rootScope','serv
             $(".uk-progress-bar").css({
                 width:"0%"
             });
+            $(".done-message").html("");
 
 
 

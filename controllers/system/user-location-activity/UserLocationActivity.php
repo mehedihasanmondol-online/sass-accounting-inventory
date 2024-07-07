@@ -171,13 +171,13 @@ class UserLocationActivity
             $this->form_data_collection();
 
 //
-//            $image_upload = $this->save_images();
-//            if (!$image_upload->status){
-//                $debugger_instance->merge_issues_from_other($image_upload);
-//            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
 //
-            $image_upload = new Debugger();
-            $image_upload->status = 1;
+//            $image_upload = new Debugger();
+//            $image_upload->status = 1;
 
 
 
