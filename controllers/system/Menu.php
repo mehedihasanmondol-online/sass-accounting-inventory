@@ -387,20 +387,7 @@ class Menu
             "system_designer" => 1,
             "side_bar_view" => 1
         );
-        $list[] = array(
-            "id" => 314,
-            "menu_name" => "Selfie attendance",
-            "parent_id" => 190,
-            "link" => "selfie-attendance",
-            "icon" => "",
-            "active" => 1,
-            "menu_type" => "single",
-            "admin" => 1,
-            "promoter" => 0,
-            "worker" => 0,
-            "system_designer" => 1,
-            "side_bar_view" => 1
-        );
+
 
 
 
@@ -2325,6 +2312,20 @@ class Menu
                 "menu_name" => "Manual attendance",
                 "parent_id" => 280,
                 "link" => "attendance",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 314,
+                "menu_name" => "Selfie attendance",
+                "parent_id" => 280,
+                "link" => "selfie-attendance",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
