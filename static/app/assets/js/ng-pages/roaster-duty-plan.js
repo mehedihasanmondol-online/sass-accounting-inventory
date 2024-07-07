@@ -50,6 +50,9 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
 
 
                             Models.load_data_by_scroll(response.data,$rootScope,function () {
+
+
+                            },{columns:$scope.columns},function () {
                                 $('.mark-checkbox [data-md-icheck]').each(function () {
                                     $(this).on('ifChanged', function(event){
                                         let total_checked = 0;
@@ -104,7 +107,7 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
                                     });
                                 });
 
-
+                                Models.init_requirement();
                                 Models.request_sender($http,"get","shifts",function (response) {
                                     Models.custom_selectize(".shift-selectize",{
                                         // dropDownAnimation:false,
@@ -139,11 +142,12 @@ app.register.controller("roaster_duty_plan",['$scope','$http','$rootScope','serv
 
 
 
+
+
                                 },["'"+Models.logged_branch_id($rootScope)+"'"]);
 
 
-
-                            },{columns:$scope.columns});
+                            },20);
 
                             let table = $(".uk-table").eq(0);
                             if (table.length){

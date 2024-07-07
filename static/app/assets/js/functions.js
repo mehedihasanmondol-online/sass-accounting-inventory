@@ -4834,13 +4834,13 @@ Models.make_random_id = function(length) {
 };
 
 Models.current_load_scroll_id = "";
-Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {},extra_item_values={}){
+Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {},extra_item_values={},on_render=function () {},max_per_load=1000){
     let current_load_scroll_id = Models.make_random_id(10);
     Models.current_load_scroll_id = current_load_scroll_id;
 
 
     $("tbody .data-row").remove();
-    let limit = 1000;
+    let limit = max_per_load;
     let skip = 0;
     let total = rows.length;
     let loaded = 0;
@@ -4868,6 +4868,8 @@ Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}
                 load_finish();
                 load_finish_status = 1;
             }
+
+            on_render();
         };
         renderer();
 
