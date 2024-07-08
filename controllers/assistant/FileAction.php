@@ -57,11 +57,16 @@ class FileAction
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
 
         (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
-        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
-        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
-        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
+//        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
+//        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
+//        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
 
-        
+        // Ensure the directory exists and is writable
+        if (!is_dir(PROJECT_ROOT.$temp_directory) || !is_writable(PROJECT_ROOT.$temp_directory)) {
+            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory} does not exist or is not writable.");
+        }
+
+
         Spatie\Image\Image::load($source_url)
             ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
             ->quality($quality)
