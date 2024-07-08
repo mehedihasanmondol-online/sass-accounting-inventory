@@ -61,7 +61,7 @@ class FileAction
         (new ExecutionPrintAssistant())->print_line($image->getImageAsString( IMAGETYPE_WEBP,50));
         $image->save($tmp_destination,IMAGETYPE_WEBP,50);
         // Get image as blob
-        $image_info['stream'] = $image->getImageAsString( IMAGETYPE_WEBP,50);
+        $image_info['stream'] = file_get_contents($tmp_destination);
 
         if (!$image_info['stream']){
             throw new Exception("Image Stream not found");
