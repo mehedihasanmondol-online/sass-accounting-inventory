@@ -121,6 +121,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
+            'Gumlet\\' => 7,
             'Google\\Service\\' => 15,
             'Google\\Cloud\\Storage\\' => 21,
             'Google\\Cloud\\Core\\' => 18,
@@ -399,6 +400,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'GuzzleHttp\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
+        ),
+        'Gumlet\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/gumlet/php-image-resize/lib',
         ),
         'Google\\Service\\' => 
         array (

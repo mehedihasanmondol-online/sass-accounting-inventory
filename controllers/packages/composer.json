@@ -33,7 +33,8 @@
         "rah/danpu": "^2.7",
         "spatie/image": "1.7.7",
         "rosell-dk/webp-convert": "^2.9",
-        "smottt/wideimage": "^1.1"
+        "smottt/wideimage": "^1.1",
+        "gumlet/php-image-resize": "^2.0"
     },
     "scripts": {
         "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
