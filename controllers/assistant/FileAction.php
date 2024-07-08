@@ -61,14 +61,9 @@ class FileAction
         }
 
         $image = new \Gumlet\ImageResize($source_url);
-        $image->save($tmp_destination, IMAGETYPE_WEBP,50);
-        $image = new Imagick($tmp_destination);
-
-        // Set image format explicitly (optional, for safety)
-        $image->setFormat('webp');
 
         // Get image as blob
-        $image_info['stream'] = $image->getImageBlob();
+        $image_info['stream'] = $image->getImageAsString( IMAGETYPE_WEBP,50);
 
 
 
