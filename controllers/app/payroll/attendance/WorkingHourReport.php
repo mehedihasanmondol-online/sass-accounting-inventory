@@ -22,6 +22,7 @@ class WorkingHourReport
     public $salary_sheet_id = "";
     public $member_id = "";
     public $template = "";
+    public $staff_type = "";
 
     public function __construct($connection = null)
     {
@@ -64,6 +65,7 @@ class WorkingHourReport
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
         $this->template = $_REQUEST['template'] ?? $this->template;
+        $this->staff_type = $_REQUEST['staff_type'] ?? $this->staff_type;
         return true;
     }
 
@@ -103,6 +105,17 @@ class WorkingHourReport
             $sql .= " and admins.department = :department_id";
             $sql_data[':department_id'] = $this->department_id;
         }
+        if ($this->staff_type){
+            if ($this->staff_type == 'Without permanent'){
+                $sql .= " and admins.staff_type != :without_permanent";
+                $sql_data[':without_permanent'] = "Permanent";
+            }
+            else{
+                $sql .= " and admins.staff_type = :staff_type";
+                $sql_data[':staff_type'] = $this->staff_type;
+            }
+        }
+
 
 
         if ($this->branch_id){
@@ -183,6 +196,12 @@ class WorkingHourReport
                 $report_info .= "<p>Admin: ".$profile->name;
                 $report_info_array[] = "Admin: ".$profile->name;
             }
+
+            if ($this->staff_type){
+                $report_info .= "<p>Staff type: ".$this->staff_type;
+                $report_info_array[] = "Staff type: ".$this->staff_type;
+            }
+
 
             if ($this->template and $export !== 'pdf'){
                 $report_info .= "<p>Report type: ".(new StringAction())->readable_text($this->template);
@@ -287,6 +306,17 @@ class WorkingHourReport
 
                     $sql .= " and admins.user_id = :user_id";
                     $sql_data[':user_id'] = $this->receiver_id;
+                }
+
+                if ($this->staff_type){
+                    if ($this->staff_type == 'Without permanent'){
+                        $sql .= " and admins.staff_type != :without_permanent";
+                        $sql_data[':without_permanent'] = "Permanent";
+                    }
+                    else{
+                        $sql .= " and admins.staff_type = :staff_type";
+                        $sql_data[':staff_type'] = $this->staff_type;
+                    }
                 }
 
                 $sql .= " group by attendance.user_id  ";

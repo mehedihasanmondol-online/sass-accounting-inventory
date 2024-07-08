@@ -239,6 +239,31 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                                     this.setValue('details');
                                 }
                             });
+                            Models.custom_selectize(".staff-type-selectize",{
+                                options:[
+                                    {
+                                        label:"Without permanent",
+                                        value:"Without permanent",
+                                    },
+                                    {
+                                        label:"Casual",
+                                        value:"Casual",
+                                    },
+                                    {
+                                        label:"Contractual",
+                                        value:"Contractual",
+                                    },
+
+                                    {
+                                        label:"Permanent",
+                                        value:"Permanent",
+                                    },
+                                ],
+                                onInitialize:function () {
+                                    this.setValue('Without permanent');
+                                }
+                            });
+
 
 
                             Models.branch_finder($http,$rootScope,{

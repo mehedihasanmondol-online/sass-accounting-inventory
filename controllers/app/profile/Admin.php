@@ -1035,6 +1035,7 @@ class Admin extends Profile
         $this->proxy = 0;
         $this->proxy = $_REQUEST['proxy'] ?? $this->proxy;
         $this->proxy_user_id = $_REQUEST['proxy_user_id'] ?? $this->proxy_user_id;
+        $this->staff_type = $_REQUEST['staff_type'] ?? $this->staff_type;
 
         /// password encripted by md5
         $this->password = md5($this->password);

@@ -145,6 +145,12 @@
                                             </div>
                                         </div>
 
+                                        <div  ng-if="payroll && controller_type == 'admin' " class="uk-width-medium-1-2 uk-margin-bottom" data-uk-tooltip="" title="Staff type">
+                                            <select class="staff-type-selectize" name="staff_type">
+                                                <option value="">Staff type</option>
+                                            </select>
+                                        </div>
+
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type=='doctor'">
                                             <div class="uk-input-group institute-tag-chooser">
                                                 <select name="institute[]" multiple>

@@ -130,6 +130,27 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                     class_name:".designation-chooser",
                                 };
 
+                                Models.custom_selectize(".staff-type-selectize",{
+                                    options:[
+                                        {
+                                            label:"Casual",
+                                            value:"Casual",
+                                        },
+                                        {
+                                            label:"Contractual",
+                                            value:"Contractual",
+                                        },
+
+                                        {
+                                            label:"Permanent",
+                                            value:"Permanent",
+                                        },
+
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue($scope.user.staff_type);
+                                    }
+                                });
 
                                 /// monitoring area for distribution switch on
                                 if ($scope.ditribution_switch && ($scope.controller_type === "admin" || $scope.controller_type === "sale_representative")){

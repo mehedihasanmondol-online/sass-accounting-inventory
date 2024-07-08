@@ -82,6 +82,12 @@
                                                 <br>
                                                 ((user.designation))
                                             </div>
+                                            <div class="uk-width-medium-1-2"   ng-if="payroll && user_type == 'admin' ">
+                                                <label><b>Staff type</b></label>
+                                                <br>
+                                                ((user.staff_type))
+                                            </div>
+
 
                                             <div class="uk-width-medium-1-2" ng-if=" user_type !== 'system_designer' && user_type !== 'doctor' && user_type !== 'sale_representative' && user_type !== 'auditor' && user_type !== 'referrer'">
                                                 <label ><b>Department</b></label>

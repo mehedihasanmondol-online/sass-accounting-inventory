@@ -147,6 +147,12 @@
                                             </div>
                                         </div>
 
+                                        <div  ng-if="payroll && controller_type == 'admin' " class="uk-width-medium-1-2 uk-margin-bottom" data-uk-tooltip="" title="Staff type">
+                                            <select class="staff-type-selectize" name="staff_type">
+                                                <option value="">Staff type</option>
+                                            </select>
+                                        </div>
+
 
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type=='doctor'">
                                             <div class="uk-input-group institute-tag-chooser">
@@ -186,6 +192,7 @@
                                             <label for="address">Address</label>
                                             <input class="md-input"  type="text" id="address" name="address" value="((user.address))">
                                         </div>
+
                                         <div class="uk-width-medium-1-2" ng-if="basic_info.logged_user_id !== user.user_id && controller_type!=='doctor' && controller_type!=='referrer'">
                                             <div class="uk-form-row login-schedule">
                                                 <input ng-if="user.login_schedule_switch == '1'" type="checkbox" checked data-switchery value="1">

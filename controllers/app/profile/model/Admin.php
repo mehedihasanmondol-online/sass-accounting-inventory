@@ -38,6 +38,7 @@ trait AdminTrait{
     public $proxy_user_id = "";
     public $location_entry_time = "";
     public $location_app_install_time = "";
+    public $staff_type = "";
 }
 class Admin{
     use AdminTrait;
@@ -92,6 +93,7 @@ class AdminView extends Admin {
         $this->pay_structure_template_id = "$table_name.pay_structure_template_id";
         $this->proxy_user_id = "$table_name.proxy_user_id";
         $this->proxy = "$table_name.proxy";
+        $this->staff_type = "$table_name.staff_type";
 
 
     }
