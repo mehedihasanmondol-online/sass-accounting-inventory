@@ -56,10 +56,6 @@ class FileAction
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversionrr.webp';
 
 
-        if (!extension_loaded('imagick')){
-            echo 'imagick not installed';
-        }
-
         $image = new \Gumlet\ImageResize($source_url);
 
         // Get image as blob
@@ -354,6 +350,7 @@ class FileAction
                         try{
 
                             $compress = $this->compress_image($tmp_file);
+                            (new ExecutionPrintAssistant())->print_array($compress);
                             if ($compress['stream']){
                                 $list_of_files[] = array(
                                     "file_path" => $cloud_storage_bucket->upload_raw_stream($compress['stream'],$file_path.'.'.$compress['extension']),
