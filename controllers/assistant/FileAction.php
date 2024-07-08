@@ -53,95 +53,14 @@ class FileAction
 
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
-        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversio8888.webp';
+        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
 
 
         $image = new \Gumlet\ImageResize($source_url);
 
-        (new ExecutionPrintAssistant())->print_line($image->getImageAsString( IMAGETYPE_WEBP,50));
-        $image->save($tmp_destination,IMAGETYPE_WEBP,50);
+        $image->save($tmp_destination,IMAGETYPE_WEBP,$quality);
         // Get image as blob
         $image_info['stream'] = file_get_contents($tmp_destination);
-
-        if (!$image_info['stream']){
-            throw new Exception("Image Stream not found");
-
-        }
-
-
-
-        //// wide image package
-
-//        $image = WideImage\WideImage::load($source_url);
-//
-//        $webpData = $image->asString('webp');
-//        $image = new Imagick();
-//        $image->readImageBlob($webpData);
-//        // Set image format explicitly (optional, for safety)
-////        $image->setFormat('webp');
-//
-//        // Get image as blob
-//        $image_info['stream'] = $image->getImageBlob();
-
-
-
-        /// spatie package
-
-//
-////        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
-//        try {
-//            Spatie\Image\Image::load($source_url)
-//                ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
-//                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-//                ->quality(50)
-//                ->save($tmp_destination);
-//
-//
-//            $image = new Imagick($tmp_destination);
-//
-//            // Set image format explicitly (optional, for safety)
-//            $image->setFormat('webp');
-//
-//            // Get image as blob
-//            $image_info['stream'] = $image->getImageBlob();
-//
-//        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
-//        }
-
-        //// manual system
-
-//        try{
-//            $image = null;
-//            $info = getimagesize($source_url);
-//            if (!$destination_url){
-//                ob_start();
-//            }
-//
-//            if ($info['mime'] == 'image/jpeg') {
-//                $image = imagecreatefromjpeg($source_url);
-//                if ($image){
-//                    imagewebp($image, $destination_url, $quality);
-//                    $image_info['extension'] = "webp";
-//                }
-//            }
-//            elseif ($info['mime'] == 'image/png') {
-//                $image = imagecreatefrompng($source_url);
-//                if ($image){
-//                    imagewebp($image, $destination_url, $quality);
-//                    $image_info['extension'] = "webp";
-//                }
-//            }
-//
-//
-//            if (!$destination_url){
-//                $image_info['stream'] = ob_get_contents();
-//                ob_end_clean();
-//            }
-//
-//
-//        }catch (Exception $exception){
-//
-//        }
 
         return $image_info;
     }
@@ -356,7 +275,6 @@ class FileAction
                         try{
 
                             $compress = $this->compress_image($tmp_file);
-                            (new ExecutionPrintAssistant())->print_array($compress);
                             if ($compress['stream']){
                                 $list_of_files[] = array(
                                     "file_path" => $cloud_storage_bucket->upload_raw_stream($compress['stream'],$file_path.'.'.$compress['extension']),

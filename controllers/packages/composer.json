@@ -31,9 +31,6 @@
         "dompdf/dompdf": "^2.0",
         "phpmailer/phpmailer": "^6.9",
         "rah/danpu": "^2.7",
-        "spatie/image": "1.7.7",
-        "rosell-dk/webp-convert": "^2.9",
-        "smottt/wideimage": "^1.1",
         "gumlet/php-image-resize": "^2.0"
     },
     "scripts": {

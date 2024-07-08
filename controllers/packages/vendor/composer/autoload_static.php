@@ -9,8 +9,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     public static $files = array (
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
-        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
         '8825ede83f2f289127722d4e842cf7e8' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/bootstrap.php',
@@ -35,10 +35,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'Zxing\\' => 6,
         ),
-        'W' => 
-        array (
-            'WebPConvert\\' => 12,
-        ),
         'S' => 
         array (
             'Symfony\\Polyfill\\Php80\\' => 23,
@@ -50,12 +46,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Symfony\\Component\\String\\' => 25,
             'Symfony\\Component\\PropertyInfo\\' => 31,
             'Symfony\\Component\\PropertyAccess\\' => 33,
-            'Symfony\\Component\\Process\\' => 26,
             'Symfony\\Component\\OptionsResolver\\' => 34,
             'Svg\\' => 4,
-            'Spatie\\TemporaryDirectory\\' => 26,
-            'Spatie\\Image\\' => 13,
-            'Spatie\\ImageOptimizer\\' => 22,
             'SendGrid\\Stats\\' => 15,
             'SendGrid\\Mail\\' => 14,
             'SendGrid\\Helper\\' => 16,
@@ -94,13 +86,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'Masterminds\\' => 12,
             'M1\\Env\\' => 7,
         ),
-        'L' => 
-        array (
-            'LocateBinaries\\' => 15,
-            'League\\MimeTypeDetection\\' => 25,
-            'League\\Glide\\' => 13,
-            'League\\Flysystem\\' => 17,
-        ),
         'J' => 
         array (
             'Jose\\Component\\Signature\\Algorithm\\' => 35,
@@ -112,8 +97,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'I' => 
         array (
             'Intervention\\Image\\' => 19,
-            'ImageMimeTypeSniffer\\' => 21,
-            'ImageMimeTypeGuesser\\' => 21,
             'Ifsnop\\' => 7,
         ),
         'G' => 
@@ -133,12 +116,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'FontLib\\' => 8,
             'Firebase\\JWT\\' => 13,
-            'FileUtil\\' => 9,
             'FG\\' => 3,
         ),
         'E' => 
         array (
-            'ExecWithFallback\\' => 17,
             'Endroid\\QrCode\\' => 15,
             'Ellumilel\\' => 10,
         ),
@@ -170,10 +151,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Zxing\\' => 
         array (
             0 => __DIR__ . '/..' . '/khanamiryan/qrcode-detector-decoder/lib',
-        ),
-        'WebPConvert\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/webp-convert/src',
         ),
         'Symfony\\Polyfill\\Php80\\' => 
         array (
@@ -211,10 +188,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/symfony/property-access',
         ),
-        'Symfony\\Component\\Process\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/process',
-        ),
         'Symfony\\Component\\OptionsResolver\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/options-resolver',
@@ -222,18 +195,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Svg\\' => 
         array (
             0 => __DIR__ . '/..' . '/phenx/php-svg-lib/src/Svg',
-        ),
-        'Spatie\\TemporaryDirectory\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spatie/temporary-directory/src',
-        ),
-        'Spatie\\Image\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spatie/image/src',
-        ),
-        'Spatie\\ImageOptimizer\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/spatie/image-optimizer/src',
         ),
         'SendGrid\\Stats\\' => 
         array (
@@ -337,22 +298,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/m1/env/src',
         ),
-        'LocateBinaries\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/locate-binaries/src',
-        ),
-        'League\\MimeTypeDetection\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
-        ),
-        'League\\Glide\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/league/glide/src',
-        ),
-        'League\\Flysystem\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/league/flysystem/src',
-        ),
         'Jose\\Component\\Signature\\Algorithm\\' => 
         array (
             0 => __DIR__ . '/..' . '/web-token/jwt-signature-algorithm-ecdsa',
@@ -376,14 +321,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Intervention\\Image\\' => 
         array (
             0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
-        ),
-        'ImageMimeTypeSniffer\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/image-mime-type-sniffer/src',
-        ),
-        'ImageMimeTypeGuesser\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/image-mime-type-guesser/src',
         ),
         'Ifsnop\\' => 
         array (
@@ -437,17 +374,9 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
-        'FileUtil\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/file-util/src',
-        ),
         'FG\\' => 
         array (
             0 => __DIR__ . '/..' . '/fgrosse/phpasn1/lib',
-        ),
-        'ExecWithFallback\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/rosell-dk/exec-with-fallback/src',
         ),
         'Endroid\\QrCode\\' => 
         array (
@@ -496,13 +425,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $prefixesPsr0 = array (
-        'W' => 
-        array (
-            'WideImage' => 
-            array (
-                0 => __DIR__ . '/..' . '/smottt/wideimage/lib',
-            ),
-        ),
         'U' => 
         array (
             'Upload' => 
