@@ -57,6 +57,7 @@ class FileAction
         Spatie\Image\Image::load($source_url)
             ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
             ->quality($quality)
+            ->setTemporaryDirectory($this->tmp_directory())
             ->save($tmp_destination);
 
 
