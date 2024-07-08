@@ -50,6 +50,9 @@ class FileAction
             "stream" => "",
             "extension" => "webp"
         );
+        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
+        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
+        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
 
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
@@ -60,9 +63,9 @@ class FileAction
             ->setTemporaryDirectory($this->tmp_directory())
             ->save($tmp_destination);
 
-        echo $this->tmp_directory();
 
-        
+
+
 
 
         $image = new Imagick($tmp_destination);
