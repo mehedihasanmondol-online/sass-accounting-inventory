@@ -50,17 +50,22 @@ class FileAction
             "stream" => "",
             "extension" => "webp"
         );
-        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
-        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
-        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
+
 
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
+
+        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
+        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
+        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
+        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
+
+        
         Spatie\Image\Image::load($source_url)
             ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
             ->quality($quality)
-            ->setTemporaryDirectory($this->tmp_directory())
+            ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
             ->save($tmp_destination);
 
 
