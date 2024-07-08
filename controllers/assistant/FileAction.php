@@ -54,8 +54,10 @@ class FileAction
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
+        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
         try {
             Spatie\Image\Image::load($source_url)
+                ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
                 ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
                 ->quality(50)
                 ->save($tmp_destination);
