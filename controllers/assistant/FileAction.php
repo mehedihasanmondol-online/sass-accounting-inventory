@@ -60,6 +60,10 @@ class FileAction
             ->setTemporaryDirectory($this->tmp_directory())
             ->save($tmp_destination);
 
+        echo $this->tmp_directory();
+
+        
+
 
         $image = new Imagick($tmp_destination);
 
