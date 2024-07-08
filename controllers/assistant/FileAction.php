@@ -54,23 +54,19 @@ class FileAction
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
-        try {
-            Spatie\Image\Image::load($source_url)
-                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-                ->quality(50)
-                ->save($tmp_destination);
+        Spatie\Image\Image::load($source_url)
+            ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
+            ->quality(50)
+            ->save($tmp_destination);
 
 
-            $image = new Imagick($tmp_destination);
+        $image = new Imagick($tmp_destination);
 
-            // Set image format explicitly (optional, for safety)
-            $image->setFormat('webp');
+        // Set image format explicitly (optional, for safety)
+        $image->setFormat('webp');
 
-            // Get image as blob
-            $image_info['stream'] = $image->getImageBlob();
-
-        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
-        }
+        // Get image as blob
+        $image_info['stream'] = $image->getImageBlob();
 
         return $image_info;
     }
