@@ -51,53 +51,28 @@ class FileAction
             "extension" => "webp"
         );
 
-
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
-
-        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
-//        (new ExecutionPrintAssistant())->print_line($this->tmp_directory());
-//        (new ExecutionPrintAssistant())->print_line(ini_get('upload_tmp_dir'));
-//        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
-
-        // Ensure the directory exists and is writable
-        if (!is_dir(PROJECT_ROOT.$temp_directory)) {
-            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory} does not exist .");
-        }
-        if (!is_writable(PROJECT_ROOT.$temp_directory)) {
-            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory}  is not writable.");
-        }
-
-
         try {
             Spatie\Image\Image::load($source_url)
                 ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-                ->quality($quality)
-                ->setTemporaryDirectory(PROJECT_ROOT . $temp_directory)
+                ->quality(50)
                 ->save($tmp_destination);
+
+
+            $image = new Imagick($tmp_destination);
+
+            // Set image format explicitly (optional, for safety)
+            $image->setFormat('webp');
+
+            // Get image as blob
+            $image_info['stream'] = $image->getImageBlob();
+
         } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
         }
 
 
-        $image = new Imagick($tmp_destination);
-
-        // Set image format explicitly (optional, for safety)
-        $image->setFormat('webp');
-
-        // Get image as blob
-        $image_info['stream'] = $image->getImageBlob();
-
-        return $image_info;
-    }
-//    function compress_image($source_url, $destination_url=null, $quality=50)
-//    {
-//        $image_info = array(
-//            "stream" => "",
-//            "extension" => "webp"
-//        );
-//
-//
 //        try{
 //            $image = null;
 //            $info = getimagesize($source_url);
@@ -130,10 +105,9 @@ class FileAction
 //        }catch (Exception $exception){
 //
 //        }
-//
-//        return $image_info;
-//    }
 
+        return $image_info;
+    }
 
 
 
