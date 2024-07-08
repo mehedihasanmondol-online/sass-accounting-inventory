@@ -68,18 +68,16 @@ class FileAction
         if (!is_writable(PROJECT_ROOT.$temp_directory)) {
             throw new \Exception("The directory {PROJECT_ROOT.$temp_directory}  is not writable.");
         }
-        
 
 
-        Spatie\Image\Image::load($source_url)
-            ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-            ->quality($quality)
-            ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
-            ->save($tmp_destination);
-
-
-
-
+        try {
+            Spatie\Image\Image::load($source_url)
+                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
+                ->quality($quality)
+                ->setTemporaryDirectory(PROJECT_ROOT . $temp_directory)
+                ->save($tmp_destination);
+        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
+        }
 
 
         $image = new Imagick($tmp_destination);
