@@ -58,6 +58,7 @@ class FileAction
 
         $image = new \Gumlet\ImageResize($source_url);
 
+        (new ExecutionPrintAssistant())->print_line($image->getImageAsString( IMAGETYPE_WEBP,50));
         // Get image as blob
         $image_info['stream'] = $image->getImageAsString( IMAGETYPE_WEBP,50);
 
