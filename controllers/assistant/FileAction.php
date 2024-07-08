@@ -62,6 +62,10 @@ class FileAction
         // Get image as blob
         $image_info['stream'] = $image->getImageAsString( IMAGETYPE_WEBP,50);
 
+        if (!$image_info['stream']){
+            throw new Exception("Image Stream not found");
+            
+        }
 
 
 
