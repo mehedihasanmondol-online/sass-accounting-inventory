@@ -53,18 +53,19 @@ class FileAction
 
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
-        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversionrr.webp';
+        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversio8888.webp';
 
 
         $image = new \Gumlet\ImageResize($source_url);
 
         (new ExecutionPrintAssistant())->print_line($image->getImageAsString( IMAGETYPE_WEBP,50));
+        $image->save($tmp_destination,IMAGETYPE_WEBP,50);
         // Get image as blob
         $image_info['stream'] = $image->getImageAsString( IMAGETYPE_WEBP,50);
 
         if (!$image_info['stream']){
             throw new Exception("Image Stream not found");
-            
+
         }
 
 
