@@ -59,9 +59,8 @@ class FileAction
         //// wide image package
 
         $image = WideImage\WideImage::load($source_url);
-        $image->saveToFile($tmp_destination, 80);
 
-        $image = new Imagick($tmp_destination);
+        $image = new Imagick($image->output("webp"));
         // Set image format explicitly (optional, for safety)
         $image->setFormat('webp');
 
