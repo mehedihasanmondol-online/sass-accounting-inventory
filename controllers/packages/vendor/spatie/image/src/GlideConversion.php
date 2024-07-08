@@ -58,7 +58,7 @@ final class GlideConversion
 
     public function __construct(string $inputImage)
     {
-        $this->temporaryDirectory = PROJECT_ROOT."uploads/tmp";
+        $this->temporaryDirectory = sys_get_temp_dir();
 
         $this->inputImage = $inputImage;
     }

@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'WideImage' => array($vendorDir . '/smottt/wideimage/lib'),
     'Upload' => array($vendorDir . '/codeguy/upload/src'),
     'Rah\\Danpu\\' => array($vendorDir . '/rah/danpu/src'),
     'NMC' => array($vendorDir . '/nmcteam/image-with-text/src'),

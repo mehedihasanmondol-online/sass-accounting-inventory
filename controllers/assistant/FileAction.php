@@ -54,26 +54,46 @@ class FileAction
         $temp_directory = "uploads/tmp";
         $this->folder_maker($temp_directory);
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
-//        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
-        try {
-            Spatie\Image\Image::load($source_url)
-                ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
-                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-                ->quality(50)
-                ->save($tmp_destination);
 
 
-            $image = new Imagick($tmp_destination);
+        //// wide image package
 
-            // Set image format explicitly (optional, for safety)
-            $image->setFormat('webp');
+        $image = WideImage\WideImage::load($source_url);
+        $image->saveToFile($tmp_destination, 80);
 
-            // Get image as blob
-            $image_info['stream'] = $image->getImageBlob();
+        $image = new Imagick($tmp_destination);
+        // Set image format explicitly (optional, for safety)
+        $image->setFormat('webp');
 
-        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
-        }
+        // Get image as blob
+        $image_info['stream'] = $image->getImageBlob();
 
+
+
+        /// spatie package
+
+//
+////        (new ExecutionPrintAssistant())->print_line(PROJECT_ROOT.$temp_directory);
+//        try {
+//            Spatie\Image\Image::load($source_url)
+//                ->setTemporaryDirectory(PROJECT_ROOT.$temp_directory)
+//                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
+//                ->quality(50)
+//                ->save($tmp_destination);
+//
+//
+//            $image = new Imagick($tmp_destination);
+//
+//            // Set image format explicitly (optional, for safety)
+//            $image->setFormat('webp');
+//
+//            // Get image as blob
+//            $image_info['stream'] = $image->getImageBlob();
+//
+//        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
+//        }
+
+        //// manual system
 
 //        try{
 //            $image = null;

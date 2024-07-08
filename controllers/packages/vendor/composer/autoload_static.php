@@ -35,6 +35,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'Zxing\\' => 6,
         ),
+        'W' => 
+        array (
+            'WebPConvert\\' => 12,
+        ),
         'S' => 
         array (
             'Symfony\\Polyfill\\Php80\\' => 23,
@@ -92,6 +96,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'L' => 
         array (
+            'LocateBinaries\\' => 15,
             'League\\MimeTypeDetection\\' => 25,
             'League\\Glide\\' => 13,
             'League\\Flysystem\\' => 17,
@@ -107,6 +112,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'I' => 
         array (
             'Intervention\\Image\\' => 19,
+            'ImageMimeTypeSniffer\\' => 21,
+            'ImageMimeTypeGuesser\\' => 21,
             'Ifsnop\\' => 7,
         ),
         'G' => 
@@ -125,10 +132,12 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'FontLib\\' => 8,
             'Firebase\\JWT\\' => 13,
+            'FileUtil\\' => 9,
             'FG\\' => 3,
         ),
         'E' => 
         array (
+            'ExecWithFallback\\' => 17,
             'Endroid\\QrCode\\' => 15,
             'Ellumilel\\' => 10,
         ),
@@ -160,6 +169,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Zxing\\' => 
         array (
             0 => __DIR__ . '/..' . '/khanamiryan/qrcode-detector-decoder/lib',
+        ),
+        'WebPConvert\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/webp-convert/src',
         ),
         'Symfony\\Polyfill\\Php80\\' => 
         array (
@@ -323,6 +336,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/m1/env/src',
         ),
+        'LocateBinaries\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/locate-binaries/src',
+        ),
         'League\\MimeTypeDetection\\' => 
         array (
             0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
@@ -358,6 +375,14 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Intervention\\Image\\' => 
         array (
             0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
+        ),
+        'ImageMimeTypeSniffer\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/image-mime-type-sniffer/src',
+        ),
+        'ImageMimeTypeGuesser\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/image-mime-type-guesser/src',
         ),
         'Ifsnop\\' => 
         array (
@@ -407,9 +432,17 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
+        'FileUtil\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/file-util/src',
+        ),
         'FG\\' => 
         array (
             0 => __DIR__ . '/..' . '/fgrosse/phpasn1/lib',
+        ),
+        'ExecWithFallback\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rosell-dk/exec-with-fallback/src',
         ),
         'Endroid\\QrCode\\' => 
         array (
@@ -458,6 +491,13 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $prefixesPsr0 = array (
+        'W' => 
+        array (
+            'WideImage' => 
+            array (
+                0 => __DIR__ . '/..' . '/smottt/wideimage/lib',
+            ),
+        ),
         'U' => 
         array (
             'Upload' => 
