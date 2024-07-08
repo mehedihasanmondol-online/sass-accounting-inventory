@@ -56,7 +56,7 @@ class FileAction
         $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
         Spatie\Image\Image::load($source_url)
             ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-            ->quality(50)
+            ->quality($quality)
             ->save($tmp_destination);
 
 

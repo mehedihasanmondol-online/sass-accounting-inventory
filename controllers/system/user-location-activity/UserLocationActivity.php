@@ -244,7 +244,7 @@ class UserLocationActivity
         }
 
         //upload profile image
-        $upload_profile_image = $file_instance->image_uploader("image","selfie_attendance","",false);
+        $upload_profile_image = $file_instance->image_uploader("image","selfie_attendance","",true);
         if ($upload_profile_image->status){
             $upload_data = $upload_profile_image->data;
             $this->image = $upload_data['file_path'];
