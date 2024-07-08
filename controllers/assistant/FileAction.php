@@ -44,36 +44,6 @@ class FileAction
         return $directory."/";
     }
 
-//    function compress_image($source_url, $destination_url=null, $quality=50)
-//    {
-//        $image_info = array(
-//            "stream" => "",
-//            "extension" => "webp"
-//        );
-//
-//        $temp_directory = "uploads/tmp";
-//        $this->folder_maker($temp_directory);
-//        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
-//        try {
-//            Spatie\Image\Image::load($source_url)
-//                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
-//                ->quality(50)
-//                ->save($tmp_destination);
-//
-//
-//            $image = new Imagick($tmp_destination);
-//
-//            // Set image format explicitly (optional, for safety)
-//            $image->setFormat('webp');
-//
-//            // Get image as blob
-//            $image_info['stream'] = $image->getImageBlob();
-//
-//        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
-//        }
-//
-//        return $image_info;
-//    }
     function compress_image($source_url, $destination_url=null, $quality=50)
     {
         $image_info = array(
@@ -81,42 +51,72 @@ class FileAction
             "extension" => "webp"
         );
 
-
-        try{
-            $image = null;
-            $info = getimagesize($source_url);
-            if (!$destination_url){
-                ob_start();
-            }
-
-            if ($info['mime'] == 'image/jpeg') {
-                $image = imagecreatefromjpeg($source_url);
-                if ($image){
-                    imagewebp($image, $destination_url, $quality);
-                    $image_info['extension'] = "webp";
-                }
-            }
-            elseif ($info['mime'] == 'image/png') {
-                $image = imagecreatefrompng($source_url);
-                if ($image){
-                    imagewebp($image, $destination_url, $quality);
-                    $image_info['extension'] = "webp";
-                }
-            }
+        $temp_directory = "uploads/tmp";
+        $this->folder_maker($temp_directory);
+        $tmp_destination = PROJECT_ROOT.$temp_directory.'/webp_conversion.webp';
+        try {
+            Spatie\Image\Image::load($source_url)
+                ->format(Spatie\Image\Manipulations::FORMAT_WEBP)
+                ->quality(50)
+                ->save($tmp_destination);
 
 
-            if (!$destination_url){
-                $image_info['stream'] = ob_get_contents();
-                ob_end_clean();
-            }
+            $image = new Imagick($tmp_destination);
 
+            // Set image format explicitly (optional, for safety)
+            $image->setFormat('webp');
 
-        }catch (Exception $exception){
+            // Get image as blob
+            $image_info['stream'] = $image->getImageBlob();
 
+        } catch (\Spatie\Image\Exceptions\InvalidManipulation $e) {
         }
 
         return $image_info;
     }
+//    function compress_image($source_url, $destination_url=null, $quality=50)
+//    {
+//        $image_info = array(
+//            "stream" => "",
+//            "extension" => "webp"
+//        );
+//
+//
+//        try{
+//            $image = null;
+//            $info = getimagesize($source_url);
+//            if (!$destination_url){
+//                ob_start();
+//            }
+//
+//            if ($info['mime'] == 'image/jpeg') {
+//                $image = imagecreatefromjpeg($source_url);
+//                if ($image){
+//                    imagewebp($image, $destination_url, $quality);
+//                    $image_info['extension'] = "webp";
+//                }
+//            }
+//            elseif ($info['mime'] == 'image/png') {
+//                $image = imagecreatefrompng($source_url);
+//                if ($image){
+//                    imagewebp($image, $destination_url, $quality);
+//                    $image_info['extension'] = "webp";
+//                }
+//            }
+//
+//
+//            if (!$destination_url){
+//                $image_info['stream'] = ob_get_contents();
+//                ob_end_clean();
+//            }
+//
+//
+//        }catch (Exception $exception){
+//
+//        }
+//
+//        return $image_info;
+//    }
 
 
 
