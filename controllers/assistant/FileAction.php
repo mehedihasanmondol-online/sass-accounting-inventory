@@ -62,9 +62,13 @@ class FileAction
 //        (new ExecutionPrintAssistant())->print_line(sys_get_temp_dir());
 
         // Ensure the directory exists and is writable
-        if (!is_dir(PROJECT_ROOT.$temp_directory) || !is_writable(PROJECT_ROOT.$temp_directory)) {
-            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory} does not exist or is not writable.");
+        if (!is_dir(PROJECT_ROOT.$temp_directory)) {
+            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory} does not exist .");
         }
+        if (!is_writable(PROJECT_ROOT.$temp_directory)) {
+            throw new \Exception("The directory {PROJECT_ROOT.$temp_directory}  is not writable.");
+        }
+        
 
 
         Spatie\Image\Image::load($source_url)
