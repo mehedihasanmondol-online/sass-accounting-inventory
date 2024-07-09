@@ -189,6 +189,18 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
 
     }
 }
+class StaffMonitorReportDetailView extends Attendance {
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
+    public $designation = "designation_tag.tag as designation";
+    public $is_present_exist = "(select id from attendance  where attendance.user_id = admins.user_id and attendance.event_date = :date and attendance.event_type = 'present' limit 1 ) as is_present_exist";
+    public $is_absent_exist = "(select id from attendance  where attendance.user_id = admins.user_id and attendance.event_date = :date and attendance.event_type = 'absent' limit 1 ) as is_absent_exist";
+    public $is_holiday_exist = "(select id from attendance  where attendance.user_id = admins.user_id and attendance.event_date = :date and attendance.event_type = 'holiday' limit 1 ) as is_holiday_exist";
+    public $is_leave_application_exist = "(select id from attendance  where attendance.user_id = admins.user_id and attendance.event_date = :date and attendance.event_type = 'leave_application' limit 1 ) as is_leave_application_exist";
+    public $last_log = "(select time from attendance_logs   where attendance_logs.user_id = admins.user_id and date(attendance_logs.time) = :date order by time desc limit 1 ) as last_log";
+
+}
 
 
 class AttendanceCoverageReportView extends Attendance {

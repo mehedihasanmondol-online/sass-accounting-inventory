@@ -2544,6 +2544,11 @@
         function working_hour_report($export=false){
             return (new WorkingHourReport())->get_report($export)->conclusion();
         }
+
+        function staff_monitor_report($export=false){
+            return (new StaffMonitorReport())->get_report($export)->conclusion();
+        }
+
         function log_report($export=false){
             return (new LogReport())->get_report($export)->conclusion();
         }

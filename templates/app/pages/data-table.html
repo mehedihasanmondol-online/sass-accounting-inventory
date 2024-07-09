@@ -44,6 +44,7 @@
 
     </script>
     <script class="attendance-method-action" type="dataTableData-template">
+        {{#ifCond method '==' 'selfie'}}<i class="material-icons">camera_front</i> {{method}}{{/ifCond}}
         {{#ifCond method '==' 'finger'}}<i class="material-icons">fingerprint</i> {{method}}{{/ifCond}}
         {{#ifCond method '==' 'card'}}<i class="material-icons">sim_card</i> {{method}}{{/ifCond}}
         {{#ifCond method '==' 'pin'}}<i class="material-icons">fiber_pin</i> {{method}}{{/ifCond}}
