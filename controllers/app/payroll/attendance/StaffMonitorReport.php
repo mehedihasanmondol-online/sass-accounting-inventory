@@ -21,7 +21,7 @@ class StaffMonitorReport
     public $user_ids = array();
     public $salary_sheet_id = "";
     public $member_id = "";
-    public $template = "";
+    public $data_source = "";
     public $staff_type = "";
 
     public function __construct($connection = null)
@@ -62,7 +62,7 @@ class StaffMonitorReport
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->salary_sheet_id = $_REQUEST['salary_sheet_id'] ?? $this->salary_sheet_id;
         $this->member_id = $_REQUEST['member_id'] ?? $this->member_id;
-        $this->template = $_REQUEST['template'] ?? $this->template;
+        $this->data_source = $_REQUEST['data_source'] ?? $this->data_source;
         $this->staff_type = $_REQUEST['staff_type'] ?? $this->staff_type;
         return true;
     }
@@ -190,21 +190,15 @@ class StaffMonitorReport
             }
 
 
-            if ($this->template and $export !== 'pdf'){
-                $report_info .= "<p>Report type: ".(new StringAction())->readable_text($this->template);
-                $report_info_array[] = "Report type: ".(new StringAction())->readable_text($this->template);
+            if ($this->data_source){
+                $report_info .= "<p>Date source: ".(new StringAction())->readable_text($this->data_source);
+                $report_info_array[] = "Data source: ".(new StringAction())->readable_text($this->data_source);
             }
 
-            if ($export === 'pdf'){
                 $report_info .= "<p>Date: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00");
                 $report_info_array[] = "Date: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00");
 
-            }
-            else{
-                $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
-                $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
-            }
             $tag_ids = array($this->designation_id,$this->department_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){

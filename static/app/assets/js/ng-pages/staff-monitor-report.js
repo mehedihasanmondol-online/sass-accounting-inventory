@@ -27,12 +27,15 @@ app.register.controller("staff_monitor_report",['$scope','$http','$rootScope','s
 
 
                             $timeout(function () {
+                                $scope.report_info = response.report_info;
+
                                 $scope.total_on_device = response.total_on_device;
                                 $scope.total_on_map = response.total_on_map;
                                 $scope.total_on_leave = response.total_on_leave;
                                 $scope.total_on_day_off = response.total_on_day_off;
                                 $scope.total_on_absent = response.total_on_absent;
                                 $scope.total_staff = response.total_staff;
+
 
 
                                 Models.load_data_by_scroll(response.data,$rootScope,function () {
@@ -153,28 +156,25 @@ app.register.controller("staff_monitor_report",['$scope','$http','$rootScope','s
                     Models.custom_selectize(".template-selectize",{
                         options:[
                             {
-                                label:"Summary",
-                                value:"summary",
+                                label:"On map",
+                                value:"On map",
                             },
                             {
-                                label:"Extra benefit",
-                                value:"extra_benefit",
+                                label:"Leave",
+                                value:"Leave",
                             },
 
                             {
-                                label:"Details",
-                                value:"details",
+                                label:"Day off",
+                                value:"Day off",
                             },
                             {
-                                label:"Salary",
-                                value:"salary",
+                                label:"On device",
+                                value:"On device",
                             },
-
 
                         ],
-                        onInitialize:function () {
-                            this.setValue('details');
-                        }
+
                     });
                     Models.custom_selectize(".staff-type-selectize",{
                         options:[
