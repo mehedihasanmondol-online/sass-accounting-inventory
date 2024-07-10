@@ -253,9 +253,17 @@ app.register.controller("day_off_configuration",['$scope','$http','$rootScope','
                     Models.controller_finder($http,$rootScope,{
                         element:".admin-selectize",
                         controller_type:'admin',
-                        set_first:true,
-                        onInitialize:function () {
-                            $scope.update_report();
+                        // set_first:true,
+                        onInitialize:function (instance) {
+                            Models.request_sender($http,"get","get_first_institute_user",function (response){
+                                if (response.status){
+
+                                    instance.setValue(response.data.user_id);
+                                }
+
+                                $scope.update_report();
+                            });
+
                         }
 
                     });

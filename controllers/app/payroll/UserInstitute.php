@@ -96,6 +96,23 @@ class UserInstitute
         return $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data);
 
     }
+    public function get_first_user($institute_id){
+        $debugger = new Debugger();
+        $sql = "  
+         where  user_institutes.institute_id = :institute_id";
+        $data = array(
+            ":institute_id" => $institute_id,
+        );
+        $columns = $this->assistant->crud->columns_by_model(new \App\UserInstitute\Model\UserInstituteView());
+
+        $debugger->data = $this->assistant->crud->retriever("user_institutes",$columns,$sql,$data);
+
+        if ($debugger->data){
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
 
 
     public function create(){

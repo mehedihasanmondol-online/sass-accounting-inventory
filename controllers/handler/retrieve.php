@@ -3027,6 +3027,11 @@
             return (new LastDayUserLocationActivity())->last_selfie_time($user_id)->conclusion();
 
         }
+        function get_first_institute_user(){
+            return (new UserInstitute())->get_first_user((new Client())->logged_branch_id())->conclusion();
+
+        }
+
 
 
 
