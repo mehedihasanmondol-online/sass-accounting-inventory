@@ -197,7 +197,7 @@ app.register.controller("staff_monitor_report",['$scope','$http','$rootScope','s
                             },
                         ],
                         onInitialize:function () {
-                            this.setValue('Without permanent');
+                            // this.setValue('Without permanent');
                         }
                     });
 

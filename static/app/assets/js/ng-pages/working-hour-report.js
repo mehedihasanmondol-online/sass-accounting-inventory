@@ -260,7 +260,7 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                                     },
                                 ],
                                 onInitialize:function () {
-                                    this.setValue('Without permanent');
+                                    // this.setValue('Without permanent');
                                 }
                             });
 
