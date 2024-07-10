@@ -245,6 +245,23 @@ class Calendar
 
     }
 
+    public function total_day_off_configuration($user_id,$year){
+
+        $reference = "conf_".$user_id."_".$year;
+
+        $sql = "
+         where  calendar.source_id = :source_id and reference_id = :reference_id";
+        $data = array(
+            ":reference_id" => $reference,
+            ":source_id" => $user_id,
+        );
+
+
+        return $this->assistant->crud->data_counter("calendar",$sql,$data);
+
+    }
+
+
 
 
     public function create(){

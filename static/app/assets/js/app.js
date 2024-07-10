@@ -330,6 +330,7 @@ var urls = {
     salary_report:{"url":"/salary-report/:salary_sheet_id?","page":"salary-report"},
     working_hour_report:{"url":"/working-hour-report","page":"working-hour-report"},
     staff_monitor_report:{"url":"/staff-monitor-report","page":"staff-monitor-report"},
+    day_off_configuration:{"url":"/day-off-configuration","page":"day-off-configuration"},
     log_report:{"url":"/log-report","page":"log-report"},
     admin_access_report:{"url":"/admin-access-report","page":"admin-access-report"},
     coverage_report:{"url":"/coverage-report","page":"coverage-report"},

@@ -2548,6 +2548,10 @@
         function staff_monitor_report($export=false){
             return (new StaffMonitorReport())->get_report($export)->conclusion();
         }
+        function day_off_report($export=false){
+            return (new DayOffConfigurationReport())->get_report($export)->conclusion();
+        }
+
 
         function log_report($export=false){
             return (new LogReport())->get_report($export)->conclusion();

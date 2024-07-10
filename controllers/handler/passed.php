@@ -786,6 +786,10 @@
         function stock_requisition_generate(){
             return (new ItemForStockRequisition())->stock_requisition_generate()->conclusion();
         }
+        function save_day_off_configuration(){
+            return (new DayOffConfiguration())->add()->conclusion();
+        }
+
 
 
 
