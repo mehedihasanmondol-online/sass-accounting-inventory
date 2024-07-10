@@ -2197,20 +2197,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 316,
-                "menu_name" => "Day off configuration",
-                "parent_id" => 280,
-                "link" => "day-off-configuration",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
 
 
             array(
@@ -2338,6 +2325,20 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 316,
+                "menu_name" => "Day off configuration",
+                "parent_id" => 280,
+                "link" => "day-off-configuration",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
                 "id" => 293,
                 "menu_name" => "Manual attendance",
                 "parent_id" => 280,
@@ -2351,6 +2352,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
             array(
                 "id" => 314,
                 "menu_name" => "Selfie attendance",
