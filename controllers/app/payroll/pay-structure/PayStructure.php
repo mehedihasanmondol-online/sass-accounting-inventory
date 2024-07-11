@@ -17,6 +17,8 @@ class PayStructure
     public $late_pay_off_rules = array();
     public $early_out_pay_off_rules = array();
     public $over_time_pay_off_rules = array();
+
+    public $assigned = 0;
     public function __construct($connection = null)
     {
         $this->model = new App\PayStructure\Model\PayStructure();
@@ -33,6 +35,10 @@ class PayStructure
         );
 
         $result = $this->assistant->crud->retriever("pay_structure_templates",$columns,$sql,$data);
+
+        if ($result){
+            $this->assigned = 1;
+        }
 
         foreach ($result as $key => $value){
             $this->$key = $value;
