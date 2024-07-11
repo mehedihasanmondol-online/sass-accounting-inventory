@@ -251,6 +251,8 @@ class WorkingHourReport
 //            }
 
 
+            $date_difference = $this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") + 1;
+
 
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
@@ -263,6 +265,10 @@ class WorkingHourReport
 
             $total_basic_salary = 0;
             $total_over_time_salary = 0;
+
+            if ($date_difference > 31 and  $this->template == "salary"){
+                throw new Exception("Salary not allow upto 31 days at a time!");
+            }
 
 
             if ($this->template == "summary" or $this->template == "salary"){
@@ -355,6 +361,7 @@ class WorkingHourReport
 
                         $salary_data = array(
                             "basic" => 0,
+                            "working_days" => 0,
                             "over_time" => $this->assistant->time->hours_calculator($over_times),
                             "over_time_amount" => 0,
                             "salary" => 0
@@ -362,6 +369,14 @@ class WorkingHourReport
                         if ($this->template == 'salary'){
                             $salary_report = 1;
                             try{
+
+                                // if only present days salary
+                                $date_difference = count($logs);
+                                $monthly_salary = 0;
+                                if ($date_difference >= 28){
+                                    $monthly_salary = 1;
+                                }
+
                                 $salary_instance = new Salary($this->assistant->crud->connection);
                                 $salary_instance->form_data_collection(array(
                                     "receiver_id" => $user_id
@@ -369,6 +384,11 @@ class WorkingHourReport
                                 $pay_structure = new PayStructure($this->assistant->crud->connection);
                                 $pay_structure->update_properties($salary_instance->pay_structure_id);
                                 $salary_instance->service_hour = $pay_structure->service_hour;
+
+                                $salary_per_day = $pay_structure->basic_amount / 30;
+
+                                $over_time = "00:00";
+                                $over_time_pay_off = 0;
                                 if ($pay_structure->over_time_pay_off_rule_status) {
                                     // early out pay off
                                     $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
@@ -379,17 +399,32 @@ class WorkingHourReport
 //                                $over_time_arrays[] = $over_time;
 
 
-                                    $salary_data = array(
-                                        "basic" => $pay_structure->basic_amount,
-                                        "over_time" => $over_time,
-                                        "over_time_amount" => $over_time_pay_off,
-                                        "salary" => $pay_structure->basic_amount + $over_time_pay_off
-                                    );
-                                    $total_basic_salary += $pay_structure->basic_amount;
                                     $total_over_time_salary += $over_time_pay_off;
 
 
                                 }
+
+
+                                $basic_salary = 0;
+                                if ($monthly_salary){
+                                    $basic_salary = $pay_structure->basic_amount;
+                                }
+                                else{
+                                    $basic_salary = $date_difference * $salary_per_day;
+                                }
+
+                                $salary_data = array(
+                                    "working_days" => $date_difference,
+                                    "basic" => $basic_salary,
+                                    "over_time" => $over_time,
+                                    "over_time_amount" => $over_time_pay_off,
+                                    "salary" => $basic_salary + $over_time_pay_off
+                                );
+
+
+                                $total_basic_salary += $basic_salary;
+
+
                             }catch (Exception $e){
 
                             }
