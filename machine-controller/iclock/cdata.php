@@ -18,11 +18,11 @@ if (in_array($device_sn,(new FileStorage())->read())){
 }
 
 
-//if (in_array($device_sn,(new DeactivatedMachines())->list)){
-//    echo $reply;
-//    die();
-//
-//}
+if (in_array($device_sn,(new DeactivatedMachines())->list)){
+    echo $reply;
+    die();
+
+}
 
 require_once __DIR__."/../../define.php";
 
@@ -117,7 +117,7 @@ if (isset($_REQUEST['SN'])){
             }
 
                 (new FileStorage(PROJECT_ROOT."uploads/machine-controller/logs/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json") )->create($raw_response);
-
+        
 
         }
 
