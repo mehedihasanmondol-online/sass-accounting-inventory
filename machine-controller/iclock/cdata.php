@@ -4,11 +4,20 @@ $response = array(
     "errors" => array(),
     "status" => 0
 );
+$reply = "";
 
+require_once __DIR__."/../../machine-controller/DeactivatedMachines.php";
+$device_sn = $_REQUEST['SN'] ?? '';
+
+if (in_array($device_sn,(new DeactivatedMachines())->list)){
+    echo $reply;
+    die();
+
+}
 require_once __DIR__."/../../define.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 
-$reply = "";
+
 
 
 ///// if sn request key exist
