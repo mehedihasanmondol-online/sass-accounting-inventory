@@ -3,6 +3,12 @@
 class DeactivatedMachines
 {
     public $list = array(
-        "CJRJ212060174"
+        "BRWU204360110",
+        "BRWU204360186",
+//        "",
+//        "",
+//        "",
+//        "",
+//        "",
     );
 }
