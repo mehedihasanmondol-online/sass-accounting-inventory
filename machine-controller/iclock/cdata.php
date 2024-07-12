@@ -11,11 +11,11 @@ require_once __DIR__."/../../machine-controller/DeactivatedMachines.php";
 $device_sn = $_REQUEST['SN'] ?? '';
 
 
-if (in_array($device_sn,(new FileStorage())->read())){
-    echo $reply;
-    die();
-
-}
+//if (in_array($device_sn,(new FileStorage())->read())){
+//    echo $reply;
+//    die();
+//
+//}
 
 
 if (in_array($device_sn,(new DeactivatedMachines())->list)){
