@@ -13,13 +13,14 @@ class FileStorage
         $this->file = $filePath;
 
         if (!$filePath){
-            $this->file = "../../uploads/machine-controller/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json";
+            $this->file = __DIR__."/../../uploads/machine-controller/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json";
         }
         $this->filesystem = new Filesystem();
 
         if (!$this->filesystem->exists($this->file)) {
             $this->filesystem->dumpFile($this->file, json_encode([]));
         }
+
     }
 
     public function create($data)

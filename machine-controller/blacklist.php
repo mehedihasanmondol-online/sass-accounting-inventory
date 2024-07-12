@@ -52,6 +52,9 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     <div class="uk-width-8-10 uk-container-center">
         <?php
         $file_storage = new FileStorage();
+
+
+        print_r($file_storage->read());
         if (isset($_REQUEST['id'])){
             $file_storage->delete($_REQUEST['id']);
             header("location:blacklist.php?message=(".$_REQUEST['sn'].") removed from blacklist");
