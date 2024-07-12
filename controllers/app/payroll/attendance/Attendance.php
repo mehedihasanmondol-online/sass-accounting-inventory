@@ -889,10 +889,10 @@ class Attendance
                 //save Attendance
                 $this->save_attendance();
 
-//                if (!$debugger_instance->issue_found()){
-//                    $debugger_instance->status = 1;
-//                    $transaction->status = 1;
-//                }
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
