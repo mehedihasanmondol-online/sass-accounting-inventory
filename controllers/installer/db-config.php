@@ -57,6 +57,19 @@
 
             }
 
+
+
+            if ((new Client())->main_domain() == "shwapnoerp.com"){
+                (new ExecutionPrintAssistant())->print_array(
+                    array(
+                        "db_host" => $this->db_host,
+                        "db_name" => $this->db_name,
+                        "db_user_name" => $this->db_user_name,
+                        "db_password" => $this->db_password
+                    )
+                );
+            }
+
         }
     }
     class latest_db_for_schema_update{
