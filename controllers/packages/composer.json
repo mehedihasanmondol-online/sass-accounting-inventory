@@ -31,7 +31,8 @@
         "dompdf/dompdf": "^2.0",
         "phpmailer/phpmailer": "^6.9",
         "rah/danpu": "^2.7",
-        "gumlet/php-image-resize": "^2.0"
+        "gumlet/php-image-resize": "^2.0",
+        "symfony/filesystem": "5.4.41"
     },
     "scripts": {
         "pre-autoload-dump": "Google\\Task\\Composer::cleanup"

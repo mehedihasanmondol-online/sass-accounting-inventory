@@ -31,6 +31,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             if (!$save_attendance->status){
                 $error_log_ids[] = $attr['log_id'] ?? 0;
                 $response->merge_issues_from_other($save_attendance);
+
+
+
+                $file_storage = new FileStorage();
+                $file_storage->create_or_update($machine_sn);
+
+
                 if ($error_throw){
                     break;
                 }

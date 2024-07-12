@@ -1392,6 +1392,7 @@ return array(
     'ExportAccountsRequirement' => $baseDir . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',
     'FileAction' => $baseDir . '/../assistant/FileAction.php',
     'FileExecutionStatus' => $baseDir . '/../app/chart-of-accounts/migration/record/FileExecutionStatus.php',
+    'FileStorage' => $baseDir . '/../assistant/FileStorage.php',
     'FooterSection' => $baseDir . '/../app/ecommerce/footer-section/FooterSection.php',
     'FooterSectionItem' => $baseDir . '/../app/ecommerce/footer-section/FooterSectionItem.php',
     'GenerateSystemdFiles' => $baseDir . '/../system/GenerateSystemdFiles.php',

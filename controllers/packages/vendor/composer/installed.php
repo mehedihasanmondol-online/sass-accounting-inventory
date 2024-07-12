@@ -3,7 +3,7 @@
         'name' => 'vendor/packages',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'eaf0ca612249240e91132197c9c9ef35bc805ab7',
+        'reference' => 'f54744901bf183622e98ef9271bb082aed9e5493',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -589,6 +589,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'symfony/filesystem' => array(
+            'pretty_version' => 'v5.4.41',
+            'version' => '5.4.41.0',
+            'reference' => '6d29dd9340b372fa603f04e6df4dd76bb808591e',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../symfony/filesystem',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'symfony/options-resolver' => array(
             'pretty_version' => 'v5.4.19',
             'version' => '5.4.19.0',
@@ -682,7 +691,7 @@
         'vendor/packages' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'eaf0ca612249240e91132197c9c9ef35bc805ab7',
+            'reference' => 'f54744901bf183622e98ef9271bb082aed9e5493',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
