@@ -38,6 +38,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 317,
+                "menu_name" => "Blacklisted machines",
+                "parent_id" => 1,
+                "link" => (new Server())->site_protocol()."://". (new Client())->main_domain()."/machine-controller/blacklist.php",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 232,
                 "menu_name" => "Auditor",
                 "parent_id" => 1,
