@@ -13,7 +13,7 @@ class FileStorage
         $this->file = $filePath;
 
         if (!$filePath){
-            $this->file = PROJECT_ROOT."uploads/machine-controller/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json";
+            $this->file = "../../uploads/machine-controller/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json";
         }
         $this->filesystem = new Filesystem();
 
