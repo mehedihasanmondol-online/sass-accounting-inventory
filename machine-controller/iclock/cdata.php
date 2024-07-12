@@ -18,11 +18,11 @@ if (in_array($device_sn,(new FileStorage())->read())){
 }
 
 
-if (in_array($device_sn,(new DeactivatedMachines())->list)){
-    echo $reply;
-    die();
-
-}
+//if (in_array($device_sn,(new DeactivatedMachines())->list)){
+//    echo $reply;
+//    die();
+//
+//}
 
 require_once __DIR__."/../../define.php";
 
