@@ -85,6 +85,23 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
             <?php } ?>
 
+
+            <?php
+                if(!count($file_storage->read())){
+
+
+            ?>
+
+                <tr>
+                    <td colspan="2"> Blacklisted device is empty.</td>
+                </tr>
+
+
+            <?php } ?>
+
+
+
+
         </table>
 
 
