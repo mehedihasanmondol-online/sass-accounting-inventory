@@ -116,9 +116,8 @@ if (isset($_REQUEST['SN'])){
                 $reply = "OK: ".$total_line;
             }
 
-            else{
                 (new FileStorage(PROJECT_ROOT."uploads/machine-controller/logs/".(new StringAction())->clear_unwanted_character((new Client())->main_domain())."_data.json") )->create($raw_response);
-            }
+
 
         }
 
