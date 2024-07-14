@@ -244,6 +244,10 @@ class StaffMonitorReport
 
             $sql = "left join admins on attendance.user_id = admins.user_id 
                 left join attendance_logs on attendance_logs.user_id = attendance.user_id and attendance.time = attendance_logs.time 
+                
+                left join tags as designation_tag on designation_tag.id = admins.designation 
+                left join profiles on profiles.user_id = admins.user_id 
+                
                 where attendance.event_type in($check_event_types) 
                 ";
 
@@ -292,7 +296,22 @@ class StaffMonitorReport
 
             $sql .= " group by attendance.user_id  ";
 
-            $available_attendance_users = $this->assistant->crud->retriever("attendance","attendance.user_id,attendance_logs.method as mode",$sql,$sql_data,true);
+            if ($this->data_source == 'On map'){
+                $sql .= " having mode = 'selfie' ";
+            }
+            elseif ($this->data_source == 'Leave'){
+                $sql .= " having is_leave_application_exist is not null ";
+            }
+            elseif ($this->data_source == 'Day off'){
+                $sql .= " having is_holiday_exist is not null ";
+            }
+            elseif ($this->data_source == 'On device'){
+                $sql .= " having is_present_exist is not null ";
+            }
+
+            $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\StaffMonitorReportDetailView());
+
+            $available_attendance_users = $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
 
             $summery_view = 1;
 
@@ -307,43 +326,41 @@ class StaffMonitorReport
             foreach ($available_attendance_users as $index => $available_user){
 
 
-                $summery = $this->get_query_rows($available_user['user_id']);
-                if ($summery['last_log']){
-                    $summery['last_log'] = $this->assistant->time->text_date_time("",$summery['last_log']);
+                if ($available_user['last_log']){
+                    $available_user['last_log'] = $this->assistant->time->text_date_time("",$available_user['last_log']);
 
                 }
 
-                $summery['mode'] = $available_user['mode'];
 
                 $data_source = "";
 
-                if ($summery['mode'] == "selfie"){
+                if ($available_user['mode'] == "selfie"){
                     $data_source = "On map";
                     $total_on_map++;
                 }
-                elseif ($summery['is_leave_application_exist']){
+                elseif ($available_user['is_leave_application_exist']){
                     $data_source = "Leave";
                     $total_on_leave++;
                 }
-                elseif ($summery['is_holiday_exist']){
+                elseif ($available_user['is_holiday_exist']){
                     $data_source = "Day off";
                     $total_on_day_off++;
                 }
-                elseif ($summery['is_absent_exist']){
+                elseif ($available_user['is_absent_exist']){
                     $data_source = "Absent";
                     $total_on_absent++;
                 }
-                elseif ($summery['is_present_exist']){
+                elseif ($available_user['is_present_exist']){
                     $data_source = "On device";
                     $total_on_device++;
                 }
 
 
 
-                $summery['data_source'] = $data_source;
+                $available_user['data_source'] = $data_source;
 
 
-                $debugger->data[] = $summery;
+                $debugger->data[] = $available_user;
 
             }
 
