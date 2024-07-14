@@ -83,6 +83,23 @@ class StaffMonitorReport
             ":date" => $this->date,
         );
 
+
+        if ($this->data_source == 'On map'){
+            $sql .= " having mode = 'selfie' ";
+        }
+        elseif ($this->data_source == 'Leave'){
+            $sql .= " having is_leave_application_exist is not null ";
+        }
+        elseif ($this->data_source == 'Day off'){
+            $sql .= " having is_holiday_exist is not null ";
+        }
+        elseif ($this->data_source == 'On device'){
+            $sql .= " having is_present_exist is not null ";
+        }
+
+
+
+
         return $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data);
 
     }
