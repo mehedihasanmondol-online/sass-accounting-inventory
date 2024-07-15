@@ -47,7 +47,7 @@ class UserInstitute
 
     }
 
-    public function get_user_institutes($shift_id="",$institute_id="",$user_type=""){
+    public function get_user_institutes($shift_id="",$institute_id="",$user_type="",$user_id=""){
         $columns = $this->assistant->crud->columns_by_model(new \App\UserInstitute\Model\UserInstituteView());
         if ($user_type){
             $columns = $this->assistant->crud->columns_by_model(new \App\UserInstitute\Model\UserInstituteProfileView());
@@ -73,6 +73,12 @@ class UserInstitute
             $sql .= " and user_institutes.shift_id = :shift_id ";
             $data[':shift_id'] = $shift_id;
         }
+
+        if($user_id){
+            $sql .= " and user_institutes.user_id = :user_id ";
+            $data[':user_id'] = $user_id;
+        }
+
         if($user_type){
             $sql .= " and user_institutes.user_id like :user_id_type ";
             $data[':user_id_type'] = (new IdInformation())->id_type($user_type)."%";

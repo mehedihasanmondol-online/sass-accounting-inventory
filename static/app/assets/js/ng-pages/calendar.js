@@ -148,11 +148,24 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                     /// if the calendar owner is institute then global event not editable
 
                                     let delete_permission = false;
-                                    
-                                    if (event.type === "institute" && $scope.calendar_type === "institute" && event.source_id === Models.logged_branch_id($rootScope) && event.event_type === "holiday"){
-                                        delete_permission = true;
-                                    }
-                                    if (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer' || delete_permission) {
+
+
+
+                                    // if (event.type === "institute" && event.source_id === Models.logged_branch_id($rootScope)){
+                                    //     delete_permission = true;
+                                    // }
+                                    // else if (event.type === "admin" || event.type === "default"){
+                                    //     delete_permission = true;
+                                    // }
+
+
+                                    // if (event.type !== $scope.calendar_type){
+                                    //     delete_permission = false;
+                                    // }
+
+
+
+                                    if ( (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer') && event.type === $scope.calendar_type && event.event_type === 'holiday') {
                                         let customize_template = $(".event-customize-template").html();
                                         let content = $(element).find(".fc-content");
                                         content.append(customize_template);
@@ -228,9 +241,16 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                             cal.on("dblclick",".fc-event",function () {
                                 let element = $(this);
                                 let data = element.data().fcSeg;
+
                                 let calendar_event_info = data.event;
+                                let edit_permission = false;
+                                if ( (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer') && calendar_event_info.type === $scope.calendar_type) {
+                                   edit_permission = true;
+                                }
+
+
                                 /// if the calendar owner is institute then global event not editable
-                                if (calendar_event_info.event_type === "holiday") {
+                                if (calendar_event_info.event_type === "holiday" && edit_permission) {
                                     UIkit.modal.prompt('' +
                                         '<h3 class="heading_b uk-margin-bottom">Update Event</h3><div class="uk-margin-medium-bottom" id="calendar_colors">' +
                                         '</div>' +

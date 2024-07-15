@@ -21,11 +21,15 @@ class DailyEventMaker{
         $this->date = $this->assistant->time->text_date_time("Y-m-d",$current_time);
     }
 
-    public function institute_event_assign($institute_id){
+    public function admin_event_assign($user_id)
+    {
+        return $this->institute_event_assign("",$user_id);
+    }
+    public function institute_event_assign($institute_id,$user_id=""){
         $debugger = new Debugger();
 
         try{
-            $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes('',$institute_id);
+            $institute_users = (new UserInstitute($this->assistant->crud->connection))->get_user_institutes('',$institute_id,"",$user_id);
 //            $this->assistant->print_array($institute_users);
             $attendance_instance = (new Attendance($this->assistant->crud->connection));
             $calendar_instance = (new Calendar($this->assistant->crud->connection));
@@ -50,7 +54,7 @@ class DailyEventMaker{
                         $attendance_instance->time = $this->current_time;
                         $attendance_instance->event_type = $event['event_type'];
                         $attendance_instance->reference = $event['reference_id'] ? $event['reference_id'] : $event['id'];
-                        $attendance_instance->institute_id = $institute_id;
+                        $attendance_instance->institute_id = $user['institute_id'];
                         $attendance_instance->assign();
 
                     }

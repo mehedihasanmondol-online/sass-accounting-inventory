@@ -285,6 +285,20 @@ class Calendar
                     $debugger->merge_issues_from_other($event_create);
                 }
             }
+            elseif ($this->type == "admin"){
+                $event_create = $daily_event_maker->admin_event_assign($this->source_id);
+                if (!$event_create->status){
+                    $debugger->merge_issues_from_other($event_create);
+                }
+            }
+            elseif ($this->type == "default"){
+                $event_create = $daily_event_maker->execute();
+                if (!$event_create->status){
+                    $debugger->merge_issues_from_other($event_create);
+                }
+            }
+
+
             $event_date = $this->assistant->time->next_time(1,0,0,"Y-m-d",$event_date." ".date("H:i:s"));
         }
 
