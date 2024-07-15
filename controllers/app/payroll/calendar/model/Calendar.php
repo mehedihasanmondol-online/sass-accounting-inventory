@@ -22,6 +22,7 @@ trait CalendarTrait{
     public $reference_id = "";
     public $auto_generated = "";
     public $description = "";
+    public $scheduled = "";
 }
 
 class Calendar{
@@ -57,6 +58,7 @@ class CalendarView extends Calendar {
         $this->color = "calendar.color";
         $this->active = "calendar.active";
         $this->time = "calendar.time";
+        $this->scheduled = "calendar.scheduled";
 
     }
 }
@@ -77,6 +79,7 @@ class CalendarListView extends Calendar {
         $this->source_id = "calendar.source_id";
         $this->auto_generated = "calendar.auto_generated";
         $this->reference_id = "calendar.reference_id";
+        $this->scheduled = "calendar.scheduled";
 
     }
 }

@@ -84,6 +84,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                         let institute_id = default_options.institute_id;
                         let absent = default_options.absent;
                         let event_type_template = $(".event-type-template").html();
+                        let scheduled_checkbox_template = $(".scheduled-checkbox-template").html();
                         Object.assign(default_options,{
                             select: function(start, end) {
 
@@ -107,6 +108,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                                         event_type:event_type,
                                                         type:default_options.type,
                                                         source_id: default_options.source_id,
+                                                        schedule: $("[name='schedule']").prop("checked") ? 1 : 0,
                                                     }
                                                 };
 
@@ -129,7 +131,12 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                             labels: {
                                                 Ok: 'Add Event'
                                             }
-                                        },function () {
+                                        },function (modal) {
+                                            $(modal.dialog).find(".uk-modal-footer").before(Models.compiler(scheduled_checkbox_template,{
+                                                scheduled:1
+                                            }));
+                                            Models.init_requirement();
+
                                             $scope.event_selectize();
 
                                         });
@@ -245,6 +252,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                                         source_id: calendar_event_info.source_id,
                                                         edit: true,
                                                         id: calendar_event_info.id,
+                                                        schedule: $("[name='schedule']").prop("checked") ? 1 : 0,
                                                     }
                                                 };
 
@@ -253,6 +261,7 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                                         let eventData = calendar_event_info;
                                                         eventData.title = newvalue;
                                                         eventData.event_type = event_type;
+                                                        eventData.scheduled = $("[name='schedule']").prop("checked") ? 1 : 0;
 
                                                         $calendar_selectable.fullCalendar('updateEvent', eventData);
                                                         $calendar_selectable.fullCalendar('unselect');
@@ -272,6 +281,12 @@ app.register.controller("calendar",['$scope','$http','$rootScope','service','$lo
                                             $scope.event_selectize(calendar_event_info.event_type);
 
                                             $(modal.dialog).find("p input").val(calendar_event_info.title);
+
+                                            $(modal.dialog).find(".uk-modal-footer").before(Models.compiler(scheduled_checkbox_template,{
+                                                scheduled:calendar_event_info.scheduled
+                                            }));
+                                            Models.init_requirement();
+
 
                                         });
                                 }

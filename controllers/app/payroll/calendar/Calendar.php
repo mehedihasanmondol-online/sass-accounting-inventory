@@ -271,6 +271,45 @@ class Calendar
     }
 
 
+    public function execute_non_schedule_events()
+    {
+        $debugger = new Debugger();
+
+
+        $event_date = $this->assistant->time->text_date_time("Y-m-d",$this->start_time);
+        while($event_date <= $this->assistant->time->text_date_time("Y-m-d",$this->end_time)){
+            $daily_event_maker = new DailyEventMaker($this->assistant->crud->connection,$event_date." ".date("H:i:s"));
+            if ($this->type == "institute"){
+                $event_create = $daily_event_maker->institute_event_assign($this->source_id);
+                if (!$event_create->status){
+                    $debugger->merge_issues_from_other($event_create);
+                }
+            }
+            $event_date = $this->assistant->time->next_time(1,0,0,"Y-m-d",$event_date." ".date("H:i:s"));
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+
+    }
+    public function attendance_clear_by_calendar()
+    {
+
+        $event_date = $this->assistant->time->text_date_time("Y-m-d",$this->start_time);
+        while($event_date <= $this->assistant->time->text_date_time("Y-m-d",$this->end_time)){
+            (new Attendance($this->assistant->crud->connection))->delete_attendance_by_calendar_reference($event_date,$this->id);
+
+            $event_date = $this->assistant->time->next_time(1,0,0,"Y-m-d",$event_date." ".date("H:i:s"));
+        }
+
+
+    }
+
+
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -295,6 +334,15 @@ class Calendar
                 $this->id = $this->assistant->crud->last_insert_id();
                 $this->update_properties($this->id);
                 $debugger_instance->data = $this->get_calendar();
+
+
+                if (!$this->scheduled){
+                    $create_event = $this->execute_non_schedule_events();
+                    if (!$create_event->status){
+                        $debugger_instance->merge_issues_from_other($create_event);
+                    }
+                }
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -345,6 +393,7 @@ class Calendar
                 $this->assistant->crud->modifier("calendar",$sql,array(
                     "updates" => array(
                         "title" => $this->title,
+                        "scheduled" => $this->scheduled,
                         "event_type" => $this->event_type
                     ),
                     "condition_data" => array(
@@ -353,6 +402,14 @@ class Calendar
                 ));
 
 
+                $this->attendance_clear_by_calendar();
+
+                if (!$this->scheduled){
+                    $create_event = $this->execute_non_schedule_events();
+                    if (!$create_event->status){
+                        $debugger_instance->merge_issues_from_other($create_event);
+                    }
+                }
 
                 $debugger_instance->data = $this->get_calendar();
                 if (!$debugger_instance->issue_found()){
@@ -402,6 +459,7 @@ class Calendar
 
         $this->active = 1;
 
+        $this->scheduled = $_REQUEST['schedule'] ?? $this->scheduled;
         $this->source_id = $_REQUEST['source_id'] ?? $this->source_id;
         $this->title = $_REQUEST['title'] ?? $this->title;
         $this->type = $_REQUEST['type'] ?? $this->type;

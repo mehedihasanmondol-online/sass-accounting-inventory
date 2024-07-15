@@ -11,7 +11,7 @@ class CalendarEvent
 
     public $event_types = array(
         array(
-            "name" => "Holiday",
+            "name" => "Off day",
             "label" => "holiday",
             "color" => "#b3676a",
             "calendar" => 1,

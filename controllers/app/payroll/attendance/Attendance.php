@@ -1056,6 +1056,15 @@ class Attendance
             ":reference" => $reference,
         ));
     }
+
+    public function delete_attendance_by_calendar_reference($entry_date,$reference){
+        return $this->assistant->crud->deleter("attendance","where attendance.event_date = :date and reference = :reference "
+        ,array(
+            ":date" => $entry_date,
+            ":reference" => $reference,
+        ));
+    }
+
     public function delete_holiday_attendance($user_id,$shift_id,$entry_date){
         return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type = :event_type "
         ,array(

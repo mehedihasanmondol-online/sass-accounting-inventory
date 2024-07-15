@@ -24,4 +24,15 @@
     {{#ifCond auto_generated '==' 1}}<i class="material-icons uk-text-success" data-uk-tooltip="" title="Assigned">spellcheck</i>{{/ifCond}}
 </script>
 
+<script type="scheduled-checkbox-template" class="scheduled-checkbox-template">
+    <div class="uk-text-right">
+        <span class="scheduled-checkbox">
+            <input name="schedule" type="checkbox" {{#ifCond scheduled '==' 1}} checked {{/ifCond}} class="not-allow-offline" data-md-icheck value="1" /> Schedule
+        </span>
+    </div>
+
+
+</script>
+
+
 
