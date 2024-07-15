@@ -57,6 +57,8 @@ class DailyEventMaker{
                         $attendance_instance->institute_id = $user['institute_id'];
                         $attendance_instance->assign();
 
+                        $attendance_instance->delete_absent_attendance($user['user_id'],$user['shift_id'],$this->date);
+
                     }
                 }
 
