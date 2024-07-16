@@ -172,6 +172,11 @@ app.register.controller("staff_monitor_report",['$scope','$http','$rootScope','s
                                 label:"On device",
                                 value:"On device",
                             },
+                            {
+                                label:"Absent",
+                                value:"Absent",
+                            },
+
 
                         ],
 

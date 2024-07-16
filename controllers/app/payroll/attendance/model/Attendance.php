@@ -206,6 +206,22 @@ class StaffMonitorReportDetailView extends Attendance {
 
     }
 }
+
+class StaffMonitorAbsentReportDetailView extends Attendance {
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+    public $member_id = "profiles.member_id";
+    public $designation = "designation_tag.tag as designation";
+    public $last_log = "(select time from attendance_logs   where attendance_logs.user_id = admins.user_id and date(attendance_logs.time) = :date order by time desc limit 1 ) as last_log";
+    public function __construct()
+    {
+        $this->user_id = "admins.user_id";
+        $this->event_type = "attendance.event_type";
+
+    }
+}
+
+
 class DayOffReportDetailView extends Attendance {
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
