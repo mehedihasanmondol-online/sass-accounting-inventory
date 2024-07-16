@@ -57,6 +57,11 @@ class Branch
             "label" => "distribution_center",
             "name" => "Distribution center",
         ),
+        array(
+            "label" => "dark_store",
+            "name" => "Dark store",
+        ),
+
 
 
 
