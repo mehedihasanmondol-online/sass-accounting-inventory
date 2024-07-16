@@ -263,11 +263,12 @@ class StaffMonitorReport
         left join attendance on attendance.user_id = admins.user_id and attendance.event_date=:date 
                 
                 
-                where (attendance.event_type = :absent or attendance.id is null) 
+                where (attendance.event_type = :absent or attendance.id is null) and admins.active = :active
                 ";
 
         $sql_data = array(
             ":absent" => "absent",
+            ":active" => 1,
             ":date" => $this->date,
         );
 
