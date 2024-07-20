@@ -327,7 +327,68 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         purchase_last_cost += data.last_purchase_rate+" + "+data.last_purchase_extra_cost;
                     }
 
-                    return  '<div class="option">' +
+                    // console.log(data)
+
+                    let tooltip = "-::Stock::-<br>";
+
+                    let stock_string = "";
+                    if (size_switch && manufacture_switch){
+
+                        data.combined_stocks.forEach(function (comb) {
+                            let size = Models.filter_in_array(data.sizes,{
+                                item_size_id:comb.size_id
+                            });
+                            if (size){
+                                let inventory_type = Models.filter_in_array(data.inventory_types,{
+                                    item_inventory_type_id:comb.inventory_type_id
+                                });
+
+                                if (inventory_type && Number(comb.stock) > 0){
+                                    stock_string +=  size.size+" : " + inventory_type.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
+                                }
+
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else if (size_switch){
+                        data.sizes.forEach(function (comb) {
+                            if (Number(comb.stock) > 0){
+                                stock_string +=  comb.size  +" = " + Number(comb.stock) + data.unit_name +"<br>";
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else if (manufacture_switch){
+                        data.inventory_types.forEach(function (comb) {
+                            if (Number(comb.stock) > 0){
+                                stock_string +=  comb.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else{
+                        if (Number(data.stock) > 0){
+                            stock_string +=  Number(data.stock) + data.unit_name +"<br>";
+                        }
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+
+
+
+
+                    tooltip += stock_string;
+
+
+                    return  '<div data-uk-tooltip="" title="'+tooltip+'" class="option">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         purchase_last_cost+
