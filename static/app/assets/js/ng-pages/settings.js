@@ -616,6 +616,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     let customer_contact_show = 0;
                                     let discount_control = 0;
                                     let footer_banner = 0;
+                                    let stock_hint = 0;
+                                    let promotion_hint = 0;
 
                                     if (this_form.find("input#vat").prop("checked")){
                                         vat = 1;
@@ -679,32 +681,40 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     if (this_form.find("input#footer_banner").prop("checked")){
                                         footer_banner = 1;
                                     }
+                                    if (this_form.find("input#stock_hint").prop("checked")){
+                                        stock_hint = 1;
+                                    }
+                                    if (this_form.find("input#promotion_hint").prop("checked")){
+                                        promotion_hint = 1;
+                                    }
+
 
                                     if (this_form.find("input#vat_type_invoice").prop("checked")){
                                         vat_type = 'invoice';
                                     }
 
                                     let value_data = {
-                                        vat:vat,
-                                        add_item:add_item,
-                                        last_purchase_cost:last_purchase_cost,
-                                        item_name_mask:item_name_mask,
-                                        ecommerce_courier:ecommerce_courier,
-                                        different_shipping_address:different_shipping_address,
-                                        vat_type:vat_type,
-                                        po_number:po_number,
-                                        last_price_recommendation:last_price_recommendation,
-                                        challan_if_paid:challan_if_paid,
-                                        item_preview:item_preview,
-                                        challan_mode:challan_mode,
-                                        manual_delivery_status:manual_delivery_status,
-                                        customer_total_due:customer_total_due,
-                                        customer_total_due_print:customer_total_due_print,
-                                        total_paid_amount:total_paid_amount,
-                                        customer_id_show:customer_id_show,
-                                        customer_contact_show:customer_contact_show,
-                                        footer_banner:footer_banner,
-                                        discount_control:discount_control
+                                        vat,
+                                        add_item,
+                                        last_purchase_cost,
+                                        item_name_mask,
+                                        ecommerce_courier,
+                                        different_shipping_address,
+                                        vat_type,
+                                        po_number,
+                                        last_price_recommendation,
+                                        challan_if_paid,
+                                        item_preview,
+                                        challan_mode,
+                                        manual_delivery_status,
+                                        customer_total_due,
+                                        customer_total_due_print,
+                                        total_paid_amount,
+                                        customer_id_show,
+                                        customer_contact_show,
+                                        footer_banner,
+                                        discount_control,
+                                        stock_hint,promotion_hint
                                     };
 
                                     let data = {

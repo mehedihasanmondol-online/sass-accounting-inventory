@@ -137,6 +137,8 @@ class Setting
             "customer_contact_show" => 1,
             "discount_control" => 0,
             "footer_banner" => 0,
+            "stock_hint" => 0,
+            "promotion_hint" => 0,
         );
 
         $this->recaptcha = array(
