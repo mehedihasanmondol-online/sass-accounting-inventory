@@ -347,8 +347,8 @@ class Item
         $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
-        $this->barcode_blob = $this->barcode ? (new EncryptAction())->barcode_generator($this->barcode) : '';
-        $this->qrcode_blob = $this->qrcode ? (new EncryptAction())->qrcode_generator($this->qrcode) : '';
+//        $this->barcode_blob = $this->barcode ? (new EncryptAction())->barcode_generator($this->barcode) : '';
+//        $this->qrcode_blob = $this->qrcode ? (new EncryptAction())->qrcode_generator($this->qrcode) : '';
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }

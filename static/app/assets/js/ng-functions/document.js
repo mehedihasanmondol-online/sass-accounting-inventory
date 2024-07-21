@@ -327,7 +327,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         purchase_last_cost += data.last_purchase_rate+" + "+data.last_purchase_extra_cost;
                     }
 
-                    // console.log(data)
+                    console.log(data)
 
                     let stock_string = "";
                     if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).stock_hint){
@@ -386,6 +386,40 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                     }
 
 
+                    let promotion_sting = "";
+
+                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).promotion_hint) {
+
+                        if (data.bonus_price > 0 && promotion_category == 'ratio'){
+                            promotion_sting += "Price: <del>"+data.selling_price+$rootScope.currency+"</del>" + " = " +data.bonus_price+$rootScope.currency +"<br>";
+                        }
+                        else if (data.bonus_price > 0 && promotion_category == 'manual'){
+                            promotion_sting += "Price: "+data.selling_price+$rootScope.currency  + "<br>";
+                            data.bonus_rules.forEach(function (bonus_rule) {
+                                promotion_sting += "Buy "+bonus_rule.sale_quantity;
+                                if (bonus_rule.bonus_type == 'amount'){
+                                    promotion_sting += " Save "+bonus_rule.amount+$rootScope.currency+"<br>";
+                                }
+                                else if (bonus_rule.bonus_type == 'quantity'){
+                                    promotion_sting += " Get "+bonus_rule.amount +" free"+"<br>";
+                                }
+
+
+                            })
+                        }
+                        else if (data.bonus_quantity > 0){
+                            promotion_sting += " Buy 1 get "+data.bonus_quantity+" free"+"<br>";
+                        }
+                        // else if (data.bonus_quantity == 0){
+                        //     promotion_sting += " Buy 1 save "+data.bonus_amount +$rootScope.currency+"<br>";
+                        // }
+
+                    }
+
+                    if (promotion_sting !== ""){
+                        stock_string += " -::Promotion ::-<br>";
+                        stock_string += promotion_sting;
+                    }
 
 
 
@@ -395,7 +429,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
 
 
-                    return  '<div data-uk-tooltip="" title="'+stock_string+'" class="option">' +
+                        return  '<div data-uk-tooltip="" title="'+stock_string+'" class="option">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         purchase_last_cost+
