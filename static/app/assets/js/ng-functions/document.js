@@ -41,16 +41,111 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         },
         addOptions:function (instance,options) {
 
-            for (let item of options){
-                item.label = item.name;
-                item.value = item.branch_item_id;
+            for (let data of options){
+                data.label = data.name;
+                data.value = data.branch_item_id;
+
+
+                let stock_string = "";
+                if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).stock_hint){
+
+                    if (size_switch && manufacture_switch){
+
+                        data.combined_stocks.forEach(function (comb) {
+                            let size = Models.filter_in_array(data.sizes,{
+                                item_size_id:comb.size_id
+                            });
+                            if (size){
+                                let inventory_type = Models.filter_in_array(data.inventory_types,{
+                                    item_inventory_type_id:comb.inventory_type_id
+                                });
+
+                                if (inventory_type && Number(comb.stock) > 0){
+                                    stock_string +=  size.size+" : " + inventory_type.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"&#013;";
+                                }
+
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else if (size_switch){
+                        data.sizes.forEach(function (comb) {
+                            if (Number(comb.stock) > 0){
+                                stock_string +=  comb.size  +" = " + Number(comb.stock) + data.unit_name +"&#013;";
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else if (manufacture_switch){
+                        data.inventory_types.forEach(function (comb) {
+                            if (Number(comb.stock) > 0){
+                                stock_string +=  comb.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"&#013;";
+                            }
+                        });
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+                    else{
+                        if (Number(data.stock) > 0){
+                            stock_string +=  Number(data.stock) + data.unit_name +"&#013;";
+                        }
+                        if (stock_string === ""){
+                            stock_string = "Empty";
+                        }
+                    }
+
+                    stock_string = "------Stock------&#013;" + stock_string;
+                }
+
+
+                let promotion_sting = "";
+
+                if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).promotion_hint) {
+
+                    if (data.bonus_price > 0 && promotion_category == 'ratio'){
+                        promotion_sting += "Price: <del>"+data.selling_price+$rootScope.currency+"</del>" + " = " +data.bonus_price+$rootScope.currency +"&#013;";
+                    }
+                    else if (data.bonus_price > 0 && promotion_category == 'manual'){
+                        promotion_sting += "Price: "+data.selling_price+$rootScope.currency  + "&#013;";
+                        data.bonus_rules.forEach(function (bonus_rule) {
+                            promotion_sting += "Buy "+bonus_rule.sale_quantity;
+                            if (bonus_rule.bonus_type == 'amount'){
+                                promotion_sting += " Save "+bonus_rule.amount+$rootScope.currency+"&#013;";
+                            }
+                            else if (bonus_rule.bonus_type == 'quantity'){
+                                promotion_sting += " Get "+bonus_rule.amount +" free"+"&#013;";
+                            }
+
+
+                        })
+                    }
+                    else if (data.bonus_quantity > 0){
+                        promotion_sting += " Buy 1 get "+data.bonus_quantity+" free"+"&#013;";
+                    }
+                    // else if (data.bonus_quantity == 0){
+                    //     promotion_sting += " Buy 1 save "+data.bonus_amount +$rootScope.currency+"&#013;";
+                    // }
+
+                }
+
+                if (promotion_sting !== ""){
+                    stock_string += " ------Promotion------&#013;";
+                    stock_string += promotion_sting;
+                }
+
+                data.stock_string = stock_string;
                 if (default_options.stock_required){
-                    if (item.stock > 0){
-                        instance.addOption(item);
+                    if (data.stock > 0){
+                        instance.addOption(data);
                     }
                 }
                 else{
-                    instance.addOption(item);
+                    instance.addOption(data);
                 }
 
             }
@@ -309,6 +404,9 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 }
 
             },
+            onLoad:function (value,instance) {
+                console.log(value,instance)
+            },
             render: {
                 option: function(data, escape) {
 
@@ -329,98 +427,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
                     // console.log(data)
 
-                    let stock_string = "";
-                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).stock_hint){
 
-                        if (size_switch && manufacture_switch){
-
-                            data.combined_stocks.forEach(function (comb) {
-                                let size = Models.filter_in_array(data.sizes,{
-                                    item_size_id:comb.size_id
-                                });
-                                if (size){
-                                    let inventory_type = Models.filter_in_array(data.inventory_types,{
-                                        item_inventory_type_id:comb.inventory_type_id
-                                    });
-
-                                    if (inventory_type && Number(comb.stock) > 0){
-                                        stock_string +=  size.size+" : " + inventory_type.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                    }
-
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else if (size_switch){
-                            data.sizes.forEach(function (comb) {
-                                if (Number(comb.stock) > 0){
-                                    stock_string +=  comb.size  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else if (manufacture_switch){
-                            data.inventory_types.forEach(function (comb) {
-                                if (Number(comb.stock) > 0){
-                                    stock_string +=  comb.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else{
-                            if (Number(data.stock) > 0){
-                                stock_string +=  Number(data.stock) + data.unit_name +"<br>";
-                            }
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-
-                        stock_string = "-::Stock::-<br>" + stock_string;
-                    }
-
-
-                    let promotion_sting = "";
-
-                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).promotion_hint) {
-
-                        if (data.bonus_price > 0 && promotion_category == 'ratio'){
-                            promotion_sting += "Price: <del>"+data.selling_price+$rootScope.currency+"</del>" + " = " +data.bonus_price+$rootScope.currency +"<br>";
-                        }
-                        else if (data.bonus_price > 0 && promotion_category == 'manual'){
-                            promotion_sting += "Price: "+data.selling_price+$rootScope.currency  + "<br>";
-                            data.bonus_rules.forEach(function (bonus_rule) {
-                                promotion_sting += "Buy "+bonus_rule.sale_quantity;
-                                if (bonus_rule.bonus_type == 'amount'){
-                                    promotion_sting += " Save "+bonus_rule.amount+$rootScope.currency+"<br>";
-                                }
-                                else if (bonus_rule.bonus_type == 'quantity'){
-                                    promotion_sting += " Get "+bonus_rule.amount +" free"+"<br>";
-                                }
-
-
-                            })
-                        }
-                        else if (data.bonus_quantity > 0){
-                            promotion_sting += " Buy 1 get "+data.bonus_quantity+" free"+"<br>";
-                        }
-                        // else if (data.bonus_quantity == 0){
-                        //     promotion_sting += " Buy 1 save "+data.bonus_amount +$rootScope.currency+"<br>";
-                        // }
-
-                    }
-
-                    if (promotion_sting !== ""){
-                        stock_string += " -::Promotion ::-<br>";
-                        stock_string += promotion_sting;
-                    }
-                        return  '<div data-uk-tooltip="" title="'+stock_string+'" class="option">' +
+                        return  '<div  title="'+data.stock_string+'" class="option">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         purchase_last_cost+
@@ -434,100 +442,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         }
                     });
 
-                    let stock_string = "";
-                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).stock_hint){
 
-                        if (size_switch && manufacture_switch){
-
-                            data.combined_stocks.forEach(function (comb) {
-                                let size = Models.filter_in_array(data.sizes,{
-                                    item_size_id:comb.size_id
-                                });
-                                if (size){
-                                    let inventory_type = Models.filter_in_array(data.inventory_types,{
-                                        item_inventory_type_id:comb.inventory_type_id
-                                    });
-
-                                    if (inventory_type && Number(comb.stock) > 0){
-                                        stock_string +=  size.size+" : " + inventory_type.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                    }
-
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else if (size_switch){
-                            data.sizes.forEach(function (comb) {
-                                if (Number(comb.stock) > 0){
-                                    stock_string +=  comb.size  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else if (manufacture_switch){
-                            data.inventory_types.forEach(function (comb) {
-                                if (Number(comb.stock) > 0){
-                                    stock_string +=  comb.inventory_type  +" = " + Number(comb.stock) + data.unit_name +"<br>";
-                                }
-                            });
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-                        else{
-                            if (Number(data.stock) > 0){
-                                stock_string +=  Number(data.stock) + data.unit_name +"<br>";
-                            }
-                            if (stock_string === ""){
-                                stock_string = "Empty";
-                            }
-                        }
-
-                        stock_string = "-::Stock::-<br>" + stock_string;
-                    }
-
-
-                    let promotion_sting = "";
-
-                    if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).promotion_hint) {
-
-                        if (data.bonus_price > 0 && promotion_category == 'ratio'){
-                            promotion_sting += "Price: <del>"+data.selling_price+$rootScope.currency+"</del>" + " = " +data.bonus_price+$rootScope.currency +"<br>";
-                        }
-                        else if (data.bonus_price > 0 && promotion_category == 'manual'){
-                            promotion_sting += "Price: "+data.selling_price+$rootScope.currency  + "<br>";
-                            data.bonus_rules.forEach(function (bonus_rule) {
-                                promotion_sting += "Buy "+bonus_rule.sale_quantity;
-                                if (bonus_rule.bonus_type == 'amount'){
-                                    promotion_sting += " Save "+bonus_rule.amount+$rootScope.currency+"<br>";
-                                }
-                                else if (bonus_rule.bonus_type == 'quantity'){
-                                    promotion_sting += " Get "+bonus_rule.amount +" free"+"<br>";
-                                }
-
-
-                            })
-                        }
-                        else if (data.bonus_quantity > 0){
-                            promotion_sting += " Buy 1 get "+data.bonus_quantity+" free"+"<br>";
-                        }
-                        // else if (data.bonus_quantity == 0){
-                        //     promotion_sting += " Buy 1 save "+data.bonus_amount +$rootScope.currency+"<br>";
-                        // }
-
-                    }
-
-                    if (promotion_sting !== ""){
-                        stock_string += " -::Promotion ::-<br>";
-                        stock_string += promotion_sting;
-                    }
-
-
-                    return '<div data-uk-tooltip="" title="'+stock_string+'" class="item">' +
+                    return '<div  title="'+data.stock_string+'" class="item">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         '</div>';
