@@ -107,10 +107,10 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
                 if (Models.software_setting_by_key("invoice_optional_inputs",$rootScope).promotion_hint) {
 
-                    if (data.bonus_price > 0 && promotion_category == 'ratio'){
+                    if (data.bonus_price > 0 && data.promotion_category == 'ratio'){
                         promotion_sting += "Price: <del>"+data.selling_price+$rootScope.currency+"</del>" + " = " +data.bonus_price+$rootScope.currency +"&#013;";
                     }
-                    else if (data.bonus_price > 0 && promotion_category == 'manual'){
+                    else if (data.bonus_price > 0 && data.promotion_category == 'manual'){
                         promotion_sting += "Price: "+data.selling_price+$rootScope.currency  + "&#013;";
                         data.bonus_rules.forEach(function (bonus_rule) {
                             promotion_sting += "Buy "+bonus_rule.sale_quantity;
