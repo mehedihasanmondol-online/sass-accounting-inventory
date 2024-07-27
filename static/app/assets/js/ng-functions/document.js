@@ -134,7 +134,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 }
 
                 if (promotion_sting !== ""){
-                    stock_string += " ------Promotion------&#013;";
+                    stock_string += "&#013;------Promotion------&#013;";
                     stock_string += promotion_sting;
                 }
 
