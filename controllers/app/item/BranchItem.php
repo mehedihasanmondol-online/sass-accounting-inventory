@@ -875,10 +875,12 @@ class BranchItem
                     "rate" => $debugger->data[$index]['selling_price']
                 )),$promotion_rules);
 
+
+
                 $debugger->data[$index]['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
                 $debugger->data[$index]['bonus_amount'] = $bonus_calculation['bonus_amount'];
                 if ($bonus_calculation['bonus_amount'] and !$bonus_calculation['bonus_quantity']){
-                    $debugger->data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] - $bonus_calculation['bonus_amount'];
+                    $debugger->data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] * $debugger->data[$index]['bonus_rules'][0]['sale_quantity'] - $bonus_calculation['bonus_amount'];
                 }
             }
 
