@@ -9,6 +9,8 @@
 class CalendarEvent
 {
 
+    public $actionable_event_types = array("holiday","leave_application","tour_application","training_application");
+
     public $event_types = array(
         array(
             "name" => "Day off",

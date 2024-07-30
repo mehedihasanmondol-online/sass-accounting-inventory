@@ -72,9 +72,29 @@ class Attendance
         return true;
 
     }
+
     public function get_attendance(){
         return $this->assistant->crud->object_vars_by_model(new \App\Attendance\Model\AttendanceView(),$this);
     }
+
+    public function get_user_attendance_by_calendar_types($user_id,$shift_id,$date,$event_types=array()){
+        if (!$event_types){
+            $event_types = (new CalendarEvent())->actionable_event_types;
+        }
+        $join_event_types = $this->assistant->crud->sql_in_maker($event_types);
+        $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceView());
+        $sql = "
+        where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and event_type in($join_event_types) ";
+        $data = array(
+            ":user_id" => $user_id,
+            ":shift_id" => $shift_id,
+            ":date" => $date,
+        );
+
+        return $this->assistant->crud->retriever("attendance",$columns,$sql,$data,true);
+
+    }
+
 
     public function get_attendance_by_reference($user_id,$shift_id,$entry_date,$reference){
         $columns = $this->assistant->crud->columns_by_model(new App\Attendance\Model\AttendanceView());
@@ -244,6 +264,9 @@ class Attendance
                 "date_view" => true,
                 "exclude_event_types" => array("break_start","break_end","exit")
             ));
+
+            $this->assistant->print_array($attendance_records);
+            break;
 
             $row = array(
                 "name" => $user['name'],
@@ -713,8 +736,8 @@ class Attendance
         if ($check_type){
             /// delete absent attendance entry
             $this->delete_absent_attendance($this->user_id,$this->shift_id,$this->event_date);
-            /// delete before holiday attendance entry
-            $this->delete_holiday_attendance($this->user_id,$this->shift_id,$this->event_date);
+            /// delete before holiday,leave_application,training_applcation,tour_applcation attendance entry
+            $this->delete_calendar_attendance($this->user_id,$this->shift_id,$this->event_date);
 
             if ($check_type == "in"){
                 $this->event_type = "present";
@@ -1074,6 +1097,16 @@ class Attendance
             ":event_type" => 'holiday',
         ));
     }
+    public function delete_calendar_attendance($user_id,$shift_id,$entry_date){
+        $join_event_types = $this->assistant->crud->sql_in_maker((new CalendarEvent())->actionable_event_types);
+        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type in($join_event_types) "
+        ,array(
+            ":user_id" => $user_id,
+            ":shift_id" => $shift_id,
+            ":date" => $entry_date,
+        ));
+    }
+
 
     public function delete_attendance_by_event_type($user_id,$shift_id,$entry_date,$event_type){
         return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.shift_id = :shift_id and  attendance.event_date = :date and attendance.event_type = :event_type "
