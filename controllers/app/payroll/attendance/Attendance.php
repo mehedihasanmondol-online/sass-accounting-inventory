@@ -264,9 +264,9 @@ class Attendance
                 "date_view" => true,
                 "exclude_event_types" => array("break_start","break_end","exit")
             ));
-
-            $this->assistant->print_array($attendance_records);
-            break;
+//
+//            $this->assistant->print_array($attendance_records);
+//            break;
 
             $row = array(
                 "name" => $user['name'],
