@@ -269,12 +269,12 @@ app.register.controller("working_hour_report",['$scope','$http','$rootScope','se
                             Models.branch_finder($http,$rootScope,{
                                 element:".report-branch-selectize",
                                 onInitialize:function (instance) {
-                                    instance.addOption({
-                                        label:"All branch",
-                                        name:"All branch",
-                                        address:"",
-                                        value:"",
-                                    });
+                                    // instance.addOption({
+                                    //     label:"All branch",
+                                    //     name:"All branch",
+                                    //     address:"",
+                                    //     value:"",
+                                    // });
 
                                     if (!$scope.salary_sheet_id){
                                         instance.setValue(Models.logged_branch_id($rootScope));
