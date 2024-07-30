@@ -1734,6 +1734,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'CashBookReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CashBookReport.php',
         'CashFlowReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CashFlowReport.php',
         'CheckDocument' => __DIR__ . '/../..' . '/../app/document/check-document/CheckDocument.php',
+        'ClearDataBeforeImportantMonth' => __DIR__ . '/../..' . '/../app/payroll/attendance/ClearDataBeforeImportantMonth.php',
         'Client' => __DIR__ . '/../..' . '/../assistant/client.php',
         'CloudAuthorization' => __DIR__ . '/../..' . '/../system/google-cloud/CloudAuthorization.php',
         'CloudStorageBucket' => __DIR__ . '/../..' . '/../system/google-cloud/bucket-storage/CloudStorageBucket.php',

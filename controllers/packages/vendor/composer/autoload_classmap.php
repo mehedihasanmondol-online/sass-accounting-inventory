@@ -1279,6 +1279,7 @@ return array(
     'CashBookReport' => $baseDir . '/../app/chart-of-accounts/report/CashBookReport.php',
     'CashFlowReport' => $baseDir . '/../app/chart-of-accounts/report/CashFlowReport.php',
     'CheckDocument' => $baseDir . '/../app/document/check-document/CheckDocument.php',
+    'ClearDataBeforeImportantMonth' => $baseDir . '/../app/payroll/attendance/ClearDataBeforeImportantMonth.php',
     'Client' => $baseDir . '/../assistant/client.php',
     'CloudAuthorization' => $baseDir . '/../system/google-cloud/CloudAuthorization.php',
     'CloudStorageBucket' => $baseDir . '/../system/google-cloud/bucket-storage/CloudStorageBucket.php',

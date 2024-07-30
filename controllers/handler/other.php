@@ -12,7 +12,9 @@ class other{
 
     }
 
-
+    function clear_data_before_important_month(){
+        return (new ClearDataBeforeImportantMonth())->execute()->conclusion();
+    }
     function install(){
         $db_host = $db_name = $db_user_name = $db_password = null;
         extract($_REQUEST);

@@ -11,6 +11,18 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
 
     });
 
+    $scope.clear_data_before_important_month = function () {
+        Models.confirm(function () {
+            Models.request_sender($http,'other','clear_data_before_important_month',function (data,status) {
+                if (data.status){
+                    Models.add_action(data,$location);
+                }
+
+            });
+        },"Are you sure? Your system data will be permanently deleted before 3 month");
+
+    };
+
     $scope.script_compress = function () {
         Models.request_sender($http,'get','initiate',function (data,status) {
             Models.add_action(data,$location);
