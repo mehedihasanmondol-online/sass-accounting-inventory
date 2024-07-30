@@ -164,4 +164,54 @@ class AbsentReGenerate
         return $debugger;
 
     }
+
+    public function remove_absent_if_calendar_event_exist(){
+        $assistant = $this->assistant;
+
+        $debugger = new Debugger();
+
+        $join_event_types = $assistant->crud->sql_in_maker((new CalendarEvent())->actionable_event_types);
+
+        $duplicate_absents = $assistant->crud->retriever("attendance",
+            "attendance.id,
+            (select absent_attr.id from attendance as absent_attr 
+            where absent_attr.user_id = attendance.user_id 
+            and  absent_attr.event_date = attendance.event_date
+            and  absent_attr.institute_id = attendance.institute_id
+            and  absent_attr.shift_id = attendance.shift_id
+            and  absent_attr.event_type = 'absent' 
+            limit 1
+            
+            ) as absent_id
+            ",
+            "
+        where event_type in($join_event_types) group by attendance.user_id,attendance.institute_id,attendance.shift_id,attendance.event_date having absent_id is not null
+        ",array(),true);
+
+//        $debugger->data = $duplicate_absents;
+
+        $debugger->add_property('total_unwanted',count($duplicate_absents));
+        try{
+            /// delete query
+            foreach ($duplicate_absents as $duplicate_absent){
+                $delete = $assistant->crud->deleter("attendance","
+                    where 
+                    id = :absent_id
+                    "
+                    ,array(
+                        ":absent_id" => $duplicate_absent['absent_id'],
+                    ));
+
+            }
+
+            $debugger->status = 1;
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        return $debugger;
+
+    }
+
+
 }
