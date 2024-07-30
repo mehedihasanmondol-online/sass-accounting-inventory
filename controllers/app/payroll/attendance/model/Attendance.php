@@ -140,45 +140,45 @@ class AttendanceWorkingHourReportView extends Attendance {
 }
 
 class AttendanceWorkingHourReportDetailView extends Attendance {
-    public $institute_name = "branches.name as institute_name";
-    public $shift_name = "shifts.name as shift_name";
+//    public $institute_name = "branches.name as institute_name";
+//    public $shift_name = "shifts.name as shift_name";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
     public $member_id = "profiles.member_id";
     public $service_hour = "pay_structure_templates.service_hour";
     public $designation = "designation_tag.tag as designation";
-    public $manual_available = "case when manual_attendance.id is null then 0 else 1 end as manual_available";
+    public $manual_available = "0 as manual_available";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
-     public $breaks = "
-     (
-     select 
-         group_concat(
-             concat(
-                 time,
-                 '*' ,
-                 (
-                 select 
-                     brn.time
-                         from attendance as brn 
-                         where 
-                             brn.id > br_att.id 
-                             and brn.user_id = attendance.user_id 
-                             and brn.event_date = attendance.event_date 
-                             and brn.event_type = 'break_end' 
-                     limit 1 
-                 )
-             )
-             SEPARATOR ','
-         )
-      from attendance as br_att 
-      where br_att.user_id = attendance.user_id 
-      and br_att.event_date = attendance.event_date 
-      and br_att.event_type = 'break_start' 
-     
-     ) as breaks";
+//     public $breaks = "
+//     (
+//     select
+//         group_concat(
+//             concat(
+//                 time,
+//                 '*' ,
+//                 (
+//                 select
+//                     brn.time
+//                         from attendance as brn
+//                         where
+//                             brn.id > br_att.id
+//                             and brn.user_id = attendance.user_id
+//                             and brn.event_date = attendance.event_date
+//                             and brn.event_type = 'break_end'
+//                     limit 1
+//                 )
+//             )
+//             SEPARATOR ','
+//         )
+//      from attendance as br_att
+//      where br_att.user_id = attendance.user_id
+//      and br_att.event_date = attendance.event_date
+//      and br_att.event_type = 'break_start'
+//
+//     ) as breaks";
 
-//    public $breaks = " '' as breaks";
+    public $breaks = " '' as breaks";
 
 
     public function __construct()

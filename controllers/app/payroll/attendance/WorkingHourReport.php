@@ -74,18 +74,11 @@ class WorkingHourReport
     {
         $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
         $sql = "left join admins on attendance.user_id = admins.user_id 
-            left join branches on branches.branch_id = attendance.institute_id 
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
-            left join user_institutes on user_institutes.user_id = admins.user_id 
-            left join shifts on shifts.id = user_institutes.shift_id 
             left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
             
-            left join manual_attendance on 
-                manual_attendance.user_id = admins.user_id 
-                and manual_attendance.institute_id = user_institutes.institute_id 
-                and manual_attendance.date = attendance.event_date 
-                and manual_attendance.status = '1' 
+            
                 
             where attendance.event_type = :event_type 
             ";
