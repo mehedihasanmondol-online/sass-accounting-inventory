@@ -140,10 +140,11 @@ class StaffMonitorReport
                 left join tags as designation_tag on designation_tag.id = admins.designation 
                 left join profiles on profiles.user_id = admins.user_id 
                 
-                where attendance.event_type in($check_event_types) 
+                where attendance.event_type in($check_event_types) and admins.active = :active
                 ";
 
         $sql_data = array(
+            ":active" => 1
         );
 
         if ($this->designation_id){
