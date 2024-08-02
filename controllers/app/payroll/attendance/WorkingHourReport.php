@@ -80,12 +80,26 @@ class WorkingHourReport
             
             
                 
-            where attendance.event_type = :event_type 
+            where 
             ";
 
         $sql_data = array(
-            ":event_type" => "present",
         );
+
+        if ($this->template == "salary"){
+            $join_event_types = $this->assistant->crud->sql_in_maker(
+                array_merge(
+                    array("present"),
+                    (new CalendarEvent())->actionable_event_types
+                )
+            );
+            $sql .= " attendance.event_type in($join_event_types)  ";
+        }
+        else{
+            $sql .= " attendance.event_type = :event_type  ";
+            $sql_data[':event_type'] = "present";
+        }
+
         if ($this->member_id){
             $sql .= " and profiles.member_id like :member_id";
             $sql_data[':member_id'] = "%".$this->member_id."%";
@@ -139,7 +153,7 @@ class WorkingHourReport
             $sql_data[':attr_user_id'] = $user_id;
         }
 
-        $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
+        $sql .= " group by attendance.event_date,attendance.user_id,attendance.event_type order by attendance.time desc ";
 
         return $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
 
@@ -264,15 +278,30 @@ class WorkingHourReport
             }
 
 
+
             if ($this->template == "summary" or $this->template == "salary"){
                 $sql = "left join admins on attendance.user_id = admins.user_id 
            
-                where attendance.event_type = :event_type 
+                where 
                 ";
 
+
                 $sql_data = array(
-                    ":event_type" => "present",
                 );
+
+                if ($this->template == "salary"){
+                    $join_event_types = $this->assistant->crud->sql_in_maker(
+                        array_merge(
+                            array("present"),
+                            (new CalendarEvent())->actionable_event_types
+                        )
+                    );
+                    $sql .= " attendance.event_type in($join_event_types)  ";
+                }
+                else{
+                    $sql .= " attendance.event_type = :event_type  ";
+                    $sql_data[':event_type'] = "present";
+                }
 
                 if ($this->designation_id){
                     $sql .= " and admins.designation = :designation";
@@ -363,10 +392,10 @@ class WorkingHourReport
                             $salary_report = 1;
                             try{
 
-                                // if only present days salary
+                                // if only present,holiday,leave,training,tour days salary
                                 $date_difference = count($logs);
                                 $monthly_salary = 0;
-                                if ($date_difference >= 28){
+                                if ($date_difference >= 25){
                                     $monthly_salary = 1;
                                 }
 
