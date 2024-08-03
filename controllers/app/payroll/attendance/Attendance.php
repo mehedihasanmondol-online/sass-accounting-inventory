@@ -1117,6 +1117,15 @@ class Attendance
             ":event_type" => $event_type,
         ));
     }
+    public function delete_attendance_by_for_manual($user_id,$entry_date,$event_types){
+        $join_types = $this->assistant->crud->sql_in_maker($event_types);
+        return $this->assistant->crud->deleter("attendance","where attendance.user_id = :user_id and  attendance.event_date = :date and attendance.event_type in($join_types) "
+        ,array(
+            ":user_id" => $user_id,
+            ":date" => $entry_date
+        ));
+    }
+
 
 
     public function delete_absent_attendance($user_id,$shift_id,$entry_date){

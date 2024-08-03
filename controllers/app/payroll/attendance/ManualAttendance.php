@@ -302,13 +302,18 @@ class ManualAttendance
                     $in_time = "";
                     if ($_REQUEST['in_time'][$index]){
                         $in_time = date("H:i", strtotime($_REQUEST['in_time'][$index])).":00";
-
                     }
+//                    else{
+//                        (new Attendance($this->assistant->crud->connection))->delete_attendance_by_event_type($user_id,$user['shift_id'],$this->date,"present");
+//                    }
                     $out_time = "";
                     if ($_REQUEST['out_time'][$index]){
                         $out_time = date("H:i", strtotime($_REQUEST['out_time'][$index])).":00";
-
                     }
+//                    else{
+//                        echo 'dkfdkdf';
+//                        (new Attendance($this->assistant->crud->connection))->delete_attendance_by_event_type($user_id,$user['shift_id'],$this->date,"exit");
+//                    }
 
 
                     if ($in_time){
@@ -487,7 +492,7 @@ class ManualAttendance
         }
 
         if (!$filled){
-            throw new Exception("In or Out required");
+//            throw new Exception("In or Out required");
         }
 
         return true;
@@ -500,6 +505,7 @@ class ManualAttendance
         $institute_device->update_properties($this->user_id);
         $logs = array();
 
+
         if ($this->event_in_time){
             $logs[] = array(
                 "user_id" => $institute_device->device_user_id,
@@ -507,12 +513,22 @@ class ManualAttendance
                 "check_time" => $this->date." ".$this->event_in_time
             );
         }
+        if ($this->event_in_time == '00:00:00' or !$this->event_in_time){
+            (new Attendance())->delete_attendance_by_for_manual($this->user_id,$this->date,array("present","late"));
+
+        }
+
         if ($this->event_out_time){
             $logs[] = array(
                 "user_id" => $institute_device->device_user_id,
                 "method" => "manual",
                 "check_time" => $this->date." ".$this->event_out_time
             );
+        }
+
+        if ($this->event_out_time == '00:00:00' or !$this->event_out_time){
+            (new Attendance())->delete_attendance_by_for_manual($this->user_id,$this->date,array("exit","early","late_and_early"));
+
         }
 
         if ($logs){
