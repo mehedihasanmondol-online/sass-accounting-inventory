@@ -173,8 +173,9 @@ class WorkingHourReport
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+            $date_difference = $this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") + 1;
 
-            if ($this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") > 30){
+            if ($date_difference > 31){
                 $debugger->add_message("Date range not allow more than 31 days");
                 return $debugger;
             }
@@ -249,18 +250,10 @@ class WorkingHourReport
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
 
-//            if ($this->template == "summery"){
-//                $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportView());
-//            }
-//            else{
-//                $columns = $this->assistant->crud->columns_by_model(new \App\Attendance\Model\AttendanceWorkingHourReportDetailView());
-//
-//            }
-
-
-            $date_difference = $this->assistant->time->date_difference($this->start_date,$this->end_date,"%a") + 1;
-
-
+            $days_in_this_month = $this->assistant->time->text_date_time(
+                "d",
+                $this->assistant->time->last_date_of_date($this->start_date)." 00:00:00"
+            );
 
             $attendance_instance = new Attendance($this->assistant->crud->connection);
             $total_benefit = 0;
@@ -273,11 +266,9 @@ class WorkingHourReport
             $total_basic_salary = 0;
             $total_over_time_salary = 0;
 
-            if ($date_difference > 31 and  $this->template == "salary"){
-                throw new Exception("Salary not allow upto 31 days at a time!");
+            if ($date_difference > $days_in_this_month and  $this->template == "salary"){
+                throw new Exception("Salary not allow upto $days_in_this_month days at a time! As per date range.");
             }
-
-
 
             if ($this->template == "summary" or $this->template == "salary"){
                 $sql = "left join admins on attendance.user_id = admins.user_id 
@@ -392,13 +383,8 @@ class WorkingHourReport
                             $salary_report = 1;
                             try{
 
-                                // if only present,holiday,leave,training,tour days salary
-                                $date_difference = count($logs);
-                                $monthly_salary = 0;
-                                if ($date_difference >= 25){
-                                    $monthly_salary = 1;
-                                }
-
+                                $total_working_days = count($logs);
+                                // only present,holiday,leave,training,tour days salary
                                 $salary_instance = new Salary($this->assistant->crud->connection);
                                 $salary_instance->form_data_collection(array(
                                     "receiver_id" => $user_id
@@ -409,7 +395,7 @@ class WorkingHourReport
                                 if ($pay_structure->assigned){
                                     $salary_instance->service_hour = $pay_structure->service_hour;
 
-                                    $salary_per_day = $pay_structure->basic_amount / 30;
+                                    $salary_per_day = $pay_structure->basic_amount / $days_in_this_month;
 
                                     $over_time = "00:00";
                                     $over_time_pay_off = 0;
@@ -420,8 +406,6 @@ class WorkingHourReport
 
                                         $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
                                         $over_time = $this->assistant->time->decimal_to_time($over_time_pay_off_calculation['total_over_time']);
-//                                $over_time_arrays[] = $over_time;
-
 
                                         $total_over_time_salary += $over_time_pay_off;
 
@@ -429,16 +413,10 @@ class WorkingHourReport
                                     }
 
 
-                                    $basic_salary = 0;
-                                    if ($monthly_salary){
-                                        $basic_salary = $pay_structure->basic_amount;
-                                    }
-                                    else{
-                                        $basic_salary = $date_difference * $salary_per_day;
-                                    }
+                                    $basic_salary = $total_working_days * $salary_per_day;
 
                                     $salary_data = array(
-                                        "working_days" => $date_difference,
+                                        "working_days" => $total_working_days,
                                         "basic" => $basic_salary,
                                         "over_time" => $over_time,
                                         "over_time_amount" => $over_time_pay_off,
