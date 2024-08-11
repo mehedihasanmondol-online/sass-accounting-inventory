@@ -18,6 +18,7 @@ try{
         ,"applications"
         ,"application_users"
         ,"manual_attendance"
+        ,"staff_movement"
 
     );
     foreach ($clear_tables as $table_name){

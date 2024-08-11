@@ -2562,6 +2562,15 @@
             return (new ManualAttendanceReport())->get_report($export)->conclusion();
         }
 
+        function staff_movement_search($export=false){
+            return (new StaffMovementRegister())->get_report($export)->conclusion();
+        }
+        function staff_movement_report($export=false){
+            return (new StaffMovementReport())->get_report($export)->conclusion();
+        }
+
+
+
         function admin_access_report($export=false){
             return (new AdminAccessReport())->get_report($export)->conclusion();
         }

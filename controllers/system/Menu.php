@@ -2214,6 +2214,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 320,
+                "menu_name" => "Staff movement log",
+                "parent_id" => 105,
+                "link" => "staff-movement-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 315,
                 "menu_name" => "Staff monitor report",
                 "parent_id" => 105,
@@ -2382,6 +2397,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 319,
+                "menu_name" => "Staff movement",
+                "parent_id" => 280,
+                "link" => "staff-movement",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 314,
@@ -3207,7 +3237,19 @@ class Menu
 
         }
         if (!$setting_instance->payroll){
-            $exclude_links = ["payroll","shifts","calendar/default/0","payroll/application","pay-structure-templates","devices","salary-report","salary-sheet-report","salary-generate"];
+            $exclude_links = [
+                "payroll"
+                ,"shifts"
+                ,"calendar/default/0"
+                ,"payroll/application"
+                ,"pay-structure-templates"
+                ,"devices"
+                ,"salary-report"
+                ,"salary-sheet-report"
+                ,"salary-generate"
+                ,"attendance"
+                ,"staff-movement"
+            ];
             foreach ($exclude_links as $link){
                 $index = $array_instance->index_number_in_array($list,"link",$link);
                 if (strlen($index)){

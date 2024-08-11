@@ -46,6 +46,12 @@
             return $request_instance->save_and_approve($approve)->conclusion();
         }
 
+        function save_single_staff_movement($approve){
+            $request_instance = new StaffMovement();
+            return $request_instance->save_and_approve($approve)->conclusion();
+        }
+
+
 
 
         function save_item_review(){

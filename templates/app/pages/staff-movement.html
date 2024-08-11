@@ -1,0 +1,191 @@
+<div id="page_content_inner" ng-controller="staff_movement">
+    <h3 class="uk-margin-bottom"> ((page_title))</h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
+
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
+                                <option value="">Branch</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Admin">
+                            <select class="admin-selectize " name="receiver_id">
+                                <option value="">Admin</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Staff type">
+                            <select class="staff-type-selectize" name="staff_type">
+                                <option value="">Staff type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group tag-chooser department-chooser" data-uk-tooltip="" title="Department">
+                                <select name="department" >
+                                    <option value="">Select department</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-3-10 parsley-row">
+                            <div class="uk-input-group tag-chooser designation-chooser" data-uk-tooltip="" title="Designation">
+                                <select name="designation" >
+                                    <option value="">Select designation</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Place">
+                            <select class="area-selectize" name="place">
+                                <option value="">Place</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-10 uk-margin-bottom" data-uk-tooltip="" title="Out/In">
+                            <select class="template-selectize" name="report_type">
+                                <option value="">Out/In</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class=" ">
+                                <label for="joining_date">Date</label>
+                                <input class="md-input" type="text" id="joining_date" name="date" data-uk-datepicker="{format:'YYYY-MM-DD'}" >
+                            </div>
+                        </div>
+
+
+                        <div class="uk-width-medium-2-10">
+                            <button class="md-btn md-btn-primary">Search</button>
+                        </div>
+
+
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch" ng-init="report_content_ready()">
+                <div class="details report-view-table">
+                    <form class="salary-generate-form">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-4-10">
+                                <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="uk-overflow-container ">
+                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped salary-generate-table">
+                                <thead>
+                                <tr>
+                                    <th>Admin</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Place</th>
+                                    <th>Out/In</th>
+                                    <th>Action</th>
+
+
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                <tr class="footer-row total-row uk-display-block" style="margin-bottom:100px">
+
+                                </tr>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </form>
+
+
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+            <div ng-if="!report_switch" class="uk-margin-large-top">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
+<script type="column-selector-template" class="columns-template">
+    {{#each this}}
+    <li style="margin-top: 5px">
+        <input type="checkbox" {{#if status}}checked{{/if}} data-number="{{id}}" id="col_{{id}}" data-md-icheck />
+        <label for="col_{{id}}" class="inline-label">{{name}}</label>
+    </li>
+    {{/each}}
+</script>
+
+
+<script class="row-template" type="row-template">
+    {{#each this}}
+    <tr class="data-row" data-id="{{this.user_id}}">
+        <td>{{name}}<br>
+            <span class="uk-text-small uk-text-muted">{{member_id}} - {{designation}}</span>
+            <input type="hidden" name="movement_id" value="{{id}}"/>
+        </td>
+        <td>
+            <label>Date</label>
+            <input class="md-input" type="text" name="date" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{date}}">
+
+        </td>
+        <td>
+            <label>Time</label>
+            <input class="md-input" type="text" name="time" value="{{time_string}}"  data-uk-timepicker="{format:'12h'}">
+        </td>
+        <td style="min-width: 150px">
+            <div>
+                <select class="area-selectize" name="place" data-default-value="{{place}}">
+                    <option value="">Place</option>
+                </select>
+            </div>
+        </td>
+        <td>
+            <select class="template-selectize" name="status" data-default-value="{{status}}">
+                <option value="">Out/In</option>
+            </select>
+        </td>
+
+
+        <td>
+            <button class="md-btn md-btn-success save-button " type="button">Save</button>
+            {{#if confirm_permission}}
+            <button class="md-btn md-btn-flat-primary save-and-approved-button" type="button">Accept</button>
+            {{/if}}
+
+        </td>
+
+
+    </tr>
+    {{/each}}
+</script>
+
+
+

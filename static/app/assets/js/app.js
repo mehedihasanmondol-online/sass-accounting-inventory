@@ -337,6 +337,8 @@ var urls = {
     download_zkt_middleware:{"url":"/zkt-middleware-download","page":"zkt-middleware-download"},
 
     manual_attendance:{"url":"/attendance/:action?","page":"attendance"},
+    staff_movement:{"url":"/staff-movement/:action?","page":"staff-movement"},
+    staff_movement_report:{"url":"/staff-movement-report/:action?","page":"staff-movement-report"},
 };
 
 
