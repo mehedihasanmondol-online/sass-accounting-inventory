@@ -530,7 +530,7 @@ class Salary
         }
         return $result;
     }
-    public function over_time_calculation($rules,$rule_category,$basic_salary){
+    public function over_time_calculation($rules,$rule_category,$basic_salary,$salary_per_day=0){
         $result = array(
             'bonus_id' => 0,
             'bonus_quantity' => 0,
@@ -588,7 +588,11 @@ class Salary
             }
         }
 
-        $salary_per_hour = ($basic_salary / 30) / 24;
+        $salary_per_hour = ($basic_salary / 30) / $this->service_hour;
+
+        if ($salary_per_day){
+            $salary_per_hour = ($basic_salary / $salary_per_day) / $this->service_hour;
+        }
 
         if ($rule_of_bonus){
             $result['bonus_id'] = $rule_of_bonus['id'];
