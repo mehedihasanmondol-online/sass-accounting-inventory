@@ -355,15 +355,21 @@ class WorkingHourReport
                         $over_times = array();
                         foreach ($logs as $log){
 
-                            if ($log['in_time'] and $log['out_time']){
+                            if ($log['in_time'] and $log['out_time']
+                                and ($log['overtime_enable'] === null or $log['overtime_enable'] == 1)
+
+                            ){
                                 $working_hour_calculation = $attendance_instance->working_hour_calculator($log);
                                 $hours[] = $working_hour_calculation['total_hours'];
 
-                                if ($this->template == 'summary'){
+                                if ($this->template == 'summary' or $this->template == 'salary'){
+
                                     $total_decimal_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
                                     if ($total_decimal_hours and $logs[0]['service_hour'] < $total_decimal_hours){
                                         $over_times[] = $this->assistant->time->decimal_to_time($total_decimal_hours - $logs[0]['service_hour']);
                                     }
+
+
 
 
                                 }
@@ -379,6 +385,7 @@ class WorkingHourReport
                             "over_time_amount" => 0,
                             "salary" => 0
                         );
+//                        $this->assistant->print_array($salary_data['over_time']);
                         if ($this->template == 'salary'){
                             $salary_report = 1;
                             try{
@@ -399,10 +406,17 @@ class WorkingHourReport
 
                                     $over_time = "00:00";
                                     $over_time_pay_off = 0;
+
                                     if ($pay_structure->over_time_pay_off_rule_status) {
                                         // early out pay off
                                         $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
-                                        $over_time_pay_off_calculation = $salary_instance->over_time_calculation($over_time_pay_off_rules, $pay_structure->over_time_pay_off_rule_category, $pay_structure->basic_amount);
+                                        $over_time_pay_off_calculation = $salary_instance->over_time_calculation(
+                                            $over_time_pay_off_rules
+                                            , $pay_structure->over_time_pay_off_rule_category
+                                            , $pay_structure->basic_amount
+                                            , $salary_per_day
+                                            , $this->assistant->time->time_to_decimal($salary_data['over_time'])
+                                        );
 
                                         $over_time_pay_off = $over_time_pay_off_calculation['bonus_amount'];
                                         $over_time = $this->assistant->time->decimal_to_time($over_time_pay_off_calculation['total_over_time']);
@@ -417,10 +431,10 @@ class WorkingHourReport
 
                                     $salary_data = array(
                                         "working_days" => $total_working_days,
-                                        "basic" => $basic_salary,
+                                        "basic" => $this->assistant->number->amount($basic_salary),
                                         "over_time" => $over_time,
-                                        "over_time_amount" => $over_time_pay_off,
-                                        "salary" => $basic_salary + $over_time_pay_off
+                                        "over_time_amount" => $this->assistant->number->amount($over_time_pay_off),
+                                        "salary" => $this->assistant->number->amount($basic_salary + $over_time_pay_off)
                                     );
 
 
@@ -457,6 +471,7 @@ class WorkingHourReport
                 $debugger->data = array_values($data);
             }
              else{
+
                  $query_rows = $this->get_query_rows();
                  //                $this->assistant->print_array($query_rows);
                  foreach ($query_rows as $index => $query_row){
@@ -500,8 +515,11 @@ class WorkingHourReport
                              $decimal_total_hours = $this->assistant->time->time_to_decimal($query_rows[$index]['total_hours']);
 
                              if ($query_rows[$index]['service_hour'] and $query_rows[$index]['service_hour'] < $decimal_total_hours){
-                                 $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
-                                 $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
+                                 if ($query_row['overtime_enable'] === null or $query_row['overtime_enable'] == 1){
+                                    $breaks_string[] = "O(".$this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']).")";
+                                    $over_time_arrays[] = $this->assistant->time->decimal_to_time($decimal_total_hours - $query_rows[$index]['service_hour']);
+
+                                 }
 
                              }
                          }
@@ -530,9 +548,9 @@ class WorkingHourReport
 
 //            $this->assistant->print_array($hours_array);
 //            $this->assistant->print_array($this->assistant->time->hours_calculator($hours_array));
-            $debugger->add_property('total_basic_salary',$total_basic_salary);
-            $debugger->add_property('total_over_time_salary',$total_over_time_salary);
-            $debugger->add_property('total_salary',$total_basic_salary + $total_over_time_salary);
+            $debugger->add_property('total_basic_salary',$this->assistant->number->amount($total_basic_salary));
+            $debugger->add_property('total_over_time_salary',$this->assistant->number->amount($total_over_time_salary));
+            $debugger->add_property('total_salary',$this->assistant->number->amount($total_basic_salary + $total_over_time_salary));
             $debugger->add_property('summery_view',$summery_view);
             $debugger->add_property('salary_report',$salary_report);
             $debugger->add_property('total_benefit',$total_benefit);

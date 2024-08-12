@@ -150,6 +150,19 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
     public $manual_available = "0 as manual_available";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
     public $out_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'exit' limit 1 ) as out_time";
+    public $overtime_enable = "(
+        select overtime from staff_movement 
+        where 
+            staff_movement.user_id = attendance.user_id 
+            
+            and attendance.event_date >= date(start_date_time) 
+            and attendance.event_date <= date(end_date_time)
+            
+            and staff_movement.status = 'In' 
+            
+            limit 1 
+        ) as overtime_enable";
+
      public $breaks = "
      (
      select

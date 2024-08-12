@@ -530,7 +530,7 @@ class Salary
         }
         return $result;
     }
-    public function over_time_calculation($rules,$rule_category,$basic_salary,$salary_per_day=0){
+    public function over_time_calculation($rules,$rule_category,$basic_salary,$salary_per_day=0,$total_decimal_hours=''){
         $result = array(
             'bonus_id' => 0,
             'bonus_quantity' => 0,
@@ -542,33 +542,38 @@ class Salary
         /// bonus calculation
         $rule_of_bonus = array();
 
-        $over_times = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
-            "start_date" => $this->start_date,
-            "end_date" => $this->end_date,
-            "event_type" => "present",
-            "user_id" => $this->receiver_id,
-            "break_time" => 1,
-        ));
-
-
-
-
-        $attendance_instance = new Attendance($this->assistant->crud->connection);
         $total_over_time = 0;
-        foreach ($over_times as $over_time){
-            if ($over_time['in_time'] and $over_time['out_time']){
-                $working_hour_calculation = $attendance_instance->working_hour_calculator($over_time);
-                $decimal_total_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
+
+        if (!strlen($total_decimal_hours)){
+            $over_times = (new Attendance($this->assistant->crud->connection))->get_attendance_data(array(
+                "start_date" => $this->start_date,
+                "end_date" => $this->end_date,
+                "event_type" => "present",
+                "user_id" => $this->receiver_id,
+                "break_time" => 1,
+            ));
+
+            $attendance_instance = new Attendance($this->assistant->crud->connection);
+
+            foreach ($over_times as $over_time){
+                if ($over_time['in_time'] and $over_time['out_time']){
+                    $working_hour_calculation = $attendance_instance->working_hour_calculator($over_time);
+                    $decimal_total_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
 
 
-                if ($this->service_hour < $decimal_total_hours){
-                    $over_time_hour = $decimal_total_hours - $this->service_hour;
-                    if ($over_time_hour > 0){
-                        $total_over_time += $over_time_hour;
+                    if ($this->service_hour < $decimal_total_hours){
+                        $over_time_hour = $decimal_total_hours - $this->service_hour;
+                        if ($over_time_hour > 0){
+                            $total_over_time += $over_time_hour;
+                        }
                     }
                 }
             }
         }
+        else{
+            $total_over_time = $total_decimal_hours;
+        }
+
 
         $result['total_over_time'] = $total_over_time;
 
@@ -591,7 +596,7 @@ class Salary
         $salary_per_hour = ($basic_salary / 30) / $this->service_hour;
 
         if ($salary_per_day){
-            $salary_per_hour = ($basic_salary / $salary_per_day) / $this->service_hour;
+            $salary_per_hour = $salary_per_day / $this->service_hour;
         }
 
         if ($rule_of_bonus){
