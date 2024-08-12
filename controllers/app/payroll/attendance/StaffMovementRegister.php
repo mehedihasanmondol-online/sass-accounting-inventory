@@ -261,6 +261,13 @@ class StaffMovementRegister
                 
 
                 $debugger->data[$index]['date'] = $this->date ? $this->date : $current_date;
+                if ($item['status'] == "Out"){
+                    $debugger->data[$index]['date'] = $this->assistant->time->text_date_time("Y-m-d",$item['start_date_time']);
+                }
+                elseif ($item['status'] == "In"){
+                    $debugger->data[$index]['date'] = $this->assistant->time->text_date_time("Y-m-d",$item['end_date_time']);
+                }
+
                 $debugger->data[$index]['confirm_permission'] = $confirm_permission;
 
                 if ($item['time'] == "00:00:00"){

@@ -146,7 +146,8 @@ class StaffMovement
                     $debugger_instance->add_message("Out entry required first!");
                     return $debugger_instance;
                 }
-                else{
+
+                elseif($this->status == "Out"){
                     $record = $this->is_exist($this->institute_id,$this->user_id,$this->date);
                     $this->id = $record['id'] ?? '';
                 }
