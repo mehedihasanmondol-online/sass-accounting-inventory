@@ -20,6 +20,7 @@ trait StaffMovementTrait{
     public $status = "";
     public $active = "";
     public $place = "";
+    public $rest_date = "";
 }
 
 class StaffMovement{
@@ -51,6 +52,7 @@ class StaffMovementView extends StaffMovement {
         $this->overtime = "staff_movement.overtime";
         $this->status = "staff_movement.status";
         $this->active = "staff_movement.active";
+        $this->rest_date = "staff_movement.rest_date";
 
     }
 }
@@ -83,6 +85,7 @@ class StaffMovementRegisterView extends  StaffMovementView{
         $this->institute_id = "user_institutes.institute_id";
         $this->place = "staff_movement.place";
         $this->status = "staff_movement.status";
+        $this->rest_date = "staff_movement.rest_date";
 
     }
 }
@@ -102,6 +105,7 @@ class StaffMovementReportView extends  StaffMovementView{
         $this->end_date_time = "staff_movement.end_date_time";
         $this->place = "staff_movement.place";
         $this->status = "staff_movement.status";
+        $this->rest_date = "staff_movement.rest_date";
 
     }
 }

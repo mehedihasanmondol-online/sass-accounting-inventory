@@ -9,7 +9,7 @@
 class CalendarEvent
 {
 
-    public $actionable_event_types = array("holiday","leave_application","tour_application","training_application");
+    public $actionable_event_types = array("holiday","leave_application","tour_application","training_application","rest_date");
 
     public $event_types = array(
         array(
@@ -19,6 +19,14 @@ class CalendarEvent
             "calendar" => 1,
             "short_name" => "H"
         ),
+        array(
+            "name" => "Rest date",
+            "label" => "rest_date",
+            "color" => "#b3136a",
+            "calendar" => 0,
+            "short_name" => "R"
+        ),
+
         array(
             "name" => "Leave",
             "label" => "leave_application",

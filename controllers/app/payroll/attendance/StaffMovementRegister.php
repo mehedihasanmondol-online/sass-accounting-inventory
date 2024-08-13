@@ -274,6 +274,10 @@ class StaffMovementRegister
                     $debugger->data[$index]['time_string'] = $current_time;
                 }
 
+                if ($item['rest_date'] and $item['rest_date'] == "0000-00-00"){
+                    $debugger->data[$index]['rest_date'] = "";
+                }
+
 
             }
 

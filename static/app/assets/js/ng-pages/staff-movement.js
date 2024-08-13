@@ -46,6 +46,7 @@ app.register.controller("staff_movement",['$scope','$http','$rootScope','service
                                             movement_id:$(e.target).closest("tr").find("input[name='movement_id']").val() || '',
                                             time:$(e.target).closest("tr").find("input[name='time']").val() || '',
                                             date:$(e.target).closest("tr").find("input[name='date']").val() || '',
+                                            rest_date:$(e.target).closest("tr").find("input[name='rest_date']").val() || '',
                                             place:$(e.target).closest("tr").find("select[name='place']").val() || '',
                                             status:$(e.target).closest("tr").find("select[name='status']").val() || '',
 

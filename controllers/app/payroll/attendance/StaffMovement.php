@@ -17,6 +17,8 @@ class StaffMovement
     public $assigned = 0;
     public $time = "";
     public $date = "";
+    public $before_rest_date = "";
+    public $rest_date_calender_label = "rest_date";
 
     public function __construct($connection = null)
     {
@@ -85,6 +87,7 @@ class StaffMovement
 
         return true;
     }
+
     public function save_and_apporve_form_data_collection(){
 
         $this->form_data_collection();
@@ -93,10 +96,16 @@ class StaffMovement
         $this->place = $_REQUEST['place'] ?? $this->place;
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->id = $_REQUEST['movement_id'] ?? $this->id;
+        $this->rest_date = $_REQUEST['rest_date'] ?? $this->rest_date;
 
         $this->overtime = 1;
 
+        $record = $this->is_exist($this->institute_id,$this->user_id,$this->date);
+
+        $this->before_rest_date = $record['rest_date'] ?? '';
+
         if ($this->status == "In"){
+
 
             $designation = (new Admin($this->assistant->crud->connection))->get_designation($this->user_id);
 
@@ -122,6 +131,70 @@ class StaffMovement
         ));
 
     }
+
+    public function set_rest()
+    {
+        $debugger = new Debugger();
+        try {
+            $attendance = new Attendance($this->assistant->crud->connection);
+            $calendar_instance = new Calendar($this->assistant->crud->connection);
+            $calendar_instance->reference_id = "rest_date_".$this->user_id;
+            $calendar_instance->clear_events($calendar_instance->reference_id);
+
+            $user_institute = new UserInstitute($this->assistant->crud->connection);
+            $user_institute->update_properties($this->user_id);
+
+
+            $attendance->delete_attendance_by_reference(
+                $this->user_id
+                ,$user_institute->shift_id
+                ,$this->before_rest_date
+                ,$calendar_instance->reference_id
+            );
+
+            if ($this->rest_date and $this->status == "In"){
+
+                $event_type = (new CalendarEvent())->event_info($this->rest_date_calender_label);
+
+                $calendar_instance->source_id = $this->user_id;
+                $calendar_instance->time = $this->assistant->time->current_time_stamp();
+                $calendar_instance->auto_generated = 0 ;
+                $calendar_instance->title = $event_type['name'] ;
+                $calendar_instance->color = $event_type['color'] ;
+                $calendar_instance->type = "admin";
+                $calendar_instance->event_type = $this->rest_date_calender_label;
+                $calendar_instance->start_time = $this->rest_date." 01:01:10";
+                $calendar_instance->end_time = $calendar_instance->start_time;
+
+                $calendar_instance->create();
+
+
+                if ($user_institute->assigned){
+                    $attendance->shift_id = $user_institute->shift_id;
+                    $attendance->user_id = $this->user_id;
+                    $attendance->entry_date = $this->rest_date;
+                    $attendance->event_date = $this->rest_date;
+                    $attendance->event_type = $this->rest_date_calender_label;
+                    $attendance->time = $this->assistant->time->current_time_stamp();
+                    $attendance->reference = $calendar_instance->reference_id;
+                    $attendance->institute_id = $user_institute->institute_id;
+                    $attendance->assign();
+
+                }
+            }
+
+            $debugger->status = 1;
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+
+    }
+
+
     public function save_and_approve($approve=0){
         $debugger_instance = new Debugger();
         try{
@@ -161,7 +234,8 @@ class StaffMovement
                             "end_date_time" => $this->end_date_time,
                             "overtime" => $this->overtime,
                             "status" => $this->status,
-                            "active" => 0
+                            "active" => 0,
+                            "rest_date" => $this->rest_date,
                         ));
                     }
                     else{
@@ -170,7 +244,8 @@ class StaffMovement
                             "overtime" => $this->overtime,
                             "status" => $this->status,
                             "place" => $this->place,
-                            "active" => 0
+                            "active" => 0,
+                            "rest_date" => $this->rest_date,
                         ));
                     }
 
@@ -182,7 +257,11 @@ class StaffMovement
 
 
                 if ($approve){
-                    $this->approve();;
+                    $this->approve();
+                    $rest = $this->set_rest();
+                    if (!$rest->status){
+                        $debugger_instance->merge_issues_from_other($rest);
+                    }
                 }
 
                 if (!$debugger_instance->issue_found()){
