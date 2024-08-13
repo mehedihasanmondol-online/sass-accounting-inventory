@@ -94,14 +94,15 @@ class StaffMovement
         $this->status = $_REQUEST['status'] ?? $this->status;
         $this->id = $_REQUEST['movement_id'] ?? $this->id;
 
+        $this->overtime = 1;
 
         if ($this->status == "In"){
 
             $designation = (new Admin($this->assistant->crud->connection))->get_designation($this->user_id);
 
             $this->end_date_time = $this->date." ".$this->time;
-            if (strtolower($designation) == "delivery man" and $this->place == 'Near dhaka'){
-                $this->overtime = 1;
+            if (strtolower($designation) == "delivery man" and $this->place == 'Outside dhaka'){
+                $this->overtime = 0;
             }
         }
         else{

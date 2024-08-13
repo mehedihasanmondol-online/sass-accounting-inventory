@@ -356,13 +356,15 @@ class WorkingHourReport
                         foreach ($logs as $log){
 
                             if ($log['in_time'] and $log['out_time']
-                                and ($log['overtime_enable'] === null or $log['overtime_enable'] == 1)
-
                             ){
                                 $working_hour_calculation = $attendance_instance->working_hour_calculator($log);
                                 $hours[] = $working_hour_calculation['total_hours'];
 
-                                if ($this->template == 'summary' or $this->template == 'salary'){
+                                if (
+                                    ($this->template == 'summary' or $this->template == 'salary')
+
+                                    and ($log['overtime_enable'] === null or $log['overtime_enable'] == 1)
+                                ){
 
                                     $total_decimal_hours = $this->assistant->time->time_to_decimal($working_hour_calculation['total_hours']);
                                     if ($total_decimal_hours and $logs[0]['service_hour'] < $total_decimal_hours){
@@ -407,7 +409,9 @@ class WorkingHourReport
                                     $over_time = "00:00";
                                     $over_time_pay_off = 0;
 
-                                    if ($pay_structure->over_time_pay_off_rule_status) {
+                                    if ($pay_structure->over_time_pay_off_rule_status
+                                        and $this->assistant->time->time_to_decimal($salary_data['over_time']) > 0
+                                    ) {
                                         // early out pay off
                                         $over_time_pay_off_rules = (new OverTimePayOffRule($this->assistant->crud->connection))->get_promotion_rules($salary_instance->pay_structure_id);
                                         $over_time_pay_off_calculation = $salary_instance->over_time_calculation(
