@@ -76,7 +76,6 @@ class WorkingHourReport
         $sql = "left join admins on attendance.user_id = admins.user_id 
             left join tags as designation_tag on designation_tag.id = admins.designation 
             left join profiles on profiles.user_id = admins.user_id 
-            left join pay_structure_templates on pay_structure_templates.id = admins.pay_structure_template_id or pay_structure_templates.designation = admins.designation 
             
             
                 

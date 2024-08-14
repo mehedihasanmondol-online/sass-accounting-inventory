@@ -145,7 +145,17 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
     public $member_id = "profiles.member_id";
-    public $service_hour = "pay_structure_templates.service_hour";
+    public $service_hour = "
+        case 
+            when admins.pay_structure_template_id is null 
+                then 
+                (select service_hour from pay_structure_templates where pay_structure_templates.designation = admins.designation limit 1)
+                else
+                (select service_hour from pay_structure_templates where pay_structure_templates.id = admins.pay_structure_template_id limit 1)
+        end
+        as service_hour 
+        
+    ";
     public $designation = "designation_tag.tag as designation";
     public $manual_available = "0 as manual_available";
     public $in_time = "(select time from attendance as s_att where s_att.user_id = attendance.user_id and s_att.event_date = attendance.event_date and s_att.event_type = 'present' limit 1 ) as in_time";
