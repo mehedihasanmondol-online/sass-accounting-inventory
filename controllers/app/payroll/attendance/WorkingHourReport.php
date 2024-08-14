@@ -678,17 +678,6 @@ class WorkingHourReport
 
                     $excel_rows[] = array("simple_row" => '');
 
-
-                    $debugger->add_property('total_basic_salary',$this->assistant->number->amount($total_basic_salary));
-                    $debugger->add_property('total_over_time_salary',$this->assistant->number->amount($total_over_time_salary));
-                    $debugger->add_property('total_salary',$this->assistant->number->amount($total_basic_salary + $total_over_time_salary));
-                    $debugger->add_property('summery_view',$summery_view);
-                    $debugger->add_property('salary_report',$salary_report);
-                    $debugger->add_property('total_benefit',$total_benefit);
-                    $debugger->add_property('total_working_hour',$this->assistant->time->hours_calculator($hours_array));
-                    $debugger->add_property('total_over_time',$this->assistant->time->hours_calculator($over_time_arrays));
-
-
                     $total_labels = array(
                         "total_basic_salary"
                         ,"total_over_time_salary"
