@@ -353,7 +353,23 @@ class WorkingHourReport
                     if ($logs){
                         $hours = array();
                         $over_times = array();
-                        foreach ($logs as $log){
+                        foreach ($logs as $li_index => $log){
+
+                            /// set default structure
+                            $logs[$li_index] = array_merge(
+                                $log,
+                                array(
+                                    "basic" => 0,
+                                    "working_days" => 0,
+                                    "over_time" => 0,
+                                    "over_time_amount" => 0,
+                                    "total_hours" => 0,
+                                    "extra_benefit" => 0,
+                                    "break_string" => 0,
+                                    "salary" => 0
+                                )
+                            );
+                            $log = $logs[$li_index];
 
                             if ($log['in_time'] and $log['out_time']
                             ){
@@ -479,6 +495,24 @@ class WorkingHourReport
                  $query_rows = $this->get_query_rows();
                  //                $this->assistant->print_array($query_rows);
                  foreach ($query_rows as $index => $query_row){
+
+                     /// set default structure
+                     $query_rows[$index] = array_merge(
+                         $query_row,
+                         array(
+                             "basic" => 0,
+                             "working_days" => 0,
+                             "over_time" => 0,
+                             "over_time_amount" => '',
+                             "total_hours" => 0,
+                             "extra_benefit" => 0,
+                             "break_string" => '',
+                             "salary" => 0
+                         )
+                     );
+
+                     $query_row = $query_rows[$index];
+
 
                      if ($query_row['in_time'] and $query_row['out_time']){
  //                        $this->assistant->print_array($query_row);

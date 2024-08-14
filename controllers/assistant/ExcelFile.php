@@ -54,9 +54,17 @@ class ExcelFile
 
                         foreach ($group_rows as $column){
                             $column_data = [];
-                            foreach ($column as $key => $value){
-                                $column_data[] = $value;
+
+                            foreach ($first_row as $key => $value){
+
+                                if (gettype($column[$key]) == 'array'){
+                                    $column_data[] = json_encode($column[$key]);
+                                }
+                                else{
+                                    $column_data[] = $column[$key];
+                                }
                             }
+
                             $onesheet->addRow($column_data);
                         }
                     }
