@@ -206,7 +206,7 @@ class LogReport
                 $sql_data[':user_id'] = $this->receiver_id;
             }
 
-//            $sql .= "  order by attendance.time desc ";
+            $sql .= "  order by attendance_logs.time desc ";
 
 
             $debugger->data = $this->assistant->crud->retriever("attendance_logs",$columns,$sql,$sql_data,true);
