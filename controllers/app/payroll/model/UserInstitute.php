@@ -51,6 +51,7 @@ class UserInstituteView extends UserInstitute {
 
 class UserInstituteProfileView extends UserInstitute {
     public $name = "profiles.name";
+    public $member_id = "profiles.member_id";
     public function __construct()
     {
        $this->user_id = "user_institutes.user_id";

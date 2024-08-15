@@ -269,7 +269,7 @@ class Attendance
 //            break;
 
             $row = array(
-                "name" => $user['name'],
+                "name" => $user['name']." <br>".$user['member_id'],
 //                "institute_name" => $institute_instance->name,
             );
             $user_all_event_symbols = array();
