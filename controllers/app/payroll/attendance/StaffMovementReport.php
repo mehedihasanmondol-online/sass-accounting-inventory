@@ -225,11 +225,22 @@ class StaffMovementReport
 
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['date_time_string'] = $this->assistant->time->text_date_time("",$item['start_date_time']);
+                $debugger->data[$index]['end_date_time_string'] = "";
+                $debugger->data[$index]['rest_date_string'] = "";
+                if($item['rest_date'] != "0000-00-00"){
+                    $debugger->data[$index]['rest_date_string'] = $this->assistant->time->text_date_time("j M, Y",$item['rest_date']);
 
+                }
+                
                 $debugger->data[$index]['trip_status'] = array(
                     "In" => "Complete",
                     "Out" => "Incomplete"
-                )[$item['status']];
+                    )[$item['status']];
+                    
+                if($debugger->data[$index]['trip_status'] == "Complete"){
+                    $debugger->data[$index]['end_date_time_string'] = $this->assistant->time->text_date_time("",$item['end_date_time']);
+                        
+                }
 
             }
 
