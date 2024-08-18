@@ -147,7 +147,7 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
     public $member_id = "profiles.member_id";
     public $service_hour = "
         case 
-            when admins.pay_structure_template_id is null 
+            when admins.pay_structure_template_id = 0  
                 then 
                 (select service_hour from pay_structure_templates where pay_structure_templates.designation = admins.designation limit 1)
                 else
