@@ -152,10 +152,12 @@ class StaffMovementRegister
                 and staff_movement.institute_id = user_institutes.institute_id 
                 
             where user_institutes.institute_id = :institute_id 
+            and admins.active = :active
             ";
 
             $sql_data = array(
-                ":institute_id" => $this->branch_id
+                ":institute_id" => $this->branch_id,
+                ":active" => 1
             );
 
             if ($this->designation_id){

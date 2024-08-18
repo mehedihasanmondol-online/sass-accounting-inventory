@@ -146,12 +146,14 @@ class ManualAttendanceReport
                 and manual_attendance.date = :date
                 and manual_attendance.device_sn = :device_sn 
             where user_institutes.institute_id = :institute_id 
+            and admins.active = :active
             ";
 
             $sql_data = array(
                 ":institute_id" => $this->branch_id,
                 ":date" => $this->date,
                 ":device_sn" => $this->device_sn,
+                ":active" => 1,
             );
 
             if ($this->designation_id){
