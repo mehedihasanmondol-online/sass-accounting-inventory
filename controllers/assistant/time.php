@@ -167,9 +167,13 @@ class Time
 
     function get_current_years_weeks_data(){
         $weeks = array();
+
         $currentYear = date('Y'); // Get the current year
-        $startDate = new DateTime("$currentYear-01-01"); // Start from the beginning of the year
-        $endDate = new DateTime("$currentYear-12-31"); // End at the last day of the year
+   
+        $startDate = new DateTime($this->getFirstSundayOfYear($currentYear)); // Start from the beginning of the year
+        $endDate = new DateTime($this->getLastSaturdayOfYear($currentYear)); // End at the last day of the year
+
+
 
         $weekNumber = 1;
 
@@ -190,6 +194,51 @@ class Time
         return $weeks;
     }
 
+    function getFirstSundayOfYear($year) {
+        // Start from January 1st of the given year
+        $date = strtotime("$year-01-01");
+    
+        // Check if January 1st is a Sunday
+        if (date('w', $date) == 0) {
+            return date("Y-m-d",$date);
+        }
+    
+        // If not, find the previous Sunday by subtracting the day of the week from the date
+        $daysToSubtract = date('w', $date);
+        $firstSunday = strtotime("-$daysToSubtract days", $date);
+    
+        // Check if the first Sunday falls in the previous year
+        if (date('Y', $firstSunday) < $year) {
+            return date("Y-m-d",$firstSunday);
+        }
+    
+        // Otherwise, return the calculated Sunday
+        return date("Y-m-d",$firstSunday);
+    }
+
+    function getLastSaturdayOfYear($year) {
+        // Start from December 31st of the given year
+        $date = strtotime("$year-12-31");
+    
+        // Check if December 31st is a Saturday
+        if (date('w', $date) == 6) {
+            return date("Y-m-d",$date);
+        }
+    
+        // If not, find the previous Saturday by subtracting days from the date
+        $daysToSubtract = (date('w', $date) + 1) % 7; // Calculate days to last Saturday
+        $lastSaturday = strtotime("-$daysToSubtract days", $date);
+    
+        // Check if the last Saturday falls in the next year
+        if (date('Y', $lastSaturday) > $year) {
+            return date("Y-m-d",$lastSaturday);
+        }
+    
+        // Otherwise, return the calculated Saturday
+        return date("Y-m-d",$lastSaturday);
+    }
+
+    
     function hour_difference($in_time,$out_time){
         $total_hours = 0;
         $total_minutes = 0;
