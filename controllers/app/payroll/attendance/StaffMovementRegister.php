@@ -141,6 +141,10 @@ class StaffMovementRegister
             $debugger->add_property('print_time',$footer_text);
 //            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
+            $current_time = date("h:i A");
+            $current_date = date("Y-m-d");
+
+
             $columns = $this->assistant->crud->columns_by_model(new \App\StaffMovement\Model\StaffMovementRegisterView());
             $sql = "
             left join tags as designation_tag on designation_tag.id = admins.designation 
@@ -150,6 +154,9 @@ class StaffMovementRegister
              left join staff_movement on 
                 staff_movement.user_id = admins.user_id 
                 and staff_movement.institute_id = user_institutes.institute_id 
+
+                and :expect_date >= date(start_date_time) 
+                and :expect_date <= date(end_date_time)
                 
             where user_institutes.institute_id = :institute_id 
             and admins.active = :active
@@ -157,6 +164,7 @@ class StaffMovementRegister
 
             $sql_data = array(
                 ":institute_id" => $this->branch_id,
+                ":expect_date" => $this->date ? $this->date : $current_date,
                 ":active" => 1
             );
 
@@ -182,15 +190,16 @@ class StaffMovementRegister
                 $sql .= " and staff_movement.place = :place";
                 $sql_data[':place'] = $this->place;
             }
-            if ($this->date and $this->report_type == "In"){
-                $sql .= " and date(staff_movement.end_date_time) = :date";
-                $sql_data[':date'] = $this->date;
-            }
-            elseif ($this->date and $this->report_type == "Out"){
-                $sql .= " and date(staff_movement.start_date_time) = :date";
-                $sql_data[':date'] = $this->date;
-            }
-            elseif ($this->date){
+            // if ($this->date and $this->report_type == "In"){
+            //     $sql .= " and date(staff_movement.end_date_time) = :date";
+            //     $sql_data[':date'] = $this->date;
+            // }
+            // elseif ($this->date and $this->report_type == "Out"){
+            //     $sql .= " and date(staff_movement.start_date_time) = :date";
+            //     $sql_data[':date'] = $this->date;
+            // }
+
+            if ($this->date){
                 $sql .= " 
                     and :date >= date(start_date_time) 
                     and :date <= date(end_date_time)";
@@ -230,8 +239,7 @@ class StaffMovementRegister
 
             $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
 
-            $current_time = date("h:i A");
-            $current_date = date("Y-m-d");
+            
 
             $confirm_permission = (new ManualAttendanceRequest())->attendance_confirm_permission()->data;
 

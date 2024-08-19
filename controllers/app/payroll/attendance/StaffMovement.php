@@ -45,6 +45,22 @@ class StaffMovement
 
     }
 
+    
+    public function have_pending($institute_id,$user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\StaffMovement\Model\StaffMovementView());
+        $sql = " where 
+        institute_id = :institute_id 
+        and user_id = :user_id  
+        ";
+        $data = array(
+            ":institute_id" => $institute_id,
+            ":user_id" => $user_id,
+        );
+        return $this->assistant->crud->retriever("staff_movement",$columns,$sql,$data);
+
+    }
+
+
 
 
     public function create(){
@@ -244,6 +260,7 @@ class StaffMovement
                     else{
                         $this->update_fields($this->id,array(
                             "start_date_time" => $this->start_date_time,
+                            "end_date_time" => $this->start_date_time,
                             "overtime" => $this->overtime,
                             "status" => $this->status,
                             "place" => $this->place,
@@ -254,6 +271,10 @@ class StaffMovement
 
                 }
                 else{
+                    if($pending = $this->have_pending($this->institute_id,$this->user_id)){
+                        $debugger_instance->add_message("Pending movement exist at ".$this->assistant->time->text_date_time("",$pending['start_date_time']));
+                        return $debugger_instance;
+                    }
                     $this->end_date_time = $this->start_date_time;
                     $this->create();
                 }
