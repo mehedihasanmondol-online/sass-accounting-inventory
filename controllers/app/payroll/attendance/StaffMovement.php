@@ -51,10 +51,12 @@ class StaffMovement
         $sql = " where 
         institute_id = :institute_id 
         and user_id = :user_id  
+        and status = :status
         ";
         $data = array(
             ":institute_id" => $institute_id,
             ":user_id" => $user_id,
+            ":status" => "Out",
         );
         return $this->assistant->crud->retriever("staff_movement",$columns,$sql,$data);
 
