@@ -221,10 +221,13 @@ class StaffMovement
                     return $debugger_instance;
                 }
 
-                elseif($this->status == "Out"){
+                elseif($this->status == "Out" and !$this->id){
                     $record = $this->is_exist($this->institute_id,$this->user_id,$this->date);
                     $this->id = $record['id'] ?? '';
                 }
+                
+            
+
 
 //                $this->assistant->print_array($this->id);
 
