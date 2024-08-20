@@ -199,7 +199,7 @@
 
         {{# each columns}}
         <td style="min-width: 100px;" class="{{is_editable ../this day}}">
-            <select class="shift-selectize" name="{{../user_id}}_week_day_{{day}}" {{#if ../plan_generated}} data-default-value="{{get_shift ../this day}}" {{/if}}>
+            <select class="shift-selectize" name="{{../user_id}}_week_day_{{day}}"  data-default-value="{{get_shift ../this day}}" >
                 <option value="">Shift</option>
             </select>
         </td>
