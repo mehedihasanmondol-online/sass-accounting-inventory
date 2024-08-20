@@ -401,17 +401,20 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                             let instance = Models.get_selectize_instance(".shift-selectize");
                                             instance.setValue("");
                                             instance.clearOptions();
-                                            Models.request_sender($http,"get","shifts",function (response) {
-                                                if (response.data.length){
-                                                    response.data.forEach(function (item) {
-                                                        item.label = item.name;
-                                                        item.value = item.id;
-                                                        instance.addOption(item);
-                                                    });
-                                                }
-                                                instance.setValue($scope.user.shift_id);
+                                            if(value !== ""){
 
-                                            },["'"+value+"'"]);
+                                                Models.request_sender($http,"get","shifts",function (response) {
+                                                    if (response.data.length){
+                                                        response.data.forEach(function (item) {
+                                                            item.label = item.name;
+                                                            item.value = item.id;
+                                                            instance.addOption(item);
+                                                        });
+                                                    }
+                                                    instance.setValue($scope.user.shift_id);
+    
+                                                },["'"+value+"'"]);
+                                            }
                                         }
                                     });
 
