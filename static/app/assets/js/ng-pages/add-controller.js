@@ -374,16 +374,19 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                             let instance = Models.get_selectize_instance(".shift-selectize");
                                             instance.setValue("");
                                             instance.clearOptions();
-                                            Models.request_sender($http,"get","shifts",function (response) {
-                                                if (response.data.length){
-                                                    response.data.forEach(function (item) {
-                                                        item.label = item.name;
-                                                        item.value = item.id;
-                                                        instance.addOption(item);
-                                                    });
-                                                }
-
-                                            },["'"+value+"'"]);
+                                            if(value !== ""){
+                                                Models.request_sender($http,"get","shifts",function (response) {
+                                                    if (response.data.length){
+                                                        response.data.forEach(function (item) {
+                                                            item.label = item.name;
+                                                            item.value = item.id;
+                                                            instance.addOption(item);
+                                                        });
+                                                    }
+    
+                                                },["'"+value+"'"]);
+                                            }
+                                            
                                         }
                                     });
 
