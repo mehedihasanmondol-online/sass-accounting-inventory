@@ -152,7 +152,8 @@ class WorkingHourReport
             $sql_data[':attr_user_id'] = $user_id;
         }
 
-        $sql .= " group by attendance.event_date,attendance.user_id,attendance.event_type order by attendance.time desc ";
+        // $sql .= " group by attendance.event_date,attendance.user_id,attendance.event_type order by attendance.time desc ";
+        $sql .= " group by attendance.event_date,attendance.user_id order by attendance.time desc ";
 
         return $this->assistant->crud->retriever("attendance",$columns,$sql,$sql_data,true);
 
@@ -349,6 +350,7 @@ class WorkingHourReport
                     $user_id = $available_user['user_id'];
                     $logs = $this->get_query_rows($available_user['user_id']);
 
+                    // $this->assistant->print_array($logs);
                     if ($logs){
                         $hours = array();
                         $over_times = array();
