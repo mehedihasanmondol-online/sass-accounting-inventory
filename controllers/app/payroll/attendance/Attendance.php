@@ -705,23 +705,60 @@ class Attendance
         if ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->in_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->in_to_scan_time.":00"){
             $check_type = "in";
         }
-
-
+        
+        
         elseif ($this->entry_time >= $this->entry_date." ".$shift_setting_instance->out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"){
             $check_type = "out";
-
+            
+            
+            
             if ($shift_instance->with_next_day){
                 $this->event_date = $previous_date;
                 
-
+                
             }
         }
         /// morning to morning case
-        elseif ($shift_instance->with_next_day and $this->entry_time >= $previous_date." ".$shift_setting_instance->out_from_scan_time.":00" and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"){
+        elseif (
+            $shift_instance->with_next_day 
+            and $this->entry_time >= $previous_date." ".$shift_setting_instance->out_from_scan_time.":00" 
+            and $this->entry_time <= $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"
+            ){
+            // $this->assistant->print_array(
+            //     array(
+            //         "previous_date" => $previous_date,
+            //         "previous_from_time" => $previous_date." ".$shift_setting_instance->out_from_scan_time.":00",
+            //         "entry_time" => $this->entry_time,
+            //         "entry_date" => $this->entry_date,
+            //         "entry_date_to_time" => $this->entry_date." ".$shift_setting_instance->out_to_scan_time.":00"
+            //     )
+            // );
             $check_type = "out";
             $this->morning_to_morning = 1;
             $this->event_date = $previous_date;
         }
+        
+        /// morning to morning case if upto 12pm
+        elseif (
+            $shift_instance->with_next_day 
+            and $this->entry_time >= $this->entry_date." ".$shift_setting_instance->out_from_scan_time.":00" 
+            and $this->entry_time <= $this->entry_date." 23:59:59"
+            ){
+            // $this->assistant->print_array(
+            //     array(
+            //         "previous_date" => $previous_date,
+            //         "entry_date_from_time" => $this->entry_date." ".$shift_setting_instance->out_from_scan_time.":00",
+            //         "entry_time" => $this->entry_time,
+            //         "entry_date" => $this->entry_date,
+            //         "event_date" => $this->event_date,
+            //         "entry_date_to_time" => $this->entry_date." 23:59:59"
+            //     )
+            // );
+            $check_type = "out";
+            // $this->morning_to_morning = 1;
+            // $this->event_date = $previous_date;
+        }
+
 
 
 
@@ -730,40 +767,41 @@ class Attendance
         }
 
 
-
+        
+        
         $this->reference = $check_type;
-
+        
         if ($check_type){
             /// delete absent attendance entry
             $this->delete_absent_attendance($this->user_id,$this->shift_id,$this->event_date);
             /// delete before holiday,leave_application,training_applcation,tour_applcation attendance entry
             $this->delete_calendar_attendance($this->user_id,$this->shift_id,$this->event_date);
-
+            
             if ($check_type == "in"){
                 $this->event_type = "present";
                 $this->time = $this->entry_time;
                 if ($this->assign() == 1){
-//                $this->send_notification("in");
+                    //                $this->send_notification("in");
                 }
                 $this->assign_late_field($this->entry_date." ".$shift_setting_instance->in_time.":00",$shift_setting_instance->in_late);
-
+                
             }
-
+            
             elseif ($check_type == "out"){
 
 
                 /// delete before out attendance entry
                 $this->delete_attendance_by_reference($this->user_id,$this->shift_id,$this->event_date,"out");
-
+                
                 $this->event_type = "present";
                 $this->time = $this->entry_time;
                 $this->assign();
                 $present_time = $this->time;
-
+                
                 $this->event_type = "exit";
                 $this->time = $this->entry_time;
                 if ($this->assign() == 1){
-//                    $this->send_notification("out");
+                    //                    $this->send_notification("out");
                 }
                 if ($present_time == $this->entry_time){
                     $this->event_type = "late";
@@ -778,7 +816,7 @@ class Attendance
 
                 $this->update_properties($this->user_id,$this->shift_id,$this->event_date,"early");
                 $early_available = $this->assigned ? 1 : 0;
-
+                
                 if ($late_available and $early_available){
                     $this->event_type = "late_and_early";
                     $this->time = $this->entry_time;
@@ -789,14 +827,15 @@ class Attendance
                 if ($this->proxy_from_user_id){
                     (new Admin($this->assistant->crud->connection))->deactivate_proxy_attendance($this->proxy_from_user_id);
                 }
-
-
+                
+                
             }
-
-
+            
+            
         }
-
-        if ($this->method != "manual"){
+        // throw new Exception("test case ".$check_type);
+        
+        if ($this->method != "manual" and $this->method != 'selfie'){
             $this->save_break();
         }
 
@@ -831,7 +870,10 @@ class Attendance
 
         $early_available = false;
         $max_date_time = $this->assistant->time->next_time($this->morning_to_morning ? -1 : 0,0,$this->assistant->number->negative_number($early_allow_minute),"Y-m-d H:i:s",$out_date_time);
+        
+        
         if ($max_date_time > $this->entry_time){
+
             $early_available = true;
             $this->event_type = "early";
             $this->time = $this->entry_time;
