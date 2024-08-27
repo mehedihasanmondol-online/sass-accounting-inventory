@@ -207,6 +207,7 @@ class AttendanceWorkingHourReportDetailView extends Attendance {
     public function __construct()
     {
         $this->time = "attendance.time";
+        $this->event_date = "attendance.event_date";
         $this->event_type = "attendance.event_type";
         $this->user_id = "attendance.user_id";
 
