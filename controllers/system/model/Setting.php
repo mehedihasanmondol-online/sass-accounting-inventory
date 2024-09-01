@@ -154,6 +154,10 @@ class StockRequisitionPropertyView{
 class DBIDSettingPropertyView{
     public $dbid = true;
 }
+class AutoStockImportSettingPropertyView{
+    public $auto_stock_import = true;
+}
+
 
 class AppBalanceSettingPropertyView{
     public $app_balance_view = true;

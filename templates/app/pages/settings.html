@@ -795,6 +795,48 @@
                 </div>
             </div>
         </div>
+        
+        <!--- auto stock import settings -->
+        <div  data-uk-filter="auto stock import,extra" ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    If stock management not required. Then import some stock  when add item, which is given value below.
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Auto stock import
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="auto_stock_import">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.auto_stock_import.active" checked data-switchery id="auto_stock_import_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.auto_stock_import.active" data-switchery id="auto_stock_import_active" name="active" value="1">
+                                        <label for="auto_stock_import_active" class="inline-label">Active</label>
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-medium-1-1">
+                                    <label>Stock amount</label>
+                                    <input class="md-input" type="text" name="stock_amount" value="((software.auto_stock_import.stock_amount))" >
+                                </div>
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- footer_mark settings -->
         <div  data-uk-filter="ecom,footer mark,ecommerce" ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">

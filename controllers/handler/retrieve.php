@@ -77,6 +77,7 @@
             $setting_instance->update_lc_shipment_property();
             $setting_instance->update_payroll_extra_benefit_property();
             $setting_instance->update_stock_requisition_authorizers_property();
+            $setting_instance->update_auto_stock_import_property();
             return $setting_instance->get_all_setting();
         }
 

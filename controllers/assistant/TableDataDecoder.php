@@ -87,6 +87,7 @@ class TableDataDecoder
             "store_locator",
             "ecommerce_assurance",
             "dbid",
+            "auto_stock_import",
             "monitoring_positions",
             "dashboard_sections",
             "payroll_message_switches",

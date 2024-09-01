@@ -66,6 +66,7 @@ class Setting
     public $payroll_extra_benefit = array();
     public $recaptcha = array();
     public $dbid = array();
+    public $auto_stock_import = array();
     public $sms_expiration_minute = 5;
     public $sms_gateway = 0;
     public $app_balance_view = 1;
@@ -469,6 +470,17 @@ class Setting
 
         return $this->property_updater($default_setting);
     }
+    
+    function update_auto_stock_import_property(){
+        $this->auto_stock_import = array(
+            "active" => 0,
+            "stock_amount" => 0,
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AutoStockImportSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
 
 
 
@@ -601,7 +613,8 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PurchaseSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SaleStickerPrintSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StockRequisitionPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollExtraBenefitSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PayrollExtraBenefitSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AutoStockImportSettingPropertyView(),$this)
         );
     }
 

@@ -502,6 +502,29 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                     };
                                     other.data = data;
                                 }
+                                
+                                else if (form_type === 'auto_stock_import'){
+                                    other.form_name = this_form;
+                                    let active = 0;
+                                    let default_process_status = [];
+                                    let status = this_form.find("[name='active']").prop("checked");
+                                    if (status){
+                                        active = 1;
+                                    }
+
+                                    let obj = {
+                                        stock_amount:this_form.find("[name='stock_amount']").val(),
+                                        active:active
+                                    };
+
+                                    let value = JSON.stringify(obj);
+                                    let data = {
+                                        type: "software_"+form_type,
+                                        value: value,
+                                    };
+                                    other.data = data;
+                                }
+
 
 
 
