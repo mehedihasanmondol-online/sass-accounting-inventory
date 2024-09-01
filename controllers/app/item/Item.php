@@ -1353,10 +1353,14 @@ class Item
                     $this->save_stock_alert();
                 }
 
+                
+                
                 $this->generate_url_name();
-
+                
                 //save item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                
+                $this->auto_stock_import();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);
@@ -1668,9 +1672,53 @@ class Item
 
         }
 
+
         return true;
 
     }
+
+    
+    public function auto_stock_import(){
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+    
+
+        $this->settings->update_auto_stock_import_property();
+
+        if($this->settings->auto_stock_import['active']){
+
+            foreach ($this->assignable_branches as $branch_id){
+               
+
+
+                // $this->assistant->print_line($this->item_id);
+
+                $_REQUEST['item_unit'] = $this->default_unit_id;
+                $_REQUEST['item_id'] = $this->item_id;
+                $_REQUEST['branch_id'] = $branch_id;
+                $_REQUEST['price'] = 0;
+                $_REQUEST['date'] = date("Y-m-d");
+                $_REQUEST['quantity'] = $this->settings->auto_stock_import['stock_amount'];
+                
+                $save_account = $branch_item_instance->stock_increment();
+                if (!$save_account->status){
+                    throw new Exception(join(",",array_merge(
+                        $save_account->errors,$save_account->messages
+                    )));
+                }
+
+
+            }
+        }
+        
+
+
+
+
+        return true;
+
+    }
+
+
 
     public function assign_to_branch(){
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
