@@ -3017,6 +3017,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return "<a href='branch/"+data.type+"/"+data.member_id+"'>"+name+"</a>"
                                     },
                                 },
+                                
+                                {
+                                    targets:3,
+                                    render:function (name,type,data) {
+                                        return "<button class='md-btn md-btn-small delete'><i class='material-icons'>delete_forever</i> Remove</button>"
+                                    },
+                                },
+
 
 
 
@@ -3036,6 +3044,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"serial_number",
                                     name:"Device sn"
                                 },
+                                
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
 
                             ];
                         }

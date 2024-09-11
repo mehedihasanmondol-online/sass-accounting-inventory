@@ -51,6 +51,7 @@ class InstituteDataTableView extends InstituteDevice {
         $this->institute_id = "institute_devices.institute_id";
         $this->serial_number = "institute_devices.serial_number";
         $this->name = "institute_devices.name";
+        $this->id = "institute_devices.id";
 
     }
 }

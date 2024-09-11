@@ -64,10 +64,10 @@ class InstituteDevice
         $columns = $this->assistant->crud->columns_by_model(new \App\InstituteDevice\Model\InstituteDataTableView());
 
         $sql = "left join branches as institutes on institutes.branch_id = institute_devices.institute_id 
-        where  institutes.active != :delete 
+        where  institute_devices.id > :initial 
          ";
         $data = array(
-            ":delete" => 2,
+            ":initial" => 0,
         );
 
         if ($data_table->search_fields){
@@ -100,6 +100,37 @@ class InstituteDevice
 
     public function create(){
        return $this->assistant->crud->creator("institute_devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function delete($id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($id,&$debugger){
+            
+                $this->assistant->crud->connection = $transaction->connection;
+              
+                $this->assistant->crud->deleter("institute_devices",
+                    "where  id = :id "
+                    ,array(
+                        ":id" => $id
+                    ));
+
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
     }
 
 

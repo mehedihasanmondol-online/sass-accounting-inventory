@@ -908,6 +908,13 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        
+        elseif ($table_name == "institute_devices"){
+            $request_instance = new InstituteDevice();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
 
