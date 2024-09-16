@@ -2,6 +2,7 @@
     <h4>Database backup</h4>
     <div class="md-card">
         <div class="md-card-content">
+            
             <button ng-if="permitted && !checking && logged_user_type=='system_designer'" class="transparent-button uk-float-right" data-ng-click="token_reset()">
                 <i class="material-icons md-icon "  data-uk-tooltip="">settings_backup_restore</i>
             </button>
@@ -11,8 +12,15 @@
                     <span ng-if="checking">Checking permission...</span>
                     <button ng-if="permitted && !checking" data-ng-click="database_backup_on_drive()" class="md-btn md-btn-flat-primary"><i class="material-icons">backup</i> Backup</button>
                     <button ng-if="!permitted && !checking" data-ng-click="permission()" class="md-btn md-btn-flat-primary"><i class="material-icons">backup</i> Set Permission</button>
+                    <button class="backup md-btn" data-ng-click="main_database_backup()"> 
+                        <i class="material-icons">file_download</i>
+                        Download backup
+                    </button>
                 </div>
             </div>
+
+            
+
         </div>
     </div>
 </div>
