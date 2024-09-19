@@ -114,6 +114,8 @@ class ProfitLossReport
 
             $account_types_data = (new AccountHead($this->assistant->crud->connection))->accounts_types_data($this->settings->business_type_id);
 
+            // $this->assistant->print_array($account_types_data);
+
             foreach ($account_types_data as $account){
                 if ($account['secondary_account_id'] == $operating_expense_account ){
                     $this->account_ids[] = $account['id'];
@@ -125,7 +127,7 @@ class ProfitLossReport
                 }
 
 
-                if ($account['secondary_account_id'] == $cost_of_goods_sold_account ){
+                if ($account['id'] == $cost_of_goods_sold_account ){
                     $this->account_ids[] = $account['id'];
                     $account_ids_by_heads['cost_of_goods_sold'][] = $account['id'];
                 }
