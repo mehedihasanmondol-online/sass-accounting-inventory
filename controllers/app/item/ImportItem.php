@@ -156,6 +156,7 @@ class ImportItem
                 }
 
 
+                $_REQUEST['inventory_types'] = array();
                 /// inventory_types tag
                 foreach ($array_instance->remove_empty_elements(explode(",",$item['inventory_types'])) as $inventory_type){
                     $tag_instance->update_properties_by_tag($inventory_type,"item_inventory_type");
@@ -164,6 +165,7 @@ class ImportItem
                 }
 
 
+                $_REQUEST['rack_id'] = array();
                 /// rack tag
                 foreach ($array_instance->remove_empty_elements(explode(",",$item['racks'])) as $tag_text){
                     $tag_instance->update_properties_by_tag($tag_text,"item_rack");
