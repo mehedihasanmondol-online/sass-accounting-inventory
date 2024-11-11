@@ -15,10 +15,13 @@ class ItemEnrollment
     public $default_unit_ids = array();
     public $item_ids = array();
     public $assigns = array();
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+
     }
 
     public function form_data_validation($update_rules=array()){
@@ -66,10 +69,15 @@ class ItemEnrollment
     public function save_items(){
 //        $check_items = (new Item($this->assistant->crud->connection))->get_enrollment_check_items($this->item_ids);
         $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
+        $branch_item_inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+        $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
+
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
 
+        
         $branch_item_instance->branch_id = $this->assistant->client->logged_branch_id();
 
+        
         foreach ($this->items as $item){
             if ($item['assign']){
                 $branch_item_instance->assigned = 1;
@@ -81,6 +89,25 @@ class ItemEnrollment
             $branch_item_instance->item_id = $item['item_id'];
             $branch_item_instance->assign();
             $branch_item_size_instance->assign($item['item_id'],$branch_item_instance->branch_id);
+            $branch_item_inventory_type_instance->assign($item['item_id'],$branch_item_instance->branch_id);
+        
+            if ($this->settings->is_manufacture_switch_on() and $this->settings->item_additional_fields['size']['active']){
+                // $this->assign_combined_additional_stock();
+
+                $branch_item_sizes = $branch_item_size_instance->get_branch_item_sizes($item['item_id'],$branch_item_instance->branch_id);
+                $branch_item_inventory_types = $branch_item_inventory_type_instance->get_branch_item_inventory_types($item['item_id'],$branch_item_instance->branch_id);
+
+                foreach ($branch_item_sizes as $item_size){
+                    foreach ($branch_item_inventory_types as $inventory_type){
+                        $combined_stock_instance->update_properties($item['item_id'],$branch_item_instance->branch_id,$item_size['item_size_id'],$inventory_type['item_inventory_type_id']);
+                        $combined_stock_instance->branch_item_id = $item_size['branch_item_id'];
+                        $combined_stock_instance->assign();
+                    }
+                }
+
+
+            }
+
         }
     }
     public function multiple_enrollment(){
