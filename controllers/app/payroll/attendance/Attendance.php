@@ -1,4 +1,7 @@
 <?php
+
+use Sabberworm\CSS\Settings;
+
 /**
  * Created by PhpStorm.
  * User: bizca
@@ -836,7 +839,12 @@ class Attendance
         // throw new Exception("test case ".$check_type);
         
         if ($this->method != "manual" and $this->method != 'selfie'){
-            $this->save_break();
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_payroll_property();
+
+            if($setting_instance->payroll_break_time){
+                $this->save_break();
+            }
         }
 
 

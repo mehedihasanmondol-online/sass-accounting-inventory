@@ -50,6 +50,7 @@ class TableDataDecoder
             "payroll",
             "document_action_reminder",
             "manufacture_workflow",
+            "payroll_break_time",
         );
         $this->json_params = array(
             "document_terms_and_condition",

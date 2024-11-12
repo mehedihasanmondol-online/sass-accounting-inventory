@@ -107,6 +107,7 @@ class PayrollExtraBenefitSettingPropertyView{
 
 class PayrollSettingPropertyView{
     public $payroll = true;
+    public $payroll_break_time = true;
 }
 
 class DocumentSettingPropertyView{
