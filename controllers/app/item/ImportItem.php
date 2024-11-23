@@ -112,6 +112,7 @@ class ImportItem
                 $_REQUEST['notification_amount'] = 0;
                 $_REQUEST['item_unit'] = $item['unit'];
                 $_REQUEST['selling_price'] = $item['selling_price'];
+                $_REQUEST['purchase_price'] = $item['purchase_price'];
                 $_REQUEST['model_number'] = $item['model'];
                 $_REQUEST['group_id'] = $item['group'];
                 $_REQUEST['category_id'] = $item['category'];
