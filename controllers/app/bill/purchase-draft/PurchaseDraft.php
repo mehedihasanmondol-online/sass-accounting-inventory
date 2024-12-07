@@ -23,11 +23,36 @@ class PurchaseDraft extends Purchase
     public $table_name = "bill_draft_purchases";
 
 
-    public function __construct($connection = null)
+    public function __construct($connection = null,$document_type_option_id = null)
     {
         parent::__construct($connection);
+        if ($document_type_option_id){
+            $this->document_type_option_id = $document_type_option_id;
+
+        }
         $this->model = new App\PurchaseDraft\Model\PurchaseDraft();
         $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\PurchaseDraft\Model\PurchaseDraftView());
+        $sql = "left join item_batches on item_batches.id = bill_draft_purchases.batch 
+        where bill_draft_purchases.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("bill_draft_purchases",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        return true;
 
     }
 
@@ -45,9 +70,10 @@ class PurchaseDraft extends Purchase
         $sql = "left join documents on documents.document_id = bill_draft_purchases.document_id 
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        where documents.active != :delete  ";
+        where documents.active != :delete and documents.type_option = :document_type_option  ";
         $data = array(
             ":delete" => 2,
+            ":document_type_option" => $this->document_type_option_id
         );
         if ($document_id){
             $sql .= ' and bill_draft_purchases.document_id = :document_id ';
@@ -83,10 +109,17 @@ class PurchaseDraft extends Purchase
 
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
+                if ($this->document_type_option_id == 72){
+                $debugger->data[$index]['document_check_switch'] = 1;
+
+                }
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
             }
         }
         elseif($debugger->data){
+            if ($this->document_type_option_id == 72) {
+                $debugger->data['document_check_switch'] = 1;
+            }
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
         }
 
@@ -102,6 +135,8 @@ class PurchaseDraft extends Purchase
 
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseDraft\Model\PurchaseDraftDocumentView());
         $sql = " left join documents on documents.document_id = bill_draft_purchases.document_id 
+        left join checked_documents on checked_documents.document_id = bill_draft_purchases.document_id 
+       
         where bill_draft_purchases.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -120,6 +155,8 @@ class PurchaseDraft extends Purchase
 
         $draft_document_custom_property_view = new \App\PurchaseDraft\Model\PurchaseDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
+        $number_instance = $this->assistant->number;
+        $string_instance = new StringAction();
         $invoice_instance = new BillType();
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $draft_item_instance = new PurchaseDraftItem($this->assistant->crud->connection);
@@ -133,8 +170,56 @@ class PurchaseDraft extends Purchase
         }
         if ($draft_document->document_id){
             $draft_document_custom_property_view->items = $draft_item_instance->get_draft_purchase_items($document_id);
+            
             $draft_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id);
 
+            $draft_document_custom_property_view->different_date = 0;
+            $draft_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$draft_document->time);
+            $draft_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$draft_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$draft_document->time) != $this->assistant->time->text_date_time("Y-m-d",$draft_document->issue_date)){
+                $draft_document_custom_property_view->different_date = 1;
+                $draft_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$draft_document->time);
+
+            }
+            $draft_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $draft_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$draft_document->issue_date);
+            $draft_document_custom_property_view->due_date_string = $this->assistant->time->text_date_time(TIME_FORMAT,$draft_document->due_date." 00:00:00");
+
+//            if ($draft_document->check_status_text){
+//                $draft_document->check_status_text = $string_instance->readable_text($draft_document->check_status_text);
+//            }
+            $coordinators = $coordinator_instance->get_coordinators($document_id);
+            $draft_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id,$coordinators);
+            $draft_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
+
+            $draft_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($draft_document->net_payable_amount);
+            $draft_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+            if ($draft_document_custom_property_view->support_images){
+                $draft_document_custom_property_view->support_image_available = 1;
+            }
+
+
+            if ($this->assistant->client->logged_user_type() != "vendor" and $this->assistant->client->logged_user_id()){
+                $draft_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
+
+            $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
+            if (!$this->settings->sale_sticker_print ){
+                $document_action_permissions['sticker_print'] = 0;
+            }
+            else if (!$this->assistant->client->logged_user_id() ){
+                $document_action_permissions['sticker_print'] = 0;
+            }
+
+
+//            foreach ($document_action_permissions as $action => $value){
+//                $document_action_instance->$action = $value;
+//            }
+//
+
+        
             $draft_document->total_labor_cost = $this->assistant->number->amount($draft_document->total_labor_cost,2);
             $draft_document->total_transport_cost = $this->assistant->number->amount($draft_document->total_transport_cost,2);
             $draft_document->exchange_rate = $this->assistant->number->amount($draft_document->exchange_rate,2);
@@ -149,6 +234,15 @@ class PurchaseDraft extends Purchase
 
         }
         $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
+
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($draft_document->receiver_id,$draft_document->creator_id,$draft_document->check_user_id,"",$draft_document->branch_id);
+
 
 
         $extra_fields = array(
@@ -177,7 +271,13 @@ class PurchaseDraft extends Purchase
 
         }
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions,$extra_fields);
+        return array_merge(
+            $this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document)
+            ,get_object_vars($draft_document_custom_property_view)
+            ,$document_action_instance->get_action_data()
+            , $document_action_permissions
+            ,$maintainer_info
+            ,$extra_fields);
 
 
     }

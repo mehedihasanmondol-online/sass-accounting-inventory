@@ -35,8 +35,12 @@ class PurchaseDraftEdit
     public $manufacture = 0;
     public $lc = 0;
 
-    public function __construct($connection = null)
+    public function __construct($connection = null,$document_type_option_id=null)
     {
+        if ($document_type_option_id){
+            $this->document_type_option_id = $document_type_option_id;
+        }
+
         $this->model = new App\PurchaseDraft\Model\PurchaseDraft();
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);

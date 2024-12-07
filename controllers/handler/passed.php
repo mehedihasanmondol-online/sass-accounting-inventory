@@ -498,6 +498,11 @@
             $request_instance = new SaleDraft();
             return $request_instance->add()->conclusion();
         }
+        function add_bill_draft(){
+            $request_instance = new PurchaseDraft(null,72);
+            return $request_instance->add()->conclusion();
+        }
+
         function add_requisition_draft(){
             $request_instance = new StockInDraft();
             return $request_instance->add()->conclusion();
@@ -756,6 +761,11 @@
             $request_instance = new Application();
             return $request_instance->document_authorize()->conclusion();
         }
+        function requisition_document_authorize(){
+            $request_instance = new PurchaseCloneFromDraft();
+            return $request_instance->add()->conclusion();
+        }
+
 
         function attendance_document_authorize(){
             $request_instance = new ManualAttendanceRequest();

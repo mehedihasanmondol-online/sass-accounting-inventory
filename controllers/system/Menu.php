@@ -716,6 +716,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 321,
+                "menu_name" => "Purchase requistion",
+                "parent_id" => 42,
+                "link" => "bill/requisition",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 116,
                 "menu_name" => "Purchase return",
                 "parent_id" => 42,

@@ -20,6 +20,7 @@ class BillType implements DocumentTypeMeta
         $this->add_document_option("Stock received",9,"receive",(new ReceiveBillOption())->options,(new ReceiveBillOptionSwitch())->switch_list());
         $this->add_document_option("Damage memo",10,"damage",(new DamageOutOption())->options,(new DamageOutOptionSwitch())->switch_list());
         $this->add_document_option("Draft purchase",42,"draft",(new UndeliveredSaleOption())->options,(new PurchaseDraftOptionSwitch())->switch_list());
+        $this->add_document_option("Purchase requisition",72,"requisition",(new UndeliveredSaleOption())->options,(new PurchaseRequisitionOptionSwitch())->switch_list());
         $this->add_document_option("Purchase cancel",58,"cancel",(new PurchaseUndeliveredCancelOption())->options,(new PurchaseUndeliveredCancelOptionSwitch())->switch_list());
 
         //        $this->add_document_option("Bill money receipt",33,"bill_money_receipt",array(),array());

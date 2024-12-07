@@ -44,19 +44,30 @@ class PurchaseDraftItemView extends PurchaseDraftItem {
 class PurchaseDraftCopyItemView extends PurchaseDraftItem {
     public function __construct()
     {
+
+
+        $this->unit_id = "bill_draft_purchase_items.unit_id";
         $this->id = "bill_draft_purchase_items.id";
-        $this->branch_item_id = "bill_draft_purchase_items.branch_item_id";
         $this->branch_item_size_id = "bill_draft_purchase_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_draft_purchase_items.branch_item_inventory_type_id";
         $this->combined_stock_id = "bill_draft_purchase_items.combined_stock_id";
-        $this->unit_id = "bill_draft_purchase_items.unit_id";
+        $this->document_id = "bill_draft_purchase_items.document_id";
         $this->quantity = "bill_draft_purchase_items.quantity";
+        $this->branch_item_id = "bill_draft_purchase_items.branch_item_id";
+        $this->flat_quantity = "bill_draft_purchase_items.flat_quantity";
         $this->rate = "bill_draft_purchase_items.rate";
-        $this->vat_type = "bill_draft_purchase_items.vat_type";
-        $this->batch = "bill_draft_purchase_items.batch";
+        $this->line_total = "bill_draft_purchase_items.line_total";
+        $this->vat = "bill_draft_purchase_items.vat";
+        $this->grand_line_total = "bill_draft_purchase_items.grand_line_total";
+        $this->return_quantity = "bill_draft_purchase_items.return_quantity";
         $this->expire_date = "bill_draft_purchase_items.expire_date";
+        $this->batch = "bill_draft_purchase_items.batch";
         $this->warranty_serial = "bill_draft_purchase_items.warranty_serial";
-        $this->warranty_day = "bill_draft_purchase_items.warranty_day";
+        $this->delivered_quantity = "bill_draft_purchase_items.delivered_quantity";
+        $this->canceled_quantity = "bill_draft_purchase_items.canceled_quantity";
+        $this->shipment_item_row_id = "bill_draft_purchase_items.shipment_item_row_id";
+        
+        
     }
 }
 

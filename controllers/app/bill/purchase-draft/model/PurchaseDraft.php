@@ -78,6 +78,20 @@ class PurchaseDraftDocumentView extends PurchaseDraftView {
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option as document_type_option";
 
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $payment_status = "documents.payment_status";
+    public $delivery_status = "documents.delivery_status";
+    public $check_status = "documents.check_status";
+
+    public $creator_id = "documents.creator_id";
+    public $check_user_id = "checked_documents.user_id as check_user_id";
+
+    public $branch_id = "documents.branch_id";
+    public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
+
+
+
 
 }
 
@@ -88,6 +102,20 @@ class PurchaseDocumentCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $date_format_issue_date = "";
+    public $print_date = "";
+    public $document_time = "";
+    public $different_date = "";
+    public $issue_date = "";
+    public $coordinator_names = "";
+    public $amount_as_words = "";
+    public $customization = 0;
+    public $activities = array();
+
+
+    public $due_date_viewable = 0;
+    public $due_date_string = '';
+
+
 }
 
 class PurchaseDraftBasicView extends PurchaseDraft {
@@ -96,6 +124,7 @@ class PurchaseDraftBasicView extends PurchaseDraft {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $type_option = "documents.type_option";
+    public $check_status = "documents.check_status";
     public function __construct()
     {
         $this->document_id = "bill_draft_purchases.document_id";

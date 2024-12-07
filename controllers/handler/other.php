@@ -984,6 +984,11 @@ class other{
             $request_instance = new PurchaseDraft();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "requisition" and $document_type == "bill"){
+            $request_instance = new PurchaseDraft(null,72);
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
 
         elseif ($document_sub_type == "return" and $document_type == "bill"){

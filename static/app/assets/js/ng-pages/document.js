@@ -177,6 +177,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             resource_url:'templates/app/pages/parts/draft-sale-bill.html',
                                             add_button:false,
                                         },
+                                        {
+                                            type: "bill",
+                                            option:"requisition",
+                                            resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                            add_button:true,
+                                        },
+
 
                                         {
                                             type: "bill",
@@ -1177,6 +1184,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     if ($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
                                                         function_name = "add_invoice_draft";
                                                     }
+                                                    if ($scope.doc_type === "bill" && $scope.document_sub_type === "requisition"){
+                                                        function_name = "add_bill_draft";
+                                                    }
+
+
 
                                                     if ($scope.requisition_mode){
                                                         function_name = "add_requisition";
@@ -2009,7 +2021,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
 
                                             /// edit bill purchase draft
-                                            else if ($scope.document_sub_type === "draft" && $scope.doc_type === "bill"){
+                                            else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition" ) && $scope.doc_type === "bill"){
                                                 let edit_data = $('#document_edit_form').data();
                                                 let document_id = edit_data.document_id;
                                                 let logged_user_type = Models.logged_user_type($rootScope);
@@ -2769,6 +2781,34 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         });
 
                                     });
+
+                                    /// requisition authorized
+                                    $("#page_content").on("click","button.requisition-document-authorize",function () {
+                                        let document_id = $(this).attr("data-id");
+                                        let status = $(this).hasClass('done') ? 1 : 2;
+
+                                        let other = {
+                                            data:{
+                                                status,
+                                                document_id
+                                            }
+                                        };
+                                        Models.confirm(function () {
+                                            Models.request_sender($http,"post","requisition_document_authorize",function (data) {
+                                                if (data.status){
+                                                    let index = Models.index_number($scope.rows, "document_id", document_id);
+                                                    if (index !== -1) {
+                                                        $scope.rows.splice(index, 1);
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http, $scope);
+                                                        });
+                                                    }
+                                                }
+                                            },[],other);
+                                        });
+
+                                    });
+
                                     /// attendance request document authorized
                                     $("#page_content").on("click","button.attendance-document-authorize",function () {
                                         let document_id = $(this).attr("data-id");

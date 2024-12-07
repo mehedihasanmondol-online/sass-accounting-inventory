@@ -562,7 +562,9 @@
         }
 
         function edit_purchase_draft(){
-            $request_instance = new PurchaseDraftEdit();
+
+            $request_instance = new PurchaseDraftEdit(null,$_REQUEST['type_option'] == "requisition" ? 72 : null);
+
             return $request_instance->edit()->conclusion();
         }
 

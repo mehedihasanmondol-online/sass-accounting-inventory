@@ -43,6 +43,16 @@ class Activity
         return $icon_list[$action] ?? 'info';
     }
 
+    public function get_raw_activities($affected_id){
+        $columns = $this->assistant->crud->columns_by_model(new \Record\Activity\Model\ActivityView());
+        $sql = "left join profiles on profiles.user_id = activities.user_id 
+        where activities.affected_id = :affected_id";
+        $data = array(
+            ":affected_id" => $affected_id,
+        );
+
+        return $this->assistant->crud->retriever("activities",$columns,$sql,$data,true);
+    }
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $affected_ids = $requirement['affected_ids'] ?? '';

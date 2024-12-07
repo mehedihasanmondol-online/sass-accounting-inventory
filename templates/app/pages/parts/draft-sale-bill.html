@@ -88,10 +88,10 @@
             <div class="uk-width-small-2-5">
                 <div class="uk-margin-medium-bottom">
                     <address>
-                        <p><strong>{{receiver_company_name}}</strong></p>
-                        <p>{{receiver_contact_person}}</p>
-                        <p>{{receiver_address}}</p>
-                        <p class="uk-text-bold">{{receiver_mobile_number}}</p>
+                        <p><strong>{{sender_company_name}}</strong></p>
+                        <p class="uk-text-bold">{{sender_mobile}}</p>
+                        <p>{{sender_contact_person}}</p>
+                        <p>{{sender_address}}</p>
                     </address>
                 </div>
             </div>
@@ -130,6 +130,11 @@
                     <span class="uk-text-muted  uk-text-bold">{{document_type_option_name}} number:</span> {{memo_number}}
                 </div>
                 {{/ifCond}}
+                {{#ifCond coordinator_names '!==' ''}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}
+                </div>
+                {{/ifCond}}
             </div>
         </div>
         {{#ifCond document_type_option '==' 46}}
@@ -143,6 +148,23 @@
         <div class="uk-margin-top uk-margin-bottom">{{{other_note}}}</div>
         {{/ifCond}}
 
+        {{#ifCond document_type_option '==' 72}}
+        <div class="uk-width-medium-1-1 uk-margin-bottom hidden-print uk-text-center uk-margin-top-remove hidden-for-challan-mode">
+            {{#if confirm}}
+            <div class="uk-text-center uk-display-inline-block">
+                <div class="md-btn-group">
+                    <button href="#" class="uk-text-info requisition-document-authorize md-btn md-btn-flat md-btn-flat-primary md-btn-wave waves-effect waves-button  done" data-id={{document_id}}><i class="material-icons">done_outline</i> Approved</button>
+                    <button href="#" class="uk-text-info requisition-document-authorize md-btn md-btn-flat md-btn-flat-warning md-btn-wave waves-effect waves-button cancel" data-id={{document_id}}><i class="material-icons">block</i> Rejected</button>
+                </div>
+            </div>
+            {{/if}}
+
+            <!--Check status here-->
+            <div class="check-status-content uk-display-inline-block">
+
+            </div>
+        </div>
+        {{/ifCond}}
 
 
         <div class="uk-grid uk-margin-large-bottom">
@@ -459,6 +481,58 @@
                     </div>
                     {{/ifCond}}
 
+
+                    {{#ifCond document_type_option '==' 72}}
+                    <div class="uk-width-medium-1-1 uk-margin-large-top ">
+                        <div class="uk-grid signature-line">
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+                                <!--                        <div class="signature">-->
+                                <!--                            <p class="uk-text-center uk-text-small">Checked by</p>-->
+                                <!--                        </div>-->
+                            </div>
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+<!--                                <div class="signature">-->
+<!--                                    {{#ifCond document_type '==' '1'}}-->
+<!--                                    <p class="uk-text-center uk-text-small">Customer's signature</p>-->
+<!--                                    {{/ifCond}}-->
+
+<!--                                    {{#ifCond document_type '==' '2'}}-->
+<!--                                    <p class="uk-text-center uk-text-small">Supplier's signature</p>-->
+<!--                                    {{/ifCond}}-->
+<!--                                </div>-->
+                            </div>
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+                                <div class="signature">
+                                    <div class='signature-text' >
+                                        {{#ifCond creator_user_signature_switch '==' '1'}}
+                                        <img src='{{creator_user_signature}}'>
+                                        {{/ifCond}}
+                                        <span class="uk-display-block">{{creator_user_name}}</span>
+
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Prepared by</p>
+                                </div>
+                            </div>
+
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+                                <div class="signature">
+                                    <div class='signature-text uk-text-center' >
+                                        {{#ifCond check_user_signature_switch '==' '1'}}
+                                        <img src='{{check_user_signature}}'>
+                                        {{/ifCond}}
+
+                                        <span class="uk-display-block">{{check_user_name}}</span>
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Auditor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/ifCond}}
+
+                    <div class="uk-width-medium-7-10 activities hidden-print uk-hidden hidden-for-challan-mode">
+
+                    </div>
 
 
                 </div>
@@ -828,12 +902,13 @@
                         </div>
                         {{/ifCond}}
                         {{/ifCond}}
+                        {{#ifCond document_type_option '!=' 'requisition'}}
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
                             <select class="sales-person-selectize" name="sale_person">
                                 <option value="">Sale reference</option>
                             </select>
                         </div>
-
+                        {{/ifCond}}
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
                             <select class="coordinator-selectize" name="coordinator[]" multiple>
                                 <option value="">Coordinator</option>
@@ -852,6 +927,10 @@
                         {{#ifCond document_type_option '==' 'quotation'}}
                         quotation
                         {{/ifCond}}
+                        {{#ifCond document_type_option '==' 'requisition'}}
+                        requisition
+                        {{/ifCond}}
+
 
                         {{#ifCond document_type_option '==' 'sales_contract'}}
                         sales contract
@@ -864,7 +943,9 @@
 
 
                         {{#ifCond document_type_option '!==' 'quotation'}}
+                        {{#ifCond document_type_option '!==' 'requisition'}}
                         draft
+                        {{/ifCond}}
                         {{/ifCond}}
 
 
@@ -1527,6 +1608,7 @@
                 </div>
 
                 {{#ifCond document_type '==' '2'}}
+                {{#ifCond document_type_option '!=' '72'}}
                 <div class="uk-width-medium-2-10">
                     <p>
                         <input type="checkbox" name="lc" id="lc" data-md-icheck />
@@ -1563,6 +1645,7 @@
                 </div>
 
 
+                {{/ifCond}}
                 {{/ifCond}}
                 {{#ifCond document_type '==' '2'}}
                 {{#if software_info.purchase_tracking_report}}
@@ -1757,6 +1840,7 @@
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
+                    {{#ifCond document_type_option '!=' '72'}}
                     <button type="button" class="md-btn md-btn-primary" data-button-name="save_invoice" >Save
                         {{#ifCond document_type '==' '1'}}
                         invoice
@@ -1770,6 +1854,7 @@
 
 
                     </button>
+                    {{/ifCond}}
                     <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save
 
                         {{#ifCond document_type_option '==' '46'}}
@@ -1784,10 +1869,17 @@
                         proforma
                         {{/ifCond}}
 
+                        {{#ifCond document_type_option '==' '72'}}
+                        requisition
+                        {{/ifCond}}
+
+
 
 
                         {{#ifCond document_type_option '!==' '46'}}
+                        {{#ifCond document_type_option '!=' '72'}}
                         draft
+                        {{/ifCond}}
                         {{/ifCond}}
                     </button>
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>

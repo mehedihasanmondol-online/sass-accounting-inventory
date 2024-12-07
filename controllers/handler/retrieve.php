@@ -1117,6 +1117,11 @@
                         $request_instance = new PurchaseDraft();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "bill" and $document_type_option == "requisition"){
+                        $request_instance = new PurchaseDraft(null,72);
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "bill" and $document_type_option == "return"){
                         $request_instance = new PurchaseReturn();
                         $result = $request_instance->get_list(array(
@@ -2177,6 +2182,11 @@
                 $request_instance = new PurchaseDraft();
                 $result = $request_instance->get_draft_document($document_id);
             }
+            elseif ($document_type_option == "requisition" and $document_type == "bill"){
+                $request_instance = new PurchaseDraft(null,72);
+                $result = $request_instance->get_draft_document($document_id);
+            }
+
             elseif ($document_type_option == "return" and $document_type == "bill"){
 
                 $request_instance = new PurchaseReturn();

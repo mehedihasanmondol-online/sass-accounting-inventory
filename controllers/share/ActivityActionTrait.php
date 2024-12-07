@@ -43,5 +43,7 @@ trait ActivityActionTrait
         $activity_instance->link = $type_option_info->type_label."/".$type_option_info->type_option_label."/".$document_id;
         $activity_instance->action = $action;
         $activity_instance->create();
+        return $activity_instance->assistant->crud->last_insert_id();
+
     }
 }
