@@ -781,6 +781,10 @@ class Attendance
             $this->delete_calendar_attendance($this->user_id,$this->shift_id,$this->event_date);
             
             if ($check_type == "in"){
+                /// delete before present data out attendance entry
+                $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"present");
+                $this->delete_attendance_by_event_type($this->user_id,$this->shift_id,$this->event_date,"late");
+                   
                 $this->event_type = "present";
                 $this->time = $this->entry_time;
                 if ($this->assign() == 1){
