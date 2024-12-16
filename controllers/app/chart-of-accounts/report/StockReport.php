@@ -123,8 +123,8 @@ class StockReport
             $report_info .= "<p>Amount type: ".$string_instance->readable_text($this->amount_type);
             $report_info_array[] = "Amount type: ".$string_instance->readable_text($this->amount_type);
 
-            $report_info .= "<p>Report type: ".$this->report_type;
-            $report_info_array[] = "Report type: ".$this->report_type;
+//            $report_info .= "<p>Report type: ".$this->report_type;
+//            $report_info_array[] = "Report type: ".$this->report_type;
 
 
             $status_name = "";

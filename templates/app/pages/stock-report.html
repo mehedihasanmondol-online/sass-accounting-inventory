@@ -108,9 +108,18 @@
                         </div>
                         <div class="uk-width-medium-1-1">
                             <div ng-if="!item_additional_fields.batch.active">
-                                <div class="uk-width-medium-1-1 uk-text-right">
-                                    <button class="md-btn md-btn-primary">Update report</button>
+                                <div class="uk-grid" data-uk-grid-margin="">
+
+                                    <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Report type">
+                                        <select class="report-type-selectize" name="report_type">
+                                            <option value="">Report type</option>
+                                        </select>
+                                    </div>
+                                    <div class="uk-width-medium-1-2 uk-text-right">
+                                        <button class="md-btn md-btn-primary">Update report</button>
+                                    </div>
                                 </div>
+
                             </div>
                             <div ng-if="item_additional_fields.batch.active">
                                 <div class="uk-grid" data-uk-grid-margin="">
