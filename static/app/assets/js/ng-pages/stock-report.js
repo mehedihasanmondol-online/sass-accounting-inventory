@@ -3,6 +3,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
     $scope.page_title = "Inventory report";
+    $scope.report_type = "Details";
     let visible_columns = [];
 
     let loaded = 0;
@@ -99,6 +100,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                 $scope.report_info = response.report_info;
                                 $scope.total_stock_value = response.total_stock_value;
                                 $scope.print_time = response.print_time;
+                                $scope.report_type = response.report_type;
                             }
                             $scope.report_switch = 1;
                             $timeout(function () {
@@ -237,6 +239,23 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                         this.setValue('without_zero');
                                     },
                                 });
+                                Models.custom_selectize(".report-type-selectize",{
+                                    options:[
+                                        {
+                                            label:"Details",
+                                            value:'Details',
+                                        },
+                                        {
+                                            label:"Summery",
+                                            value:'Summery',
+                                        },
+
+                                    ],
+                                    onInitialize:function () {
+                                        this.setValue('Details');
+                                    },
+                                });
+
                                 Models.custom_selectize(".active_status",{
                                     options:[
                                         {

@@ -133,7 +133,12 @@
 
                                         </div>
                                     </div>
-                                    <div class="uk-width-medium-4-10 uk-text-right">
+                                    <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Report type">
+                                        <select class="report-type-selectize" name="report_type">
+                                            <option value="">Report type</option>
+                                        </select>
+                                    </div>
+                                    <div class="uk-width-medium-2-10 uk-text-right">
                                         <button class="md-btn md-btn-primary">Update report</button>
                                     </div>
                                 </div>
@@ -192,8 +197,8 @@
                             <tr>
                                 <th>Item name</th>
 
-                                <th class="" ng-if="item_additional_fields.size.active">Size</th>
-                                <th class="" ng-if="manufacture_switch">Inventory type</th>
+                                <th class="" ng-if="item_additional_fields.size.active && report_type == 'Details'">Size</th>
+                                <th class="" ng-if="manufacture_switch && report_type == 'Details'">Inventory type</th>
                                 <th ng-if="item_additional_fields.brand.active">Brand</th>
                                 <th ng-if="item_additional_fields.model_number.active">Model</th>
                                 <th ng-if="item_additional_fields.stock_alert.active">Alert</th>
@@ -202,8 +207,8 @@
                                 <th ng-if="item_additional_fields.category.active">Category</th>
 
                                 <th ng-if="item_additional_fields.group.active">Group</th>
-                                <th ng-if="item_additional_fields.batch.active">Batch</th>
-                                <th ng-if="item_additional_fields.batch.active">Expire</th>
+                                <th ng-if="item_additional_fields.batch.active && report_type == 'Details'">Batch</th>
+                                <th ng-if="item_additional_fields.batch.active && report_type == 'Details'">Expire</th>
                                 <th class="">Inventory
                                     <a href="stock-report/stock_sort/asc"> <i class="material-icons" ng-if="stock_sort_deactivate">filter_list</i></a>
                                     <a href="stock-report/stock_sort/desc"> <i class="material-icons" ng-if="stock_sort_asc">keyboard_arrow_down</i></a>
@@ -224,8 +229,8 @@
                             <tbody>
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
-                                <td ng-if="item_additional_fields.size.active">((row.size))</td>
-                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
+                                <td ng-if="item_additional_fields.size.active  && report_type == 'Details'">((row.size))</td>
+                                <td ng-if="manufacture_switch  && report_type == 'Details'">((row.inventory_type))</td>
                                 <td ng-if="item_additional_fields.brand.active">((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number.active">((row.model_number))</td>
                                 <td ng-if="item_additional_fields.stock_alert.active">
@@ -237,8 +242,8 @@
                                 <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
 
                                 <td  ng-if="item_additional_fields.group.active">((row.group_name))</td>
-                                <td  ng-if="item_additional_fields.batch.active">((row.batch_name))</td>
-                                <td  ng-if="item_additional_fields.batch.active">((row.expire_date | formatted_date))</td>
+                                <td  ng-if="item_additional_fields.batch.active && report_type == 'Details'">((row.batch_name))</td>
+                                <td  ng-if="item_additional_fields.batch.active && report_type == 'Details'">((row.expire_date | formatted_date))</td>
                                 <td>((row.total_stock | readable_number))
                                     <span ng-if="!item_additional_fields.size.active">((row.unit_name))</span>
 

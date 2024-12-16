@@ -23,6 +23,7 @@ class StockReport
     public $stock_sort_order = "";
     public $rate_sort_order = "";
     public $amount_type = "";
+    public $report_type = "";
     public $batch_type = "all";
     public $start_date = "";
     public $end_date = "";
@@ -71,6 +72,7 @@ class StockReport
         $this->batch_type = $_REQUEST['batch_type'] ?? $this->batch_type;
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
+        $this->report_type = $_REQUEST['report_type'] ?? $this->report_type;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -120,6 +122,10 @@ class StockReport
 
             $report_info .= "<p>Amount type: ".$string_instance->readable_text($this->amount_type);
             $report_info_array[] = "Amount type: ".$string_instance->readable_text($this->amount_type);
+
+            $report_info .= "<p>Report type: ".$this->report_type;
+            $report_info_array[] = "Report type: ".$this->report_type;
+
 
             $status_name = "";
             if ($this->active_status == 1){
@@ -180,6 +186,7 @@ class StockReport
                 "batch_type" => $this->batch_type,
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
+                "report_type" => $this->report_type,
             ))->data;
             $total_stock_value = 0;
 
@@ -188,6 +195,7 @@ class StockReport
                 $debugger->data[$index]['unit_price'] = $this->assistant->number->amount($this->assistant->number->is_divisional($item['total_stock_value'],$item['total_stock']) ? $item['total_stock_value'] / $item['total_stock'] : 0);
             }
             $debugger->add_property('total_stock_value',$total_stock_value);
+            $debugger->add_property('report_type',$this->report_type);
 
             if ($this->stock_sort_order){
                 $sort_flag = SORT_ASC;

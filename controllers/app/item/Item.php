@@ -894,6 +894,7 @@ class Item
         $batch_type = $requirement['batch_type'] ?? "all";
         $start_date = $requirement['start_date'] ?? "";
         $end_date = $requirement['end_date'] ?? "";
+        $report_type = $requirement['report_type'] ?? "";
         $estimate_expire_date = $requirement['estimate_expire_date'] ?? "";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
@@ -930,6 +931,12 @@ class Item
        
         ";
 
+        if ($report_type == "Summery"){
+            $this->item_additional_fields['size']['active'] = 0;
+            $this->item_additional_fields['batch']['active'] = 0;
+            $this->manufacture = 0;
+
+        }
 
 
 
