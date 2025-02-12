@@ -213,6 +213,7 @@ class PurchaseDraft extends Purchase
                 $document_action_permissions['sticker_print'] = 0;
             }
 
+            
 
 //            foreach ($document_action_permissions as $action => $value){
 //                $document_action_instance->$action = $value;
@@ -239,6 +240,14 @@ class PurchaseDraft extends Purchase
 
         foreach ($document_action_permissions as $action => $value){
             $document_action_instance->$action = $value;
+        }
+
+        if($this->document_type_option_id == 72)//requisition
+        {
+            if((new DocumentApprover($this->assistant->crud->connection))->is_approver_exist($document_id,$this->assistant->client->logged_user_id())){
+                $document_action_permissions['confirm'] = 0;
+
+            }
         }
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($draft_document->receiver_id,$draft_document->creator_id,$draft_document->check_user_id,"",$draft_document->branch_id);
@@ -269,6 +278,25 @@ class PurchaseDraft extends Purchase
             $extra_fields['local_labor_cost'] = $this->assistant->number->amount($extra_fields['local_labor_cost'], 2);
             $extra_fields['other_cost'] = $this->assistant->number->amount($extra_fields['other_cost'], 2);
 
+        }
+
+        $extra_fields = array_merge($extra_fields, array(
+            "approver_1_user_name" => "",
+            "approver_1_user_signature_switch" => 0,
+            "approver_1_user_signature" => "",
+            
+            "approver_2_user_name" => "",
+            "approver_2_user_signature_switch" => 0,
+            "approver_2_user_signature" => "",
+            
+        ));
+        if($this->document_type_option_id == 72)//requisition
+        {
+            foreach((new DocumentApprover($this->assistant->crud->connection))->get_approvers($document_id) as $ind => $user){
+                $extra_fields['approver_'.$ind.'_user_name'] = $user['user_name'];
+                $extra_fields['approver_'.$ind.'_user_signature'] = $user['user_signature'];
+                $extra_fields['approver_'.$ind.'_user_signature_switch'] = $user['user_signature_switch'];
+            }
         }
 
         return array_merge(

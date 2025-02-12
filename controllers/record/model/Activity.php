@@ -51,6 +51,7 @@ class ActivityView extends Activity {
         $this->time = "activities.time";
         $this->description = "activities.description";
         $this->action = "activities.action";
+        $this->user_id = "activities.user_id";
 
     }
 }

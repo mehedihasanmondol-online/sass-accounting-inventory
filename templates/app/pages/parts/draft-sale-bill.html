@@ -486,20 +486,28 @@
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
                         <div class="uk-grid signature-line">
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
-                                <!--                        <div class="signature">-->
-                                <!--                            <p class="uk-text-center uk-text-small">Checked by</p>-->
-                                <!--                        </div>-->
+                                <div class="signature">
+                                    <div class='signature-text' >
+                                        {{#ifCond approver_0_user_signature_switch '==' '1'}}
+                                        <img src='{{approver_0_user_signature}}'>
+                                        {{/ifCond}}
+                                        <span class="uk-display-block">{{approver_0_user_name}}</span>
+
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Approved by</p>
+                                </div>
                             </div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
-<!--                                <div class="signature">-->
-<!--                                    {{#ifCond document_type '==' '1'}}-->
-<!--                                    <p class="uk-text-center uk-text-small">Customer's signature</p>-->
-<!--                                    {{/ifCond}}-->
+                                <div class="signature">
+                                    <div class='signature-text' >
+                                        {{#ifCond approver_1_user_signature_switch '==' '1'}}
+                                        <img src='{{approver_1_user_signature}}'>
+                                        {{/ifCond}}
+                                        <span class="uk-display-block">{{approver_1_user_name}}</span>
 
-<!--                                    {{#ifCond document_type '==' '2'}}-->
-<!--                                    <p class="uk-text-center uk-text-small">Supplier's signature</p>-->
-<!--                                    {{/ifCond}}-->
-<!--                                </div>-->
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Approved by</p>
+                                </div>
                             </div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <div class="signature">

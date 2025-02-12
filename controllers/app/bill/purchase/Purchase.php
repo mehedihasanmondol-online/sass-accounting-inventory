@@ -478,6 +478,29 @@ class Purchase
                 $extra_fields['drop_shipping_sale_member_id'] = $document_instance->member_id;
             }
 
+            $extra_fields = array_merge($extra_fields, array(
+                "approver_1_user_name" => "",
+                "approver_1_user_signature_switch" => 0,
+                "approver_1_user_signature" => "",
+                
+                "approver_2_user_name" => "",
+                "approver_2_user_signature_switch" => 0,
+                "approver_2_user_signature" => "",
+                "requisition_status" => 0,
+                
+            ));
+
+            if($purchase_document->requisition_status)//requisition
+            {
+                foreach((new DocumentApprover($this->assistant->crud->connection))->get_approvers($document_id) as $ind => $user){
+                    $extra_fields['approver_'.$ind.'_user_name'] = $user['user_name'];
+                    $extra_fields['approver_'.$ind.'_user_signature'] = $user['user_signature'];
+                    $extra_fields['approver_'.$ind.'_user_signature_switch'] = $user['user_signature_switch'];
+                }
+                $extra_fields['requisition_status'] = 1;
+            }
+
+
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
                 $purchase_document),
                 get_object_vars($purchase_document_custom_property_view),

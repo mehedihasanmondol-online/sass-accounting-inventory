@@ -1935,11 +1935,40 @@
                     </div>
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
                         <div class="uk-grid signature-line">
+                            {{#if requisition_status}}
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+                                <div class="signature">
+                                    <div class='signature-text' >
+                                        {{#ifCond approver_0_user_signature_switch '==' '1'}}
+                                        <img src='{{approver_0_user_signature}}'>
+                                        {{/ifCond}}
+                                        <span class="uk-display-block">{{approver_0_user_name}}</span>
+
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Approved by</p>
+                                </div>
+                            </div>
+                            <div class="uk-width-medium-1-4 uk-margin-top signature-box">
+                                <div class="signature">
+                                    <div class='signature-text' >
+                                        {{#ifCond approver_1_user_signature_switch '==' '1'}}
+                                        <img src='{{approver_1_user_signature}}'>
+                                        {{/ifCond}}
+                                        <span class="uk-display-block">{{approver_1_user_name}}</span>
+
+                                    </div>
+                                    <p class="uk-text-center uk-text-small">Approved by</p>
+                                </div>
+                            </div>
+                            {{else}}
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <!--                        <div class="signature">-->
                                 <!--                            <p class="uk-text-center uk-text-small">Checked by</p>-->
                                 <!--                        </div>-->
                             </div>
+                            {{/if}}
+
+
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <div class="signature">
                                     {{#ifCond document_type '==' '1'}}
@@ -1964,6 +1993,9 @@
                                 </div>
                             </div>
 
+                            {{#if requisition_status}}
+                            
+                            {{else}}
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <div class="signature">
                                     <div class='signature-text uk-text-center' >
@@ -1976,6 +2008,7 @@
                                     <p class="uk-text-center uk-text-small">Auditor</p>
                                 </div>
                             </div>
+                            {{/if}}
                         </div>
                     </div>
                     {{#if all_change_available}}

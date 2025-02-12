@@ -162,9 +162,9 @@ class PurchaseCloneFromDraft
                 }
             }
             $activity_instance->affected_id = $this->document_id;
-            $activity_instance->user_id = $this->assistant->client->logged_user_id();
+            // $activity_instance->user_id = $this->assistant->client->logged_user_id();
             $activity_instance->table_name = "bill_purchases";
-            $activity_instance->device = $this->assistant->client->logged_user_device();
+            // $activity_instance->device = $this->assistant->client->logged_user_device();
 
             $activity_instance->create();
         }
@@ -201,6 +201,7 @@ class PurchaseCloneFromDraft
             }
             $this->form_data_collection();
 
+            
 
 
 
@@ -210,7 +211,26 @@ class PurchaseCloneFromDraft
 
                 $this->assistant->crud->connection = $transaction->connection;
 
+                $document_deleteable = 0;
                 if ($this->status){
+                    $full_approved = 0;
+                    $document_approver = new DocumentApprover();
+                    $before_approved_records = ($document_approver)->get_approvers($this->Purchase_document_id);
+                    if(count($before_approved_records) >= 2){
+                        $full_approved = 1;
+                    }
+                    else{
+                        $document_approver->user_id = $this->assistant->client->logged_user_id();
+                        $document_approver->document_id = $this->Purchase_document_id;
+                        $document_approver->active = 1;
+                        $document_approver->time = $this->assistant->time->current_time_stamp();
+                        $document_approver->create();
+                    }
+                    if(count($before_approved_records) == 1){
+                        $full_approved = 1;
+                    }
+
+
                     $original_document_type_id = $this->document_type_option_id;
                     $this->document_type_option_id = 72;
                     $confirm_id = $this->save_activity($this->Purchase_document_id,"confirm");
@@ -225,30 +245,55 @@ class PurchaseCloneFromDraft
                             ":id" => $confirm_id
                         )
                     ));
+                    
+
+                    if($full_approved){
+                        $document_deleteable = 1;
+                        
+    
+    
+                        $document_instance = new Document($this->assistant->crud->connection);
+                        $document_instance->requisition_status = 1;
+                        $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
+                        $this->document_id = $document_info->document_id;
+    
+                        /// save information
+                        $this->copy_Purchase_table();
+                        $this->copy_Purchase_custom_field_table();
+                        $this->copy_purchase_items_table();
+                        $this->copy_coordinator_table();
+                        $this->copy_support_image_table();
+                        $this->copy_activity_table();
+
+                        foreach($document_approver->get_approvers($this->Purchase_document_id) as $permission){
+                            $document_approver->document_id = $this->document_id;
+                            $document_approver->user_id = $permission['user_id'];
+                            $document_approver->active = 1;
+                            $document_approver->time = $permission['time'] ;
+                            $document_approver->create();
+                        }
+    
+                        $this->save_activity($this->document_id,"add");
+                    }
 
 
-                    $document_instance = new Document($this->assistant->crud->connection);
-                    $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
-                    $this->document_id = $document_info->document_id;
-
-                    /// save information
-                    $this->copy_Purchase_table();
-                    $this->copy_Purchase_custom_field_table();
-                    $this->copy_purchase_items_table();
-                    $this->copy_coordinator_table();
-                    $this->copy_support_image_table();
-                    $this->copy_activity_table();
-
-                    $this->save_activity($this->document_id,"add");
+                    
 
                     $debugger_instance->add_property("document_id",$this->document_id);
+                    $debugger_instance->add_property("approved_status",$full_approved);
 
                 }
+                else{
+                    $document_deleteable = 1;
+                }
 
-                $Purchase_draft_instance = new PurchaseDraft($this->assistant->crud->connection);
-                $delete = $Purchase_draft_instance->delete($this->Purchase_document_id);
-                if (!$delete->status){
-                    $debugger_instance->merge_issues_from_other($delete);
+                if($document_deleteable){
+                    $Purchase_draft_instance = new PurchaseDraft($this->assistant->crud->connection);
+                    $delete = $Purchase_draft_instance->delete($this->Purchase_document_id);
+                    if (!$delete->status){
+                        $debugger_instance->merge_issues_from_other($delete);
+                    }
+
                 }
 
 
