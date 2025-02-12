@@ -81,6 +81,7 @@ class PurchaseCloneFromDraft
                 $this->$key = $Purchase_instance->$key;
             }
         }
+
         $this->note .= " From requisition ";
         $this->create();
 
@@ -191,6 +192,48 @@ class PurchaseCloneFromDraft
 
     }
 
+    public function approved_conversion_form_data_prepare(){
+        $Purchase_instance = new PurchaseDraft($this->assistant->crud->connection);
+        $Purchase_instance->update_properties($this->Purchase_document_id);
+      
+
+        $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['receiver_id'] = $this->receiver_id;
+        $_REQUEST['type_option'] = 'purchase';
+        $_REQUEST['document_type'] = 'bill';
+        $_REQUEST['due_day'] = $Purchase_instance->due_day;
+        $_REQUEST['discount'] = $Purchase_instance->discount;
+        $_REQUEST['discount_type'] = $Purchase_instance->discount_type;
+        $_REQUEST['transport_cost'] = $Purchase_instance->total_transport_cost;
+        $_REQUEST['labor_cost'] = $Purchase_instance->total_labor_cost;
+        $_REQUEST['memo_number'] = $Purchase_instance->memo_number;
+        $_REQUEST['note'] = $this->note .= " From requisition ";
+
+
+        $purchase_item_instance = new PurchaseDraftItem($this->assistant->crud->connection);
+        $Purchase_items = $purchase_item_instance->get_copy_purchase_draft_items($this->Purchase_document_id);
+
+        foreach($Purchase_items as $item){
+            $_REQUEST['branch_item_id'][] = $item['branch_item_id'];
+            $_REQUEST['rate'][] = $item['rate'];
+            $_REQUEST['quantity'][] = $item['quantity'];
+            $_REQUEST['item_unit'][] = $item['unit_id'];
+            $_REQUEST['item_size'][] = $item['branch_item_size_id'];
+            $_REQUEST['item_inventory_type'][] = $item['branch_item_inventory_type_id'];
+            $_REQUEST['expire_date'][] = $item['expire_date'];
+        }
+
+        $coordinator_instance = new Coordinator($this->assistant->crud->connection);
+        $coordinators = $coordinator_instance->get_coordinators($this->Purchase_document_id);
+        foreach($coordinators as $item){
+            $_REQUEST['coordinator'][] = $item['coordinator'];
+        }
+
+        
+        
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -252,18 +295,39 @@ class PurchaseCloneFromDraft
                         
     
     
-                        $document_instance = new Document($this->assistant->crud->connection);
-                        $document_instance->requisition_status = 1;
-                        $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
-                        $this->document_id = $document_info->document_id;
+                        // $document_instance = new Document($this->assistant->crud->connection);
+                        // $document_instance->requisition_status = 1;
+                        // $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
+                        // $this->document_id = $document_info->document_id;
+
+                        $this->approved_conversion_form_data_prepare();
+                        $Purchase_instance = new Purchase($this->assistant->crud->connection);
+                        $purchase_save = $Purchase_instance->add();
+                        if (!$purchase_save->status){
+                            $debugger_instance->merge_issues_from_other($purchase_save);
+                        }
+                        else{
+                            $this->document_id = $purchase_save->document_id;
+
+                            $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+                                "updates" => array(
+                                    "requisition_status" => 1,
+                                ),
+                                "condition_data" => array(
+                                    ":document_id" => $this->document_id,
+                                )
+                            ));
+                            $this->copy_support_image_table();
+                            $this->copy_activity_table();
+                        }
     
                         /// save information
-                        $this->copy_Purchase_table();
-                        $this->copy_Purchase_custom_field_table();
-                        $this->copy_purchase_items_table();
-                        $this->copy_coordinator_table();
-                        $this->copy_support_image_table();
-                        $this->copy_activity_table();
+                        // $this->copy_Purchase_table();
+                        // $this->copy_Purchase_custom_field_table();
+                        // $this->copy_purchase_items_table();
+                        // $this->copy_coordinator_table();
+                        
+                        
 
                         foreach($document_approver->get_approvers($this->Purchase_document_id) as $permission){
                             $document_approver->document_id = $this->document_id;
@@ -273,7 +337,6 @@ class PurchaseCloneFromDraft
                             $document_approver->create();
                         }
     
-                        $this->save_activity($this->document_id,"add");
                     }
 
 
