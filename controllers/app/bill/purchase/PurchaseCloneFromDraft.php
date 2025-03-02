@@ -197,7 +197,8 @@ class PurchaseCloneFromDraft
         $Purchase_instance->update_properties($this->Purchase_document_id);
       
 
-        $_REQUEST['issue_date'] = date("Y-m-d");
+        $_REQUEST['issue_date'] = $this->assistant->time->text_date_time("Y-m-d",$Purchase_instance->issue_date);
+     
         $_REQUEST['receiver_id'] = $this->receiver_id;
         $_REQUEST['type_option'] = 'purchase';
         $_REQUEST['document_type'] = 'bill';
@@ -207,7 +208,7 @@ class PurchaseCloneFromDraft
         $_REQUEST['transport_cost'] = $Purchase_instance->total_transport_cost;
         $_REQUEST['labor_cost'] = $Purchase_instance->total_labor_cost;
         $_REQUEST['memo_number'] = $Purchase_instance->memo_number;
-        $_REQUEST['note'] = $this->note .= " From requisition ";
+        $_REQUEST['note'] = $Purchase_instance->note .= " From requisition ";
 
 
         $purchase_item_instance = new PurchaseDraftItem($this->assistant->crud->connection);
