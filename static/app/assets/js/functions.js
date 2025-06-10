@@ -1618,31 +1618,32 @@ Models.export_data_from_data_table = function ($http,options={}, call_back=funct
     },["'"+default_options.table_name+"'",default_options.limit,default_options.skip],other);
 };
 
-Models.file_downloader = function($http,download_info,call_back,with_date=false){
+Models.file_downloader = function($http, download_info, call_back, with_date = false) {
     let pathoffile = download_info.file_path;
     let filename = download_info.file_name;
 
     let link = document.createElement("a");
-    // If you don't know the name or want to use
-    // the webserver default set name = ''
     link.setAttribute('target', "_blank");
-    if (with_date){
+
+    if (with_date) {
         let split_link = pathoffile.split("/");
-        if (split_link.length){
+        if (split_link.length) {
             let split_file_name = split_link[split_link.length - 1];
-            if (split_file_name !== undefined && split_file_name !== ""){
-                let name_split = split_file_name.split(".");
-                let extension = name_split[name_split.length - 1];
-                let just_name = "";
-                for(let i = 0; i < name_split.length - 1; i++){
-                    just_name += name_split[i];
+
+            if (split_file_name !== undefined && split_file_name !== "") {
+                let dotIndex = split_file_name.indexOf(".");
+                if (dotIndex !== -1) {
+                    let base_name = split_file_name.substring(0, dotIndex);
+                    let extension = split_file_name.substring(dotIndex); // Includes all extensions like .sql.gz
+                    let timestamp = moment().format("DD-MM-YYYY HH-mm A");
+                    filename = `${base_name}_${timestamp}${extension}`;
+                } else {
+                    // No extension found, just append date
+                    let timestamp = moment().format("DD-MM-YYYY HH-mm A");
+                    filename = `${split_file_name}_${timestamp}`;
                 }
-                filename = just_name + moment().format("DD-MM-YYYY HH-mm A.") + extension;
-
             }
-
         }
-
     }
 
     link.setAttribute('download', filename);
@@ -1650,8 +1651,6 @@ Models.file_downloader = function($http,download_info,call_back,with_date=false)
     document.body.appendChild(link);
     link.click();
     link.remove();
-    
-
 };
 
 

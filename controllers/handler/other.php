@@ -323,18 +323,20 @@ class other{
                 $db_host = $db_info['db_host'];
                 $db_user_name = $db_info['db_user_name'];
                 $db_password = $db_info['db_password'];
-                $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
+                $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password, array(
+                    'compress' => IMysqldump\Mysqldump::GZIP,
+                ));
                 $file_instance = new FileAction();
 
                 $file_url = '';
 
                 if ((new Server())->is_online_host() or $domain_force){
                     $folder = 'uploads/export/database';
-                    $file_url = $file_instance->folder_maker($folder).(new Client())->main_domain().'_production.sql';
+                    $file_url = $file_instance->folder_maker($folder).(new Client())->main_domain().'_production.sql.gz';
                 }
                 else{
                     $folder = 'initializer/export/database';
-                    $file_url = $file_instance->folder_maker($folder).'development.sql';
+                    $file_url = $file_instance->folder_maker($folder).'development.sql.gz';
                 }
 
                 if (!$file_instance->file_deleter(PROJECT_ROOT.$file_url)){
@@ -345,6 +347,7 @@ class other{
                 $debugger->add_property("file_url",PROJECT_ROOT.$file_url);
 
                 $dump->start(PROJECT_ROOT.$file_url);
+
 
             } catch (Exception $e) {
                 $return_object['errors'][] = 'Backup generate failed with message: ' . $e->getMessage();
