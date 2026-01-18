@@ -323,9 +323,9 @@ class other{
                 $db_host = $db_info['db_host'];
                 $db_user_name = $db_info['db_user_name'];
                 $db_password = $db_info['db_password'];
-                $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name;charset=utf8mb4", $db_user_name, $db_password, array(
+                $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password, array(
                     'compress' => IMysqldump\Mysqldump::GZIP,
-                    'set-names' => true
+
                 ));
                 $file_instance = new FileAction();
 
